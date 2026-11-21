@@ -1,5 +1,9 @@
 # OD — audit initial, incomplet — 21 novembre 2026
 
+**État historique de l’audit initial.** Le développement ultérieur et le Mach-O
+sont décrits dans [AVANCEMENT.md](AVANCEMENT.md). Les mentions d’absence de
+code ci-dessous décrivent uniquement le commit initial.
+
 Base distante vérifiée : a3efdbb70d652f2687e7bbf31e27872fbe05c3a1.
 Branche : codex/od-natif-0240. Le checkout principal est préservé.
 

@@ -1,0 +1,244 @@
+//! Moteur indépendant : aucun accès au système, données et résultats en octets.
+use alloc::{
+    format,
+    string::{String, ToString},
+    vec::Vec,
+};
+use core::fmt::Write;
+#[derive(Clone, Debug)]
+pub struct Format {
+    pub kind: u8,
+    pub size: usize,
+    pub trailer: bool,
+}
+impl Format {
+    pub fn width(&self) -> usize {
+        match self.kind {
+            b'd' => [0, 4, 6, 0, 11, 0, 0, 0, 20][self.size],
+            b'u' => [0, 3, 5, 0, 10, 0, 0, 0, 20][self.size],
+            b'f' | b'B' => {
+                if self.size == 8 {
+                    24
+                } else {
+                    15
+                }
+            }
+            b'o' => (self.size * 8 + 2) / 3,
+            b'x' => self.size * 2,
+            _ => 3,
+        }
+    }
+}
+pub fn formats(text: &str) -> Result<Vec<Format>, String> {
+    let b = text.as_bytes();
+    let mut i = 0;
+    let mut out = Vec::new();
+    while i < b.len() {
+        let k = b[i];
+        i += 1;
+        if !b"acdouxf".contains(&k) {
+            return Err(format!(
+                "invalid character '{}' in type string '{}'",
+                k as char, text
+            ));
+        }
+        let mut n = if b"ac".contains(&k) {
+            1
+        } else if k == b'f' {
+            8
+        } else {
+            4
+        };
+        if !b"ac".contains(&k) && i < b.len() {
+            match b[i] {
+                b'C' => {
+                    n = 1;
+                    i += 1
+                }
+                b'S' => {
+                    n = 2;
+                    i += 1
+                }
+                b'I' => {
+                    n = 4;
+                    i += 1
+                }
+                b'L' | b'D' => {
+                    n = 8;
+                    i += 1
+                }
+                b'F' => {
+                    n = 4;
+                    i += 1
+                }
+                b'H' | b'B' => {
+                    n = 2;
+                    i += 1
+                }
+                b'0'..=b'9' => {
+                    let start = i;
+                    while i < b.len() && b[i].is_ascii_digit() {
+                        i += 1
+                    }
+                    n = text[start..i]
+                        .parse()
+                        .map_err(|_| format!("invalid type string '{text}'"))?
+                }
+                _ => {}
+            }
+        }
+        if ![1, 2, 4, 8].contains(&n) || (k == b'f' && n == 1) {
+            return Err(format!(
+                "invalid type string '{text}';\nthis system doesn't provide a {n}-byte {} type",
+                if k == b'f' {
+                    "floating point"
+                } else {
+                    "integral"
+                }
+            ));
+        }
+        let z = i < b.len() && b[i] == b'z';
+        if z {
+            i += 1
+        }
+        out.push(Format {
+            kind: if k == b'f'
+                && text.as_bytes().get(i.saturating_sub(1 + usize::from(z))) == Some(&b'B')
+            {
+                b'B'
+            } else {
+                k
+            },
+            size: n,
+            trailer: z,
+        });
+    }
+    Ok(out)
+}
+pub struct Config {
+    pub formats: Vec<Format>,
+    pub width: usize,
+    pub radix: u8,
+    pub big: bool,
+    pub duplicates: bool,
+    pub label: Option<(u64, u64)>,
+    pub float: fn(u64, &Format) -> String,
+    pub printable: fn(u8) -> bool,
+}
+pub fn address(n: u64, radix: u8) -> String {
+    match radix {
+        b'o' => format!("{n:07o}"),
+        b'x' => format!("{n:06x}"),
+        b'd' => format!("{n:07}"),
+        _ => String::new(),
+    }
+}
+fn value(
+    f: &Format,
+    bytes: &[u8],
+    big: bool,
+    float: fn(u64, &Format) -> String,
+    printable: fn(u8) -> bool,
+) -> String {
+    let mut b = [0u8; 8];
+    b[..bytes.len()].copy_from_slice(bytes);
+    let mut u = 0u64;
+    if big {
+        for &x in &b[..f.size] {
+            u = (u << 8) | x as u64
+        }
+    } else {
+        for &x in b[..f.size].iter().rev() {
+            u = (u << 8) | x as u64
+        }
+    }
+    match f.kind {
+        b'f' | b'B' => float(u, f),
+        b'x' => format!("{u:0width$x}", width = f.width()),
+        b'o' => format!("{u:0width$o}", width = f.width()),
+        b'u' => u.to_string(),
+        b'd' => ((u as i64) << (64 - f.size * 8) >> (64 - f.size * 8)).to_string(),
+        b'a' => {
+            let x = b[0] & 127;
+            let names = [
+                "nul", "soh", "stx", "etx", "eot", "enq", "ack", "bel", "bs", "ht", "nl", "vt",
+                "ff", "cr", "so", "si", "dle", "dc1", "dc2", "dc3", "dc4", "nak", "syn", "etb",
+                "can", "em", "sub", "esc", "fs", "gs", "rs", "us", "sp",
+            ];
+            if x <= 32 {
+                names[x as usize].into()
+            } else if x == 127 {
+                "del".into()
+            } else {
+                (x as char).to_string()
+            }
+        }
+        _ => match b[0] {
+            0 => "\\0".into(),
+            7 => "\\a".into(),
+            8 => "\\b".into(),
+            9 => "\\t".into(),
+            10 => "\\n".into(),
+            11 => "\\v".into(),
+            12 => "\\f".into(),
+            13 => "\\r".into(),
+            x if printable(x) => (x as char).to_string(),
+            x => format!("{x:03o}"),
+        },
+    }
+}
+pub fn row(cfg: &Config, bytes: &[u8], offset: u64, out: &mut String) {
+    let addr = address_label(offset, cfg);
+    let total = cfg
+        .formats
+        .iter()
+        .map(|f| (f.width() + 1) * (cfg.width / f.size))
+        .max()
+        .unwrap_or(0);
+    for (idx, f) in cfg.formats.iter().enumerate() {
+        if idx == 0 {
+            out.push_str(&addr)
+        } else {
+            out.extend(core::iter::repeat_n(' ', addr.len()))
+        }
+        let fields = cfg.width / f.size;
+        let padding = total - f.width() * fields;
+        for (i, chunk) in bytes.chunks(f.size).enumerate() {
+            let spaces = (padding * (i + 1)).div_ceil(fields) - (padding * i).div_ceil(fields);
+            let v = value(f, chunk, cfg.big, cfg.float, cfg.printable);
+            out.extend(core::iter::repeat_n(' ', spaces));
+            let _ = write!(out, "{v:>width$}", width = f.width());
+        }
+        if f.trailer {
+            let used = bytes.len().div_ceil(f.size);
+            let consumed = used * f.width() + (padding * used).div_ceil(fields);
+            out.extend(core::iter::repeat_n(' ', total - consumed));
+            out.push_str("  >");
+            for &b in bytes {
+                out.push(if (cfg.printable)(b) { b as char } else { '.' })
+            }
+            out.push('<')
+        }
+        out.push('\n');
+    }
+}
+
+pub fn address_label(offset: u64, cfg: &Config) -> String {
+    let base = address(offset, cfg.radix);
+    if let Some((start, label)) = cfg.label {
+        let pseudo = address(
+            offset.wrapping_sub(start).wrapping_add(label),
+            if cfg.radix == b'n' { b'o' } else { cfg.radix },
+        );
+        if base.is_empty() {
+            format!("({pseudo})")
+        } else {
+            format!("{base} ({pseudo})")
+        }
+    } else {
+        base
+    }
+}
+pub fn output_bytes(s: &str) -> Vec<u8> {
+    s.chars().map(|c| c as u8).collect()
+}
