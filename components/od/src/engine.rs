@@ -51,27 +51,31 @@ pub fn formats(text: &str) -> Result<Vec<Format>, String> {
         };
         if !b"ac".contains(&k) && i < b.len() {
             match b[i] {
-                b'C' => {
+                b'C' if k != b'f' => {
                     n = 1;
                     i += 1
                 }
-                b'S' => {
+                b'S' if k != b'f' => {
                     n = 2;
                     i += 1
                 }
-                b'I' => {
+                b'I' if k != b'f' => {
                     n = 4;
                     i += 1
                 }
-                b'L' | b'D' => {
+                b'L' => {
                     n = 8;
                     i += 1
                 }
-                b'F' => {
+                b'D' if k == b'f' => {
+                    n = 8;
+                    i += 1
+                }
+                b'F' if k == b'f' => {
                     n = 4;
                     i += 1
                 }
-                b'H' | b'B' => {
+                b'H' | b'B' if k == b'f' => {
                     n = 2;
                     i += 1
                 }
@@ -86,6 +90,9 @@ pub fn formats(text: &str) -> Result<Vec<Format>, String> {
                 }
                 _ => {}
             }
+        }
+        if n > i32::MAX as usize {
+            return Err(format!("invalid type string '{text}'"));
         }
         if ![1, 2, 4, 8].contains(&n) || (k == b'f' && n == 1) {
             return Err(format!(

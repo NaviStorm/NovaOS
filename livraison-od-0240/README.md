@@ -1,56 +1,62 @@
-# OD — audit initial, incomplet — 21 novembre 2026
+# OD 0.24.0 — développement incomplet
 
-**État historique de l’audit initial.** Le développement ultérieur et le Mach-O
-sont décrits dans [AVANCEMENT.md](AVANCEMENT.md). Les mentions d’absence de
-code ci-dessous décrivent uniquement le commit initial.
+Worktree : `/Users/thierry/SynologyDrive/Personnel/StudioProjects/OS-worktrees/od-natif-0240`.
+Branche : `codex/od-natif-0240`. Base distante vérifiée :
+`a3efdbb70d652f2687e7bbf31e27872fbe05c3a1`. Le checkout principal est préservé.
+Les résultats et réserves sont dans [AVANCEMENT.md](AVANCEMENT.md),
+[MATRICE.md](MATRICE.md) et [PROFIL-NATIF.md](PROFIL-NATIF.md).
 
-Base distante vérifiée : a3efdbb70d652f2687e7bbf31e27872fbe05c3a1.
-Branche : codex/od-natif-0240. Le checkout principal est préservé.
+## Construction et utilisation sur le Mac
 
-## Référence
+Depuis le worktree :
 
-Oracle /opt/homebrew/bin/god, GNU coreutils 9.12, SHA-256
-d2a6fc516ec0745eded51099914c5ed51fd006c9251a086b90bf914611ace71d.
-Dépôt officiel https://git.savannah.gnu.org/git/coreutils.git ; tag v9.12,
-objet d71f03761e55d88272bbc3c04261b517a630210e, commit
-c0f8514d989184921d9b12a4d103a7b23abc5af8.
-Sources conservées localement dans build/od-reference/coreutils (ignorées).
-Manuel officiel téléchargé dans build/od-reference/coreutils.html.
-Empreintes calculées en lisant les fichiers : references.sha256.
+```sh
+sh livraison-od-0240/build-od.sh
+build/od-cargo/release/od -An -tx1 fichier.bin
+build/od-cargo/release/od --endian=big -tfD -N64 fichier.bin
+build/od-cargo/release/od --help
+sh livraison-od-0240/tests-options-od.sh
+sh livraison-od-0240/benchmark-od.sh
+```
 
-Examen initial : table des options, aide, types et conversions de src/od.c ;
-tests/od/od-float.sh et tests/od/od-multiple-t.sh. Les autres tests sont
-inventoriés et empreintés mais leur analyse reste à faire. Le manuel téléchargé
-reste à analyser. Ce relevé ne constitue pas la matrice exhaustive demandée.
-Sources et tests GNU GPLv3+ : aucune copie incorporée dans un composant MIT.
-Aucune dépendance de production choisie ou auditée à ce stade.
+Le Mach-O ARM64 dépend de libSystem Darwin ; aucune installation ni modification
+du PATH n’est faite. Rust, Cargo et les outils Apple de liaison doivent être
+présents. Les scripts utilisent des répertoires build propres au worktree et
+le TMPDIR commun autorisé. Compilation et qualification attendent le verrou
+atomique `.qualification-utilitaires-exclusive.lock` dans OS-worktrees.
 
-## Prérequis natif identifié
+`build-native-od.sh` produit les ELF statiques dans
+`build/od-native/{aarch64-unknown-none-softfloat,x86_64-unknown-none}/release/od`.
+Une construction n’est pas une preuve d’exécution invitée. Les scripts de
+laboratoire utilisent uniquement des copies d’images fictives et des paquets
+OD signés spécifiquement. Aucune clé privée ne doit entrer dans Git ou les archives.
 
-components/exec-client/README.md et src/io.rs décrivent le transport existant :
-32 arguments UTF-8 maximum, 2 560 octets encodés. GNU accepte des opérandes
-non UTF-8 sur macOS et des listes plus grandes. La compatibilité exhaustive
-sur ces entrées nécessite un arbitrage distinct du lanceur/transport.
-Aucun changement partagé effectué. Lecture stdin, fichiers et écriture des
-flux sont disponibles ; leur qualification OD reste à réaliser.
+## Référence et provenance
 
-## Couverture à développer
+Oracle `/opt/homebrew/bin/god`, GNU coreutils 9.12, SHA-256
+`d2a6fc516ec0745eded51099914c5ed51fd006c9251a086b90bf914611ace71d`.
+Dépôt officiel <https://git.savannah.gnu.org/git/coreutils.git> ; tag v9.12,
+objet `d71f03761e55d88272bbc3c04261b517a630210e`, commit
+`c0f8514d989184921d9b12a4d103a7b23abc5af8`.
+Manuel officiel : <https://www.gnu.org/software/coreutils/manual/coreutils.html>.
+Les références GPL demeurent dans build/od-reference, hors archive MIT.
+L’implémentation et les tests Nova sont originaux ; [DEPENDANCES.md](DEPENDANCES.md)
+décrit les interfaces et licences. GNU n’est invoqué que par les bancs.
 
-- Options A/j/N/t/v/S/w, leurs formes longues, endian, traditional, help/version.
-- Formats traditionnels a/b/c/d/f/i/l/o/s/x, cumul et alignement.
-- Types a/c/d/o/u/x/f, tailles numériques et C/S/I/L/F/D/H/B, suffixe z.
-- Bases, suffixes multiplicateurs, offsets et labels historiques.
-- Répétitions, chaînes terminées par NUL, limites, EOF partiels et multifichiers.
-- Diagnostics, précédences, locales, erreurs E/S et fermeture précoce.
+## Preuves et limites
 
-oracle-types-macos.json contient les sorties, erreurs et statuts de quinze
-sondes GNU sur 32 octets nuls, LC_ALL=C. Il ne compare aucun binaire Nova.
+Chaque passage différentiel conserve les sorties divergentes et le SHA du
+binaire dans un répertoire horodaté. Le banc ne normalise pas les sorties.
+L’aide et la version portent volontairement l’identité NovaOS et ne sont pas
+revendiquées identiques à GNU. Le manuel original est [man-od.md](man-od.md).
 
-## État réel
+Le transport natif limite les arguments UTF-8 à 32 et 2 560 octets encodés.
+Les trames stdin sont reçues par unités minimales de 128 octets ; une limite
+-N peut donc consommer physiquement un suffixe inutilisé. Ces contrats partagés
+ne sont pas modifiés. L’intégration du manuel et les types étendus x86_64 restent
+à qualifier. Le profil numérique testé est celui de GNU macOS ARM64.
 
-Aucun moteur OD, Mach-O ou ELF produit. Aucun test différentiel, fuzzing,
-benchmark, essai QEMU ou lancement nsh exécuté. Aucune revendication de
-performance ou de conformité. Aucun verrou de qualification acquis.
-Les scripts tests-options-od.sh et benchmark-od.sh restent à développer.
-Aucune archive de livraison ni publication. Ce commit conserve seulement
-l'audit initial et les observations de l'oracle ; le mandat reste incomplet.
+Les archives portent explicitement l’état incomplet tant que tous les critères
+fonctionnels, invités et de performance ne sont pas satisfaits. Leur manifeste
+est relu après décompression. Aucun push, aucune fusion main ni aucun tag n’est
+autorisé au titre d’une livraison terminée avant satisfaction de ces critères.

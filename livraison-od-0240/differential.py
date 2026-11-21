@@ -1,7 +1,7 @@
 """Tests originaux MIT ; oracle GNU exécuté, aucun test GNU recopié."""
-import itertools,json,os,pathlib,random,subprocess,sys,shutil
+import itertools,json,os,pathlib,random,subprocess,sys,shutil,time,hashlib,struct
 root=pathlib.Path(sys.argv[1]);nova=root/'build/od-cargo/release/od'
-proof=root/'build/od-tests';proof.mkdir(parents=True,exist_ok=True)
+proof=root/'build'/('od-tests-'+str(time.time_ns()));proof.mkdir(parents=True,exist_ok=True)
 oracle=proof/'oracle'/'od';oracle.parent.mkdir(exist_ok=True);shutil.copy2('/opt/homebrew/bin/god',oracle) if not oracle.exists() else None
 assert oracle.read_bytes()==pathlib.Path('/opt/homebrew/bin/god').read_bytes()
 seed=2700240;rng=random.Random(seed)
@@ -19,6 +19,30 @@ for opt in ['--address-radix=x','--skip-bytes=4','--read-bytes=5','--format=x1',
  cases.append(([opt],bytes(range(64))))
 for args in [['-S'],['-S4'],['--strings=4'],['--traditional','+2','+40'],['+2'],['-j0x10','-N2K'],['-Aq'],['-w0'],['-t','f16'],['-t','f1'],['-t','x3'],['-t',''],['--unknown'],['-t'],['-S0']]:
  cases.append((args,b'abcdefgh\0abc\0abcde\0'+bytes(range(256))))
+for args in [['--endian','big','-tx2'],['-Axjunk'],['-S0'],['--strings'],['--format','x1z'],['-v','-w8'],['-S3','-N5'],['-N0'],['-j1','-N0'],['--traditional','+2','+40']]:
+ for data in [b'',b'abc\0def\0',bytes(257),bytes(range(255))]:cases.append((args,data))
+(proof/'first.bin').write_bytes(bytes(range(7)))
+(proof/'second.bin').write_bytes(bytes(range(7,35)))
+for args in [[str(proof/'first.bin'),str(proof/'second.bin')],[str(proof/'absent')],[str(proof/'absent'),str(proof/'first.bin')],['-N0',str(proof/'absent')],['-j9','-N5',str(proof/'first.bin'),str(proof/'second.bin')]]:cases.append((args,b''))
+for bad in ['fC','fS','fI','dF','uH','oB','xD','x2147483648']:cases.append((['-t',bad],b''))
+cases.append((['--format='],bytes(range(20))))
+half=b''.join(struct.pack('<H',i) for i in range(65536))
+for fmt in ['fH','fB']:
+ for endian in ['little','big']:cases.append((['-An','-t',fmt,'--endian='+endian],half))
+for fmt in ['fF','fD']:cases.append((['-An','-t',fmt],rng.randbytes(262144)))
+for fmt in formats:
+ for count in [16,32,33,257]:cases.append((['-t',fmt],bytes(count)))
+cases.append((['-j1','/dev/null'],b''))
+for args in [['--skip-bytes=bad'],['--read-bytes=-1'],['--strings='],['--width='],['--traditional=1'],['--endian=wrong'],['--s'],['--format'],['--read-bytes'],['--width=3'],['--read-bytes=1KbadB'],['-j9223372036854775808']]:cases.append((args,b'abc\0'))
+for args in [['--endian='],['-N-0'],['-NK'],['-w3K'],['--skip-bytes'],['-S9223372036854775807'],['-N184467440737095516160Kbad'],['-tf1','-tx3']]:cases.append((args,b''))
+for arg in ['2\t','z\n',"a'b",'3\\x','é']:cases.append((['-j',arg],b''))
+for opt in ['-j','-N','-S','--skip-bytes=','--read-bytes=','--strings=']:
+ for value in ['0','+0','-0',' 0','09','0x','0X2','b','K','1kB','1KiB','1m','1MB','1e','0Q','1Q','9223372036854775807','9223372036854775808']:
+  cases.append(([opt+value],b'abcd\0'))
+for operands in [['++0'],['+-0'],['+ 0'],['--','-0'],['+2.'],['+0x2'],['--traditional','+0','+20'],['--traditional','+0','+20','+30'],['-','7'*31],['-','9'*31+'.']]:cases.append((operands,b'abcdef'))
+for fmt in ['a','c','x1','cz']:
+ cases.append((['-An','-w65539','-t'+fmt],b'Z'))
+for args in [['-j9223372036854775807','-N1'],['--traditional','foo','bar']]:cases.append((args,b''))
 fail=[]
 for i,(args,data) in enumerate(cases):
  env=dict(os.environ,LC_ALL='C')
@@ -31,7 +55,7 @@ for i,(args,data) in enumerate(cases):
   for side,result in [('nova',a),('gnu',b)]:
    (proof/(ident+'.'+side+'.stdout')).write_bytes(result[1]);(proof/(ident+'.'+side+'.stderr')).write_bytes(result[2])
   fail.append({'id':ident,'args':args,'nova_status':a[0],'gnu_status':b[0]})
-report={'seed':seed,'cases':len(cases),'failures':fail}
+report={'binary_sha256':hashlib.sha256(nova.read_bytes()).hexdigest(),'base_commit':subprocess.check_output(['git','rev-parse','HEAD'],cwd=root,text=True).strip(),'working_tree':subprocess.check_output(['git','status','--short'],cwd=root,text=True),'seed':seed,'cases':len(cases),'failures':fail}
 (proof/'results.json').write_text(json.dumps(report,indent=2)+'\n')
 print(f"{len(cases)} comparaisons ; {len(fail)} divergences ; {proof}")
 sys.exit(bool(fail))

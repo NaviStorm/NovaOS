@@ -2,18 +2,19 @@
 
 Le Mach-O ARM64 est construit par `sh livraison-od-0240/build-od.sh` et se
 trouve dans `build/od-cargo/release/od`. Dépendance dynamique : libSystem
-Darwin ; Rust std et alloc sont liés au binaire. Aucune crate tierce ajoutée.
-Le moteur est original MIT ; les routines Darwin sont dans platform.rs.
+Darwin ; Rust std et alloc sont liés au binaire. Aucune crate tierce pour la cible hôte ; dépendances natives détaillées dans DEPENDANCES.md.
+Le moteur, le parseur et la conversion flottante autonome sont originaux MIT ; les interfaces Darwin sont dans host.rs et platform.rs.
 Les tailles de long et long double sont pour l’instant celles de macOS ARM64.
 Ne pas transposer ces tailles silencieusement au profil x86_64.
 
-Le banc `tests-options-od.sh` comprend 900 comparaisons exactes avec GNU,
+Le dernier banc exécuté comprend 1 282 comparaisons exactes avec GNU,
 avec graine 2700240. Il couvre les formats entiers, caractères, flottants
 IEEE demi/simple/double et bfloat16, formats combinés, endian, largeurs,
-chaînes, offsets historiques et plusieurs erreurs. Dernier passage avant
-séparation de platform.rs : 900/900. Ce nombre ne prouve pas l’exhaustivité.
-Les preuves locales sont dans build/od-tests ; les anciennes divergences
-restent présentes, même lorsqu’un nouveau results.json constate leur correction.
+chaînes, offsets historiques et plusieurs erreurs. Dernier passage : 1 282/1 282, dans build/od-tests-1795280023466521000/results.json, après 855d1be (sources non commitées).
+Les 32 contrôles E/S, locales et documentation réussissent également :
+build/od-io-1795280030390494000/results.json. Ce nombre ne prouve pas l’exhaustivité.
+Les preuves locales sont dans des répertoires build/od-tests horodatés ;
+les anciennes divergences sont conservées.
 
 Corrections issues du différentiel : précision des sous-normaux, traitement
 de fBz, répartition des espaces entre formats, adresse des chaînes vides,
@@ -37,12 +38,15 @@ nécessaires. Le seuil global n’est pas atteint.
 ## Travaux non terminés
 
 - Matrice exhaustive source/manuel/tests, diagnostics et précédences complexes.
-- Tests des locales, E/S fautives, fichiers refusés, pipes et très grands flux.
-- Mémoire bornée du mode chaînes pour une chaîne très longue, erreurs d’allocation.
+- Étendre les E/S fautives et les très grands flux ; locales, fichiers refusés,
+  SIGPIPE, limite de fichier et stdin partagé ont réussi.
+- Mode chaînes : mémoire proportionnelle à la chaîne candidate (comme GNU) ; vérifier les erreurs d’allocation.
 - Manuel ARC-026, validation complète de --help/--version et absence de droits métier.
-- Portage no_std de l’adaptateur et du parseur ; conversions flottantes natives
-  autonomes (le moteur reçoit des fonctions de conversion et de classification).
-- Deux ELF, QEMU P9/512 et P9/4096, lancement nsh et preuves de qualification.
+- Revalidation du parseur, moteur et convertisseur no_std partagés : implémentés.
+- Deux ELF courants reconstruits et leurs sources/empreintes vérifiées.
+- QEMU P9/512 et P9/4096 sur les deux ISA, lancement nsh : non exécutés.
+  L’autorité fictive a été retrouvée et sa clé publique vérifiée ; le banc
+  prépare des paquets OD nouvellement signés et des copies des seules images fictives.
 - Archives, manifestes après extraction et publication.
 
 La limite du transport natif relevée dans README.md demeure une réserve

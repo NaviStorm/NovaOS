@@ -66,3 +66,11 @@ Development build: exhaustive qualification remains incomplete.
 "#
     }
 }
+
+pub fn version(fr: bool) -> &'static str {
+    if fr {
+        "od (NovaOS) 0.24.0\nLicence MIT. Auteur : contributeurs NovaOS.\n"
+    } else {
+        "od (NovaOS) 0.24.0\nMIT License. Written by NovaOS contributors.\n"
+    }
+}
