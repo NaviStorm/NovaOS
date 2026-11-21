@@ -1,0 +1,7 @@
+{
+  "scope": "premiers .build.json natifs de cbf4fdf",
+  "incorrect_metadata": "cargo 1.100.0 (3acc79c0c 2026-11-05) (Homebrew)",
+  "actual_build_command": "rustup run stable cargo",
+  "actual_version": "cargo 1.99.1 (5f94df478 2026-08-27)",
+  "binary_bytes_changed": false
+}

@@ -30,3 +30,10 @@ les sources, le binaire OD ou les archives publiques.
 
 La reconstruction des archives nécessite le monorepo à la base documentée,
 avec les fichiers OD fournis. Elles ne prétendent pas être un SDK autonome.
+
+Toolchains utilisées : hôte Rust/Cargo Homebrew 1.100.0 ; natif Rust/Cargo
+stable 1.99.1. Les premiers .build.json natifs relevaient par erreur le Cargo
+hôte pour leur champ informatif cargo ; la commande de compilation était bien
+rustup run stable cargo. Cette métadonnée est corrigée dans le générateur ;
+les anciennes preuves sont conservées, avec cette rectification explicite.
+Les binaires et leurs empreintes ne sont pas affectés.

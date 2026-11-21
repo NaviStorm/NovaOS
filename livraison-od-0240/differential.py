@@ -29,6 +29,10 @@ cases.append((['--format='],bytes(range(20))))
 half=b''.join(struct.pack('<H',i) for i in range(65536))
 for fmt in ['fH','fB']:
  for endian in ['little','big']:cases.append((['-An','-t',fmt,'--endian='+endian],half))
+for fmt,size,exp,mantissa in [('fF',4,8,23),('fD',8,11,52),('fL',8,11,52)]:
+ sign=1<<(size*8-1);infinity=((1<<exp)-1)<<mantissa
+ patterns=[0,sign,1,sign|1,(1<<mantissa)-1,1<<mantissa,infinity-1,sign|(infinity-1),infinity,sign|infinity,infinity|1,infinity|(1<<(mantissa-1)),sign|infinity|1]
+ for endian in ['little','big']:cases.append((['-t',fmt,'--endian='+endian],b''.join(n.to_bytes(size,endian) for n in patterns)))
 for fmt in ['fF','fD']:cases.append((['-An','-t',fmt],rng.randbytes(262144)))
 for fmt in formats:
  for count in [16,32,33,257]:cases.append((['-t',fmt],bytes(count)))
@@ -43,19 +47,34 @@ for operands in [['++0'],['+-0'],['+ 0'],['--','-0'],['+2.'],['+0x2'],['--tradit
 for fmt in ['a','c','x1','cz']:
  cases.append((['-An','-w65539','-t'+fmt],b'Z'))
 for args in [['-j9223372036854775807','-N1'],['--traditional','foo','bar']]:cases.append((args,b''))
-fail=[]
+for args in [['-w3','/absent-od-fixture'],['-w3','-j99'],['-S2','-tx1'],['-tx1','-S2'],['-tf1','--unknown'],['-tf1','-Aq'],['-N0','-w3'],['--','a=b'],['--','a:b'],['--','a\tb']]:cases.append((args,b'abc'))
+for radix in ['n','o','x','d']:
+ for label in ['20','9223372036854775807.']:
+  cases.append((['-A'+radix,'--traditional','+0','+'+label],b'a'))
+  cases.append((['-A'+radix,'--traditional','-tx1','-tc','+0','+'+label],b'a'))
+for args in [['-w9223372036854775806','/absent-od-fixture'],['-w9223372036854775806'],['-S9223372036854775806']]:cases.append((args,b'abc'))
+with (proof/'sparse.bin').open('wb') as f:
+ f.seek(0x1000000);f.write(b'abc')
+for radix in 'doxn':cases.append((['-A'+radix,'-j0x1000000','-tx1','-tc',str(proof/'sparse.bin')],b''))
+# Mélanges négatifs reproductibles : aucune correction des sorties attendues.
+negative_rng=random.Random(seed+1)
+option_pool=['-v','-ab','-j','-N','-S','-w','-t','-A','--endian','--traditional','--','-','-q','--format=','--strings=0','--width=3','--skip-bytes=1','-tf1','+0','+20','x1','big','0','2','-0']
+for _ in range(300):
+ cases.append(([negative_rng.choice(option_pool) for _ in range(negative_rng.randrange(1,7))],b'abc\0def\0'))
+fail=[];observed=[]
 for i,(args,data) in enumerate(cases):
  env=dict(os.environ,LC_ALL='C')
  def run(exe):
   p=subprocess.run(['od']+args,executable=str(exe),input=data,capture_output=True,env=env)
   return (p.returncode,p.stdout,p.stderr)
  a=run(nova);b=run(oracle)
+ observed.append({'id':f'case-{i}','args':args,'input_sha256':hashlib.sha256(data).hexdigest(),'input_bytes':len(data),'pass':a==b,'nova':{'status':a[0],'stdout_sha256':hashlib.sha256(a[1]).hexdigest(),'stderr_sha256':hashlib.sha256(a[2]).hexdigest()},'gnu':{'status':b[0],'stdout_sha256':hashlib.sha256(b[1]).hexdigest(),'stderr_sha256':hashlib.sha256(b[2]).hexdigest()}})
  if a!=b:
   ident=f'case-{i}';(proof/(ident+'.input')).write_bytes(data)
   for side,result in [('nova',a),('gnu',b)]:
    (proof/(ident+'.'+side+'.stdout')).write_bytes(result[1]);(proof/(ident+'.'+side+'.stderr')).write_bytes(result[2])
   fail.append({'id':ident,'args':args,'nova_status':a[0],'gnu_status':b[0]})
-report={'binary_sha256':hashlib.sha256(nova.read_bytes()).hexdigest(),'base_commit':subprocess.check_output(['git','rev-parse','HEAD'],cwd=root,text=True).strip(),'working_tree':subprocess.check_output(['git','status','--short'],cwd=root,text=True),'seed':seed,'cases':len(cases),'failures':fail}
+report={'test_script_sha256':hashlib.sha256(pathlib.Path(__file__).read_bytes()).hexdigest(),'oracle_sha256':hashlib.sha256(oracle.read_bytes()).hexdigest(),'binary_sha256':hashlib.sha256(nova.read_bytes()).hexdigest(),'base_commit':subprocess.check_output(['git','rev-parse','HEAD'],cwd=root,text=True).strip(),'working_tree':subprocess.check_output(['git','status','--short'],cwd=root,text=True),'seed':seed,'cases':len(cases),'negative_seed':seed+1,'observations':observed,'failures':fail}
 (proof/'results.json').write_text(json.dumps(report,indent=2)+'\n')
 print(f"{len(cases)} comparaisons ; {len(fail)} divergences ; {proof}")
 sys.exit(bool(fail))

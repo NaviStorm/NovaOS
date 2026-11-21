@@ -1,0 +1,122 @@
+.TH OD 1 "2026-11-21" "NovaOS 0.24.0" "Commandes utilisateur"
+.SH DESCRIPTION
+Manuel original MIT. Interface
+documentaire native :
+intégration non qualifiée.
+.PP
+\fBod [OPTIONS] [FICHIER...]\fR
+concatène les fichiers et
+affiche leurs octets. Sans
+opérande, ou avec \fB\-\fR, il
+lit le flux standard. Les erreurs
+vont sur stderr. Un succès
+rend 0 ; une erreur rend 1. La
+fermeture d’un pipe sur macOS
+relève également de SIGPIPE. Le
+programme ne modifie aucun
+fichier d’entrée.
+.PP
+\fB\-t TYPE\fR ajoute des formats :
+\fBa\fR noms ASCII sur
+sept bits, \fBc\fR caractères,
+\fBd\fR décimal signé,
+\fBu\fR décimal non signé, \fBo\fR
+octal, \fBx\fR
+hexadécimal, \fBf\fR flottant. Les
+formats numériques
+acceptent des tailles ; les types
+entiers acceptent C/S/I/L,
+les flottants H/B/F/D/L. \fBz\fR
+ajoute un aperçu des
+caractères. Le profil actuel suit
+les tailles de l’oracle
+macOS ARM64 : C=1, S=2, I=4, L
+entier=8 ; H/B=2, F=4, D/L
+flottant=8. Ce profil ne prétend
+pas reproduire le long
+double du GNU x86_64 : cette
+matrice reste à qualifier
+séparément.
+.PP
+Les raccourcis \fB\-a \-b \-c \-d
+\-f \-i \-l \-o \-s \-x\fR
+ajoutent respectivement les formats
+a/o1/c/u2/fF/dI/dL/o2/d2/x2. Les
+alias historiques GNU
+D/e/F/H/X/I/L/O/B/h sont aussi
+reconnus. Les formats
+s’accumulent.
+.PP
+\fB\-A\fR ou
+\fB\-\-address\-radix\fR
+sélectionne d/o/x/n.
+\fB\-j\fR ou \fB\-\-skip\-bytes\fR
+saute des octets sur
+l’entrée concaténée. \fB\-N\fR ou
+\fB\-\-read\-bytes\fR
+limite la conversion.
+\fB\-\-endian=big|little\fR fixe
+l’ordre des octets numériques.
+\fB\-w[N]\fR ou
+\fB\-\-width[=N]\fR choisit le
+nombre d’octets par ligne ;
+une valeur absente après \-w
+signifie 32 ; sans option \-w,
+la largeur vaut 16. Une largeur non
+multiple des unités est
+ajustée avec avertissement.
+\fB\-v\fR ou
+\fB\-\-output\-duplicates\fR
+conserve les répétitions.
+.PP
+\fB\-S N\fR ou
+\fB\-\-strings[=N]\fR recherche les
+suites
+imprimables terminées par NUL ou
+par la limite explicite de
+lecture. Sans valeur, la forme
+longue utilise 3. Le mode
+chaînes et les formats explicites
+sont incompatibles. Une
+chaîne candidate nécessite une
+mémoire proportionnelle à sa
+longueur.
+.PP
+Les quantités acceptent le préfixe
+octal 0, le préfixe
+hexadécimal 0x et les
+multiplicateurs b=512, K=1024,
+KB=1000, KiB=1024, puis
+M/G/T/P/E/Z/Y/R/Q avec contrôle des
+débordements.
+.PP
+Les offsets historiques sont octaux
+; un point final choisit
+le décimal, et b multiplie par 512.
+\fB\-\-traditional\fR
+autorise une étiquette de départ.
+\fB\-\-\fR termine les
+options. Les préfixes non ambigus
+des options longues sont
+reconnus. L’aide et la version sont
+traitées avant les
+ouvertures métier.
+.PP
+La langue documentaire suit BCP47
+via la bibliothèque
+commune : français pour une langue
+principale fr valide,
+anglais sinon. La version et la
+licence identifient NovaOS,
+sans emprunter l’identité GNU.
+.PP
+L’ELF utilise les droits délégués
+de lecture de fichiers ou
+de stdin et les sorties
+stdout/stderr du client natif. Les
+limites du bloc de lancement et
+l’enregistrement du manuel
+dans le catalogue système restent
+des réserves
+d’intégration. Aucun rôle statique
+OD n’a été ajouté.

@@ -26,6 +26,8 @@ o octal, x hexadécimal, f flottants. d/o/u/x acceptent une taille en octets
 ou C/S/I/L. f accepte 2/4/8 ou H/B/F/D/L sur macOS ARM64. Le suffixe z ajoute
 une colonne de caractères. Les formats successifs s’accumulent.
 Raccourcis : -a -b -c -d -f -i -l -o -s -x.
+Alias historiques : -B=o2, -D=u4, -e/-F=fD, -H/-X=x4,
+-I/-L=dL, -O=o4, -h=x2.
 Quantités : préfixe 0x hexadécimal ; b=512, K=1024, KB=1000, KiB=1024 ;
 les puissances suivantes sont M/G/T/P/E/Z/Y/R/Q, sous réserve de débordement.
 Offsets historiques : octal, point final pour décimal, b pour blocs de 512.
@@ -58,6 +60,8 @@ o octal, x hexadecimal, f floating-point values. Integer sizes accept byte
 counts or C/S/I/L. Floating sizes on macOS ARM64: 2/4/8 or H/B/F/D/L.
 Append z to include a character column. Multiple formats accumulate.
 Shortcuts: -a -b -c -d -f -i -l -o -s -x.
+Historical aliases: -B=o2, -D=u4, -e/-F=fD, -H/-X=x4,
+-I/-L=dL, -O=o4, -h=x2.
 Quantities accept 0x hexadecimal and b=512, K=1024, KB=1000, KiB=1024;
 further powers use M/G/T/P/E/Z/Y/R/Q and are checked for overflow.
 Historical offsets are octal; a trailing dot selects decimal, b scales by 512.

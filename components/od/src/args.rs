@@ -1,9 +1,8 @@
 use crate::{
-    engine::{Config, formats},
+    engine::{Config, formats, formats_quoted},
     float,
 };
 use alloc::{
-    borrow::Cow,
     format,
     string::{String, ToString},
     vec,
@@ -12,7 +11,13 @@ use alloc::{
 #[derive(Clone)]
 pub struct Arg(pub Vec<u8>);
 impl Arg {
-    pub fn to_string_lossy(&self) -> Cow<'_, str> {
+    // Représentation réversible des octets : la grammaire est ASCII ;
+    // les fonctions de citation décodent explicitement la locale.
+    pub fn parser_string(&self) -> String {
+        self.0.iter().map(|&b| b as char).collect()
+    }
+    #[cfg(target_os = "none")]
+    pub fn to_string_lossy(&self) -> alloc::borrow::Cow<'_, str> {
         String::from_utf8_lossy(&self.0)
     }
 }
@@ -39,12 +44,30 @@ pub struct Options {
     pub strings: Option<usize>,
     pub warnings: Vec<String>,
 }
-pub fn parse(raw: Vec<Arg>, printable: fn(u8) -> bool) -> Result<Action, String> {
-    parse_with(raw, printable, false)
+pub fn parse_with(
+    raw: Vec<Arg>,
+    printable: fn(u8) -> bool,
+    posix: bool,
+    quote: fn(&str) -> String,
+) -> Result<Action, String> {
+    let mut errors = Vec::new();
+    let result = parse_inner(raw, printable, posix, quote, &mut errors);
+    match result {
+        Err(e) if !errors.is_empty() => {
+            errors.push(e);
+            Err(errors.join("\nod: "))
+        }
+        other => other,
+    }
 }
-pub fn parse_with(raw: Vec<Arg>, printable: fn(u8) -> bool, posix: bool) -> Result<Action, String> {
+fn parse_inner(
+    raw: Vec<Arg>,
+    printable: fn(u8) -> bool,
+    posix: bool,
+    quote: fn(&str) -> String,
+    format_errors: &mut Vec<String>,
+) -> Result<Action, String> {
     let mut warnings = Vec::new();
-    let mut format_errors = Vec::new();
     let mut c = Config {
         formats: vec![],
         width: 16,
@@ -64,13 +87,13 @@ pub fn parse_with(raw: Vec<Arg>, printable: fn(u8) -> bool, posix: bool) -> Resu
     let mut traditional = false;
     let mut modern = false;
     while let Some(a) = args.next() {
-        let original = a.to_string_lossy();
+        let original = a.parser_string();
         let long_name = original
             .strip_prefix("--")
             .map(|x| x.split('=').next().unwrap().to_string());
         let explicit_empty = original.starts_with("--") && original.ends_with('=');
         let translated = if end {
-            original.into_owned()
+            original
         } else {
             long_option(&original)?
         };
@@ -87,10 +110,10 @@ pub fn parse_with(raw: Vec<Arg>, printable: fn(u8) -> bool, posix: bool) -> Resu
             continue;
         }
         if s == "--version" {
-            return Ok(Action::Version(format_errors));
+            return Ok(Action::Version(core::mem::take(format_errors)));
         }
         if s == "--help" {
-            return Ok(Action::Help(format_errors));
+            return Ok(Action::Help(core::mem::take(format_errors)));
         }
         if s == "--traditional" {
             traditional = true;
@@ -98,7 +121,7 @@ pub fn parse_with(raw: Vec<Arg>, printable: fn(u8) -> bool, posix: bool) -> Resu
         }
         let mut chars = s[1..].char_indices().peekable();
         while let Some((idx, k)) = chars.next() {
-            let tail = &s[idx + 2..];
+            let tail = &s[idx + 1 + k.len_utf8()..];
             match k {
                 'v' => {
                     c.duplicates = true;
@@ -142,8 +165,7 @@ pub fn parse_with(raw: Vec<Arg>, printable: fn(u8) -> bool, posix: bool) -> Resu
                                     |name| format!("option '--{name}' requires an argument"),
                                 )
                             })?
-                            .to_string_lossy()
-                            .into_owned()
+                            .parser_string()
                     };
                     match k {
                         'A' => {
@@ -155,18 +177,18 @@ pub fn parse_with(raw: Vec<Arg>, printable: fn(u8) -> bool, posix: bool) -> Resu
                             }
                             c.radix = val.as_bytes()[0]
                         }
-                        'j' => skip = number(&val, k, long_name.as_deref())?,
-                        'N' => limit = number(&val, k, long_name.as_deref())?,
+                        'j' => skip = number(&val, k, long_name.as_deref(), quote)?,
+                        'N' => limit = number(&val, k, long_name.as_deref(), quote)?,
                         'S' => {
-                            let n = number(&val, k, long_name.as_deref())?;
+                            let n = number(&val, k, long_name.as_deref(), quote)?;
                             strings = Some(n as usize)
                         }
-                        't' => match formats(&val) {
+                        't' => match formats_quoted(&val, quote) {
                             Ok(f) => c.formats.extend(f),
                             Err(e) => format_errors.push(e),
                         },
                         _ => {
-                            c.width = number(&val, k, long_name.as_deref())? as usize;
+                            c.width = number(&val, k, long_name.as_deref(), quote)? as usize;
                         }
                     }
                     break;
@@ -175,8 +197,7 @@ pub fn parse_with(raw: Vec<Arg>, printable: fn(u8) -> bool, posix: bool) -> Resu
                     let endian = if s == "--endian=" && !explicit_empty {
                         args.next()
                             .ok_or_else(|| "option '--endian' requires an argument".to_string())?
-                            .to_string_lossy()
-                            .into_owned()
+                            .parser_string()
                     } else {
                         s.trim_start_matches("--endian=").to_string()
                     };
@@ -186,27 +207,36 @@ pub fn parse_with(raw: Vec<Arg>, printable: fn(u8) -> bool, posix: bool) -> Resu
                         c.big = false
                     } else {
                         return Err(format!(
-                            "{} argument '{endian}' for '--endian'\nValid arguments are:\n  - 'little'\n  - 'big'",
+                            "{} argument {} for {}\nValid arguments are:\n  - {}\n  - {}",
                             if endian.is_empty() {
                                 "ambiguous"
                             } else {
                                 "invalid"
-                            }
+                            },
+                            quote(&endian),
+                            quote("--endian"),
+                            quote("little"),
+                            quote("big")
                         ));
                     }
                     break;
                 }
-                _ => return Err(format!("invalid option -- '{k}'")),
+                _ => {
+                    return Err(format!(
+                        "invalid option -- '{}'",
+                        a.0.get(idx + 1).copied().unwrap_or(k as u8) as char
+                    ));
+                }
             }
         }
     }
     if !format_errors.is_empty() {
-        return Err(format_errors.join("\nod: "));
+        return Err(core::mem::take(format_errors).join("\nod: "));
     }
     if traditional || !modern {
         match files.len() {
             1 if traditional || files[0].0.starts_with(b"+") => {
-                if let Some(offset) = old_offset(&files[0].to_string_lossy())? {
+                if let Some(offset) = old_offset(&files[0].parser_string())? {
                     skip = offset;
                     files.clear();
                 }
@@ -217,9 +247,9 @@ pub fn parse_with(raw: Vec<Arg>, printable: fn(u8) -> bool, posix: bool) -> Resu
                     .first()
                     .is_some_and(|b| *b == b'+' || b.is_ascii_digit()) =>
             {
-                if let Some(second) = old_offset(&files[1].to_string_lossy())? {
+                if let Some(second) = old_offset(&files[1].parser_string())? {
                     let first = if traditional {
-                        old_offset(&files[0].to_string_lossy())?
+                        old_offset(&files[0].parser_string())?
                     } else {
                         None
                     };
@@ -234,8 +264,8 @@ pub fn parse_with(raw: Vec<Arg>, printable: fn(u8) -> bool, posix: bool) -> Resu
                 }
             }
             3 if traditional => {
-                if let Some(offset) = old_offset(&files[1].to_string_lossy())? {
-                    if let Some(label) = old_offset(&files[2].to_string_lossy())? {
+                if let Some(offset) = old_offset(&files[1].parser_string())? {
+                    if let Some(label) = old_offset(&files[2].parser_string())? {
                         skip = offset;
                         c.label = Some((offset, label));
                         files.truncate(1);
@@ -247,7 +277,7 @@ pub fn parse_with(raw: Vec<Arg>, printable: fn(u8) -> bool, posix: bool) -> Resu
         if traditional && files.len() > 1 {
             return Err(format!(
                 "extra operand {}\nod: compatibility mode supports at most one file",
-                quote_number(&files[1].to_string_lossy())
+                quote(&files[1].parser_string())
             ));
         }
     }
@@ -334,7 +364,12 @@ fn long_option(s: &str) -> Result<String, String> {
     })
 }
 
-fn number(s: &str, option: char, long: Option<&str>) -> Result<u64, String> {
+fn number(
+    s: &str,
+    option: char,
+    long: Option<&str>,
+    quote: fn(&str) -> String,
+) -> Result<u64, String> {
     let name = if long.is_some() {
         match option {
             'j' => "--skip-bytes",
@@ -346,7 +381,7 @@ fn number(s: &str, option: char, long: Option<&str>) -> Result<u64, String> {
     } else {
         format!("-{option}")
     };
-    let quoted = quote_number(s);
+    let quoted = quote(s);
     let invalid = || format!("invalid {name} argument {quoted}");
     let suffix_error = || format!("invalid suffix in {name} argument {quoted}");
     let overflow = || format!("{name} argument {quoted} too large");
@@ -453,9 +488,9 @@ fn old_offset(original: &str) -> Result<Option<u64>, String> {
         .ok_or_else(|| format!("{original}: Result too large"))
 }
 
-fn quote_number(s: &str) -> String {
+pub fn quote_number(s: &str) -> String {
     let mut out = String::from("'");
-    for byte in s.bytes() {
+    for byte in s.chars().map(|c| c as u8) {
         match byte {
             b'\t' => out.push_str("\\t"),
             b'\n' => out.push_str("\\n"),
@@ -471,5 +506,79 @@ fn quote_number(s: &str) -> String {
         }
     }
     out.push('\'');
+    out
+}
+
+pub fn quote_unicode(s: &str, printable: fn(char) -> bool) -> String {
+    let bytes: Vec<u8> = s.chars().map(|c| c as u8).collect();
+    let mut rest = bytes.as_slice();
+    let mut out = String::from("‘");
+    while !rest.is_empty() {
+        let (valid, invalid) = match core::str::from_utf8(rest) {
+            Ok(text) => (text, 0),
+            Err(error) => (
+                core::str::from_utf8(&rest[..error.valid_up_to()]).unwrap(),
+                error
+                    .error_len()
+                    .unwrap_or(rest.len() - error.valid_up_to()),
+            ),
+        };
+        for c in valid.chars() {
+            if c == '\\' || c == '’' {
+                out.push('\\');
+                out.push(c);
+            } else if printable(c) {
+                out.push(c);
+            } else {
+                let encoded: String = c.to_string().bytes().map(|b| b as char).collect();
+                let escaped = quote_number(&encoded);
+                out.push_str(&escaped[1..escaped.len() - 1]);
+            }
+        }
+        let length = valid.len();
+        for b in &rest[length..length + invalid] {
+            out.push_str(&format!("\\{b:03o}"));
+        }
+        rest = &rest[length + invalid..];
+    }
+    out.push('’');
+    out
+}
+pub fn usage_hint(error: &str) -> bool {
+    let last = error.rsplit("\nod: ").next().unwrap_or(error);
+    last.starts_with("compatibility mode supports")
+        || last.starts_with("option ")
+        || last.starts_with("unrecognized option")
+        || last.starts_with("invalid option")
+        || last.starts_with("extra operand")
+        || ((last.starts_with("invalid argument") || last.starts_with("ambiguous argument"))
+            && last.contains("--endian"))
+}
+
+pub fn diagnostic_bytes(text: &str) -> Vec<u8> {
+    let mut out = Vec::new();
+    for line in text.split_inclusive('\n') {
+        let prefix = [
+            "od: invalid option -- '",
+            "od: invalid character '",
+            "od: invalid output address radix '",
+        ]
+        .into_iter()
+        .find(|prefix| line.starts_with(prefix));
+        if let Some(prefix) = prefix {
+            let rest = &line[prefix.len()..];
+            if let Some(c) = rest.chars().next() {
+                out.extend_from_slice(prefix.as_bytes());
+                out.push(c as u8);
+                out.extend_from_slice(rest[c.len_utf8()..].as_bytes());
+                continue;
+            }
+        }
+        if line.starts_with("od: unrecognized option '") || line.starts_with("od: option '") {
+            out.extend(line.chars().map(|c| c as u8));
+        } else {
+            out.extend_from_slice(line.as_bytes());
+        }
+    }
     out
 }

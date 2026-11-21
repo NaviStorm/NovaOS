@@ -28,7 +28,9 @@ avec une nouvelle autorité fictive. Les anciens paquets CUT/cat/témoin et leur
 signatures ne peuvent pas être réutilisés pour signer OD. Aucun contrôle
 cryptographique n’a été désactivé et aucune signature n’a été fabriquée.
 
-Les quatre profils AArch64/x86_64 × P9/512/P9/4096 restent non exécutés.
+Les quatre profils AArch64/x86_64 × P9/512/P9/4096 ont chacun réussi
+huit exécutions OD (fichiers et pipes) sur les binaires cbf4fdf, avec arrêt SMP
+normal. La requalification des corrections ultérieures reste à consigner. Les preuves sont dans build/od-qemu-cbf4fdf-bail.
 Le manuel fourni n’est pas encore enregistré dans le catalogue natif.
 
 ## Granularité stdin native
@@ -40,3 +42,43 @@ physique de stdin peut dépasser -N jusqu’à la fin de cette trame. Le transpo
 ne propose pas de remise en file du suffixe. L’équivalence byte-granulaire avec
 GNU sur ce point exige un arbitrage distinct de l’interface partagée. Cette
 limite n’est pas masquée et aucun changement du client commun n’est effectué.
+
+## Réserve ARC-026 précise
+
+Le lecteur natif `components/shell/manual.rs:69` consulte exclusivement
+`documentation::lookup`, dont `components/libraries/documentation.rs:1128`
+recherche une page dans le tableau embarqué PAGES. OD n’y figure pas et aucun
+chargement d’une page fournie par un paquet installé n’est exposé ici.
+Le document original man-od.md est livré, mais `man od` ne peut pas être intégré
+par les seuls fichiers OD. Ajouter cette entrée ou un fournisseur dynamique
+modifierait le catalogue partagé, exclu du mandat actuel.
+
+La voie documentaire sans capacité métier du shell passe également par le
+catalogue et `executor::document`, avec des canaux métier nuls. L’ELF OD rend
+son aide avant ouverture métier ; cela ne prouve pas l’absence de mutations
+P9 du lanceur générique (les traces montrent la préparation et le retrait de
+TMP). La qualification ARC-026 ordinaire exige donc l’intégration de la route
+documentaire partagée, sans création d’un rôle statique OD. Elle reste ouverte.
+
+Le client sait décoder les bits de présentation (UTF-8, français, compatibilité)
+dans NXEXEC01. Le constructeur de la configuration de ce profil, dans
+`novaOS/kernel/src/sched/process/ipc/exec_snapshot_lab.rs:166`, initialise
+l’en-tête à zéro et ne renseigne pas le mot 56–63 avant d’ajouter argv.
+La route observée ne transmet donc pas une sélection LANG française à OD.
+L’adaptateur consomme les champs disponibles, mais la preuve de propagation
+BCP47 dans le véritable lancement exige un raccord partagé distinct.
+
+## Erreurs de canaux et portée des preuves
+
+Le client natif exprime une fermeture ou révocation de canal par un code
+`runtime` ; `guest::run` transforme un échec en statut 1. Il n’émet pas un
+signal POSIX SIGPIPE. La comparaison Darwin du consommateur fermé est donc
+une preuve macOS, pas une qualification de cette sémantique native.
+Les diagnostics natifs spécifiques aux capacités sont conservés ; ils ne sont
+pas présentés comme des errno POSIX simulés.
+
+Le témoin NXFLUX du banc expose les 64 premiers octets et le compte total.
+Les cas dont stdout et stderr tiennent chacun dans cette borne peuvent être
+comparés intégralement. Les diagnostics plus longs et l’aide complète ne sont
+pas qualifiés octet par octet par ce témoin. Les pages man et la route publique
+ARC-026 restent des réserves séparées, même si --version réussit dans l’ELF.

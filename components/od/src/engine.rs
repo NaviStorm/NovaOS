@@ -30,7 +30,11 @@ impl Format {
     }
 }
 pub fn formats(text: &str) -> Result<Vec<Format>, String> {
-    let b = text.as_bytes();
+    formats_quoted(text, crate::args::quote_number)
+}
+pub fn formats_quoted(text: &str, quote: fn(&str) -> String) -> Result<Vec<Format>, String> {
+    let quoted = quote(text);
+    let b: Vec<u8> = text.chars().map(|c| c as u8).collect();
     let mut i = 0;
     let mut out = Vec::new();
     while i < b.len() {
@@ -38,8 +42,8 @@ pub fn formats(text: &str) -> Result<Vec<Format>, String> {
         i += 1;
         if !b"acdouxf".contains(&k) {
             return Err(format!(
-                "invalid character '{}' in type string '{}'",
-                k as char, text
+                "invalid character '{}' in type string {}",
+                k as char, quoted
             ));
         }
         let mut n = if b"ac".contains(&k) {
@@ -84,19 +88,20 @@ pub fn formats(text: &str) -> Result<Vec<Format>, String> {
                     while i < b.len() && b[i].is_ascii_digit() {
                         i += 1
                     }
-                    n = text[start..i]
+                    n = core::str::from_utf8(&b[start..i])
+                        .unwrap()
                         .parse()
-                        .map_err(|_| format!("invalid type string '{text}'"))?
+                        .map_err(|_| format!("invalid type string {quoted}"))?
                 }
                 _ => {}
             }
         }
         if n > i32::MAX as usize {
-            return Err(format!("invalid type string '{text}'"));
+            return Err(format!("invalid type string {quoted}"));
         }
         if ![1, 2, 4, 8].contains(&n) || (k == b'f' && n == 1) {
             return Err(format!(
-                "invalid type string '{text}';\nthis system doesn't provide a {n}-byte {} type",
+                "invalid type string {quoted};\nthis system doesn't provide a {n}-byte {} type",
                 if k == b'f' {
                     "floating point"
                 } else {
@@ -109,9 +114,7 @@ pub fn formats(text: &str) -> Result<Vec<Format>, String> {
             i += 1
         }
         out.push(Format {
-            kind: if k == b'f'
-                && text.as_bytes().get(i.saturating_sub(1 + usize::from(z))) == Some(&b'B')
-            {
+            kind: if k == b'f' && b.get(i.saturating_sub(1 + usize::from(z))) == Some(&b'B') {
                 b'B'
             } else {
                 k
@@ -194,8 +197,13 @@ fn value(
         },
     }
 }
-pub fn row(cfg: &Config, bytes: &[u8], offset: u64, out: &mut String) {
-    let addr = address_label(offset, cfg);
+pub fn row(cfg: &Config, bytes: &[u8], offset: u64, out: &mut String) -> Result<(), String> {
+    append_address(offset, cfg, out)?;
+    let address_width = match cfg.radix {
+        b'n' if cfg.label.is_none() => 0,
+        b'x' => 6,
+        _ => 7,
+    };
     let total = cfg
         .formats
         .iter()
@@ -203,10 +211,8 @@ pub fn row(cfg: &Config, bytes: &[u8], offset: u64, out: &mut String) {
         .max()
         .unwrap_or(0);
     for (idx, f) in cfg.formats.iter().enumerate() {
-        if idx == 0 {
-            out.push_str(&addr)
-        } else {
-            out.extend(core::iter::repeat_n(' ', addr.len()))
+        if idx != 0 {
+            out.extend(core::iter::repeat_n(' ', address_width))
         }
         let fields = cfg.width / f.size;
         let padding = total - f.width() * fields;
@@ -228,24 +234,42 @@ pub fn row(cfg: &Config, bytes: &[u8], offset: u64, out: &mut String) {
         }
         out.push('\n');
     }
+    Ok(())
 }
 
-pub fn address_label(offset: u64, cfg: &Config) -> String {
-    let base = address(offset, cfg.radix);
+pub fn append_address(offset: u64, cfg: &Config, out: &mut String) -> Result<(), String> {
+    out.push_str(&address(offset, cfg.radix));
     if let Some((start, label)) = cfg.label {
-        let pseudo = address(
-            offset.wrapping_sub(start).wrapping_add(label),
-            if cfg.radix == b'n' { b'o' } else { cfg.radix },
-        );
-        if base.is_empty() {
-            format!("({pseudo})")
+        let pseudo = if cfg.radix == b'n' {
+            offset
         } else {
-            format!("{base} ({pseudo})")
-        }
-    } else {
-        base
+            out.push(' ');
+            let value = offset as i128 - start as i128 + label as i128;
+            if !(0..=i64::MAX as i128).contains(&value) {
+                return Err("pseudo address too large for input".into());
+            }
+            value as u64
+        };
+        out.push('(');
+        out.push_str(&address(
+            pseudo,
+            if cfg.radix == b'n' { b'o' } else { cfg.radix },
+        ));
+        out.push(')');
     }
+    Ok(())
 }
+
 pub fn output_bytes(s: &str) -> Vec<u8> {
     s.chars().map(|c| c as u8).collect()
+}
+
+pub fn validate_layout(cfg: &Config) -> Result<(), String> {
+    for f in &cfg.formats {
+        let fields = (cfg.width / f.size).saturating_sub(1) as u128;
+        if fields * fields > i64::MAX as u128 {
+            return Err(format!("{} is too large", cfg.width));
+        }
+    }
+    Ok(())
 }

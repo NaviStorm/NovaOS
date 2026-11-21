@@ -15,34 +15,32 @@ fn execute(launch: &Launch) -> rt::Result<()> {
         .iter()
         .map(|s| args::Arg(s.as_bytes().to_vec()))
         .collect();
-    let action = args::parse(raw, printable).map_err(|e| {
-        let _ = launch.write_stderr(format!("od: {e}\n").as_bytes());
-        1u64
-    })?;
+    let action = args::parse_with(raw, printable, launch.posix_options, args::quote_number)
+        .map_err(|e| {
+            let _ = launch.write_stderr(&args::diagnostic_bytes(&format!("od: {e}\n")));
+            if args::usage_hint(&e) {
+                let _ = launch.write_stderr(b"Try 'od --help' for more information.\n");
+            }
+            1u64
+        })?;
     let mut opt = match action {
         Action::Help(diagnostics) => {
             for message in diagnostics {
-                launch.write_stderr(format!("od: {message}\n").as_bytes())?;
+                launch.write_stderr(&args::diagnostic_bytes(&format!("od: {message}\n")))?;
             }
             return launch.write_stdout(docs::help(launch.french).as_bytes());
         }
         Action::Version(diagnostics) => {
             for message in diagnostics {
-                launch.write_stderr(format!("od: {message}\n").as_bytes())?;
+                launch.write_stderr(&args::diagnostic_bytes(&format!("od: {message}\n")))?;
             }
             return launch.write_stdout(docs::version(launch.french).as_bytes());
         }
         Action::Run(o) => o,
     };
-    for w in &opt.warnings {
-        launch.write_stderr(format!("od: {w}\n").as_bytes())?;
-    }
     let mut pending = Vec::new();
-    if opt.strings.is_none() {
-        pending
-            .try_reserve_exact(opt.c.width)
-            .map_err(|_| rt::NO_MEMORY)?;
-    }
+    let mut prepared = false;
+    let mut opened = false;
     let mut previous = Vec::new();
     let mut repeated = false;
     let mut pos = opt.skip;
@@ -50,8 +48,13 @@ fn execute(launch: &Launch) -> rt::Result<()> {
     let mut string = Vec::new();
     let mut start = pos;
     let mut failed = false;
-    for file in &opt.files {
+    let files = core::mem::take(&mut opt.files);
+    for file in &files {
         let result = launch.with_input(&file.0, |read| {
+            opened = true;
+            if opt.skip == 0 {
+                prepare(&opt, &mut prepared, &mut pending, &mut string, launch)?;
+            }
             let mut buffer = [0; 1024];
             loop {
                 let wanted = opt.skip.saturating_add(opt.limit).min(buffer.len() as u64) as usize;
@@ -69,6 +72,9 @@ fn execute(launch: &Launch) -> rt::Result<()> {
                 }
                 let ignored = opt.skip.min(n as u64) as usize;
                 opt.skip -= ignored as u64;
+                if opt.skip == 0 {
+                    prepare(&opt, &mut prepared, &mut pending, &mut string, launch)?;
+                }
                 for &b in &buffer[ignored..n] {
                     if opt.limit == 0 {
                         break;
@@ -82,13 +88,15 @@ fn execute(launch: &Launch) -> rt::Result<()> {
                             string.push(b)
                         } else {
                             if b == 0 && string.len() >= min {
-                                let addr = engine::address_label(
+                                let before = text.len();
+                                let result = engine::append_address(
                                     if string.is_empty() { pos } else { start },
                                     &opt.c,
+                                    &mut text,
                                 );
-                                text.push_str(&addr);
-                                if !addr.is_empty() {
-                                    text.push(' ')
+                                finish_render(result, &text, launch)?;
+                                if text.len() != before {
+                                    text.push(' ');
                                 }
                                 text.push_str(core::str::from_utf8(&string).unwrap());
                                 text.push('\n')
@@ -105,7 +113,8 @@ fn execute(launch: &Launch) -> rt::Result<()> {
                                 }
                                 repeated = true
                             } else {
-                                engine::row(&opt.c, &pending, pos, &mut text);
+                                let result = engine::row(&opt.c, &pending, pos, &mut text);
+                                finish_render(result, &text, launch)?;
                                 repeated = false
                             }
                             pos += pending.len() as u64;
@@ -120,14 +129,12 @@ fn execute(launch: &Launch) -> rt::Result<()> {
             }
             Ok(())
         });
+        if result == Err(u64::MAX) {
+            return Err(1);
+        }
         if let Err(e) = result {
             launch.write_stderr(
-                format!(
-                    "od: {}: {}\n",
-                    file.to_string_lossy(),
-                    nova_cli::console::reason(e)
-                )
-                .as_bytes(),
+                format!("od: {}: {}\n", file.to_string_lossy(), input_error(e)).as_bytes(),
             )?;
             failed = true;
         }
@@ -135,15 +142,19 @@ fn execute(launch: &Launch) -> rt::Result<()> {
             break;
         }
     }
+    if !opened && failed {
+        return Err(1);
+    }
     if opt.skip > 0 {
         launch.write_stderr(b"od: cannot skip past end of combined input\n")?;
         return Err(1);
     }
     if let Some(min) = opt.strings {
         if opt.limit == 0 && !string.is_empty() && string.len() >= min {
-            let addr = engine::address_label(start, &opt.c);
-            text.push_str(&addr);
-            if !addr.is_empty() {
+            let before = text.len();
+            let result = engine::append_address(start, &opt.c, &mut text);
+            finish_render(result, &text, launch)?;
+            if text.len() != before {
                 text.push(' ')
             }
             text.push_str(core::str::from_utf8(&string).unwrap());
@@ -151,11 +162,16 @@ fn execute(launch: &Launch) -> rt::Result<()> {
         }
     }
     if !pending.is_empty() {
-        engine::row(&opt.c, &pending, pos, &mut text);
+        let result = engine::row(&opt.c, &pending, pos, &mut text);
+        finish_render(result, &text, launch)?;
         pos += pending.len() as u64;
     }
-    if opt.strings.is_none() && (opt.c.radix != b'n' || opt.c.label.is_some()) {
-        text.push_str(&engine::address_label(pos, &opt.c));
+    if (!failed || pos > 0)
+        && opt.strings.is_none()
+        && (opt.c.radix != b'n' || opt.c.label.is_some())
+    {
+        let result = engine::append_address(pos, &opt.c, &mut text);
+        finish_render(result, &text, launch)?;
         text.push('\n')
     }
     launch.write_stdout(&engine::output_bytes(&text))?;
@@ -165,4 +181,56 @@ fn execute(launch: &Launch) -> rt::Result<()> {
 extern "C" fn run() -> ! {
     let result = Launch::current().and_then(|launch| execute(&launch));
     rt::exit(if result.is_ok() { 0 } else { 1 })
+}
+
+fn finish_render(result: Result<(), String>, text: &str, launch: &Launch) -> rt::Result<()> {
+    if let Err(error) = result {
+        launch.write_stdout(&engine::output_bytes(text))?;
+        launch.write_stderr(format!("od: {error}\n").as_bytes())?;
+        return Err(u64::MAX);
+    }
+    Ok(())
+}
+
+fn prepare(
+    opt: &args::Options,
+    prepared: &mut bool,
+    pending: &mut Vec<u8>,
+    string: &mut Vec<u8>,
+    launch: &Launch,
+) -> rt::Result<()> {
+    if *prepared {
+        return Ok(());
+    }
+    for warning in &opt.warnings {
+        launch.write_stderr(format!("od: {warning}\n").as_bytes())?;
+    }
+    let result = engine::validate_layout(&opt.c).and_then(|_| {
+        if let Some(minimum) = opt.strings {
+            string
+                .try_reserve_exact(minimum.checked_add(1).ok_or("memory exhausted")?)
+                .map_err(|_| "memory exhausted".into())
+        } else {
+            pending
+                .try_reserve_exact(opt.c.width)
+                .map_err(|_| "memory exhausted".into())
+        }
+    });
+    finish_render(result, "", launch)?;
+    *prepared = true;
+    Ok(())
+}
+
+fn input_error(error: u64) -> &'static str {
+    use nova_cli::protocol as fs;
+    match error {
+        rt::DENIED => "Permission denied",
+        rt::NO_MEMORY => "Cannot allocate memory",
+        rt::BAD_ARGUMENT => "Invalid argument",
+        fs::NOT_FOUND => "No such file or directory",
+        fs::IS_DIR => "Is a directory",
+        fs::NOT_DIR => "Not a directory",
+        fs::IO => "Input/output error",
+        _ => nova_cli::console::reason(error),
+    }
 }

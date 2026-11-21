@@ -17,6 +17,8 @@ build/od-cargo/release/od --endian=big -tfD -N64 fichier.bin
 build/od-cargo/release/od --help
 sh livraison-od-0240/tests-options-od.sh
 sh livraison-od-0240/benchmark-od.sh
+# Sous-ensemble des deux grandes charges stdin non seekable :
+sh livraison-od-0240/benchmark-od.sh pipes
 ```
 
 Le Mach-O ARM64 dépend de libSystem Darwin ; aucune installation ni modification
@@ -48,7 +50,7 @@ décrit les interfaces et licences. GNU n’est invoqué que par les bancs.
 Chaque passage différentiel conserve les sorties divergentes et le SHA du
 binaire dans un répertoire horodaté. Le banc ne normalise pas les sorties.
 L’aide et la version portent volontairement l’identité NovaOS et ne sont pas
-revendiquées identiques à GNU. Le manuel original est [man-od.md](man-od.md).
+revendiquées identiques à GNU. Les manuels originaux sont [français](man-od.md) et [anglais](man-od.en.md).
 
 Le transport natif limite les arguments UTF-8 à 32 et 2 560 octets encodés.
 Les trames stdin sont reçues par unités minimales de 128 octets ; une limite
@@ -60,3 +62,28 @@ Les archives portent explicitement l’état incomplet tant que tous les critèr
 fonctionnels, invités et de performance ne sont pas satisfaits. Leur manifeste
 est relu après décompression. Aucun push, aucune fusion main ni aucun tag n’est
 autorisé au titre d’une livraison terminée avant satisfaction de ces critères.
+
+## Rejouer le laboratoire et construire l’archive
+
+Après construction des deux ELF, `build-fixture-od.sh` construit l’outil de
+provisionnement fictif. `prepare-qemu.py CHEMIN_NEUF` signe les paquets OD,
+contrôle leur signature publique et prépare les quatre copies sous verrou.
+`qemu-od.py CHEMIN_FIXTURES CHEMIN_PREUVES_NEUF` lance les quatre profils,
+également sous verrou. Ces scripts utilisent l’autorité et les ISO de
+laboratoire déjà présentes localement ; leurs fichiers privés ne sont pas fournis.
+
+`python3 livraison-od-0240/artifacts.py archive` attend le même verrou,
+contrôle la correspondance des trois binaires avec les sources et les derniers
+essais macOS, puis crée et décompresse l’archive pour relire toutes les empreintes.
+Les images et le signataire privé restent exclus. La bibliothèque io-fault.c
+sert uniquement à injecter des défauts dans les processus du banc macOS via
+leur environnement ; elle n’est jamais liée aux exécutables livrés.
+
+Les pages roff originales `man-od.fr.1` et `man-od.en.1` sont aussi fournies,
+rendues et vérifiées avec mandoc. Consultation locale sans installation :
+`mandoc -Tutf8 livraison-od-0240/man-od.fr.1` (ou `.en.1`). Leur présence
+n’enregistre pas `man od` dans le catalogue NovaOS partagé.
+
+Le mode `artifacts.py archive-incomplete` permet de conserver une livraison
+explicitement incomplète avec ses échecs : les tests restent en échec et leur
+nombre figure dans verification.json. Il ne modifie aucune assertion des bancs.

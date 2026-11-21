@@ -23,13 +23,17 @@ D/e/F/H/X/I/L/O/B/h sont aussi reconnus. Les formats s’accumulent.
 saute des octets sur l’entrée concaténée. `-N` ou `--read-bytes` limite
 la conversion. `--endian=big|little` fixe l’ordre des octets numériques.
 `-w[N]` ou `--width[=N]` choisit le nombre d’octets par ligne ; une valeur
-absente signifie 32. Une largeur non multiple des unités est ajustée avec
+absente après -w signifie 32 ; sans option -w, la largeur vaut 16. Une largeur non multiple des unités est ajustée avec
 avertissement. `-v` ou `--output-duplicates` conserve les répétitions.
 
 `-S N` ou `--strings[=N]` recherche les suites imprimables terminées par NUL
 ou par la limite explicite de lecture. Sans valeur, la forme longue utilise 3.
 Le mode chaînes et les formats explicites sont incompatibles. Une chaîne
 candidate nécessite une mémoire proportionnelle à sa longueur.
+
+Les quantités acceptent le préfixe octal 0, le préfixe hexadécimal 0x et
+les multiplicateurs b=512, K=1024, KB=1000, KiB=1024, puis M/G/T/P/E/Z/Y/R/Q
+avec contrôle des débordements.
 
 Les offsets historiques sont octaux ; un point final choisit le décimal,
 et b multiplie par 512. `--traditional` autorise une étiquette de départ.

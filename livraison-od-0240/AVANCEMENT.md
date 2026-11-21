@@ -35,7 +35,7 @@ de la charge externe. Les résultats ci-dessus ne qualifient pas le code
 modifié. Corpus supplémentaires, dispersion/p95 et mesure soutenue restent
 nécessaires. Le seuil global n’est pas atteint.
 
-## Travaux non terminés
+## Travaux restants avant la requalification du 21 novembre
 
 - Matrice exhaustive source/manuel/tests, diagnostics et précédences complexes.
 - Étendre les E/S fautives et les très grands flux ; locales, fichiers refusés,
@@ -52,3 +52,70 @@ nécessaires. Le seuil global n’est pas atteint.
 La limite du transport natif relevée dans README.md demeure une réserve
 d’intégration. Elle ne bloque pas les développements macOS. Aucune modification
 partagée, aucun push et aucune qualification NovaOS revendiquée.
+
+## Requalification du 21 novembre — sources cbf4fdf
+
+Les 1 282 comparaisons exactes et 32 contrôles E/S/locales sont réussis.
+Les ELF ont été reconstruits à partir des mêmes empreintes de sources.
+Paquets OD nouvellement signés, signatures publiques vérifiées et quatre
+copies de fixtures provisionnées : build/od-qemu-fixtures-1795280250229456000.
+
+Sur les anciennes ISO, cinq commandes OD sur fichier ont réussi en EL0 avant
+le refus d’admission du premier pipe (statut 5, aucune exécution OD du pipe).
+Un premier essai avait aussi révélé l’absence de la commande de réauthentification.
+Ces échecs sont conservés. Le profil corrigé de bail déjà archivé est utilisé
+pour le rejeu ; ces résultats ne sont pas transférés à ce nouveau profil.
+
+| Octets / lignes | Traitement | Nova s | GNU s | Ratio | Verdict ≤ 1,10 |
+|---:|---|---:|---:|---:|---|
+| 128 / 9 | x1, mesure initiale avec time | 0,00508425 | 0,00461996 | 1,100497 | échec conservé |
+| 1 048 576 / 65 537 | x1 | 0,0460211 | 0,0851499 | 0,540472 | réussi |
+| 1 048 576 / 65 537 | fD | 0,0483934 | 0,138026 | 0,350611 | réussi |
+| 1 048 576 / 65 537 | o2, -v | 0,0327777 | 0,0504675 | 0,649482 | réussi |
+| 8 388 608 / 524 289 | fD aléatoire | 0,381250 | 1,110545 | 0,343300 | réussi |
+| 8 388 608 / 524 289 | x1 aléatoire | 0,327847 | 0,638521 | 0,513447 | réussi |
+| 128 / 9, par lancement | x1, blocs de 50 lancements directs | 0,00243443 | 0,00235998 | 1,031546 | réussi |
+
+La mesure précise du démarrage utilise cinq paires alternées de blocs de
+50 appels directs, après échauffement et vérification des sorties. Elle évite
+l’exécutable time intermédiaire et conserve chaque durée, CPU et RSS avec wait4.
+La médiane porte sur les moyennes par lancement des cinq blocs. Elle répond à
+la dispersion de la première mesure, sans supprimer son dépassement. Les
+mesures soutenues conservent cinq paires alternées et les journaux time -l.
+Preuves : build/od-benchmark-1795280283336382000 et
+build/od-benchmark-startup-1795280632038653000. Le ratio historique fD 1,188
+reste conservé ; le convertisseur autonome optimisé corrige ce dépassement.
+
+## Corrections supplémentaires en cours de validation
+
+Les campagnes 1 295 comparaisons / 65 observations ont conservé une divergence
+sur la largeur extrême et trois paniques sur l’option non ASCII `-é`.
+La largeur est désormais contrôlée avant allocation ; le découpage du parseur
+respecte les caractères et conserve les octets invalides sans remplacement.
+Les adresses historiques gèrent l’absence de base et le débordement signé,
+y compris la sortie partielle précédant l’erreur. Ces modifications nécessitent
+une nouvelle construction, puis de nouveaux paquets signés et essais invités.
+
+Le rejeu cbf4fdf sur les ISO de bail corrigé a déjà obtenu 8/8 sur AArch64/P9-512,
+8/8 sur AArch64/P9-4096 et 8/8 sur x86_64/P9-512, avec arrêt SMP normal.
+Ces observations ne sont pas attribuées aux sources modifiées après cbf4fdf.
+
+## État avant requalification finale
+
+1 621 comparaisons exactes réussissent. Les 113 contrôles E/S, locales et
+identité ont 112 réussites et une divergence conservée : erreur de lecture sur
+un répertoire suivie d’un fichier. Voir DIVERGENCE-LECTURE.md. Les assertions
+restent strictes et la suite retourne 1. Les écritures courtes et l’erreur de
+sortie injectées sont effectivement exercées sur Nova et GNU et concordent.
+
+Les quatre profils invités cbf4fdf ont chacun réussi 8/8 commandes avec arrêt
+SMP normal. La nouvelle matrice exécute chaque format et chaque alias ; elle
+reste à qualifier sur les nouveaux paquets. Les pages de manuel roff françaises
+et anglaises passent mandoc -Tlint et leur rendu a été vérifié.
+
+Une campagne sur fichiers a été différée pour CPU externe occupé. Sur le
+binaire 4437031a, les flux non seekable de 8 Mio ont donné 0,388010 / 1,109973 s
+pour fD (ratio 0,349567), et 0,336725 / 0,641301 s pour x1 (ratio 0,525066).
+Ces résultats ne sont pas attribués à la correction ultérieure d’indentation.
+Le rejeu complet inclut désormais caractères et chaînes, en plus des nombres,
+et conserve toutes les mesures défavorables précédentes.

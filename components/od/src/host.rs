@@ -1,5 +1,5 @@
 use crate::{args, docs, documentation, engine, platform};
-use engine::row;
+
 use std::{
     env,
     fs::File,
@@ -14,6 +14,7 @@ fn run() -> Result<(), String> {
             .collect(),
         platform::printable,
         env::var_os("POSIXLY_CORRECT").is_some(),
+        platform::quote_argument,
     )?;
     let args::Options {
         mut c,
@@ -30,7 +31,7 @@ fn run() -> Result<(), String> {
                 _ => unreachable!(),
             };
             for message in diagnostics {
-                eprintln!("od: {message}");
+                print_error(message);
             }
             let fr = matches!(
                 documentation::Language::from_tag(env::var("LANG").ok().as_deref()),
@@ -43,23 +44,17 @@ fn run() -> Result<(), String> {
             };
             io::stdout()
                 .write_all(text.as_bytes())
-                .map_err(|e| e.to_string())?;
+                .map_err(write_error)?;
             return Ok(());
         }
     };
     c.float = platform::float_value;
-    for w in warnings {
-        eprintln!("od: {w}");
-    }
+    let mut warnings = Some(warnings);
     let mut stringbuf = Vec::new();
     let mut stringstart = 0;
     let mut out = io::BufWriter::with_capacity(262144, io::stdout().lock());
     let mut pending = Vec::new();
-    if strings.is_none() {
-        pending
-            .try_reserve_exact(c.width)
-            .map_err(|_| "memory exhausted")?;
-    }
+    let mut prepared = false;
     let mut previous = Vec::new();
     let mut repeated = false;
     let mut pos = skip;
@@ -105,13 +100,17 @@ fn run() -> Result<(), String> {
                 Err(e) => {
                     let msg = e.to_string();
                     let reason = msg.split(" (os error ").next().unwrap_or(&msg);
-                    eprintln!("od: {}: {reason}", quoted_file(&file.0));
+                    file_error(&file.0, reason);
                     failed = true;
                     continue;
                 }
             }
         };
         opened = true;
+        if skip == 0 {
+            emit_warnings(&mut warnings);
+            prepare_buffers(&c, strings, &mut pending, &mut stringbuf, &mut prepared)?;
+        }
         let mut buf = [0u8; 65536];
         loop {
             let wanted = skip.saturating_add(limit).min(buf.len() as u64) as usize;
@@ -121,7 +120,7 @@ fn run() -> Result<(), String> {
                 Err(e) => {
                     let msg = e.to_string();
                     let reason = msg.split(" (os error ").next().unwrap_or(&msg);
-                    eprintln!("od: {}: {reason}", quoted_file(&file.0));
+                    file_error(&file.0, reason);
                     failed = true;
                     break;
                 }
@@ -131,6 +130,10 @@ fn run() -> Result<(), String> {
             }
             let start = (skip.min(count as u64)) as usize;
             skip -= start as u64;
+            if skip == 0 {
+                emit_warnings(&mut warnings);
+                prepare_buffers(&c, strings, &mut pending, &mut stringbuf, &mut prepared)?;
+            }
             for &b in &buf[start..count] {
                 if limit == 0 {
                     break;
@@ -144,17 +147,19 @@ fn run() -> Result<(), String> {
                         stringbuf.push(b)
                     } else {
                         if b == 0 && stringbuf.len() >= min {
-                            let addr = engine::address_label(
+                            let before = text.len();
+                            let result = engine::append_address(
                                 if stringbuf.is_empty() {
                                     pos
                                 } else {
                                     stringstart
                                 },
                                 &c,
+                                &mut text,
                             );
-                            text.push_str(&addr);
-                            if !addr.is_empty() {
-                                text.push(' ')
+                            finish_render(result, &text, &mut out)?;
+                            if text.len() != before {
+                                text.push(' ');
                             }
                             text.push_str(
                                 &stringbuf.iter().map(|&b| b as char).collect::<String>(),
@@ -175,7 +180,8 @@ fn run() -> Result<(), String> {
                         }
                         repeated = true
                     } else {
-                        row(&c, &pending, pos, &mut text);
+                        let result = engine::row(&c, &pending, pos, &mut text);
+                        finish_render(result, &text, &mut out)?;
                         repeated = false
                     }
                     pos += pending.len() as u64;
@@ -184,14 +190,14 @@ fn run() -> Result<(), String> {
                     pending.clear();
                     if text.len() > 65536 {
                         out.write_all(&engine::output_bytes(&text))
-                            .map_err(|e| e.to_string())?;
+                            .map_err(write_error)?;
                         text.clear()
                     }
                 }
             }
             if strings.is_some() && text.len() > 65536 {
                 out.write_all(&engine::output_bytes(&text))
-                    .map_err(|e| e.to_string())?;
+                    .map_err(write_error)?;
                 text.clear();
             }
             if limit == 0 {
@@ -210,9 +216,10 @@ fn run() -> Result<(), String> {
     }
     if let Some(min) = strings {
         if limit == 0 && !stringbuf.is_empty() && stringbuf.len() >= min {
-            let addr = engine::address_label(stringstart, &c);
-            text.push_str(&addr);
-            if !addr.is_empty() {
+            let before = text.len();
+            let result = engine::append_address(stringstart, &c, &mut text);
+            finish_render(result, &text, &mut out)?;
+            if text.len() != before {
                 text.push(' ')
             }
             text.extend(stringbuf.iter().map(|&b| b as char));
@@ -220,16 +227,18 @@ fn run() -> Result<(), String> {
         }
     }
     if !pending.is_empty() {
-        row(&c, &pending, pos, &mut text);
+        let result = engine::row(&c, &pending, pos, &mut text);
+        finish_render(result, &text, &mut out)?;
         pos += pending.len() as u64
     }
     if (!failed || pos > 0) && strings.is_none() && (c.radix != b'n' || c.label.is_some()) {
-        text.push_str(&engine::address_label(pos, &c));
+        let result = engine::append_address(pos, &c, &mut text);
+        finish_render(result, &text, &mut out)?;
         text.push('\n')
     }
     out.write_all(&engine::output_bytes(&text))
         .and_then(|_| out.flush())
-        .map_err(|e| e.to_string())?;
+        .map_err(write_error)?;
     if failed { Err(String::new()) } else { Ok(()) }
 }
 pub fn main() {
@@ -243,14 +252,9 @@ pub fn main() {
     }
     if let Err(e) = run() {
         if !e.is_empty() {
-            eprintln!("od: {e}");
+            print_error(&e);
         }
-        if e.starts_with("option ")
-            || e.starts_with("unrecognized option")
-            || e.starts_with("invalid option")
-            || e.starts_with("extra operand")
-            || e.contains("for '--endian'")
-        {
+        if args::usage_hint(&e) {
             eprintln!("Try 'od --help' for more information.");
         }
         std::process::exit(1)
@@ -264,19 +268,142 @@ impl Read for StandardInput {
     }
 }
 
-fn quoted_file(bytes: &[u8]) -> String {
-    let s = String::from_utf8_lossy(bytes);
-    if !s.is_empty()
-        && s.bytes()
-            .all(|b| b.is_ascii_alphanumeric() || b"_+-.,/@%".contains(&b))
+fn file_error(bytes: &[u8], reason: &str) {
+    let mut error = io::stderr().lock();
+    let _ = error
+        .write_all(b"od: ")
+        .and_then(|_| error.write_all(&quoted_file(bytes)))
+        .and_then(|_| error.write_all(format!(": {reason}\n").as_bytes()));
+}
+fn quoted_file(bytes: &[u8]) -> Vec<u8> {
+    let mut units: Vec<(&[u8], bool)> = Vec::new();
+    let mut index = 0;
+    while index < bytes.len() {
+        let tail = &bytes[index..];
+        let (length, printable) = if platform::utf8_locale() && tail[0] >= 128 {
+            let valid = match std::str::from_utf8(tail) {
+                Ok(s) => s,
+                Err(e) => std::str::from_utf8(&tail[..e.valid_up_to()]).unwrap(),
+            };
+            valid.chars().next().map_or((1, false), |c| {
+                (c.len_utf8(), platform::printable_character(c))
+            })
+        } else {
+            (1, platform::printable(tail[0]))
+        };
+        units.push((&bytes[index..index + length], printable));
+        index += length;
+    }
+    let all_printable = units.iter().all(|(_, p)| *p);
+    if !bytes.is_empty()
+        && units.iter().all(|(b, p)| {
+            *p && (b[0] >= 128 || b[0].is_ascii_alphanumeric() || b"_+-.,/@%".contains(&b[0]))
+        })
     {
-        return s.into_owned();
+        return bytes.to_vec();
     }
-    if !s.contains('\'') {
-        return format!("'{s}'");
+    if all_printable && bytes.contains(&b'\'') && !bytes.iter().any(|b| b"$`\"\\".contains(b)) {
+        let mut out = vec![b'"'];
+        out.extend_from_slice(bytes);
+        out.push(b'"');
+        return out;
     }
-    if !s.contains(['$', '`', '"', '\\']) {
-        return format!("\"{s}\"");
+    let mut out = vec![b'\''];
+    let mut escaped = false;
+    for (unit, printable) in units {
+        if printable {
+            if escaped {
+                out.extend_from_slice(b"''");
+                escaped = false;
+            }
+            for &b in unit {
+                if b == b'\'' {
+                    out.extend_from_slice(b"'\\''");
+                } else {
+                    out.push(b);
+                }
+            }
+        } else {
+            if !escaped {
+                out.extend_from_slice(b"'$'");
+                escaped = true;
+            }
+            for &b in unit {
+                let named = match b {
+                    7 => Some(b'a'),
+                    8 => Some(b'b'),
+                    9 => Some(b't'),
+                    10 => Some(b'n'),
+                    11 => Some(b'v'),
+                    12 => Some(b'f'),
+                    13 => Some(b'r'),
+                    _ => None,
+                };
+                if let Some(n) = named {
+                    out.extend_from_slice(&[b'\\', n]);
+                } else {
+                    out.extend_from_slice(format!("\\{b:03o}").as_bytes());
+                }
+            }
+        }
     }
-    format!("'{}'", s.replace('\'', "'\\''"))
+    out.push(b'\'');
+    out
+}
+
+fn emit_warnings(warnings: &mut Option<Vec<String>>) {
+    if let Some(messages) = warnings.take() {
+        for message in messages {
+            eprintln!("od: {message}");
+        }
+    }
+}
+
+fn print_error(error: &str) {
+    let _ = io::stderr().write_all(&args::diagnostic_bytes(&format!("od: {error}\n")));
+}
+
+fn prepare_buffers(
+    cfg: &engine::Config,
+    strings: Option<usize>,
+    pending: &mut Vec<u8>,
+    stringbuf: &mut Vec<u8>,
+    prepared: &mut bool,
+) -> Result<(), String> {
+    if !*prepared {
+        engine::validate_layout(cfg)?;
+        if let Some(minimum) = strings {
+            stringbuf
+                .try_reserve_exact(minimum.checked_add(1).ok_or("memory exhausted")?)
+                .map_err(|_| "memory exhausted")?;
+        } else {
+            pending
+                .try_reserve_exact(cfg.width)
+                .map_err(|_| "memory exhausted")?;
+        }
+        *prepared = true;
+    }
+    Ok(())
+}
+
+fn finish_render(
+    result: Result<(), String>,
+    text: &str,
+    out: &mut impl Write,
+) -> Result<(), String> {
+    if let Err(error) = result {
+        out.write_all(&engine::output_bytes(text))
+            .and_then(|_| out.flush())
+            .map_err(write_error)?;
+        return Err(error);
+    }
+    Ok(())
+}
+
+fn write_error(error: io::Error) -> String {
+    let message = error.to_string();
+    format!(
+        "write error: {}",
+        message.split(" (os error ").next().unwrap_or(&message)
+    )
 }
