@@ -1,0 +1,92 @@
+[
+  {
+    "format": "f",
+    "status": 0,
+    "stdout": "                        0                        0\n*\n",
+    "stderr": ""
+  },
+  {
+    "format": "f2",
+    "status": 0,
+    "stdout": "               0               0               0               0               0               0               0               0\n*\n",
+    "stderr": ""
+  },
+  {
+    "format": "f4",
+    "status": 0,
+    "stdout": "               0               0               0               0\n*\n",
+    "stderr": ""
+  },
+  {
+    "format": "f8",
+    "status": 0,
+    "stdout": "                        0                        0\n*\n",
+    "stderr": ""
+  },
+  {
+    "format": "f16",
+    "status": 1,
+    "stdout": "",
+    "stderr": "god: invalid type string 'f16';\nthis system doesn't provide a 16-byte floating point type\n"
+  },
+  {
+    "format": "fH",
+    "status": 0,
+    "stdout": "               0               0               0               0               0               0               0               0\n*\n",
+    "stderr": ""
+  },
+  {
+    "format": "fB",
+    "status": 0,
+    "stdout": "               0               0               0               0               0               0               0               0\n*\n",
+    "stderr": ""
+  },
+  {
+    "format": "fF",
+    "status": 0,
+    "stdout": "               0               0               0               0\n*\n",
+    "stderr": ""
+  },
+  {
+    "format": "fD",
+    "status": 0,
+    "stdout": "                        0                        0\n*\n",
+    "stderr": ""
+  },
+  {
+    "format": "fL",
+    "status": 0,
+    "stdout": "                        0                        0\n*\n",
+    "stderr": ""
+  },
+  {
+    "format": "d1",
+    "status": 0,
+    "stdout": "    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0    0\n*\n",
+    "stderr": ""
+  },
+  {
+    "format": "d2",
+    "status": 0,
+    "stdout": "      0      0      0      0      0      0      0      0\n*\n",
+    "stderr": ""
+  },
+  {
+    "format": "d4",
+    "status": 0,
+    "stdout": "           0           0           0           0\n*\n",
+    "stderr": ""
+  },
+  {
+    "format": "d8",
+    "status": 0,
+    "stdout": "                    0                    0\n*\n",
+    "stderr": ""
+  },
+  {
+    "format": "d16",
+    "status": 1,
+    "stdout": "",
+    "stderr": "god: invalid type string 'd16';\nthis system doesn't provide a 16-byte integral type\n"
+  }
+]
