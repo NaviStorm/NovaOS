@@ -2,6 +2,8 @@
 
 ## Noyau, ABI et services
 
+Appliquer le [contrat permanent d’extensibilité](docs/principes-extensibilite.md) aux nouvelles représentations, allocations et interfaces. Qualifier séparément capacité matérielle, format, code, quota et capacité mesurée.
+
 - Conserver le micro-noyau Rust `no_std`, la HAL propre à chaque architecture et l’isolation des processus en Ring 3 sur x86_64 et en EL0 sur AArch64. L’ABI est native. Les options inspirées de GNU appartiennent aux programmes utilisateur et n’imposent aucune sémantique POSIX au noyau. [Architecture](README.md) · [ABI native](docs/abi.md) · [Contrat CLI](docs/cli-v0.14.0.md)
 - Préserver les sélecteurs, les conventions de retour, les trames IPC et les droits des clients existants. Vérifier la capacité dans la table locale, les droits effectivement délégués et toute la plage mémoire avant la copie. Maintenir les bornes des files et l’effet de la révocation sur les descendants. [Définitions partagées](abi/native.rs) · [ABI IPC](docs/ipc-abi.md) · [Invariants de sécurité](docs/ipc-security.md)
 - Garder le chemin de stockage en espace utilisateur du client au service NovaFS, puis au service bloc et au pilote VirtIO. Le noyau valide et publie les descripteurs DMA. Le service de fichiers utilise le cœur de `novaFS/` et ses droits propres. Le shell `nsh` délègue aux commandes isolées les objets et opérations sélectionnés. [Stockage bloc](docs/stockage-bloc-v0.10.0.md) · [Intégration du moteur](docs/novafs-integration-v0.11.0.md) · [Espace de noms](docs/namespace-v0.12.0.md)

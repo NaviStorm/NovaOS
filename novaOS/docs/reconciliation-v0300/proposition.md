@@ -4,6 +4,12 @@ Pour chaque architecture, distribuer une image générique sous autorité NovaOS
 
 **Décision MOA du 15 novembre 2026.** NovaOS v0.30.0 sera la première stable serveur généraliste complète et utilisable en mode texte. Les usages engagés comprennent l’hébergement d’une application serveur native, son administration depuis une autre machine et le rétablissement du service et des droits après incident. Le verdict sera établi sur QEMU x86_64 et QEMU AArch64. Sur chacune de ces architectures, la MOA exige aussi de compiler, lier et exécuter depuis `nsh` un programme dans chacun des trois langages Rust, C et C++. [Registre des décisions](decisions.md) · [Parcours d’acceptation](acceptation-serveur.md)
 
+## Décision CPU pré-stable du 28 novembre 2026
+
+La MOA rend obligatoires la gestion générique des CPU modernes et hétérogènes sur x86_64 et AArch64, les trois politiques de placement et la qualification d’au moins 1 024 CPU logiques. La recette distingue chaque architecture, plateforme, mécanisme et niveau de preuve. Une configuration à quatre cœurs physiques ou seize vCPU couvre uniquement son profil. [Architecture CPU, jalons et recette](cpu-prestable.md)
+
+Les jalons CPU et d’extensibilité s’ajoutent aux dépendances pré-stables. Leur affectation détaillée à une sous-version reste à arbitrer dans le calendrier réseau déjà validé le 27 novembre. [Décision réseau v0.26.0–v0.29.x](https://github.com/NaviStorm/NovaOS/blob/39b4fd1a99b8591b317ac09a5633cd63ba524c6b/novaOS/docs/reconciliation-v0300/proposition.md)
+
 ## Travaux conservés et déplacés
 
 | Décision de périmètre | Conséquence pour la planification |

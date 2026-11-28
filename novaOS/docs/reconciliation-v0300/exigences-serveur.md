@@ -6,6 +6,10 @@ Le serveur doit afficher le mode Secure Boot et l’assurance correspondante. En
 
 Les 181 exigences du premier audit restent identifiables dans les [domaines système](socle.md), les [domaines données](donnees.md) et les [domaines applicatifs](applications.md). Les priorités conditionnelles formulées alors doivent se lire à la lumière de la décision serveur. La présente matrice précise les contrats manquants pour ce produit. **Partiel** désigne une fonction disponible sur un profil plus étroit. **À réaliser** désigne un chemin serveur absent des livraisons examinées. Un résultat d’essai pour la stable exigera un binaire candidat et son profil.
 
+## Décision CPU pré-stable du 28 novembre 2026
+
+La MOA rend obligatoires la gestion générique des CPU modernes et hétérogènes sur x86_64 et AArch64, les trois politiques de placement et la qualification d’au moins 1 024 CPU logiques. La recette distingue chaque architecture, plateforme, mécanisme et niveau de preuve. Une configuration à quatre cœurs physiques ou seize vCPU couvre uniquement son profil. [Architecture CPU, jalons et recette](cpu-prestable.md)
+
 ## Fonctions obligatoires et dépendances
 
 | Exigence MOA et lignes d’origine | État de départ | Travail restant et résultat observable |

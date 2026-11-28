@@ -23,7 +23,7 @@ PROFILS = {
     "8-smt": (8, "8,sockets=1,cores=4,threads=2", "max,vendor=GenuineIntel,-x2apic", 512),
     "16": (16, "16,sockets=1,cores=8,threads=2", "max,vendor=GenuineIntel,-x2apic", 1024),
 }
-ETAPES = {5: "Attente ordonnanceurs", 8: "Preemption utilisateur", 9: "Calcul distribue", 12: "Rendez-vous", 15: "Termine"}
+ETAPES = {3: "Calibrage APIC", 5: "Attente ordonnanceurs", 8: "Preemption utilisateur", 9: "Calcul distribue", 12: "Rendez-vous", 15: "Termine"}
 
 def attendre(motif, secondes=120):
     limite = time.monotonic() + secondes
@@ -82,14 +82,21 @@ def processeurs_madt(q):
     return cpus
 
 
-def valider(out, build, image, fw, var, profil, panne, tcg, progression=False):
+def valider(out, build, image, fw, var, profil, panne, tcg, progression=False, calibrage=False):
+    injection = panne
+    refus_cal = calibrage and 5 <= injection <= 11
+    if calibrage and injection in (12, 13):  # Repli RTC ou IRQ0 PIC masquée depuis le démarrage.
+        panne = 0
+    if calibrage and progression:
+        raise ValueError("La capture intermédiaire 6B utilise la géométrie historique")
     n, topo, model, ram = PROFILS[profil]
     opts = dict(cpu_model=model, tcg_threads=tcg)
     elf = build / "stage/NOVAOS.ELF"
     syms = b["symboles"](elf, ("NOVA6B_PROGRES", "NOVA6A_JOURNAL", "novaos::boot::MP") +
-                         (("NOVA6B_PANNE", "NOVA6B_ORDO_FIGE") if panne else ()) +
+                         (("NOVA6B_PANNE", "NOVA6B_ORDO_FIGE") if injection else ()) +
+                         (("NOVA6B1_CAL", "NOVA6B1_IRQ") if calibrage else ()) +
                          (("novaos::smp::launch",) if progression else ()))
-    if not panne:
+    if not injection:
         noms = subprocess.check_output(["llvm-nm", "--defined-only", elf])
         if any(nom in noms for nom in (b"NOVA6B_PANNE", b"NOVA6B_ORDO_FIGE")):
             raise ValueError("Crochet de panne dans le candidat")
@@ -124,9 +131,9 @@ def valider(out, build, image, fw, var, profil, panne, tcg, progression=False):
                 raise ValueError("Nombre de CPU remis par Limine")
             entries = struct.unpack(f"<{n}Q", b["gmem"](d, infos, n * 8))
             limine = [struct.unpack("<II", b["gmem"](d, x, 8)) for x in entries]
-            if panne:
+            if injection:
                 addr = syms["NOVA6B_PANNE"]
-                if b["gmem"](d, addr, 1) != bytes(1) or d.command(f"M{addr:x},1:{panne:02x}") != "OK" or b["gmem"](d, addr, 1) != bytes([panne]):
+                if b["gmem"](d, addr, 1) != bytes(1) or d.command(f"M{addr:x},1:{injection:02x}") != "OK" or b["gmem"](d, addr, 1) != bytes([injection]):
                     raise ValueError("Sélecteur du seul ELF de pannes")
             b["atteindre"](d, syms["novaos::sched::start"])
             pages = b["controle_pages"](q, syms, ram, mem)
@@ -173,13 +180,15 @@ def valider(out, build, image, fw, var, profil, panne, tcg, progression=False):
             journal = int.from_bytes(b["gmem"](d, syms["NOVA6A_JOURNAL"], 8), "little")
             mask = (1 << n) - 1
             goal = mask >> 1 if panne == 1 else mask
-            attendu = {0: 15, 1: 5, 2: 12, 3: 9, 4: 8}[panne]
+            if refus_cal:
+                goal = 1
+            attendu = 3 if refus_cal else {0: 15, 1: 5, 2: 12, 3: 9, 4: 8}[panne]
             if (len(cpus), phase, partis, sched, journal) != (n, attendu, goal, goal, 0x50017 if panne else 31):
                 raise ValueError(f"Etat {phase=} {partis=:x} {sched=:x} {journal=:x}")
             if int(temoignage[1], 16) != journal or int(temoignage[2]) != (5 if panne else 0):
                 raise ValueError("Journal série discordant")
             rendezvous_attendu = {0: (mask, mask), 1: (0, 0), 2: (mask >> 1, 0), 3: (0, 0), 4: (0, 0)}
-            if (arrives, finis) != rendezvous_attendu[panne]:
+            if (arrives, finis) != ((0, 0) if refus_cal else rendezvous_attendu[panne]):
                 raise ValueError("Masques de rendez-vous")
             ids = [c["apic"] for c in cpus]
             if sorted(ids) != sorted(x[1] for x in limine) or bsp not in ids:
@@ -192,7 +201,7 @@ def valider(out, build, image, fw, var, profil, panne, tcg, progression=False):
             serie = Path("serie.log").read_text(errors="replace")
             if panne == 4 and "processus utilisateur sans progression" not in serie:
                 raise ValueError("Panne d’ordonnancement masquée par un autre refus")
-            if n > 1 and ("SMP LAPIC " + ("x2APIC" if flags & 1 else "xAPIC")) not in serie:
+            if n > 1 and injection != 11 and ("SMP LAPIC " + ("x2APIC" if flags & 1 else "xAPIC")) not in serie:
                 raise ValueError("Mode APIC")
             if profil == "4-smt" and not flags & 1:
                 raise ValueError("x2APIC demandé mais absent")
@@ -209,12 +218,12 @@ def valider(out, build, image, fw, var, profil, panne, tcg, progression=False):
             if profil == "6-discontinus" and set(ids) == set(range(n)):
                 raise ValueError("Topologie contiguë")
             for cpu in cpus:
-                if panne == 1 and cpu["index"] == n - 1:
+                if panne == 1 and cpu["index"] == n - 1 or refus_cal and cpu["apic"] != bsp:
                     continue
                 regs = cpu["registres"]
                 if "HLT=1" not in regs or int(re.search(r"RFL=([a-f0-9]+)", regs)[1], 16) & 0x200:
                     raise ValueError("Arrêt local")
-            active = cpus[:-1] if panne == 1 else cpus
+            active = [c for c in cpus if c["apic"] == bsp] if refus_cal else (cpus[:-1] if panne == 1 else cpus)
             piles = [int(re.search(r"RSP=([a-f0-9]+)", c["registres"])[1], 16) for c in active]
             if len(set(piles)) != len(active):
                 raise ValueError("Piles CPU non distinctes")
@@ -222,9 +231,14 @@ def valider(out, build, image, fw, var, profil, panne, tcg, progression=False):
             lignes += [f"CPU {n:02} partis {partis.bit_count():02} sched {sched.bit_count():02}", f"RDV {arrives:04x} finis {finis:04x}", "Etape " + ETAPES[phase]]
             for i in range(0, n, 2):
                 lignes.append(f"APIC {i:02}: "+" ".join(f"{x:08x}" for x in ids[i:i + 2]))
+            details_cal = {}
+            if calibrage:
+                from observateur_apic import observer
+                details_cal, panneau = observer(q, d, b["gmem"], syms, injection, flags)
+                lignes += [""] * (17 - len(lignes)) + panneau
             q.call("screendump", filename="terminal.ppm")
             pixels = Path("terminal.ppm").read_bytes()
-            surface = verifier(pixels, lignes, hauteur=232)
+            surface = verifier(pixels, lignes, hauteur=366 if calibrage else 232)
             Path("terminal.png").write_bytes(png(pixels))
             q.call("cont")
             time.sleep(0.25)
@@ -240,7 +254,7 @@ def valider(out, build, image, fw, var, profil, panne, tcg, progression=False):
             for event in b["TRACE"]:
                 q.call("trace-event-set-state", name=event, enable=False)
             rapport = dict(
-                profil=profil, panne=panne, topologie=topo, cpu_model=model, tcg=tcg,
+                profil=profil, panne=injection, **details_cal, topologie=topo, cpu_model=model, tcg=tcg,
                 ram_mio=ram, firmware=b["digest"](fw), variables=b["digest"](var),
                 image=b["digest"](image), entree=entree, sata_efi=sata, sata_fin=fin,
                 canari=canari, pci=pci_efi, madt=madt, limine=limine, limine_flags=flags,
@@ -263,9 +277,10 @@ def main():
     p.add_argument("sortie", type=Path)
     p.add_argument("profil", choices=PROFILS)
     p.add_argument("--sha256", required=True)
-    p.add_argument("--panne", type=int, choices=(0, 1, 2, 3, 4), default=0)
+    p.add_argument("--panne", type=int, choices=range(14), default=0)
     p.add_argument("--firmware", required=True, type=Path)
     p.add_argument("--variables", required=True, type=Path)
+    p.add_argument("--calibrage", action="store_true", help="Contrôler le panneau APIC du profil 6B.1")
     p.add_argument("--progression", action="store_true", help="Observer aussi le panneau avant lancement des AP")
     p.add_argument("--tcg", choices=("multi", "single"), default="multi")
     a = p.parse_args()
@@ -274,12 +289,14 @@ def main():
     image = build / "novaos-live.img"
     if image.stat().st_size != 4005560320 or b["digest"](image) != a.sha256:
         raise ValueError("Image non identifiée")
+    if a.panne > 4 and not a.calibrage:
+        raise ValueError("Ces pannes exigent le noyau de qualification 6B.1")
     if a.panne and a.profil != "2":
         raise ValueError("Panne prévue à deux CPU")
     out.mkdir(parents=True, exist_ok=False)
     with b["qualification"](b["NOVA"].parents[1], {}):
         valider(out, build, image, a.firmware.resolve(), a.variables.resolve(),
-                a.profil, a.panne, a.tcg, a.progression)
+                a.profil, a.panne, a.tcg, a.progression, a.calibrage)
 
 if __name__ == "__main__":
     main()

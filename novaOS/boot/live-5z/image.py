@@ -48,6 +48,8 @@ def preparer(out, noyau, outil, chargeur, video=False):
         symbols = subprocess.check_output(["llvm-nm", "--defined-only", noyau], text=True)
         if " NOVA6B_PROGRES" in symbols:
             temoins |= {"NOVA6B_PROGRES"}
+        if " NOVA6B1_CAL" in symbols:
+            temoins |= {"NOVA6B1_CAL", "NOVA6B1_IRQ"}
         if " NOVA6B_PANNE" in symbols:
             temoins |= {"NOVA6B_PANNE", "NOVA6B_ORDO_FIGE"}
     out.mkdir(parents=True, exist_ok=False)

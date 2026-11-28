@@ -16,6 +16,10 @@ La MOA a fixé **NovaOS v0.30.0 comme première version stable serveur général
 
 ## Philosophie et architecture
 
+NovaOS cible exclusivement les architectures 64 bits x86_64 et AArch64. Sur PC x86_64, le démarrage requiert UEFI. BIOS Legacy et processeurs x86 32 bits sont hors support. La compatibilité dépend des capacités effectivement disponibles, quelle que soit l’année de fabrication. [Politique de plateforme](novaOS/docs/principes-extensibilite.md#plateformes-et-standards-matériels)
+
+NovaOS doit utiliser les ressources découvertes avec un coût proportionné, de la petite machine aux grands systèmes, au moyen d’une image générique par architecture. Cette exigence permanente couvre aussi les services, la distribution et NovaFS. [Principes d’extensibilité et critères de revue](novaOS/docs/principes-extensibilite.md)
+
 Le micro-noyau fournit les espaces mémoire, la préemption et les communications entre processus (IPC). Une capacité désigne un point de communication et les opérations que son détenteur peut y effectuer. Ainsi, une application peut interroger le service NovaFS sans obtenir le droit de programmer le disque. Le pilote en espace utilisateur prépare les requêtes. Un composant de confiance dans le noyau contrôle les descripteurs DMA avant leur publication.
 
 Le noyau commun confie à une couche matérielle propre à chaque architecture les transitions de privilège, les interruptions et la pagination. Les essais sur les deux architectures éprouvent le même contrat utilisateur. Les mesures de latence et de mémoire accompagnent les tests de panne pour guider les choix de performance et de fiabilité.
@@ -100,11 +104,19 @@ Les images de développement se construisent aujourd’hui depuis le workspace N
 
 ## Feuille de route
 
+La feuille de route privilégie les standards matériels modernes. Elle prévoit la conservation d’un mécanisme ancien uniquement si un matériel moderne admissible en a encore besoin. La prise en charge des périphériques obsolètes reste facultative. [Critères de plateforme](novaOS/docs/reconciliation-v0300/contrat-plateforme.md)
+
+Chaque jalon audite les bornes du composant concerné, les petits profils et son comportement au dépassement. La revue couvre également la RAM et les largeurs d’adresse futures, les bus, périphériques, volumes, fichiers, connexions et capacités NovaFS. [Programme d’audit progressif](novaOS/docs/principes-extensibilite.md#programme-daudit-progressif)
+
+**Décision MOA du 28 novembre 2026.** Avant la première stable v0.30.0, NovaOS devra qualifier au moins 1 024 CPU logiques et exploiter les classes de cœurs x86_64 et AArch64 sur une image générique par architecture. Les politiques performance, équilibre et économie devront respecter l’affinité et les capacités de chaque tâche. Les seuils de 128 et 256 CPU deviennent des jalons intermédiaires. Les extensions à 2 048, 4 096 et 8 192 CPU ou davantage sont prévues. [Architecture CPU et preuves requises](novaOS/docs/reconciliation-v0300/cpu-prestable.md)
+
 NovaOS vise une image générique par architecture et une autorité de signature indépendante. Le propriétaire choisit le mode Secure Boot. Les contrôles des paquets restent obligatoires dans les deux modes. Le diagnostic STANDARD peut inventorier un PC avec une protection DMA antérieure indéterminée. Le profil RENFORCÉ exige la preuve de cette protection dès avant chargement. A8 est clôturé pour l’essai MSI du 28 novembre 2026. L’attribution VT-d y est restée ambiguë. L’isolation DMA et l’absence d’E/S internes sur cette machine ne sont pas démontrées. [Relevé physique 5Y](novaOS/docs/diagnostic-uefi-5y.md) · [Décision 5H](novaOS/docs/reconciliation-v0300/decisions.md#decision-5h) · [Profils et qualification 5W](novaOS/docs/diagnostic-uefi-5w.md)
 
 Sous QEMU Q35 x86_64, le Live USB générique 5Z démarre le noyau, initialise sa mémoire et exécute son ordonnanceur avec 1, 2 ou 4 vCPU. L’autorisation d’un essai physique du noyau reste fermée. [Qualification 5Z et image](novaOS/docs/diagnostic-uefi-5z.md)
 
 Le 28 novembre 2026, la MOA a démarré le même noyau générique 6A sur le MSI GE62 6QC et sur un Dynabook de modèle non précisé. Le MSI a atteint le verdict OK à quatre CPU. Sur le Dynabook, le dernier jalon visible était « Ordonnanceur actif ». La MOA a confirmé le retour à Windows sur les deux machines après extinction manuelle. A8 reste fermé pour tout nouvel essai. [Registre physique](novaOS/docs/validation/qualifications-demarrage.md) · [Qualification du candidat 6B](novaOS/docs/live-noyau-6b.md)
+
+Sur le même Dynabook, le noyau 6B a ensuite affiché R05 au calibrage APIC, avec huit CPU découverts et seul le BSP entré dans l’ordonnanceur. Le SHA-256 source a été vérifié, la relecture intégrale de la clé reste à confirmer. [Relevé physique](novaOS/docs/validation/qualifications-demarrage.md)
 
 Le serveur devra prendre en charge les usages déclarés de bout en bout sur **QEMU x86_64**, référence principale, et **QEMU AArch64**, seconde référence obligatoire. Les critères couvrent l’installation autonome, les comptes et ACL, les données surprotégées, les threads utilisateur, la CLI/TUI, le réseau double pile et son pare-feu, les services, le serveur SSH, le client SSH, les transferts SFTP et la reprise après incident. L’équivalence avec un serveur Linux s’évalue sur ces usages. Le Tecra A50-J reste une cible physique expérimentale. [Décisions MOA](novaOS/docs/reconciliation-v0300/decisions.md) · [Parcours serveur bloquants](novaOS/docs/reconciliation-v0300/acceptation-serveur.md)
 

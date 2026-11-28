@@ -1,5 +1,13 @@
 # Registre des décisions d’architecture
 
+## Décision permanente sur l’extensibilité
+
+La MOA impose l’absence de limites arbitraires pour toutes les ressources matérielles et logicielles, y compris NovaFS. Elle demande un audit progressif, des quotas explicites, des structures extensibles et une qualification du coût des petites machines. [Principes et critères de revue](../principes-extensibilite.md)
+
+## Décision CPU pré-stable du 28 novembre 2026
+
+La MOA rend obligatoires la gestion générique des CPU modernes et hétérogènes sur x86_64 et AArch64, les trois politiques de placement et la qualification d’au moins 1 024 CPU logiques. La recette distingue chaque architecture, plateforme, mécanisme et niveau de preuve. Une configuration à quatre cœurs physiques ou seize vCPU couvre uniquement son profil. [Architecture CPU, jalons et recette](cpu-prestable.md)
+
 ## Décisions en vigueur pour le serveur
 
 **Premier mandat serveur du 15 novembre 2026.** Le mandat « Validation MOA de la stable serveur v0.30.0 et préparation de v0.20.0 » a pour SHA-256 `b19f19a1154519412df599e3b8b787524e44611d1477185a04e0e68df3b78a48`. Il a fixé les conditions de la stable et autorisé la publication documentaire sur la branche de réconciliation. ARC-014 à ARC-019 en conservent l’état au moment de cette décision.

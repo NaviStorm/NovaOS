@@ -2,6 +2,8 @@
 
 Utiliser des fichiers ordinaires dans des répertoires de sortie libres. L’image du candidat a une capacité fixe de 4 005 560 320 octets. Tous les démarrages Live prennent le verrou commun des worktrees, démarrent Q35 avec TCG et ouvrent l’image USB en lecture seule. La VM possède un SATA jetable de 4 Mio et un e1000e relié à un réseau émulé isolé. Ce protocole n’utilise aucun support physique. [Rapport et procédure A8](../../docs/live-noyau-6b.md)
 
+Le nouveau profil et ses preuves distinctes sont décrits dans [Reproduire la phase 6B.1](phase-6b1.md).
+
 ## Relire les preuves publiées
 
 Depuis la racine du worktree, avec Python 3.11 ou ultérieur et une réserve de 30 Gio, vérifier les empreintes avant extraction. Le répertoire doit être neuf. La commande de décompression de l’image demande environ 3,73 Gio sur un système qui alloue tous les blocs.
