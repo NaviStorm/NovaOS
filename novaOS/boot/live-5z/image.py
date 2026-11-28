@@ -44,6 +44,12 @@ def segments(elf):
 def preparer(out, noyau, outil, chargeur, video=False):
     temoins = TEMOINS | ({"NOVA6A_JOURNAL", "NOVA6A_EVENEMENTS", "novaos::boot::MP", "novaos::boot::CMDLINE", "novaos::boot::FRAMEBUFFER", "novaos::boot::IMAGE",
                          "novaos::smp::launch", "novaos::smp::shutdown"} if video else set())
+    if video:
+        symbols = subprocess.check_output(["llvm-nm", "--defined-only", noyau], text=True)
+        if " NOVA6B_PROGRES" in symbols:
+            temoins |= {"NOVA6B_PROGRES"}
+        if " NOVA6B_PANNE" in symbols:
+            temoins |= {"NOVA6B_PANNE"}
     out.mkdir(parents=True, exist_ok=False)
     attendu = (LIMINE.parent / "SHA256SUMS").read_text().splitlines()
     require(sha256(LIMINE.read_bytes()).hexdigest() + "  BOOTX64.EFI" in attendu, "Limine officiel")

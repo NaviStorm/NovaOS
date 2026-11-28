@@ -38,7 +38,7 @@ def enregistrer(nom, contenu):
 
 
 @contextmanager
-def machine(dossier, image, fw, magasin, ram, cpus, video=True):
+def machine(dossier, image, fw, magasin, ram, cpus, video=True, *, cpu_model="max", tcg_threads="multi"):
     dossier.mkdir()
     avant = Path.cwd()
     os.chdir(dossier)
@@ -46,8 +46,8 @@ def machine(dossier, image, fw, magasin, ram, cpus, video=True):
         shutil.copyfile(magasin, "variables.fd")
         with open("interne.raw", "xb") as d:
             d.truncate(4 << 20)
-        args = ["qemu-system-x86_64", "-machine", "q35,smm=on", "-accel", "tcg,thread=multi",
-                "-cpu", "max", "-m", str(ram), "-smp", str(cpus), "-nodefaults",
+        args = ["qemu-system-x86_64", "-machine", "q35,smm=on", "-accel", f"tcg,thread={tcg_threads}",
+                "-cpu", cpu_model, "-m", str(ram), "-smp", str(cpus), "-nodefaults",
                 *(["-device", "VGA"] if video else []), "-display", "none", "-serial", "file:serie.log",
                 "-qmp", "stdio", "-monitor", "none", "-S", "-no-reboot", "-no-shutdown",
                 "-gdb", "unix:observateur.sock,server=on,wait=off", "-D", "transactions.log",
