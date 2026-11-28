@@ -38,7 +38,7 @@ def enregistrer(nom, contenu):
 
 
 @contextmanager
-def machine(dossier, image, fw, magasin, ram, cpus, video=True, *, cpu_model="max", tcg_threads="multi"):
+def machine(dossier, image, fw, magasin, ram, cpus, video=True, *, cpu_model="max", tcg_threads="multi", supports=(), iommu=False, reserve=None):
     dossier.mkdir()
     avant = Path.cwd()
     os.chdir(dossier)
@@ -58,8 +58,22 @@ def machine(dossier, image, fw, magasin, ram, cpus, video=True, *, cpu_model="ma
                 "-drive", "if=none,id=interne,format=raw,file=interne.raw",
                 "-device", "ide-hd,drive=interne,bus=ide.0,bootindex=2",
                 "-netdev", "hubport,id=prive,hubid=0", "-device", "e1000e,netdev=prive,romfile="]
+        if iommu:
+            args += ["-device", "intel-iommu,intremap=off,caching-mode=on"]
+        if supports:
+            # Le banc conserve le descripteur du même fichier privé pendant les deux VM.
+            i = args.index("qemu-xhci,id=usb") + 1
+            del args[i:i + 4]
+            for numero, lecteur in enumerate(supports, 1):
+                nom = f"media{numero}"
+                args[i:i] = ["-add-fd", f"fd={lecteur.fileno()},set={numero},opaque={nom}",
+                             "-drive", f"if=none,id={nom},format=raw,readonly=on,file.driver=file,file.filename=/dev/fdset/{numero},file.locking=off",
+                             "-device", f"usb-storage,id=cle{numero},port={numero},bus=usb.0,drive={nom}" + (",bootindex=1" if numero == 1 else "")]
+        if reserve:
+            args += ["-add-fd", f"fd={reserve.fileno()},set=99,opaque=remplacement",
+                     "-drive","if=none,id=remplacement,format=raw,readonly=on,file.driver=file,file.filename=/dev/fdset/99,file.locking=off"]
         with open("qemu.log", "xb") as log, subprocess.Popen(args, stdin=subprocess.PIPE,
-                stdout=subprocess.PIPE, stderr=log, bufsize=0) as proc:
+                stdout=subprocess.PIPE, stderr=log, bufsize=0, pass_fds=tuple(f.fileno() for f in supports) + ((reserve.fileno(),) if reserve else ())) as proc:
             try:
                 yield Qmp(proc)
             finally:

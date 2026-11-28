@@ -82,7 +82,7 @@ def processeurs_madt(q):
     return cpus
 
 
-def valider(out, build, image, fw, var, profil, panne, tcg, progression=False, calibrage=False):
+def valider(out, build, image, fw, var, profil, panne, tcg, progression=False, calibrage=False, collecte=None):
     injection = panne
     refus_cal = calibrage and 5 <= injection <= 11
     if calibrage and injection in (12, 13):  # Repli RTC ou IRQ0 PIC masquée depuis le démarrage.
@@ -96,6 +96,8 @@ def valider(out, build, image, fw, var, profil, panne, tcg, progression=False, c
                          (("NOVA6B_PANNE", "NOVA6B_ORDO_FIGE") if injection else ()) +
                          (("NOVA6B1_CAL", "NOVA6B1_IRQ") if calibrage else ()) +
                          (("novaos::smp::launch",) if progression else ()))
+    if collecte:
+        opts.update(collecte.options())
     if not injection:
         noms = subprocess.check_output(["llvm-nm", "--defined-only", elf])
         if any(nom in noms for nom in (b"NOVA6B_PANNE", b"NOVA6B_ORDO_FIGE")):
@@ -117,6 +119,8 @@ def valider(out, build, image, fw, var, profil, panne, tcg, progression=False, c
             st = struct.unpack_from("<Q", bytes.fromhex(d.command("g")), 24)[0]
             if b["gmem"](d, st, 8) != b"IBI SYST":
                 raise ValueError("Entrée EFI")
+            if collecte:
+                collecte.entree(q, d, entree)
             madt = processeurs_madt(q)
             sata = q.stats()
             pci_efi = b["state"](q)["pci"]
@@ -124,6 +128,8 @@ def valider(out, build, image, fw, var, profil, panne, tcg, progression=False, c
             for event in b["TRACE"]:
                 q.call("trace-event-set-state", name=event, enable=True)
             b["atteindre"](d, syms["nova_start"])
+            if collecte:
+                collecte.noyau(q)
             mem = b["relais_memoire"](d, syms, elf)
             mp_ptr = int.from_bytes(b["gmem"](d, syms["novaos::boot::MP"] + 40, 8), "little")
             rev, flags, bsp, count, infos = struct.unpack("<QIIQQ", b["gmem"](d, mp_ptr, 32))
@@ -137,6 +143,8 @@ def valider(out, build, image, fw, var, profil, panne, tcg, progression=False, c
                     raise ValueError("Sélecteur du seul ELF de pannes")
             b["atteindre"](d, syms["novaos::sched::start"])
             pages = b["controle_pages"](q, syms, ram, mem)
+            if collecte:
+                collecte.prefixe(d)
             if progression:
                 b["atteindre"](d, syms["novaos::smp::launch"])
                 etat = struct.unpack("<5Q", b["gmem"](d, syms["NOVA6B_PROGRES"], 40))
@@ -236,9 +244,12 @@ def valider(out, build, image, fw, var, profil, panne, tcg, progression=False, c
                 from observateur_apic import observer
                 details_cal, panneau = observer(q, d, b["gmem"], syms, injection, flags)
                 lignes += [""] * (17 - len(lignes)) + panneau
+            if collecte:
+                collecte.terminal(d, n, panne, phase, partis, sched, journal)
+                lignes += [""] * (28 - len(lignes)) + ["Journal RAM - USB sans bail"]
             q.call("screendump", filename="terminal.ppm")
             pixels = Path("terminal.ppm").read_bytes()
-            surface = verifier(pixels, lignes, hauteur=366 if calibrage else 232)
+            surface = verifier(pixels, lignes, hauteur=379 if collecte else 366 if calibrage else 232)
             Path("terminal.png").write_bytes(png(pixels))
             q.call("cont")
             time.sleep(0.25)
@@ -246,6 +257,8 @@ def valider(out, build, image, fw, var, profil, panne, tcg, progression=False, c
             q.call("screendump", filename="stable.ppm")
             if Path("stable.ppm").read_bytes() != pixels:
                 raise ValueError("Écran instable")
+            if collecte:
+                collecte.fin(q)
             fin = q.stats()
             if b["state"](q)["pci"] != pci_efi:
                 raise ValueError("Configuration PCI modifiée")

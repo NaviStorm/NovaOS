@@ -14,7 +14,6 @@ from support import OS, PE_SHA, empreinte, public_member, require
 for sub in ("diagnostic-5e", "diagnostic-5m"):
     sys.path.insert(0, str(OS / "boot" / sub))
 from banc import Debug, Qmp
-from image import pe_info, sections_chargees
 
 FIRMWARE = "32807682a9e5c0e2d192ecb6077941d4be8bcfa6b9cd6e60830c3a9f48c0555a"
 STORES = {
@@ -100,6 +99,8 @@ def boot(
     variables_test=None,
     ecran=False,
 ):
+    from image import pe_info, sections_chargees
+
     folder.mkdir(mode=0o700)
     pe = (
         public_member("hors-db.efi", HORS_DB)

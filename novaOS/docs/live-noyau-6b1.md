@@ -55,6 +55,10 @@ Relever le mode et le masque `caps` en hexadécimal. Les bits 0 à 7 indiquent r
 
 Les boucles antérieures à l’étalonnage disposent d’un budget fini de lectures et de cycles bruts. La mesure de deux échantillons prend environ 40 ms avec PIT ; elle n’inclut pas le dessin du panneau. Le panneau conserve le dernier état si le BSP cesse toute exécution. Un accès MMIO qui ne revient pas, une double faute ou une surface inutilisable peuvent empêcher tout nouvel affichage.
 
+## Relevé physique reçu en phase 6C
+
+Le 28 novembre 2026, la MOA a confirmé le verdict OK sur Dynabook à huit CPU par le chemin TSC.15H. Le registre conserve les valeurs relevées et la portée de l’essai. La non-régression MSI 6B.1 reste à effectuer. [Registre physique](validation/qualifications-demarrage.md)
+
 ## Qualification du candidat
 
 QEMU Q35/TCG, OVMF standard en mode Secure Boot inactif ; image USB en lecture seule. Le firmware Homebrew est celui de 6B pour 1–8 CPU, le firmware distribué avec UTM est celui de 6B à 16 CPU. Le processus reste QEMU. L’observateur s’arrête à la première instruction EFI et à `nova_start`, relève MADT et réponse Limine, contrôles WP/NXE et tables de pages, identités QOM, registres, progression utilisateur, piles terminales, compteurs du disque SATA et scanout. Il recalcule la fréquence à partir des compteurs et compare au diviseur, au LVT et à la recharge lus directement dans le LAPIC émulé.
