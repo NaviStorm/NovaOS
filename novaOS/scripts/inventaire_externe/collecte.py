@@ -12,6 +12,7 @@ import tempfile
 from contextlib import ExitStack
 from urllib.request import urlopen
 
+from versions import fingerprint, linux_history, published_abi, win_minimum
 from formats import Inventory, docc, linux_page, posix, registry, win32
 from modules import libc_functions, onnx, qt
 
@@ -22,7 +23,7 @@ SEED = BASE / "entrees.csv"
 FIELDS = ("id provider edition module kind domain declaration availability architecture lifecycle "
           "introduced first_available stabilized deprecated deprecated_date removal_planned removed "
           "replacement limits planned_target native_ids assessment implementation qualification "
-          "semantic_profile reference evidence").split()
+          "semantic_profile behavior_digest reference evidence").split()
 COVER = "provider edition module basis expected extracted matched missing additional percent".split()
 GAPS = "provider edition module symbol status".split()
 PREFIX = {"windows":"win", "apple":"mac"}
@@ -126,14 +127,22 @@ def parse(job, src):
                 if name in out.facts:
                     continue
                 fact["locator"] = path
+                fact["first_available"] = linux_history(raw, name, part.expected)
+                description = raw.partition(".SH DESCRIPTION\n")[2].split("\n.SH ",1)[0]
+                fact["behavior_digest"] = fingerprint(description)
                 if name in table:
-                    fact["limits"] = "Linux v6.12 x86_64 raw syscall number "+table[name]
+                    fact["limits"] = "; ".join(filter(None, [fact.get("limits"), "Linux v6.12 x86_64 raw syscall number "+table[name]]))
                 if name=="create_module" and "Removed in Linux 2.6." in raw:
                     fact.update(lifecycle="removed",removed="2.6")
                 out.facts[name] = fact
         return out, "selected man2 NAME / SYNOPSIS"
     if style == "win":
-        return win32(src.text(files[0]),json.loads(src.text(files[1])),job["header"]), "Learn nf pages / windows-sys link declarations"
+        result = win32(src.text(files[0]),json.loads(src.text(files[1])),job["header"])
+        for filename in files[2:]:
+            slug = filename.removesuffix(".json").rsplit("-",1)[1]
+            name = next(name for name in result.facts if name.lower() == slug)
+            result.facts[name]["limits"] = win_minimum(json.loads(src.text(filename)),name)
+        return result, "Learn nf pages / windows-sys link declarations"
     if style == "xml":
         return registry(src.text(files[0]),module,job["provider"]), "core feature requirements / registry definitions"
     if style == "onnx":
@@ -171,6 +180,8 @@ def make_row(job, fact, inputs, seed, mappings):
     source = inputs[job["inputs"][0]]["url"]
     if provider=="posix":
         source = inputs[job["inputs"][1]]["url"]
+    elif provider=="glibc":
+        source += "#"+job["member"]
     elif provider=="windows":
         source = "https://learn.microsoft.com/en-us/windows/win32/api/"+job["header"]+"/"+fact["locator"]
     elif provider=="qt":
@@ -200,7 +211,21 @@ def build(cache, config):
     with ExitStack() as stack:
         src = Inputs(cache,stack)
         for job in config["jobs"]:
-            parsed,basis = parse(job,src)
+            if job["format"] == "glibc":
+                documented = {r["id"].split(".",1)[1] for r in rows if
+                              (r["provider"],r["edition"]) in {("posix","2024"),("linux","6.12")} and
+                              r["lifecycle"] != "removed"}
+                if not documented:
+                    raise ValueError("glibc requires the reviewed POSIX and Linux name corpus first")
+                parsed = Inventory(expected=documented)
+                abi = published_abi(src.member(job["inputs"][0], job["member"]),documented)
+                for name, versions in sorted(abi.items()):
+                    parsed.add(name, json.dumps(sorted(versions),separators=(",",":")), "abi-export",
+                               architecture=job["module"], availability="GNU/Linux ELF libc.so.6 ABI list",
+                               limits="GLIBC_* are symbol version namespaces")
+                basis = "documented names in POSIX XSH join and selected Linux man2 / libc.abilist"
+            else:
+                parsed,basis = parse(job,src)
             summary,unmatched=summarize(job,parsed,basis)
             coverage.append(summary)
             gaps.extend(unmatched)

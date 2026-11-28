@@ -14,6 +14,10 @@ apple,DocC-2026-11-29,SecKeyCreateSignature,selected DocC page; module denominat
 apple,DocC-2026-11-29,VTDecompressionSessionInvalidate,selected DocC page; module denominator unknown,,1,,,,
 apple,DocC-2026-11-29,hv_vm_destroy,selected DocC page; module denominator unknown,,1,,,,
 apple,DocC-2026-11-29,mach_absolute_time,selected DocC page; module denominator unknown,,1,,,,
+glibc,2.39,aarch64,documented names in POSIX XSH join and selected Linux man2 / libc.abilist,1159,910,910,249,0,78.52
+glibc,2.39,x86_64,documented names in POSIX XSH join and selected Linux man2 / libc.abilist,1159,911,911,248,0,78.60
+glibc,2.40,aarch64,documented names in POSIX XSH join and selected Linux man2 / libc.abilist,1159,910,910,249,0,78.52
+glibc,2.40,x86_64,documented names in POSIX XSH join and selected Linux man2 / libc.abilist,1159,911,911,248,0,78.60
 linux,6.10,ipc,selected man2 NAME / SYNOPSIS,21,18,18,3,0,85.71
 linux,6.12,files,selected man2 NAME / SYNOPSIS,38,37,37,1,0,97.37
 linux,6.12,historical,selected man2 NAME / SYNOPSIS,1,1,1,0,0,100.00

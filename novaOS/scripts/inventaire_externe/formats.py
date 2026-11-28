@@ -1,4 +1,6 @@
 """Read public interface facts. Keep vendor prose and implementations outside Git."""
+from versions import fingerprint
+import json
 from dataclasses import dataclass, field
 from html import unescape
 import re
@@ -204,5 +206,6 @@ def docc(data, key):
     out.add(key, sig, kind, introduced=platform.get("introducedAt",""), deprecated=platform.get("deprecatedAt",""),
             removed=platform.get("obsoletedAt",""), lifecycle="deprecated" if platform.get("deprecated") else "",
             availability="macOS; "+",".join(sorted({lang for d in decls for lang in d["languages"]})),
+            behavior_digest=fingerprint(json.dumps(data.get("abstract", []),sort_keys=True)) if data.get("abstract") else "",
             locator=data["identifier"]["url"])
     return out

@@ -146,6 +146,16 @@
       "sha256": "4b31e93ed26caac7d01fe908e89e2ac9c697d01fd925eeadb8889a95b2369b4b",
       "bytes": 278324
     },
+    "glibc-2.39.tar.xz": {
+      "url": "https://ftp.gnu.org/gnu/glibc/glibc-2.39.tar.xz",
+      "sha256": "f77bd47cf8170c57365ae7bf86696c118adb3b120d3259c64c502d3dc1e2d926",
+      "bytes": 18520988
+    },
+    "glibc-2.40.tar.xz": {
+      "url": "https://ftp.gnu.org/gnu/glibc/glibc-2.40.tar.xz",
+      "sha256": "19a890175e9263d748f627993de6f4b1af9cd21e03f080e4bfb3a1fac10205a2",
+      "bytes": 18752204
+    },
     "linux-abi.tbl": {
       "url": "https://raw.githubusercontent.com/torvalds/linux/v6.12/arch/x86/entry/syscalls/syscall_64.tbl",
       "sha256": "980ce3115028c71c5618e7864d262017bde8103bcfe7b413147a14fd312c92ac",
@@ -160,6 +170,71 @@
       "url": "https://www.kernel.org/pub/linux/docs/man-pages/man-pages-6.12.tar.xz",
       "sha256": "b6cb5d67e0bb00a3b3f3d1bcb3fe06c26b045ba63923ed7ae79412350c5e1cb5",
       "bytes": 1881440
+    },
+    "min-fileapi-createfilew.json": {
+      "url": "https://api.github.com/repos/MicrosoftDocs/sdk-api/git/blobs/7bc943d438edc966f7bd735509bafb26b3a383a3",
+      "sha256": "924ecb76e4dd79228218d3779fadbf533ca0c5b7587e26be564c6d02aa9928a2",
+      "bytes": 89229
+    },
+    "min-fileapi-flushfilebuffers.json": {
+      "url": "https://api.github.com/repos/MicrosoftDocs/sdk-api/git/blobs/12cdcc33759c1a16bc70ce881a49e9fc8dce517a",
+      "sha256": "43f116b94f7f2d5dafe48cdf92433c8eaa5059fc7545ac66e359812b1f211b5a",
+      "bytes": 8352
+    },
+    "min-fileapi-readfile.json": {
+      "url": "https://api.github.com/repos/MicrosoftDocs/sdk-api/git/blobs/394d0eab9e7eb78269c93f24ccc6ac48053123aa",
+      "sha256": "1b97140997cb21c131a40e02e0fa084e3e744000c0ec5df68548c79ebe06ce6e",
+      "bytes": 23267
+    },
+    "min-fileapi-writefile.json": {
+      "url": "https://api.github.com/repos/MicrosoftDocs/sdk-api/git/blobs/c3acb5ec29f5bac5c9cfbb95ecb32e62395e8ec0",
+      "sha256": "09e3e8401fbd3651e15c12301f9255f2886c3eb2fff788a6f618a32ee4688099",
+      "bytes": 27313
+    },
+    "min-memoryapi-virtualalloc.json": {
+      "url": "https://api.github.com/repos/MicrosoftDocs/sdk-api/git/blobs/33864debb1f84384dc8e4b4496d5dfc3691533db",
+      "sha256": "44ede308dbc2760bdb0d98d91c99302d2041d0b07dcd037fbec3229689cc8249",
+      "bytes": 21345
+    },
+    "min-memoryapi-virtualfree.json": {
+      "url": "https://api.github.com/repos/MicrosoftDocs/sdk-api/git/blobs/0a8f2cff4242f045fdb9d002f3bbb6986f4b5fca",
+      "sha256": "5fa561c50288ba60054238d1153d4108eb3f314a5ed3cd09090644ac4fdcff62",
+      "bytes": 14599
+    },
+    "min-namedpipeapi-connectnamedpipe.json": {
+      "url": "https://api.github.com/repos/MicrosoftDocs/sdk-api/git/blobs/ffe6d2f21f1692d1e19eddcf58cdcbcd10cf616b",
+      "sha256": "47380e5435218dca894cf3558242979ea229f768fb7e4de0c273e01770131655",
+      "bytes": 12832
+    },
+    "min-namedpipeapi-createpipe.json": {
+      "url": "https://api.github.com/repos/MicrosoftDocs/sdk-api/git/blobs/49edad605befe1c8454afdd02b6876607f2a3bcc",
+      "sha256": "fd929426e31d5e0c9b767173ec53314175cf2deb72af20f12a55267f797c9617",
+      "bytes": 7918
+    },
+    "min-processthreadsapi-createprocessw.json": {
+      "url": "https://api.github.com/repos/MicrosoftDocs/sdk-api/git/blobs/ae93505c8594c703a3ffb008616a874d8b238068",
+      "sha256": "ebd098199d96ba6bd97fc613b3c51e3e04b241f296b66faabeefe9d6d196bdb4",
+      "bytes": 34409
+    },
+    "min-processthreadsapi-createthread.json": {
+      "url": "https://api.github.com/repos/MicrosoftDocs/sdk-api/git/blobs/e755c76d8687adb675e9f04377aed44408d6f291",
+      "sha256": "416a1496a794e27d3eeb4180c58f71d96dc7d2c69577176b9d8b84a65372fb8c",
+      "bytes": 18591
+    },
+    "min-processthreadsapi-getcurrentprocessid.json": {
+      "url": "https://api.github.com/repos/MicrosoftDocs/sdk-api/git/blobs/3d1917dd64aa5d979792b8091ba2c54cd43cbe7e",
+      "sha256": "2e3b91efffc0fa9edd7b551229abbc23d9bc050afe348168762a51e47970dc78",
+      "bytes": 4194
+    },
+    "min-processthreadsapi-getcurrentthreadid.json": {
+      "url": "https://api.github.com/repos/MicrosoftDocs/sdk-api/git/blobs/70ae6bf784463fbf3ba7fbf44ef0dd41f594f35e",
+      "sha256": "9e1b317fe8843fceea037f6729066e15a3fe4d7edfab8786be04b898fb238db5",
+      "bytes": 4314
+    },
+    "min-winuser-createwindowexw.json": {
+      "url": "https://api.github.com/repos/MicrosoftDocs/sdk-api/git/blobs/10fc8ed855eba6f710a84d4ae5dd4569f5323532",
+      "sha256": "5f7aae147179f8d87f1eb01844e5e5a06cbb113d714ac289d335ff5c212ad8d3",
+      "bytes": 29987
     },
     "musl-old.tar.gz": {
       "url": "https://musl.libc.org/releases/musl-1.2.4.tar.gz",
@@ -2107,7 +2182,9 @@
       "domain": "system",
       "inputs": [
         "w-pipes.rs",
-        "doc-namedpipeapi.json"
+        "doc-namedpipeapi.json",
+        "min-namedpipeapi-connectnamedpipe.json",
+        "min-namedpipeapi-createpipe.json"
       ],
       "header": "namedpipeapi"
     },
@@ -2119,7 +2196,11 @@
       "domain": "system",
       "inputs": [
         "w-threads.rs",
-        "doc-processthreadsapi.json"
+        "doc-processthreadsapi.json",
+        "min-processthreadsapi-createprocessw.json",
+        "min-processthreadsapi-createthread.json",
+        "min-processthreadsapi-getcurrentprocessid.json",
+        "min-processthreadsapi-getcurrentthreadid.json"
       ],
       "header": "processthreadsapi"
     },
@@ -2131,7 +2212,9 @@
       "domain": "system",
       "inputs": [
         "w-memory.rs",
-        "doc-memoryapi.json"
+        "doc-memoryapi.json",
+        "min-memoryapi-virtualalloc.json",
+        "min-memoryapi-virtualfree.json"
       ],
       "header": "memoryapi"
     },
@@ -2143,7 +2226,11 @@
       "domain": "storage",
       "inputs": [
         "w-files.rs",
-        "doc-fileapi.json"
+        "doc-fileapi.json",
+        "min-fileapi-createfilew.json",
+        "min-fileapi-flushfilebuffers.json",
+        "min-fileapi-readfile.json",
+        "min-fileapi-writefile.json"
       ],
       "header": "fileapi"
     },
@@ -2203,7 +2290,8 @@
       "domain": "ui",
       "inputs": [
         "w-ui.rs",
-        "doc-winuser.json"
+        "doc-winuser.json",
+        "min-winuser-createwindowexw.json"
       ],
       "header": "winuser"
     },
@@ -2263,7 +2351,9 @@
       "domain": "system",
       "inputs": [
         "w-pipes-old.rs",
-        "doc-namedpipeapi.json"
+        "doc-namedpipeapi.json",
+        "min-namedpipeapi-connectnamedpipe.json",
+        "min-namedpipeapi-createpipe.json"
       ],
       "header": "namedpipeapi"
     },
@@ -2610,6 +2700,50 @@
       "domain": "ui",
       "inputs": [
         "qt-widget.html"
+      ]
+    },
+    {
+      "provider": "glibc",
+      "edition": "2.39",
+      "module": "aarch64",
+      "format": "glibc",
+      "domain": "system",
+      "member": "glibc-2.39/sysdeps/unix/sysv/linux/aarch64/libc.abilist",
+      "inputs": [
+        "glibc-2.39.tar.xz"
+      ]
+    },
+    {
+      "provider": "glibc",
+      "edition": "2.39",
+      "module": "x86_64",
+      "format": "glibc",
+      "domain": "system",
+      "member": "glibc-2.39/sysdeps/unix/sysv/linux/x86_64/64/libc.abilist",
+      "inputs": [
+        "glibc-2.39.tar.xz"
+      ]
+    },
+    {
+      "provider": "glibc",
+      "edition": "2.40",
+      "module": "aarch64",
+      "format": "glibc",
+      "domain": "system",
+      "member": "glibc-2.40/sysdeps/unix/sysv/linux/aarch64/libc.abilist",
+      "inputs": [
+        "glibc-2.40.tar.xz"
+      ]
+    },
+    {
+      "provider": "glibc",
+      "edition": "2.40",
+      "module": "x86_64",
+      "format": "glibc",
+      "domain": "system",
+      "member": "glibc-2.40/sysdeps/unix/sysv/linux/x86_64/64/libc.abilist",
+      "inputs": [
+        "glibc-2.40.tar.xz"
       ]
     }
   ]

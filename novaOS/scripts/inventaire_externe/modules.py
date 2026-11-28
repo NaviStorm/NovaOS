@@ -2,6 +2,7 @@
 import re
 from html import unescape
 
+from versions import fingerprint
 from formats import Inventory, plain
 
 
@@ -71,7 +72,7 @@ def onnx(text):
                 replacement="onnx."+replacement[1] if replacement else "",
                 availability="ai.onnx opset schema "+version[1],
                 limits="previous schema versions: "+",".join(map(str, sorted(set(versions)))),
-                locator=name)
+                behavior_digest=fingerprint(section.split("#### Version",1)[0]), locator=name)
     return out
 
 
