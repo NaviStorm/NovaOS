@@ -20,14 +20,14 @@ def lire(data):
     return w, h, rgb
 
 
-def verifier(data, lignes):
+def verifier(data, lignes, hauteur=88):
     w, h, rgb = lire(data)
-    z = min(3, w // 256, h // 88)
+    z = min(3, w // 256, h // hauteur)
     if not z:
         raise ValueError("Écran trop petit")
     largeur = 256 * z
     fond, encre = bytes((16, 24, 39)), bytes((240, 244, 248))
-    panneau = [bytearray(fond * largeur) for _ in range(88 * z)]
+    panneau = [bytearray(fond * largeur) for _ in range(hauteur * z)]
     for i, texte in enumerate(lignes):
         for j, c in enumerate(texte.encode("ascii")):
             for dy, bits in enumerate(FONT[c * 8:c * 8 + 8]):

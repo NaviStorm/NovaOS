@@ -1,5 +1,7 @@
 # Phase 6B en pause · 28 novembre 2026
 
+> État historique à la suspension. La MOA a ensuite autorisé la reprise. Les résultats finaux figurent dans le [rapport 6B](live-noyau-6b.md).
+
 Reprise soumise à une autorisation explicite de la MOA. Point de sauvegarde local sur `codex/live-noyau-phase6b`, base 6A `9445077fe45a4f7534eec34f72352740e8ae0aed`. A8 reste fermé pour tout nouvel essai. Les essais, constructions et publications sont suspendus.
 
 ## Observations physiques communiquées par la MOA

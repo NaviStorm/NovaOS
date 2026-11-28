@@ -49,7 +49,7 @@ def preparer(out, noyau, outil, chargeur, video=False):
         if " NOVA6B_PROGRES" in symbols:
             temoins |= {"NOVA6B_PROGRES"}
         if " NOVA6B_PANNE" in symbols:
-            temoins |= {"NOVA6B_PANNE"}
+            temoins |= {"NOVA6B_PANNE", "NOVA6B_ORDO_FIGE"}
     out.mkdir(parents=True, exist_ok=False)
     attendu = (LIMINE.parent / "SHA256SUMS").read_text().splitlines()
     require(sha256(LIMINE.read_bytes()).hexdigest() + "  BOOTX64.EFI" in attendu, "Limine officiel")
