@@ -50,18 +50,31 @@ static void instrument(struct qemu_plugin_tb *tb, void *unused) {
         (void *)(uintptr_t)qemu_plugin_insn_vaddr(insn));
   }
 }
+#ifdef NOVA6C_TEMOIN_SMP
+static void cpu_present(unsigned cpu, void *unused) {
+  (void)unused;
+  fprintf(journal, "vcpu observe=%u\n", cpu);
+  fflush(journal);
+}
+#endif
 QEMU_PLUGIN_EXPORT int qemu_plugin_install(qemu_plugin_id_t id,
                                            const qemu_info_t *info, int argc,
                                            char **argv) {
   (void)argv;
-  if (argc || !info->system_emulation || strcmp(info->target_name, "x86_64") ||
-      info->system.smp_vcpus != 1)
+  if (argc || !info->system_emulation || strcmp(info->target_name, "x86_64"))
     return -1;
+#ifndef NOVA6C_TEMOIN_SMP
+  if (info->system.smp_vcpus != 1)
+    return -1;
+#endif
   journal = fopen("cpu.log", "wx");
   if (!journal)
     return -1;
   fputs("initialise\n", journal);
   fflush(journal);
+#ifdef NOVA6C_TEMOIN_SMP
+  qemu_plugin_register_vcpu_init_cb(id, cpu_present, NULL);
+#endif
   qemu_plugin_register_vcpu_tb_trans_cb(id, instrument, NULL);
   return 0;
 }

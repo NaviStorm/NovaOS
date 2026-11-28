@@ -17,11 +17,16 @@ export CARGO_TARGET_DIR="$b/rust"
 export RUSTFLAGS="-C no-redzone=yes -C relocation-model=static --remap-path-prefix=$PWD/..=/nova --remap-path-prefix=$PWD=/nova/novaOS --remap-path-prefix=$HOME/.cargo=/cargo --remap-path-prefix=$HOME/.rustup=/rustup"
 case "${3:-5z}" in
     5z) make ARCH=x86_64 kernel; set -- ;;
-    6a|6b|6b-pannes|6b1|6b1-pannes|6c|6c-pannes)
-        case "$3" in 6a) profil=live-video-6a ;; 6b) profil=live-smp-6b ;; 6b-pannes) profil=live-smp-6b-pannes ;; 6b1) profil=live-apic-6b1 ;; 6b1-pannes) profil=live-apic-6b1-pannes ;; 6c) profil=live-logs-6c ;; 6c-pannes) profil=live-logs-6c-pannes ;; esac
+    6a|6b|6b-pannes|6b1|6b1-pannes|6c|6c-qemu|6c-qemu-pannes|6c-pannes)
+        case "$3" in 6a) profil=live-video-6a ;; 6b) profil=live-smp-6b ;; 6b-pannes) profil=live-smp-6b-pannes ;; 6b1) profil=live-apic-6b1 ;; 6b1-pannes) profil=live-apic-6b1-pannes ;; 6c) profil=live-logs-6c ;; 6c-qemu) profil=live-logs-6c-qemu ;; 6c-qemu-pannes) profil=live-logs-6c-qemu,live-logs-6c-pannes ;; 6c-pannes) profil=live-logs-6c-pannes ;; esac
         capacite=${4:?capacité exacte en octets du fichier disque}
+        case "$profil" in live-logs-6c-qemu*)
+            RUSTFLAGS="$RUSTFLAGS --cfg curve25519_dalek_backend=\"serial\""
+            export RUSTFLAGS ;;
+        esac
         make abi-check
         rustup run stable cargo build --release --locked --target x86_64-unknown-none --features "$profil"
+        case "$profil" in live-logs-6c-qemu*) cp "$CARGO_TARGET_DIR/x86_64-unknown-none/release/novaos" "$b/noyau-symbolise.elf" ;; esac
         set -- --video-6a ;;
     *) exit 2 ;;
 esac

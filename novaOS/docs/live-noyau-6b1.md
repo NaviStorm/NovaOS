@@ -57,7 +57,7 @@ Les boucles antérieures à l’étalonnage disposent d’un budget fini de lect
 
 ## Relevé physique reçu en phase 6C
 
-Le 28 novembre 2026, la MOA a confirmé le verdict OK sur Dynabook à huit CPU par le chemin TSC.15H. Le registre conserve les valeurs relevées et la portée de l’essai. La non-régression MSI 6B.1 reste à effectuer. [Registre physique](validation/qualifications-demarrage.md)
+Le 28 novembre 2026, la MOA a confirmé le verdict OK sur Dynabook à huit CPU par le chemin TSC.15H. Le registre conserve les valeurs relevées et la portée de l’essai. La MOA a depuis confirmé le parcours PIT0 sur le MSI GE62 6QC à quatre CPU et le retour à Windows le même jour. L’identité de la clé de cet essai MSI reste à consigner. [Registre physique](validation/qualifications-demarrage.md)
 
 ## Qualification du candidat
 

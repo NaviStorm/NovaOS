@@ -116,7 +116,9 @@ Sous QEMU Q35 x86_64, le Live USB générique 5Z démarre le noyau, initialise s
 
 Le 28 novembre 2026, la MOA a démarré le même noyau générique 6A sur le MSI GE62 6QC et sur un Dynabook de modèle non précisé. Le MSI a atteint le verdict OK à quatre CPU. Sur le Dynabook, le dernier jalon visible était « Ordonnanceur actif ». La MOA a confirmé le retour à Windows sur les deux machines après extinction manuelle. A8 reste fermé pour tout nouvel essai. [Registre physique](novaOS/docs/validation/qualifications-demarrage.md) · [Qualification du candidat 6B](novaOS/docs/live-noyau-6b.md)
 
-Le 28 novembre 2026, la MOA a confirmé sur le Dynabook le verdict OK du noyau 6B.1, avec huit CPU démarrés et ordonnancés, le calibrage TSC par CPUID 0x15 et le retour à Windows. Le SHA-256 de la clé a été vérifié après écriture. La non-régression 6B.1 sur MSI reste obligatoire dès que la machine sera disponible. [Registre physique](novaOS/docs/validation/qualifications-demarrage.md)
+Le 28 novembre 2026, la MOA a confirmé sur le Dynabook le verdict OK du noyau 6B.1, avec huit CPU démarrés et ordonnancés, le calibrage TSC par CPUID 0x15 et le retour à Windows. Le SHA-256 de la clé a été vérifié après écriture. Sur le MSI GE62 6QC, la MOA a également confirmé le verdict OK à quatre CPU, le calibrage A00 sur PIT0 et le redémarrage de Windows. L’identité de la clé de cet essai MSI reste à confirmer. [Registre physique](novaOS/docs/validation/qualifications-demarrage.md)
+
+Sous QEMU Q35, le noyau x86_64 peut persister son journal avant l’ordonnanceur puis au verdict, sur la partition FAT32 NOVALOGS du support USB amorcé. Ce profil exige une remise xHCI authentifiée après `ExitBootServices` et une isolation VT-d contrôlée. Le chemin physique conserve la RAM et l’écran. [Qualification 6C](novaOS/docs/live-noyau-6c.md)
 
 Lors de l’essai antérieur du Dynabook, le noyau 6B a affiché R05 au calibrage APIC, avec huit CPU découverts et seul le BSP entré dans l’ordonnanceur. Le SHA-256 source a été vérifié, la relecture intégrale de la clé reste à confirmer. [Relevé physique](novaOS/docs/validation/qualifications-demarrage.md)
 

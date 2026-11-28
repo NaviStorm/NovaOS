@@ -78,7 +78,15 @@ def fat_files(data, extent, name):
         return _fat_files(data, extent, name, vues)
 
 
-def _fat_files(data, extent, name, vues):
+def fat_extents(data, extent, name):
+    """Étendues physiques des fichiers contigus, après validation des deux FAT."""
+    positions = {}
+    with ExitStack() as vues:
+        _fat_files(data, extent, name, vues, positions)
+    return positions
+
+
+def _fat_files(data, extent, name, vues, positions=None):
     start, size = extent
     b = vues.enter_context(memoryview(data)[start : start + size])
     ss, cluster, reserved, fats = struct.unpack_from("<HBHB", b, 11)
@@ -100,13 +108,15 @@ def _fat_files(data, extent, name, vues):
     require(table == b[(reserved + fat) * ss : base * ss], "Deux FAT différentes")
     used = set()
 
-    def chain(c):
+    def chain(c, secteurs=None):
         result = bytearray()
         while True:
             require(2 <= c <= count + 1 and c not in used, "Cycle ou chaîne croisée")
             used.add(c)
             pos = (base + c - 2) * ss
             result.extend(b[pos : pos + ss])
+            if secteurs is not None:
+                secteurs.append(start + pos)
             c = struct.unpack_from("<I", table, c * 4)[0] & 0xFFFFFFF
             if c >= 0xFFFFFF8:
                 return result
@@ -141,12 +151,16 @@ def _fat_files(data, extent, name, vues):
                 walk(first, path + "/")
             else:
                 (length,) = struct.unpack_from("<I", e, 28)
-                content = chain(first)
+                secteurs = [] if positions is not None else None
+                content = chain(first, secteurs)
                 require(
                     path not in files and len(content) - ss < length <= len(content),
                     "Étendue du fichier",
                 )
                 files[path] = bytes(content[:length])
+                if secteurs is not None:
+                    require(length % ss == 0 and all(v == secteurs[0]+ss*i for i,v in enumerate(secteurs)), "Fichier non contigu")
+                    positions[path] = (secteurs[0], length)
 
     try:
         walk(root, "")

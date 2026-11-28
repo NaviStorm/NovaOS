@@ -2,6 +2,8 @@
 
 Reprise uniquement sur autorisation explicite de la MOE. A8 fermé. Base `27533ff3025890d2605d3f63cb6ccaa90a890cee`, branche locale `codex/live-noyau-phase6c`. Le commit intermédiaire porte le titre « boot: NovaOS v0.25.0 phase 6C — point de reprise local ». Sa publication reste suspendue.
 
+Le rapport de clôture consigne les résultats acquis après la reprise autorisée. [Qualification 6C](live-noyau-6c.md)
+
 ## Temps et emplacement
 
 Heure de Paris. Début à 19 h 01 min 46 s, arrêt des travaux de développement à 19 h 26 min 36 s, soit 24 min 50 s écoulées. Pour la reprise, 27 minutes sont imputées au budget, sauvegarde comprise et arrondi conservateur. Il reste **93 minutes actives** sur les 120 accordées. La suspension ne consomme pas ce solde.
