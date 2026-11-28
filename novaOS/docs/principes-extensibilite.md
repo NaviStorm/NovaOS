@@ -10,6 +10,10 @@ Privilégier les standards matériels modernes. La compatibilité avec les péri
 
 Aucune année de fabrication, génération commerciale ou désignation constructeur ne décide de l’admission. Qualifier les capacités observables de l’architecture, du firmware, des contrôleurs et des chemins effectivement utilisés. Une plateforme ancienne qui satisfait ces critères reste admissible ; une plateforme récente qui en manque reçoit un refus documenté. La largeur de l’ISA du noyau, la largeur des adresses physiques prises en charge et la largeur des représentations de capacité ont chacune leur propre contrat.
 
+## Compatibilité externe et ressources
+
+Pour porter les sources par recompilation, préférer un alias lorsque contrats, erreurs, durées de vie et droits coïncident, puis la conversion des types et enfin une adaptation de comportement. Les modules utilisateur appellent exclusivement les contrats publics natifs. Leur conception réserve zéro allocation et zéro initialisation aux clients qui ne les utilisent pas, partage les pages de code en lecture seule et impute l’état privé à son utilisateur. Mesurer RAM, CPU, latence à froid et à chaud, puis l’impact sur les clients natifs. Appliquer ces règles à tous les domaines et documenter les écarts par symbole et par édition. [Catalogue et critères](api-publiques/catalogue/README.md)
+
 ## Classer une limite
 
 | Nature | Information à consigner | Exemple |

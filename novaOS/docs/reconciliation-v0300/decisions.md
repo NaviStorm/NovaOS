@@ -1,8 +1,14 @@
 # Registre des décisions d’architecture
 
+## Décision en vigueur · v0.30.0 pré-stable autonome
+
+La MOA redéfinit le statut donné à v0.30.0 par ARC-004 et ARC-014, et complète les preuves de plateforme d’ARC-016 et de compilation d’ARC-022. Les autres obligations techniques approuvées gardent leurs échéances. La MOA décidera ultérieurement de la première stable sur les résultats de qualification et d’usage quotidien. Les entrées datées ci-dessous conservent l’historique de ces décisions. [Périmètre gelé, risques et dette](jalon-prestable.md)
+
 ## Contrats transversaux et NovaKeyStore · 28 novembre 2026
 
-La MOA exige la compatibilité binaire stable dès v0.30.0, les trois SDK serveur, la parité française et anglaise et 24 mois minimum de dépréciation. NovaKeyStore devient le composant natif obligatoire de garde avant cette stable, distinct de NovaAuth. La décision tranche le responsable de garde resté ouvert dans ARC-011/012. Les mécanismes de provisionnement, de fraîcheur durable et de récupération restent à qualifier. Les décisions réseau du 27 novembre restent applicables. [Contrat public](../api-publiques/contrat.fr.md) · [NovaKeyStore](../novakeystore/contrat.fr.md) · [Jalons réseau](https://github.com/NaviStorm/NovaOS/blob/39b4fd1a99b8591b317ac09a5633cd63ba524c6b/novaOS/docs/reconciliation-v0300/decisions.md#validation-des-jalons-réseau)
+La MOA valide les trois bibliothèques de portage source et le catalogue public externe à toutes les couches. L’inventaire vise l’exhaustivité par édition et par fournisseur. Le périmètre obligatoire de compatibilité avant v0.30.0 est le sous-ensemble POSIX du serveur et de l’environnement de développement. Les autres ensembles suivent leurs fournisseurs et leurs qualifications. [Décision et recette bilingues](../api-publiques/catalogue/README.md)
+
+La MOA exige la compatibilité binaire stable dès v0.30.0, les trois SDK serveur, la parité française et anglaise et 24 mois minimum de dépréciation. NovaKeyStore devient le composant natif obligatoire de garde avant cette pré-stable, distinct de NovaAuth. La décision tranche le responsable de garde resté ouvert dans ARC-011/012. Les mécanismes de provisionnement, de fraîcheur durable et de récupération restent à qualifier. Les décisions réseau du 27 novembre restent applicables. [Contrat public](../api-publiques/contrat.fr.md) · [NovaKeyStore](../novakeystore/contrat.fr.md) · [Jalons réseau](https://github.com/NaviStorm/NovaOS/blob/39b4fd1a99b8591b317ac09a5633cd63ba524c6b/novaOS/docs/reconciliation-v0300/decisions.md#validation-des-jalons-réseau)
 
 ## Décision permanente sur l’extensibilité
 

@@ -1,4 +1,4 @@
-# Acceptation de la première stable serveur en mode texte
+# Acceptation du serveur de la première pré-stable autonome
 
 À la recette du candidat sur chaque ISA, ajouter les [portes transversales API/ABI, SDK et langues](../api-publiques/recette.md) et les [épreuves de garde et d’intégration de NovaKeyStore](../novakeystore/contrat.fr.md). Le dossier doit inclure anciens ELF exécutés sans reconstruction, refus de droits, retrait en vol et comportement des sauvegardes anciennes. Ces parcours restent à exécuter sur le candidat serveur.
 
@@ -7,6 +7,8 @@ Pour chaque architecture candidate, conserver les empreintes du même support da
 **Les seize étapes sont bloquantes sur chacune des deux architectures.** Ce document traduit les parcours approuvés par la MOA au §16 du mandat du 15 novembre 2026 en épreuves reproductibles. Leur état initial est **non exécuté** dans les deux colonnes. Chaque verdict futur portera sur les binaires candidats identifiés et sur les usages serveur documentés. [Plateformes obligatoires](contrat-plateforme.md) · [Registre des décisions](decisions.md)
 
 ## Revue de capacité
+
+Pour les ports témoins du serveur et du développement, exiger les versions et empreintes des sources, les symboles POSIX et extensions Linux requis, la recette de recompilation x86_64/AArch64, les refus de droits et les mesures comparées au natif. Documenter les changements nécessaires au port. Vérifier aussi le coût nul d’une couche inutilisée et le partage effectif du code en lecture seule. [Protocole comparatif](../api-publiques/catalogue/README.md)
 
 Chaque résultat associe image et profil, unités, bornes du matériel et des formats, plus grands cas réellement exécutés, quotas actifs, panne au dépassement et coût sur petite configuration. Un plafond temporaire doit avoir une justification et un jalon d’évolution. [Grille d’acceptation](../principes-extensibilite.md)
 
@@ -45,7 +47,7 @@ La [supervision de phase 3](../services-phase3-v0.21.0.md) fournit un essai part
 
 La phase 1 de v0.22.0 ajoute à S07 un contrôle du démarrage automatique du service de stockage informatif 9. Après désactivation, le cache 10 garde sa politique et attend explicitement 9. La console conserve l’accès minimal à P9. La réactivation doit rétablir la réponse native et le démarrage du cache au boot suivant. Le verdict S07 demeure propre aux binaires candidats de v0.30.0. [Parcours, profils et résultats de phase 1](../services-configuration-v0.22.0.md)
 
-Pour S07 et S10, la phase 2 de v0.22.0 permet de retrouver les décisions du gestionnaire, le passage à READY et l’attente d’une dépendance, par BootID, sur P9. À la fin de la phase 2, le catalogue embarqué fixait les droits exacts accordés aux services. La phase 3 a ensuite qualifié le retrait individuel par configuration persistante. Pour la stable, rejouer ces contrôles avec les autorités définitives, la connexion distante, la tâche planifiée et les diagnostics du parcours complet. [Qualification de la journalisation](../journalisation-v0.22.0.md)
+Pour S07 et S10, la phase 2 de v0.22.0 permet de retrouver les décisions du gestionnaire, le passage à READY et l’attente d’une dépendance, par BootID, sur P9. À la fin de la phase 2, le catalogue embarqué fixait les droits exacts accordés aux services. La phase 3 a ensuite qualifié le retrait individuel par configuration persistante. Pour v0.30.0, rejouer ces contrôles avec les autorités définitives, la connexion distante, la tâche planifiée et les diagnostics du parcours complet. [Qualification de la journalisation](../journalisation-v0.22.0.md)
 
 Pour S03, S04 et S07, démarrer deux instances du même manifeste sur P9 et vérifier leur confinement par capacité. Contrôler un travailleur avec puis sans délégation, la destruction avec un handle ouvert et la reprise avec une nouvelle époque après coupure. Relire les objets publics avec un outil indépendant. Pour les bancs historiques sur P8, contrôler séparément l’absence d’écriture lors d’une lecture et le refus explicite de P8 par le lanceur P9. Les essais v0.21.0 portent sur deux profils invités QEMU. S03, S04 et S07 devront encore être exercés avec les identités utilisateur, les politiques et les binaires du candidat serveur v0.30.0. [Contrat du temporaire](../contrat-tmp-prive-v0.21.0.md) · [Résultats de la phase 2](../tmp-prive-phase2-v0.21.0.md)
 
@@ -72,7 +74,7 @@ L’absence d’une des trois interfaces sur une seule commande officiellement d
 
 ## Commande service dans nsh
 
-Qualifier ARC-025 avant la stable sur les candidats QEMU x86_64 et AArch64. Utiliser un volume P9 de test, le gestionnaire réel, une session ordinaire et une session de maintenance autorisée. Pour chaque profil, prendre comme référence les déclarations effectivement enregistrées par le gestionnaire et la table des noms de la révision testée. Conserver les arguments, la sortie et le code de retour. [Contrat et exemples](exigences-serveur.md#ergonomie-de-la-commande-service)
+Qualifier ARC-025 avant v0.30.0 sur les candidats QEMU x86_64 et AArch64. Utiliser un volume P9 de test, le gestionnaire réel, une session ordinaire et une session de maintenance autorisée. Pour chaque profil, prendre comme référence les déclarations effectivement enregistrées par le gestionnaire et la table des noms de la révision testée. Conserver les arguments, la sortie et le code de retour. [Contrat et exemples](exigences-serveur.md#ergonomie-de-la-commande-service)
 
 | Contrôle | Résultat attendu | QEMU x86_64 | QEMU AArch64 |
 |---|---|---|---|
@@ -88,7 +90,7 @@ Qualifier ARC-025 avant la stable sur les candidats QEMU x86_64 et AArch64. Util
 
 ## Crontab par utilisateur
 
-Cette recette complète S02, S03, S07 et S10 pour la stable v0.30.0. Sur **chacun** des invités QEMU, utiliser Alice et Boris, deux comptes distincts authentifiés dans `nsh`, sans rôle d’administrateur et sans délégation croisée. Chacun crée **exactement deux tâches**. Affecter à chaque tâche une échéance connue et un marqueur unique. Identifier séparément la version initiale et la version modifiée. Conserver au laboratoire l’oracle des échéances, des propriétaires, des marqueurs et des refus attendus. Les résultats ci-dessous restent à produire sur le candidat serveur. [Contrat de crontab](exigences-serveur.md#crontab-par-utilisateur) · [Décision ARC-024](decisions.md)
+Cette recette complète S02, S03, S07 et S10 pour la pré-stable v0.30.0. Sur **chacun** des invités QEMU, utiliser Alice et Boris, deux comptes distincts authentifiés dans `nsh`, sans rôle d’administrateur et sans délégation croisée. Chacun crée **exactement deux tâches**. Affecter à chaque tâche une échéance connue et un marqueur unique. Identifier séparément la version initiale et la version modifiée. Conserver au laboratoire l’oracle des échéances, des propriétaires, des marqueurs et des refus attendus. Les résultats ci-dessous restent à produire sur le candidat serveur. [Contrat de crontab](exigences-serveur.md#crontab-par-utilisateur) · [Décision ARC-024](decisions.md)
 
 | Contrôle | Action et résultat à observer dans chaque invité | QEMU x86_64 | QEMU AArch64 |
 |---|---|---|---|
@@ -111,7 +113,7 @@ Les quatre phases v0.21.0 figurent dans l’arbre de `main` au commit `4569a68`.
 
 ## Compilation native depuis nsh
 
-Le §15 du mandat de qualification finale v0.20.0 ajoute trois épreuves bloquantes pour la première stable serveur v0.30.0. Dans chaque invité, ouvrir une session `nsh` sur le candidat et partir des sources seules des trois programmes témoins. Exécuter les compilateurs, l’éditeur de liens et les outils de construction dans NovaOS avec les bibliothèques livrées. Lancer dans cette session chaque binaire obtenu. Consigner les versions des outils, les commandes de compilation et de liaison, l’empreinte du binaire et le résultat attendu et observé à l’exécution. [Décision ARC-022](decisions.md)
+Le §15 du mandat de qualification finale v0.20.0 ajoute trois épreuves bloquantes pour la pré-stable serveur v0.30.0. Dans chaque invité, ouvrir une session `nsh` sur le candidat et partir des sources seules des trois programmes témoins. Exécuter les compilateurs, l’éditeur de liens et les outils de construction dans NovaOS avec les bibliothèques livrées. Lancer dans cette session chaque binaire obtenu. Consigner les versions des outils, les commandes de compilation et de liaison, l’empreinte du binaire et le résultat attendu et observé à l’exécution. [Décision ARC-022](decisions.md)
 
 | Langage | Opérations à observer dans la session | QEMU x86_64 | QEMU AArch64 |
 |---|---|---|---|
@@ -124,6 +126,8 @@ Le §15 du mandat de qualification finale v0.20.0 ajoute trois épreuves bloquan
 La MOA rend obligatoires la gestion générique des CPU modernes et hétérogènes sur x86_64 et AArch64, les trois politiques de placement et la qualification d’au moins 1 024 CPU logiques. La recette distingue chaque architecture, plateforme, mécanisme et niveau de preuve. Une configuration à quatre cœurs physiques ou seize vCPU couvre uniquement son profil. [Architecture CPU, jalons et recette](cpu-prestable.md)
 
 ## Verdict de publication
+
+Joindre au dossier du même candidat la recette supplémentaire d’installation physique, de débogage, d’auto-compilation, de démarrage de l’image reconstruite et d’usage quotidien. Conserver les anciens ELF v0.30.0 par ISA pour la preuve de compatibilité ascendante des versions suivantes. Une preuve manquante est une porte ouverte. [Critères et risques](jalon-prestable.md)
 
 La publication exige **32 résultats favorables** pour le parcours S01 à S16 et **six résultats favorables** pour la compilation native (trois langages sur deux architectures). Chaque commande livrée doit satisfaire la recette universelle DOC-01 à DOC-08 sur les deux ISA. Les neuf contrôles par architecture spécifiques à `service` et à son manuel restent obligatoires. La recette de crontab exige également vingt verdicts favorables (dix contrôles sur chaque architecture) avant la publication de v0.30.0. Relier chaque résultat à l’image, au profil et à sa preuve. Une étape ou une épreuve de compilation manquante, interrompue ou en échec laisse le candidat non qualifié. Les fonctions obligatoires hors du parcours principal conservent leurs contrôles spécifiques, notamment le SDK et les threads, les commandes et la TUI, les quotas, la gestion applicative et la récupération. Vérifier que les guides permettent à un utilisateur et à un administrateur de reproduire les usages déclarés. [Contrat Rust et threads](contrat-rust-threads.md) · [Autorisations](contrat-autorisations.md) · [Limites de P9](dependances-p9.md)
 
@@ -139,7 +143,7 @@ La publication exige **32 résultats favorables** pour le parcours S01 à S16 et
 | Réseau | Tester formats et états des protocoles concernés, configuration persistante, isolement du service, refus des accès, expiration, limites des files et reprise après perte du lien. |
 | Avant fusion | Comparer le candidat et les profils à ceux des preuves existantes. Documenter quelles preuves restent applicables et rejouer les scénarios dont le chemin, le contrat, les paramètres ou le modèle de panne changent. Motiver chaque campagne longue et consigner ses résultats individuels. |
 
-Les rapports historiques d’installation, de SMP et de stockage restent des preuves pour leurs révisions et profils. La validation documentaire actuelle fixe le travail à fournir pour la stable. [Installation](../installer-v0.15.0.md) · [SMP](../fusion-smp-v0.17.0.md) · [NovaFS et récupération](../../../novaFS/docs/novafs-recovery.md)
+Les rapports historiques d’installation, de SMP et de stockage restent des preuves pour leurs révisions et profils. La validation documentaire actuelle fixe le travail à fournir pour la pré-stable. [Installation](../installer-v0.15.0.md) · [SMP](../fusion-smp-v0.17.0.md) · [NovaFS et récupération](../../../novaFS/docs/novafs-recovery.md)
 
 ## Résultats intermédiaires de v0.23.0, phase 1
 

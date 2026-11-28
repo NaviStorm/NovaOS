@@ -1,6 +1,6 @@
 # Distribution NovaOS
 
-Pour la première stable, archiver par ISA les anciens exécutables, SDK et manifestes de symboles et les rejouer sans recompilation. Publier les notes, migrations et dépréciations FR/EN. [Contrats et critères de distribution](../novaOS/docs/api-publiques/recette.md)
+Dès la pré-stable autonome v0.30.0, archiver par ISA les anciens exécutables, SDK et manifestes de symboles et les rejouer sans recompilation. Publier les notes, migrations et dépréciations FR/EN. Rapprocher l’installation physique, le redémarrage de l’image auto-compilée et les résultats du même candidat. [Portes du jalon](../novaOS/docs/reconciliation-v0300/jalon-prestable.md) · [Contrats et critères de distribution](../novaOS/docs/api-publiques/recette.md)
 
 Les noyaux et les ISO de développement AArch64 et x86_64 construits depuis `main` affichent 0.20.0 après l’intégration des deux phases Rust. Le jalon NovaOS v0.20.0 est clos avec la livraison du SDK Rust natif `nova-system` 0.2.0. Les images ordinaires utilisent VirtIO-blk avec polling. Le banc de qualification Rust ajoute son application externe au catalogue par la feature explicite `thread-probe`. [Qualification du SDK](../novaOS/docs/rust-sdk-phase2-v0.20.0.md) · [Périmètre de clôture](../novaOS/docs/cloture-rust-v0.20.0.md)
 

@@ -1,6 +1,8 @@
-# NovaOS — Première stable serveur en mode texte
+# NovaOS v0.30.0 — Première pré-stable autonome
 
-**Décision approuvée par la MOA le 15 novembre 2026.** NovaOS v0.30.0 sera un serveur généraliste administrable et exploitable en mode texte. Une application serveur native devra pouvoir être installée, jointe depuis une autre machine, supervisée, sauvegardée et remise en service avec les droits attendus. La pile graphique complète est reportée après v0.30.0. QEMU x86_64 est la référence principale, QEMU AArch64 la seconde référence obligatoire. Le Tecra A50-J reste la cible physique expérimentale prioritaire. [Registre de décision](decisions.md) · [Plateformes de qualification](contrat-plateforme.md)
+Le périmètre gelé comprend l’installation physique, le serveur quotidien, les outils natifs Rust/C/C++, le débogage, l’auto-compilation, les API et les SDK FR/EN. La compatibilité des binaires natifs commence dès v0.30.0. [Décision et risques](jalon-prestable.md) · [English](jalon-prestable.en.md)
+
+**Décision approuvée par la MOA le 15 novembre 2026.** NovaOS v0.30.0 sera un serveur généraliste administrable et exploitable en mode texte. Une application serveur native devra pouvoir être installée, jointe depuis une autre machine, supervisée, sauvegardée et remise en service avec les droits attendus. La pile graphique complète est reportée après v0.30.0. QEMU x86_64 est la référence principale, QEMU AArch64 la seconde référence obligatoire. Le dossier de novembre identifiait le Tecra A50-J comme cible expérimentale. L’installation physique qualifiée rejoint les portes du candidat. [Registre de décision](decisions.md) · [Plateformes de qualification](contrat-plateforme.md)
 
 ## Lire le dossier serveur
 
@@ -11,7 +13,7 @@
 | Quel est le périmètre de la phase 1 v0.20.0 ? | [Bibliothèque système Rust et cycle de vie des threads](contrat-rust-threads.md) |
 | Comment un enfant de nsh accède-t-il à une donnée surprotégée et que devient ce droit après restauration ? | [Identités, délégations et garde des clés](contrat-autorisations.md) · [Limites et options du stockage P9](dependances-p9.md) |
 | Quels numéros et choix attendent encore une validation MOA/MOE ? | [Répartition proposée et dépendances critiques](proposition.md) |
-| Pourquoi les anciens documents plaçaient-ils NovaWM avant la stable ? | [Historique et sources](historique.md) · [Proposition antérieure figée](https://github.com/NaviStorm/NovaOS/blob/29049a50758f73d472f03ad733bcb3eac74b5259/novaOS/docs/reconciliation-v0300/proposition.md) |
+| Pourquoi les anciens documents plaçaient-ils NovaWM avant v0.30.0 ? | [Historique et sources](historique.md) · [Proposition antérieure figée](https://github.com/NaviStorm/NovaOS/blob/29049a50758f73d472f03ad733bcb3eac74b5259/novaOS/docs/reconciliation-v0300/proposition.md) |
 
 La réconciliation initiale portait sur les sources NovaOS v0.19.0 au commit `1b3bb5a8df767a09fa0671bcfd95e6e734693a3a`. Ses vérifications concernaient les documents, leurs liens et les verdicts à produire. La phase 1 de v0.20.0 a ajouté la bibliothèque Rust native et les threads utilisateur. La phase 2, également intégrée dans `main`, a qualifié la reprise de jonction et le SDK autonome 0.2.0. Le jalon NovaOS v0.20.0 est clos avec la livraison du SDK Rust natif `nova-system` 0.2.0. L’archive distribuée pour UTM AArch64 porte la version v0.17.0 et utilise NovaFS v0.9.13 P9. [Qualification de phase 1](../rust-threads-v0.20.0.md) · [Matrice de clôture](../cloture-rust-v0.20.0.md) · [Distribution](../../../distribution/README.md)
 

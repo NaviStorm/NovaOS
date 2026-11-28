@@ -1,0 +1,9 @@
+id,origin,ecosystem,publisher,baseline,reference,inputs,rights_review
+posix8,standard,POSIX,IEEE/The Open Group,POSIX.1-2024 Issue 8 (base edition),https://standards.ieee.org/ieee/1003.1/7700/,XBD + XSH + XCU + XRAT index; normative options and corrections tracked separately,publisher-terms
+linux612,os,Linux,Linux kernel,v6.12,https://docs.kernel.org/6.12/userspace-api/index.html,UAPI + per-ISA generated headers + userspace-api + Documentation/ABI,per-file-SPDX
+glibc240,third-party,GNU/Linux,GNU C Library,glibc-2.40,https://sourceware.org/glibc/libc.html,installed public headers + exported symbol versions + GNU manual,per-file-license
+mac15,os,macOS,Apple,macOS 15.0 SDK / Xcode 16.0,https://developer.apple.com/documentation/xcode-release-notes/xcode-16-release-notes,public SDK headers + module maps + swiftinterface + DocC; macOS availability,sdk-terms
+win26100,os,Windows,Microsoft,Windows 11 24H2 / Windows SDK 10.0.26100.9457,https://learn.microsoft.com/en-us/windows/apps/windows-sdk/downloads,public headers + IDL + WinMD + COM/WinRT metadata + Learn; partition and build guards,sdk-terms
+vulkan296,standard,cross-platform,Khronos,Vulkan-Headers v1.3.296,https://github.com/KhronosGroup/Vulkan-Headers/releases/tag/v1.3.296,registry/vk.xml + versioned spec + extensions and platform guards,per-file-license
+qt680,third-party,cross-platform,Qt Project,Qt 6.8.0,https://wiki.qt.io/Qt_6.8_Release,public module headers + QDoc + signals/properties and QML type descriptions,per-module-license
+onnx117,standard,cross-platform,ONNX Project,ONNX v1.17.0 / ai.onnx Relu schema 14,https://github.com/onnx/onnx/releases/tag/v1.17.0,versioned operator registry and documented type constraints; opset imports,per-file-license

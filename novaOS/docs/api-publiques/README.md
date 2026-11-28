@@ -1,22 +1,24 @@
 # Audit transversal des API système et des SDK
 
-**Révision auditée** `e1b799332863f0d058bebcebbe6aa5203e82b86d`, branche issue de 6C. Le registre inventorie **193 fonctions ou familles d’opérations dans 15 domaines**. Il rattache les 48 sélecteurs natifs à une fonction principale et conserve leur source canonique. **149** entrées sont retenues, **31** reportées et **13** exclues avec motif. Les 15 entrées NovaKeyStore sont des exigences de la première stable. [English report](README.en.md)
+**Révision auditée** `e1b799332863f0d058bebcebbe6aa5203e82b86d`, branche issue de 6C. Le registre inventorie **196 fonctions ou familles d’opérations dans 16 domaines**. Il rattache les 48 sélecteurs natifs à une fonction principale et conserve leur source canonique. **150** entrées sont retenues, **33** reportées et **13** exclues avec motif. Les 15 entrées NovaKeyStore sont des exigences de la pré-stable v0.30.0. [English report](README.en.md)
 
 | Livrable | Où vérifier |
 |---|---|
+| Catalogue des API externes et des frameworks | [Contrat FR](catalogue/README.md) · [EN](catalogue/README.en.md) · [Matrice par symbole](catalogue/entrees.csv) · [Sources versionnées](catalogue/sources.csv) |
 | Matrice d’observation, contrôle et notification | [Couverture par domaine](couverture.md) · [Lignes CSV et preuves](registre.csv) · [Schéma 1 et raisons des décisions](schema.toml) |
 | Comparaison fonctionnelle | [Linux, macOS, Windows, FreeBSD, Solaris et illumos](comparaison.md) |
 | ABI C, IPC, SDK, compatibilité et dépréciation | [Contrat FR](contrat.fr.md) · [EN](contrat.en.md) |
 | Garde native des clés, garanties et intégrations | [NovaKeyStore FR](../novakeystore/contrat.fr.md) · [EN](../novakeystore/contrat.en.md) |
 | Langues, portail, manuel hors ligne et CI | [Organisation et portes d’acceptation](recette.md) · [Fiche et exemple compilable](fiches/process/self/fr.toml) |
 | Preuves du présent audit | [Commandes, contrôles et limites](validation.md) |
+| Pré-stable autonome, gel et risques | [Décision et preuves de sortie](../reconciliation-v0300/jalon-prestable.md) |
 | Mandats à ouvrir | [Feuille de route pré-stable](../reconciliation-v0300/proposition.md) · [Exigences serveur](../reconciliation-v0300/exigences-serveur.md) |
 
 ## Lire les résultats
 
 Une entrée regroupe des opérations qui partagent fournisseur, contrat et jalon. O est une lecture, C une commande et N une notification ou une attente observable. Les colonnes se recouvrent. Chaque ligne donne des comparables externes, l’API existante ou son identifiant de conception, l’autorité nécessaire, la provenance locale, les langues documentées, la cible et le niveau de qualification. `native_selectors` attribue le sélecteur une fois pour la traçabilité. D’autres fonctions peuvent utiliser ce même transport. Les noms de droits en minuscules dans les propositions décrivent une autorité à spécifier ; ils ne créent aucune capacité. Le droit historique en majuscules renvoie à sa définition dans la source. Les lignes de services peuvent n’avoir besoin d’aucun sélecteur dédié. [ABI canonique](../../abi/syscalls.toml) · [Protocoles existants](../../abi/services.toml)
 
-- **Implémentation à la base.** 7 entrées livrées sur leur périmètre déclaré, 38 partielles, 6 de laboratoire, 129 proposées et 13 exclues. Un compteur de boot, un échantillon de labo et une API de télémétrie publique ont des portées différentes. Un résultat positif sur un sous-ensemble, comme le framebuffer ou les pages privées d’un enfant, ne valide pas le domaine entier.
+- **Implémentation à la base.** 7 entrées livrées sur leur périmètre déclaré, 38 partielles, 6 de laboratoire, 132 proposées et 13 exclues. Un compteur de boot, un échantillon de labo et une API de télémétrie publique ont des portées différentes. Un résultat positif sur un sous-ensemble, comme le framebuffer ou les pages privées d’un enfant, ne valide pas le domaine entier.
 - **Documentation.** `design` indique que la portée est décrite ici. `scoped-source` et `reference` désignent une source ou référence existante. `not-assessed` indique que la parité de cette langue reste à établir. Une paire de fiches est exercée sur `process.self`. Le mot `validated` exige revue et toutes les portes. Les 37 commandes de la recette v0.23.0 disposent d’un précédent pour l’aide et les pages locales dans les deux langues. Cela laisse ouverte la recette des SDK serveur. [Qualification CLI](../documentation-v0.23.0-phase2.md)
 - **Qualification.** Les deux ISA figurant sur une ligne constituent sa portée cible. Le profil d’exécution et les restrictions figurent dans `qualification` et `evidence`. `not-run` signifie qu’aucune recette de l’interface complète n’est revendiquée ici. Un mécanisme interne peut déjà avoir ses propres essais. Les 17 rattachements à une qualification historique ont un profil particulier. Aucun résultat de l’audit ne déclare la stable livrée.
 
@@ -35,8 +37,8 @@ Une entrée regroupe des opérations qui partagent fournisseur, contrat et jalon
 
 1. Avant le gel serveur, arrêter l’ensemble précis des symboles C, conventions des appels asynchrones et budget des files. Faire tourner de vrais clients Rust, C et C++ sur les deux invités. Réserver horloges, trace et observation intersession à des autorités explicites. Documenter le refus en l’absence de fournisseur matériel.
 2. Pour NovaKeyStore, décider provisionnement et preuve de fraîcheur de la racine, fournisseurs admissibles, restauration par classe de clé et budgets. L’obligation de livrer le composant est acquise. [Contrat bilingue et épreuves](../novakeystore/contrat.fr.md)
-3. Pour le réseau, conserver les objectifs v0.25.0 et la répartition v0.26.0 à v0.29.x approuvée dans une autre lignée Git. Les rôles supplémentaires et paramètres non déjà ratifiés restent à arbitrer. Les compilateurs natifs Rust/C/C++ et Cargo demeurent obligatoires avant la stable. CPython et l’hyperviseur natif restent post-stables.
+3. Pour le réseau, conserver les objectifs v0.25.0 et la répartition v0.26.0 à v0.29.x approuvée dans une autre lignée Git. Les rôles supplémentaires et paramètres non déjà ratifiés restent à arbitrer. Les compilateurs natifs Rust/C/C++ et Cargo demeurent obligatoires avant la pré-stable v0.30.0. CPython et l’hyperviseur natif restent post-stables.
 4. Nommer les responsables de traduction et de recette, choisir la chaîne de portail pérenne et fixer les enveloppes mémoire/performance avant mesures. Une publication du portail exige sa propre autorisation.
 5. L’inventaire doit s’étendre aux opérations exportées par chaque nouveau pilote, aux sorties détaillées par modèle de capteur ou de GPU, aux backends cryptographiques, à l’audio, à la caméra, à l’impression, aux formats d’assistance et aux bindings supplémentaires. Le registre consigne ces périmètres ou leurs dépendances. Les compatibilités binaires étrangères, les opérations illimitées par PID ou MMIO et les protocoles réseau interdits ne sont pas des objectifs du profil.
 
-La décision est soumise à la MOE pour les prochains mandats. Les critères de la première stable s’appliquent aussi aux bibliothèques et composants futurs.
+La décision est soumise à la MOE pour les prochains mandats. Les critères de la pré-stable v0.30.0 s’appliquent aussi aux bibliothèques et composants futurs.

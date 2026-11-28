@@ -1,0 +1,31 @@
+# v0.30.0 · first autonomous pre-stable release
+
+**Project owner decision, 28 November 2026. Functional scope frozen.** v0.30.0 must install natively on physical hardware, support daily operation of a complete server and native development, and build NovaOS from inside NovaOS. The first stable release will receive its version and date after qualification and feedback from daily use of the pre-stable release. Published revisions retain their original evidence. [Français](jalon-prestable.md) · [Official roadmap](proposition.md) · [Decision register](decisions.md)
+
+## Critical path and exit evidence
+
+| Stage | Dependency and candidate acceptance evidence |
+|---|---|
+| 1. Native foundation and contracts | Freeze public ABI and IPC formats per ISA, capability, memory, process, thread and file contracts. Deliver working native APIs for the frozen profile, official Rust/C/C++ SDKs and complete French and English references, examples and errors. Archive v0.30.0 ELF clients and manifests. Subsequent releases must execute these binaries unchanged on the same ISA within the same contracts and grants. This obligation starts with pre-stable. |
+| 2a. Installation and recovery | In parallel with tooling, qualify drivers and distribution on both reference VMs. Under separate physical authorization, identify supported hardware and a dedicated target, install, remove the installer, reboot from the target alone, verify data and exercise recovery. Record protection of other media and profile limits. Native installation on physical hardware is a release gate. Earlier Live observations only cover their tested paths. |
+| 2b. Daily development | On the native foundation run the Rust, C and C++ compilers, Cargo, linker and debugger inside NovaOS. On both ISAs build and run each sample from source. Exercise a breakpoint, delegated inspection, resume and refusal for another principal’s target. Record commands, symbols, diagnostics, versions and hashes. Deliver French and English help and manuals. Before v0.30.0 qualify the POSIX subset needed by server applications and these tools. |
+| 3. Self-hosted build | From the installed system use identified NovaOS sources and a versioned bootstrap toolchain. Build the kernel, required components and bootable distribution with tools running on NovaOS. List external inputs and bootstrap binaries, retain logs and hashes. Boot the rebuilt image, verify revision, memory, scheduler and native application launch. Repeat on announced architecture profiles. Record cross-builds on macOS as separate evidence. |
+| 4. Full server and daily use | Retain S01–S16 and existing acceptance gates on QEMU x86_64 and AArch64, including remote administration, networking, backups, recovery, documentation, rights and key security. Combine physical, application and self-build evidence for the same candidate. Record real use across sessions, reboots, update, incidents and recovery. Agree profiles, duration, performance and memory thresholds and stop criteria before testing. Publish gaps, impact and disposition. |
+
+Native tools depend on the native contracts. Physical installation and server qualification can proceed in parallel as their contracts freeze. At integration reviews, track dependencies, reusable evidence and evidence invalidated by changes. All paths converge on the same identified candidate. Existing CPU obligations (including qualification at 1,024 logical CPUs), networking, NovaFS, NovaAuth, NovaKeyStore, scalability, security, performance and memory gates keep their approved milestones. Adapters and services run in userspace. A new microkernel dependency requires a necessity assessment, measurement and authority review. [Server acceptance](acceptation-serveur.md) · [API and SDK audit](../api-publiques/README.en.md)
+
+## Scope control, risk and technical debt
+
+By default new features enter the backlog **after the future first stable release**. Previously approved deferrals retain their own schedule. Extended POSIX/Linux, Darwin and Win32 compatibility specifically follow **after v0.30.0** in successive releases. The documentary inventory can progress independently. Each change to the freeze needs a scope classification, cost, dependencies, impact on evidence and an owner decision. Fixes and qualification work needed to meet frozen requirements retain their priority.
+
+| ID | Owner | Signal and closure evidence | Status |
+|---|---|---|---|
+| R1 physical installation | Drivers and distribution | An ambiguous target or insufficient isolation puts other media at risk. Close with an approved dedicated target, separate consent, autonomous boot and tested recovery. | Open |
+| R2 host dependency | Toolchain | A generator, library, linker or debugger still runs outside NovaOS. Close with the build dependency manifest, language samples and a booted self-built image. | Open |
+| R3 ABI breakage | API and SDK maintainers | An existing client fails to load or requires more authority. Preserve the per-ISA corpus and exercise old binaries and denied operations on successors. | Open |
+| R4 service and rights recovery | Services, NovaFS, NovaAuth and NovaKeyStore | Remote management, recovery or revocation fails after an incident. Run approved scenarios and independently check data and rights. | Open |
+| D1 loader and adapter costs | Loader and SDK | Demand loading, code sharing or zero unused-layer cost lacks evidence. Measure pages, CPU and latency for each dependent subset before delivery. | To qualify |
+| D2 catalogue and language parity | Providers and documentation | External inventory, native mapping or translations are incomplete. Track gaps by edition, address server/toolchain blockers first and schedule the rest by module. | Open |
+| R5 daily operation | Integration and operations | Repeated workloads reveal instability, memory growth or latency regressions. Freeze thresholds, link incidents to the candidate, retest fixes and publish the usage report. | Open |
+
+At each review update status, owner, next check and evidence. Escalate unresolved blockers that conflict with frozen scope. Pre-stable acceptance and the future stable decision are distinct. These are acceptance criteria for future candidates. This audit supplies documentary evidence only.

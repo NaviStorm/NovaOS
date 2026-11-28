@@ -5,6 +5,7 @@ Chaque ligne du [registre](registre.csv) compte une seule fois par décision. O,
 | Domaine / Domain | Total | O | C | N | Retenu / Retain | Report / Defer | Exclu / Exclude |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | additional | 5 | 5 | 4 | 4 | 2 | 3 | 0 |
+| compat | 3 | 3 | 3 | 3 | 1 | 2 | 0 |
 | cpu | 19 | 13 | 5 | 1 | 19 | 0 | 0 |
 | desktop | 12 | 7 | 9 | 11 | 0 | 12 | 0 |
 | devices | 7 | 4 | 5 | 2 | 6 | 0 | 1 |
@@ -19,4 +20,4 @@ Chaque ligne du [registre](registre.csv) compte une seule fois par décision. O,
 | sdk | 7 | 1 | 6 | 0 | 5 | 2 | 0 |
 | services | 11 | 11 | 6 | 8 | 11 | 0 | 0 |
 | storage | 16 | 13 | 11 | 4 | 16 | 0 | 0 |
-| **Total** | 193 | 140 | 127 | 85 | 149 | 31 | 13 |
+| **Total** | 196 | 143 | 130 | 88 | 150 | 33 | 13 |
