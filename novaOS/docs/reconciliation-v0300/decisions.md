@@ -1,5 +1,9 @@
 # Registre des décisions d’architecture
 
+## Contrats transversaux et NovaKeyStore · 28 novembre 2026
+
+La MOA exige la compatibilité binaire stable dès v0.30.0, les trois SDK serveur, la parité française et anglaise et 24 mois minimum de dépréciation. NovaKeyStore devient le composant natif obligatoire de garde avant cette stable, distinct de NovaAuth. La décision tranche le responsable de garde resté ouvert dans ARC-011/012. Les mécanismes de provisionnement, de fraîcheur durable et de récupération restent à qualifier. Les décisions réseau du 27 novembre restent applicables. [Contrat public](../api-publiques/contrat.fr.md) · [NovaKeyStore](../novakeystore/contrat.fr.md) · [Jalons réseau](https://github.com/NaviStorm/NovaOS/blob/39b4fd1a99b8591b317ac09a5633cd63ba524c6b/novaOS/docs/reconciliation-v0300/decisions.md#validation-des-jalons-réseau)
+
 ## Décision permanente sur l’extensibilité
 
 La MOA impose l’absence de limites arbitraires pour toutes les ressources matérielles et logicielles, y compris NovaFS. Elle demande un audit progressif, des quotas explicites, des structures extensibles et une qualification du coût des petites machines. [Principes et critères de revue](../principes-extensibilite.md)
@@ -54,7 +58,7 @@ La MOA rend obligatoires la gestion générique des CPU modernes et hétérogèn
 
 ### Effet sur les décisions antérieures
 
-ARC-001 à ARC-003 restent les publications de référence. ARC-014 précise le produit v0.30.0 d’ARC-004, et ARC-015 fixe le report de la GUI. ARC-005 (CPython et hyperviseur) et ARC-006 (P9) demeurent applicables. ARC-014 à ARC-016 remplacent le profil conjoint « VM et bureau » proposé en ARC-007. ARC-017 et ARC-018 tranchent les exigences de fond d’ARC-008 à ARC-010. Les mécanismes de persistance et de garde des clés d’ARC-011/012 restent à décider. ARC-019 remplace le calendrier proposé en ARC-013. [État du registre avant cette décision](https://github.com/NaviStorm/NovaOS/blob/29049a50758f73d472f03ad733bcb3eac74b5259/novaOS/docs/reconciliation-v0300/decisions.md)
+ARC-001 à ARC-003 restent les publications de référence. ARC-014 précise le produit v0.30.0 d’ARC-004, et ARC-015 fixe le report de la GUI. ARC-005 (CPython et hyperviseur) et ARC-006 (P9) demeurent applicables. ARC-014 à ARC-016 remplacent le profil conjoint « VM et bureau » proposé en ARC-007. ARC-017 et ARC-018 tranchent les exigences de fond d’ARC-008 à ARC-010. Lors de cette décision, la persistance et la garde des clés d’ARC-011/012 restaient ouvertes. La décision transversale du 28 novembre confie la garde à NovaKeyStore. Le mécanisme de persistance reste à qualifier. ARC-019 remplace le calendrier proposé en ARC-013. [État du registre avant cette décision](https://github.com/NaviStorm/NovaOS/blob/29049a50758f73d472f03ad733bcb3eac74b5259/novaOS/docs/reconciliation-v0300/decisions.md)
 
 ## Historique du premier mandat d’arbitrage
 

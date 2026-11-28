@@ -1,5 +1,7 @@
 # Consignes NovaOS
 
+Appliquer le [contrat transversal](docs/api-publiques/contrat.fr.md) aux protocoles, pilotes, services, SDK et futurs composants. NovaAuth authentifie la session et [NovaKeyStore](docs/novakeystore/contrat.fr.md) contrôle chaque usage de clé. Vérifier la matrice, les anciens clients et les références FR/EN avant de qualifier une API.
+
 ## Noyau, ABI et services
 
 Appliquer le [contrat permanent d’extensibilité](docs/principes-extensibilite.md) aux nouvelles représentations, allocations et interfaces. Qualifier séparément capacité matérielle, format, code, quota et capacité mesurée.

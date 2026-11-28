@@ -1,5 +1,7 @@
 # Consignes NovaFS
 
+Appliquer le [contrat public transversal](../novaOS/docs/api-publiques/contrat.fr.md) aux interfaces moteur, VFS, bloc et outils. Distinguer le format P9, le protocole et la façade FFI. Pour la stable, relier les clés de volume à la politique [NovaKeyStore](../novaOS/docs/novakeystore/contrat.fr.md) et éprouver les anciennes vues et les restaurations sans réactiver un droit retiré.
+
 ## Moteur et compatibilité
 
 Appliquer la [grille d’extensibilité commune](../novaOS/docs/principes-extensibilite.md) aux volumes, extents, compteurs, formats persistants et caches. Conserver les preuves et la compatibilité des formats lors de toute évolution future.

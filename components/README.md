@@ -1,5 +1,7 @@
 # Composants utilisateur
 
+Les commandes, bibliothèques et futurs composants livrent ensemble contrats, aide, erreurs utilisateur, manuels, versions et exemples français/anglais. [Critères transversaux](../novaOS/docs/api-publiques/recette.md)
+
 Le workspace Cargo construit un ELF Rust `no_std + alloc` par programme, pour x86_64 et AArch64. Le shell et les commandes utilisent la bibliothèque native de NovaOS.
 
 | Répertoire | Contenu |

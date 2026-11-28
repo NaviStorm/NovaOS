@@ -6,6 +6,14 @@ Le serveur doit afficher le mode Secure Boot et l’assurance correspondante. En
 
 Les 181 exigences du premier audit restent identifiables dans les [domaines système](socle.md), les [domaines données](donnees.md) et les [domaines applicatifs](applications.md). Les priorités conditionnelles formulées alors doivent se lire à la lumière de la décision serveur. La présente matrice précise les contrats manquants pour ce produit. **Partiel** désigne une fonction disponible sur un profil plus étroit. **À réaliser** désigne un chemin serveur absent des livraisons examinées. Un résultat d’essai pour la stable exigera un binaire candidat et son profil.
 
+## API et garde des clés avant v0.30.0
+
+Les trois SDK serveur doivent accéder aux contrats natifs avec la même sémantique, sur les deux ISA. Geler les conventions de bibliothèque par architecture, exercer les exécutables historiques et fournir documentation, exemples et migration FR/EN. Toute autorisation, y compris une dérogation de sécurité, relève du contrat transversal. [Audit et dépendances](../api-publiques/README.md)
+
+NovaKeyStore assure la garde des clés et secrets. NovaAuth atteste la session. Exiger par clé, service et opération la séparation lecture, usage et administration, la rotation et la révocation, une stratégie de destruction et de reprise, des journaux expurgés et un niveau de garde vérifiable. Qualifier fournisseur logiciel et interfaces TPM/HSM/composant sécurisé selon la politique. Les recettes physiques conservent leur autorité propre. [Sécurité et recette par client](../novakeystore/contrat.fr.md) · [English](../novakeystore/contrat.en.md)
+
+Les lots et exclusions réseau du 27 novembre complètent les lignes historiques ci-dessous. Les rôles et les deux architectures gardent les critères de la décision publiée. [Matrice de recette réseau approuvée](https://github.com/NaviStorm/NovaOS/blob/39b4fd1a99b8591b317ac09a5633cd63ba524c6b/novaOS/docs/reconciliation-v0300/acceptation-serveur.md#matrice-réseau)
+
 ## Décision CPU pré-stable du 28 novembre 2026
 
 La MOA rend obligatoires la gestion générique des CPU modernes et hétérogènes sur x86_64 et AArch64, les trois politiques de placement et la qualification d’au moins 1 024 CPU logiques. La recette distingue chaque architecture, plateforme, mécanisme et niveau de preuve. Une configuration à quatre cœurs physiques ou seize vCPU couvre uniquement son profil. [Architecture CPU, jalons et recette](cpu-prestable.md)

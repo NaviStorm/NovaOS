@@ -104,6 +104,8 @@ Les images de développement se construisent aujourd’hui depuis le workspace N
 
 ## Feuille de route
 
+Le profil serveur v0.30.0 exige les SDK natifs Rust, C et C++, les contrats de services versionnés, la documentation FR/EN et la conservation des exécutables stables sur chaque architecture. NovaKeyStore, distinct de NovaAuth, est obligatoire pour la garde des clés et secrets. Les lots réseau approuvés du 27 novembre, jusqu’à v0.29.x, restent exigibles. NovaGPU, NovaWM et NovaUI appliquent les mêmes règles à leur livraison. [Audit et matrice](novaOS/docs/api-publiques/README.md) · [Contrat NovaKeyStore](novaOS/docs/novakeystore/contrat.fr.md) · [Jalons réseau validés](https://github.com/NaviStorm/NovaOS/blob/39b4fd1a99b8591b317ac09a5633cd63ba524c6b/novaOS/docs/reconciliation-v0300/proposition.md#jalons-réseau-validés)
+
 La feuille de route privilégie les standards matériels modernes. Elle prévoit la conservation d’un mécanisme ancien uniquement si un matériel moderne admissible en a encore besoin. La prise en charge des périphériques obsolètes reste facultative. [Critères de plateforme](novaOS/docs/reconciliation-v0300/contrat-plateforme.md)
 
 Chaque jalon audite les bornes du composant concerné, les petits profils et son comportement au dépassement. La revue couvre également la RAM et les largeurs d’adresse futures, les bus, périphériques, volumes, fichiers, connexions et capacités NovaFS. [Programme d’audit progressif](novaOS/docs/principes-extensibilite.md#programme-daudit-progressif)

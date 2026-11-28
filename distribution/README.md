@@ -1,5 +1,7 @@
 # Distribution NovaOS
 
+Pour la première stable, archiver par ISA les anciens exécutables, SDK et manifestes de symboles et les rejouer sans recompilation. Publier les notes, migrations et dépréciations FR/EN. [Contrats et critères de distribution](../novaOS/docs/api-publiques/recette.md)
+
 Les noyaux et les ISO de développement AArch64 et x86_64 construits depuis `main` affichent 0.20.0 après l’intégration des deux phases Rust. Le jalon NovaOS v0.20.0 est clos avec la livraison du SDK Rust natif `nova-system` 0.2.0. Les images ordinaires utilisent VirtIO-blk avec polling. Le banc de qualification Rust ajoute son application externe au catalogue par la feature explicite `thread-probe`. [Qualification du SDK](../novaOS/docs/rust-sdk-phase2-v0.20.0.md) · [Périmètre de clôture](../novaOS/docs/cloture-rust-v0.20.0.md)
 
 L’archive UTM distribuée fournit l’installateur NovaOS v0.17.0 AArch64 pour UTM 5.0.8 à un vCPU avec le shell de scripts, l’éditeur `vi` et NovaFS v0.9.13 P9. L’archive contient le support QCOW2 en lecture seule et le firmware expérimental propre à chaque VM. [Télécharger l’image](images/novaos-0.17.0-utm-aarch64.tar.gz) · [Créer la VM et installer NovaOS](../novaOS/docs/fusion-smp-v0.17.0.md#installation-dans-utm)
