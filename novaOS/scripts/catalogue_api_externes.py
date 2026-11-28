@@ -2,6 +2,8 @@
 import argparse
 import csv
 import json
+import subprocess
+import sys
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -81,6 +83,8 @@ def main():
             result = compare(*(snapshot(path) for path in args.snapshots))
         else:
             result = validate_inventory()
+            checker = Path(__file__).parent/"inventaire_externe"/"controle.py"
+            subprocess.run([sys.executable,"-B",str(checker)],check=True)
     except (OSError, ValueError, csv.Error) as error:
         parser.exit(1, f"{error}\n")
     print(json.dumps(result, indent=2, ensure_ascii=False))

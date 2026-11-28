@@ -81,20 +81,70 @@
       "sha256": "d14890689e43ab4165166232d097d6325db29ef24347ad7298590a4845e34294",
       "bytes": 491897
     },
+    "doc-_print.json": {
+      "url": "https://api.github.com/repos/MicrosoftDocs/sdk-api/git/trees/796f36d2aaf83d967e7cd52fbf7ad8dbcd153d26",
+      "sha256": "531c2cbf71aa31026af60e98df41fcf3c06ddb9e0cbc358afe77508f624baeae",
+      "bytes": 767
+    },
     "doc-audioclient.json": {
       "url": "https://api.github.com/repos/MicrosoftDocs/sdk-api/git/trees/f87ffabfbc802902311d12ec6926061667268105",
       "sha256": "172dace666a51728f537c8d7e1796e637eb524df0cf04119446d281d091b7f6d",
       "bytes": 23451
+    },
+    "doc-bcrypt.json": {
+      "url": "https://api.github.com/repos/MicrosoftDocs/sdk-api/git/trees/eef8ab3ec57aba23499398809ef92a7003f99a55",
+      "sha256": "f6f7bf7f4af0f5681bbbbd6cd225983f775e7f045eb92b63cd6dd64e659a46e1",
+      "bytes": 31696
+    },
+    "doc-d3d12.json": {
+      "url": "https://api.github.com/repos/MicrosoftDocs/sdk-api/git/trees/170c03c60dfda1ab029e19d498fe430a565359e1",
+      "sha256": "a6d0958721ca16ccec30d84c246dbbf38decec6843ad9ce2cabf5fa7c2fb20da",
+      "bytes": 211799
+    },
+    "doc-directml.json": {
+      "url": "https://api.github.com/repos/MicrosoftDocs/sdk-api/git/trees/c26e12191b1760e8a63b43fc0299fa82ab76e87d",
+      "sha256": "b53709e021b65beddf019e6bc73e8b3ee795c320505ca901d6170046c31b11d8",
+      "bytes": 76817
+    },
+    "doc-dwrite.json": {
+      "url": "https://api.github.com/repos/MicrosoftDocs/sdk-api/git/trees/bd05c2bf7a2551c7314c00c3beed2f0b7331afcc",
+      "sha256": "ca2de520b6e9ebda474260543ee0ebda65e48445defb4e34f1208ebaf26e2e5c",
+      "bytes": 83954
+    },
+    "doc-dxgi.json": {
+      "url": "https://api.github.com/repos/MicrosoftDocs/sdk-api/git/trees/8bc5a1fe43477549171266e45ea90cc922fd1ab4",
+      "sha256": "0ddd6c7bd71db897de61f0050b40f41d2769a2bffbd8fd7ea8847762a5cd8223",
+      "bytes": 26472
     },
     "doc-fileapi.json": {
       "url": "https://api.github.com/repos/MicrosoftDocs/sdk-api/git/trees/28e3d11a26db8bfa6bf03da8909d1f8af5efde73",
       "sha256": "e36c51eda242b616179d2e419c8d6c3e03f393bcf3fdff71c41084d5b681c2af",
       "bytes": 34366
     },
+    "doc-handleapi.json": {
+      "url": "https://api.github.com/repos/MicrosoftDocs/sdk-api/git/trees/924aa4c26e32383e3e802b370540f36901289c8f",
+      "sha256": "a2448e27031eadc3a8eb09ee45846022bfcd2859ab419ceb66f82a95748e80b1",
+      "bytes": 2008
+    },
+    "doc-ioapiset.json": {
+      "url": "https://api.github.com/repos/MicrosoftDocs/sdk-api/git/trees/0f7856d26aec5fdb8cfcbae1cfd714bc4d25912e",
+      "sha256": "736011afb84c76da2eebdb19fbd8bb302f271cdbac4ca65d7dfabecce121c68a",
+      "bytes": 3540
+    },
     "doc-memoryapi.json": {
       "url": "https://api.github.com/repos/MicrosoftDocs/sdk-api/git/trees/956c5c6ecc6490b03149abc118f4f8502d99c12b",
       "sha256": "4d10205f11383655217d60b4799e451e87a631a2f4c0afdbeac17e4176a7d29e",
       "bytes": 19221
+    },
+    "doc-mfapi.json": {
+      "url": "https://api.github.com/repos/MicrosoftDocs/sdk-api/git/trees/899a452e889023aa574aa295f50902bbf81d4422",
+      "sha256": "82debc83dc08a72dfdb6d7c14f773f84bbc351212e1a443f28401d1cf76d9d28",
+      "bytes": 57787
+    },
+    "doc-mmdeviceapi.json": {
+      "url": "https://api.github.com/repos/MicrosoftDocs/sdk-api/git/trees/2ee2c5f262381c2674a7740d45b5be46aef52025",
+      "sha256": "880d14484b88ab1b537c23ff5816a71a037e98145a776b5bb83ef71413180979",
+      "bytes": 14481
     },
     "doc-mmeapi.json": {
       "url": "https://api.github.com/repos/MicrosoftDocs/sdk-api/git/trees/0b32faf82aeec420aa771a0486e5471042daa3df",
@@ -126,15 +176,40 @@
       "sha256": "3784b730c1642b7f54419a86312e618505a04787ba82bafc8f612a6e3371151f",
       "bytes": 120032
     },
+    "doc-synchapi.json": {
+      "url": "https://api.github.com/repos/MicrosoftDocs/sdk-api/git/trees/54cda338f63515a8d1f5292bc35d3b1226d88710",
+      "sha256": "60247db81f6a00e3e49845c7ee4e510707ab49fb9f7b76d5fe5b55db4ca95758",
+      "bytes": 19681
+    },
+    "doc-sysinfoapi.json": {
+      "url": "https://api.github.com/repos/MicrosoftDocs/sdk-api/git/trees/bcdd04134e9c2e30f987fa35c3299c7f4ffcb35d",
+      "sha256": "3f6e7e68a2f5afeac158b8a0482999dc83692b191aa1e3d100f5c5cd19ffda7b",
+      "bytes": 14696
+    },
+    "doc-timezoneapi.json": {
+      "url": "https://api.github.com/repos/MicrosoftDocs/sdk-api/git/trees/d3f254ff67ebd89bd00302c751eff992537a2e32",
+      "sha256": "af47e024a6e115e7e3e5c7c86c429e77861a692f64874e9648a7545942a931ac",
+      "bytes": 5244
+    },
     "doc-uiautomationclient.json": {
       "url": "https://api.github.com/repos/MicrosoftDocs/sdk-api/git/trees/c53b378dfb6a944a6cb3b825db99a03ea23b6b9d",
       "sha256": "6a8caad978e61baa69a4a4292a7e0c94c072bcd3efd097dd8197199e04521327",
       "bytes": 199254
     },
+    "doc-wincrypt.json": {
+      "url": "https://api.github.com/repos/MicrosoftDocs/sdk-api/git/trees/5163b30382caf49ca5f3ff063cf3d5a19cb43816",
+      "sha256": "6540f4a72a9eb5b73e0c0e0d161dac82ac1c2fae04650f683564670d821cace4",
+      "bytes": 171994
+    },
     "doc-wingdi.json": {
       "url": "https://api.github.com/repos/MicrosoftDocs/sdk-api/git/trees/d3c58c5aa92f46a0ad4a012344cd328e9465d19d",
       "sha256": "3e0c9579b41fa8d606b11cfd2febee66075fcca64934c8e3e6f3544b2f982483",
       "bytes": 172446
+    },
+    "doc-winhttp.json": {
+      "url": "https://api.github.com/repos/MicrosoftDocs/sdk-api/git/trees/addd5a9f9cba28836895df9bfa06b03da2f9828a",
+      "sha256": "fb3a92fb4238389c5fdf3a49172fe726cf26d01738c17a4e1560e9822991d6fb",
+      "bytes": 25838
     },
     "doc-winsock2.json": {
       "url": "https://api.github.com/repos/MicrosoftDocs/sdk-api/git/trees/0ea4607706ceac9e414c2083d864399d28ebd1a2",
@@ -145,6 +220,11 @@
       "url": "https://api.github.com/repos/MicrosoftDocs/sdk-api/git/trees/07e16940b805586ade55b933aa6d82b439af30fa",
       "sha256": "4b31e93ed26caac7d01fe908e89e2ac9c697d01fd925eeadb8889a95b2369b4b",
       "bytes": 278324
+    },
+    "doc-xpsprint.json": {
+      "url": "https://api.github.com/repos/MicrosoftDocs/sdk-api/git/trees/072ca9c65a6e139c62887db3018c05436508f780",
+      "sha256": "e43f896a4266bfd4e362d203c4080642a96e2b1cd6f29334b426b25b578d2b1e",
+      "bytes": 3224
     },
     "glibc-2.39.tar.xz": {
       "url": "https://ftp.gnu.org/gnu/glibc/glibc-2.39.tar.xz",
@@ -795,6 +875,16 @@
       "url": "https://raw.githubusercontent.com/microsoft/windows-rs/0.58.0/crates/libs/sys/src/Windows/Win32/UI/WindowsAndMessaging/mod.rs",
       "sha256": "22bbb382b763fc4a82192c8ea952ad0985ce820623770687c4b300c1335ae0b3",
       "bytes": 222015
+    },
+    "winmd-71.0.14-preview.nupkg": {
+      "url": "https://api.nuget.org/v3-flatcontainer/microsoft.windows.sdk.win32metadata/71.0.14-preview/microsoft.windows.sdk.win32metadata.71.0.14-preview.nupkg",
+      "sha256": "d698e1d0e28d3b1fbdc36842092eb680d22ab147f4f61c6eb1eea59efbe60fa2",
+      "bytes": 6491896
+    },
+    "winmd-71.0.45-preview.nupkg": {
+      "url": "https://api.nuget.org/v3-flatcontainer/microsoft.windows.sdk.win32metadata/71.0.45-preview/microsoft.windows.sdk.win32metadata.71.0.45-preview.nupkg",
+      "sha256": "c26f8ac7190dcd5599d074b534c5e2c1860cca84e107a63090ac22aceb7ad556",
+      "bytes": 6669399
     }
   },
   "jobs": [
@@ -2746,5 +2836,73 @@
         "glibc-2.40.tar.xz"
       ]
     }
-  ]
+  ],
+  "winmd": {
+    "packages": {
+      "71.0.14-preview": "winmd-71.0.14-preview.nupkg",
+      "71.0.45-preview": "winmd-71.0.45-preview.nupkg"
+    },
+    "indexes": {
+      "_print": "doc-_print.json",
+      "audioclient": "doc-audioclient.json",
+      "bcrypt": "doc-bcrypt.json",
+      "d3d12": "doc-d3d12.json",
+      "directml": "doc-directml.json",
+      "dwrite": "doc-dwrite.json",
+      "dxgi": "doc-dxgi.json",
+      "fileapi": "doc-fileapi.json",
+      "handleapi": "doc-handleapi.json",
+      "ioapiset": "doc-ioapiset.json",
+      "memoryapi": "doc-memoryapi.json",
+      "mfapi": "doc-mfapi.json",
+      "mmdeviceapi": "doc-mmdeviceapi.json",
+      "mmeapi": "doc-mmeapi.json",
+      "namedpipeapi": "doc-namedpipeapi.json",
+      "processthreadsapi": "doc-processthreadsapi.json",
+      "profileapi": "doc-profileapi.json",
+      "securitybaseapi": "doc-securitybaseapi.json",
+      "setupapi": "doc-setupapi.json",
+      "synchapi": "doc-synchapi.json",
+      "sysinfoapi": "doc-sysinfoapi.json",
+      "timezoneapi": "doc-timezoneapi.json",
+      "uiautomationclient": "doc-uiautomationclient.json",
+      "wincrypt": "doc-wincrypt.json",
+      "wingdi": "doc-wingdi.json",
+      "winhttp": "doc-winhttp.json",
+      "winsock2": "doc-winsock2.json",
+      "winuser": "doc-winuser.json",
+      "xpsprint": "doc-xpsprint.json"
+    },
+    "domains": {
+      "namedpipeapi": "system",
+      "processthreadsapi": "system",
+      "memoryapi": "system",
+      "fileapi": "storage",
+      "winsock2": "network",
+      "securitybaseapi": "security",
+      "mmeapi": "multimedia",
+      "audioclient": "audio",
+      "winuser": "ui",
+      "uiautomationclient": "accessibility",
+      "setupapi": "devices",
+      "wingdi": "graphics",
+      "profileapi": "system",
+      "bcrypt": "cryptography",
+      "d3d12": "gpu",
+      "directml": "ai",
+      "dwrite": "graphics",
+      "dxgi": "graphics",
+      "handleapi": "system",
+      "ioapiset": "storage",
+      "mfapi": "multimedia",
+      "mmdeviceapi": "audio",
+      "synchapi": "system",
+      "sysinfoapi": "system",
+      "timezoneapi": "system",
+      "wincrypt": "cryptography",
+      "winhttp": "network",
+      "_print": "printing",
+      "xpsprint": "printing"
+    }
+  }
 }

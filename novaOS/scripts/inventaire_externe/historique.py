@@ -3,6 +3,8 @@ import argparse
 import json
 import re
 import sys
+import tomllib
+from datetime import date
 
 from collecte import BASE, FIELDS, read_csv
 
@@ -14,16 +16,18 @@ AXES = {
     "posix": ("POSIX", "POSIX.1", "POSIX.1"),
     "apple": ("macOS", "Apple DocC capture", "macOS"),
     "apple-sdk": ("macOS", "macOS SDK", "macOS"),
+    "winmd": ("Windows", "Microsoft.Windows.SDK.Win32Metadata", "Windows"),
     "windows": ("Windows", "windows-sys", "Windows"),
     "vulkan": ("cross-platform", "Vulkan-Headers", "Vulkan core"),
     "opencl": ("cross-platform", "OpenCL-Docs", "OpenCL core"),
     "onnx": ("cross-platform", "ONNX", "ai.onnx opset"),
     "qt": ("cross-platform", "Qt Widgets documentation", "Qt Widgets"),
+    "nova-sdk": ("NovaOS", "nova-system Rust SDK", "nova-system Rust SDK"),
     "novaos": ("NovaOS", "NovaOS revision", "NovaOS"),
 }
 STATUS_FIELDS = ("introduced","first_available","stabilized","deprecated","deprecated_date",
                  "removal_planned","removed","replacement")
-INPUTS = ("observations.csv","sdk-apple.csv","historique-natif.csv")
+INPUTS = ("observations.csv","sdk-apple.csv","historique-natif.csv","sdk-nova.csv","winmd.csv")
 
 
 def availability_class(row):
@@ -32,6 +36,8 @@ def availability_class(row):
     if row["provider"] == "novaos":
         return {"delivered":"delivered", "dispatched":"dispatched", "proposed":"planned",
                 "excluded":"excluded", "partial":"partial", "lab":"lab"}[row["implementation"]]
+    if row["provider"] == "nova-sdk":
+        return "delivered"
     if row["provider"] == "apple-sdk":
         return "linked"
     if row["provider"] == "glibc":
@@ -40,7 +46,9 @@ def availability_class(row):
 
 
 def records():
-    for name in INPUTS:
+    archived_sdks = sorted(p.name for p in BASE.glob("sdk-apple-[0-9]*.csv")
+                           if re.fullmatch(r"sdk-apple-[0-9.]+\.csv",p.name))
+    for name in (*INPUTS,*archived_sdks):
         for row in read_csv(BASE/name):
             platform, edition_axis, lifecycle_axis = AXES[row["provider"]]
             yield dict(row, platform=platform, edition_axis=edition_axis, lifecycle_axis=lifecycle_axis,
@@ -57,6 +65,29 @@ def records():
                    evidence="entrees.csv#"+seed["id"], semantic_profile="seed:"+seed["id"],
                    limits=seed["contract_fr"]+" / "+seed["contract_en"], status="manual-reference")
         yield row
+
+
+def timeline_events():
+    source=json.loads((BASE/"evenements.json").read_text())
+    if source["schema"]!=1:
+        raise ValueError("unknown event format")
+    for event in source["events"]:
+        if event["date"]:
+            date.fromisoformat(event["date"])
+        if not all(event.get(k) for k in ("id","axis","edition","reference","evidence","fr","en")):
+            raise ValueError("unattributed event")
+        yield dict(event,record_type="event")
+    ledger=json.loads((BASE/"cycles-natifs.json").read_text())
+    for entry in ledger["notices"]:
+        path=(BASE.parent/entry["notice"]).resolve()
+        if not path.is_relative_to(BASE.parent):
+            raise ValueError("invalid notice")
+        notice=tomllib.loads(path.read_text())
+        yield dict(record_type="event",id="nova."+entry["id"],event="deprecation",axis="NovaOS",
+                   deprecated=notice["version"],deprecated_date=notice["announced"],
+                   removal_planned=entry.get("removal_planned"),removed=entry.get("removed"),
+                   removed_date=entry.get("removed_date"),replacement=notice["replacement"],
+                   reference=notice["notice"],evidence=entry["notice"])
 
 
 def edition_rows(rows, provider, edition, module=None):
@@ -105,10 +136,18 @@ def version(text):
 
 
 def at_platform(row, requested):
+    if row["provider"] == "windows":
+        if not row["limits"].startswith("{"):
+            return "unknown"
+        spec = json.loads(row["limits"])
+        for field in ("target-min-winverclnt","target-min-winversvr"):
+            minimum=spec[field].partition("[")[0].strip()
+            if requested.casefold()==minimum.casefold():
+                return "documented-minimum"
+        return "unknown"
     target = version(requested)
-    for value,state in ((row["removed"],"removed"),):
-        if value and target >= version(value):
-            return state
+    if row["removed"] and target >= version(row["removed"]):
+        return "removed"
     since = row["first_available"] or row["introduced"]
     if since and target < version(since):
         return "before-availability"
@@ -134,6 +173,7 @@ def main():
     listing.add_argument("provider")
     listing.add_argument("edition")
     listing.add_argument("--module")
+    listing.add_argument("--available",action="store_true",help="omit plans, exclusions, withdrawals and manual seeds")
     listing.add_argument("--id")
     listing.add_argument("--arch")
     listing.add_argument("--status",choices=("documented","dispatched","delivered","planned","excluded",
@@ -144,7 +184,7 @@ def main():
     diff.add_argument("current")
     diff.add_argument("--module")
     platform = sub.add_parser("platform")
-    platform.add_argument("provider", choices=("apple","linux","onnx"))
+    platform.add_argument("provider", choices=("apple","apple-sdk","linux","onnx","windows"))
     platform.add_argument("edition",help="source documenting the bounds")
     platform.add_argument("version",help="version on the lifecycle axis")
     platform.add_argument("--id")
@@ -157,7 +197,8 @@ def main():
         hits = [r for r in rows if r["id"] == args.id]
         if not hits:
             raise ValueError("unknown id: "+args.id)
-        emit(hits)
+        emit(dict(r,record_type="observation") for r in hits)
+        emit(e for e in timeline_events() if e["id"] == args.id)
     elif args.command == "diff":
         emit(changes(edition_rows(rows,args.provider,args.previous,args.module),
                      edition_rows(rows,args.provider,args.current,args.module)))
@@ -165,9 +206,11 @@ def main():
         hits = edition_rows(rows,args.provider,args.edition,args.module)
         emit(r for r in hits if (not args.id or args.id == r["id"])
              and (not args.arch or args.arch in r["architecture"].split("+"))
-             and (not args.status or args.status == r["status"]))
+             and (not args.status or args.status == r["status"])
+             and (not args.available or r["status"] in {"delivered","dispatched","linked","abi-listed","documented"}))
     else:
-        version(args.version)
+        if args.provider!="windows":
+            version(args.version)
         hits = edition_rows(rows,args.provider,args.edition)
         emit(dict(r,requested_version=args.version,documented_interval=at_platform(r,args.version))
              for r in hits if not args.id or r["id"] == args.id)

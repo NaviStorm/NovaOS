@@ -40,7 +40,7 @@ def exports(text, target):
     return result
 
 
-def link_imports(arch, sdk, names):
+def link_imports(arch, sdk, names, version):
     remaining=set(names)
     if any(not re.fullmatch(r"[A-Za-z_$][A-Za-z0-9_$]*",name) for name in remaining):
         raise ValueError("unexpected Mach-O name")
@@ -50,7 +50,7 @@ def link_imports(arch, sdk, names):
         for attempt in range(2):
             code=".text\n.globl _main\n_main:\n"+("mov w0, #0\nret" if arch=="arm64" else "xor %eax,%eax\nret")+"\n.data\n"
             code+="".join(".quad "+name+"\n" for name in sorted(remaining))
-            p=subprocess.run(["/usr/bin/clang","-arch",arch,"-isysroot",sdk,"-x","assembler","-","-o",exe],
+            p=subprocess.run(["/usr/bin/clang","-arch",arch,"-isysroot",sdk,"-mmacosx-version-min="+version,"-x","assembler","-","-o",exe],
                              input=code,text=True,capture_output=True,timeout=60)
             if p.returncode==0:
                 return remaining & set(output(["/usr/bin/nm","-uj",exe]).splitlines())
@@ -61,9 +61,27 @@ def link_imports(arch, sdk, names):
     raise ValueError("inconsistent linker results")
 
 
-def collect(cache):
-    sdk=Path(output(["xcrun","--sdk","macosx","--show-sdk-path"]).strip()).resolve()
-    version=output(["xcrun","--sdk","macosx","--show-sdk-version"]).strip()
+def availability(text, names):
+    result = {}
+    symbol = None
+    for line in text.splitlines():
+        if re.match(r"^[|`]-",line):
+            match = re.search(r"FunctionDecl .*?\b(\w+) '",line)
+            symbol = match[1] if match and match[1] in names else None
+        elif symbol and "AvailabilityAttr " in line:
+            match = re.search(r"> (?:Inherited )?macos ([\d.]+) ([\d.]+) ([\d.]+) ",line)
+            if match:
+                facts = dict(zip(("introduced","deprecated","removed"),
+                                 (v if v != "0" else "" for v in match.groups())))
+                if symbol in result and result[symbol] != facts:
+                    raise ValueError("divergent macOS availability: "+symbol)
+                result[symbol] = facts
+    return result
+
+
+def collect(cache, sdk=None):
+    sdk=(sdk or Path(output(["xcrun","--sdk","macosx","--show-sdk-path"]).strip())).resolve()
+    version=json.loads((sdk/"SDKSettings.json").read_text())["Version"]
     clang="/usr/bin/clang"
     resource=Path(output([clang,"-print-resource-dir"]).strip()).resolve()
     src="".join(f"#include <{name}>\n" for name in HEADERS)
@@ -82,10 +100,13 @@ def collect(cache):
             inputs[label]=hashlib.sha256(p.read_bytes()).hexdigest()
         return label
     register(sdk/"SDKSettings.json")
+    prefix = "sdk-apple" if version == "27.2" else "sdk-apple-"+version
+    if not re.fullmatch(r"\d+(?:\.\d+)+",version):
+        raise ValueError("unexpected Apple SDK version")
     rows,coverage,gaps=[],[],[]
     mappings={i:r for r in read_csv(BASE/"rapprochements.csv") for i in r["symbols"].split()}
     for arch,t in [("aarch64","arm64"),("x86_64","x86_64")]:
-        cmd=[clang,"-x","c","-std=c11","-D_DARWIN_C_SOURCE","-arch",t,"-isysroot",sdk.as_posix(),"-fno-modules"]
+        cmd=[clang,"-x","c","-std=c11","-D_DARWIN_C_SOURCE","-arch",t,"-isysroot",sdk.as_posix(),"-fno-modules","-mmacosx-version-min="+version]
         deps=output(cmd+["-M","-"],src).replace("\\\n"," ").split(":",1)[1]
         for p in shlex.split(deps):
             if p!="-":
@@ -99,12 +120,13 @@ def collect(cache):
                 if name in syms and syms[name]!=value:
                     raise ValueError(f"{name}: conflicting SDK declaration")
                 syms[name]=value
+        attrs = availability(output(cmd+["-Xclang","-ast-dump","-fsyntax-only","-"],src),set(syms))
         linked={}
         for file in sorted((sdk/"usr/lib/system").glob("*.tbd")):
             register(file)
             for sym in exports(file.read_text(),t):
                 linked.setdefault(sym,[]).append(file.stem)
-        imports=link_imports(t,sdk,{mangled for _,mangled in syms.values()})
+        imports=link_imports(t,sdk,{mangled for _,mangled in syms.values()},version)
         data=Inventory(expected=set(syms))
         for name,(declaration,mangled) in sorted(syms.items()):
             # Clang Mach-O mangling includes the external underscore. Do not
@@ -121,7 +143,8 @@ def collect(cache):
                        assessment="unassessed",implementation="unimplemented",qualification="not-run",
                        semantic_profile="candidate:"+mapping["profile"] if mapping else "unreviewed",
                        reference="https://developer.apple.com/documentation/xcode-release-notes",
-                       evidence="sdk-apple-preuves.json")
+                       evidence=prefix+"-preuves.json")
+            row.update(attrs.get(name,{}))
             rows.append(row)
             data.facts[name]=row
         job=dict(provider="apple-sdk",edition=version,module="public-C/"+arch,format="sdk")
@@ -130,17 +153,18 @@ def collect(cache):
         gaps.extend(missing)
     proof={"sdk":version,"compiler":output([clang,"--version"]).splitlines()[0],"headers":HEADERS,
            "posix_index_sha256":digest((cache/"posix-index.html").read_bytes()),"input_sha256":inputs}
-    return {"sdk-apple.csv":csv_bytes(FIELDS,rows),"sdk-apple-couverture.csv":csv_bytes(COVER,coverage),
-            "sdk-apple-ecarts.csv":csv_bytes(GAPS,gaps),
-            "sdk-apple-preuves.json":(json.dumps(proof,indent=2,sort_keys=True)+"\n").encode()}
+    return {prefix+".csv":csv_bytes(FIELDS,rows),prefix+"-couverture.csv":csv_bytes(COVER,coverage),
+            prefix+"-ecarts.csv":csv_bytes(GAPS,gaps),
+            prefix+"-preuves.json":(json.dumps(proof,indent=2,sort_keys=True)+"\n").encode()}
 
 
 if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("mode",choices=("build","verify"))
     parser.add_argument("cache",type=Path)
+    parser.add_argument("--sdk",type=Path,help="installed macOS SDK directory")
     args=parser.parse_args()
-    for name,data in collect(args.cache).items():
+    for name,data in collect(args.cache,args.sdk).items():
         path=BASE/name
         if args.mode=="build":
             path.write_bytes(data)
