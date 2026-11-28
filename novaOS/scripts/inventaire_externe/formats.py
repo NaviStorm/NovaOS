@@ -181,7 +181,12 @@ def linux_page(text):
             sig = " ".join(sig.split()).replace(r"\[aq]", "'")
             func = re.search(r"\b(\w+)\s*\(", sig)
             if func and func[1] in out.expected:
-                out.add(func[1], sig+";", availability="Linux man-pages; see feature-test macros in page")
+                if func[1] == "pipe" and sig.startswith("struct fd_pair"):
+                    # The manual explicitly restricts this raw variant to other ISAs.
+                    if func[1] in out.facts:
+                        out.facts[func[1]]["limits"] = "fd_pair pipe(void): Alpha, IA-64, MIPS, SuperH, SPARC/SPARC64 only"
+                else:
+                    out.add(func[1], sig+";", availability="Linux man-pages; see feature-test macros in page")
         buf = ""
     return out
 
