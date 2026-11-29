@@ -53,7 +53,8 @@ def sample(approved,work):
 @contextmanager
 def observe(trees,case,exclusive=False):
     work=Path(os.environ["NOVAOS_TMPDIR"]).resolve(strict=True)
-    approved=None if exclusive else Path(os.environ["NOVA6F_EXTERNAL_VM_ROOT"]).resolve(strict=True)
+    external=os.environ.get("NOVA6F_EXTERNAL_VM_ROOT")
+    approved=Path(external).resolve(strict=True) if external and not exclusive else None
     require(work.parent==(trees/"tmp").resolve(),"private campaign")
     if approved is not None:
         require(approved.is_dir() and not trees.is_relative_to(approved) and
@@ -74,7 +75,7 @@ def observe(trees,case,exclusive=False):
     finally:
         stop.set();worker.join()
         readings.append(sample(approved,work))
-        row=dict(case=case,mode="exclusive" if exclusive else "functional-coexistence",official_timing=exclusive,samples=len(readings),errors=errors,
+        row=dict(case=case,mode="exclusive" if exclusive else ("functional-coexistence" if approved else "functional-exclusive"),official_timing=exclusive,samples=len(readings),errors=errors,
                  peak={k:max(r[k] for r in readings) for k in readings[0] if k!="disk_free_bytes"},
                  min_disk_free_bytes=min(r["disk_free_bytes"] for r in readings),
                  host_ram_bytes=int(subprocess.check_output(["sysctl","-n","hw.memsize"])))
@@ -82,13 +83,13 @@ def observe(trees,case,exclusive=False):
         require(not errors,"workload changed during functional cell")
 
 @contextmanager
-def qualification_for(trees,case):
+def qualification_for(trees,case,*,functional_label=None):
     from guest import qualification
     allowed={"nominal","foreign-rid","foreign-serial","geometry","old-epoch","novalogs","withdraw","isolation-lost","full","power-cut","shared-irq","long-command","write-fault","block-retirement","p9-contention","shell-witness","console","separate-novalogs","hid-regression","manuals"}
     guard = None
-    if os.getenv("NOVA6F_EXTERNAL_VM_ROOT"):
+    if os.getenv("NOVA6F_EXTERNAL_VM_ROOT") or functional_label:
         require(case in allowed,"exclusive slot required for measurement")
-        guard = lambda: observe(trees,case)
+        guard = lambda: observe(trees,functional_label or case)
 
     # Unwind the active guest context before relinquishing the common lock, even
     # when a foreground test driver stops its own child during lock contention.
@@ -96,7 +97,8 @@ def qualification_for(trees,case):
         raise SystemExit(128 + signum)
     previous = signal.signal(signal.SIGTERM, terminate)
     try:
-        with qualification(trees,{},functional_guard=guard,action="NovaFS 6F / "+case):
+        action="NovaFS "+functional_label if functional_label else "NovaFS 6F / "+case
+        with qualification(trees,{},functional_guard=guard,action=action):
             if guard is None and case in ("large","stat-latency"):
                 with observe(trees,case,exclusive=True):yield
             else:yield

@@ -89,6 +89,8 @@ Les tests NovaOS exercent en VM le démarrage, les changements de privilège et 
 
 NovaFS utilise son propre workspace Cargo et des images jetables. Ses bancs macOS couvrent les coupures simulées, la corruption et la récupération. La validation croisée utilise ARM64 natif et x86_64 sous Rosetta. [Tests de coupure](novaFS/docs/novafs-p1-coupures.md) · [Vérification et réparation contrôlée](novaFS/docs/novafs-p8-scrub.md) · [Commandes des campagnes et relevés mémoire historiques](novaOS/docs/validation-reorganisation.md)
 
+[Clavier USB et NovaFS simultanés sur Q35, qualification 6F.1](novaOS/docs/validation/nsh-novafs-6f1/rapport.md) · [English](novaOS/docs/validation/nsh-novafs-6f1/report.en.md) · [Console et reproduction](novaOS/docs/validation/nsh-novafs-6f1/reproduction.md)
+
 [Utiliser NovaFS depuis nsh sur ArmVirt et consulter la qualification Q35 de la phase 6F](novaOS/docs/nsh-novafs-6f.md) · [English](novaOS/docs/nsh-novafs-6f.en.md)
 
 ## Organisation du dépôt

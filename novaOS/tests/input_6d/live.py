@@ -83,9 +83,15 @@ def machine(a,scenario):
              "-qmp","stdio","-qtest","unix:bus,server=on,wait=off","-qtest-log","/dev/null",
              "-serial","unix:serial,server=on,wait=off","-monitor","none",
              "-trace","vtd_dmar_translate","-trace","vtd_inv_desc_cc_device","-trace","vtd_inv_desc_iotlb_domain","-trace","vtd_inv_desc_wait_sw","-trace","usb_xhci_slot_disable","-trace","vtd_reg_write","-trace","usb_xhci_xfer_start","-trace","usb_xhci_slot_enable","-trace","vtd_dmar_fault","-trace","usb_xhci_xfer_success","-trace","ide_bus_exec_cmd"]
+        if getattr(a,"domain_type",None) is not None:
+            idx=cmd.index("intel-iommu,aw-bits=48,device-iotlb=off")
+            cmd[idx]+=",intremap=on,eim=on"
+            for event in ("vtd_inv_desc","vtd_inv_desc_iec","vtd_inv_desc_cc_global","vtd_inv_desc_cc_domain",
+                          "vtd_inv_desc_iotlb_global","vtd_iotlb_page_update","vtd_iotlb_page_hit","vtd_ir_irte_get","vtd_ir_remap","usb_xhci_irq_msix"):
+                cmd.extend(["-trace",event])
         if getattr(a,"data_volume",None) is not None:
             cmd.extend([*a.data_volume.drive(),"-device",a.data_volume.disk(False)])
-        if getattr(a,"observe_video",False):
+        if getattr(a,"observe_video",False) or getattr(a,"in_service",False):
             cmd+=["-gdb","unix:observateur.sock,server=on,wait=off"]
         p=subprocess.Popen(cmd,cwd=wd,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=log,bufsize=0)
         def stop():
@@ -101,8 +107,11 @@ def machine(a,scenario):
             require(md["type"]=="nvdimm" and md["data"]["id"]=="hidbank" and reserve>=1<<32 and md["data"]["size"]==2<<20,"bank ownership")
             io=st.enter_context(st.enter_context(connect(wd,"bus")).makefile("rwb",buffering=0))
             console=Console(st.enter_context(connect(wd,"serial")))
-            d=Domain(q,io,reserve)
+            d=getattr(a,"domain_type",Domain)(q,io,reserve)
+            if getattr(a,"domain_type",None) is not None:
+                d.reset_io={k:q.disk(k) for k in ("internal6d","other6f","other6d","data6f")}
             start_trace=(wd/"trace").stat().st_size
+            if getattr(a,"domain_type",None) is not None:d.guest_trace_start=start_trace
             if getattr(a,"observe_video",False):
                 a.surface=limine_surface(q,wd,a.elf,st)
             q.call("cont");console.until(b"INPUT6D native request" if scenario.startswith("input-usb") else b"INPUT6D READY")
