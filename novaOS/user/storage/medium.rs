@@ -26,6 +26,10 @@ pub(crate) struct Block {
     pub(crate) failed_cqe: Option<crate::nvme_diagnostic::Cause>,
 }
 impl Block {
+    #[allow(dead_code)]
+    pub(crate) fn exchange_count(&self) -> u64 {
+        self.tag
+    }
     #[inline(never)]
     fn exchange(&mut self, buf: &mut w::Wire) -> Result<()> {
         self.tag = self.tag.checked_add(1).ok_or(LIMIT)?;

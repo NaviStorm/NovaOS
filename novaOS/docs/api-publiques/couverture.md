@@ -20,5 +20,5 @@ Chaque ligne du [registre](registre.csv) compte une seule fois par décision. O,
 | process | 14 | 10 | 9 | 6 | 13 | 0 | 1 |
 | sdk | 7 | 1 | 6 | 0 | 5 | 2 | 0 |
 | services | 11 | 11 | 6 | 8 | 11 | 0 | 0 |
-| storage | 17 | 14 | 11 | 4 | 17 | 0 | 0 |
-| **Total** | 206 | 153 | 130 | 89 | 160 | 33 | 13 |
+| storage | 18 | 15 | 12 | 4 | 18 | 0 | 0 |
+| **Total** | 207 | 154 | 131 | 89 | 161 | 33 | 13 |

@@ -1,5 +1,7 @@
 # Proposed native transaction API
 
+**Available in the experimental T3 profile.** [Implemented contract and limitations](t3/contract.en.md). The rest of this page retains the original proposal.
+
 [Français](api.fr.md) · [Rust, C and C++ declarations](interfaces.md) · [Recovery and receipt scope](durabilite.md)
 
 **Status.** Proposed for the native x86_64 and AArch64 SDKs. No release, introduction date, IPC encoding or operation number has been assigned. Negotiate the extension with the service. A caller can require a local or independently witnessed durability profile. Admission fails if the required profile is unavailable. The names below refer to all three language bindings.

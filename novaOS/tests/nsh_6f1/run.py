@@ -85,6 +85,7 @@ def boot(a,vol,reboot):
                     "operator protected medium changed")
             return dict(shell_status=status)
         independent={}
+        saturation={}
         at_entry=None
         retired=None
         offset=None
@@ -136,6 +137,8 @@ def boot(a,vol,reboot):
                 independent.update(hid_after=box.get(41),after=q.disk("data6f"))
                 require(independent["hid_after"]>independent["hid_before"] and independent["before"]==independent["after"],
                         "keyboard progress or retired volume")
+            elif a.case=="full":
+                saturation=cli.fill(vol.size,reboot)
             elif a.case=="smoke":
                 cli.success("echo usb","usb")
             else:
@@ -170,7 +173,7 @@ def boot(a,vol,reboot):
                     commands=[r["command"] for r in cli.samples],receipt=receipt,reset=reset,witnesses=witnesses,after=after,
                     final_lapic=final_lapic,independent=independent,terminal=terminal.decode(),
                     witness_hashes=hashes,after_hashes=after_hashes,serial=c.log.decode(errors="replace"),
-                    hardware=hardware,trace_file=trace_file.name,trace_sha256=digest(trace_file))
+                    hardware=hardware,**({"saturation":saturation} if saturation else {}),trace_file=trace_file.name,trace_sha256=digest(trace_file))
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)

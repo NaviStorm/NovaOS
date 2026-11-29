@@ -4,7 +4,7 @@ use super::*;
 
 pub(super) struct Target {
     scope: u8,
-    id: u64,
+    pub(super) id: u64,
     name: String,
     kind: Kind,
     basename: String,

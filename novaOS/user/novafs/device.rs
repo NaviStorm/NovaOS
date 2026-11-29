@@ -18,11 +18,25 @@ pub(crate) struct IpcDevice<'a> {
     session: RefCell<&'a mut Block>,
     geometry: Geometry,
     count: u64,
+    #[cfg(feature = "transactions-t3-observation")]
+    io: Cell<[u64; 3]>,
     failed: Cell<bool>,
     qualification: crate::qualification::FaultProbe,
     progress: Cell<Option<(u64, u64, u64)>>,
 }
 impl<'a> IpcDevice<'a> {
+    #[cfg(feature = "transactions-t3-observation")]
+    pub(crate) fn counters(&self) -> [u64; 4] {
+        let [r, w, f] = self.io.get();
+        [r, w, f, self.session.borrow().exchange_count()]
+    }
+    #[cfg(feature = "transactions-t3-observation")]
+    fn count_io(&self, kind: usize) {
+        let mut sum = self.io.get();
+        sum[kind] += 1;
+        self.io.set(sum);
+    }
+
     pub(crate) fn new(session: &'a mut Block, size: u32, sectors: u64) -> Result<Self> {
         if !matches!(size, 512 | 4096) {
             return Err(Error::Invalid("secteur IPC"));
@@ -37,6 +51,8 @@ impl<'a> IpcDevice<'a> {
             session: RefCell::new(session),
             geometry: Geometry::new(count, size)?,
             count,
+            #[cfg(feature = "transactions-t3-observation")]
+            io: Cell::new([0; 3]),
             failed: Cell::new(false),
             qualification: Default::default(),
             progress: Cell::new(None),
@@ -92,6 +108,10 @@ impl Device for &IpcDevice<'_> {
         self.count
     }
     fn read(&self, block: u64) -> Result<novafs::Block> {
+        #[cfg(feature = "transactions-t3-observation")]
+        self.count_io(0);
+        #[cfg(feature = "transactions-t3-prepare-death")]
+        crate::publication_witness::first_read();
         let mut page = [0; 4096];
         let cap = crate::runtime::config(10);
         if cap == 0 {
@@ -115,6 +135,8 @@ impl Device for &IpcDevice<'_> {
         Ok(page)
     }
     fn write(&mut self, block: u64, data: &novafs::Block) -> Result<()> {
+        #[cfg(feature = "transactions-t3-observation")]
+        self.count_io(1);
         let cap = crate::runtime::config(10);
         if cap == 0 {
             return self.transfer(block, &mut *zeroize::Zeroizing::new(*data), true);
@@ -128,9 +150,13 @@ impl Device for &IpcDevice<'_> {
         Ok(())
     }
     fn flush(&mut self) -> Result<()> {
+        #[cfg(feature = "transactions-t3-observation")]
+        self.count_io(2);
         self.qualification.before_flush();
         self.exchange(Block::flush)?;
         self.qualification.after_flush();
+        #[cfg(feature = "transactions-t3-death")]
+        crate::publication_witness::after_flush();
         Ok(())
     }
 }

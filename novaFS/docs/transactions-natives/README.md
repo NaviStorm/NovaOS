@@ -1,5 +1,7 @@
 # NovaFS P9 — Audit des transactions natives
 
+**Livraison T3.** [Rapport de qualification du service et des SDK](t3/README.md) · [Matrice Q01–Q18](t3/matrice.md).
+
 **Avis à la MOE, 29 novembre 2026.** Conserver le moteur CoW et son écrivain unique par lignée. Confier les réservations obligatoires à une seule autorité NovaFS en espace utilisateur et faire passer par elle tous les chemins de mutation. Commencer par un seul volume et une seule décision de publication. Le point à arbitrer en premier est la garantie annoncée après perte de réponse ou restauration du volume. P9 seul ne peut pas authentifier la dernière confirmation connue hors disque.
 
 Révision examinée `d999e63539c8d154bcf01072074977fe3ab69900`, NovaFS v0.9.13 P9, intégration NovaOS au jalon v0.25.0. Les contrats ci-dessous sont proposés à la revue. Ils ne sont disponibles dans aucun SDK livré. [Architecture et preuve de progression](architecture.md) · [Pannes et migration](durabilite.md) · [API françaises](api.fr.md) · [English API reference](api.en.md) · [Risques, jalons et qualification](qualification.md)

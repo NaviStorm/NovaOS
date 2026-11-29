@@ -298,6 +298,81 @@ impl Grant {
     pub fn abandoned_copy(&mut self) -> Option<(u64, String, u64)> {
         self.client.copy.take()
     }
+    fn answer(
+        &mut self,
+        s: &mut Session<'_, '_>,
+        owner: &Client,
+        m: &rt::ReceiveV1,
+        last: &mut u64,
+        blocked: bool,
+    ) -> Frame {
+        let mut a = w::frame(m.payload[1], 1, 0);
+        let r = if m.kind == 1 && m.len == 128 && m.tag > *last {
+            *last = m.tag;
+            if blocked {
+                Err(w::BUSY)
+            } else if let Some(e) = s.failed {
+                Err(e)
+            } else {
+                self.execute(s, owner, &m.payload, &mut a)
+            }
+        } else {
+            Err(rt::BAD_ARGUMENT)
+        };
+        if let Err(e) = r {
+            a = w::frame(m.payload[1], 1, 0);
+            a[3] = e as u8;
+            if matches!(e, w::UNCERTAIN | w::CORRUPT | w::IO) {
+                s.failed = Some(e);
+            }
+        }
+        a
+    }
+
+    #[cfg(feature = "transactions-t3")]
+    pub(super) fn expire(&mut self, pending: &mut Option<Pending>) {
+        Pending::expire(pending, &mut self.client)
+    }
+    #[cfg(feature = "transactions-t3")]
+    pub(super) fn pins(&self, id: u64) -> bool {
+        self.client.pins(id)
+            || self.selected_id == Some(id)
+            || self.targets.iter().any(|t| t.id == id)
+    }
+    #[cfg(feature = "transactions-t3")]
+    pub fn step(
+        &mut self,
+        s: &mut Session<'_, '_>,
+        owner: &Client,
+        peer: &Client,
+        last: &mut u64,
+    ) -> rt::Result<Step> {
+        let m = match rt::receive_for(self.ports.rx, 1) {
+            Err(rt::TIMED_OUT | rt::WOULD_BLOCK) => return Ok(Step::Idle),
+            Err(rt::CLOSED | rt::REVOKED | rt::DENIED) => return Ok(Step::Closed),
+            msg => msg?,
+        };
+        if m.kind == 2 {
+            return Ok(Step::Idle);
+        }
+        // The unextended removal paths only know their granting parent. Keep the third
+        // session's pins intact, including descendants during recursive traversal.
+        let peer_pins = peer.mounted
+            && !peer.closed
+            && (peer.cwd.0 != s.fs.as_ref().ok_or(rt::CLOSED)?.root_id()
+                || !peer.handles.is_empty()
+                || !peer.targets.is_empty());
+        let removal = matches!(m.payload[1], w::RMDIR | w::UNLINK_AT);
+        let blocked = (removal && peer_pins) || s.legacy_reply_blocked(&self.client, &m.payload);
+        let a = self.answer(s, owner, &m, last, blocked);
+        match rt::send_frame(self.ports.tx, m.tag, &a, 0, false) {
+            Ok(()) => Ok(Step::Progress),
+            Err(rt::WOULD_BLOCK | rt::TIMED_OUT) => Ok(Step::Idle),
+            Err(rt::CLOSED | rt::REVOKED | rt::DENIED) => Ok(Step::Closed),
+            Err(e) => Err(e),
+        }
+    }
+    #[cfg(not(feature = "transactions-t3"))]
     pub fn serve(&mut self, s: &mut Session<'_, '_>, owner: &Client) -> rt::Result<()> {
         let mut last = 0;
         loop {
@@ -317,28 +392,76 @@ impl Grant {
             if m.kind == 2 {
                 continue;
             }
-            let mut a = w::frame(m.payload[1], 1, 0);
-            let r = if m.kind == 1 && m.len == 128 && m.tag > last {
-                last = m.tag;
-                if let Some(e) = s.failed {
-                    Err(e)
-                } else {
-                    self.execute(s, owner, &m.payload, &mut a)
-                }
-            } else {
-                Err(rt::BAD_ARGUMENT)
-            };
-            if let Err(e) = r {
-                a = w::frame(m.payload[1], 1, 0);
-                a[3] = e as u8;
-                if matches!(e, w::UNCERTAIN | w::CORRUPT | w::IO) {
-                    s.failed = Some(e);
-                }
-            }
+            let a = self.answer(s, owner, &m, &mut last, false);
             match rt::send_for(self.ports.tx, m.tag, &a, 15000) {
                 Err(rt::REVOKED | rt::DENIED | rt::CLOSED | rt::TIMED_OUT) => return Ok(()),
                 r => r?,
             }
         }
+    }
+}
+
+#[cfg(feature = "transactions-t3")]
+pub(super) struct Foreground {
+    owner: usize,
+    pub(super) grant: Grant,
+    last: u64,
+    pub(super) closing: bool,
+}
+#[cfg(feature = "transactions-t3")]
+impl Foreground {
+    pub(super) fn new(owner: usize, grant: Grant) -> Self {
+        Self {
+            owner,
+            grant,
+            last: 0,
+            closing: false,
+        }
+    }
+    pub(super) fn advance(&mut self, s: &mut Session, clients: &[Client; 2]) -> rt::Result<()> {
+        self.closing |= clients[self.owner].closed;
+        if !self.closing {
+            self.closing = matches!(
+                self.grant.step(
+                    s,
+                    &clients[self.owner],
+                    &clients[1 - self.owner],
+                    &mut self.last
+                )?,
+                Step::Closed
+            );
+        }
+        Ok(())
+    }
+}
+#[cfg(feature = "transactions-t3")]
+pub(super) enum Step {
+    Idle,
+    Progress,
+    Closed,
+}
+
+impl Grant {
+    pub fn retire(&mut self, s: &mut Session<'_, '_>) -> rt::Result<()> {
+        #[cfg(feature = "transactions-t3")]
+        let own = s.pending.as_ref().is_some_and(|p| p.owned_by(&self.client));
+        #[cfg(not(feature = "transactions-t3"))]
+        let own = true;
+        if own {
+            s.pending = None;
+        }
+        if let Some((parent, name, id)) = self.abandoned_copy()
+            && s.failed.is_none()
+        {
+            let fs = s.fs.as_mut().ok_or(rt::CLOSED)?;
+            if let Err(e) = selected::discard(fs, parent, &name, id) {
+                let status = namespace::error(e);
+                if matches!(status, w::UNCERTAIN | w::IO | w::CORRUPT) {
+                    s.failed = Some(status)
+                }
+                return Err(status);
+            }
+        }
+        Ok(())
     }
 }

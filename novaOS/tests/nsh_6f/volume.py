@@ -22,7 +22,7 @@ def fill_payload():
     return hashlib.shake_256(b"NovaOS 6F ENOSPC").digest(65536)
 
 class Volume:
-    def __init__(self, private, sector, large=False, fill=False, novalogs_witness=False):
+    def __init__(self, private, sector, large=False, fill=False, novalogs_witness=False, *, extra_files=()):
         require(sector in (512,4096), "logical sector size")
         self.path = private/"unique-p9.raw"
         self.other_slot=11
@@ -47,12 +47,12 @@ class Volume:
             import vi_volumes
             vi_volumes.HOST=session_cli.HOST
             vi_volumes.SIZES=(4<<20,)
-            self.path,_=vi_volumes.prepare(private,sector)
+            self.path,_=vi_volumes.prepare(private,sector,extra_files=extra_files)
         else:
             files=[("/accent","café\n".encode()),("/examen.nsh",b"echo script-6f\n"),("/marque",b"persistant\n")]
             if fill:
                 files.append(("/charge",fill_payload()))
-            session_cli.fixture_p9(self.path, sector, extra_files=files)
+            session_cli.fixture_p9(self.path, sector, extra_files=[*files,*extra_files])
         self.fd = os.open(self.path, os.O_RDONLY|os.O_NOFOLLOW)
         try:
             self.size = os.fstat(self.fd).st_size

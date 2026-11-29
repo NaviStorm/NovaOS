@@ -6,8 +6,10 @@ publish = false
 license = "MIT"
 
 [features]
+transactions-t3-death = ["transactions-t3-probe"]
 nsh-hid-6e = []
 nsh-novafs-6f = ["nsh-hid-6e"]
+transactions-t3-probe = ["nsh-novafs-6f"]
 
 [workspace]
 

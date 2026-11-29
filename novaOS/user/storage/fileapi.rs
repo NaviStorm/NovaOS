@@ -1,4 +1,7 @@
 //! Bibliothèque native sur deux capacités privées. Les handles sont locaux à la session.
+#[allow(dead_code)]
+#[path = "file_transactions.rs"]
+pub mod transactions;
 use crate::runtime::bulk;
 use crate::{protocol as w, runtime as rt};
 pub struct Client {
@@ -37,6 +40,15 @@ impl Client {
     /// Vue temporaire fournie au processus enfant par le lanceur.
     pub fn scoped() -> rt::Result<Self> {
         Ok(Self::scoped_ports(rt::channels()?))
+    }
+    pub(crate) fn resume_cursor(ports: (u64, u64), session: u64, tag: u64) -> Self {
+        let mut c = Self::scoped_ports(ports);
+        c.session = session;
+        c.tag = tag;
+        c
+    }
+    pub(crate) fn cursor(&self) -> u64 {
+        self.tag
     }
     pub fn scoped_ports((tx, rx): (u64, u64)) -> Self {
         Self {

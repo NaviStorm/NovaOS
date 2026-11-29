@@ -12,6 +12,10 @@ path = "main.rs"
 test = false
 
 [features]
+transactions-t3-prepare-death = ["transactions-t3-observation"]
+transactions-t3-death = ["transactions-t3-observation"]
+transactions-t3-observation = ["transactions-t3"]
+transactions-t3 = ["novafs/experimental-transactions"]
 novaauth-lab = ["dep:novaos-identity"]
 installation = []
 nvme-lab = []

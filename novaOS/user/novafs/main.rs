@@ -2,10 +2,22 @@
 #![no_main]
 extern crate alloc;
 mod device;
+mod files;
 #[cfg(feature = "novaauth-lab")]
 #[path = "../novaauth/lab/guest.rs"]
 mod identity_probe;
-mod files;
+#[cfg(feature = "transactions-t3")]
+#[allow(dead_code)]
+#[path = "../../abi/instances.rs"]
+mod instances;
+#[cfg(any(feature = "transactions-t3-death", feature = "transactions-t3-prepare-death"))]
+#[path = "../../tests/novafs_t3/publication.rs"]
+mod publication_witness;
+#[cfg(feature = "transactions-t3")]
+mod transactions;
+#[cfg(feature = "transactions-t3")]
+#[path = "../../abi/file_tx.rs"]
+mod tx_wire;
 #[path = "../heap.rs"]
 mod heap;
 fn allocation_probe() {

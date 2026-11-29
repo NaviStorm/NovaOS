@@ -162,6 +162,8 @@ def trial(a,vol,reboot=False):
         if a.arch=="aarch64" and a.case in ("nominal","separate-novalogs","large","stat-latency","long-command","power-cut","full","withdraw","isolation-lost"):
             from isolation import disk_domain
             row["storage_domain"]=disk_domain(trace.decode(),d,a.case!="isolation-lost")
+            if getattr(a,"record_storage_apertures",False):
+                row["storage_apertures"]={"ram":list(d.system_ram),"keyboard_bank":d.root}
         return row
 
 def main():

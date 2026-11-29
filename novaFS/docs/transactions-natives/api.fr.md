@@ -1,5 +1,7 @@
 # Contrat client transactionnel proposé
 
+**Interface disponible dans le profil expérimental T3.** [Contrat livré et limites](t3/contrat.md). Le reste de cette page conserve la proposition initiale.
+
 [English](api.en.md) · [Déclarations Rust, C et C++](interfaces.md) · [Pannes et portée des reçus](durabilite.md)
 
 **Statut.** Proposition pour les SDK natifs x86_64 et AArch64. Version livrée, date d’introduction, encodage IPC et numéro d’opération restent non attribués. L’extension doit être négociée avec le service. Un client peut exiger le profil local ou le profil à témoin indépendant. Si le profil requis manque, l’ouverture échoue. Les noms ci-dessous correspondent aux trois vues des déclarations.

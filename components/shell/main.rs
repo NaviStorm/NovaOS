@@ -26,6 +26,8 @@ mod paths;
 mod script;
 mod journal;
 mod services;
+#[cfg(feature = "transactions-t3-probe")]
+mod transactions_probe;
 mod vi;
 
 fn error_text(lang: nova_cli::documentation::Language, code: u64, legacy: bool) -> alloc::string::String {
@@ -48,6 +50,10 @@ fn error_text(lang: nova_cli::documentation::Language, code: u64, legacy: bool) 
 
 fn session() -> rt::Result<()> {
     let config = rt::config(1);
+    #[cfg(feature = "transactions-t3-probe")]
+    if config == 0x7433616c {
+        return transactions_probe::alias();
+    }
     let offline = cfg!(feature = "nsh-hid-6e") && matches!(config, 0x6e00 | 0x6e01);
     let mounted_focus = cfg!(feature = "nsh-novafs-6f") && matches!(config, 0x6f00 | 0x6f01);
     let focused = offline || mounted_focus;
@@ -59,7 +65,13 @@ fn session() -> rt::Result<()> {
         }
     };
     mark(b"ech debut");
-    if !offline { fs.mount()?; }
+    if !offline {
+        fs.mount()?;
+    }
+    #[cfg(feature = "transactions-t3-probe")]
+    if mounted_focus {
+        transactions_probe::run(&mut fs)?;
+    }
     mark(b"ech montage-cli");
     if test && rt::call(tty::SPAWN, u64::MAX, 0, 0).status != rt::BAD_ARGUMENT {
         return Err(rt::REFUSED);
