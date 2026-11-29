@@ -30,7 +30,7 @@ def guest(a,vol):
             q.call("cont")
             yield q,d,Controller(d),c,wd,before
 
-def trial(a,vol,reboot=False):
+def trial(a,vol,reboot=False,*,after_admission=None):
     with guest(a,vol) as (q,d,hc,c,wd,before):
         q.call("stop")
         box=Handoff(q,d,a.elf)
@@ -56,6 +56,11 @@ def trial(a,vol,reboot=False):
         row={"execution":"functional-coexistence" if os.getenv("NOVA6F_EXTERNAL_VM_ROOT") else "exclusive","arch":a.arch,"case":a.case,"kernel_sha256":digest(a.elf),
              "boot_media_sha256":digest(vol.media if a.arch=="aarch64" else wd/"pio.fat"),"geometry":ident,"firmware_data_counters":from_start,
              "internal_before":before,"data_before":baseline}
+        if a.case=="t4-recovery":
+            import hashlib, struct
+            row["epoch_sha256"]=hashlib.sha256(struct.pack("<2Q",*box.epoch)).hexdigest()
+        if after_admission is not None:
+            return after_admission(q, d, c, wd, box, g, vol, {"internal6d": before, "other6f": before_other}, baseline, mark)
         try:
             if a.arch=="x86_64" or a.case in ("foreign-rid","foreign-serial","old-epoch","novalogs","shared-irq"):
                 c.until(b"INPUT6D terminal Err(",timeout=30)
@@ -102,7 +107,9 @@ def trial(a,vol,reboot=False):
                         source.seek(mark)
                         disk_domain(source.read().decode(),d,True)
                     return {"shell_status":status}
-                if a.case=="power-cut":
+                if a.case=="t4-recovery":
+                    cli.success("cat /peerpub",a.recovery_text)
+                elif a.case=="power-cut":
                     if reboot:
                         cli.success("wc -c /f4194304","4194304")
                         cli.success("! test -e copy")
@@ -159,7 +166,7 @@ def trial(a,vol,reboot=False):
         trace=(wd/"trace").read_bytes()[mark:]
         retained=[s for s in trace.splitlines() if s.startswith((b"virtio_iommu_",b"smmuv3_cmdq_opcode",b"vtd_inv_desc_"))]
         row["iommu_trace"]=[s.decode(errors="strict") for s in retained]
-        if a.arch=="aarch64" and a.case in ("nominal","separate-novalogs","large","stat-latency","long-command","power-cut","full","withdraw","isolation-lost"):
+        if a.arch=="aarch64" and a.case in ("nominal","separate-novalogs","large","stat-latency","long-command","power-cut","full","withdraw","isolation-lost","t4-recovery"):
             from isolation import disk_domain
             row["storage_domain"]=disk_domain(trace.decode(),d,a.case!="isolation-lost")
             if getattr(a,"record_storage_apertures",False):

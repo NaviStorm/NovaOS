@@ -28,6 +28,9 @@ mod journal;
 mod services;
 #[cfg(feature = "transactions-t3-probe")]
 mod transactions_probe;
+#[cfg(feature = "transactions-t4-replay")]
+#[path = "../../novaOS/tests/novafs_t4/client.rs"]
+mod recovery_probe;
 mod vi;
 
 fn error_text(lang: nova_cli::documentation::Language, code: u64, legacy: bool) -> alloc::string::String {
@@ -71,6 +74,10 @@ fn session() -> rt::Result<()> {
     #[cfg(feature = "transactions-t3-probe")]
     if mounted_focus {
         transactions_probe::run(&mut fs)?;
+    }
+    #[cfg(feature = "transactions-t4-replay")]
+    if mounted_focus {
+        recovery_probe::run(&mut fs)?;
     }
     mark(b"ech montage-cli");
     if test && rt::call(tty::SPAWN, u64::MAX, 0, 0).status != rt::BAD_ARGUMENT {

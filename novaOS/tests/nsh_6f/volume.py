@@ -125,6 +125,8 @@ class Volume:
                       "virtio_iommu_device_reset_exit","virtio_blk_handle_write","virtio_blk_handle_read"):
             opts.extend(["-trace",trace])
         return opts
+    def backing_path(self, wd, row):
+        return (wd / row["inserted"]["file"]).resolve()
     def verify_backend(self,q,wd):
         self.identity()
         nodes=list(devices(q.call("query-pci")))
@@ -132,8 +134,7 @@ class Volume:
         require((disk["bus"],disk["slot"],disk["function"])==(0,6,0),"storage requester")
         records=q.call("query-block")
         def backing(row):
-            f=row["inserted"]["file"]
-            return (wd/f).resolve()
+            return self.backing_path(wd, row)
         data,=[b for b in records if b.get("device")=="data6f"]
         require(data["inserted"]["drv"]=="raw" and not data["inserted"]["ro"] and
                 data["inserted"]["image"]["virtual-size"]==self.size and

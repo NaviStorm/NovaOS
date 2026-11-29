@@ -1,5 +1,7 @@
 # NovaFS P9 — Audit des transactions natives
 
+**Livraison T4.** [Récupération locale, décisions et limites de fraîcheur](t4/README.md) · [English qualification report](t4/report.en.md) · [Matrice Q01–Q18 actualisée](t4/matrice.md).
+
 **Livraison T3.** [Rapport de qualification du service et des SDK](t3/README.md) · [Matrice Q01–Q18](t3/matrice.md).
 
 **Avis à la MOE, 29 novembre 2026.** Conserver le moteur CoW et son écrivain unique par lignée. Confier les réservations obligatoires à une seule autorité NovaFS en espace utilisateur et faire passer par elle tous les chemins de mutation. Commencer par un seul volume et une seule décision de publication. Le point à arbitrer en premier est la garantie annoncée après perte de réponse ou restauration du volume. P9 seul ne peut pas authentifier la dernière confirmation connue hors disque.

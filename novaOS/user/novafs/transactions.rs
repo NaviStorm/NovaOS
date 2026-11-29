@@ -39,6 +39,7 @@ struct Record {
     id: u64,
     state: u8,
     deadline: u64,
+    closed_until: Option<u64>,
     rank: u64,
     base: Ref,
     receipt: Option<Ref>,
@@ -97,7 +98,12 @@ fn engine_error(e: Error) -> u8 {
 }
 impl Authority {
     pub fn new(epoch: [u8; 32], limits: Limits) -> Result<Self> {
-        if epoch[..16] == [0; 16] || limits.records == 0 || limits.rounds == 0 {
+        if epoch[..16] == [0; 16]
+            || epoch[16..24] == [0; 8]
+            || epoch[24..] == [0; 8]
+            || limits.records == 0
+            || limits.rounds == 0
+        {
             return Err(w::UNSUPPORTED);
         }
         Ok(Self {
@@ -115,7 +121,7 @@ impl Authority {
         self.frozen || self.rows.iter().any(|r| r.held() || r.state == w::WAITING)
     }
     pub fn watching(&self) -> bool {
-        self.rows.iter().any(Record::live)
+        self.rows.iter().any(|r| r.live() || r.closed_until.is_some())
     }
     pub fn set_legacy(&mut self, active: bool) {
         self.legacy = active;
@@ -158,6 +164,10 @@ impl Authority {
     pub fn frozen(&self) -> bool {
         self.frozen
     }
+    /// A failed backend forbids further submissions. Retained decisions remain readable.
+    pub fn quarantine(&mut self) {
+        self.frozen = true;
+    }
     pub fn revoke(&mut self, owner: u64) {
         // Publication runs to completion on this executor before another callback can run.
         for r in &mut self.rows {
@@ -169,14 +179,22 @@ impl Authority {
     }
     pub fn forget_closed(&mut self, owner: u64) {
         self.revoke(owner);
-        self.rows
-            .retain(|r| r.owner != owner || matches!(r.state, w::PUBLISHING | w::UNKNOWN));
+        // The dead endpoint cannot delegate or reacquire its session. Keep the terminal
+        // record for one bounded grace interval. Repeated notifications cannot extend it.
+        let until = self.round.saturating_add(self.limits.rounds);
+        for r in self.rows.iter_mut().filter(|r| r.owner == owner) {
+            if !matches!(r.state, w::PUBLISHING | w::UNKNOWN) {
+                r.closed_until.get_or_insert(until);
+            }
+        }
     }
     pub fn advance(&mut self) {
         self.round = self.round.saturating_add(1);
         // An ID without BEGIN has no possible publication and may be forgotten safely.
-        self.rows
-            .retain(|r| r.state != w::ISSUED || r.deadline > self.round);
+        self.rows.retain(|r| {
+            (r.state != w::ISSUED || r.deadline > self.round)
+                && r.closed_until.is_none_or(|until| self.round < until)
+        });
         for r in &mut self.rows {
             if r.live() && r.deadline <= self.round && r.state != w::PUBLISHING {
                 r.finish(w::ABORTED)
@@ -290,6 +308,17 @@ impl Authority {
             return Err(w::INVALID);
         }
         if self.frozen && !matches!(op, w::QUERY | w::ACK | w::ABORT) {
+            // F2 from an earlier transaction survives a *later* storage failure
+            // in this incarnation. Re-emit only the authenticated owner's exact
+            // terminal receipt. No clock sample, plan or device call is needed.
+            if op == w::COMMIT {
+                let i = self.rows.iter().position(|r| r.owner == owner && r.id == id)
+                    .ok_or(w::HISTORY)?;
+                if self.rows[i].state == w::COMMITTED {
+                    self.outcome(i, out);
+                    return Ok(());
+                }
+            }
             return Err(w::UNCERTAIN);
         }
         if op == w::ID_NEW {
@@ -321,6 +350,7 @@ impl Authority {
                 id,
                 state: w::ISSUED,
                 deadline,
+                closed_until: None,
                 rank: 0,
                 base: fs.receipt(),
                 receipt: None,

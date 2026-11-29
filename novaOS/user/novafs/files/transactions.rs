@@ -114,6 +114,9 @@ impl Session<'_, '_> {
         if !self.writable {
             return Err(w::UNSUPPORTED);
         }
+        if q[2] == tx::HELLO && self.failed.is_some() {
+            return Err(w::UNCERTAIN);
+        }
         if q[2] == tx::HELLO && self.tx.arb.is_none() {
             let mut epoch = [0; 32];
             let written = rt::value(rt::call(
@@ -128,8 +131,8 @@ impl Session<'_, '_> {
         if q[2] != tx::HELLO && !c.tx_negotiated {
             return Err(w::UNSUPPORTED);
         }
-        if self.failed.is_some() && !matches!(q[2], tx::QUERY | tx::ACK | tx::ABORT) {
-            return Err(w::UNCERTAIN);
+        if self.failed.is_some() {
+            self.tx.arb.as_mut().ok_or(w::UNCERTAIN)?.quarantine();
         }
         self.tx
             .legacy(self.pending.is_some() || self.temporary.any_pending());
@@ -196,6 +199,14 @@ impl Session<'_, '_> {
             let after = self.dev.counters();
             let [read, write, flush, ipc]: [u64; 4] =
                 core::array::from_fn(|i| after[i] - before[i]);
+            #[cfg(feature = "t4-flight")]
+            if out[3] != 0 {
+                let query = tx::frame(c.id, q[40..72].try_into().unwrap(), tx::word(q,16), tx::QUERY);
+                let decision = arb.request(fs, c.id, &query, |_| None, |_| false);
+                let msg = alloc::format!("T4 ledger commit_error={} query_error={} state={}",
+                    out[3], decision[3], tx::word(&decision,24));
+                rt::call(rt::DEBUG_WRITE, msg.as_ptr() as u64, msg.len() as u64, 0);
+            }
             let text = alloc::format!(
                 "T3 COMMIT status={} read_blocks={} written_blocks={} flush={} block_ipc={}",
                 out[3],
@@ -210,7 +221,7 @@ impl Session<'_, '_> {
             c.tx_negotiated = true
         }
         if arb.frozen() {
-            self.failed = Some(w::UNCERTAIN)
+            self.failed.get_or_insert(w::UNCERTAIN);
         }
         Ok(())
     }

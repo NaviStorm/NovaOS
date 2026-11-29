@@ -2,6 +2,8 @@
 
 [Audit et mesures de référence](README.md) · [Invariants](architecture.md) · [Pannes et migration](durabilite.md) · [Contrats SDK](interfaces.md)
 
+Résultats du lot de récupération locale soumis à la MOE le 29 novembre 2026. [Matrice T4](t4/matrice.md) · [Reprise administrative et limites](t4/reproduction.md)
+
 ## Risques et dépendances à instruire
 
 | ID | Risque et conséquence | Responsable proposé, dépendance et décision de sortie |

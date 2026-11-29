@@ -6,10 +6,15 @@ mod block_service;
 #[path = "../../abi/block.rs"]
 mod wire;
 use runtime::*;
+#[cfg(any(t4_relay_f1, t4_relay_f2))]
+#[path = "../../tests/novafs_t4/relay.rs"]
+mod injection;
 fn serve() -> Result<()> {
     let (input, output) = channels()?;
     let lower = (config(2), config(3));
     let mut last = 0;
+    #[cfg(any(t4_relay_f1, t4_relay_f2))]
+    let mut barriers = 0;
     loop {
         let mut m = block_service::request(input, output, last, matches!(config(1), 41 | 42))?;
         if m.payload[1] == wire::DISCOVER {
@@ -26,6 +31,10 @@ fn serve() -> Result<()> {
             && wire::offered(&answer.payload, wire::number(&m.payload, 40)).is_none()
         {
             return Err(REFUSED);
+        }
+        #[cfg(any(t4_relay_f1, t4_relay_f2))]
+        if m.payload[1] == wire::FLUSH && answer.len == 128 {
+            injection::after_flush(&mut barriers);
         }
         send(output, m.tag, &answer.payload[..answer.len as usize])?;
         if m.payload[1] == wire::CLOSE && answer.len == 128 {

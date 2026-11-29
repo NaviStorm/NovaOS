@@ -42,7 +42,7 @@ def retire_keyboard(q,d,hc,box,keys,at_irq=None):
     box.set(0,9);box.await_state(8)
     return dict(boundary=before,completed=last,hardware_halt=True,consumed=True,in_service=evidence)
 
-def boot(a,vol,reboot):
+def boot(a,vol,reboot,*,after_admission=None):
     a.data_volume=vol
     with machine(a,"input-usb-nsh-6f1-us") as (q,d,c,wd):
         media=wd/"pio.fat"
@@ -62,7 +62,10 @@ def boot(a,vol,reboot):
         c.until(b"NOVA6F demande volume",timeout=15)
         q.call("stop");g=Grant(q,d,a.elf,box.epoch)
         pre=d.snapshot(True,False,True,False)
+        data_before=q.disk("data6f") if after_admission is not None else None
         g.submit(vol,"nominal");q.call("cont")
+        if after_admission is not None:
+            return after_admission(q, d, c, wd, box, g, vol, witnesses, data_before, d.guest_trace_start)
         c.until(b"nsh> ",timeout=30)
         q.call("stop")
         mounted=d.snapshot(True,True,True,True)
@@ -112,7 +115,9 @@ def boot(a,vol,reboot):
             q.call("cont")
             # The independent offline reader checks the destination after teardown.
         else:
-            if a.case=="disk-first":
+            if a.case=="t4-recovery":
+                cli.success("cat /peerpub",a.recovery_text)
+            elif a.case=="disk-first":
                 cli.success("cat /marque","persistant")
                 if a.in_service:
                     from irq_boundary import withdraw_at_handler

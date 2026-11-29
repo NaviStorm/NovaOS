@@ -165,6 +165,8 @@ impl Block {
         self.command(w::CLOSE).map(|_| ())
     }
     pub(crate) fn flush(&mut self) -> Result<()> {
+        #[cfg(feature = "t4-flight")]
+        crate::publication_witness::arm_backend(self.rx);
         self.command(w::FLUSH).map(|_| ())
     }
     fn sector(&mut self, size: usize, lba: u64, write: bool) -> Result<()> {
