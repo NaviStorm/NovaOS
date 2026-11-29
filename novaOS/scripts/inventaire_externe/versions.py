@@ -17,6 +17,8 @@ def linux_history(text, symbol, names):
         version = match[1] if match else ""
     else:
         version = history.strip().split("\n", 1)[0] if names == {symbol} else ""
+    if symbol=="epoll_wait" and "To be precise: Linux 2.5.44." in history:
+        return "2.5.44"
     # Accept an explicit kernel HISTORY line, never a date inferred from a tarball.
     match = re.fullmatch(r"Linux (\d+(?:\.\d+)+)[,.]?", version)
     return match[1] if match else ""

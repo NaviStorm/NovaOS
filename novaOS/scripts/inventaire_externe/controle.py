@@ -49,7 +49,7 @@ def verify_catalogue():
     by_key(rows,("provider","edition","module","id","architecture"))
     ids={r["id"] for r in rows}
     for row in rows:
-        need(row["id"] and row["declaration"] and row["reference"].startswith("https://") and row["evidence"],
+        need(row["id"] and (row["declaration"] or row["kind"]=="index-entry") and row["reference"].startswith("https://") and row["evidence"],
              "fait sans déclaration ou provenance : "+row["id"])
         if row["deprecated_date"]:
             date.fromisoformat(row["deprecated_date"])
@@ -65,7 +65,8 @@ def verify_catalogue():
 
 def seal():
     files=[p for p in sorted(BASE.iterdir()) if p.is_file() and p.suffix in {".json",".csv",".toml"} and p!=SEAL]
-    files.extend(p for p in sorted((BASE/"temoins").iterdir()) if p.is_file())
+    for directory in ("temoins","licences"):
+        files.extend(p for p in sorted((BASE/directory).iterdir()) if p.is_file())
     return {p.relative_to(BASE).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in files}
 
 

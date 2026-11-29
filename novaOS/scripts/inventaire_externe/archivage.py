@@ -55,13 +55,15 @@ def check(reference):
         else:
             old,new=json.loads(prior),json.loads(current)
             if name=="collecte.lock.json":
-                retain(old["inputs"],new["inputs"],name)
+                for source,meta in old["inputs"].items():
+                    retain(meta,new["inputs"].get(source,{}),source)
                 keys=("provider","edition","module")
                 retain(by_key(old["jobs"],keys),by_key(new["jobs"],keys),name)
                 for group in ("packages","indexes","domains"):
                     retain(old.get("winmd",{}).get(group,{}),new.get("winmd",{}).get(group,{}),name)
             elif name=="cycles-natifs.json":
                 retain(by_key(old["releases"],("version",)),by_key(new["releases"],("version",)),name)
+                retain(by_key(old.get("delivery_dates",[]),("version",)),by_key(new.get("delivery_dates",[]),("version",)),name)
                 # A notice gains an effective withdrawal later; populated facts are immutable.
                 notices=by_key(new["notices"],("id",))
                 for item in old["notices"]:

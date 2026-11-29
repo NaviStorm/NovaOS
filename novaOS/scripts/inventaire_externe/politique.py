@@ -45,7 +45,7 @@ def proof(root, descriptor, *, binary=False):
     path = (root/descriptor["path"]).resolve()
     need(not Path(descriptor["path"]).is_absolute() and path.is_relative_to(root.resolve()),
          "chemin de preuve hors archive")
-    need(path.is_file() and re.fullmatch("[0-9a-f]{64}",descriptor["sha256"]), "preuve absente")
+    need(path.is_file() and path.stat().st_size>0 and re.fullmatch("[0-9a-f]{64}",descriptor["sha256"]), "preuve absente")
     with path.open("rb") as stream:
         need(hashlib.file_digest(stream,"sha256").hexdigest() == descriptor["sha256"], "empreinte de preuve")
     return path if binary else json.loads(path.read_text(encoding="utf-8"))
@@ -142,7 +142,20 @@ def check_ledger(ledger, root, registry, target=None):
     ordered=[release_number(r["version"]) for r in releases]
     need(ordered==sorted(set(ordered)) and (not ordered or ordered[0]==FIRST),
          "première référence binaire ou ordre des versions incorrect")
-    calendar_by_version={r["version"]:r["date"] for r in releases}
+    calendar_by_version={}
+    for delivered in ledger.get("delivery_dates",[]):
+        version=delivered["version"]
+        release_number(version)
+        date.fromisoformat(delivered["date"])
+        need(version not in calendar_by_version,"double livraison datée")
+        evidence=proof(root,delivered["evidence"])
+        need(evidence["version"]==version and evidence["date"]==delivered["date"],
+             "calendrier divergent de la décision publiée")
+        calendar_by_version[version]=delivered["date"]
+    for release in releases:
+        v=release["version"]
+        need(v not in calendar_by_version or calendar_by_version[v]==release["date"],"calendriers divergents")
+        calendar_by_version[v]=release["date"]
     dates=[date.fromisoformat(r["date"]) for r in releases]
     need(dates==sorted(dates),"dates de livraison inversées")
     notices=unique(ledger["notices"],lambda n:n["id"])
@@ -158,7 +171,7 @@ def check_ledger(ledger, root, registry, target=None):
         ident=row["id"].removeprefix("nova.")
         if ident not in current or current[ident]["implementation"] not in {"delivered"}:
             need(notices.get(ident,{}).get("removed"),"retrait sans avis ni livraison : "+ident)
-    known=set(current)|historical_ids
+    known=set(current)|historical_ids|{r["id"].removeprefix("nova.") for r in read_csv(BASE/"sdk-nova.csv")}
     for ident,event in notices.items():
         need(ident in known, "identité de dépréciation non enregistrée : "+ident)
         path=(BASE.parent/event["notice"]).resolve()
@@ -191,7 +204,7 @@ def check_ledger(ledger, root, registry, target=None):
         if removal_date:
             need(removal_date >= notice["earliest_retirement"],"retrait avant la date promise")
     if target and release_number(target)>=FIRST:
-        need(target in calendar_by_version,"qualification binaire absente pour "+target)
+        need(release_number(target) in ordered,"qualification binaire absente pour "+target)
     qualified=[]
     for release in releases:
         qualified.append(verify_replays(root,release,qualified))

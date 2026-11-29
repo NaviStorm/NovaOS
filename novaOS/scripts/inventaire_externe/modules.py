@@ -40,6 +40,55 @@ def libc_functions(header):
     return facts
 
 
+def operator_fields(section):
+    fields=[]
+    for label in ("Inputs","Outputs","Type Constraints","Attributes"):
+        group=re.search(r"(?ms)^#### "+label+r"\b(.*?)(?=^#### |\Z)",section)
+        if group:
+            terms=[plain(v) for v in re.findall(r"<dt>(.*?)</dt>",group[1],re.S)]
+            fields.append(label+"("+", ".join(terms)+")")
+    return " ".join(fields)
+
+
+def onnx_changelog(text):
+    chapters=re.split(r"(?m)^## ",text)
+    history={}
+    for chapter in chapters:
+        match=re.match(r"Version (\d+) of the default ONNX operator set\n",chapter)
+        if not match:
+            continue
+        edition=match[1]
+        inventory=Inventory()
+        heads=list(re.finditer(r'^### <a name="(\w+)-(\d+)"></a>(.*)$',chapter,re.M))
+        for index,head in enumerate(heads):
+            name,since,title=head.groups()
+            if since!=edition:
+                raise ValueError("opset chapter mismatch")
+            inventory.expected.add(name)
+            section=chapter[head.end():heads[index+1].start() if index+1<len(heads) else len(chapter)]
+            unversioned="No versioning maintained for experimental ops." in section
+            if not unversioned and not re.search(r"(?:available|deprecated) since version "+since+r" of the default ONNX operator set",section):
+                continue
+            deprecated="(deprecated)" in title
+            replacement=re.search(r"Please use (\w+)",section[:300]) if deprecated else None
+            inventory.add(name,operator_fields(section) or "deprecated operator; no current signature supplied",
+                          "operator",availability="experimental, version history unspecified" if unversioned else "ai.onnx schema since opset "+since,
+                          lifecycle="experimental-unversioned" if unversioned else "deprecated" if deprecated else "",deprecated=since if deprecated else "",
+                          replacement="onnx."+replacement[1] if replacement else "",
+                          behavior_digest=fingerprint(section.split("#### Version",1)[0]),locator=head[1]+"-"+since)
+        history[edition]=inventory
+    if not history or sorted(map(int,history))!=list(range(1,max(map(int,history))+1)):
+        raise ValueError("incomplete opset chronology")
+    first={}
+    for edition,inventory in sorted(history.items(),key=lambda part:int(part[0])):
+        for name in inventory.expected:
+            fact=inventory.facts.get(name)
+            first.setdefault(name,edition if fact and fact["lifecycle"]!="experimental-unversioned" else "")
+            if fact:
+                fact["introduced"]=first[name]
+    return history
+
+
 def onnx(text):
     out = Inventory()
     # Only the main ai.onnx operator domain. Other domains have separate indexes.
@@ -57,17 +106,10 @@ def onnx(text):
         version = re.search(r"(?:available|deprecated) since version (\d+) of the default ONNX operator set", section)
         if not version:
             continue
-        fields = []
-        for label in ["Inputs","Outputs","Type Constraints","Attributes"]:
-            group = re.search(r"(?ms)^#### "+label+r"\b(.*?)(?=^#### |\Z)", section)
-            if group:
-                # Only formal fields and types. Never include examples or descriptions.
-                terms = [plain(v) for v in re.findall(r"<dt>(.*?)</dt>", group[1], re.S)]
-                fields.append(label+"("+", ".join(terms)+")")
         versions = [int(s) for s in re.findall(r'Changelog\.md#'+re.escape(name)+r'-(\d+)',section.split("#### Inputs")[0])]
         deprecated = "(deprecated)" in head[0]
         replacement = re.search(r"Please use (\w+)",section[:300]) if deprecated else None
-        out.add(name, " ".join(fields) or "deprecated operator; no current signature supplied", "operator",
+        out.add(name, operator_fields(section) or "deprecated operator; no current signature supplied", "operator",
                 lifecycle="deprecated" if deprecated else "", deprecated=version[1] if deprecated else "",
                 replacement="onnx."+replacement[1] if replacement else "",
                 availability="ai.onnx opset schema "+version[1],

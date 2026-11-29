@@ -1,5 +1,7 @@
 # Documentation, CI et publication · Documentation, CI and publication
 
+La recherche versionnée locale et les contrôles de dépréciation/rejeu ont une recette exécutable commune. Both the portal and local reference consume the same versioned records. [Recette / Reproduction](catalogue/reproduction.md) · [FR](catalogue/constitution.fr.md) · [EN](catalogue/constitution.en.md)
+
 ## Source et lecteurs · Source and readers
 
 La source de vérité est versionnée dans Git. Le registre CSV est indexé par ID stable, composant et domaine. Le schéma TOML décrit ses champs. Les fiches suivent `fiches/<domaine>/<opération>/{fr,en}.toml` et déclarent leur propriétaire par renvoi à l’ID du registre. Réutiliser le même fichier exemple dans les deux langues. Rattacher la source du schéma d’octets ou de l’en-tête et les preuves à la révision publiée. Le premier exemple décrit un appel réellement livré. [Fiche française](fiches/process/self/fr.toml) · [English record](fiches/process/self/en.toml) · [Exemple Rust](fiches/process/self/exemple.rs)

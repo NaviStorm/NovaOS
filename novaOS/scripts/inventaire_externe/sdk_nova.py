@@ -1,6 +1,5 @@
 """Inventaire du SDK Rust distribué, reconstruit hors ligne depuis son archive qualifiée."""
 import argparse
-import hashlib
 import json
 import os
 from pathlib import Path

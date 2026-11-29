@@ -2,6 +2,8 @@
 
 The target is every documented public API of Linux, POSIX, macOS and Windows, together with the main frameworks and standards their applications use. Developers can use the catalogue to plan a source port and native maintainers can use it to assess missing contracts. The initial sample covers **26 symbols**, including methods, an operator, a type and a constant. Eight reference editions and seventeen open-ended domains establish the starting scope. Completeness requires evidence for each edition, profile and module. [Français](README.md) · [Symbol matrix](entrees.csv) · [Domains and prospective providers](domaines.csv)
 
+The inventory mandate has delivered collectors, edition snapshots and lifecycle lookup. The original 26-record sample remains the reviewed seed. [Results and queries](constitution.en.md) · [Reproduction and release policy](reproduction.md) · [Bilan français](constitution.fr.md)
+
 ## Scope and identity
 
 Classify the authority defining each contract. POSIX and Vulkan are independent standards. Linux-specific interfaces, AppKit and Win32 belong to an operating system. Qt and glibc have their own publishers and releases. Bundling a library with an OS preserves its upstream identity. Link a POSIX contract to each vendor profile, including extensions and differences. Inventory documented file-based, message, object, language, framework and protocol interfaces. Add domains as publishers document additional public surfaces. Private interfaces fall outside the public inventory. The libc wrappers for Linux extensions such as `eventfd` describe the application interface here. During extraction distinguish the libc declaration from the kernel UAPI contract. [Versioned sources and publishers](sources.csv) · [Open taxonomy](domaines.csv)

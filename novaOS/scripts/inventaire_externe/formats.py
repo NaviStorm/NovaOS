@@ -118,6 +118,21 @@ def registry(xml, feature, api):
             signature = " ".join("".join(node.find("proto").itertext()).split())
             out.add(name, signature+"("+", ".join(params)+")", availability=feature,
                     limits=";".join(v for v in (node.get("successcodes"), node.get("errorcodes")) if v))
+    for group in feat.findall("require"):
+        if group.get("api",api) != api:
+            continue
+        for e in group.findall("enum"):
+            name=e.get("name")
+            if name not in out.expected or e.get("api",api)!=api:
+                continue
+            value=e.get("value") or e.get("alias")
+            if value is None and "bitpos" in e.attrib:
+                value="1 << "+e.attrib["bitpos"]
+            if value is None and "offset" in e.attrib and "extnumber" in e.attrib:
+                number=1_000_000_000 + 1000*(int(e.attrib["extnumber"])-1) + int(e.attrib["offset"])
+                value=str(-number if e.get("dir")=="-" else number)
+            if value is not None:
+                out.add(name,value,"constant",availability=feature)
     for e in root.findall("enums/enum"):
         name = e.get("name")
         if name in out.expected and e.get("api", api)==api:

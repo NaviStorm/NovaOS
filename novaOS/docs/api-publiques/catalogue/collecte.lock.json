@@ -326,6 +326,111 @@
       "sha256": "a9a118bbe84d8764da0ea0d28b3ab3fae8477fc7e4085d90102b8596fc7c75e4",
       "bytes": 1080786
     },
+    "node-20.19.0-fs.json": {
+      "url": "https://nodejs.org/download/release/v20.19.0/docs/api/fs.json",
+      "sha256": "d5b10518915e3ba9b50abc2406911990bd3d5ab88065cf6161a51e23760c43f3",
+      "bytes": 622514
+    },
+    "node-20.19.0-fs.md": {
+      "url": "https://raw.githubusercontent.com/nodejs/node/v20.19.0/doc/api/fs.md",
+      "sha256": "ae9b583473aaf48de951e32826fe1088eec33a48235101df58c08f4cd2dc1015",
+      "bytes": 261871
+    },
+    "node-20.19.0-net.json": {
+      "url": "https://nodejs.org/download/release/v20.19.0/docs/api/net.json",
+      "sha256": "eea5f328f5c6753d34e4504c77e90cd57d8bd6112944cf9165e491c7dbcb2b22",
+      "bytes": 138511
+    },
+    "node-20.19.0-net.md": {
+      "url": "https://raw.githubusercontent.com/nodejs/node/v20.19.0/doc/api/net.md",
+      "sha256": "febe6ecc958d8a6cb07f42dcb50b1f88d97869809e9f061df47744c4715dac65",
+      "bytes": 58712
+    },
+    "node-20.19.0-timers.json": {
+      "url": "https://nodejs.org/download/release/v20.19.0/docs/api/timers.json",
+      "sha256": "10b81583c4a89646db33eee8835c11f0ec0fdd0b6edf597c3cf80916b11d208a",
+      "bytes": 40131
+    },
+    "node-20.19.0-timers.md": {
+      "url": "https://raw.githubusercontent.com/nodejs/node/v20.19.0/doc/api/timers.md",
+      "sha256": "d103a136412491998ca846978f05cf9f2112047b48f5800045bd37a0ffd38a51",
+      "bytes": 17137
+    },
+    "node-20.19.0-worker_threads.json": {
+      "url": "https://nodejs.org/download/release/v20.19.0/docs/api/worker_threads.json",
+      "sha256": "04ba05365176d4a918c8e6af2c0b4090cda57e5b319c08bc2a7d04e07ba2686e",
+      "bytes": 88333
+    },
+    "node-20.19.0-worker_threads.md": {
+      "url": "https://raw.githubusercontent.com/nodejs/node/v20.19.0/doc/api/worker_threads.md",
+      "sha256": "d6a78542d035d99d76a4ab1558d09e260b4f8ce6988fedc4d45affcd28aec89e",
+      "bytes": 48604
+    },
+    "node-22.14.0-deprecations.md": {
+      "url": "https://raw.githubusercontent.com/nodejs/node/v22.14.0/doc/api/deprecations.md",
+      "sha256": "9941153041dce57bc02ca284972fd5be9d523c3a2660bcdc1187858cdfe83240",
+      "bytes": 112916
+    },
+    "node-22.14.0-fs.json": {
+      "url": "https://nodejs.org/download/release/v22.14.0/docs/api/fs.json",
+      "sha256": "9d9fbe8795ed58b97c398a2dcadf9a4db310853ad707815f407c886b27f46f02",
+      "bytes": 637175
+    },
+    "node-22.14.0-fs.md": {
+      "url": "https://raw.githubusercontent.com/nodejs/node/v22.14.0/doc/api/fs.md",
+      "sha256": "e3d3f53503aa16aa72bfee4f9e14a43cdec61b9b7a4a2d303624dbec7761adea",
+      "bytes": 266824
+    },
+    "node-22.14.0-net.json": {
+      "url": "https://nodejs.org/download/release/v22.14.0/docs/api/net.json",
+      "sha256": "010fb854c4a24392b6f5be2b1d853674f5dc45ca4c4b32107c26b550e2cd3396",
+      "bytes": 144575
+    },
+    "node-22.14.0-net.md": {
+      "url": "https://raw.githubusercontent.com/nodejs/node/v22.14.0/doc/api/net.md",
+      "sha256": "029ba5c11de33b8ea20d61ade21d7bed7e51db1b582f4a4da9b27a2cb5782519",
+      "bytes": 61097
+    },
+    "node-22.14.0-timers.json": {
+      "url": "https://nodejs.org/download/release/v22.14.0/docs/api/timers.json",
+      "sha256": "6cd7401f730ce6e2d9ae02357f28d91152391323d214e92292ba31a72b1536aa",
+      "bytes": 40191
+    },
+    "node-22.14.0-timers.md": {
+      "url": "https://raw.githubusercontent.com/nodejs/node/v22.14.0/doc/api/timers.md",
+      "sha256": "e39eae1df8b8c6a21c6e5f111c877bd0156c55139fa926376ebe34d6b1701bdf",
+      "bytes": 17167
+    },
+    "node-22.14.0-worker_threads.json": {
+      "url": "https://nodejs.org/download/release/v22.14.0/docs/api/worker_threads.json",
+      "sha256": "e6672e466b467f76c8ca6a5158ad30b6a84201f752f902656540d735d291f4c2",
+      "bytes": 93048
+    },
+    "node-22.14.0-worker_threads.md": {
+      "url": "https://raw.githubusercontent.com/nodejs/node/v22.14.0/doc/api/worker_threads.md",
+      "sha256": "66fd800c280c10f8ea28ce9df57d62b03ba1d0e2abe923ddec158d459dba0797",
+      "bytes": 51076
+    },
+    "node-changes-v14.md": {
+      "url": "https://raw.githubusercontent.com/nodejs/node/v25.1.0/doc/changelogs/CHANGELOG_V14.md",
+      "sha256": "09a7311b71389d4414cc5c6d3b73b70af9e55c7a394ab2f39b3bc51a561ea5e7",
+      "bytes": 690518
+    },
+    "node-changes-v16.md": {
+      "url": "https://raw.githubusercontent.com/nodejs/node/v25.1.0/doc/changelogs/CHANGELOG_V16.md",
+      "sha256": "c290325a35810bba91a6d2bb8eb5c3e56080d3373d59d257df726d027ae587b2",
+      "bytes": 720267
+    },
+    "node-changes-v25.md": {
+      "url": "https://raw.githubusercontent.com/nodejs/node/v25.1.0/doc/changelogs/CHANGELOG_V25.md",
+      "sha256": "0e6d054d0ed7b11a5db0055decaffe26d0debe4d02ce545996f47cf6187fc06f",
+      "bytes": 51172
+    },
+    "onnx-changelog.md": {
+      "url": "https://raw.githubusercontent.com/onnx/onnx/v1.17.0/docs/Changelog.md",
+      "bytes": 1156147,
+      "sha256": "0c03416eab5dc48dae9549d408f27ff12004d4b4ef760346a99887c3ae075c9a"
+    },
     "onnx-old.md": {
       "url": "https://raw.githubusercontent.com/onnx/onnx/v1.16.0/docs/Operators.md",
       "sha256": "15264e71066cd6a91da36161d4c162d23ce199b1178f4af5aa2ca4ee49b276fb",
@@ -339,457 +444,548 @@
     "p-aio.html": {
       "url": "https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/aio.h.html",
       "sha256": "ab75e2b0c7a49eb01e5fc32b5cb608eb3c2b462b550d0274bc7a7f450a9f1e19",
-      "bytes": 9651
+      "bytes": 9651,
+      "acquisition": "authorized-local-copy"
     },
     "p-arpa_inet.html": {
       "url": "https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/arpa_inet.h.html",
       "sha256": "1a8c35b5433e9dc4e70f98ff7ff58eede54cc212a554647e44d2b8ba914c5134",
-      "bytes": 7435
+      "bytes": 7435,
+      "acquisition": "authorized-local-copy"
     },
     "p-assert.html": {
       "url": "https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/assert.h.html",
       "sha256": "5c57713afb579885799ac2dcbf71e1755c8e1c55d69b495ddd36a663796b9628",
-      "bytes": 5637
+      "bytes": 5637,
+      "acquisition": "authorized-local-copy"
     },
     "p-complex.html": {
       "url": "https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/complex.h.html",
       "sha256": "d1a9fa0c0dfc2ebbb16bb3bbaaa9d25ce2b92368c8b3b8cd57fd489340658bdf",
-      "bytes": 13591
+      "bytes": 13591,
+      "acquisition": "authorized-local-copy"
     },
     "p-cpio.html": {
       "url": "https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/cpio.h.html",
       "sha256": "250b557a4a07d5f702d85643aed8228b227950fd39929233f1178762c4ef688b",
-      "bytes": 8835
+      "bytes": 8835,
+      "acquisition": "authorized-local-copy"
     },
     "p-ctype.html": {
       "url": "https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/ctype.h.html",
       "sha256": "0fb9bc9dcd7ab363d86bf6f7c5987bad7580a8b8d4495905a74060bfcc6f68d1",
-      "bytes": 10200
+      "bytes": 10200,
+      "acquisition": "authorized-local-copy"
     },
     "p-devctl.html": {
       "url": "https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/devctl.h.html",
       "sha256": "52504280d92d6ee274a5596b1ab4a4c494162b6b47cb381f9a83dd0a5ca0a9f6",
-      "bytes": 4700
+      "bytes": 4700,
+      "acquisition": "authorized-local-copy"
     },
     "p-dirent.html": {
       "url": "https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/dirent.h.html",
       "sha256": "1b9f60cb9d53d267659c5a6718fded0d7d2c3acc92ef7f6b4be0574dba0a85c4",
-      "bytes": 13624
+      "bytes": 13624,
+      "acquisition": "authorized-local-copy"
     },
     "p-dlfcn.html": {
       "url": "https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/dlfcn.h.html",
       "sha256": "94844fd3567e7323ed1761493abf06b9a4193a030d808c008858acfcd043904e",
-      "bytes": 6161
+      "bytes": 6161,
+      "acquisition": "authorized-local-copy"
     },
     "p-endian.html": {
       "url": "https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/endian.h.html",
       "sha256": "66952707c78a73130874ceb07155c00b67f7e2720443886ec10029d5bd9ad5ff",
-      "bytes": 5939
+      "bytes": 5939,
+      "acquisition": "authorized-local-copy"
     },
     "p-errno.html": {
       "url": "https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/errno.h.html",
       "sha256": "61e8555484ec28998816b7f7cc40d2348a15cd82280151069cc5ece7793d7e1c",
-      "bytes": 11468
+      "bytes": 11468,
+      "acquisition": "authorized-local-copy"
     },
     "p-fcntl.html": {
       "url": "https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/fcntl.h.html",
       "sha256": "659ecf62ed95a79e2ff2368aa01203b9694884e28124259cb5ecf7bb163942f4",
-      "bytes": 21511
+      "bytes": 21511,
+      "acquisition": "authorized-local-copy"
     },
     "p-fenv.html": {
       "url": "https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/fenv.h.html",
       "sha256": "a8988bd42c6f8de994fe587f6c429fd04fc03f83737309272586ba9bd44e25c0",
-      "bytes": 14860
+      "bytes": 14860,
+      "acquisition": "authorized-local-copy"
     },
     "p-float.html": {
       "url": "https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/float.h.html",
       "sha256": "70430fa84312e07455fff1296d0fba93191fb9069a1e9345c1be16fd1685ac13",
-      "bytes": 18264
+      "bytes": 18264,
+      "acquisition": "authorized-local-copy"
     },
     "p-fmtmsg.html": {
       "url": "https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/fmtmsg.h.html",
       "sha256": "9950d5707adcabbb2bea784940be4190b87ab41c69d934124b54b5268ea0b053",
-      "bytes": 8357
+      "bytes": 8357,
+      "acquisition": "authorized-local-copy"
     },
     "p-fnmatch.html": {
       "url": "https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/fnmatch.h.html",
       "sha256": "81f53a9a859ec200d6f47df1d18eed1672b5b20d5ef345e8b9e0b580a398ff64",
-      "bytes": 5523
+      "bytes": 5523,
+      "acquisition": "authorized-local-copy"
     },
     "p-ftw.html": {
       "url": "https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/ftw.h.html",
       "sha256": "df5b02665a5cab67f61bd7ab85211563f55c28676a2a817adc1151ad287a7988",
-      "bytes": 7477
+      "bytes": 7477,
+      "acquisition": "authorized-local-copy"
     },
     "p-glob.html": {
       "url": "https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/glob.h.html",
       "sha256": "31736785d848cc0197aabdb97aae3f7c6fc36e2d66ae1f93be23d7af03072843",
-      "bytes": 7135
+      "bytes": 7135,
+      "acquisition": "authorized-local-copy"
     },
     "p-grp.html": {
       "url": "https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/grp.h.html",
       "sha256": "5e8640ec5149c0951a146fe5bbfc34c4d7cb1e73a9335bdcd0a52989c3b1b3cb",
-      "bytes": 6605
+      "bytes": 6605,
+      "acquisition": "authorized-local-copy"
     },
     "p-iconv.html": {
       "url": "https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/iconv.h.html",
       "sha256": "2ed97a43ae41f4e5c10ed88292b6419e73136f8ceb86388375ac2ea78f496238",
-      "bytes": 5279
+      "bytes": 5279,
+      "acquisition": "authorized-local-copy"
     },
     "p-inttypes.html": {
       "url": "https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/inttypes.h.html",
       "sha256": "b3f7b8a20723b7392013bb59bb9a69bf331ecdf5168b963fe9876777f7634862",
-      "bytes": 14328
+      "bytes": 14328,
+      "acquisition": "authorized-local-copy"
     },
     "p-iso646.html": {
       "url": "https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/iso646.h.html",
       "sha256": "8e25577113668453d0bca229485cbb84f17a3c2f1d6a4597a68dbeadf90852fd",
-      "bytes": 4994
+      "bytes": 4994,
+      "acquisition": "authorized-local-copy"
     },
     "p-langinfo.html": {
       "url": "https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/langinfo.h.html",
       "sha256": "2c30522fce1f5acf85864cf20bf375ba78777443622be63bc69e89b11136d72d",
-      "bytes": 26069
+      "bytes": 26069,
+      "acquisition": "authorized-local-copy"
     },
     "p-libgen.html": {
       "url": "https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/libgen.h.html",
       "sha256": "f66511df547a6539a9d3db851960413814f3f72bc709362e93fed43815137dcf",
-      "bytes": 5035
+      "bytes": 5035,
+      "acquisition": "authorized-local-copy"
     },
     "p-libintl.html": {
       "url": "https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/libintl.h.html",
       "sha256": "45cb51b0fe30a86b4e7baaed7e7e73f1de3b6186239144604a4cc3338d42be43",
-      "bytes": 6059
+      "bytes": 6059,
+      "acquisition": "authorized-local-copy"
     },
     "p-limits.html": {
       "url": "https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/limits.h.html",
       "sha256": "0c5569e5b8ac08a07e6c57b375c588cb6dd3d70deef116dbffd86fb78036cfec",
-      "bytes": 49007
+      "bytes": 49007,
+      "acquisition": "authorized-local-copy"
     },
     "p-locale.html": {
       "url": "https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/locale.h.html",
       "sha256": "54fed6a18cb19a3c1855bf143b4d83df878cb11faaef4796755f932fa696700f",
-      "bytes": 10486
+      "bytes": 10486,
+      "acquisition": "authorized-local-copy"
     },
     "p-math.html": {
       "url": "https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/math.h.html",
       "sha256": "20d78c98a7c0fba255e827c59b35d7d9c42285a62fe50333e52e039fa663f296",
-      "bytes": 29098
+      "bytes": 29098,
+      "acquisition": "authorized-local-copy"
     },
     "p-monetary.html": {
       "url": "https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/monetary.h.html",
       "sha256": "8e62004de1f700f5665f7217fa6f02657e0c177f8b58197cde430ef7cd927f69",
-      "bytes": 5554
+      "bytes": 5554,
+      "acquisition": "authorized-local-copy"
     },
     "p-mqueue.html": {
       "url": "https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/mqueue.h.html",
       "sha256": "9953d3155f5c39fd6095c927a0725b1e7a9f5191086b5ad1d6294be79c728f3c",
-      "bytes": 8585
+      "bytes": 8585,
+      "acquisition": "authorized-local-copy"
     },
     "p-ndbm.html": {
       "url": "https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/ndbm.h.html",
       "sha256": "919d454d6a6fc2a4c253d34eadcd3ca6f28a04117fd56c87fa5e4cf59e487886",
-      "bytes": 6239
+      "bytes": 6239,
+      "acquisition": "authorized-local-copy"
     },
     "p-net_if.html": {
       "url": "https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/net_if.h.html",
       "sha256": "b033248bb2394966efa551fcd9f7ad74f1745587cdbd43546cd171665c6c599a",
-      "bytes": 5251
+      "bytes": 5251,
+      "acquisition": "authorized-local-copy"
     },
     "p-netdb.html": {
       "url": "https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/netdb.h.html",
       "sha256": "30d95c5d85a32c43a7d601edc9022a24ad5abb76f1980d5225b63370631bfd54",
-      "bytes": 16044
+      "bytes": 16044,
+      "acquisition": "authorized-local-copy"
     },
     "p-netinet_in.html": {
       "url": "https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/netinet_in.h.html",
       "sha256": "ac46ac2417326c68fff196812a97e06b8ec2676fe6f703b4b20aace7cb7559da",
-      "bytes": 19842
+      "bytes": 19842,
+      "acquisition": "authorized-local-copy"
     },
     "p-netinet_tcp.html": {
       "url": "https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/netinet_tcp.h.html",
       "sha256": "c49553b7dcfe309c7fcb1908b78b18f7b319056a2eac4a05292e90da07be922e",
-      "bytes": 4797
+      "bytes": 4797,
+      "acquisition": "authorized-local-copy"
     },
     "p-nl_types.html": {
       "url": "https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/nl_types.h.html",
       "sha256": "2e221c7054c3050bc2021a28849fddc7efed2411f2f1fcd8ccc7502edb6672c1",
-      "bytes": 6408
+      "bytes": 6408,
+      "acquisition": "authorized-local-copy"
     },
     "p-poll.html": {
       "url": "https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/poll.h.html",
       "sha256": "badd0c867e784a989ef330c0544d86dd2b134d2f186d226d4cffd053bf368bb5",
-      "bytes": 8019
+      "bytes": 8019,
+      "acquisition": "authorized-local-copy"
     },
     "p-pthread.html": {
       "url": "https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/pthread.h.html",
       "sha256": "94a147828f4df1b0d7e21312b03185dbcd2f305222440bc2c3d09e824990c6bd",
-      "bytes": 35306
+      "bytes": 35306,
+      "acquisition": "authorized-local-copy"
     },
     "p-pwd.html": {
       "url": "https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/pwd.h.html",
       "sha256": "1da878ccdc9ac3e75cc14da6dfee802d1df0bead2231daeec0eff79bdbfed565",
-      "bytes": 6611
+      "bytes": 6611,
+      "acquisition": "authorized-local-copy"
     },
     "p-regex.html": {
       "url": "https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/regex.h.html",
       "sha256": "9fdd9f1c60d0a3c0f8dc629fc26fd8bb135d60f7250d7c68e9a9773bbd41665d",
-      "bytes": 9385
+      "bytes": 9385,
+      "acquisition": "authorized-local-copy"
     },
     "p-sched.html": {
       "url": "https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/sched.h.html",
       "sha256": "d2a3aae15387aa78be3e4930c6b6b4836ca55d2ad1080fc22b421b6dd4425173",
-      "bytes": 11362
+      "bytes": 11362,
+      "acquisition": "authorized-local-copy"
     },
     "p-search.html": {
       "url": "https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/search.h.html",
       "sha256": "377fb720ff170ce50ce8984af8d6b3b0f11731ff5820e5645752af3aa1ec45b2",
-      "bytes": 7196
+      "bytes": 7196,
+      "acquisition": "authorized-local-copy"
     },
     "p-semaphore.html": {
       "url": "https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/semaphore.h.html",
       "sha256": "cff779674f99d1691b902903eb4897f5a2bb8a1aeded0cb1a862a19e021c1754",
-      "bytes": 7736
+      "bytes": 7736,
+      "acquisition": "authorized-local-copy"
     },
     "p-setjmp.html": {
       "url": "https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/setjmp.h.html",
       "sha256": "82629ee7883b190cb7cbdade0f65ac9caf59c1311a792ed940171f0de2909031",
-      "bytes": 6581
+      "bytes": 6581,
+      "acquisition": "authorized-local-copy"
     },
     "p-signal.html": {
       "url": "https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/signal.h.html",
       "sha256": "cec3894cb31e3d52f183a31f0eda5b915161f3f9b8a7511267fc69f069a9ff75",
-      "bytes": 50008
+      "bytes": 50008,
+      "acquisition": "authorized-local-copy"
     },
     "p-spawn.html": {
       "url": "https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/spawn.h.html",
       "sha256": "0aa67f7e8ea36aaf8633c6a2e43ed2ba24d06acb2c2ea0b3e482287cf94d67f4",
-      "bytes": 12137
+      "bytes": 12137,
+      "acquisition": "authorized-local-copy"
     },
     "p-stdalign.html": {
       "url": "https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/stdalign.h.html",
       "sha256": "48f41df46c7d58e4be01794ec932463cf62cc2298a438cdd93aa4c6d231d8656",
-      "bytes": 4922
+      "bytes": 4922,
+      "acquisition": "authorized-local-copy"
     },
     "p-stdarg.html": {
       "url": "https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/stdarg.h.html",
       "sha256": "841f5e134508e500176528ba9252d6f1a82f0932435b8f02042656d146755f73",
-      "bytes": 9712
+      "bytes": 9712,
+      "acquisition": "authorized-local-copy"
     },
     "p-stdatomic.html": {
       "url": "https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/stdatomic.h.html",
       "sha256": "9ae18ab46ca9cd60b7c9ca65ed7782ae54751e05c10cf6fbed115137f2afca75",
-      "bytes": 19523
+      "bytes": 19523,
+      "acquisition": "authorized-local-copy"
     },
     "p-stdbool.html": {
       "url": "https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/stdbool.h.html",
       "sha256": "c588065c419b841e1ac7bd932393960ffd3d74359fd53fcfc3cab7173d1c8f5e",
-      "bytes": 5841
+      "bytes": 5841,
+      "acquisition": "authorized-local-copy"
     },
     "p-stddef.html": {
       "url": "https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/stddef.h.html",
       "sha256": "794f950083f70dd9aec82c6ce92ce824e2868c5854d5502e29a39fe63485e7cd",
-      "bytes": 8511
+      "bytes": 8511,
+      "acquisition": "authorized-local-copy"
     },
     "p-stdint.html": {
       "url": "https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/stdint.h.html",
       "sha256": "cce512736af8d5febff7f610f2433470e6b676df5fd69470f0868702e02f930e",
-      "bytes": 25053
+      "bytes": 25053,
+      "acquisition": "authorized-local-copy"
     },
     "p-stdio.html": {
       "url": "https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/stdio.h.html",
       "sha256": "88c32f95891f741f5c9853dd8ada7d9cb5a345011ad34af52d884fee5087694f",
-      "bytes": 21620
+      "bytes": 21620,
+      "acquisition": "authorized-local-copy"
     },
     "p-stdlib.html": {
       "url": "https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/stdlib.h.html",
       "sha256": "f3daa75b33f4a00b4891a2ebc78571956ba84b15c9865af67c5f46d9bf4d36bb",
-      "bytes": 25502
+      "bytes": 25502,
+      "acquisition": "authorized-local-copy"
     },
     "p-stdnoreturn.html": {
       "url": "https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/stdnoreturn.h.html",
       "sha256": "78ddd954cf854cb5d8de95721c847b723ce2bd0a9a1ab23ba8aa6bfc1a57b2f3",
-      "bytes": 4559
+      "bytes": 4559,
+      "acquisition": "authorized-local-copy"
     },
     "p-string.html": {
       "url": "https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/string.h.html",
       "sha256": "b3c2c90e6deb71c9a28aed8bbbaf2e6bda11f7cc2e939afbaa4e3017a423f8e4",
-      "bytes": 13261
+      "bytes": 13261,
+      "acquisition": "authorized-local-copy"
     },
     "p-strings.html": {
       "url": "https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/strings.h.html",
       "sha256": "3cf68a3d186e5aecf9ed1bd550db10bff9268d2b28d168084dc9caade15e724e",
-      "bytes": 6479
+      "bytes": 6479,
+      "acquisition": "authorized-local-copy"
     },
     "p-sys_ipc.html": {
       "url": "https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/sys_ipc.h.html",
       "sha256": "2f4dceee8e3457cecc4b29fdf1cfb7ca63d595bb36f8ce8f5b4138be115b6af4",
-      "bytes": 6312
+      "bytes": 6312,
+      "acquisition": "authorized-local-copy"
     },
     "p-sys_mman.html": {
       "url": "https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/sys_mman.h.html",
       "sha256": "cbdce14418806361c976b595db706c678cc56514e2f537a6e1c65a5f04c29183",
-      "bytes": 15987
+      "bytes": 15987,
+      "acquisition": "authorized-local-copy"
     },
     "p-sys_msg.html": {
       "url": "https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/sys_msg.h.html",
       "sha256": "9ee99e0dd4e486b1187edc8426eac953834dd6bb03f84abf5c787ebbc1ca5727",
-      "bytes": 6828
+      "bytes": 6828,
+      "acquisition": "authorized-local-copy"
     },
     "p-sys_resource.html": {
       "url": "https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/sys_resource.h.html",
       "sha256": "ba008a72660f3c67db1e21b3ea705fe44af58f4dd95609827269c42bdcab633d",
-      "bytes": 10388
+      "bytes": 10388,
+      "acquisition": "authorized-local-copy"
     },
     "p-sys_select.html": {
       "url": "https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/sys_select.h.html",
       "sha256": "ac7e7397d2b39971b7f95280fe2a6029136b088866915be39fdacd04741522b2",
-      "bytes": 7156
+      "bytes": 7156,
+      "acquisition": "authorized-local-copy"
     },
     "p-sys_sem.html": {
       "url": "https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/sys_sem.h.html",
       "sha256": "314d9cb84e45cda8a50919a33145b47d89312451be1dcfb21aa64d5c111d66c4",
-      "bytes": 7339
+      "bytes": 7339,
+      "acquisition": "authorized-local-copy"
     },
     "p-sys_shm.html": {
       "url": "https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/sys_shm.h.html",
       "sha256": "5c9a12ad194660854cdcae74b8edfca66c54a62f3f1538fa046d0e04905ce34a",
-      "bytes": 7469
+      "bytes": 7469,
+      "acquisition": "authorized-local-copy"
     },
     "p-sys_socket.html": {
       "url": "https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/sys_socket.h.html",
       "sha256": "2dce39a809e51756aa198d26e53560b1116eb78fd141e38ada7e7dfb63128fd7",
-      "bytes": 29296
+      "bytes": 29296,
+      "acquisition": "authorized-local-copy"
     },
     "p-sys_stat.html": {
       "url": "https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/sys_stat.h.html",
       "sha256": "51d06253f3989b3da56f26c7746dc0f00878b8495e694289085096757cf1109b",
-      "bytes": 26577
+      "bytes": 26577,
+      "acquisition": "authorized-local-copy"
     },
     "p-sys_statvfs.html": {
       "url": "https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/sys_statvfs.h.html",
       "sha256": "315e316845cefc64c5c172f26e3c0e50a3677e79473113d3693e84685e99c8da",
-      "bytes": 7174
+      "bytes": 7174,
+      "acquisition": "authorized-local-copy"
     },
     "p-sys_time.html": {
       "url": "https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/sys_time.h.html",
       "sha256": "51e09ac11c932b3598983c05c6716e4703311535aa3ef5d93eec5b86af4863ea",
-      "bytes": 7327
+      "bytes": 7327,
+      "acquisition": "authorized-local-copy"
     },
     "p-sys_times.html": {
       "url": "https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/sys_times.h.html",
       "sha256": "6410ffe22c0b692640eaf736c4f1091d5bd1918cedea2289f9c0d4edf3458971",
-      "bytes": 4845
+      "bytes": 4845,
+      "acquisition": "authorized-local-copy"
     },
     "p-sys_types.html": {
       "url": "https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/sys_types.h.html",
       "sha256": "359eeac3054261535bd9cb2471ce214ccdd13db05adc7ee2f79bf4f6b9a76520",
-      "bytes": 12505
+      "bytes": 12505,
+      "acquisition": "authorized-local-copy"
     },
     "p-sys_uio.html": {
       "url": "https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/sys_uio.h.html",
       "sha256": "d699b9096932a0e9ece18fc1d76f2fcbc99d8ddc9d19c171745de47d1c711b7f",
-      "bytes": 6134
+      "bytes": 6134,
+      "acquisition": "authorized-local-copy"
     },
     "p-sys_un.html": {
       "url": "https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/sys_un.h.html",
       "sha256": "5b6f146bb057051ce865aa2c1a2fa73d0a06fb36956d8a6f8db4aa2c182aa2c2",
-      "bytes": 7107
+      "bytes": 7107,
+      "acquisition": "authorized-local-copy"
     },
     "p-sys_utsname.html": {
       "url": "https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/sys_utsname.h.html",
       "sha256": "21e9cff5809b4043e25ca89e1432fa56a2c58ebf60d015e51f29956a05c56f0d",
-      "bytes": 5213
+      "bytes": 5213,
+      "acquisition": "authorized-local-copy"
     },
     "p-sys_wait.html": {
       "url": "https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/sys_wait.h.html",
       "sha256": "4d264643bb0dbb81ac3b26cde4fc03ebaafd2ca1523d1792a50881bd723e6ed3",
-      "bytes": 9402
+      "bytes": 9402,
+      "acquisition": "authorized-local-copy"
     },
     "p-syslog.html": {
       "url": "https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/syslog.h.html",
       "sha256": "f589a3b7648e4dc116e4fbb0b548e46695c0832d52e5a76fb732f7db38511f0c",
-      "bytes": 8429
+      "bytes": 8429,
+      "acquisition": "authorized-local-copy"
     },
     "p-tar.html": {
       "url": "https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/tar.h.html",
       "sha256": "b16d57c9ba6bcfa2ae1c1fbc23eba6637ffdfc07011053bf9803f848f0ee821c",
-      "bytes": 10767
+      "bytes": 10767,
+      "acquisition": "authorized-local-copy"
     },
     "p-termios.html": {
       "url": "https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/termios.h.html",
       "sha256": "4e151c59ebd33c6c4bb4e1fec58de052198c2766a89af221d02146a74ab39020",
-      "bytes": 22826
+      "bytes": 22826,
+      "acquisition": "authorized-local-copy"
     },
     "p-tgmath.html": {
       "url": "https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/tgmath.h.html",
       "sha256": "202b85cc393001322bb22b4b5c86156f3f9fda300ddc05001c70c10982faf92c",
-      "bytes": 28103
+      "bytes": 28103,
+      "acquisition": "authorized-local-copy"
     },
     "p-threads.html": {
       "url": "https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/threads.h.html",
       "sha256": "2a2108faa78e8a84a52517833f2fa9c2fff386d355975831cc0a69f7c31f95b4",
-      "bytes": 13914
+      "bytes": 13914,
+      "acquisition": "authorized-local-copy"
     },
     "p-time.html": {
       "url": "https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/time.h.html",
       "sha256": "fca2ecfd65bb7d2e67025047340421e039ceee29a2ff6c041c09179916981a2d",
-      "bytes": 24662
+      "bytes": 24662,
+      "acquisition": "authorized-local-copy"
     },
     "p-uchar.html": {
       "url": "https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/uchar.h.html",
       "sha256": "1b0a726d84fa559460dfc405d2c6d0c9d426a3a963897d2e43b88dee4158134d",
-      "bytes": 6334
+      "bytes": 6334,
+      "acquisition": "authorized-local-copy"
     },
     "p-unistd.html": {
       "url": "https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/unistd.h.html",
       "sha256": "3bd50565c8bb631a2fa2cfca819f861aeefd1b3e1f82d503543b156025a0f369",
-      "bytes": 81672
+      "bytes": 81672,
+      "acquisition": "authorized-local-copy"
     },
     "p-utmpx.html": {
       "url": "https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/utmpx.h.html",
       "sha256": "147c0dc417ea152a344946ec2f3e677c4779ef1684224453dff1d90bc8136971",
-      "bytes": 6467
+      "bytes": 6467,
+      "acquisition": "authorized-local-copy"
     },
     "p-wchar.html": {
       "url": "https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/wchar.h.html",
       "sha256": "a6e90896b745463c46bc78b8146b0526fc1c54ff423044cb1ff4fb201894d480",
-      "bytes": 24854
+      "bytes": 24854,
+      "acquisition": "authorized-local-copy"
     },
     "p-wctype.html": {
       "url": "https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/wctype.h.html",
       "sha256": "ec97bb7769679ebe69ccb31fef141a89c0ad976ad9734c58d582b1f7c1ed082f",
-      "bytes": 14280
+      "bytes": 14280,
+      "acquisition": "authorized-local-copy"
     },
     "p-wordexp.html": {
       "url": "https://pubs.opengroup.org/onlinepubs/9799919799/basedefs/wordexp.h.html",
       "sha256": "751d4ab8cc628ad4841b42ab84b0a3d1d59e75c207d9d4ff82fe4f738b2fc01a",
-      "bytes": 7657
+      "bytes": 7657,
+      "acquisition": "authorized-local-copy"
     },
     "posix-headers.html": {
       "url": "https://pubs.opengroup.org/onlinepubs/9799919799/idx/head.html",
       "sha256": "731b090fff64be773424565f0b336fc1a45a67f56135ebbeb4d2f94a4042140c",
-      "bytes": 7445
+      "bytes": 7445,
+      "acquisition": "authorized-local-copy"
     },
     "posix-index.html": {
       "url": "https://pubs.opengroup.org/onlinepubs/9799919799/idx/functions.html",
       "sha256": "71601d6bfd38bba9838a5644daf4928892fb627fa481e26762734ac6a2c1963c",
-      "bytes": 105686
+      "bytes": 105686,
+      "acquisition": "authorized-local-copy"
     },
     "posix7-index.html": {
       "url": "https://pubs.opengroup.org/onlinepubs/9699919799.2018edition/idx/functions.html",
       "sha256": "b131655514aad9c60bcb5cc0c08a841bd9725afd7de667e5d0a853107612b817",
-      "bytes": 101990
+      "bytes": 101990,
+      "acquisition": "authorized-local-copy"
     },
     "posix7-pthread.html": {
       "url": "https://pubs.opengroup.org/onlinepubs/9699919799.2018edition/basedefs/pthread.h.html",
       "sha256": "a6b03b86d0df916c07ea39457ae217bc52b3f75038838a3befc028f2eedc376f",
-      "bytes": 33329
+      "bytes": 33329,
+      "acquisition": "authorized-local-copy"
     },
     "posix7-unistd.html": {
       "url": "https://pubs.opengroup.org/onlinepubs/9699919799.2018edition/basedefs/unistd.h.html",
       "sha256": "6dd62a12af7ed4f68d36fe40a543329f5b070be76a36e411a3a310dc21b778a6",
-      "bytes": 82452
+      "bytes": 82452,
+      "acquisition": "authorized-local-copy"
     },
     "qt-widget.html": {
       "url": "https://doc.qt.io/qt-6.8/qwidget.html",
@@ -2835,6 +3031,355 @@
       "inputs": [
         "glibc-2.40.tar.xz"
       ]
+    },
+    {
+      "provider": "onnx-opset",
+      "edition": "1",
+      "module": "ai.onnx",
+      "domain": "ai",
+      "format": "opset",
+      "inputs": [
+        "onnx-changelog.md"
+      ]
+    },
+    {
+      "provider": "onnx-opset",
+      "edition": "2",
+      "module": "ai.onnx",
+      "domain": "ai",
+      "format": "opset",
+      "inputs": [
+        "onnx-changelog.md"
+      ]
+    },
+    {
+      "provider": "onnx-opset",
+      "edition": "3",
+      "module": "ai.onnx",
+      "domain": "ai",
+      "format": "opset",
+      "inputs": [
+        "onnx-changelog.md"
+      ]
+    },
+    {
+      "provider": "onnx-opset",
+      "edition": "4",
+      "module": "ai.onnx",
+      "domain": "ai",
+      "format": "opset",
+      "inputs": [
+        "onnx-changelog.md"
+      ]
+    },
+    {
+      "provider": "onnx-opset",
+      "edition": "5",
+      "module": "ai.onnx",
+      "domain": "ai",
+      "format": "opset",
+      "inputs": [
+        "onnx-changelog.md"
+      ]
+    },
+    {
+      "provider": "onnx-opset",
+      "edition": "6",
+      "module": "ai.onnx",
+      "domain": "ai",
+      "format": "opset",
+      "inputs": [
+        "onnx-changelog.md"
+      ]
+    },
+    {
+      "provider": "onnx-opset",
+      "edition": "7",
+      "module": "ai.onnx",
+      "domain": "ai",
+      "format": "opset",
+      "inputs": [
+        "onnx-changelog.md"
+      ]
+    },
+    {
+      "provider": "onnx-opset",
+      "edition": "8",
+      "module": "ai.onnx",
+      "domain": "ai",
+      "format": "opset",
+      "inputs": [
+        "onnx-changelog.md"
+      ]
+    },
+    {
+      "provider": "onnx-opset",
+      "edition": "9",
+      "module": "ai.onnx",
+      "domain": "ai",
+      "format": "opset",
+      "inputs": [
+        "onnx-changelog.md"
+      ]
+    },
+    {
+      "provider": "onnx-opset",
+      "edition": "10",
+      "module": "ai.onnx",
+      "domain": "ai",
+      "format": "opset",
+      "inputs": [
+        "onnx-changelog.md"
+      ]
+    },
+    {
+      "provider": "onnx-opset",
+      "edition": "11",
+      "module": "ai.onnx",
+      "domain": "ai",
+      "format": "opset",
+      "inputs": [
+        "onnx-changelog.md"
+      ]
+    },
+    {
+      "provider": "onnx-opset",
+      "edition": "12",
+      "module": "ai.onnx",
+      "domain": "ai",
+      "format": "opset",
+      "inputs": [
+        "onnx-changelog.md"
+      ]
+    },
+    {
+      "provider": "onnx-opset",
+      "edition": "13",
+      "module": "ai.onnx",
+      "domain": "ai",
+      "format": "opset",
+      "inputs": [
+        "onnx-changelog.md"
+      ]
+    },
+    {
+      "provider": "onnx-opset",
+      "edition": "14",
+      "module": "ai.onnx",
+      "domain": "ai",
+      "format": "opset",
+      "inputs": [
+        "onnx-changelog.md"
+      ]
+    },
+    {
+      "provider": "onnx-opset",
+      "edition": "15",
+      "module": "ai.onnx",
+      "domain": "ai",
+      "format": "opset",
+      "inputs": [
+        "onnx-changelog.md"
+      ]
+    },
+    {
+      "provider": "onnx-opset",
+      "edition": "16",
+      "module": "ai.onnx",
+      "domain": "ai",
+      "format": "opset",
+      "inputs": [
+        "onnx-changelog.md"
+      ]
+    },
+    {
+      "provider": "onnx-opset",
+      "edition": "17",
+      "module": "ai.onnx",
+      "domain": "ai",
+      "format": "opset",
+      "inputs": [
+        "onnx-changelog.md"
+      ]
+    },
+    {
+      "provider": "onnx-opset",
+      "edition": "18",
+      "module": "ai.onnx",
+      "domain": "ai",
+      "format": "opset",
+      "inputs": [
+        "onnx-changelog.md"
+      ]
+    },
+    {
+      "provider": "onnx-opset",
+      "edition": "19",
+      "module": "ai.onnx",
+      "domain": "ai",
+      "format": "opset",
+      "inputs": [
+        "onnx-changelog.md"
+      ]
+    },
+    {
+      "provider": "onnx-opset",
+      "edition": "20",
+      "module": "ai.onnx",
+      "domain": "ai",
+      "format": "opset",
+      "inputs": [
+        "onnx-changelog.md"
+      ]
+    },
+    {
+      "provider": "onnx-opset",
+      "edition": "21",
+      "module": "ai.onnx",
+      "domain": "ai",
+      "format": "opset",
+      "inputs": [
+        "onnx-changelog.md"
+      ]
+    },
+    {
+      "provider": "onnx-opset",
+      "edition": "22",
+      "module": "ai.onnx",
+      "domain": "ai",
+      "format": "opset",
+      "inputs": [
+        "onnx-changelog.md"
+      ]
+    },
+    {
+      "provider": "node",
+      "edition": "20.19.0",
+      "module": "fs",
+      "domain": "storage",
+      "format": "node",
+      "inputs": [
+        "node-20.19.0-fs.md",
+        "node-20.19.0-fs.json"
+      ]
+    },
+    {
+      "provider": "node",
+      "edition": "20.19.0",
+      "module": "net",
+      "domain": "network",
+      "format": "node",
+      "inputs": [
+        "node-20.19.0-net.md",
+        "node-20.19.0-net.json"
+      ]
+    },
+    {
+      "provider": "node",
+      "edition": "20.19.0",
+      "module": "timers",
+      "domain": "system",
+      "format": "node",
+      "inputs": [
+        "node-20.19.0-timers.md",
+        "node-20.19.0-timers.json"
+      ]
+    },
+    {
+      "provider": "node",
+      "edition": "20.19.0",
+      "module": "worker_threads",
+      "domain": "system",
+      "format": "node",
+      "inputs": [
+        "node-20.19.0-worker_threads.md",
+        "node-20.19.0-worker_threads.json"
+      ]
+    },
+    {
+      "provider": "node",
+      "edition": "22.14.0",
+      "module": "fs",
+      "domain": "storage",
+      "format": "node",
+      "inputs": [
+        "node-22.14.0-fs.md",
+        "node-22.14.0-fs.json"
+      ]
+    },
+    {
+      "provider": "node",
+      "edition": "22.14.0",
+      "module": "net",
+      "domain": "network",
+      "format": "node",
+      "inputs": [
+        "node-22.14.0-net.md",
+        "node-22.14.0-net.json"
+      ]
+    },
+    {
+      "provider": "node",
+      "edition": "22.14.0",
+      "module": "timers",
+      "domain": "system",
+      "format": "node",
+      "inputs": [
+        "node-22.14.0-timers.md",
+        "node-22.14.0-timers.json"
+      ]
+    },
+    {
+      "provider": "node",
+      "edition": "22.14.0",
+      "module": "worker_threads",
+      "domain": "system",
+      "format": "node",
+      "inputs": [
+        "node-22.14.0-worker_threads.md",
+        "node-22.14.0-worker_threads.json"
+      ]
+    },
+    {
+      "provider": "node",
+      "edition": "14.14.0",
+      "module": "fs",
+      "domain": "storage",
+      "format": "node-withdrawal",
+      "inputs": [
+        "node-changes-v14.md",
+        "node-22.14.0-deprecations.md"
+      ],
+      "pr": "35579",
+      "event": "documentation-deprecation"
+    },
+    {
+      "provider": "node",
+      "edition": "16.0.0",
+      "module": "fs",
+      "domain": "storage",
+      "format": "node-withdrawal",
+      "inputs": [
+        "node-changes-v16.md",
+        "node-changes-v14.md",
+        "node-22.14.0-deprecations.md"
+      ],
+      "pr": "37302",
+      "event": "runtime-deprecation"
+    },
+    {
+      "provider": "node",
+      "edition": "25.0.0",
+      "module": "fs",
+      "domain": "storage",
+      "format": "node-withdrawal",
+      "inputs": [
+        "node-changes-v25.md",
+        "node-changes-v14.md",
+        "node-22.14.0-deprecations.md"
+      ],
+      "pr": "58616",
+      "event": "end-of-life"
     }
   ],
   "winmd": {

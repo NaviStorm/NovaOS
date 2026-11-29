@@ -10,11 +10,13 @@ import sys
 import tarfile
 import tempfile
 from contextlib import ExitStack
+from urllib.parse import urljoin
 from urllib.request import urlopen
 
+from node_api import extract as node_api
 from versions import fingerprint, linux_history, published_abi, win_minimum
 from formats import Inventory, docc, linux_page, posix, registry, win32
-from modules import libc_functions, onnx, qt
+from modules import libc_functions, onnx, onnx_changelog, qt
 
 ROOT = Path(__file__).resolve().parents[3]
 BASE = ROOT / "novaOS/docs/api-publiques/catalogue"
@@ -26,7 +28,7 @@ FIELDS = ("id provider edition module kind domain declaration availability archi
           "semantic_profile behavior_digest reference evidence").split()
 COVER = "provider edition module basis expected extracted matched missing additional percent".split()
 GAPS = "provider edition module symbol status".split()
-PREFIX = {"windows":"win", "apple":"mac"}
+PREFIX = {"windows":"win", "apple":"mac", "onnx-opset":"onnx"}
 
 
 def read_csv(path):
@@ -49,10 +51,14 @@ def digest(data):
 def obtain(cache, inputs, fetch):
     if fetch:
         cache.mkdir(parents=True, exist_ok=True)
+    supplied=[]
     for name, spec in inputs.items():
         if Path(name).name != name or not spec["url"].startswith("https://"):
             raise ValueError("invalid input name or URL")
         path = cache / name
+        if not path.exists() and fetch and spec.get("acquisition")=="authorized-local-copy":
+            supplied.append(name)
+            continue
         if not path.exists() and fetch:
             # A failed transfer never replaces an existing file.
             with urlopen(spec["url"], timeout=40) as response:
@@ -65,6 +71,8 @@ def obtain(cache, inputs, fetch):
                 stream.write(data)
         if path.stat().st_size != spec["bytes"] or digest(path.read_bytes()) != spec["sha256"]:
             raise ValueError(f"{name}: digest mismatch")
+    if supplied:
+        raise ValueError(f"{len(supplied)} entrées sous conditions à fournir localement selon le verrou (dont {supplied[0]})")
 
 
 class Inputs:
@@ -73,6 +81,7 @@ class Inputs:
         self.stack = stack
         self.archives = {}
         self.texts = {}
+        self.opsets = {}
 
     def text(self, name):
         if name not in self.texts:
@@ -145,6 +154,27 @@ def parse(job, src):
         return result, "Learn nf pages / windows-sys link declarations"
     if style == "xml":
         return registry(src.text(files[0]),module,job["provider"]), "core feature requirements / registry definitions"
+    if style == "node":
+        return node_api(src.text(files[0]),json.loads(src.text(files[1])),module),"callable Markdown headings / published API JSON; FS promise module included"
+    if style == "node-withdrawal":
+        # Link the dated release heading to the exact event PR; parent function remains available.
+        edition=job["edition"]
+        source=src.text(files[0])
+        match=next((b for b in re.split(r"(?m)^## (?=\d{4}-)",source)
+                    if re.match(r"\d{4}-\d{2}-\d{2}, Version "+re.escape(edition)+r"\b",b)),None)
+        if not match or not any("rmdir" in line.lower() and ("pull/"+job["pr"]+")") in line for line in match.splitlines()):
+            raise ValueError("Node.js release notice missing")
+        name="rmdir.option.recursive"
+        result=Inventory(expected={name})
+        result.add(name,"fs.rmdir(path, {recursive: true}, callback)", "option",
+                   deprecated="14.14.0",deprecated_date="2020-10-15",removed=edition if edition=="25.0.0" else "",
+                   lifecycle="removed" if edition=="25.0.0" else "deprecated",replacement="node.fs.rm",
+                   limits=job["event"]+" "+match[:10],availability="node:fs; recursive option only")
+        return result,"dated release heading / recorded pull request"
+    if style == "opset":
+        if files[0] not in src.opsets:
+            src.opsets[files[0]]=onnx_changelog(src.text(files[0]))
+        return src.opsets[files[0]][job["edition"]], "opset chapter anchors / attributed versioned schemas"
     if style == "onnx":
         return onnx(src.text(files[0])), "operator index / versioned schema details"
     if style == "qt":
@@ -176,6 +206,8 @@ def make_row(job, fact, inputs, seed, mappings):
     name = fact["symbol"]
     prefix = PREFIX.get(provider,provider)
     key = prefix+"."+("QWidget::" if provider=="qt" else "")+name
+    if provider=="node":
+        key="node."+module+"."+name.removeprefix(module+".")
     review = mappings.get(key) or seed.get(key, {})
     source = inputs[job["inputs"][0]]["url"]
     if provider=="posix":
@@ -188,6 +220,8 @@ def make_row(job, fact, inputs, seed, mappings):
         source += "#"+fact["locator"]
     elif provider=="apple":
         source = source.replace("/tutorials/data/","/").removesuffix(".json")
+    elif provider=="onnx-opset":
+        source += "#"+fact["locator"]
     elif provider=="linux":
         source += "#"+fact["locator"]
     row.update({k:v for k,v in fact.items() if k in row})
@@ -238,6 +272,21 @@ def build(cache, config):
         top,missing=summarize(scope,Inventory(all_names,dict.fromkeys(found)),"official XSH function index / joined public headers")
         coverage.append(top)
         gaps.extend(missing)
+        # Preserve every documented identity, including macro-like interfaces. The coverage
+        # numerator above counts only recovered declarations, independently of name coverage.
+        links=dict((name,urljoin(config["inputs"]["posix-index.html"]["url"],href))
+                   for href,name in re.findall(r'<a href="([^"]+)"[^>]*><i>(\w+)</i>\(\)</a>',
+                                               src.text("posix-index.html"),re.I))
+        if set(links)!=all_names:
+            raise ValueError("unattributed XSH index entry")
+        for name in sorted(all_names-found):
+            row=dict.fromkeys(FIELDS,"")
+            row.update(id="posix."+name,provider="posix",edition="2024",module="@XSH-index",
+                       kind="index-entry",domain="system",availability="XSH index; declaration pending",
+                       native_ids="-",assessment="unassessed",implementation="unimplemented",
+                       qualification="not-run",semantic_profile="unreviewed",reference=links[name],
+                       evidence="posix-index.html")
+            rows.append(row)
     sort=lambda r:(r["provider"],r["edition"],r["module"],r.get("id",r.get("symbol","")))
     return {"observations.csv":csv_bytes(FIELDS,sorted(rows,key=sort)),
             "couverture.csv":csv_bytes(COVER,sorted(coverage,key=sort)),

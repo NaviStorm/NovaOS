@@ -16,10 +16,12 @@ AXES = {
     "posix": ("POSIX", "POSIX.1", "POSIX.1"),
     "apple": ("macOS", "Apple DocC capture", "macOS"),
     "apple-sdk": ("macOS", "macOS SDK", "macOS"),
+    "node": ("cross-platform", "Node.js release", "Node.js"),
     "winmd": ("Windows", "Microsoft.Windows.SDK.Win32Metadata", "Windows"),
     "windows": ("Windows", "windows-sys", "Windows"),
     "vulkan": ("cross-platform", "Vulkan-Headers", "Vulkan core"),
     "opencl": ("cross-platform", "OpenCL-Docs", "OpenCL core"),
+    "onnx-opset": ("cross-platform", "ai.onnx opset changes", "ai.onnx opset"),
     "onnx": ("cross-platform", "ONNX", "ai.onnx opset"),
     "qt": ("cross-platform", "Qt Widgets documentation", "Qt Widgets"),
     "nova-sdk": ("NovaOS", "nova-system Rust SDK", "nova-system Rust SDK"),
@@ -33,6 +35,8 @@ INPUTS = ("observations.csv","sdk-apple.csv","historique-natif.csv","sdk-nova.cs
 def availability_class(row):
     if row["removed"] or row["lifecycle"] == "removed":
         return "removed"
+    if row["kind"] == "index-entry":
+        return "documented-name-only"
     if row["provider"] == "novaos":
         return {"delivered":"delivered", "dispatched":"dispatched", "proposed":"planned",
                 "excluded":"excluded", "partial":"partial", "lab":"lab"}[row["implementation"]]
@@ -154,7 +158,7 @@ def at_platform(row, requested):
     if row["deprecated"] and target >= version(row["deprecated"]):
         return "documented-deprecated"
     if since:
-        return "within-documented-bounds"
+        return "minimum-satisfied-unverified"
     return "unknown"
 
 
@@ -176,13 +180,16 @@ def main():
     listing.add_argument("--available",action="store_true",help="omit plans, exclusions, withdrawals and manual seeds")
     listing.add_argument("--id")
     listing.add_argument("--arch")
-    listing.add_argument("--status",choices=("documented","dispatched","delivered","planned","excluded",
+    listing.add_argument("--status",choices=("documented","documented-name-only","dispatched","delivered","planned","excluded",
                                            "partial","lab","linked","removed","abi-listed","manual-reference"))
     diff = sub.add_parser("diff")
     diff.add_argument("provider")
     diff.add_argument("previous")
     diff.add_argument("current")
     diff.add_argument("--module")
+    opset=sub.add_parser("opset",help="latest applicable ai.onnx schema at this opset")
+    opset.add_argument("version",type=int)
+    opset.add_argument("--id")
     platform = sub.add_parser("platform")
     platform.add_argument("provider", choices=("apple","apple-sdk","linux","onnx","windows"))
     platform.add_argument("edition",help="source documenting the bounds")
@@ -197,8 +204,27 @@ def main():
         hits = [r for r in rows if r["id"] == args.id]
         if not hits:
             raise ValueError("unknown id: "+args.id)
-        emit(dict(r,record_type="observation") for r in hits)
+        def edition_key(r):
+            if r["provider"]=="novaos":
+                from natif import REVISIONS
+                return (r["edition_axis"],list(REVISIONS).index(r["edition"]),(),r["module"])
+            segments=re.findall(r"\d+|\D+",r["edition"])
+            normalized=tuple((0,int(s)) if s.isdigit() else (1,s) for s in segments)
+            return (r["edition_axis"],0,normalized,r["module"])
+        emit(dict(r,record_type="observation") for r in sorted(hits,key=edition_key))
         emit(e for e in timeline_events() if e["id"] == args.id)
+    elif args.command == "opset":
+        changesets=[r for r in rows if r["provider"]=="onnx-opset"]
+        if not 1<=args.version<=max(int(r["edition"]) for r in changesets):
+            raise ValueError("unindexed ai.onnx opset")
+        applicable={}
+        for r in sorted(changesets,key=lambda r:int(r["edition"])):
+            if int(r["edition"])<=args.version and (not args.id or r["id"]==args.id):
+                applicable[r["id"]]=r
+        for k in sorted(applicable):
+            row=applicable[k]
+            unversioned=row["lifecycle"]=="experimental-unversioned"
+            emit([dict(row,requested_opset=args.version,applicability="experimental-unversioned" if unversioned else "documented-schema")])
     elif args.command == "diff":
         emit(changes(edition_rows(rows,args.provider,args.previous,args.module),
                      edition_rows(rows,args.provider,args.current,args.module)))
