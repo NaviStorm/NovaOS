@@ -1014,6 +1014,29 @@ impl<D: Device> SharedPool<D> {
             Ok(refs)
         })
     }
+    // Adaptateur de qualification interne. Le pool doit typer les nouveaux
+    // extents avant chiffrement/compression, y compris après réécriture privée.
+    #[cfg(all(test, feature = "experimental-transactions"))]
+    pub(crate) fn qualify_batch(&mut self, id: u64, ops: &[crate::BatchOp<'_>]) -> Result<()> {
+        let plan = self.stage_change(id, |fs| {
+            let mut writer = crate::BatchWriter::new(fs)?;
+            let base = writer.base();
+            let mut batch = writer.prepare(&base, &[], ops)?;
+            let head = writer.commit(&mut batch)?;
+            let mut pages = Vec::new();
+            if head != base.receipt() {
+                crate::fs::data_references(fs, |r| {
+                    if r.birth == head.birth {
+                        pages.push(r);
+                    }
+                    Ok(())
+                })?;
+            }
+            Ok(pages)
+        })?;
+        self.commit_prepared(plan)
+    }
+
     pub(crate) fn change(
         &mut self,
         id: u64,

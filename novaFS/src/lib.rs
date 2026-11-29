@@ -44,9 +44,13 @@ pub use engine::{
     Engine, Mode, PreparedWrite, ReservationCost, SpaceStats, Tx, View, VolumeAccounting,
     VolumePolicy,
 };
-pub use fs::{Kind, Stat};
 #[cfg(all(feature = "prototype-es-groupees", not(target_os = "none")))]
 pub use fs::BlocGroupe;
+#[cfg(feature = "experimental-transactions")]
+pub use fs::batch::{
+    Batch, BatchBase, BatchCondition, BatchObject, BatchOp, BatchState, BatchTarget, BatchWriter,
+};
+pub use fs::{Kind, Stat};
 
 pub const BLOCK_BYTES: usize = 4096;
 pub const MAX_BLOCKS: u64 = 2_097_152;

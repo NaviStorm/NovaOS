@@ -1,5 +1,7 @@
 //! Catalogue, hiérarchie et primitives locales du moteur sur image expérimentale.
 use alloc::{borrow::ToOwned, string::String, vec::Vec};
+#[cfg(feature = "experimental-transactions")]
+pub(crate) mod batch;
 mod check;
 mod data;
 #[cfg(all(feature = "prototype-es-groupees", not(target_os = "none")))]
@@ -13,6 +15,8 @@ use crate::{
     codec::Ref,
     tree::{self, Family},
 };
+#[cfg(all(test, feature = "experimental-transactions"))]
+pub(crate) use check::data_references;
 pub(crate) use check::{check_shared_data, data_pages, validate};
 pub(crate) use data::ReadCursor;
 use record::*;
@@ -223,6 +227,102 @@ fn fits_at(v: &impl View, id: u64, level: usize, fuel: &mut usize) -> Result<()>
     Ok(())
 }
 
+fn stage_create<D: Device>(tx: &mut Tx<'_, D>, base: u64, path: &str, kind: Kind) -> Result<Stat> {
+    let (dir, name) = directory_and_leaf(tx, base, path)?;
+    let key = name_key(dir.stat.id, name);
+    if get(tx, Family::Names, &key)?.is_some() {
+        return Err(Error::Exists);
+    }
+    if depth(tx, &dir, None)? == MAX_DEPTH {
+        return Err(Error::Limit("profondeur maximale"));
+    }
+    let id = tx.manifest().next_oid;
+    tx.manifest_mut().next_oid = id.checked_add(1).ok_or(Error::Limit("numéros d’objet"))?;
+    let mut obj = Object::new(id, kind, dir.stat.id, name, generation(tx)?);
+    obj.times = crate::time::Times::created(tx.now);
+    save_object(tx, &obj)?;
+    tx.put(Family::Names, key, id.to_le_bytes().to_vec())?;
+    touch(tx, dir.stat.id)?;
+    Ok(obj.stat)
+}
+
+fn stage_move<D: Device>(
+    tx: &mut Tx<'_, D>,
+    src: u64,
+    from: &str,
+    dst: u64,
+    to: &str,
+) -> Result<()> {
+    let (before, old_name) = directory_and_leaf(tx, src, from)?;
+    let (after, new_name) = directory_and_leaf(tx, dst, to)?;
+    let old_key = name_key(before.stat.id, old_name);
+    let new_key = name_key(after.stat.id, new_name);
+    let id = number(&get(tx, Family::Names, &old_key)?.ok_or(Error::NotFound)?)?;
+    if old_key == new_key {
+        return Ok(());
+    }
+    if get(tx, Family::Names, &new_key)?.is_some() {
+        return Err(Error::Exists);
+    }
+    let mut obj = live(tx, id)?;
+    let target_depth = depth(tx, &after, Some(id))? + 1;
+    if target_depth > MAX_DEPTH {
+        return Err(Error::Limit("profondeur maximale"));
+    }
+    if obj.stat.kind == Kind::Directory && target_depth > depth(tx, &obj, None)? {
+        let mut fuel = 16384;
+        fits_at(tx, id, target_depth, &mut fuel)?;
+    }
+    obj.parent = after.stat.id;
+    obj.name = new_name.to_owned();
+    obj.stat.revision = generation(tx)?;
+    obj.times.ctime = tx.now;
+    tx.remove(Family::Names, &old_key)?;
+    tx.put(Family::Names, new_key, id.to_le_bytes().to_vec())?;
+    save_object(tx, &obj)?;
+    touch(tx, before.stat.id)?;
+    if before.stat.id != after.stat.id {
+        touch(tx, after.stat.id)?;
+    }
+    Ok(())
+}
+
+fn stage_remove<D: Device>(
+    tx: &mut Tx<'_, D>,
+    base: u64,
+    path: &str,
+    kind: Option<Kind>,
+) -> Result<()> {
+    let (dir, name) = directory_and_leaf(tx, base, path)?;
+    let key = name_key(dir.stat.id, name);
+    let id = number(&get(tx, Family::Names, &key)?.ok_or(Error::NotFound)?)?;
+    let mut obj = live(tx, id)?;
+    if kind.is_some_and(|k| k != obj.stat.kind) {
+        return Err(if obj.stat.kind == Kind::Directory {
+            Error::IsDirectory
+        } else {
+            Error::NotDirectory
+        });
+    }
+    if obj.stat.kind == Kind::Directory && directory_entry(tx, id, None)?.is_some() {
+        return Err(Error::NotEmpty);
+    }
+    tx.resize_logical(obj.stat.size, 0)?;
+    tx.remove(Family::Names, &key)?;
+    if let Some((first, _)) = data::first_extent(tx, id, 0)? {
+        obj.dead = true;
+        obj.parent = 0;
+        obj.name.clear();
+        obj.stat.revision = generation(tx)?;
+        obj.times.ctime = tx.now;
+        save_object(tx, &obj)?;
+        tx.put(Family::Garbage, id.to_le_bytes().to_vec(), gc_value(first))?;
+    } else {
+        tx.remove(Family::Objects, &id.to_le_bytes())?;
+    }
+    touch(tx, dir.stat.id)
+}
+
 impl<D: Device> Engine<D> {
     fn checked_access<T>(&self, work: impl FnOnce() -> Result<T>) -> Result<T> {
         self.observe(Ok(()))?;
@@ -424,25 +524,7 @@ impl<D: Device> Engine<D> {
     }
 
     fn create_object(&mut self, base: u64, path: &str, kind: Kind) -> Result<Stat> {
-        self.transact(false, |tx| {
-            let (dir, name) = directory_and_leaf(tx, base, path)?;
-            let key = name_key(dir.stat.id, name);
-            if get(tx, Family::Names, &key)?.is_some() {
-                return Err(Error::Exists);
-            }
-            if depth(tx, &dir, None)? == MAX_DEPTH {
-                return Err(Error::Limit("profondeur maximale"));
-            }
-            let id = tx.manifest().next_oid;
-            tx.manifest_mut().next_oid =
-                id.checked_add(1).ok_or(Error::Limit("numéros d’objet"))?;
-            let mut obj = Object::new(id, kind, dir.stat.id, name, generation(tx)?);
-            obj.times = crate::time::Times::created(tx.now);
-            save_object(tx, &obj)?;
-            tx.put(Family::Names, key, id.to_le_bytes().to_vec())?;
-            touch(tx, dir.stat.id)?;
-            Ok(obj.stat)
-        })
+        self.transact(false, |tx| stage_create(tx, base, path, kind))
     }
 
     pub fn rename(&mut self, from: &str, to: &str) -> Result<()> {
@@ -454,40 +536,7 @@ impl<D: Device> Engine<D> {
     }
 
     fn move_entry(&mut self, src: u64, from: &str, dst: u64, to: &str) -> Result<()> {
-        self.transact(false, |tx| {
-            let (before, old_name) = directory_and_leaf(tx, src, from)?;
-            let (after, new_name) = directory_and_leaf(tx, dst, to)?;
-            let old_key = name_key(before.stat.id, old_name);
-            let new_key = name_key(after.stat.id, new_name);
-            let id = number(&get(tx, Family::Names, &old_key)?.ok_or(Error::NotFound)?)?;
-            if old_key == new_key {
-                return Ok(());
-            }
-            if get(tx, Family::Names, &new_key)?.is_some() {
-                return Err(Error::Exists);
-            }
-            let mut obj = live(tx, id)?;
-            let target_depth = depth(tx, &after, Some(id))? + 1;
-            if target_depth > MAX_DEPTH {
-                return Err(Error::Limit("profondeur maximale"));
-            }
-            if obj.stat.kind == Kind::Directory && target_depth > depth(tx, &obj, None)? {
-                let mut fuel = 16384;
-                fits_at(tx, id, target_depth, &mut fuel)?;
-            }
-            obj.parent = after.stat.id;
-            obj.name = new_name.to_owned();
-            obj.stat.revision = generation(tx)?;
-            obj.times.ctime = tx.now;
-            tx.remove(Family::Names, &old_key)?;
-            tx.put(Family::Names, new_key, id.to_le_bytes().to_vec())?;
-            save_object(tx, &obj)?;
-            touch(tx, before.stat.id)?;
-            if before.stat.id != after.stat.id {
-                touch(tx, after.stat.id)?;
-            }
-            Ok(())
-        })
+        self.transact(false, |tx| stage_move(tx, src, from, dst, to))
     }
 
     pub fn unlink(&mut self, path: &str) -> Result<()> {
@@ -499,36 +548,7 @@ impl<D: Device> Engine<D> {
     }
 
     fn remove_entry(&mut self, base: u64, path: &str, kind: Option<Kind>) -> Result<()> {
-        self.transact(true, |tx| {
-            let (dir, name) = directory_and_leaf(tx, base, path)?;
-            let key = name_key(dir.stat.id, name);
-            let id = number(&get(tx, Family::Names, &key)?.ok_or(Error::NotFound)?)?;
-            let mut obj = live(tx, id)?;
-            if kind.is_some_and(|k| k != obj.stat.kind) {
-                return Err(if obj.stat.kind == Kind::Directory {
-                    Error::IsDirectory
-                } else {
-                    Error::NotDirectory
-                });
-            }
-            if obj.stat.kind == Kind::Directory && directory_entry(tx, id, None)?.is_some() {
-                return Err(Error::NotEmpty);
-            }
-            tx.resize_logical(obj.stat.size, 0)?;
-            tx.remove(Family::Names, &key)?;
-            if let Some((first, _)) = data::first_extent(tx, id, 0)? {
-                obj.dead = true;
-                obj.parent = 0;
-                obj.name.clear();
-                obj.stat.revision = generation(tx)?;
-                obj.times.ctime = tx.now;
-                save_object(tx, &obj)?;
-                tx.put(Family::Garbage, id.to_le_bytes().to_vec(), gc_value(first))?;
-            } else {
-                tx.remove(Family::Objects, &id.to_le_bytes())?;
-            }
-            touch(tx, dir.stat.id)
-        })
+        self.transact(true, |tx| stage_remove(tx, base, path, kind))
     }
 
     pub fn collection_pending(&self) -> Result<bool> {

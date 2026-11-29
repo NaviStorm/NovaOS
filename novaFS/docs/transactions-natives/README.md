@@ -6,6 +6,8 @@ Révision examinée `d999e63539c8d154bcf01072074977fe3ab69900`, NovaFS v0.9.13 P
 
 Le lot T1 a exécuté le modèle proposé à partir de cette révision d’audit. Les résultats, les contre-exemples minimisés et la porte T2 sont soumis à la MOE. [Qualification T1](t1/README.md) · [English report](t1/report.en.md)
 
+Le moteur portable expérimental T2 publie un lot multifichier P9 en une génération. Le rapport sépare le résultat local, la décision après coupure et les obligations du futur arbitre de réservations. [Qualification T2](t2/README.md) · [English report](t2/report.en.md)
+
 ## Ce que garantit le chemin livré
 
 | Mécanisme et chemin effectivement examiné | Garantie actuelle | Écart avec la cible |

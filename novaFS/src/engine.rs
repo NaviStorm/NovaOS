@@ -779,7 +779,7 @@ impl<D: Device> Engine<D> {
         let (plan, value) = self.prepare(false, f)?;
         Ok((PreparedWrite { engine: self, plan }, value))
     }
-    fn prepare<T>(
+    pub(crate) fn prepare<T>(
         &self,
         releasing: bool,
         f: impl FnOnce(&mut Tx<D>) -> Result<T>,
@@ -900,7 +900,7 @@ pub(crate) struct Plan {
     head: Head,
     alloc: Allocation,
     staged: BTreeMap<u64, crate::PrivatePage>,
-    cost: ReservationCost,
+    pub(crate) cost: ReservationCost,
 }
 impl<D: Device> View for Tx<'_, D> {
     fn ids(&self) -> Ids {
