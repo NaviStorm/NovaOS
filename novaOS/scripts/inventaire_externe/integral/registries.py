@@ -4,7 +4,8 @@ from collections import Counter, defaultdict
 from pathlib import Path
 import xml.etree.ElementTree as ET
 
-from corpus import Module, file_hash, key, locked, manifest
+from corpus import Module, OUT, file_hash, key, locked, manifest
+import json
 
 GL_REV = "6af574a14089ccfee87efe230ebcdd8742859813"
 CORE = "{http://www.gtk.org/introspection/core/1.0}"
@@ -19,10 +20,12 @@ def spelling(elem):
 
 
 def registry(path):
-    name=path.stem
-    edition={"vk":"1.3.296","cl":"3.0.16"}.get(name,GL_REV)
-    url=(locked(path)[0] if name in {"vk","cl"} else
-         "https://raw.githubusercontent.com/KhronosGroup/OpenGL-Registry/"+GL_REV+"/xml/"+path.name)
+    name,_,revision=path.stem.partition("-")
+    edition=revision or {"vk":"1.3.296","cl":"3.0.16"}.get(name,GL_REV)
+    source=json.loads((OUT/"inputs.lock.json").read_bytes())[path.name]
+    if file_hash(path)!=source["sha256"]:
+        raise ValueError("registry checksum")
+    url=source["url"]
     mod=Module("Khronos",edition,{"vk":"Vulkan","cl":"OpenCL"}.get(name,name.upper()),"registry",url,file_hash(path))
     root=ET.parse(path).getroot()
     declarations=defaultdict(list)
@@ -72,7 +75,14 @@ def gir(path):
     root=ET.parse(path).getroot()
     ns=root.find(CORE+"namespace")
     name,edition=ns.attrib["name"],ns.attrib["version"]
-    mod=Module("GObject Introspection",edition,name,"installed GIR","https://gi.repository.gi/",file_hash(path))
+    parts=path.resolve().parts
+    package=parts[parts.index("Cellar")+1:parts.index("Cellar")+3] if "Cellar" in parts else ()
+    reference="https://gitlab.gnome.org/GNOME/gobject-introspection"
+    if package:
+        reference="https://formulae.brew.sh/formula/"+package[0]
+    mod=Module("GObject Introspection",edition,name,"installed GIR",reference,file_hash(path))
+    if package:
+        mod.meta["package_release"]=" ".join(package)
     mod.meta["input"]=path.name
     mod.meta["libraries"]=ns.get("shared-library","")
     mod.meta["packages"]=[n.get("name") for n in root.findall(CORE+"package")]
@@ -111,6 +121,6 @@ if __name__=="__main__":
     p.add_argument("cache",type=Path)
     p.add_argument("girs",type=Path)
     args=p.parse_args()
-    manifest("khronos",[registry(args.cache/(s+".xml")) for s in ("vk","cl","gl","glx","wgl")],
+    manifest("khronos",[registry(args.cache/(s+".xml")) for s in ("vk","cl","gl","glx","wgl","vk-1.4.363","cl-3.1.2")],
              scope="named types, named structure members, commands and enum declarations including extensions")
     manifest("gir",[gir(f) for f in sorted(args.girs.glob("*.gir"))],scope="named public GIR declarations; namespace versions")

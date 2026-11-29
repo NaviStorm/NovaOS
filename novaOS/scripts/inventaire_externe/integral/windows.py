@@ -10,6 +10,7 @@ import struct
 from corpus import Module, digest, file_hash, key, locked, manifest
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 from winmd import Metadata, get, packed, uint
+from cli_signatures import attributes, signature
 
 WINRT = "db06b51c2ebb743efb544d40e3064efa49f28d38"
 WINRT_URL = "https://raw.githubusercontent.com/microsoft/windows-rs/"+WINRT+"/crates/libs/bindgen/default/Windows.winmd"
@@ -93,6 +94,14 @@ def scan(pe, assembly, edition, url):
         else:
             mod.add(ident,label,kind,decl,**facts)
         exp[ns]+=1
+    attrs=attributes(data)
+    def declaration(index,kind):
+        try:
+            return signature(data,index,kind)
+        except ValueError as exc:
+            if not str(exc).startswith("unsupported signature"):
+                raise
+            return ""
     constants={}
     for i in range(1,data.sizes[11]+1):
         typ,parent,idx=data.row(11,i)
@@ -113,7 +122,8 @@ def scan(pe, assembly, edition, url):
                 for j in range(first,end):
                     if (kindt,j) in public_accessors:
                         _,ni,idx=data.row(kindt,j)
-                        add(*owner,kind,data.string(ni))
+                        sig=declaration(idx,kind) if kind=="property" else data.type_name(idx) if idx&3 in (0,1) else ""
+                        add(*owner,kind,data.string(ni),sig,**attrs.get((kindt,j),{}))
     for rid in range(1,data.sizes[2]+1):
         owner=data.owner(rid)
         if not owner:
@@ -123,28 +133,23 @@ def scan(pe, assembly, edition, url):
         endf,endm=(data.row(2,rid+1)[-2:] if rid<data.sizes[2] else (data.sizes[4]+1,data.sizes[6]+1))
         base=data.type_name(extends) if extends and extends&3 in (0,1) else ""
         kind="interface" if flags&32 else {"System.Enum":"enum","System.ValueType":"struct","System.MulticastDelegate":"delegate"}.get(base,"class")
-        add(ns,"",kind,typ,base_type=base)
+        add(ns,"",kind,typ,base_type=base,**attrs.get((2,rid),{}))
         for i in range(fields,endf):
             fl,ni,idx=data.row(4,i)
             if fl&7==6:
-                add(ns,typ,"constant" if fl&64 else "field",data.string(ni), value=constants.get(i))
+                add(ns,typ,"constant" if fl&64 else "field",data.string(ni),declaration(idx,"field"),value=constants.get(i),**attrs.get((4,i),{}))
         method_counts=Counter(data.string(data.row(6,i)[3]) for i in range(methods,endm) if data.row(6,i)[2]&7==6)
         for i in range(methods,endm):
             _,_,fl,ni,idx,first=data.row(6,i)
             if fl&7!=6:
                 continue
             name=data.string(ni)
-            try:
-                sig=data.signature(idx)
-            except ValueError as exc:
-                if not str(exc).startswith(("unsupported signature","unsupported TypeSpec","generic method")):
-                    raise
-                sig=""
+            sig=declaration(idx,"method")
             endp=data.row(6,i+1)[5] if i<data.sizes[6] else data.sizes[8]+1
             params=[(seq,data.string(k)) for _,seq,k in (data.row(8,j) for j in range(first,endp)) if seq]
             # Unsupported overloaded signatures retain an edition-local fingerprint.
             overload=(sig or (edition+":"+digest(data.blob(idx)))) if method_counts[name]>1 else ""
-            add(ns,typ,"method",name,sig, parameters=[n for _,n in sorted(params)], overload=overload)
+            add(ns,typ,"method",name,sig, parameters=[n for _,n in sorted(params)], overload=overload,**attrs.get((6,i),{}))
     data.owner.cache_clear()
     return [m.finish(exp[ns],omitted[ns]) for ns,m in mods.items()]
 
@@ -158,7 +163,7 @@ def run(cache):
             allmods.extend(scan(z.read(member),member,"71.0.45-preview",url))
     rt=cache/"Windows.winmd"
     allmods.extend(scan(rt.read_bytes(),rt.name,"windows-rs 0.58.0",WINRT_URL))
-    manifest("windows",allmods,winrt_sha256=file_hash(rt),scope="ECMA-335 public metadata; architecture attributes not decoded")
+    manifest("windows",allmods,winrt_sha256=file_hash(rt),scope="ECMA-335 public metadata; declared architecture attributes retained; missing attributes imply no verified target")
 
 
 if __name__=="__main__":

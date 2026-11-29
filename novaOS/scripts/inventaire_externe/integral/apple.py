@@ -25,19 +25,34 @@ def record(module, s):
     for a in availability:
         for field in ("introduced", "deprecated", "obsoleted"):
             if field in a:
-                facts[{"obsoleted":"removed"}.get(field,field)] = version(a[field])
+                facts[field] = version(a[field])
         if a.get("renamed"):
             facts["replacement"] = a["renamed"]
         for flag in ("isUnconditionallyUnavailable", "isUnconditionallyDeprecated"):
             if a.get(flag):
                 facts[flag] = True
     # Apple can project one USR with different conditional declarations. Preserve each variant.
-    module.add(key("apple.usr", module.meta["module"], precise), name, s["kind"]["identifier"], decl,
-               usr=precise, **facts)
+    ident=key("apple.usr",module.meta["module"],precise)
+    kind=s["kind"]["identifier"]
+    fn=s.get("functionSignature",{})
+    if fn.get("parameters"):
+        facts["parameters"]=["".join(x["spelling"] for x in p.get("declarationFragments",[])) for p in fn["parameters"]]
+    if fn.get("returns"):
+        facts["returns"]="".join(x["spelling"] for x in fn["returns"])
+    common = dict(usr=precise,**facts)
+    old=module.records.get(ident)
+    if old:
+        variant=[name,kind,decl,common]
+        primary=old[1:4]+[{k:v for k,v in old[4].items() if k!="variants"}]
+        if variant!=primary and variant not in old[4].get("variants",[]):
+            old[4].setdefault("variants",[]).append(variant)
+        module.repeated+=1
+    else:
+        module.add(ident,name,kind,decl,**common)
 
 
-def run(arch, work):
-    sdk = Path(subprocess.check_output(["xcrun","--sdk","macosx","--show-sdk-path"], text=True).strip())
+def run(arch, work, sdk_override=None):
+    sdk = sdk_override or Path(subprocess.check_output(["xcrun","--sdk","macosx","--show-sdk-path"], text=True).strip())
     settings = sdk / "SDKSettings.json"
     edition = json.loads(settings.read_text())["Version"]
     root = sdk / "System/Library/Frameworks"
@@ -49,6 +64,9 @@ def run(arch, work):
     for name in modules:
         if shutil.disk_usage(work).free < 31 * 1024**3:
             raise RuntimeError("disk reserve")
+        if name.startswith("_"):
+            failures[name]="underscored-overlay-public-contract-unconfirmed"
+            continue
         fw = frameworks.get(name)
         phase = work / (name + ".result.json")
         if phase.exists():
@@ -77,7 +95,7 @@ def run(arch, work):
                 skipped = Counter()
                 for f in sorted(Path(out).glob("*.symbols.json")):
                     graph = json.loads(f.read_bytes())
-                    for sym in graph["symbols"]:
+                    for sym in sorted(graph["symbols"],key=lambda x:(x["identifier"]["precise"],json.dumps([x.get("pathComponents"),x.get("declarationFragments"),x.get("availability"),x.get("functionSignature")],sort_keys=True))):
                         total += 1
                         if sym.get("accessLevel") not in ("public","open"):
                             skipped["non-public"] += 1
@@ -88,11 +106,14 @@ def run(arch, work):
                             if not str(exc).startswith("conflicting declarations "):
                                 raise
                             skipped["divergent-projection"] += 1
+                for row in m.records.values():
+                    if "variants" in row[4]:
+                        row[4]["variants"].sort(key=lambda v: json.dumps(v,sort_keys=True))
                 saved["result"] = m.finish(total, skipped)
                 completed.append(saved["result"])
         phase.write_text(json.dumps(saved))
         print(arch, name, saved.get("result",{}).get("unique",saved.get("failure")), flush=True)
-    manifest("apple-"+arch, completed, edition=edition, discovered=modules, failures=failures,
+    manifest("apple-"+arch+("-"+edition if sdk_override else ""), completed, edition=edition, discovered=modules, failures=failures,
              tool=subprocess.check_output(["xcrun","swift","--version"],text=True).splitlines()[0],
              sdk_settings_sha256=file_hash(settings), scope="public Swift projections; top-level SDK frameworks and Darwin")
 
@@ -101,5 +122,6 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("arch",choices=["arm64","x86_64"])
     p.add_argument("work",type=Path)
+    p.add_argument("--sdk",type=Path)
     args = p.parse_args()
-    run(args.arch,args.work)
+    run(args.arch,args.work,args.sdk)
