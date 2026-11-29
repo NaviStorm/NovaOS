@@ -177,6 +177,15 @@ def check_ledger(ledger, root, registry, target=None):
         if ident not in current or current[ident]["implementation"] not in {"delivered"}:
             need(notices.get(ident,{}).get("removed"),"retrait sans avis ni livraison : "+ident)
     known=set(current)|historical_ids|{r["id"].removeprefix("nova.") for r in read_csv(BASE/"sdk-nova.csv")}
+    release_scopes={}
+    for release in releases:
+        register=proof(root,release["register"])
+        need(register["version"]==release["version"],"registre de livraison divergent")
+        identities=unique(register["interfaces"],lambda item:item["id"])
+        scope={(arch,ident) for ident,item in identities.items() for arch in item["architectures"]}
+        need(scope and all(ident and arch in ARCHES for arch,ident in scope),"portée native vide ou ISA inconnue")
+        release_scopes[release["version"]]=scope
+        known.update(identities)
     for ident,event in notices.items():
         need(ident in known, "identité de dépréciation non enregistrée : "+ident)
         path=(BASE.parent/event["notice"]).resolve()
@@ -211,15 +220,16 @@ def check_ledger(ledger, root, registry, target=None):
     if target and release_number(target)>=FIRST:
         need(release_number(target) in ordered,"qualification binaire absente pour "+target)
     qualified=[]
+    prior_scope=set()
     for release in releases:
         # A newer component must not be required of older releases. A versioned Git
         # register is retained in each approved dossier. Cross-check today's candidate
         # as well so a reduced packaging inventory cannot silently omit shipped APIs.
-        released_register=proof(root,release["register"])
-        need(released_register["version"]==release["version"],"registre de livraison divergent")
-        public=unique(released_register["interfaces"],lambda item:item["id"])
-        required={(arch,ident) for ident,item in public.items() for arch in item["architectures"]}
-        need(required and all(ident and arch in ARCHES for arch,ident in required),"portée native vide ou ISA inconnue")
+        required=release_scopes[release["version"]]
+        for arch,ident in prior_scope-required:
+            need(notices.get(ident,{}).get("removed")==release["version"],
+                 f"retrait source sans annonce datée : {ident} {arch}")
+        prior_scope=required
         if release["version"]==target:
             minimum={(arch,row["id"]) for row in registry if row["implementation"]=="delivered"
                      for arch in row["isa"].split("+")}

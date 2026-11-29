@@ -9,6 +9,7 @@ import struct
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 LIB=Path(__file__).resolve().parents[1]/"scripts/inventaire_externe"
 sys.path.insert(0,str(LIB))
@@ -194,6 +195,34 @@ class Releases(unittest.TestCase):
         self.assertEqual(check_ledger(ledger,self.root,active,"0.30.0"),(0,1))
         entry["register"]=self.artifact(dict(version="0.30.0",interfaces=interfaces[:-1]))
         self.assertRaisesRegex(ValueError,"registre archivé",check_ledger,ledger,self.root,active,"0.30.0")
+
+    def test_retrait_source_apres_preavis_avec_ancien_binaire(self):
+        first,clients=self.dossier("0.30.0")
+        second,_=self.dossier("0.31.0",[("0.30.0",clients)])
+        second["date"]="2029-03-01"
+        for entry,ids in [(first,["source.old","source.next"]),(second,["source.next"])]:
+            interfaces=[dict(id=ident,architectures=list(ARCHES)) for ident in ids]
+            entry["register"]=self.artifact(dict(version=entry["version"],interfaces=interfaces))
+            inventory=proof(self.root,entry["inventory"])
+            for surface in inventory["surfaces"]:
+                surface["covers"]=ids
+            entry["inventory"]=self.artifact(inventory)
+        catalogue=self.root/"public/catalogue"
+        catalogue.mkdir(parents=True)
+        for file in ("historique-natif.csv","sdk-nova.csv"):
+            (catalogue/file).write_text("id,kind,implementation\n")
+        notice=catalogue.parent/"avis.toml"
+        notice.write_text('id="source.old"\nversion="0.30.0"\nannounced="2027-03-01"\n'
+                          'earliest_retirement="2029-03-01"\nreplacement="source.next"\n'
+                          'migration_fr="README.md"\nmigration_en="README.md"\nnotice="README.md"\ndecision="README.md"\n')
+        ledger=dict(schema=1,releases=[first,second],notices=[])
+        with patch("politique.BASE",catalogue):
+            self.assertRaisesRegex(ValueError,"retrait source",check_ledger,ledger,self.root,[],"0.31.0")
+            event=dict(id="source.old",notice="avis.toml",removed="0.31.0",removed_date="2029-03-01")
+            ledger["notices"]=[event]
+            self.assertEqual(check_ledger(ledger,self.root,[],"0.31.0"),(1,2))
+            second["date"]=event["removed_date"]="2029-02-28"
+            self.assertRaisesRegex(ValueError,"24 mois",check_ledger,ledger,self.root,[],"0.31.0")
 
     def test_refus_trace_image_et_empreinte(self):
         entry,_=self.dossier("0.30.0")
