@@ -171,6 +171,7 @@ class Releases(unittest.TestCase):
         baseline=verify_replays(self.root,first,[])
         second,_=self.dossier("0.30.1",[("0.30.0",progs)])
         verify_replays(self.root,second,[baseline])
+        self.assertRaisesRegex(ValueError,"inventaire incomplet",verify_replays,self.root,second,[baseline],{("aarch64","storage.sync-io")})
         missing=copy.deepcopy(second)
         missing["replays"].pop(0)
         self.assertRaisesRegex(ValueError,"manquants",verify_replays,self.root,missing,[baseline])
@@ -179,6 +180,20 @@ class Releases(unittest.TestCase):
         altered["surfaces"][0]["facets"]["calling"]="v2"
         self.assertRaisesRegex(ValueError,"rupture",verify_replays,self.root,
                                dict(second,contracts=self.artifact(altered)),[baseline])
+
+    def test_admission_livraison_complete(self):
+        active=read_csv(BASE.parent/"registre.csv")
+        entry,_=self.dossier("0.30.0")
+        interfaces=[dict(id=r["id"],architectures=r["isa"].split("+")) for r in active if r["implementation"]=="delivered"]
+        entry["register"]=self.artifact(dict(version="0.30.0",interfaces=interfaces))
+        inventory=proof(self.root,entry["inventory"])
+        for surface in inventory["surfaces"]:
+            surface["covers"]=[r["id"] for r in interfaces if surface["arch"] in r["architectures"]]
+        entry["inventory"]=self.artifact(inventory)
+        ledger=dict(schema=1,notices=[],releases=[entry])
+        self.assertEqual(check_ledger(ledger,self.root,active,"0.30.0"),(0,1))
+        entry["register"]=self.artifact(dict(version="0.30.0",interfaces=interfaces[:-1]))
+        self.assertRaisesRegex(ValueError,"registre archivé",check_ledger,ledger,self.root,active,"0.30.0")
 
     def test_refus_trace_image_et_empreinte(self):
         entry,_=self.dossier("0.30.0")

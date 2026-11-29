@@ -111,8 +111,13 @@ def inspect_release(root, entry):
     return fingerprints,witnesses
 
 
-def verify_replays(root, entry, previous):
+def verify_replays(root, entry, previous, required_ids=None):
     current,witnesses=inspect_release(root,entry)
+    if required_ids is not None:
+        inventory=proof(root,entry["inventory"])
+        attributed={(row["arch"],ident) for row in inventory["surfaces"] for ident in row.get("covers",[])}
+        missing=required_ids-attributed
+        need(not missing,"inventaire incomplet pour les API publiques du registre : "+str(sorted(missing)[:4]))
     # The initial qualified binaries also need a positive baseline on the release itself.
     expected={}
     for older,old_contracts,programs in [*previous,(entry["version"],current,witnesses)]:
@@ -207,7 +212,19 @@ def check_ledger(ledger, root, registry, target=None):
         need(release_number(target) in ordered,"qualification binaire absente pour "+target)
     qualified=[]
     for release in releases:
-        qualified.append(verify_replays(root,release,qualified))
+        # A newer component must not be required of older releases. A versioned Git
+        # register is retained in each approved dossier. Cross-check today's candidate
+        # as well so a reduced packaging inventory cannot silently omit shipped APIs.
+        released_register=proof(root,release["register"])
+        need(released_register["version"]==release["version"],"registre de livraison divergent")
+        public=unique(released_register["interfaces"],lambda item:item["id"])
+        required={(arch,ident) for ident,item in public.items() for arch in item["architectures"]}
+        need(required and all(ident and arch in ARCHES for arch,ident in required),"portée native vide ou ISA inconnue")
+        if release["version"]==target:
+            minimum={(arch,row["id"]) for row in registry if row["implementation"]=="delivered"
+                     for arch in row["isa"].split("+")}
+            need(minimum<=required,"API livrée absente du registre archivé")
+        qualified.append(verify_replays(root,release,qualified,required))
     return len(notices),len(qualified)
 
 
