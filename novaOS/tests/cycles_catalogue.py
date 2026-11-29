@@ -218,7 +218,7 @@ class Releases(unittest.TestCase):
         ledger=dict(schema=1,releases=[first,second],notices=[])
         with patch("politique.BASE",catalogue):
             self.assertRaisesRegex(ValueError,"retrait source",check_ledger,ledger,self.root,[],"0.31.0")
-            event=dict(id="source.old",notice="avis.toml",removed="0.31.0",removed_date="2029-03-01")
+            event=dict(id="source.old",notice="avis.toml",notice_sha256=hashlib.sha256(notice.read_bytes()).hexdigest(),removed="0.31.0",removed_date="2029-03-01")
             ledger["notices"]=[event]
             self.assertEqual(check_ledger(ledger,self.root,[],"0.31.0"),(1,2))
             second["date"]=event["removed_date"]="2029-02-28"

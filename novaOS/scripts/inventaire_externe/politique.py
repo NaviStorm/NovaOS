@@ -190,6 +190,7 @@ def check_ledger(ledger, root, registry, target=None):
         need(ident in known, "identité de dépréciation non enregistrée : "+ident)
         path=(BASE.parent/event["notice"]).resolve()
         need(path.is_relative_to(BASE.parent) and path.is_file(),"avis public manquant")
+        need(hashlib.sha256(path.read_bytes()).hexdigest()==event["notice_sha256"],"empreinte de l’annonce publique")
         notice=tomllib.loads(path.read_text())
         need(notice["id"]==ident and all(notice.get(k) for k in
              ("version","announced","earliest_retirement","replacement","migration_fr","migration_en","notice","decision")),
