@@ -83,6 +83,8 @@ def machine(a,scenario):
              "-qmp","stdio","-qtest","unix:bus,server=on,wait=off","-qtest-log","/dev/null",
              "-serial","unix:serial,server=on,wait=off","-monitor","none",
              "-trace","vtd_dmar_translate","-trace","vtd_inv_desc_cc_device","-trace","vtd_inv_desc_iotlb_domain","-trace","vtd_inv_desc_wait_sw","-trace","usb_xhci_slot_disable","-trace","vtd_reg_write","-trace","usb_xhci_xfer_start","-trace","usb_xhci_slot_enable","-trace","vtd_dmar_fault","-trace","usb_xhci_xfer_success","-trace","ide_bus_exec_cmd"]
+        if getattr(a,"data_volume",None) is not None:
+            cmd.extend([*a.data_volume.drive(),"-device",a.data_volume.disk(False)])
         if getattr(a,"observe_video",False):
             cmd+=["-gdb","unix:observateur.sock,server=on,wait=off"]
         p=subprocess.Popen(cmd,cwd=wd,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=log,bufsize=0)

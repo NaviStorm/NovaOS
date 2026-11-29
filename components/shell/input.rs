@@ -19,9 +19,14 @@ pub struct Input {
 impl Input {
     pub fn terminal_failed(&self) -> bool { self.failed }
     #[cfg(feature = "nsh-hid-6e")]
-    pub fn focused(fr: bool) -> rt::Result<Self> {
+    pub fn focused(fr: bool, endpoint: Option<u64>) -> rt::Result<Self> {
         use nova_cli::focused_input::{Focus, Layout};
-        Ok(Self { focus: Some(Focus::bootstrap(if fr {Layout::Fr} else {Layout::Us})?), ..Self::default() })
+        let layout = if fr { Layout::Fr } else { Layout::Us };
+        let focus = match endpoint {
+            Some(cap) => Focus::from_endpoint(cap, layout)?,
+            None => Focus::bootstrap(layout)?,
+        };
+        Ok(Self { focus: Some(focus), ..Self::default() })
     }
 
     #[cfg(feature = "nsh-hid-6e")]

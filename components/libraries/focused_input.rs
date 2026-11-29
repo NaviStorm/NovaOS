@@ -9,10 +9,12 @@ pub struct Focus {
 impl Focus {
     pub fn bootstrap(layout: Layout) -> rt::Result<Self> {
         let rx = rt::value(rt::call(rt::IPC_BOOTSTRAP, 0, 0, 0))?;
-        Ok(Self {
-            rx,
-            decoder: Decoder::new(layout),
-        })
+        Self::from_endpoint(rx, layout)
+    }
+    /// Use a RECEIVE capability explicitly supplied to this process by the launcher.
+    pub fn from_endpoint(rx: u64, layout: Layout) -> rt::Result<Self> {
+        if rx == 0 { return Err(rt::DENIED); }
+        Ok(Self { rx, decoder: Decoder::new(layout) })
     }
     pub fn wait(&mut self, ticks: u64) -> rt::Result<Key> {
         if self.decoder.closed() {

@@ -98,6 +98,12 @@ impl<'a> Engine<'a> {
             input: None,
         })
     }
+    fn focused(&self) -> bool {
+        #[cfg(feature = "nsh-hid-6e")]
+        if self.input.is_some() { return true; }
+        !self.fs.has_ports()
+    }
+
     fn step(&mut self) -> rt::Result<()> {
         #[cfg(feature = "nsh-hid-6e")]
         if let Some(input) = &mut self.input { input.interrupt()?; }
@@ -123,7 +129,7 @@ impl<'a> Engine<'a> {
                     {
                         console::write(
                             tty::ERROR,
-                            &super::error_text(frame.language(), e, self.fs.has_ports()),
+                            &super::error_text(frame.language(), e, !self.focused()),
                         )?;
                         Flow::Status(e)
                     }
@@ -303,7 +309,8 @@ impl<'a> Engine<'a> {
             {
                 return executor::document(program, *option == "--help", language).map(Flow::Status);
             }
-            if let Some(code) = super::doc_options::answer(&name, &literal, language, !self.fs.has_ports())? {
+            let focused = self.focused();
+            if let Some(code) = super::doc_options::answer(&name, &literal, language, focused)? {
                 if !self.fs.has_ports() && code == 0 && name == "nsh" && literal == ["--help"] {
                     builtins::focused_help(language)?;
                 }
@@ -312,14 +319,28 @@ impl<'a> Engine<'a> {
                 }
                 return Ok(Flow::Status(code));
             }
+            if name == "df" {
+                if !literal.is_empty() && literal != ["--"] { return Err(rt::BAD_ARGUMENT); }
+                if !self.fs.has_ports() { return Err(rt::DENIED); }
+                let info = self.fs.info()?;
+                if w::length(&info) != 83 { return Err(w::CORRUPT); }
+                let p = w::PAYLOAD;
+                let block_size = u32::from_le_bytes(info[p+36..p+40].try_into().unwrap());
+                let capacity = w::word(&info, p+40);
+                let available = w::word(&info, p+48);
+                if block_size == 0 || available > capacity { return Err(w::CORRUPT); }
+                let labels = language.select("Volume Block_bytes Total_blocks Available_blocks", "Volume Octets_bloc Blocs_totaux Blocs_disponibles");
+                console::write(tty::OUTPUT, &alloc::format!("{labels}\nNovaFS {block_size} {capacity} {available}\n"))?;
+                return Ok(Flow::Status(0));
+            }
             if name == "man" {
                 let args = literal.strip_prefix(&["--"]).unwrap_or(&literal);
-                if !self.fs.has_ports() {
+                if focused {
                     let Some((name, topic)) = args.split_first() else { return Err(rt::BAD_ARGUMENT); };
                     let page = nova_cli::documentation::lookup(name)
                         .and_then(|page| page.render(topic, true, language)).ok_or(w::NOT_FOUND)?;
                     console::write(tty::OUTPUT, &page)?;
-                    if *name == "nsh" { builtins::focused_help(language)?; }
+                    if *name == "nsh" && !self.fs.has_ports() { builtins::focused_help(language)?; }
                     return Ok(Flow::Status(0));
                 }
                 return super::manual::open(args, language)

@@ -46,10 +46,10 @@ def digest(path):
 
 
 @contextmanager
-def qualification(worktrees, report):
+def qualification(worktrees, report, *, functional_guard=None, action="port Ethernet v1"):
     lock=worktrees/".qualification-utilitaires-exclusive.lock"
     marker=lock/"owner.json"
-    owner=dict(pid=os.getpid(),token=uuid.uuid4().hex,worktree=str(NOVA.parent),action="port Ethernet v1")
+    owner=dict(pid=os.getpid(),token=uuid.uuid4().hex,worktree=str(NOVA.parent),action=action)
     def utc():
         return datetime.now(timezone.utc).isoformat()
     start=time.monotonic()
@@ -63,10 +63,14 @@ def qualification(worktrees, report):
     try:
         dump(marker, owner)
         report.update(acquisition=utc(),attente_s=time.monotonic()-start)
-        processus=subprocess.check_output(["ps","-axo","comm="],text=True).splitlines()
-        if any("qemu-system-" in proc or "hyperfine" in proc for proc in processus):
-            raise RuntimeError("Charge incompatible avec le verrou partagé")
-        yield
+        if functional_guard is None:
+            processus=subprocess.check_output(["ps","-axo","comm="],text=True).splitlines()
+            if any("qemu-system-" in proc or "hyperfine" in proc for proc in processus):
+                raise RuntimeError("Charge incompatible avec le verrou partagé")
+            yield
+        else:
+            with functional_guard():
+                yield
     finally:
         if marker.is_file() and json.loads(marker.read_text())==owner:
             marker.unlink()

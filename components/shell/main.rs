@@ -36,15 +36,22 @@ fn error_text(lang: nova_cli::documentation::Language, code: u64, legacy: bool) 
     let reason = match code {
         rt::BAD_ARGUMENT => "invalid argument", rt::LIMIT => "limit reached",
         rt::DENIED => "access denied", rt::NO_MEMORY => "out of memory",
-        nova_cli::protocol::NOT_FOUND => "not found", _ => "operation failed",
+        rt::CLOSED | rt::REVOKED => "capability revoked",
+        nova_cli::protocol::NOT_FOUND => "not found",
+        nova_cli::protocol::FULL => "volume full",
+        nova_cli::protocol::UNCERTAIN => "publication uncertain",
+        nova_cli::protocol::IO => "I/O error",
+        _ => "operation failed",
     };
     alloc::format!("error: {reason} ({code})\n")
 }
 
 fn session() -> rt::Result<()> {
     let config = rt::config(1);
-    let focused = cfg!(feature = "nsh-hid-6e") && matches!(config, 0x6e00 | 0x6e01);
-    let mut fs = if focused { Client::without_volume() } else { Client::new()? };
+    let offline = cfg!(feature = "nsh-hid-6e") && matches!(config, 0x6e00 | 0x6e01);
+    let mounted_focus = cfg!(feature = "nsh-novafs-6f") && matches!(config, 0x6f00 | 0x6f01);
+    let focused = offline || mounted_focus;
+    let mut fs = if offline { Client::without_volume() } else { Client::new()? };
     let test = rt::config(1) == 42;
     let mark = |text: &[u8]| {
         if test {
@@ -52,7 +59,7 @@ fn session() -> rt::Result<()> {
         }
     };
     mark(b"ech debut");
-    if !focused { fs.mount()?; }
+    if !offline { fs.mount()?; }
     mark(b"ech montage-cli");
     if test && rt::call(tty::SPAWN, u64::MAX, 0, 0).status != rt::BAD_ARGUMENT {
         return Err(rt::REFUSED);
@@ -62,9 +69,9 @@ fn session() -> rt::Result<()> {
     let mut input = input::Input::default();
     #[cfg(feature = "nsh-hid-6e")]
     if focused {
-        let fr = config == 0x6e01;
+        let fr = config & 1 != 0;
         frame.set_language(fr)?;
-        input = input::Input::focused(fr)?;
+        input = input::Input::focused(fr, mounted_focus.then(|| rt::config(3)))?;
     }
     let exit = loop {
         if test {
@@ -128,6 +135,7 @@ fn session() -> rt::Result<()> {
                     "Keyboard unavailable. Pending input discarded.\n",
                     "Clavier indisponible. Saisie en cours abandonnée.\n",
                 ))?;
+                if mounted_focus { fs.close(0)?; }
                 return if matches!(e, rt::CLOSED | rt::REVOKED | rt::DENIED) { Ok(()) } else { Err(e) };
             }
             Err(e) if focused => {
@@ -150,7 +158,8 @@ fn session() -> rt::Result<()> {
     }
     if focused {
         console::write(tty::OUTPUT, frame.language().select("Session closed.\n", "Session fermée.\n"))?;
-    } else { fs.close(0)?; }
+    }
+    if !offline { fs.close(0)?; }
     if exit != 0 {
         return Err(exit);
     }

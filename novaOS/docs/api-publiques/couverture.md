@@ -11,7 +11,7 @@ Chaque ligne du [registre](registre.csv) compte une seule fois par décision. O,
 | devices | 7 | 4 | 5 | 2 | 6 | 0 | 1 |
 | gpu | 13 | 10 | 4 | 6 | 0 | 13 | 0 |
 | identity | 6 | 6 | 5 | 4 | 6 | 0 | 0 |
-| input | 8 | 8 | 0 | 1 | 8 | 0 | 0 |
+| input | 9 | 9 | 0 | 1 | 9 | 0 | 0 |
 | ipc | 3 | 1 | 3 | 2 | 3 | 0 | 0 |
 | keystore | 15 | 7 | 8 | 5 | 15 | 0 | 0 |
 | memory | 11 | 10 | 5 | 3 | 11 | 0 | 0 |
@@ -20,5 +20,5 @@ Chaque ligne du [registre](registre.csv) compte une seule fois par décision. O,
 | process | 14 | 10 | 9 | 6 | 13 | 0 | 1 |
 | sdk | 7 | 1 | 6 | 0 | 5 | 2 | 0 |
 | services | 11 | 11 | 6 | 8 | 11 | 0 | 0 |
-| storage | 16 | 13 | 11 | 4 | 16 | 0 | 0 |
-| **Total** | 204 | 151 | 130 | 89 | 158 | 33 | 13 |
+| storage | 17 | 14 | 11 | 4 | 17 | 0 | 0 |
+| **Total** | 206 | 153 | 130 | 89 | 160 | 33 | 13 |

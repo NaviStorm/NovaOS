@@ -16,7 +16,7 @@ from xhci import Controller
 
 
 @contextmanager
-def machine(folder, iso, inherited=False, token=b"INPUT6D READY", display="none"):
+def machine(folder, iso, inherited=False, token=b"INPUT6D READY", display="none", data_volume=None):
     with tempfile.TemporaryDirectory(dir=folder) as prefix, ExitStack() as st:
         wd=Path(prefix)
         disk=wd/"internal.raw"
@@ -31,6 +31,11 @@ def machine(folder, iso, inherited=False, token=b"INPUT6D READY", display="none"
              "-drive","if=none,id=internal6d,format=raw,file=internal.raw",
              "-device","virtio-blk-pci,bus=pcie.0,drive=internal6d",
              "-trace","smmuv3_cmdq_opcode","-trace","smmuv3_write_mmio","-trace","smmuv3_translate_success","-trace","smmuv3_translate_abort","-trace","usb_xhci_xfer_start","-trace","usb_xhci_slot_enable"]
+        if data_volume is not None:
+            # The 6F machine reserves explicit root slots. Existing profiles retain their topology.
+            index=cmd.index("virtio-blk-pci,bus=pcie.0,drive=internal6d")
+            cmd[index]+=",addr=9,id=canary6f"
+            cmd.extend(data_volume.arm_args())
         if inherited:cmd.extend(["-device","qemu-xhci,id=input6d,bus=hidport"])
         proc=subprocess.Popen(cmd,cwd=wd,env=dict(os.environ,NOVA_ARCH="aarch64",NOVA_VCPUS="1",NOVA_ISO=str(iso)),
                               stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=trace,bufsize=0)

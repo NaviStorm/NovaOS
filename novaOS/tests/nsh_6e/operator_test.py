@@ -10,10 +10,10 @@ import sys
 import time
 
 
-def trial(arch, layout, status):
+def trial(arch, layout, status, *, entry=None, commands=None, closed=None):
     master, slave = pty.openpty()
     shell = Path(__file__).with_name("session.py")
-    process = subprocess.Popen([sys.executable, "-B", str(shell),arch,layout,"console"],
+    process = subprocess.Popen(entry or [sys.executable, "-B", str(shell),arch,layout,"console"],
                                stdin=slave, stdout=slave, stderr=slave)
     os.close(slave)
     pending = bytearray()
@@ -38,12 +38,18 @@ def trial(arch, layout, status):
         os.write(master,("echo "+text+"\r").encode())
         until(("\r\n"+text+"\r\n").encode())
         until(b"nsh> ")
+        for command, expected in commands or ():
+            os.write(master,(command+"\r").encode())
+            # Ignore cursor redraws while typing. ENTER emits a line boundary.
+            until(b"\r\n")
+            if expected: until(expected)
+            until(b"nsh> ")
         if status:
             os.write(master,f"exit {status}\r".encode())
             until(f"status {status}".encode(),30)
         else:
             os.write(master,b"\x04")
-            until(f"{arch} {layout} console OK".encode(),30)
+            until(closed or f"{arch} {layout} console OK".encode(),30)
         if process.wait(5)!=status: raise RuntimeError("console exit")
         return dict(arch=arch,layout=layout,case="foreground-pty",echo=True,eof=status==0,host_exit=status)
     finally:
