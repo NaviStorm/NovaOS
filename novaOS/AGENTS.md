@@ -15,6 +15,8 @@ Appliquer le [contrat permanent d’extensibilité](docs/principes-extensibilite
 
 Pour toute future intégration des transactions natives, faire contrôler les chemins de délégation et les handles existants par la même autorité de volume. Distinguer livraison IPC, décision NovaFS durable et retrait matériel confirmé. Vérifier les trois SDK et les clients historiques avant d’exposer une opération. L’audit est soumis à la MOE pour décision. [Contrat proposé](../novaFS/docs/transactions-natives/api.fr.md) · [Recette](../novaFS/docs/transactions-natives/qualification.md)
 
+Pour les transactions du profil expérimental T1–T6, conserver le point de comparaison file-v2, les trois SDK, les baux 6F/6F.1 et le décompte distinct des dons acquittés, boîtes, dépôts et E/S. [Qualification intégrée T6](../novaFS/docs/transactions-natives/t6/README.md)
+
 ## Démarrage et protection du disque
 
 - L’ISO AArch64 de développement utilise GICv2. Le profil d’installation qualifié utilise UTM 5.0.8, QEMU 10.0.12, un firmware EDK II privé expérimental, TPM CRB, GICv3 sans ITS et le disque VirtIO en INTx. Conserver le refus DMA par défaut dès UEFI. [Machines de développement](README.md#machines-virtuelles) · [Profil UTM qualifié](docs/installer-v0.15.0.md#dma-interruptions-et-régressions)

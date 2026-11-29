@@ -14,6 +14,8 @@ Les jalons CPU et d’extensibilité s’ajoutent aux dépendances pré-stables.
 
 La décision du 28 novembre 2026 qualifie v0.30.0 de première pré-stable autonome. Pour le stockage, maintenir les exigences du serveur et soumettre les lots de conception à la MOE avant toute réalisation. La séquence proposée couvre l’admission atomique des réservations, le lot CoW mono-volume, les contrats des services et SDK, la reprise, puis la saturation et le budget IPC. La compatibilité P9 fait partie de chaque recette. [Décision de périmètre](https://github.com/NaviStorm/NovaOS/blob/cc4f80099881c580d7c8d3632b55a0ee641fa7be/novaOS/docs/reconciliation-v0300/jalon-prestable.md) · [Audit de l’existant](../../../novaFS/docs/transactions-natives/README.md) · [Prérequis et portes T0–T6](../../../novaFS/docs/transactions-natives/qualification.md)
 
+Le dossier T6 rassemble les qualifications du profil transactionnel expérimental. L’intégration de cette lignée au système relève d’une décision MOE. L’ouverture d’un nouveau lot reste soumise à une décision MOA explicite. [Dossier de clôture](../../../novaFS/docs/transactions-natives/t6/README.md)
+
 ## Travaux conservés et déplacés
 
 | Décision de périmètre | Conséquence pour la planification |

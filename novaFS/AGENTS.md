@@ -18,6 +18,8 @@ Appliquer la [grille d’extensibilité commune](../novaOS/docs/principes-extens
 
 Pour les futurs changements transactionnels, tracer l’unité de visibilité, les identités canoniques (parents, alias et handles compris), les préconditions, l’acquisition de tout le jeu de réservations et le point d’engagement. Examiner les dépendances d’attente, y compris quotas, IPC, bloc et révocation. Documenter qui peut terminer une publication si le client disparaît. Conserver les compteurs IPC et les trois répétitions à saturation de 6F comme références. Soumettre le contrat et ses arbitrages à la MOE avant implémentation. [Audit](docs/transactions-natives/README.md) · [Matrice de revue](docs/transactions-natives/qualification.md)
 
+Conserver la portée des résultats T6 par lignée, modèle de panne et géométrie. Lors d’une décision d’intégration, vérifier les générations avec un lecteur antérieur et conserver les reçus incertains comme tels. [Clôture et matrice T1–T6](docs/transactions-natives/t6/README.md)
+
 ## Validation
 
 Depuis la racine, utiliser Rust stable et le verrou Cargo du workspace. Le banc suivant exécute les suites Cargo et le différentiel sur ARM64 natif et x86_64 sous Rosetta. L’installateur v0.15.0 avait été qualifié avec 192 tests standards et 193 instrumentés. L’audit `afe6d5c` en compte 196 et 197 par architecture, ainsi que 1 000 000 d’opérations différentielles. [Lanceur Darwin](lab/run) · [Qualification de l’installateur](../novaOS/docs/installer-v0.15.0.md#dma-interruptions-et-régressions) · [Résultats de l’audit](docs/novafs-publication-conditionnelle.md#régressions-et-arbitrage)
