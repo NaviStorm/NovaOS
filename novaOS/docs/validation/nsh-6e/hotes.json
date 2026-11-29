@@ -1,0 +1,38 @@
+{
+  "rust_test_counts": [
+    12,
+    12,
+    5,
+    3,
+    9,
+    5,
+    3,
+    9
+  ],
+  "abi_checks": 9,
+  "catalogue": 204,
+  "public_selectors": 48,
+  "domains": 17,
+  "examples": {
+    "x86_64-unknown-none": {
+      "focus-open": "2b940602537ccefcf227907afc77526f9efb616588492ff36ecfe35280eace65",
+      "focus-wait": "0679e023a48ceb637181511f33e594e73bda807ddfd49d568df2cc51744fffdd",
+      "terminal-decode": "10aee432b0c8e6f7c16725d37a7f3a7a6858851b48111e731186ae5782bbef99",
+      "terminal-new": "e2ba9dc9ac4c2e8510b4ead0a67cc63af39ef1fcb1ac01a006f0439079031fad",
+      "terminal-buffered": "6f2471136dcdced2e9554c02056b6284bdf948d4dbb9495835cd31c3379d935a",
+      "terminal-closed": "de8ddd39ab47d4948f0d751aa10565adcc5bee72d87aa44d133e403441b51f07"
+    },
+    "aarch64-unknown-none-softfloat": {
+      "focus-open": "eaf00f4e2763c156bb394fc2bd3040ce29ddf1d0922ce26adf47f8d9e4d82896",
+      "focus-wait": "ba413c5ebff280216a36b98f5298804bbdb26f27ae13a452caff42feee169a2d",
+      "terminal-decode": "6f19cbe3286fd2fe7f9c7b87924d16e2ab57faf1225d3539ad32a04767ec59d8",
+      "terminal-new": "6e3e0b9a60be7b4de5f15ba12bb344ada04b8b403b48bebea3315d6ca1a8f22c",
+      "terminal-buffered": "9b5f979615ae550e8181d7c9de5b0cbb6186e4598a9e544ee948e2b1a03ac607",
+      "terminal-closed": "842a1b1c486fa7103bdf0eeb28e7a8c5631b1a67ff947896fce0cbad0da54c83"
+    }
+  },
+  "historical_6c_boots": 28,
+  "reread_storage_control_boots": 1,
+  "historical_6b1_cases": 15,
+  "historical_smp_regressions": 6
+}

@@ -70,7 +70,7 @@ def machine(a,scenario):
         require(sha(exe)=="085ed32ca433172258c779258f435cb44388e5e6f64d9d8fd816c1fd4f27791e","5J PIO model")
         cmd=[str(exe),"-machine","q35,smm=on,nvdimm=on",
              "-cpu","max","-accel","tcg","-m","256M,slots=1,maxmem=512M","-smp","1",
-             "-nodefaults","-nic","none","-no-reboot","-S","-display","none","-device","VGA",
+             "-nodefaults","-nic","none","-no-reboot","-S","-display",getattr(a,"display","none"),"-device","VGA",
              "-object","memory-backend-ram,id=bank,size=2M","-device","nvdimm,id=hidbank,memdev=bank",
              "-device","intel-iommu,aw-bits=48,device-iotlb=off","-device","qemu-xhci,id=input6d",
              "-drive","if=none,id=internal6d,file=internal.raw,format=raw","-device","ide-hd,bus=ide.0,drive=internal6d",

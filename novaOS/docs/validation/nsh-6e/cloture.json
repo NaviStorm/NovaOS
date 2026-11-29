@@ -1,0 +1,19 @@
+{
+  "unit": "KiB",
+  "available_before_scratch_cleanup": 345200516,
+  "available_after_scratch_cleanup": 346859068,
+  "required_reserve": 31457280,
+  "allocated_du_before_removal": {
+    "campaign_scratch": 1798468,
+    "isolated_legacy_build": 35232
+  },
+  "local_archives_sha256": {
+    "nsh-6e-qemu.tar.gz": "ae8167c39e6230b03d36daeae3108f40cedaf70493b08e935818a282972ae973",
+    "double-tab-avant-correction.tar.gz": "a1a2ce8e8359d478bc571d762945fe47c5fa8d842f1c12d36725f2cd156e4f67"
+  },
+  "archive_member_counts": {
+    "nsh-6e-qemu.tar.gz": 31,
+    "double-tab-avant-correction.tar.gz": 5
+  },
+  "active_qemu_lock_held_by_campaign": false
+}

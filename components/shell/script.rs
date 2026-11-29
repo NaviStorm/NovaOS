@@ -23,6 +23,12 @@ pub struct Frame {
     pub status: u64,
 }
 impl Frame {
+    pub fn language(&self) -> nova_cli::documentation::Language {
+        nova_cli::documentation::Language::from_tag(self.vars.get("LANG").map(|(v, _)| v.as_str()))
+    }
+    pub fn set_language(&mut self, fr: bool) -> rt::Result<()> {
+        self.set("LANG", if fr { "fr" } else { "en" }, true)
+    }
     fn child(&self) -> Self {
         Self {
             vars: self
@@ -73,6 +79,8 @@ pub struct Engine<'a> {
     pid: String,
     left: usize,
     history: &'a super::history::History,
+    #[cfg(feature = "nsh-hid-6e")]
+    pub input: Option<&'a mut super::input::Input>,
 }
 impl<'a> Engine<'a> {
     pub fn new(
@@ -86,9 +94,13 @@ impl<'a> Engine<'a> {
             pid: rt::value(rt::call(rt::PROCESS_ID, 0, 0, 0))?.to_string(),
             left: STEPS,
             history,
+            #[cfg(feature = "nsh-hid-6e")]
+            input: None,
         })
     }
     fn step(&mut self) -> rt::Result<()> {
+        #[cfg(feature = "nsh-hid-6e")]
+        if let Some(input) = &mut self.input { input.interrupt()?; }
         self.left = self.left.checked_sub(1).ok_or(rt::LIMIT)?;
         Ok(())
     }
@@ -107,11 +119,11 @@ impl<'a> Engine<'a> {
                 self.step()?;
                 let result = match self.command(frame, &term.command, depth, loops) {
                     Err(e)
-                        if !matches!(e, rt::LIMIT | rt::REVOKED | rt::CLOSED | rt::NO_MEMORY) =>
+                        if !matches!(e, rt::LIMIT | rt::REVOKED | rt::CLOSED | rt::NO_MEMORY | rt::CANCELLED) =>
                     {
                         console::write(
                             tty::ERROR,
-                            &alloc::format!("erreur : {}\n", console::reason(e)),
+                            &super::error_text(frame.language(), e, self.fs.has_ports()),
                         )?;
                         Flow::Status(e)
                     }
@@ -134,6 +146,7 @@ impl<'a> Engine<'a> {
     ) -> rt::Result<Flow> {
         match cmd {
             Command::Pipe(left, right) => {
+                if !self.fs.has_ports() { return Err(rt::DENIED); }
                 let consumer = match right[0] {
                     "head" => executor::PipeReader::FirstLine,
                     "wc" => executor::PipeReader::Count,
@@ -155,7 +168,7 @@ impl<'a> Engine<'a> {
                     let literal: Vec<_> = words.iter().map(|w| {
                         if glob::has_pattern(w) { "0" } else { w.text.as_str() }
                     }).collect();
-                    if let Some(code) = super::doc_options::answer(name, &literal, lang)? {
+                    if let Some(code) = super::doc_options::answer(name, &literal, lang, !self.fs.has_ports())? {
                         return Ok(Flow::Status(code));
                     }
                 }
@@ -258,6 +271,19 @@ impl<'a> Engine<'a> {
         let name = f
             .aliases
             .expand(name, &mut words, |s| f.word(s, &self.pid))?;
+        #[cfg(feature = "nsh-hid-6e")]
+        if !self.fs.has_ports() && let Some(program) = Program::named(&name, false)
+            && let [word] = words.as_slice() && matches!(word.text.as_str(), "--help" | "--version")
+        {
+            return executor::document(program, word.text == "--help", f.language()).map(Flow::Status);
+        }
+        if !self.fs.has_ports() && !builtins::FOCUSED_COMMANDS.split_whitespace().any(|n| n == name) {
+            if builtins::COMMANDS.split_whitespace().any(|n| n == name) || name.starts_with('@') || name.contains('/') {
+                return Err(rt::DENIED);
+            }
+            console::write(tty::ERROR, f.language().select("unknown command\n", "commande inconnue\n"))?;
+            return Ok(Flow::Status(127));
+        }
         let page = nova_cli::documentation::lookup(&name);
         let probe = self.test && option_env!("NOVA_DOC_TRACE") == Some("1") && name == "@probe";
         if page.is_some() || probe {
@@ -277,14 +303,26 @@ impl<'a> Engine<'a> {
             {
                 return executor::document(program, *option == "--help", language).map(Flow::Status);
             }
-            if let Some(code) = super::doc_options::answer(&name, &literal, language)? {
+            if let Some(code) = super::doc_options::answer(&name, &literal, language, !self.fs.has_ports())? {
+                if !self.fs.has_ports() && code == 0 && name == "nsh" && literal == ["--help"] {
+                    builtins::focused_help(language)?;
+                }
                 if self.test && Program::named(&name, false).is_some() {
                     console::write(tty::OUTPUT, &alloc::format!("[statut sortie {code}]\n"))?;
                 }
                 return Ok(Flow::Status(code));
             }
             if name == "man" {
-                return super::manual::open(literal.strip_prefix(&["--"]).unwrap_or(&literal), language)
+                let args = literal.strip_prefix(&["--"]).unwrap_or(&literal);
+                if !self.fs.has_ports() {
+                    let Some((name, topic)) = args.split_first() else { return Err(rt::BAD_ARGUMENT); };
+                    let page = nova_cli::documentation::lookup(name)
+                        .and_then(|page| page.render(topic, true, language)).ok_or(w::NOT_FOUND)?;
+                    console::write(tty::OUTPUT, &page)?;
+                    if *name == "nsh" { builtins::focused_help(language)?; }
+                    return Ok(Flow::Status(0));
+                }
+                return super::manual::open(args, language)
                     .map(Flow::Status);
             }
         }
@@ -392,8 +430,9 @@ impl<'a> Engine<'a> {
                 match name.as_str() {
                     "clear" => builtins::console_action(tty::CLEAR_SCREEN)?,
                     "help" => {
-                        console::write(tty::OUTPUT, builtins::COMMANDS)?;
+                        console::write(tty::OUTPUT, builtins::available(self.fs))?;
                         console::write(tty::OUTPUT, "\n")?;
+                        if !self.fs.has_ports() { builtins::focused_help(f.language())?; }
                     }
                     "history" if depth == 0 => {
                         for i in 0..self.history.len() {
@@ -500,11 +539,13 @@ impl<'a> Engine<'a> {
             return Err(rt::LIMIT);
         }
         let program = parser::parse(src).map_err(|e| e.status())?;
-        let cwd = self.fs.directory(0, b".", w::DIR_ALL)?;
+        let cwd = if self.fs.has_ports() { Some(self.fs.directory(0, b".", w::DIR_ALL)?) } else { None };
         let result = self.list(&mut outer.child(), &program, depth + 1, 0);
-        let restore = self.fs.simple(w::CHDIR, cwd);
-        self.fs.simple(w::DIR_CLOSE, cwd)?;
-        restore?;
+        if let Some(cwd) = cwd {
+            let restore = self.fs.simple(w::CHDIR, cwd);
+            self.fs.simple(w::DIR_CLOSE, cwd)?;
+            restore?;
+        }
         match result? {
             Flow::Status(n) | Flow::Return(n) | Flow::Exit(n) => Ok(n),
             _ => Err(rt::BAD_ARGUMENT),

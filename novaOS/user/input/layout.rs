@@ -12,6 +12,8 @@ pub struct Composer {
     accent: Option<char>,
 }
 impl Composer {
+    #[allow(dead_code)]
+    pub fn cancel_pending(&mut self) { self.accent = None; }
     /// At most two scalars: a pending dead key followed by a non-composable key.
     pub fn text(&mut self, layout: Layout, event: Event, mut emit: impl FnMut(char)) {
         if event.edge == Edge::Up {

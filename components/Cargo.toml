@@ -5,6 +5,9 @@ edition = "2024"
 publish = false
 license = "MIT"
 
+[features]
+nsh-hid-6e = []
+
 [workspace]
 
 [lib]

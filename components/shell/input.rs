@@ -1,30 +1,56 @@
 //! Les positions gauche/droite sont aussi accessibles par Ctrl-B/Ctrl-F.
 use nova_cli::{runtime as rt, tty};
-pub enum Key {
-    Home,
-    End,
-    Up,
-    Down,
-    Delete,
-    Left,
-    Right,
-    Erase,
-    Tab,
-    Enter,
-    Char(char),
-    Invalid,
-    Ignore,
-}
+pub use nova_cli::terminal_key::Key;
 fn byte() -> rt::Result<u8> {
     Ok(rt::value(rt::call(tty::CONSOLE, tty::INPUT.into(), 0, 0))? as u8)
 }
 #[derive(Default)]
 pub struct Input {
+    #[cfg(feature = "nsh-hid-6e")]
+    focus: Option<nova_cli::focused_input::Focus>,
+    #[cfg(feature = "nsh-hid-6e")]
+    queued: alloc::collections::VecDeque<Key>,
+    failed: bool,
+    pub remember: bool,
+    pub private: bool,
     skip_lf: bool,
     pending: Option<u8>,
 }
 impl Input {
+    pub fn terminal_failed(&self) -> bool { self.failed }
+    #[cfg(feature = "nsh-hid-6e")]
+    pub fn focused(fr: bool) -> rt::Result<Self> {
+        use nova_cli::focused_input::{Focus, Layout};
+        Ok(Self { focus: Some(Focus::bootstrap(if fr {Layout::Fr} else {Layout::Us})?), ..Self::default() })
+    }
+
+    #[cfg(feature = "nsh-hid-6e")]
+    pub fn interrupt(&mut self) -> rt::Result<()> {
+        let Some(focus) = &mut self.focus else { return Ok(()); };
+        // Process one pending input at each interpreter step. Preserve ordinary typeahead.
+        match focus.wait(0) {
+            Ok(Key::Cancel) => { self.queued.clear(); Err(rt::CANCELLED) }
+            Ok(Key::Ignore) | Err(rt::TIMED_OUT | rt::WOULD_BLOCK) => Ok(()),
+            Ok(key) => {
+                self.queued.try_reserve(1).map_err(|_| rt::NO_MEMORY)?;
+                self.queued.push_back(key);
+                Ok(())
+            }
+            Err(e) => { self.failed = true; Err(e) },
+        }
+    }
+
     pub fn next(&mut self) -> rt::Result<Key> {
+        #[cfg(feature = "nsh-hid-6e")]
+        if let Some(focus) = &mut self.focus {
+            if let Some(key) = self.queued.pop_front() { return Ok(key); }
+            loop {
+                match focus.wait(15000) {
+                    Err(rt::TIMED_OUT) => continue,
+                    other => { self.failed = other.is_err(); return other; }
+                }
+            }
+        }
         let b = match self.pending.take() {
             Some(b) => b,
             None => byte()?,

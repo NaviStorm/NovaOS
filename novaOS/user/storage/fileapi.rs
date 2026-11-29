@@ -12,6 +12,15 @@ pub struct Client {
     disconnected: bool,
 }
 impl Client {
+    /// Offline shell. There are no storage ports and no pending storage transaction.
+    #[allow(dead_code)]
+    pub fn without_volume() -> Self {
+        let mut client = Self::scoped_ports((0, 0));
+        client.session = 0;
+        client
+    }
+    #[allow(dead_code)]
+    pub fn has_ports(&self) -> bool { self.tx != 0 && self.rx != 0 }
     pub fn new() -> rt::Result<Self> {
         let (tx, rx) = rt::channels()?;
         Ok(Self {
@@ -42,6 +51,7 @@ impl Client {
         }
     }
     pub fn give(&self, source: u64, rights: u32) -> rt::Result<()> {
+        if !self.has_ports() { return Err(rt::DENIED); }
         let offer = rt::GiveV1 {
             version: rt::VERSION,
             size: 48,
@@ -71,6 +81,7 @@ impl Client {
     pub fn request(&mut self, q: w::Frame) -> rt::Result<w::Frame> {
         #[cfg(nvme_rw)]
         { self.failed_cqe = None; }
+        if !self.has_ports() { return Err(rt::DENIED); }
         if self.disconnected {
             return Err(rt::CLOSED);
         }

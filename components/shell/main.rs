@@ -28,8 +28,23 @@ mod journal;
 mod services;
 mod vi;
 
+fn error_text(lang: nova_cli::documentation::Language, code: u64, legacy: bool) -> alloc::string::String {
+    if legacy { return alloc::format!("erreur : {}\n", console::reason(code)); }
+    if lang == nova_cli::documentation::Language::French {
+        return alloc::format!("erreur : {} ({code})\n", console::reason(code));
+    }
+    let reason = match code {
+        rt::BAD_ARGUMENT => "invalid argument", rt::LIMIT => "limit reached",
+        rt::DENIED => "access denied", rt::NO_MEMORY => "out of memory",
+        nova_cli::protocol::NOT_FOUND => "not found", _ => "operation failed",
+    };
+    alloc::format!("error: {reason} ({code})\n")
+}
+
 fn session() -> rt::Result<()> {
-    let mut fs = Client::new()?;
+    let config = rt::config(1);
+    let focused = cfg!(feature = "nsh-hid-6e") && matches!(config, 0x6e00 | 0x6e01);
+    let mut fs = if focused { Client::without_volume() } else { Client::new()? };
     let test = rt::config(1) == 42;
     let mark = |text: &[u8]| {
         if test {
@@ -37,7 +52,7 @@ fn session() -> rt::Result<()> {
         }
     };
     mark(b"ech debut");
-    fs.mount()?;
+    if !focused { fs.mount()?; }
     mark(b"ech montage-cli");
     if test && rt::call(tty::SPAWN, u64::MAX, 0, 0).status != rt::BAD_ARGUMENT {
         return Err(rt::REFUSED);
@@ -45,24 +60,38 @@ fn session() -> rt::Result<()> {
     let mut frame = script::Frame::default();
     let mut history = history::History::configured()?;
     let mut input = input::Input::default();
+    #[cfg(feature = "nsh-hid-6e")]
+    if focused {
+        let fr = config == 0x6e01;
+        frame.set_language(fr)?;
+        input = input::Input::focused(fr)?;
+    }
     let exit = loop {
         if test {
             console::edit(2)?;
         }
-        let input_line = line_editor::line(&mut input, &history, &mut fs, &frame.aliases, "nsh> ");
+        let input_line = line_editor::line(&mut input, &history, &mut fs, &frame.aliases, "nsh> ", false);
         let result = (|| {
             let mut source = input_line?;
-            history.remember(&source);
+            // Literal arguments stay out of the focused history unless their owner
+            // explicitly marks this line as public. Multiline input is never recorded.
+            let record = !focused || (!input.private && (input.remember ||
+                builtins::FOCUSED_COMMANDS.split_whitespace().any(|name| source.trim() == name)));
+            let mut multiline = false;
+            if !focused { history.remember(&source)?; }
             let program = loop {
                 match parser::parse(&source) {
                     Ok(p) => break p,
                     Err(parser::Error::Incomplete) => {
+                        multiline = true;
+                        let private = input.private;
                         let more = line_editor::line(
                             &mut input,
                             &history,
                             &mut fs,
                             &frame.aliases,
                             "...> ",
+                            private,
                         )?;
                         if source.len() + 1 + more.len() > lexer::SOURCE_MAX {
                             return Err(rt::LIMIT);
@@ -73,9 +102,13 @@ fn session() -> rt::Result<()> {
                     Err(e) => return Err(e.status()),
                 }
             };
-            let result =
-                script::Engine::new(&mut fs, test, &history)?.list(&mut frame, &program, 0, 0);
+            if focused && record && !multiline { history.remember(&source)?; }
+            let mut engine = script::Engine::new(&mut fs, test, &history)?;
+            #[cfg(feature = "nsh-hid-6e")]
+            if focused { engine.input = Some(&mut input); }
+            let result = engine.list(&mut frame, &program, 0, 0);
             if let Err(code) = result {
+                if focused { return Err(code); }
                 frame.status = code;
                 console::write(
                     tty::ERROR,
@@ -88,6 +121,19 @@ fn session() -> rt::Result<()> {
         match result {
             Ok(script::Flow::Exit(n)) => break n,
             Ok(_) => (),
+            Err(rt::CANCELLED) if focused => { frame.status = 130; }
+            Err(line_editor::END_OF_INPUT) if focused => break 0,
+            Err(e) if focused && input.terminal_failed() => {
+                console::write(tty::ERROR, frame.language().select(
+                    "Keyboard unavailable. Pending input discarded.\n",
+                    "Clavier indisponible. Saisie en cours abandonnée.\n",
+                ))?;
+                return if matches!(e, rt::CLOSED | rt::REVOKED | rt::DENIED) { Ok(()) } else { Err(e) };
+            }
+            Err(e) if focused => {
+                frame.status = e;
+                console::write(tty::ERROR, &error_text(frame.language(), e, false))?;
+            }
             Err(e) => {
                 frame.status = e;
                 console::write(
@@ -102,7 +148,9 @@ fn session() -> rt::Result<()> {
         // qui assure la purge des vues privées. Le noyau authentifie l'appelant.
         rt::value(rt::call(instances::SERVICE_PROCESS, service_process::DRAIN, 0, 0))?;
     }
-    fs.close(0)?;
+    if focused {
+        console::write(tty::OUTPUT, frame.language().select("Session closed.\n", "Session fermée.\n"))?;
+    } else { fs.close(0)?; }
     if exit != 0 {
         return Err(exit);
     }
