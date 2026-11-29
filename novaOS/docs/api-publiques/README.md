@@ -1,5 +1,7 @@
 # Audit transversal des API système et des SDK
 
+[Référence locale des API](reference/index.html) · [Manuel Markdown natif](reference/manuel.fr.md) · [Couverture et régénération](reference-locale.md)
+
 **Révision auditée** `e1b799332863f0d058bebcebbe6aa5203e82b86d`, branche issue de 6C. Le registre inventorie **196 fonctions ou familles d’opérations dans 16 domaines**. Il rattache les 48 sélecteurs natifs à une fonction principale et conserve leur source canonique. **150** entrées sont retenues, **33** reportées et **13** exclues avec motif. Les 15 entrées NovaKeyStore sont des exigences de la pré-stable v0.30.0. [English report](README.en.md)
 
 | Livrable | Où vérifier |

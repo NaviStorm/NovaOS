@@ -1,5 +1,7 @@
 # Cross-component audit of system APIs and SDKs
 
+[Offline API reference](reference/index.en.html) · [Native Markdown manual](reference/manuel.en.md) · [Coverage and regeneration](reference-locale.md)
+
 **Audited revision** `e1b799332863f0d058bebcebbe6aa5203e82b86d`, branching from 6C. The register covers **196 functions or operation families in 16 domains**. Each of the 48 native selectors maps to a main function while retaining its canonical source. **150** entries are retained, **33** deferred and **13** explicitly excluded with reasons. The 15 NovaKeyStore entries are v0.30.0 pre-stable requirements. [Rapport français](README.md)
 
 | Deliverable | Evidence |

@@ -85,6 +85,7 @@ def main():
             result = validate_inventory()
             checker = Path(__file__).parent/"inventaire_externe"/"controle.py"
             subprocess.run([sys.executable,"-B",str(checker)],check=True)
+            subprocess.run([sys.executable,"-B",str(checker.with_name("reference_api.py")),"verify"],check=True)
     except (OSError, ValueError, csv.Error) as error:
         parser.exit(1, f"{error}\n")
     print(json.dumps(result, indent=2, ensure_ascii=False))
