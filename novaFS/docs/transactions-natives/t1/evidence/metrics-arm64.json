@@ -1,0 +1,236 @@
+{
+  "architecture": "arm64",
+  "growth": {
+    "1": {
+      "elapsed_ns_instrumented": 365875,
+      "python_peak_bytes": 42684
+    },
+    "2": {
+      "elapsed_ns_instrumented": 3027292,
+      "python_peak_bytes": 36158
+    },
+    "3": {
+      "elapsed_ns_instrumented": 45253333,
+      "python_peak_bytes": 113068
+    },
+    "4": {
+      "elapsed_ns_instrumented": 755815041,
+      "python_peak_bytes": 543893
+    }
+  },
+  "process_peak_rss_bytes": 87506944,
+  "python": "3.9.6",
+  "scenarios": {
+    "ab-ba": {
+      "elapsed_ns_instrumented": 6011250,
+      "python_peak_bytes": 99227
+    },
+    "ancestor-move": {
+      "elapsed_ns_instrumented": 32685042,
+      "python_peak_bytes": 204198
+    },
+    "counter-end": {
+      "elapsed_ns_instrumented": 1372917,
+      "python_peak_bytes": 24105
+    },
+    "cross-volume": {
+      "elapsed_ns_instrumented": 1867875,
+      "python_peak_bytes": 50198
+    },
+    "death": {
+      "elapsed_ns_instrumented": 28691167,
+      "python_peak_bytes": 200470
+    },
+    "delegate": {
+      "elapsed_ns_instrumented": 22356208,
+      "python_peak_bytes": 136766
+    },
+    "directory-s": {
+      "elapsed_ns_instrumented": 22732750,
+      "python_peak_bytes": 137314
+    },
+    "directory-x": {
+      "elapsed_ns_instrumented": 22105792,
+      "python_peak_bytes": 137621
+    },
+    "disjoint-credit": {
+      "elapsed_ns_instrumented": 13676875,
+      "python_peak_bytes": 119360
+    },
+    "extend": {
+      "elapsed_ns_instrumented": 8024958,
+      "python_peak_bytes": 100456
+    },
+    "fair-retry": {
+      "elapsed_ns_instrumented": 2067452791,
+      "python_peak_bytes": 27922095
+    },
+    "fractured-read": {
+      "elapsed_ns_instrumented": 40107625,
+      "python_peak_bytes": 204741
+    },
+    "holder-lifecycle": {
+      "elapsed_ns_instrumented": 23932417,
+      "python_peak_bytes": 225209
+    },
+    "independent-lineage": {
+      "elapsed_ns_instrumented": 393416,
+      "python_peak_bytes": 15408
+    },
+    "invalid-dataflow": {
+      "elapsed_ns_instrumented": 3562417,
+      "python_peak_bytes": 61110
+    },
+    "invalid-implicit": {
+      "elapsed_ns_instrumented": 1545792,
+      "python_peak_bytes": 47579
+    },
+    "ipc-negative": {
+      "elapsed_ns_instrumented": 4404959,
+      "python_peak_bytes": 28292
+    },
+    "ipc-oom": {
+      "elapsed_ns_instrumented": 1269791,
+      "python_peak_bytes": 16501
+    },
+    "ipc-replay": {
+      "elapsed_ns_instrumented": 5284125,
+      "python_peak_bytes": 30459
+    },
+    "joint-f2": {
+      "elapsed_ns_instrumented": 79980125,
+      "python_peak_bytes": 498933
+    },
+    "last-credit": {
+      "elapsed_ns_instrumented": 5034917,
+      "python_peak_bytes": 91752
+    },
+    "last-op-refusal": {
+      "elapsed_ns_instrumented": 7642583,
+      "python_peak_bytes": 96192
+    },
+    "late-footprint": {
+      "elapsed_ns_instrumented": 5767542,
+      "python_peak_bytes": 87279
+    },
+    "late-upgrade": {
+      "elapsed_ns_instrumented": 5940250,
+      "python_peak_bytes": 86833
+    },
+    "lost-update": {
+      "elapsed_ns_instrumented": 36501875,
+      "python_peak_bytes": 182217
+    },
+    "meta": {
+      "elapsed_ns_instrumented": 29571625,
+      "python_peak_bytes": 162975
+    },
+    "move-old-handle": {
+      "elapsed_ns_instrumented": 31669500,
+      "python_peak_bytes": 176638
+    },
+    "negative-name": {
+      "elapsed_ns_instrumented": 28813542,
+      "python_peak_bytes": 159069
+    },
+    "phantom": {
+      "elapsed_ns_instrumented": 28678208,
+      "python_peak_bytes": 163611
+    },
+    "policy-incarnation": {
+      "elapsed_ns_instrumented": 40022166,
+      "python_peak_bytes": 295427
+    },
+    "private": {
+      "elapsed_ns_instrumented": 37737709,
+      "python_peak_bytes": 304508
+    },
+    "private-create-lookup": {
+      "elapsed_ns_instrumented": 35663750,
+      "python_peak_bytes": 170881
+    },
+    "private-rename-lookup": {
+      "elapsed_ns_instrumented": 39759708,
+      "python_peak_bytes": 189164
+    },
+    "read-only-right": {
+      "elapsed_ns_instrumented": 1523375,
+      "python_peak_bytes": 47787
+    },
+    "readers-writer": {
+      "elapsed_ns_instrumented": 120560167,
+      "python_peak_bytes": 563327
+    },
+    "real-time": {
+      "elapsed_ns_instrumented": 23826417,
+      "python_peak_bytes": 154651
+    },
+    "recovery-absent": {
+      "elapsed_ns_instrumented": 6270042,
+      "python_peak_bytes": 104587
+    },
+    "recovery-offline": {
+      "elapsed_ns_instrumented": 6621250,
+      "python_peak_bytes": 106659
+    },
+    "revoke": {
+      "elapsed_ns_instrumented": 26472958,
+      "python_peak_bytes": 174688
+    },
+    "ring-three": {
+      "elapsed_ns_instrumented": 11382125,
+      "python_peak_bytes": 111673
+    },
+    "shared-file": {
+      "elapsed_ns_instrumented": 26031084,
+      "python_peak_bytes": 164742
+    },
+    "skew": {
+      "elapsed_ns_instrumented": 37970584,
+      "python_peak_bytes": 195811
+    },
+    "subtree-move": {
+      "elapsed_ns_instrumented": 28517125,
+      "python_peak_bytes": 160561
+    },
+    "subtree-move-in": {
+      "elapsed_ns_instrumented": 27953000,
+      "python_peak_bytes": 166253
+    },
+    "subtree-write": {
+      "elapsed_ns_instrumented": 25772375,
+      "python_peak_bytes": 156372
+    },
+    "three-histories": {
+      "elapsed_ns_instrumented": 228633583,
+      "python_peak_bytes": 1760368
+    },
+    "tied-retry": {
+      "elapsed_ns_instrumented": 3450750,
+      "python_peak_bytes": 21834
+    },
+    "two-handles": {
+      "elapsed_ns_instrumented": 22173584,
+      "python_peak_bytes": 157059
+    },
+    "two-independent": {
+      "elapsed_ns_instrumented": 25690292,
+      "python_peak_bytes": 164543
+    },
+    "two-upgrades": {
+      "elapsed_ns_instrumented": 9530292,
+      "python_peak_bytes": 112198
+    },
+    "unknown-handle": {
+      "elapsed_ns_instrumented": 1608167,
+      "python_peak_bytes": 48547
+    },
+    "whole-file": {
+      "elapsed_ns_instrumented": 21298208,
+      "python_peak_bytes": 144101
+    }
+  },
+  "sysctl_proc_translated": 0,
+  "system": "Darwin",
+  "total_wall_ns": 4344102041
+}

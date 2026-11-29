@@ -4,6 +4,8 @@
 
 Révision examinée `d999e63539c8d154bcf01072074977fe3ab69900`, NovaFS v0.9.13 P9, intégration NovaOS au jalon v0.25.0. Les contrats ci-dessous sont proposés à la revue. Ils ne sont disponibles dans aucun SDK livré. [Architecture et preuve de progression](architecture.md) · [Pannes et migration](durabilite.md) · [API françaises](api.fr.md) · [English API reference](api.en.md) · [Risques, jalons et qualification](qualification.md)
 
+Le lot T1 a exécuté le modèle proposé à partir de cette révision d’audit. Les résultats, les contre-exemples minimisés et la porte T2 sont soumis à la MOE. [Qualification T1](t1/README.md) · [English report](t1/report.en.md)
+
 ## Ce que garantit le chemin livré
 
 | Mécanisme et chemin effectivement examiné | Garantie actuelle | Écart avec la cible |
