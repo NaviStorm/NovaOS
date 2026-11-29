@@ -1,0 +1,22 @@
+{
+  "aarch64": {
+    "boots": 3,
+    "samples": 1152,
+    "p50_us": 9028.458,
+    "p99_us": 10688.125,
+    "max_us": 15373.917,
+    "emulator_cpu_s": 4.77,
+    "measurement_wall_s": 18.46245,
+    "emulator_cpu_s_per_press": 0.0041406
+  },
+  "x86_64": {
+    "boots": 3,
+    "samples": 1152,
+    "p50_us": 7139.416,
+    "p99_us": 9130.375,
+    "max_us": 13104.292,
+    "emulator_cpu_s": 3.38,
+    "measurement_wall_s": 18.44134,
+    "emulator_cpu_s_per_press": 0.002934
+  }
+}
