@@ -49,7 +49,8 @@ def run(folder):
                             omitted["different-redeclaration"]+=1
         modules.append(m.finish(expected,omitted))
         status[path.name]="examined"
-    manifest("qt-meta",modules,inputs=status,scope="exported MOC metadata reconciled against public framework headers; signals, slots and properties")
+    failures={name:result for name,result in status.items() if result!="examined"}
+    manifest("qt-meta",modules,inputs=status,failures=failures,scope="exported MOC metadata reconciled against public framework headers; signals, slots and properties")
 
 
 if __name__=="__main__":

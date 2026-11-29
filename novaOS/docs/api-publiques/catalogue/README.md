@@ -1,5 +1,7 @@
 # Catalogue externe et portage par recompilation
 
+[Extension du catalogue et couverture observée](inventaire-integral.fr.md) · [Bilan chiffré avant et après](bilan-integral.fr.md) · [Preuves de qualification](integral/qualification.json)
+
 [Référence locale des API](../reference/index.html) · [Manuel Markdown natif](../reference/manuel.fr.md) · [Couverture et régénération](../reference-locale.md)
 
 Le catalogue a pour cible l’intégralité des API publiques documentées de Linux, POSIX, macOS et Windows, et les principaux frameworks et standards utilisés par leurs applications. Il sert aux développeurs qui portent une source vers NovaOS et aux responsables des fournisseurs natifs qui doivent décider d’une lacune. Le premier lot comprend **26 symboles étudiés**, dont des méthodes, un opérateur, un type et une constante. Les huit références et les dix-sept domaines ouverts constituent un point de départ. L’exhaustivité reste à établir par édition, profil et module. [English](README.en.md) · [Matrice par symbole](entrees.csv) · [Domaines et fournisseurs pressentis](domaines.csv)

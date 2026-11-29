@@ -43,13 +43,14 @@ def run(work,arch):
         evidence=digest(json_bytes([(h.relative_to(root).as_posix(),file_hash(h)) for h in headers]))
         cmd=["xcrun","clang","-extract-api","-x","objective-c-header","-fblocks","-fobjc-arc","-std=gnu11",
              "-target",arch+"-apple-macosx"+edition,"-isysroot",str(sdk),"-F",str(fw.parent)]
-        # No implicit modules: imported submodules otherwise hide declarations from ExtractAPI.
+        # Prefer direct public headers. Some Apple headers explicitly require a module import.
         m=Module("Apple C/Objective-C",edition,label,arch,"https://developer.apple.com/documentation/"+name.lower(),evidence)
         checkpoint=work/(digest(json_bytes(label))+".json")
         if checkpoint.exists():
             result=json.loads(checkpoint.read_text())
         else:
-            collected,ok,failed=process(m,headers,None,work,cmd,root,"apple-c")
+            flags=["-fmodules","-fmodules-cache-path="+str(work/"module-cache")]
+            collected,ok,failed=process(m,headers,None,work,cmd,root,"apple-c",retry_flags=flags)
             result=dict(modules=collected,expected=len(headers),accepted=ok,failed=failed)
             checkpoint.write_text(json.dumps(result))
         modules+=result["modules"]

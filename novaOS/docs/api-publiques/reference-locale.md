@@ -1,5 +1,9 @@
 # Référence locale des API · Offline API reference
 
+[Catalogue étendu et couverture](catalogue/inventaire-integral.fr.md) · [Expanded catalogue and coverage](catalogue/inventaire-integral.en.md)
+
+Les mesures de 9 257 identifiants et 273 fichiers ci-dessous décrivent la livraison historique `8692d831`. / The 9,257 identifiers and 273 files below describe the historical release `8692d831`.
+
 [Français — HTML](reference/index.html) · [English — HTML](reference/index.en.html) · [Manuel natif](reference/manuel.fr.md) · [Native manual](reference/manuel.en.md)
 
 ## Consultation en français

@@ -2,6 +2,10 @@
 import argparse
 import hashlib
 import json
+import os
+import subprocess
+import sys
+import tempfile
 import re
 from collections import defaultdict
 from html import escape
@@ -29,6 +33,7 @@ def page_name(lang):
 def page(lang, totals):
     t = {k:escape(translated(v, lang)) for k,v in TEXT.items()}
     other = "English" if lang == "fr" else "Français"
+    complete = "Rechercher dans le catalogue intégral des SDK, standards et API NovaOS" if lang == "fr" else "Search the complete catalogue of SDKs, standards and NovaOS APIs"
     filters = "".join(f'<label>{t[key]}<select id="{key}"><option value="">{t["all"]}</option></select></label>'
                       for key in ("system", "component", "module", "domain", "version"))
     count = " · ".join(f'{n:,} {t[k]}'.replace(",", " " if lang == "fr" else ",")
@@ -40,7 +45,7 @@ def page(lang, totals):
 <script defer src="data/ui.{lang}.js"></script><script defer src="data/index.js"></script><script defer src="interface.js"></script></head>
 <body><header><strong>NovaOS / {t["local"]}</strong><nav><a id="language" hreflang="{'en' if lang=='fr' else 'fr'}" href="{page_name('en' if lang=='fr' else 'fr')}">{other}</a></nav></header>
 <main><noscript>{t["noscript"]}</noscript><section id="listing"><h1>{t["title"]}</h1><p>{count}</p>
-<p class="muted">{t["guide"]}</p><label>{t["search"]}<input id="q" type="search" autocomplete="off"></label>
+<p><a href="catalogue.{lang}.html">{complete}</a></p><p class="muted">{t["guide"]}</p><label>{t["search"]}<input id="q" type="search" autocomplete="off"></label>
 <div class="filters">{filters}</div><button id="reset" type="button">{t["reset"]}</button>
 <h2>{t["alphabet"]}</h2><nav id="letters" aria-label="{t["alphabet"]}"></nav>
 <h2 id="count" tabindex="-1" aria-live="polite">{t["results"]}</h2><p id="none" hidden>{t["empty"]}</p><ul id="results"></ul>
@@ -216,3 +221,5 @@ if __name__ == "__main__":
     cli.add_argument("--out", type=Path, default=OUT)
     args = cli.parse_args()
     generate(args.out, args.action == "verify")
+    subprocess.run([sys.executable,"-B",str(Path(__file__).parent/"integral/site.py"),args.action,
+                    "--out",str(args.out),"--work",os.environ.get("NOVAOS_TMPDIR") or tempfile.gettempdir()],check=True)

@@ -1,0 +1,213 @@
+{
+  "fields": [
+    "id",
+    "name",
+    "kind",
+    "declaration",
+    "facts"
+  ],
+  "modules": [
+    {
+      "architecture": "aarch64-linux-gnu",
+      "edition": "4.0",
+      "evidence": "da983e5d6393b12ed1566fff2b04e3270b57e5b8c2c0bdcaa3a869ba0b5e1e84",
+      "expected": 3684,
+      "input": "Gdk-4.0.gir",
+      "libraries": "libgtk-4.so.1",
+      "module": "Gdk",
+      "package_release": "4.18.6+ds-2",
+      "package_sha256": "cfbe1832bc74406eb54614022735404c25e1acbaddeab6cb358838c24bd2225d",
+      "packages": [
+        "gtk4"
+      ],
+      "provider": "GObject Introspection",
+      "reference": "https://deb.debian.org/debian/pool/main/g/gtk4/libgtk-4-dev_4.18.6+ds-2_arm64.deb",
+      "repeated": 0,
+      "sha256": "d49038159baa6d3bc693076b202a4344efce81e1cc8d741f112545fda855011f",
+      "skipped": {},
+      "unique": 3684
+    },
+    {
+      "architecture": "x86_64-linux-gnu",
+      "edition": "4.0",
+      "evidence": "da983e5d6393b12ed1566fff2b04e3270b57e5b8c2c0bdcaa3a869ba0b5e1e84",
+      "expected": 3684,
+      "input": "Gdk-4.0.gir",
+      "libraries": "libgtk-4.so.1",
+      "module": "Gdk",
+      "package_release": "4.18.6+ds-2",
+      "package_sha256": "a9db8c8376d44c85e33454f4f96a815da031af2bd78ebe2dbb1d9d974881cbf9",
+      "packages": [
+        "gtk4"
+      ],
+      "provider": "GObject Introspection",
+      "reference": "https://deb.debian.org/debian/pool/main/g/gtk4/libgtk-4-dev_4.18.6+ds-2_amd64.deb",
+      "repeated": 0,
+      "sha256": "d49038159baa6d3bc693076b202a4344efce81e1cc8d741f112545fda855011f",
+      "skipped": {},
+      "unique": 3684
+    },
+    {
+      "architecture": "aarch64-linux-gnu",
+      "edition": "4.0",
+      "evidence": "05ad653f817a8219bb5d77220de1fbb5c57a7d1061c877663e78e16949dbd9ad",
+      "expected": 57,
+      "input": "GdkWayland-4.0.gir",
+      "libraries": "libgtk-4.so.1",
+      "module": "GdkWayland",
+      "package_release": "4.18.6+ds-2",
+      "package_sha256": "cfbe1832bc74406eb54614022735404c25e1acbaddeab6cb358838c24bd2225d",
+      "packages": [
+        "gtk4-wayland"
+      ],
+      "provider": "GObject Introspection",
+      "reference": "https://deb.debian.org/debian/pool/main/g/gtk4/libgtk-4-dev_4.18.6+ds-2_arm64.deb",
+      "repeated": 0,
+      "sha256": "46e82a4505a66e020d4518f1fba43c6015b1ffe4e5345f9b803e545531953e8f",
+      "skipped": {},
+      "unique": 57
+    },
+    {
+      "architecture": "x86_64-linux-gnu",
+      "edition": "4.0",
+      "evidence": "05ad653f817a8219bb5d77220de1fbb5c57a7d1061c877663e78e16949dbd9ad",
+      "expected": 57,
+      "input": "GdkWayland-4.0.gir",
+      "libraries": "libgtk-4.so.1",
+      "module": "GdkWayland",
+      "package_release": "4.18.6+ds-2",
+      "package_sha256": "a9db8c8376d44c85e33454f4f96a815da031af2bd78ebe2dbb1d9d974881cbf9",
+      "packages": [
+        "gtk4-wayland"
+      ],
+      "provider": "GObject Introspection",
+      "reference": "https://deb.debian.org/debian/pool/main/g/gtk4/libgtk-4-dev_4.18.6+ds-2_amd64.deb",
+      "repeated": 0,
+      "sha256": "46e82a4505a66e020d4518f1fba43c6015b1ffe4e5345f9b803e545531953e8f",
+      "skipped": {},
+      "unique": 57
+    },
+    {
+      "architecture": "aarch64-linux-gnu",
+      "edition": "4.0",
+      "evidence": "c0c31929fcfacd27124adec80f04c91741e949fc50c04232303be22579745527",
+      "expected": 131,
+      "input": "GdkX11-4.0.gir",
+      "libraries": "libgtk-4.so.1",
+      "module": "GdkX11",
+      "package_release": "4.18.6+ds-2",
+      "package_sha256": "cfbe1832bc74406eb54614022735404c25e1acbaddeab6cb358838c24bd2225d",
+      "packages": [
+        "gtk4-x11"
+      ],
+      "provider": "GObject Introspection",
+      "reference": "https://deb.debian.org/debian/pool/main/g/gtk4/libgtk-4-dev_4.18.6+ds-2_arm64.deb",
+      "repeated": 0,
+      "sha256": "ab2ee54ac1b42fd1de7d8f08816cde5d9b4f6f50397150f4a041960574dfc91b",
+      "skipped": {},
+      "unique": 131
+    },
+    {
+      "architecture": "x86_64-linux-gnu",
+      "edition": "4.0",
+      "evidence": "c0c31929fcfacd27124adec80f04c91741e949fc50c04232303be22579745527",
+      "expected": 131,
+      "input": "GdkX11-4.0.gir",
+      "libraries": "libgtk-4.so.1",
+      "module": "GdkX11",
+      "package_release": "4.18.6+ds-2",
+      "package_sha256": "a9db8c8376d44c85e33454f4f96a815da031af2bd78ebe2dbb1d9d974881cbf9",
+      "packages": [
+        "gtk4-x11"
+      ],
+      "provider": "GObject Introspection",
+      "reference": "https://deb.debian.org/debian/pool/main/g/gtk4/libgtk-4-dev_4.18.6+ds-2_amd64.deb",
+      "repeated": 0,
+      "sha256": "ab2ee54ac1b42fd1de7d8f08816cde5d9b4f6f50397150f4a041960574dfc91b",
+      "skipped": {},
+      "unique": 131
+    },
+    {
+      "architecture": "aarch64-linux-gnu",
+      "edition": "4.0",
+      "evidence": "22d4949c80d69f64de7fa89e2805543634766209aac3cdd496414f2dd3a30084",
+      "expected": 508,
+      "input": "Gsk-4.0.gir",
+      "libraries": "libgtk-4.so.1",
+      "module": "Gsk",
+      "package_release": "4.18.6+ds-2",
+      "package_sha256": "cfbe1832bc74406eb54614022735404c25e1acbaddeab6cb358838c24bd2225d",
+      "packages": [
+        "gtk4"
+      ],
+      "provider": "GObject Introspection",
+      "reference": "https://deb.debian.org/debian/pool/main/g/gtk4/libgtk-4-dev_4.18.6+ds-2_arm64.deb",
+      "repeated": 0,
+      "sha256": "c403bfd244f178cd2d7134a4f2d981ef4ae8f32f932bef493cd52abebfcdb58f",
+      "skipped": {},
+      "unique": 508
+    },
+    {
+      "architecture": "x86_64-linux-gnu",
+      "edition": "4.0",
+      "evidence": "22d4949c80d69f64de7fa89e2805543634766209aac3cdd496414f2dd3a30084",
+      "expected": 508,
+      "input": "Gsk-4.0.gir",
+      "libraries": "libgtk-4.so.1",
+      "module": "Gsk",
+      "package_release": "4.18.6+ds-2",
+      "package_sha256": "a9db8c8376d44c85e33454f4f96a815da031af2bd78ebe2dbb1d9d974881cbf9",
+      "packages": [
+        "gtk4"
+      ],
+      "provider": "GObject Introspection",
+      "reference": "https://deb.debian.org/debian/pool/main/g/gtk4/libgtk-4-dev_4.18.6+ds-2_amd64.deb",
+      "repeated": 0,
+      "sha256": "c403bfd244f178cd2d7134a4f2d981ef4ae8f32f932bef493cd52abebfcdb58f",
+      "skipped": {},
+      "unique": 508
+    },
+    {
+      "architecture": "aarch64-linux-gnu",
+      "edition": "4.0",
+      "evidence": "d5124bc54b5d8246a1d431471e16a9840955ff6e84e3707b440199f1bb399887",
+      "expected": 8901,
+      "input": "Gtk-4.0.gir",
+      "libraries": "libgtk-4.so.1",
+      "module": "Gtk",
+      "package_release": "4.18.6+ds-2",
+      "package_sha256": "cfbe1832bc74406eb54614022735404c25e1acbaddeab6cb358838c24bd2225d",
+      "packages": [
+        "gtk4"
+      ],
+      "provider": "GObject Introspection",
+      "reference": "https://deb.debian.org/debian/pool/main/g/gtk4/libgtk-4-dev_4.18.6+ds-2_arm64.deb",
+      "repeated": 0,
+      "sha256": "a8ba41136787eaa57c2c2146300b6d9001ad36c7c2d4951af772daa39af5ee84",
+      "skipped": {},
+      "unique": 8901
+    },
+    {
+      "architecture": "x86_64-linux-gnu",
+      "edition": "4.0",
+      "evidence": "d5124bc54b5d8246a1d431471e16a9840955ff6e84e3707b440199f1bb399887",
+      "expected": 8901,
+      "input": "Gtk-4.0.gir",
+      "libraries": "libgtk-4.so.1",
+      "module": "Gtk",
+      "package_release": "4.18.6+ds-2",
+      "package_sha256": "a9db8c8376d44c85e33454f4f96a815da031af2bd78ebe2dbb1d9d974881cbf9",
+      "packages": [
+        "gtk4"
+      ],
+      "provider": "GObject Introspection",
+      "reference": "https://deb.debian.org/debian/pool/main/g/gtk4/libgtk-4-dev_4.18.6+ds-2_amd64.deb",
+      "repeated": 0,
+      "sha256": "a8ba41136787eaa57c2c2146300b6d9001ad36c7c2d4951af772daa39af5ee84",
+      "skipped": {},
+      "unique": 8901
+    }
+  ],
+  "schema": 1,
+  "scope": "all namespace GIR files shipped by both GTK 4 development packages"
+}

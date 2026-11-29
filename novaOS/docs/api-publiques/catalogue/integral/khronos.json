@@ -1,0 +1,104 @@
+{
+  "fields": [
+    "id",
+    "name",
+    "kind",
+    "declaration",
+    "facts"
+  ],
+  "modules": [
+    {
+      "architecture": "registry",
+      "edition": "6af574a14089ccfee87efe230ebcdd8742859813",
+      "evidence": "b9ca2cfa5c676e901c20d34af3407f1687cde0f1336a5ff7a8974d04c7494ad3",
+      "expected": 9417,
+      "module": "GL",
+      "provider": "Khronos",
+      "reference": "https://raw.githubusercontent.com/KhronosGroup/OpenGL-Registry/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml",
+      "repeated": 0,
+      "sha256": "b0ae2a74c670cb9d7bdd6ef4f1e1bf29127fa62638ae22fc36ebc536ea319f1b",
+      "skipped": {},
+      "unique": 9417
+    },
+    {
+      "architecture": "registry",
+      "edition": "6af574a14089ccfee87efe230ebcdd8742859813",
+      "evidence": "e977a1518ad70bde5fd25bf29941361cc7ef76836e2611d8ddcd625b3209a598",
+      "expected": 480,
+      "module": "GLX",
+      "provider": "Khronos",
+      "reference": "https://raw.githubusercontent.com/KhronosGroup/OpenGL-Registry/6af574a14089ccfee87efe230ebcdd8742859813/xml/glx.xml",
+      "repeated": 0,
+      "sha256": "dcf51cc87dc4b9a936e4ef29e979f1111c478efe1faefa5c85d3e756e7eabd40",
+      "skipped": {},
+      "unique": 480
+    },
+    {
+      "architecture": "registry",
+      "edition": "3.0.16",
+      "evidence": "d14890689e43ab4165166232d097d6325db29ef24347ad7298590a4845e34294",
+      "expected": 1775,
+      "module": "OpenCL",
+      "provider": "Khronos",
+      "reference": "https://raw.githubusercontent.com/KhronosGroup/OpenCL-Docs/v3.0.16/xml/cl.xml",
+      "repeated": 0,
+      "sha256": "d5aefbb3420502078c657768ab7e9f3661a566b3c74af9153cdee87fc35b1e47",
+      "skipped": {},
+      "unique": 1775
+    },
+    {
+      "architecture": "registry",
+      "edition": "3.1.2",
+      "evidence": "c24f63ad9aa5776fe67808926ae85613248ebbeefa7373fceb406a0bd12ce016",
+      "expected": 1906,
+      "module": "OpenCL",
+      "provider": "Khronos",
+      "reference": "https://raw.githubusercontent.com/KhronosGroup/OpenCL-Docs/219be24fc8947c68ee45b4d25b55a92b8f799f29/xml/cl.xml",
+      "repeated": 0,
+      "sha256": "e685e7e9e1c88f5f82a95342be518c79f223aa28ba7e2f485d0e8bb526a5fcda",
+      "skipped": {},
+      "unique": 1906
+    },
+    {
+      "architecture": "registry",
+      "edition": "1.3.296",
+      "evidence": "cdc584c44fec9c6643f79742a65aead63b8f9c51c395ac8c4b54dc60817ffd61",
+      "expected": 13672,
+      "module": "Vulkan",
+      "provider": "Khronos",
+      "reference": "https://raw.githubusercontent.com/KhronosGroup/Vulkan-Headers/v1.3.296/registry/vk.xml",
+      "repeated": 0,
+      "sha256": "dff9f1c4934d57ba1f436d4902050c2641c0a81fe7c39234fde3b6b0acda30fe",
+      "skipped": {},
+      "unique": 13672
+    },
+    {
+      "architecture": "registry",
+      "edition": "1.4.363",
+      "evidence": "55ec60950cfb18c3575dcf5fd52741b2bb70eb1e466408f803a91049973ee6fb",
+      "expected": 17430,
+      "module": "Vulkan",
+      "provider": "Khronos",
+      "reference": "https://raw.githubusercontent.com/KhronosGroup/Vulkan-Headers/6802bb4733b63ed5efd3adb308a6c885ef180ea1/registry/vk.xml",
+      "repeated": 0,
+      "sha256": "dc25abece1a0c3e106ffa6713469a82e146aee35fb27b06e644ad5222246aa8d",
+      "skipped": {},
+      "unique": 17430
+    },
+    {
+      "architecture": "registry",
+      "edition": "6af574a14089ccfee87efe230ebcdd8742859813",
+      "evidence": "9172b2f34cff8eb19ee5c1651b040019c0290a7075679df3a6da2a5f6ffd1f73",
+      "expected": 484,
+      "module": "WGL",
+      "provider": "Khronos",
+      "reference": "https://raw.githubusercontent.com/KhronosGroup/OpenGL-Registry/6af574a14089ccfee87efe230ebcdd8742859813/xml/wgl.xml",
+      "repeated": 0,
+      "sha256": "a3e6155b83e21bdacfdeacefdd04e9ee36033f6b6a7df1b3841847323b240b18",
+      "skipped": {},
+      "unique": 484
+    }
+  ],
+  "schema": 1,
+  "scope": "named types, named structure members, commands and enum declarations including extensions"
+}

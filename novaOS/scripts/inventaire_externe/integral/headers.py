@@ -16,7 +16,7 @@ def text(parts):
     return "".join(p["spelling"] for p in parts or [])
 
 
-def process(group,headers,modules,tmp,command,include_root,scope,per_header=False):
+def process(group,headers,modules,tmp,command,include_root,scope,per_header=False,retry_flags=None):
     covered=set()
     failed={}
     counts=defaultdict(Counter)
@@ -26,6 +26,8 @@ def process(group,headers,modules,tmp,command,include_root,scope,per_header=Fals
         with tempfile.TemporaryDirectory(dir=tmp) as out:
             target=Path(out)/"symbols.json"
             p=subprocess.run(command+["-o",str(target)]+[str(h) for h in batch],capture_output=True)
+            if p.returncode and retry_flags:
+                p=subprocess.run(command+retry_flags+["-o",str(target)]+[str(h) for h in batch],capture_output=True)
             if p.returncode:
                 if len(batch)>1:
                     mid=len(batch)//2
@@ -66,6 +68,13 @@ def process(group,headers,modules,tmp,command,include_root,scope,per_header=Fals
                 facts=dict(usr=usr,header=header,access=s.get("accessLevel"),
                            parameters=[text(i.get("declarationFragments")) for i in fn.get("parameters",[])],
                            returns=text(fn.get("returns")))
+                availability=[]
+                for event in s.get("availability",[]):
+                    item={k:v for k,v in event.items() if k in ("domain","introduced","deprecated","obsoleted","isUnconditionallyDeprecated","isUnconditionallyUnavailable","renamed")}
+                    if item:
+                        availability.append(item)
+                if availability:
+                    facts["availability"]=availability
                 try:
                     module.add(ident,".".join(path),kind,decl,**facts)
                 except ValueError as exc:
@@ -112,7 +121,7 @@ def qt(work,lib):
     status={}
     sdk=subprocess.check_output(["xcrun","--show-sdk-path"],text=True).strip()
     arch=subprocess.check_output(["uname","-m"],text=True).strip()
-    cmd=["xcrun","clang","-extract-api","-x","c++-header","-std=c++20","-F",str(lib),"-isysroot",sdk]
+    cmd=["xcrun","clang","-extract-api","-x","c++-header","-std=c++20","-F",str(lib),"-I",str(lib.parent/"include"),"-isysroot",sdk]
     for fw in sorted(lib.glob("Qt*.framework")):
         if shutil.disk_usage(work).free < 31*1024**3:
             raise RuntimeError("disk reserve")

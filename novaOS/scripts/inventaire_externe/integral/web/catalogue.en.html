@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>API catalogue · NovaOS</title><link rel="stylesheet" href="style.css">
+<script defer src="integral/meta.js"></script><script defer src="catalogue.js"></script></head>
+<body><header><strong>NovaOS / API</strong><nav><a id="language" href="catalogue.fr.html">Français</a></nav></header>
+<main><noscript>JavaScript is required to open catalogue shards.</noscript><section id="browse"><h1>API catalogue</h1><p id="total"></p><p>Search works offline. Editions identify the sources observed.</p>
+<form id="searchForm"><label>Name or identifier<input type="search" id="q" autocomplete="off"></label><div class="filters">
+<label>Provider or system<select id="provider"></select></label>
+<label>Module<select id="module"></select></label>
+<label>Observed edition<select id="edition"></select></label>
+<label>Architecture or profile<select id="arch"></select></label>
+<label>Domain<select id="domain"></select></label>
+<label>All letters<select id="letter"></select></label>
+</div><button>Search</button></form>
+<h2 id="count" aria-live="polite"></h2><ol id="results"></ol><nav class="pager"><button id="prev">Previous</button><span id="pos"></span><button id="next">Next</button></nav></section>
+<section id="detail" hidden><a id="back" href="#">Back to results</a><h1 id="name"></h1><p id="ident" class="identifier"></p><label>Observation<select id="observation"></select></label><dl id="facts"></dl></section><p role="alert" id="error"></p></main>
+<footer><a href="index.en.html#reference">Detailed reference and native manuals</a><a href="sources.en.html">Sources and licences</a><a href="couverture.en.html">Coverage by source</a><a href="manuel.en.md">Native Markdown manual</a></footer></body></html>

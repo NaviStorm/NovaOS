@@ -1,5 +1,11 @@
 "use strict";
 (() => {
+  const destination = document.documentElement.lang === "fr" ? "catalogue.fr.html" : "catalogue.en.html";
+  const requested = new URLSearchParams(location.hash.slice(1)).get("id");
+  if (!location.hash || requested && /^(?:apple\.usr|clang|gir|khr|ms\.cli|linux\.(?:uapi|syscall)|glibc\.abi|posix\.page|qt\.(?:moc|qml))\.[0-9a-f]{32}$/.test(requested)) {
+    location.replace(destination + location.hash);
+    return;
+  }
   const {profiles, entries} = window.NOVA_INDEX;
   const {labels, groups, lang} = window.NOVA_UI;
   const localized = value => Array.isArray(value) ? value[lang === "fr" ? 0 : 1] : value;

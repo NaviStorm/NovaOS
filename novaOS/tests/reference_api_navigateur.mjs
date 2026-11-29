@@ -68,7 +68,7 @@ try {
   await run("Network.enable");
   await run("Network.emulateNetworkConditions",{offline:true,latency:0,downloadThroughput:0,uploadThroughput:0});
   await run("Runtime.enable");
-  await run("Page.navigate",{url:base});
+  await run("Page.navigate",{url:base+"#reference"});
   await expect("document.getElementById('results')?.children.length === 48");
   const initial = await evaluate("NOVA_INDEX.entries.length");
   assert.ok(initial > 0);
@@ -104,13 +104,35 @@ try {
   await expect("document.getElementById('fields')?.innerText.includes('introuvable')");
   await run("Page.navigate",{url:base+"#q=%3Cimg%20onerror%3Dalert%281%29%3E"});
   await expect("!document.getElementById('none')?.hidden && !document.querySelector('#results img')");
+  // The root is the combined catalogue. Historical ID URLs still use the detailed reader.
+  await run("Page.navigate",{url:base});
+  await expect("location.pathname.endsWith('/catalogue.fr.html') && document.querySelectorAll('#results li').length===48");
+  const combined=await evaluate("NOVA_CORPUS.total");
+  assert.ok(combined>initial);
+  const full=pathToFileURL(path.join(directory,"catalogue.fr.html")).href;
+  const lookup=new URLSearchParams({provider:"SQLite",q:"sqlite3_libversion_number"});
+  await run("Page.navigate",{url:full+"#"+lookup});
+  await expect("document.querySelector('#results a')?.textContent==='sqlite3_libversion_number'");
+  await evaluate("[...document.querySelectorAll('#results li')].find(li=>li.dataset.kind==='c.func').querySelector('a').click()");
+  await expect("document.getElementById('facts')?.innerText.includes('version numérique')");
+  const stable=await evaluate("new URLSearchParams(location.hash.slice(1)).get('id')");
+  await evaluate("document.getElementById('language').click()");
+  await expect("document.documentElement.lang==='en' && document.getElementById('facts')?.innerText.includes('numeric version')");
+  await run("Page.navigate",{url:base+"#"+new URLSearchParams({id:stable})});
+  await expect("location.pathname.endsWith('catalogue.fr.html') && document.getElementById('facts')?.innerText.includes('sqlite3_libversion_number')");
+  await run("Page.navigate",{url:full+"#"+new URLSearchParams({provider:"Khronos",module:"Vulkan",edition:"1.4.363",q:"vkCreateInstance"})});
+  await expect("document.querySelector('#results a')?.textContent==='vkCreateInstance'");
+  await evaluate("document.querySelector('#results a').click()");
+  await expect("document.querySelector('#observation')?.selectedOptions[0]?.textContent.includes('1.4.363') && document.getElementById('facts')?.innerText.includes('VK_ERROR_OUT_OF_HOST_MEMORY')");
+  await run("Page.navigate",{url:full+"#"+new URLSearchParams({provider:"SQLite",q:"<img onerror=test>"})});
+  await expect("document.querySelector('#count')?.textContent==='0 identifiants' && !document.querySelector('#results img')");
   assert.deepEqual([...remote],[]);
   assert.deepEqual(failures,[]);
-  console.log(JSON.stringify({browser:(await command("Browser.getVersion")).product,entries:initial,
+  console.log(JSON.stringify({browser:(await command("Browser.getVersion")).product,historical:initial,combined,
     network:"offline",httpRequests:remote.size,javascriptErrors:failures.length,
     tested:["pagination","alphabet","search","system/component/module/domain/edition on one observation",
             "FR/EN deep link","return to filtered results","example","withdrawal/replacement",
-            "historical edition","unknown ID","literal markup"]}));
+            "historical edition","unknown ID","literal markup","combined root","SQLite FR/EN","stable combined ID","Vulkan edition and errors","filtered offline search"]}));
 } finally {
   if (browser.exitCode === null && !browser.signalCode) browser.kill("SIGTERM");
   await done;

@@ -1,0 +1,337 @@
+{
+  "additional_observations": 4715309,
+  "baseline": "8692d831c578fd2678ff945166eecee065e5027a",
+  "collections": [
+    {
+      "accepted_headers": 0,
+      "excluded_units": 0,
+      "observations": 341810,
+      "profiles": 217,
+      "rejected_headers": 0,
+      "retained_variants_or_repetitions": 7090,
+      "source": "apple-arm64-14.5",
+      "unavailable_or_excluded_modules": 39
+    },
+    {
+      "accepted_headers": 0,
+      "excluded_units": 0,
+      "observations": 376362,
+      "profiles": 226,
+      "rejected_headers": 0,
+      "retained_variants_or_repetitions": 7743,
+      "source": "apple-arm64-15.2",
+      "unavailable_or_excluded_modules": 43
+    },
+    {
+      "accepted_headers": 0,
+      "excluded_units": 0,
+      "observations": 428351,
+      "profiles": 246,
+      "rejected_headers": 0,
+      "retained_variants_or_repetitions": 8669,
+      "source": "apple-arm64-26.5",
+      "unavailable_or_excluded_modules": 53
+    },
+    {
+      "accepted_headers": 0,
+      "excluded_units": 0,
+      "observations": 463633,
+      "profiles": 263,
+      "rejected_headers": 0,
+      "retained_variants_or_repetitions": 8719,
+      "source": "apple-arm64",
+      "unavailable_or_excluded_modules": 70
+    },
+    {
+      "accepted_headers": 5370,
+      "excluded_units": 2,
+      "observations": 196820,
+      "profiles": 234,
+      "rejected_headers": 36,
+      "retained_variants_or_repetitions": 0,
+      "source": "apple-c-arm64",
+      "unavailable_or_excluded_modules": 0
+    },
+    {
+      "accepted_headers": 5370,
+      "excluded_units": 3,
+      "observations": 195421,
+      "profiles": 234,
+      "rejected_headers": 36,
+      "retained_variants_or_repetitions": 0,
+      "source": "apple-c-x86_64",
+      "unavailable_or_excluded_modules": 0
+    },
+    {
+      "accepted_headers": 0,
+      "excluded_units": 0,
+      "observations": 342204,
+      "profiles": 217,
+      "rejected_headers": 0,
+      "retained_variants_or_repetitions": 7087,
+      "source": "apple-x86_64-14.5",
+      "unavailable_or_excluded_modules": 39
+    },
+    {
+      "accepted_headers": 0,
+      "excluded_units": 0,
+      "observations": 374874,
+      "profiles": 226,
+      "rejected_headers": 0,
+      "retained_variants_or_repetitions": 7740,
+      "source": "apple-x86_64-15.2",
+      "unavailable_or_excluded_modules": 43
+    },
+    {
+      "accepted_headers": 0,
+      "excluded_units": 0,
+      "observations": 426869,
+      "profiles": 246,
+      "rejected_headers": 0,
+      "retained_variants_or_repetitions": 8666,
+      "source": "apple-x86_64-26.5",
+      "unavailable_or_excluded_modules": 53
+    },
+    {
+      "accepted_headers": 0,
+      "excluded_units": 0,
+      "observations": 460027,
+      "profiles": 263,
+      "rejected_headers": 0,
+      "retained_variants_or_repetitions": 8716,
+      "source": "apple-x86_64",
+      "unavailable_or_excluded_modules": 70
+    },
+    {
+      "accepted_headers": 481,
+      "excluded_units": 44,
+      "observations": 23294,
+      "profiles": 36,
+      "rejected_headers": 8,
+      "retained_variants_or_repetitions": 0,
+      "source": "debian-glibc",
+      "unavailable_or_excluded_modules": 0
+    },
+    {
+      "accepted_headers": 1931,
+      "excluded_units": 0,
+      "observations": 161434,
+      "profiles": 22,
+      "rejected_headers": 25,
+      "retained_variants_or_repetitions": 0,
+      "source": "debian-linux",
+      "unavailable_or_excluded_modules": 0
+    },
+    {
+      "accepted_headers": 0,
+      "excluded_units": 0,
+      "observations": 37186,
+      "profiles": 34,
+      "rejected_headers": 0,
+      "retained_variants_or_repetitions": 0,
+      "source": "gir",
+      "unavailable_or_excluded_modules": 0
+    },
+    {
+      "accepted_headers": 0,
+      "excluded_units": 88,
+      "observations": 133151,
+      "profiles": 433,
+      "rejected_headers": 0,
+      "retained_variants_or_repetitions": 10665,
+      "source": "glibc",
+      "unavailable_or_excluded_modules": 0
+    },
+    {
+      "accepted_headers": 0,
+      "excluded_units": 0,
+      "observations": 26562,
+      "profiles": 10,
+      "rejected_headers": 0,
+      "retained_variants_or_repetitions": 0,
+      "source": "gtk4",
+      "unavailable_or_excluded_modules": 0
+    },
+    {
+      "accepted_headers": 0,
+      "excluded_units": 0,
+      "observations": 45164,
+      "profiles": 7,
+      "rejected_headers": 0,
+      "retained_variants_or_repetitions": 0,
+      "source": "khronos",
+      "unavailable_or_excluded_modules": 0
+    },
+    {
+      "accepted_headers": 0,
+      "excluded_units": 0,
+      "observations": 56598,
+      "profiles": 82,
+      "rejected_headers": 0,
+      "retained_variants_or_repetitions": 0,
+      "source": "linux",
+      "unavailable_or_excluded_modules": 0
+    },
+    {
+      "accepted_headers": 366,
+      "excluded_units": 4,
+      "observations": 20433,
+      "profiles": 320,
+      "rejected_headers": 0,
+      "retained_variants_or_repetitions": 0,
+      "source": "musl",
+      "unavailable_or_excluded_modules": 0
+    },
+    {
+      "accepted_headers": 0,
+      "excluded_units": 0,
+      "observations": 3678,
+      "profiles": 9,
+      "rejected_headers": 0,
+      "retained_variants_or_repetitions": 0,
+      "source": "posix",
+      "unavailable_or_excluded_modules": 0
+    },
+    {
+      "accepted_headers": 0,
+      "excluded_units": 15361,
+      "observations": 9317,
+      "profiles": 157,
+      "rejected_headers": 0,
+      "retained_variants_or_repetitions": 0,
+      "source": "qt-meta",
+      "unavailable_or_excluded_modules": 25
+    },
+    {
+      "accepted_headers": 0,
+      "excluded_units": 3,
+      "observations": 18365,
+      "profiles": 104,
+      "rejected_headers": 0,
+      "retained_variants_or_repetitions": 21,
+      "source": "qt-qml",
+      "unavailable_or_excluded_modules": 15
+    },
+    {
+      "accepted_headers": 1690,
+      "excluded_units": 13357,
+      "observations": 80494,
+      "profiles": 162,
+      "rejected_headers": 0,
+      "retained_variants_or_repetitions": 0,
+      "source": "qt",
+      "unavailable_or_excluded_modules": 0
+    },
+    {
+      "accepted_headers": 308,
+      "excluded_units": 0,
+      "observations": 57705,
+      "profiles": 6,
+      "rejected_headers": 8,
+      "retained_variants_or_repetitions": 0,
+      "source": "server-libraries",
+      "unavailable_or_excluded_modules": 0
+    },
+    {
+      "accepted_headers": 0,
+      "excluded_units": 0,
+      "observations": 435557,
+      "profiles": 674,
+      "rejected_headers": 0,
+      "retained_variants_or_repetitions": 1988,
+      "source": "windows",
+      "unavailable_or_excluded_modules": 0
+    }
+  ],
+  "final_ids": 1521083,
+  "groups": [
+    {
+      "additional": 703354,
+      "after": 703720,
+      "before": 366,
+      "group": "Apple",
+      "observations": 3606371
+    },
+    {
+      "additional": 435557,
+      "after": 439240,
+      "before": 3683,
+      "group": "Microsoft",
+      "observations": 435557
+    },
+    {
+      "additional": 134532,
+      "after": 134668,
+      "before": 136,
+      "group": "Linux",
+      "observations": 218032
+    },
+    {
+      "additional": 17295,
+      "after": 18206,
+      "before": 911,
+      "group": "GNU glibc",
+      "observations": 156445
+    },
+    {
+      "additional": 10218,
+      "after": 10218,
+      "before": 0,
+      "group": "musl",
+      "observations": 20433
+    },
+    {
+      "additional": 1442,
+      "after": 2673,
+      "before": 1231,
+      "group": "POSIX",
+      "observations": 3678
+    },
+    {
+      "additional": 30264,
+      "after": 32029,
+      "before": 1765,
+      "group": "Khronos",
+      "observations": 45164
+    },
+    {
+      "additional": 108176,
+      "after": 108421,
+      "before": 245,
+      "group": "Qt",
+      "observations": 108176
+    },
+    {
+      "additional": 42135,
+      "after": 42135,
+      "before": 0,
+      "group": "GTK / GIR",
+      "observations": 63748
+    },
+    {
+      "additional": 28853,
+      "after": 28853,
+      "before": 0,
+      "group": "SQLite / libuv / OpenSSL",
+      "observations": 57705
+    },
+    {
+      "additional": 0,
+      "after": 479,
+      "before": 479,
+      "group": "NovaOS",
+      "observations": 0
+    },
+    {
+      "additional": 0,
+      "after": 441,
+      "before": 441,
+      "group": "Node.js / ONNX",
+      "observations": 0
+    }
+  ],
+  "historical_observations": 22379,
+  "initial_ids": 9257,
+  "site_bytes": 254793657,
+  "total_observations": 4737688
+}

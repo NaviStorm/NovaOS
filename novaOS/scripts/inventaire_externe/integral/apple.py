@@ -51,7 +51,7 @@ def record(module, s):
         module.add(ident,name,kind,decl,**common)
 
 
-def run(arch, work, sdk_override=None):
+def run(arch, work, sdk_override=None, check_module=None):
     sdk = sdk_override or Path(subprocess.check_output(["xcrun","--sdk","macosx","--show-sdk-path"], text=True).strip())
     settings = sdk / "SDKSettings.json"
     edition = json.loads(settings.read_text())["Version"]
@@ -59,6 +59,10 @@ def run(arch, work, sdk_override=None):
     frameworks = {p.stem: p for p in sorted(root.glob("*.framework"))}
     # Darwin is a public SDK module outside the frameworks directory.
     modules = sorted(set(frameworks) | {"Darwin"})
+    if check_module:
+        if check_module not in modules:
+            raise ValueError("unknown module")
+        modules=[check_module]
     failures, completed = {}, []
     work.mkdir(parents=True, exist_ok=True)
     for name in modules:
@@ -113,7 +117,15 @@ def run(arch, work, sdk_override=None):
                 completed.append(saved["result"])
         phase.write_text(json.dumps(saved))
         print(arch, name, saved.get("result",{}).get("unique",saved.get("failure")), flush=True)
-    manifest("apple-"+arch+("-"+edition if sdk_override else ""), completed, edition=edition, discovered=modules, failures=failures,
+    snapshot="apple-"+arch+("-"+edition if sdk_override else "")
+    if check_module:
+        from corpus import OUT
+        expected=[r for r in json.loads((OUT/(snapshot+".json")).read_text())["modules"] if r["module"]==check_module]
+        if not expected or expected!=completed:
+            raise ValueError("independent extraction differs: "+check_module)
+        print("Verified",check_module,completed[0]["sha256"])
+        return
+    manifest(snapshot, completed, edition=edition, discovered=modules, failures=failures,
              tool=subprocess.check_output(["xcrun","swift","--version"],text=True).splitlines()[0],
              sdk_settings_sha256=file_hash(settings), scope="public Swift projections; top-level SDK frameworks and Darwin")
 
@@ -123,5 +135,6 @@ if __name__ == "__main__":
     p.add_argument("arch",choices=["arm64","x86_64"])
     p.add_argument("work",type=Path)
     p.add_argument("--sdk",type=Path)
+    p.add_argument("--check-module")
     args = p.parse_args()
-    run(args.arch,args.work,args.sdk)
+    run(args.arch,args.work,args.sdk,args.check_module)

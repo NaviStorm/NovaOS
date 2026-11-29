@@ -1,5 +1,7 @@
 # External API catalogue and source portability
 
+[Expanded catalogue and observed coverage](inventaire-integral.en.md) · [Measured before and after coverage](bilan-integral.en.md) · [Qualification evidence](integral/qualification.json)
+
 [Offline API reference](../reference/index.en.html) · [Native Markdown manual](../reference/manuel.en.md) · [Coverage and regeneration](../reference-locale.md)
 
 The target is every documented public API of Linux, POSIX, macOS and Windows, together with the main frameworks and standards their applications use. Developers can use the catalogue to plan a source port and native maintainers can use it to assess missing contracts. The initial sample covers **26 symbols**, including methods, an operator, a type and a constant. Eight reference editions and seventeen open-ended domains establish the starting scope. Completeness requires evidence for each edition, profile and module. [Français](README.md) · [Symbol matrix](entrees.csv) · [Domains and prospective providers](domaines.csv)

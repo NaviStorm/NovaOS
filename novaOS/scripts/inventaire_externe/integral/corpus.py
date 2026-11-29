@@ -81,7 +81,24 @@ class Module:
 def manifest(name, modules, **metadata):
     data = dict(schema=1, fields=FIELDS, **metadata, modules=sorted(modules, key=lambda m:
                 (m["module"], m["architecture"], m["edition"], m["evidence"])))
-    write(OUT / (name + ".json"), json.dumps(data, ensure_ascii=False, indent=2, sort_keys=True).encode() + b"\n")
+    path = OUT / (name + ".json")
+    if path.exists():
+        previous = path.read_bytes()
+        def editions(snapshot):
+            return {(m["provider"], m["edition"], m["architecture"]) for m in snapshot["modules"]}
+        before = editions(json.loads(previous))
+        after = editions(data)
+        if after - before:
+            for archived in OUT.glob(name + "-history-*.json"):
+                if editions(json.loads(archived.read_bytes())) & (after - before):
+                    raise ValueError("edition already archived; examine its existing manifest")
+        if before - after:
+            if not after or before & after:
+                raise ValueError("partial replacement of previous editions; retain them or use a new manifest name")
+            # A successive release can replace the current pointer while the old edition remains searchable.
+            archive = OUT / (name + "-history-" + digest(previous) + ".json")
+            write(archive, previous)
+    write(path, json.dumps(data, ensure_ascii=False, indent=2, sort_keys=True).encode() + b"\n")
 
 
 def locked(path):
