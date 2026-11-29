@@ -13,6 +13,8 @@ Appliquer le [contrat permanent d’extensibilité](docs/principes-extensibilite
 
 - Pour un long MOUNT, distinguer une réponse de progression de l’octroi de la session. Le délai sans progression demeure borné. Une copie par plage écrit uniquement dans la candidate privée de la délégation active. [Contrats et bancs E/S](docs/es-v0.16.5.md)
 
+Pour toute future intégration des transactions natives, faire contrôler les chemins de délégation et les handles existants par la même autorité de volume. Distinguer livraison IPC, décision NovaFS durable et retrait matériel confirmé. Vérifier les trois SDK et les clients historiques avant d’exposer une opération. L’audit est soumis à la MOE pour décision. [Contrat proposé](../novaFS/docs/transactions-natives/api.fr.md) · [Recette](../novaFS/docs/transactions-natives/qualification.md)
+
 ## Démarrage et protection du disque
 
 - L’ISO AArch64 de développement utilise GICv2. Le profil d’installation qualifié utilise UTM 5.0.8, QEMU 10.0.12, un firmware EDK II privé expérimental, TPM CRB, GICv3 sans ITS et le disque VirtIO en INTx. Conserver le refus DMA par défaut dès UEFI. [Machines de développement](README.md#machines-virtuelles) · [Profil UTM qualifié](docs/installer-v0.15.0.md#dma-interruptions-et-régressions)

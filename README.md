@@ -12,7 +12,7 @@ L’archive UTM AArch64 **v0.17.0** installe un volume NovaFS P9 sur disque Virt
 
 Le stockage classique et le polling sont actifs par défaut. L’activation des E/S groupées dépend des correctifs expérimentaux de qualification. Les dix profils ont été reconstruits sur les sources v0.18.0. [État de la qualification](novaOS/docs/fusion-materiel-v0.18.0.md) [Journal des versions](CHANGELOG.md) · [Qualification SMP et profil de distribution à un vCPU](novaOS/docs/fusion-smp-v0.17.0.md) · [Mesures du stockage groupé](novaOS/docs/reservations-dma-v0.17.0.md#performance-de-la-sauvegarde-groupée)
 
-La MOA a fixé **NovaOS v0.30.0 comme première version stable serveur généraliste en mode texte**. [Périmètre approuvé et jalons proposés](novaOS/docs/reconciliation-v0300/proposition.md)
+La MOA a fixé **NovaOS v0.30.0 comme première pré-stable autonome**, avec le profil serveur généraliste en mode texte. [Décision du 28 novembre 2026](https://github.com/NaviStorm/NovaOS/blob/cc4f80099881c580d7c8d3632b55a0ee641fa7be/novaOS/docs/reconciliation-v0300/jalon-prestable.md) [Périmètre approuvé et jalons proposés](novaOS/docs/reconciliation-v0300/proposition.md)
 
 ## Philosophie et architecture
 
@@ -108,11 +108,13 @@ Les images de développement se construisent aujourd’hui depuis le workspace N
 
 ## Feuille de route
 
+Pour la pré-stable v0.30.0, l’audit NovaFS distingue la publication CoW P9 déjà livrée et les transactions multifichiers à qualifier. Le plan soumet à la MOE les réservations obligatoires, la prévention des interblocages, la récupération, puis les deux écarts de la sauvegarde durable et de la saturation. [Audit P9](novaFS/docs/transactions-natives/README.md) · [Jalons et critères](novaFS/docs/transactions-natives/qualification.md)
+
 La feuille de route privilégie les standards matériels modernes. Elle prévoit la conservation d’un mécanisme ancien uniquement si un matériel moderne admissible en a encore besoin. La prise en charge des périphériques obsolètes reste facultative. [Critères de plateforme](novaOS/docs/reconciliation-v0300/contrat-plateforme.md)
 
 Chaque jalon audite les bornes du composant concerné, les petits profils et son comportement au dépassement. La revue couvre également la RAM et les largeurs d’adresse futures, les bus, périphériques, volumes, fichiers, connexions et capacités NovaFS. [Programme d’audit progressif](novaOS/docs/principes-extensibilite.md#programme-daudit-progressif)
 
-**Décision MOA du 28 novembre 2026.** Avant la première stable v0.30.0, NovaOS devra qualifier au moins 1 024 CPU logiques et exploiter les classes de cœurs x86_64 et AArch64 sur une image générique par architecture. Les politiques performance, équilibre et économie devront respecter l’affinité et les capacités de chaque tâche. Les seuils de 128 et 256 CPU deviennent des jalons intermédiaires. Les extensions à 2 048, 4 096 et 8 192 CPU ou davantage sont prévues. [Architecture CPU et preuves requises](novaOS/docs/reconciliation-v0300/cpu-prestable.md)
+**Décision MOA du 28 novembre 2026.** Avant la pré-stable v0.30.0, NovaOS devra qualifier au moins 1 024 CPU logiques et exploiter les classes de cœurs x86_64 et AArch64 sur une image générique par architecture. Les politiques performance, équilibre et économie devront respecter l’affinité et les capacités de chaque tâche. Les seuils de 128 et 256 CPU deviennent des jalons intermédiaires. Les extensions à 2 048, 4 096 et 8 192 CPU ou davantage sont prévues. [Architecture CPU et preuves requises](novaOS/docs/reconciliation-v0300/cpu-prestable.md)
 
 NovaOS vise une image générique par architecture et une autorité de signature indépendante. Le propriétaire choisit le mode Secure Boot. Les contrôles des paquets restent obligatoires dans les deux modes. Le diagnostic STANDARD peut inventorier un PC avec une protection DMA antérieure indéterminée. Le profil RENFORCÉ exige la preuve de cette protection dès avant chargement. A8 est clôturé pour l’essai MSI du 28 novembre 2026. L’attribution VT-d y est restée ambiguë. L’isolation DMA et l’absence d’E/S internes sur cette machine ne sont pas démontrées. [Relevé physique 5Y](novaOS/docs/diagnostic-uefi-5y.md) · [Décision 5H](novaOS/docs/reconciliation-v0300/decisions.md#decision-5h) · [Profils et qualification 5W](novaOS/docs/diagnostic-uefi-5w.md)
 
