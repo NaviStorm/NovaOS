@@ -21,9 +21,37 @@ fn main() {
     println!("cargo::rerun-if-changed=../abi");
     let target = env::var("TARGET").unwrap();
     let out = PathBuf::from(env::var_os("OUT_DIR").unwrap());
+    if env::var_os("CARGO_FEATURE_NOVAFS_TRANSACTIONS_T3_PROBE").is_some() {
+        println!("cargo::rerun-if-changed=../tests/novafs_t3");
+        println!("cargo::rerun-if-changed=../libs/nova-system");
+        assert!(
+            Command::new("python3")
+                .args(["-B", "../tests/novafs_t3/build_peer.py", &target])
+                .arg(&out)
+                .status()
+                .unwrap()
+                .success(),
+            "T3 read-only SDK witness"
+        );
+    }
+    // Le banc Q35 double assemble les modules historiques dans une copie isolée.
+    println!("cargo::rustc-check-cfg=cfg(feature, values(\"net-q35-duo\"))");
+    println!("cargo::rerun-if-env-changed=NOVAOS_NET_SERIE");
+    println!("cargo::rustc-check-cfg=cfg(net_p9_coexistence)");
+    println!("cargo::rerun-if-env-changed=NOVAOS_ETH3_CASE");
+    println!("cargo::rerun-if-env-changed=NOVAOS_ETH3B_DETAIL");
+    println!("cargo::rerun-if-changed=../tests/ethernet_v1");
+    let port = env::var_os("CARGO_FEATURE_ETHERNET_V1_PORT").is_some();
+    let net = env::var_os("CARGO_FEATURE_NET_ETHERNET_LAB").is_some();
     let nvme_lab = target == "x86_64-unknown-none" && env::var_os("CARGO_FEATURE_NVME_LAB").is_some();
+    if env::var_os("CARGO_FEATURE_INPUT_6D_LAB").is_some() {
+        println!("cargo::rerun-if-changed=../user/input");
+        println!("cargo::rerun-if-changed=../abi/input.rs");
+    }
     for name in [
         "demo",
+        "input/driver",
+        "input/session",
         "pipe_compute",
         "instance_manager",
         "instance_sample",
@@ -45,15 +73,26 @@ fn main() {
         "nvme_block",
         "fp_probe",
         "ipc",
+        "ethernet_2b",
+        "net_preparation",
+        "ethernet_port",
+        "ethernet_client",
         "storage/service",
         "storage/client",
         "storage/failure",
         "storage/relay",
         "storage/disk",
+        "storage/stream_disk",
         "storage/requester",
         "storage/control",
         "storage/fileclient",
     ] {
+        if name == "net_preparation" && !net && env::var_os("CARGO_FEATURE_NET_ARM_LAB").is_none() { continue; }
+        if matches!(name, "ethernet_port" | "ethernet_client") && !port { continue; }
+        let input = name.starts_with("input/");
+        if input && env::var_os("CARGO_FEATURE_INPUT_6D_LAB").is_none() {
+            continue;
+        }
         let nvme_rw = matches!(name, "nvme_rw_driver" | "nvme_rw_block");
         let output = out.join(format!("{}.bin", name.replace('/', "-")));
         if name == "edu_dma" && (env::var_os("CARGO_FEATURE_VTD_LAB").is_none() || target != "x86_64-unknown-none") {
@@ -65,7 +104,11 @@ fn main() {
         if name.starts_with("nvme_") && !nvme_lab {
             continue;
         }
-        let file_client = matches!(name, "pipe_compute" | "storage/fileclient" | "tmp_sample" | "service_manager" | "system_service" | "journal_service" | "service_control_test" | "cache_client_test" | "storage/managed");
+        if name == "ethernet_2b" {
+            if env::var_os("CARGO_FEATURE_ETHERNET_2B_LAB").is_none() { continue; }
+            println!("cargo::rerun-if-changed=../tests/ethernet_v1/phase2b");
+        }
+        let file_client = name == "storage/stream_disk" || input || (port && matches!(name,"ethernet_port" | "ethernet_client" | "net_preparation")) || name == "ethernet_2b" || matches!(name, "pipe_compute" | "storage/fileclient" | "tmp_sample" | "service_manager" | "system_service" | "journal_service" | "service_control_test" | "cache_client_test" | "storage/managed");
         let linker = format!(
             "link-arg=-T{}",
             user.join(if file_client {
@@ -84,12 +127,26 @@ fn main() {
         } else {
             linker
         };
+        if name == "storage/relay" {
+            for (feature, flag) in [("NOVAFS_T4_RELAY_F1", "t4_relay_f1"), ("NOVAFS_T4_RELAY_F2", "t4_relay_f2")] {
+                if env::var_os(format!("CARGO_FEATURE_{feature}")).is_some() {
+                    println!("cargo::rerun-if-changed=../tests/novafs_t4/relay.rs");
+                    rust.args(["--cfg", flag]);
+                }
+            }
+        }
         if nvme_lab && (nvme_rw || name == "storage/fileclient") {
             rust.arg("--cfg").arg("nvme_rw");
         }
+        if port && matches!(name,"ethernet_client"|"net_preparation")
+            && matches!(env::var("NOVAOS_ETH3_CASE").as_deref(),Ok("segment-interrompu"|"recu-collecte"|"rattrapage")) {
+            rust.arg("--cfg").arg("ethernet_3b_incidents");
+        }
+        if port && name=="net_preparation" { rust.args(["--cfg","ethernet_v1_port"]); }
+        if name == "net_preparation" && net { rust.args(["--cfg","net_ethernet_lab"]); }
         let compact = name.starts_with("nvme_") || matches!(
             name,
-            "instance_manager" | "instance_sample" | "devices" | "edu" | "edu_dma" | "storage/relay" | "storage/disk" | "storage/requester" | "storage/control"
+            "instance_manager" | "instance_sample" | "devices" | "net_preparation" | "edu" | "edu_dma" | "storage/relay" | "storage/disk" | "storage/stream_disk" | "storage/requester" | "storage/control"
         );
         if name == "devices" && env::var_os("CARGO_FEATURE_MATERIEL_LAB").is_some() {
             rust.arg("--cfg").arg("materiel_lab");
@@ -97,6 +154,7 @@ fn main() {
         if name == "journal_service" && env::var_os("CARGO_FEATURE_JOURNAL_PANNES_LAB").is_some() {
             rust.args(["--cfg", "journal_pannes"]);
         }
+        if name == "ethernet_2b" { rust.arg("--cfg").arg("ethernet_2b_actor"); }
         if name == "ipc" && env::var_os("CARGO_FEATURE_IPC_SMP_LAB").is_some() {
             rust.args(["--cfg", "ipc_smp_lab"]);
         }
@@ -107,6 +165,9 @@ fn main() {
         // La machine invitée ne charge que PT_LOAD. Les sections DWARF et les
         // tables de symboles n'ont pas besoin de rester résidentes au démarrage.
         if matches!(name, "service_manager" | "system_service" | "journal_service" | "service_control_test" | "cache_client_test" | "storage/managed") {
+            rust.args(["-C", "strip=symbols"]);
+        }
+        if input {
             rust.args(["-C", "strip=symbols"]);
         }
         if compact {
@@ -125,8 +186,15 @@ fn main() {
             rust.args(["-C", "link-arg=--oformat=binary"]);
         }
         let source = match name {
+            "ethernet_2b" => "ipc",
+            "ethernet_port" => "ethernet/service",
+            "ethernet_client" => "ethernet/client",
             "pipe_compute" => "demo",
             "nvme_rw_driver" => "nvme_driver",
+            "storage/stream_disk" => {
+                rust.args(["--cfg", "storage_stream"]);
+                "storage/disk"
+            }
             "storage/managed" => {
                 rust.args(["--cfg", "service_managed"]);
                 "storage/service"
@@ -178,6 +246,40 @@ fn main() {
         &format!("-Clink-arg=-T{}", linker.display()),
     ]
     .join("\x1f");
+    let arm = env::var_os("CARGO_FEATURE_GESTIONNAIRE_4D").is_some();
+    let q35 = env::var_os("CARGO_FEATURE_GESTIONNAIRE_4F").is_some();
+    println!("cargo::rustc-check-cfg=cfg(gestionnaire_dynamique)");
+    println!("cargo::rustc-check-cfg=cfg(gestionnaire_reprise)");
+    if arm || q35 {
+        assert!(!arm || !q35, "Un seul profil de gestionnaire");
+        let isa = if q35 { "x86_64" } else { "aarch64" };
+        assert_eq!(target, if q35 { "x86_64-unknown-none" } else { "aarch64-unknown-none-softfloat" });
+        println!("cargo::rustc-cfg=gestionnaire_dynamique");
+        println!("cargo::rerun-if-env-changed=NOVAOS_4D_REFUS");
+        let manager = user.join("gestionnaire-4d");
+        println!("cargo::rerun-if-changed=../user/gestionnaire-4d/acteur.ld");
+        let control_linker = manager.join("acteur.ld").canonicalize().unwrap();
+        let flags = flags.replace(&format!("-T{}", linker.display()), &format!("-T{}", control_linker.display()));
+        println!("cargo::rerun-if-changed=../libs/catalogue-pilotes");
+        println!("cargo::rerun-if-changed=../libs/gestionnaire-pilotes");
+        assert!(Command::new("python3").args(["-B"]).arg(manager.join("preparer.py"))
+            .arg(out.join("net_preparation.bin")).arg(&out).arg(isa).status().unwrap().success());
+        let mut commande = Command::new(env::var_os("CARGO").unwrap());
+        commande.args(["build", "--release", "--offline", "--locked", "--target", &target]);
+        if q35 || env::var_os("CARGO_FEATURE_GESTIONNAIRE_4E1").is_some() {
+            println!("cargo::rustc-cfg=gestionnaire_reprise");
+            println!("cargo::rerun-if-env-changed=NOVAOS_4E1_CAS");
+            commande.args(["--features", "reprise-4e1"]);
+        }
+        let built = commande
+            .current_dir(manager).env("CARGO_TARGET_DIR", &work)
+            .env("CARGO_ENCODED_RUSTFLAGS", format!("{flags}\x1f--cfg\x1fnovaos_mesure_tas_4d\x1f--cfg\x1fcurve25519_dalek_backend=\"serial\""))
+            .env("CARGO_PROFILE_RELEASE_STRIP","symbols").env("NOVA_4D_OBJETS", &out).status().unwrap();
+        assert!(built.success(), "construction des acteurs 4D");
+        for name in ["gestionnaire", "pair"] {
+            std::fs::copy(work.join(&target).join("release").join(name), out.join(format!("{name}.elf"))).unwrap();
+        }
+    }
     let mut cargo_service = Command::new(env::var_os("CARGO").unwrap());
     cargo_service.args(["build", "--release", "--locked", "--target", &target]);
     if env::var_os("CARGO_FEATURE_INSTALLATION_GPT").is_some() {
@@ -188,6 +290,34 @@ fn main() {
             println!("cargo::rerun-if-changed=../user/novaauth/{path}");
         }
         cargo_service.args(["--features", "novaauth-lab"]);
+    }
+    if env::var_os("CARGO_FEATURE_NOVAFS_TRANSACTIONS_T3").is_some() {
+        println!("cargo::rerun-if-changed=../abi/file_tx.rs");
+        println!("cargo::rerun-if-changed=../user/novafs");
+        println!("cargo::rerun-if-changed=../tests/novafs_t5/cut_probe.rs");
+        println!("cargo::rerun-if-changed=../tests/novafs_t5/cost_probe.rs");
+        let fault_variants = [
+            ("CARGO_FEATURE_NOVAFS_T5_COST", "t5-cost"),
+            ("CARGO_FEATURE_NOVAFS_T5_CUT", "t5-cut"),
+            ("CARGO_FEATURE_NOVAFS_T4_EXIT_F1", "t4-exit-f1"),
+            ("CARGO_FEATURE_NOVAFS_T4_EXIT_F2", "t4-exit-f2"),
+            ("CARGO_FEATURE_NOVAFS_T4_FLIGHT", "t4-flight"),
+        ];
+        let mut enabled = fault_variants.iter().filter(|(name, _)| env::var_os(name).is_some());
+        let selected = enabled.next();
+        assert!(enabled.next().is_none(), "select one publication fault injection");
+        let feature = if let Some((_, selected)) = selected {
+            selected
+        } else if env::var_os("CARGO_FEATURE_NOVAFS_TRANSACTIONS_T3_DEATH").is_some() {
+            "transactions-t3-death"
+        } else if env::var_os("CARGO_FEATURE_NOVAFS_TRANSACTIONS_T3_PREPARE_DEATH").is_some() {
+            "transactions-t3-prepare-death"
+        } else if env::var_os("CARGO_FEATURE_NOVAFS_TRANSACTIONS_T3_PROBE").is_some() {
+            "transactions-t3-observation"
+        } else {
+            "transactions-t3"
+        };
+        cargo_service.args(["--features", feature]);
     }
     if nvme_lab {
         cargo_service.args(["--features", "nvme-lab"]);
@@ -223,8 +353,31 @@ fn main() {
             components.join(path).display()
         );
     }
-    let result = Command::new(env::var_os("CARGO").unwrap())
-        .args(["build", "--release", "--locked", "--target", &target])
+    let mut cli = Command::new(env::var_os("CARGO").unwrap());
+    if env::var_os("CARGO_FEATURE_NSH_NOVAFS_6F").is_some() {
+        cli.args(["build", "--features", "nsh-novafs-6f"]);
+        if env::var_os("CARGO_FEATURE_NOVAFS_TRANSACTIONS_T5_PROBE").is_some() {
+            println!("cargo::rerun-if-changed=../tests/novafs_t5/client.rs");
+            cli.args(["--features","transactions-t5-probe"]);
+        }
+        if env::var_os("CARGO_FEATURE_NOVAFS_T4_REPLAY").is_some() {
+            println!("cargo::rerun-if-changed=../tests/novafs_t4/client.rs");
+            cli.args(["--features", "transactions-t4-replay"]);
+        }
+        if env::var_os("CARGO_FEATURE_NOVAFS_TRANSACTIONS_T3_PROBE").is_some() {
+            let feature = if env::var_os("CARGO_FEATURE_NOVAFS_TRANSACTIONS_T3_DEATH").is_some() {
+                "transactions-t3-death"
+            } else {
+                "transactions-t3-probe"
+            };
+            cli.args(["--features", feature]);
+        }
+    } else if env::var_os("CARGO_FEATURE_NSH_HID_6E").is_some() {
+        cli.args(["build", "--features", "nsh-hid-6e"]);
+    } else {
+        cli.arg("build");
+    }
+    let result = cli.args(["--release", "--locked", "--target", &target])
         .current_dir(&components)
         .env("CARGO_TARGET_DIR", &work)
         .env("CARGO_ENCODED_RUSTFLAGS", &flags)

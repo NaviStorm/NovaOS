@@ -407,6 +407,18 @@ pub static PAGES: &[Page] = &[
         topics: &[],
     },
     Page {
+        name: "df",
+        provider: "intégrée à nsh",
+        description: Text("Show space on the mounted NovaFS volume.", "Afficher l’espace du volume NovaFS monté."),
+        syntax: Text::same("df"),
+        arguments: Text("Takes no path.", "Sans argument de chemin."),
+        examples: Text::same("df"),
+        rights: Text("Requires the mounted file session.", "Exige la session de fichiers montée."),
+        effects: Text("Reads capacity and available blocks after pending reservations.", "Lit la capacité et les blocs disponibles après réservations."),
+        limits: Text("Reports the current volume only. Block counts are snapshots.", "Le relevé concerne le volume courant à l’instant de la demande."),
+        topics: &[],
+    },
+    Page {
         name: "pwd",
         provider: "nova-cli",
         description: Text(

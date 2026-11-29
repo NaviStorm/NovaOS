@@ -14,6 +14,8 @@
 
 **Clé proposée pour la politique.** Enrôler l’autorité de politique et l’instance de stockage dans un domaine de confiance. Y associer FS/LV, vue ou branche explicitement établie et numéro d’objet. Pour un pool, inclure l’identité du pool et de la vue. Pour une image autonome copiée ou importée, il faut une admission explicite qui lui attribue une portée propre. Attacher à la décision la révision de politique, la génération et l’empreinte de l’état de données contrôlé. L’incarnation de montage et de session protège les handles en mémoire. Le registre d’autorité doit distinguer deux clones ou deux restaurations présentant les mêmes octets. Si cette distinction repose sur le seul contenu de l’image, l’admission simultanée comme origines indépendantes doit être refusée. [Identités de l’archive](../../../novaFS/docs/novafs-p5-export.md) · [Projet de contrats VFS](../../../novaFS/docs/vfs-architecture.md)
 
+Le dossier transactionnel propose le point commun de revalidation des droits, le gel de la lignée en cas de restauration contradictoire et une autorité de fraîcheur soumise à arbitrage. La proposition des SDK reste rattachée au domaine `storage.integrity`. [Reprise et compatibilité](../../../novaFS/docs/transactions-natives/durabilite.md) · [Contrat FR](../../../novaFS/docs/transactions-natives/api.fr.md) · [API contract EN](../../../novaFS/docs/transactions-natives/api.en.md)
+
 ## Choix de persistance
 
 | Voie à arbitrer | Contrat et limites |

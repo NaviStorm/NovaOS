@@ -77,3 +77,84 @@ impl Console {
         }
     }
 }
+
+/// Output for the sole focused client of the laboratory input route.
+#[cfg(feature = "input-6d-lab")]
+pub(crate) struct InputEcho {
+    console: Console,
+    column: usize,
+    #[cfg(feature = "nsh-hid-6e")]
+    caret: bool,
+}
+#[cfg(feature = "input-6d-lab")]
+impl InputEcho {
+    pub(crate) fn new(screen: Screen) -> Option<Self> {
+        let mut console = Console::new(screen, 0).ok()?;
+        console
+            .screen
+            .fill(0, console.y, console.screen.width, ROW, console.paper);
+        Some(Self { console, column: 0, #[cfg(feature = "nsh-hid-6e")] caret: false })
+    }
+
+    #[cfg(feature = "nsh-hid-6e")]
+    pub(crate) fn enable_caret(&mut self) { self.caret = true; self.draw_caret(true); }
+    #[cfg(feature = "nsh-hid-6e")]
+    fn draw_caret(&mut self, on: bool) {
+        if self.caret {
+            self.console.screen.fill((self.column + 1) * CELL, self.console.y + CELL, CELL - 2, 2,
+                if on { self.console.ink } else { self.console.paper });
+        }
+    }
+    #[cfg(feature = "nsh-hid-6e")]
+    pub(crate) fn columns(&self) -> usize { self.console.columns }
+    #[cfg(feature = "nsh-hid-6e")]
+    pub(crate) fn clear(&mut self) {
+        self.console.y = self.console.first_y;
+        self.column = 0;
+        self.console.screen.fill(0, self.console.y, self.console.screen.width,
+            self.console.screen.height - self.console.y, self.console.paper);
+    }
+    #[cfg(feature = "nsh-hid-6e")]
+    pub(crate) fn erase_tail(&mut self) {
+        let x = ((self.column + 1) * CELL).min(self.console.screen.width);
+        self.console.screen.fill(x, self.console.y, self.console.screen.width - x, ROW, self.console.paper);
+    }
+    #[cfg(feature = "nsh-hid-6e")]
+    pub(crate) fn move_column(&mut self, home: bool) {
+        self.draw_caret(false);
+        self.column = if home { 0 } else { self.column.saturating_sub(1) };
+        self.draw_caret(true);
+    }
+    pub(crate) fn write(&mut self, text: &str) {
+        #[cfg(feature = "nsh-hid-6e")]
+        self.draw_caret(false);
+        for ch in text.chars() {
+            if ch == '⌫' {
+                self.column = self.column.saturating_sub(1);
+            } else if ch == '\n' || self.column == self.console.columns {
+                self.console.newline();
+                self.column = 0;
+                self.console.screen.fill(
+                    0,
+                    self.console.y,
+                    self.console.screen.width,
+                    ROW,
+                    self.console.paper,
+                );
+                if ch == '\n' {
+                    continue;
+                }
+            }
+            let x = (self.column + 1) * CELL;
+            self.console
+                .screen
+                .fill(x, self.console.y, CELL, ROW, self.console.paper);
+            if ch != '⌫' {
+                self.console.draw(self.column, ch);
+                self.column += 1;
+            }
+        }
+        #[cfg(feature = "nsh-hid-6e")]
+        self.draw_caret(true);
+    }
+}

@@ -1,8 +1,12 @@
 //! Bibliothèque native sur deux capacités privées. Les handles sont locaux à la session.
+#[allow(dead_code)]
+#[path = "file_transactions.rs"]
+pub mod transactions;
 use crate::runtime::bulk;
 use crate::{protocol as w, runtime as rt};
 pub struct Client {
     bulk_reads: bool,
+    pub compose_limit: usize,
     #[cfg(nvme_rw)]
     failed_cqe: Option<crate::nvme_diagnostic::Cause>,
     tx: u64,
@@ -12,6 +16,15 @@ pub struct Client {
     disconnected: bool,
 }
 impl Client {
+    /// Offline shell. There are no storage ports and no pending storage transaction.
+    #[allow(dead_code)]
+    pub fn without_volume() -> Self {
+        let mut client = Self::scoped_ports((0, 0));
+        client.session = 0;
+        client
+    }
+    #[allow(dead_code)]
+    pub fn has_ports(&self) -> bool { self.tx != 0 && self.rx != 0 }
     pub fn new() -> rt::Result<Self> {
         let (tx, rx) = rt::channels()?;
         Ok(Self {
@@ -21,6 +34,7 @@ impl Client {
             session: 0,
             disconnected: false,
             bulk_reads: false,
+            compose_limit: 0,
             #[cfg(nvme_rw)]
             failed_cqe: None,
         })
@@ -28,6 +42,15 @@ impl Client {
     /// Vue temporaire fournie au processus enfant par le lanceur.
     pub fn scoped() -> rt::Result<Self> {
         Ok(Self::scoped_ports(rt::channels()?))
+    }
+    pub(crate) fn resume_cursor(ports: (u64, u64), session: u64, tag: u64) -> Self {
+        let mut c = Self::scoped_ports(ports);
+        c.session = session;
+        c.tag = tag;
+        c
+    }
+    pub(crate) fn cursor(&self) -> u64 {
+        self.tag
     }
     pub fn scoped_ports((tx, rx): (u64, u64)) -> Self {
         Self {
@@ -37,11 +60,13 @@ impl Client {
             session: 1,
             disconnected: false,
             bulk_reads: false,
+            compose_limit: 0,
             #[cfg(nvme_rw)]
             failed_cqe: None,
         }
     }
     pub fn give(&self, source: u64, rights: u32) -> rt::Result<()> {
+        if !self.has_ports() { return Err(rt::DENIED); }
         let offer = rt::GiveV1 {
             version: rt::VERSION,
             size: 48,
@@ -71,6 +96,7 @@ impl Client {
     pub fn request(&mut self, q: w::Frame) -> rt::Result<w::Frame> {
         #[cfg(nvme_rw)]
         { self.failed_cqe = None; }
+        if !self.has_ports() { return Err(rt::DENIED); }
         if self.disconnected {
             return Err(rt::CLOSED);
         }
@@ -97,6 +123,7 @@ impl Client {
                 w::CREATE_NEW
                     | w::COPY_RANGE
                     | w::PUBLISH_COPY
+                    | w::PUBLISH_TEXT
                     | w::TOUCH_SELECTED
                     | w::MOVE_SELECTED
                     | w::SYNC
@@ -148,7 +175,13 @@ impl Client {
         q[2] = w::MOUNT_PROGRESS;
         let answer = self.request(q)?;
         self.session = w::word(&answer, 8);
-        self.bulk_reads = self.session != 0 && w::word(&answer, 16) == w::PAGE_FEATURE
+        self.compose_limit = if w::word(&answer, 24) == w::COMPOSE_FEATURE {
+            usize::try_from(w::word(&answer, 32)).unwrap_or(0)
+        } else {
+            0
+        };
+        self.bulk_reads = self.session != 0
+            && w::word(&answer, 16) == w::PAGE_FEATURE
             && rt::bulk::features(self.rx, rt::RECEIVE)? & rt::IPC_FEATURE_PAGE != 0;
         if self.session == 0 {
             Err(rt::BAD_ARGUMENT)

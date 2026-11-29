@@ -1,0 +1,297 @@
+{
+  "options-heritees": {
+    "image": "1ea84d10aeb92c4f2d7502c0779ec8ca71040b353da7c5bbc3391ac7abbfac73",
+    "firmware": "e1333d91ea81185188182214f3111d80fb2f8f02dd683bffba50794d3dea7cdc",
+    "signature_5q": true,
+    "entree_efi": true,
+    "nova_start": false,
+    "keep_iommu_acquitte": null,
+    "motifs_efi": [
+      "IMAGE"
+    ],
+    "refus": null,
+    "tes": true,
+    "ecritures_natives": 0,
+    "reconnexion": null,
+    "compteurs_avant": {
+      "interne": {
+        "flush_operations": 0,
+        "rd_bytes": 0,
+        "rd_operations": 0,
+        "unmap_operations": 0,
+        "wr_bytes": 0,
+        "wr_operations": 0
+      },
+      "sata6c": {
+        "flush_operations": 0,
+        "rd_bytes": 0,
+        "rd_operations": 0,
+        "unmap_operations": 0,
+        "wr_bytes": 0,
+        "wr_operations": 0
+      },
+      "usb5n": {
+        "flush_operations": 0,
+        "rd_bytes": 0,
+        "rd_operations": 0,
+        "unmap_operations": 0,
+        "wr_bytes": 0,
+        "wr_operations": 0
+      }
+    },
+    "compteurs_fin": {
+      "interne": {
+        "flush_operations": 0,
+        "rd_bytes": 0,
+        "rd_operations": 0,
+        "unmap_operations": 0,
+        "wr_bytes": 0,
+        "wr_operations": 0
+      },
+      "sata6c": {
+        "flush_operations": 0,
+        "rd_bytes": 0,
+        "rd_operations": 0,
+        "unmap_operations": 0,
+        "wr_bytes": 0,
+        "wr_operations": 0
+      },
+      "usb5n": {
+        "flush_operations": 0,
+        "rd_bytes": 34714624,
+        "rd_operations": 554,
+        "unmap_operations": 0,
+        "wr_bytes": 0,
+        "wr_operations": 0
+      }
+    },
+    "tes_par_etape": {}
+  },
+  "perte-vtd": {
+    "image": "1ea84d10aeb92c4f2d7502c0779ec8ca71040b353da7c5bbc3391ac7abbfac73",
+    "firmware": "e2417c6e2ebe9ae530f4891d2b6b5c41469447f7d912c7f6b8808e32b4743607",
+    "signature_5q": true,
+    "entree_efi": true,
+    "nova_start": false,
+    "keep_iommu_acquitte": null,
+    "motifs_efi": [],
+    "refus": "Traduction VT-d perdue",
+    "tes": false,
+    "ecritures_natives": 0,
+    "reconnexion": null,
+    "compteurs_avant": {
+      "interne": {
+        "flush_operations": 0,
+        "rd_bytes": 0,
+        "rd_operations": 0,
+        "unmap_operations": 0,
+        "wr_bytes": 0,
+        "wr_operations": 0
+      },
+      "sata6c": {
+        "flush_operations": 0,
+        "rd_bytes": 0,
+        "rd_operations": 0,
+        "unmap_operations": 0,
+        "wr_bytes": 0,
+        "wr_operations": 0
+      },
+      "usb5n": {
+        "flush_operations": 0,
+        "rd_bytes": 0,
+        "rd_operations": 0,
+        "unmap_operations": 0,
+        "wr_bytes": 0,
+        "wr_operations": 0
+      }
+    },
+    "compteurs_fin": {
+      "interne": {
+        "flush_operations": 0,
+        "rd_bytes": 0,
+        "rd_operations": 0,
+        "unmap_operations": 0,
+        "wr_bytes": 0,
+        "wr_operations": 0
+      },
+      "sata6c": {
+        "flush_operations": 0,
+        "rd_bytes": 0,
+        "rd_operations": 0,
+        "unmap_operations": 0,
+        "wr_bytes": 0,
+        "wr_operations": 0
+      },
+      "usb5n": {
+        "flush_operations": 0,
+        "rd_bytes": 47531008,
+        "rd_operations": 851,
+        "unmap_operations": 0,
+        "wr_bytes": 0,
+        "wr_operations": 0
+      }
+    },
+    "tes_par_etape": {
+      "avant_ebs": true,
+      "premier_efi": true,
+      "retour_ebs": true
+    }
+  },
+  "keep-iommu": {
+    "image": "ec4f2a8d9b2ea6ef64a90174f059e6c70af943c88309ac788636299d2799dc99",
+    "firmware": "e2417c6e2ebe9ae530f4891d2b6b5c41469447f7d912c7f6b8808e32b4743607",
+    "signature_5q": true,
+    "entree_efi": true,
+    "nova_start": true,
+    "keep_iommu_acquitte": true,
+    "motifs_efi": [],
+    "refus": null,
+    "tes": true,
+    "ecritures_natives": 0,
+    "reconnexion": null,
+    "compteurs_avant": {
+      "interne": {
+        "flush_operations": 0,
+        "rd_bytes": 0,
+        "rd_operations": 0,
+        "unmap_operations": 0,
+        "wr_bytes": 0,
+        "wr_operations": 0
+      },
+      "sata6c": {
+        "flush_operations": 0,
+        "rd_bytes": 0,
+        "rd_operations": 0,
+        "unmap_operations": 0,
+        "wr_bytes": 0,
+        "wr_operations": 0
+      },
+      "usb5n": {
+        "flush_operations": 0,
+        "rd_bytes": 0,
+        "rd_operations": 0,
+        "unmap_operations": 0,
+        "wr_bytes": 0,
+        "wr_operations": 0
+      }
+    },
+    "compteurs_fin": {
+      "interne": {
+        "flush_operations": 0,
+        "rd_bytes": 0,
+        "rd_operations": 0,
+        "unmap_operations": 0,
+        "wr_bytes": 0,
+        "wr_operations": 0
+      },
+      "sata6c": {
+        "flush_operations": 0,
+        "rd_bytes": 0,
+        "rd_operations": 0,
+        "unmap_operations": 0,
+        "wr_bytes": 0,
+        "wr_operations": 0
+      },
+      "usb5n": {
+        "flush_operations": 0,
+        "rd_bytes": 47531008,
+        "rd_operations": 851,
+        "unmap_operations": 0,
+        "wr_bytes": 0,
+        "wr_operations": 0
+      }
+    },
+    "tes_par_etape": {
+      "apres_noyau": true,
+      "avant_ebs": true,
+      "nova_start": true,
+      "premier_efi": true,
+      "retour_ebs": true
+    }
+  },
+  "reconnexion": {
+    "image": "ec4f2a8d9b2ea6ef64a90174f059e6c70af943c88309ac788636299d2799dc99",
+    "firmware": "a4132996f10655e34692e520873bd6062512e01f3664527e6c1cdb52bac10f2a",
+    "signature_5q": true,
+    "entree_efi": true,
+    "nova_start": true,
+    "keep_iommu_acquitte": true,
+    "motifs_efi": [],
+    "refus": null,
+    "tes": true,
+    "ecritures_natives": 0,
+    "reconnexion": {
+      "incarnation_apres": 2,
+      "incarnation_origine": 1,
+      "meme_image": "ec4f2a8d9b2ea6ef64a90174f059e6c70af943c88309ac788636299d2799dc99",
+      "port": 1
+    },
+    "compteurs_avant": {
+      "clone6c": {
+        "flush_operations": 0,
+        "rd_bytes": 0,
+        "rd_operations": 0,
+        "unmap_operations": 0,
+        "wr_bytes": 0,
+        "wr_operations": 0
+      },
+      "interne": {
+        "flush_operations": 0,
+        "rd_bytes": 0,
+        "rd_operations": 0,
+        "unmap_operations": 0,
+        "wr_bytes": 0,
+        "wr_operations": 0
+      },
+      "sata6c": {
+        "flush_operations": 0,
+        "rd_bytes": 0,
+        "rd_operations": 0,
+        "unmap_operations": 0,
+        "wr_bytes": 0,
+        "wr_operations": 0
+      },
+      "usb5n": {
+        "flush_operations": 0,
+        "rd_bytes": 0,
+        "rd_operations": 0,
+        "unmap_operations": 0,
+        "wr_bytes": 0,
+        "wr_operations": 0
+      }
+    },
+    "compteurs_fin": {
+      "clone6c": {
+        "flush_operations": 0,
+        "rd_bytes": 0,
+        "rd_operations": 0,
+        "unmap_operations": 0,
+        "wr_bytes": 0,
+        "wr_operations": 0
+      },
+      "interne": {
+        "flush_operations": 0,
+        "rd_bytes": 0,
+        "rd_operations": 0,
+        "unmap_operations": 0,
+        "wr_bytes": 0,
+        "wr_operations": 0
+      },
+      "sata6c": {
+        "flush_operations": 0,
+        "rd_bytes": 0,
+        "rd_operations": 0,
+        "unmap_operations": 0,
+        "wr_bytes": 0,
+        "wr_operations": 0
+      }
+    },
+    "tes_par_etape": {
+      "apres_noyau": true,
+      "avant_ebs": true,
+      "nova_start": true,
+      "premier_efi": true,
+      "retour_ebs": true
+    }
+  }
+}

@@ -1,0 +1,7 @@
+test_changed_or_missing_member (__main__.EvidenceTests.test_changed_or_missing_member) ... ok
+test_wrong_request_and_premature_reuse (__main__.EvidenceTests.test_wrong_request_and_premature_reuse) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.002s
+
+OK

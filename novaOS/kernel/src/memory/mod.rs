@@ -3,6 +3,8 @@ pub(crate) mod firmware;
 mod frames;
 mod probes;
 mod tables;
+#[cfg(all(target_arch = "x86_64", feature = "live-video-6a"))]
+pub(crate) use tables::surface_heritee;
 pub(crate) mod user;
 
 use crate::{
@@ -142,6 +144,10 @@ impl Memory {
     }
     pub(crate) fn release_kernel_frame(&mut self, frame: KernelFrame) {
         self.frames.release(frame.physical);
+    }
+    #[cfg(gestionnaire_dynamique)]
+    pub(crate) fn cycle_minimum(&mut self, open:bool)->Option<u64> {
+        if open {self.frames.cycle_minimum.replace(self.frames.available)} else {self.frames.cycle_minimum.take()}
     }
     pub(crate) fn begin_frame_sample(&mut self) {
         assert!(self.frames.sample.is_none());
@@ -335,6 +341,7 @@ pub(crate) struct Resident {
     pub ipc: usize,
     pub user: usize,
     pub user_stacks: usize,
+    pub elf_headers: usize,
     pub processes: usize,
     pub process_bytes: usize,
     pub tcb_bytes: usize,
@@ -370,10 +377,10 @@ impl Memory {
         let counted = self.frames.tables
             + self.dma_frames
             + self.staging.resident()
-            + (r.ipc + r.stacks + r.user + r.user_stacks + r.heap + r.buddy) as u64;
+            + (r.ipc + r.stacks + r.user + r.user_stacks + r.elf_headers + r.heap + r.buddy) as u64;
         assert_eq!(used, counted, "cadres sans attribution dans le bilan");
         log(format_args!(
-            "RAM phase={phase} image={image} tables={} kpile={} upile={} heap={} buddy={} ipc={} utilisateur={} processus={} meta_octets={} meta_actifs={} tcb_octets={} heap_va={} libres={} cache={} chargeur={loader} restitue={released} extra_elf={exec_extra} video={video} ram_video={ram_video} resident={} retenu={} dma={} elf_preparation={}",
+            "RAM phase={phase} image={image} tables={} kpile={} upile={} heap={} buddy={} ipc={} utilisateur={} processus={} meta_octets={} meta_actifs={} tcb_octets={} heap_va={} libres={} cache={} chargeur={loader} restitue={released} extra_elf={exec_extra} video={video} ram_video={ram_video} resident={} retenu={} dma={} elf_preparation={} elf_entetes={}",
             self.frames.tables,
             r.stacks,
             r.user_stacks,
@@ -391,7 +398,7 @@ impl Memory {
             used + image,
             used + image + loader + exec_extra + ram_video,
             self.dma_frames,
-            self.staging.resident()
+            self.staging.resident(), r.elf_headers
         ));
     }
 }
@@ -468,7 +475,7 @@ pub(crate) fn pin_dma() -> Result<(u64, usize)> {
     })
 }
 
-#[cfg(all(target_arch = "x86_64", feature = "vtd-lab"))]
+#[cfg(any(all(target_arch = "x86_64", feature = "vtd-lab"), all(target_arch = "aarch64", feature = "net-arm-lab")))]
 pub(crate) fn pinned_dma_frames() -> u64 {
     crate::heap::with_pages(|m| Ok(m.dma_frames)).expect("compteur de cadres DMA")
 }
@@ -498,6 +505,18 @@ pub(crate) const IO_BASE: u64 = 0xffff_c900_0000_0000;
 
 /// Fenêtre superviseur Device/UC dans l'arène dédiée du transport QEMU.
 pub(crate) fn map_io(pa: u64, va: u64) -> Result<()> {
+    map_io_acces(pa, va, Access::ReadWrite)
+}
+
+#[cfg(any(
+    all(target_arch = "x86_64", feature = "live-logs-6c-qemu"),
+    feature = "input-6d-xhci"
+))]
+pub(crate) fn observer_io(pa: u64, va: u64) -> Result<()> {
+    map_io_acces(pa, va, Access::ReadOnly)
+}
+
+fn map_io_acces(pa: u64, va: u64, acces: Access) -> Result<()> {
     if (pa | va) % PAGE != 0
         || pa > frames::PHYS_MASK
         || !(IO_BASE..IO_BASE + 0x100_0000).contains(&va)
@@ -511,7 +530,7 @@ pub(crate) fn map_io(pa: u64, va: u64) -> Result<()> {
         {
             return Err(Error::Reserved);
         }
-        let desc = paging::leaf(pa, Access::ReadWrite, paging::device_cache()?);
+        let desc = paging::leaf(pa, acces, paging::device_cache()?);
         match m.space.descriptor(&m.frames, va) {
             Ok(old) if paging::matches(old, desc) => return Ok(()),
             Ok(_) => return Err(Error::Occupied),

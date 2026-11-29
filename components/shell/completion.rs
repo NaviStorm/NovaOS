@@ -1,5 +1,5 @@
 //! Complétion littérale dans le répertoire détenu par la session.
-use super::{aliases::Aliases, builtins::COMMANDS, paths};
+use super::{aliases::Aliases, builtins, paths};
 use alloc::{string::String, vec::Vec};
 use nova_cli::{console, directory, fileapi::Client, protocol as w, runtime as rt, tty};
 
@@ -65,7 +65,9 @@ pub fn complete(
     let mut names = Vec::new();
     let (parent, leaf) = p.text.rsplit_once('/').unwrap_or((".", &p.text));
     if p.command && !p.text.contains('/') {
-        for name in COMMANDS.split_whitespace().chain(aliases.names()) {
+        for name in builtins::COMMANDS.split_whitespace()
+            .filter(|name| builtins::completes(name, fs.has_ports()))
+            .chain(aliases.names()) {
             if name.starts_with(leaf) {
                 if names.len() == 128 {
                     return Err(rt::LIMIT);
@@ -74,6 +76,7 @@ pub fn complete(
             }
         }
     } else {
+        if !fs.has_ports() { return Ok(false); }
         let parent = paths::resolve(fs, if parent.is_empty() { "/" } else { parent })?;
         let h = fs.directory(0, parent.as_bytes(), w::ENUMERATE | w::TRAVERSE)?;
         let listing = directory::visit_names(fs, h, 128, |fs, name| {

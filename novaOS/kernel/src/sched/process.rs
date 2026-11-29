@@ -29,6 +29,8 @@ pub(crate) mod ipc;
 pub(crate) mod storage;
 pub(super) use abi_probe::idle_sample;
 pub(crate) use abi_probe::test as abi_test;
+#[cfg(any(all(target_arch="aarch64",feature="net-arm-lab"),all(target_arch="x86_64",feature="net-q35-lab",feature="net-ethernet-lab")))]
+pub(crate) mod net_preparation;
 pub(crate) mod syscall;
 pub(super) use demo::before_reap_probe;
 pub(crate) use demo::{boot_demo, test};
@@ -240,6 +242,29 @@ fn publish_image(
     app: u64,
     member: Option<Instance>,
 ) -> Result<Child, Error> {
+    publish_image_numerote(space, wait_on, app, member, #[cfg(all(feature="gestionnaire-4f", feature="net-q35-duo"))] None)
+}
+
+// Numéro consommé sous le verrou de la table. Ce jeton privé et non copiable
+// lie le bail du NIC à la future publication. Son abandon laisse un numéro libre
+// de tout processus, sans permettre sa réutilisation.
+#[cfg(all(feature="gestionnaire-4f", feature="net-q35-duo"))]
+struct NumeroReserve(u64);
+#[cfg(all(feature="gestionnaire-4f", feature="net-q35-duo"))]
+impl NumeroReserve {
+    fn reserver() -> Option<Self> {
+        with(|s| {
+            let n = s.processes.serial.checked_add(1).filter(|n| *n < 1 << 63)?;
+            s.processes.serial = n;
+            Some(Self(n))
+        })
+    }
+}
+
+fn publish_image_numerote(
+    space: UserSpace, wait_on: Option<Child>, app: u64, member: Option<Instance>,
+    #[cfg(all(feature="gestionnaire-4f", feature="net-q35-duo"))] titulaire: Option<NumeroReserve>,
+) -> Result<Child, Error> {
     reap();
     let Some((slot, proc_slot)) = with(|s| {
         if member.is_none() && !s.processes.instances.available() {
@@ -279,16 +304,16 @@ fn publish_image(
         right
     });
     Ok(with(|s| {
-        s.processes.serial = s
-            .processes
-            .serial
-            .checked_add(1)
-            .filter(|n| *n < 1 << 63)
-            .expect("PID épuisés");
-        let pid = Pid {
-            slot: proc_slot,
-            number: s.processes.serial,
-        };
+        #[cfg(all(feature="gestionnaire-4f", feature="net-q35-duo"))]
+        let reserve = titulaire.map(|n| n.0);
+        #[cfg(not(all(feature="gestionnaire-4f", feature="net-q35-duo")))]
+        let reserve: Option<u64> = None;
+        let number = reserve.unwrap_or_else(|| {
+            s.processes.serial = s.processes.serial.checked_add(1)
+                .filter(|n| *n < 1 << 63).expect("PID épuisés");
+            s.processes.serial
+        });
+        let pid = Pid {slot: proc_slot, number};
         let main = threads::Member::new(space.main_thread(), space.entry(), 0, false);
         let instance = match member {
             Some(key) => {
@@ -538,6 +563,7 @@ fn measure(phase: &str) {
                         p.pid.number, data, stack
                     ));
                 }
+                r.elf_headers += space.installed_header_frames();
                 r.user += data;
                 r.user_stacks += stack;
             }
@@ -550,11 +576,21 @@ fn measure(phase: &str) {
 // utilisateur en progrès sur chaque PE avant de libérer les processus.
 pub(super) fn smp_users() {
     let n = crate::smp::count();
+    // Réserver un TCB idle par CPU et celui du coordinateur. Chaque CPU de
+    // chaque groupe conserve deux processus concurrents épinglés sur lui.
+    let par_groupe = (MAX - n - 1) / 2;
+    assert!(par_groupe > 0);
+    for base in (0..n).step_by(par_groupe) {
+        let largeur = (n - base).min(par_groupe);
+        smp_users_group(base, largeur);
+    }
+}
+
+fn smp_users_group(base: usize, largeur: usize) {
     let mut children = alloc::vec::Vec::new();
-    assert!(n <= 4, "sonde dimensionnée pour 1 à 4 CPU");
     // Deux calculs par CPU imposent une permutation, y compris sur les AP.
-    for i in 0..2 * n {
-        let child = demo::spawn_pinned(i % n, 27 + i as u64);
+    for i in 0..2 * largeur {
+        let child = demo::spawn_pinned(base + i % largeur, 27 + i as u64);
         children.push(child);
     }
     let start = ticks();
@@ -577,7 +613,7 @@ pub(super) fn smp_users() {
         sleep(1);
     }
     for (i, child) in children.into_iter().enumerate() {
-        let cpu = i % n;
+        let cpu = base + i % largeur;
         with(|s| {
             let p = s.processes.get(child.0);
             assert_eq!(p.preempted_on, 1 << cpu);

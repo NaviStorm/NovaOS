@@ -42,7 +42,7 @@ enum Head {
 }
 
 impl Domain {
-    fn next_rank(&mut self, ep: Reference) -> Res<u64> {
+    pub(super) fn next_rank(&mut self, ep: Reference) -> Res<u64> {
         let e = self.ends.get_mut(ep.slot());
         if e.sequence == u64::MAX
             && e.len == 0
@@ -58,7 +58,7 @@ impl Domain {
         Ok(e.sequence)
     }
     /// Notifications dérivées d'une source matérielle privée, au format IPC existant.
-    #[cfg(feature = "materiel-lab")]
+    #[cfg(any(feature = "materiel-lab", gestionnaire_reprise))]
     pub(in crate::sched::process) fn lab_notify(&mut self, pid: Pid, key: u64, bits: u64) -> bool {
         let Ok(node) = self.lookup(pid, key, RECEIVE) else {
             return false;
@@ -429,6 +429,8 @@ impl Domain {
                     ..Message::EMPTY
                 };
                 msg.bytes[..len as usize].copy_from_slice(&buf[32..32 + len as usize]);
+                #[cfg(all(feature="ethernet-v1-port",any(all(target_arch="x86_64",feature="net-q35-lab"),all(target_arch="aarch64",feature="net-arm-lab"))))]
+                crate::sched::process::net_preparation::port_v1::profil_3b::controle(p.number,msg.tag,&msg.bytes[..len as usize]);
                 if flags == 1 {
                     let pending = self.suspend(t, p, n, timeout, now, Operation::Send(msg))?;
                     let end = self.ends.get_mut(ep.slot());
@@ -591,6 +593,12 @@ pub(super) fn invoke(id: u64, args: [u64; 3]) -> Res<u64> {
             }
             let space = s.processes.get(p).space.as_ref().unwrap();
             let resuming = s.ipc.waits.has(tid.slot);
+            #[cfg(all(feature="ethernet-v1-port",any(all(target_arch="x86_64",feature="net-q35-lab"),all(target_arch="aarch64",feature="net-arm-lab"))))]
+            if resuming {crate::sched::process::net_preparation::port_v1::profil_3b::detail::reprise(p.number);}
+            #[cfg(feature = "ethernet-2b-lab")]
+            if !resuming { probes::phase2b::start_sample(p.number, id, args[1], s.stats.wakes); }
+            #[cfg(all(feature="ethernet-v1-port",any(all(target_arch="x86_64",feature="net-q35-lab"),all(target_arch="aarch64",feature="net-arm-lab"))))]
+            if !resuming {crate::sched::process::net_preparation::port_v1::timing(p.number,id,args[1],false,s.stats.wakes);}
             s.ipc.metrics.entry = entry;
             if resuming && s.ipc.metrics.includes(p) {
                 let w = core::mem::take(&mut s.ipc.metrics.woken[tid.slot]);
@@ -611,6 +619,8 @@ pub(super) fn invoke(id: u64, args: [u64; 3]) -> Res<u64> {
                 s.ipc.step(p, tid, space, id, args, ticks())
             };
             s.flush_ipc();
+            #[cfg(all(feature="ethernet-v1-port",any(all(target_arch="x86_64",feature="net-q35-lab"),all(target_arch="aarch64",feature="net-arm-lab"))))]
+            if r==Ok(None) {crate::sched::process::net_preparation::port_v1::bloque(p.number,id,args[1]);}
             let cookie = if r == Ok(None) {
                 s.ipc.waits.get(tid.slot).cookie
             } else {
@@ -624,6 +634,10 @@ pub(super) fn invoke(id: u64, args: [u64; 3]) -> Res<u64> {
                     s.ipc.metrics.sample(4, round, end);
                 }
             }
+            #[cfg(feature = "ethernet-2b-lab")]
+            if r.is_ok_and(|v| v.is_some()) { probes::phase2b::end_sample(p.number, id, args[1], s.stats.wakes); }
+            #[cfg(all(feature="ethernet-v1-port",any(all(target_arch="x86_64",feature="net-q35-lab"),all(target_arch="aarch64",feature="net-arm-lab"))))]
+            if r==Ok(Some(1)) {crate::sched::process::net_preparation::port_v1::timing(p.number,id,args[1],true,s.stats.wakes);}
             s.ipc.metrics.section(begin, end, id, entry, r);
             (r, cookie, p.number)
         });

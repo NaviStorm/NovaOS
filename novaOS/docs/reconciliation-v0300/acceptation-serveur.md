@@ -1,6 +1,12 @@
 # Acceptation de la première stable serveur en mode texte
 
+Pour chaque architecture candidate, conserver les empreintes du même support dans les deux modes. Vérifier l’affichage, le refus du PE invalide en mode actif, le refus des charges invalides dans les deux modes, la politique de repli et le caractère volontaire de l’enrôlement. En l’absence de preuve de propriété, de drainage et de protection des pages, exiger un arrêt sans activation ni réemploi. Associer chaque résultat à sa topologie et à son intervalle d’E/S. Pour le premier démarrage physique, conserver une décision A8 distincte. Seul le diagnostic QEMU x86_64 fait l’objet du [rapport 5H](../diagnostic-uefi-5h.md).
+
 **Les seize étapes sont bloquantes sur chacune des deux architectures.** Ce document traduit les parcours approuvés par la MOA au §16 du mandat du 15 novembre 2026 en épreuves reproductibles. Leur état initial est **non exécuté** dans les deux colonnes. Chaque verdict futur portera sur les binaires candidats identifiés et sur les usages serveur documentés. [Plateformes obligatoires](contrat-plateforme.md) · [Registre des décisions](decisions.md)
+
+## Revue de capacité
+
+Chaque résultat associe image et profil, unités, bornes du matériel et des formats, plus grands cas réellement exécutés, quotas actifs, panne au dépassement et coût sur petite configuration. Un plafond temporaire doit avoir une justification et un jalon d’évolution. [Grille d’acceptation](../principes-extensibilite.md)
 
 ## Banc et données communes
 
@@ -110,6 +116,10 @@ Le §15 du mandat de qualification finale v0.20.0 ajoute trois épreuves bloquan
 | Rust | Construire le projet avec Cargo natif, relever l’invocation du compilateur Rust et de l’éditeur de liens, puis exécuter le programme produit. | Non exécuté | Non exécuté |
 | C | Compiler le source C en objet avec le compilateur C, lier l’objet avec les bibliothèques nécessaires, puis exécuter le programme produit. | Non exécuté | Non exécuté |
 | C++ | Compiler le source C++ en objet avec le compilateur C++, lier l’objet avec les bibliothèques nécessaires, puis exécuter le programme produit. | Non exécuté | Non exécuté |
+
+## Décision CPU pré-stable du 28 novembre 2026
+
+La MOA rend obligatoires la gestion générique des CPU modernes et hétérogènes sur x86_64 et AArch64, les trois politiques de placement et la qualification d’au moins 1 024 CPU logiques. La recette distingue chaque architecture, plateforme, mécanisme et niveau de preuve. Une configuration à quatre cœurs physiques ou seize vCPU couvre uniquement son profil. [Architecture CPU, jalons et recette](cpu-prestable.md)
 
 ## Verdict de publication
 

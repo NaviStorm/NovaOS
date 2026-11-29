@@ -1,0 +1,325 @@
+{
+  "base": "7677bdf0090d9f559d508e4930253a11d8cc14dd",
+  "sha256": "ef97f9c4e1a4da58529a8cc48d73fe7296bb324749b1ea32afc23d96712bbf7f",
+  "members": 59,
+  "boots": 16,
+  "min_disk_free_bytes": 342589022208,
+  "cells": [
+    {
+      "arch": "aarch64",
+      "sector": 512,
+      "save": {
+        "roles": [
+          2,
+          3,
+          4,
+          5,
+          9
+        ],
+        "groups": [
+          2,
+          1024,
+          3,
+          1047
+        ],
+        "mailbox_retries": [
+          2040,
+          2041
+        ],
+        "application_pages": 1,
+        "acknowledged_gifts": 2,
+        "round_trips": {
+          "fs_block": 25,
+          "block_driver": 25,
+          "shell_fs": 8,
+          "editor_shell": 4
+        },
+        "total_with_acknowledged_gifts": 64,
+        "local_controls": [
+          2,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0
+        ],
+        "asynchronous": {
+          "deposit": 22,
+          "eof": 0,
+          "notification": 0
+        },
+        "puts": 2095,
+        "takes": 2095,
+        "disk_ops": {
+          "read": 1041,
+          "write": 1048,
+          "flush": 2
+        },
+        "bytes_source": 4194304,
+        "guest_save_ms": 392.339,
+        "wall_save_ms": 404.688,
+        "passes_ipc": true,
+        "passes_time": true
+      },
+      "cold_reads": {
+        "/f4194304": "3eb67b824a5140a69c473a37114dad7b3186fe29262806b5b0ca98fc58e6ed37",
+        "/c4194304": "989a9cec2aabbbca9b9bd1a0a5733514b3d2a9a05d987a1526483d137565915f",
+        "/temoin6": "989a9cec2aabbbca9b9bd1a0a5733514b3d2a9a05d987a1526483d137565915f"
+      },
+      "generations": [
+        116,
+        678
+      ],
+      "saturation": {
+        "copies_before_full": 16,
+        "status": 23,
+        "remove_status": 0,
+        "create_status": 0,
+        "space_recovered": true
+      },
+      "explicit": {
+        "before": 80,
+        "committed": 81,
+        "flush": 2
+      }
+    },
+    {
+      "arch": "aarch64",
+      "sector": 4096,
+      "save": {
+        "roles": [
+          2,
+          3,
+          4,
+          5,
+          9
+        ],
+        "groups": [
+          2,
+          1024,
+          3,
+          1047
+        ],
+        "mailbox_retries": [
+          2038,
+          2040
+        ],
+        "application_pages": 1,
+        "acknowledged_gifts": 2,
+        "round_trips": {
+          "fs_block": 25,
+          "block_driver": 25,
+          "shell_fs": 8,
+          "editor_shell": 4
+        },
+        "total_with_acknowledged_gifts": 64,
+        "local_controls": [
+          2,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0
+        ],
+        "asynchronous": {
+          "deposit": 20,
+          "eof": 0,
+          "notification": 0
+        },
+        "puts": 2095,
+        "takes": 2095,
+        "disk_ops": {
+          "read": 1041,
+          "write": 1048,
+          "flush": 2
+        },
+        "bytes_source": 4194304,
+        "guest_save_ms": 397.64,
+        "wall_save_ms": 410.093,
+        "passes_ipc": true,
+        "passes_time": true
+      },
+      "cold_reads": {
+        "/f4194304": "3eb67b824a5140a69c473a37114dad7b3186fe29262806b5b0ca98fc58e6ed37",
+        "/c4194304": "989a9cec2aabbbca9b9bd1a0a5733514b3d2a9a05d987a1526483d137565915f",
+        "/temoin6": "989a9cec2aabbbca9b9bd1a0a5733514b3d2a9a05d987a1526483d137565915f"
+      },
+      "generations": [
+        116,
+        677
+      ],
+      "saturation": {
+        "copies_before_full": 16,
+        "status": 23,
+        "remove_status": 0,
+        "create_status": 0,
+        "space_recovered": true
+      },
+      "explicit": {
+        "before": 80,
+        "committed": 81,
+        "flush": 2
+      }
+    },
+    {
+      "arch": "x86_64",
+      "sector": 512,
+      "save": {
+        "roles": [
+          2,
+          3,
+          4,
+          5,
+          9
+        ],
+        "groups": [
+          2,
+          1024,
+          3,
+          1047
+        ],
+        "mailbox_retries": [
+          2041,
+          2043
+        ],
+        "application_pages": 1,
+        "acknowledged_gifts": 2,
+        "round_trips": {
+          "fs_block": 25,
+          "block_driver": 25,
+          "shell_fs": 8,
+          "editor_shell": 4
+        },
+        "total_with_acknowledged_gifts": 64,
+        "local_controls": [
+          2,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0
+        ],
+        "asynchronous": {
+          "deposit": 26,
+          "eof": 0,
+          "notification": 0
+        },
+        "puts": 2095,
+        "takes": 2095,
+        "disk_ops": {
+          "read": 1041,
+          "write": 1048,
+          "flush": 2
+        },
+        "bytes_source": 4194304,
+        "guest_save_ms": 443.309,
+        "wall_save_ms": 456.0,
+        "passes_ipc": true,
+        "passes_time": true
+      },
+      "cold_reads": {
+        "/f4194304": "3eb67b824a5140a69c473a37114dad7b3186fe29262806b5b0ca98fc58e6ed37",
+        "/c4194304": "989a9cec2aabbbca9b9bd1a0a5733514b3d2a9a05d987a1526483d137565915f",
+        "/temoin6": "989a9cec2aabbbca9b9bd1a0a5733514b3d2a9a05d987a1526483d137565915f"
+      },
+      "generations": [
+        116,
+        678
+      ],
+      "saturation": {
+        "copies_before_full": 16,
+        "status": 23,
+        "remove_status": 0,
+        "create_status": 0,
+        "space_recovered": true
+      },
+      "explicit": {
+        "before": 79,
+        "committed": 80,
+        "flush": 2
+      }
+    },
+    {
+      "arch": "x86_64",
+      "sector": 4096,
+      "save": {
+        "roles": [
+          2,
+          3,
+          4,
+          5,
+          9
+        ],
+        "groups": [
+          2,
+          1024,
+          3,
+          1047
+        ],
+        "mailbox_retries": [
+          2043,
+          2044
+        ],
+        "application_pages": 1,
+        "acknowledged_gifts": 2,
+        "round_trips": {
+          "fs_block": 25,
+          "block_driver": 25,
+          "shell_fs": 8,
+          "editor_shell": 4
+        },
+        "total_with_acknowledged_gifts": 64,
+        "local_controls": [
+          2,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0
+        ],
+        "asynchronous": {
+          "deposit": 26,
+          "eof": 0,
+          "notification": 0
+        },
+        "puts": 2095,
+        "takes": 2095,
+        "disk_ops": {
+          "read": 1041,
+          "write": 1048,
+          "flush": 2
+        },
+        "bytes_source": 4194304,
+        "guest_save_ms": 435.682,
+        "wall_save_ms": 445.94,
+        "passes_ipc": true,
+        "passes_time": true
+      },
+      "cold_reads": {
+        "/f4194304": "3eb67b824a5140a69c473a37114dad7b3186fe29262806b5b0ca98fc58e6ed37",
+        "/c4194304": "989a9cec2aabbbca9b9bd1a0a5733514b3d2a9a05d987a1526483d137565915f",
+        "/temoin6": "989a9cec2aabbbca9b9bd1a0a5733514b3d2a9a05d987a1526483d137565915f"
+      },
+      "generations": [
+        116,
+        678
+      ],
+      "saturation": {
+        "copies_before_full": 16,
+        "status": 23,
+        "remove_status": 0,
+        "create_status": 0,
+        "space_recovered": true
+      },
+      "explicit": {
+        "before": 79,
+        "committed": 80,
+        "flush": 2
+      }
+    }
+  ]
+}

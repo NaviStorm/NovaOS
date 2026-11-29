@@ -1,6 +1,8 @@
 #![no_std]
 #![no_main]
 mod runtime;
+#[cfg(storage_stream)]
+mod stream_lane;
 #[allow(dead_code)]
 #[path = "../../abi/block.rs"]
 mod wire;
@@ -17,6 +19,9 @@ fn driver() -> Result<()> {
     if !matches!(size, 512 | 4096) {
         return Err(BAD_ARGUMENT);
     }
+    let sectors = wire::lba(&geometry.0);
+    #[cfg(storage_stream)]
+    let mut stream = false;
     let qualification = config(1) == 1;
     if qualification {
         if key > 1 && call(wire::PORTAL, key - 1, (&raw mut geometry) as u64, 128).status != DENIED
@@ -45,16 +50,17 @@ fn driver() -> Result<()> {
         }
     }
     let lane = config(10);
+    let pages = if cfg!(storage_stream) { 2 } else { 1 };
     let page = if lane != 0 {
         let base = value(call(HEAP_RESIZE, 0, 0, 0))?;
         value(call(
             HEAP_RESIZE,
             base,
-            base.checked_add(4096).ok_or(LIMIT)?,
+            base.checked_add(4096 * pages).ok_or(LIMIT)?,
             0,
         ))?;
-        // Sûreté : le pilote vient de réserver cette page privée, qu'il conserve seul.
-        Some(unsafe { &mut *(base as *mut [u8; 4096]) })
+        // Heap-owned CPU pages. Only the streaming driver needs the descriptor page.
+        Some(unsafe { core::slice::from_raw_parts_mut(base as *mut [u8; 4096], pages as usize) })
     } else {
         None
     };
@@ -65,15 +71,69 @@ fn driver() -> Result<()> {
             Err(TIMED_OUT) if matches!(config(1), 41 | 42) => continue,
             r => r?,
         };
-        if m.len != 128 || m.kind != 1 || m.tag <= last || !wire::syntax(&m.payload) {
+        if m.len != 128
+            || m.kind != 1
+            || m.tag <= last
+            || !(wire::syntax(&m.payload)
+                || (cfg!(storage_stream) && wire::stream_shape(&m.payload)))
+        {
             send(output, m.tag, &[BAD_ARGUMENT as u8])?;
             continue;
         }
         last = m.tag;
         let mut r = Request(m.payload);
+        #[cfg(storage_stream)]
+        if r.0[2] == wire::STREAM_PHASE {
+            let result: Result<()> = (|| {
+                let [data, addresses] = page.as_deref_mut().ok_or(DENIED)? else {
+                    return Err(DENIED);
+                };
+                let ratio = 4096 / u64::from(size);
+                if !stream {
+                    return Err(DENIED);
+                }
+                let n = wire::number(&r.0, 4) as usize;
+                let addresses = &mut addresses[..n * 8];
+                bulk::take(lane, wire::stream_tag(m.tag, 0).ok_or(LIMIT)?, addresses)?;
+                if !wire::stream_bounds(addresses, ratio, sectors) {
+                    return Err(DENIED);
+                }
+                let write = r.0[1] == wire::WRITE;
+                for (i, first) in wire::stream_lbas(addresses).enumerate() {
+                    let tag = wire::stream_tag(m.tag, i + 1).ok_or(LIMIT)?;
+                    let mut one = Request(wire::blank(r.0[1]));
+                    one.0[2] = wire::PAGE_PHASE;
+                    wire::put(&mut one.0, 4, 4096);
+                    one.0[8..16].copy_from_slice(&first.to_le_bytes());
+                    if write {
+                        stream_lane::wait(REFUSED, || bulk::take(lane, tag, data))?;
+                    }
+                    value(call(
+                        wire::PAGE_PORTAL,
+                        key,
+                        (&raw const one) as u64,
+                        data.as_mut_ptr() as u64,
+                    ))?;
+                    if !write {
+                        stream_lane::wait(WOULD_BLOCK, || bulk::put(lane, tag, data))?;
+                    }
+                }
+                Ok(())
+            })();
+            if let Err(e) = result {
+                send(output, m.tag, &[e as u8])?;
+                return Err(e);
+            } else {
+                send(output, m.tag, &r.0)?;
+            }
+            continue;
+        }
         if r.0[2] == wire::PAGE_PHASE {
             let result: Result<()> = (|| {
-                let data = page.as_deref_mut().ok_or(DENIED)?;
+                let data = page
+                    .as_deref_mut()
+                    .and_then(|p| p.first_mut())
+                    .ok_or(DENIED)?;
                 let write = r.0[1] == wire::WRITE;
                 if write {
                     bulk::take(lane, m.tag, data)?;
@@ -119,6 +179,15 @@ fn driver() -> Result<()> {
         }
         if result.value != 128 {
             return Err(BAD_ARGUMENT);
+        }
+        #[cfg(storage_stream)]
+        if m.payload[1] == wire::DISCOVER {
+            let bits = wire::offered(&r.0, wire::IMPLEMENTED).ok_or(REFUSED)?;
+            stream = bits & wire::FEATURE_PAGE != 0
+                && wire::number(&m.payload, 40) & wire::FEATURE_STREAM != 0;
+            if stream {
+                r.0 = wire::discovery(bits | wire::FEATURE_STREAM, true);
+            }
         }
         if matches!(config(1), 1 | 2) && (m.payload[1], m.payload[2]) == (wire::READ, wire::BEGIN) {
             // Même adresse utilisateur que le port vient de copier, y compris

@@ -1,0 +1,66 @@
+{
+  "x86_64": {
+    "serial": {
+      "p50_us": 6898,
+      "p95_us": 8414,
+      "p99_us": 9761,
+      "max_us": 10644,
+      "samples": 768
+    },
+    "pixels": {
+      "p50_us": 5538,
+      "p95_us": 6971,
+      "p99_us": 7274,
+      "max_us": 7402,
+      "samples": 288
+    },
+    "capture": {
+      "p50_us": 388,
+      "p95_us": 1137,
+      "p99_us": 1391,
+      "max_us": 1634,
+      "samples": 288
+    },
+    "boots_per_timing": 3,
+    "commands": 768,
+    "cpu_qemu_s": 29.0,
+    "wall_s": 112.563,
+    "driver_pages": 68,
+    "shell_start_pages": 127,
+    "probe_pages": 67,
+    "shell_peak_pages": 143,
+    "page_bytes": 4096
+  },
+  "aarch64": {
+    "serial": {
+      "p50_us": 5652,
+      "p95_us": 10040,
+      "p99_us": 10836,
+      "max_us": 11136,
+      "samples": 768
+    },
+    "pixels": {
+      "p50_us": 6792,
+      "p95_us": 10359,
+      "p99_us": 13405,
+      "max_us": 22626,
+      "samples": 288
+    },
+    "capture": {
+      "p50_us": 2206,
+      "p95_us": 3185,
+      "p99_us": 4659,
+      "max_us": 4709,
+      "samples": 288
+    },
+    "boots_per_timing": 3,
+    "commands": 768,
+    "cpu_qemu_s": 25.86,
+    "wall_s": 113.747,
+    "driver_pages": 68,
+    "shell_start_pages": 123,
+    "probe_pages": 67,
+    "shell_peak_pages": 139,
+    "page_bytes": 4096
+  }
+}

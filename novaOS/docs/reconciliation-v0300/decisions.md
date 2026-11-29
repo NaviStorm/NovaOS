@@ -1,5 +1,13 @@
 # Registre des décisions d’architecture
 
+## Décision permanente sur l’extensibilité
+
+La MOA impose l’absence de limites arbitraires pour toutes les ressources matérielles et logicielles, y compris NovaFS. Elle demande un audit progressif, des quotas explicites, des structures extensibles et une qualification du coût des petites machines. [Principes et critères de revue](../principes-extensibilite.md)
+
+## Décision CPU pré-stable du 28 novembre 2026
+
+La MOA rend obligatoires la gestion générique des CPU modernes et hétérogènes sur x86_64 et AArch64, les trois politiques de placement et la qualification d’au moins 1 024 CPU logiques. La recette distingue chaque architecture, plateforme, mécanisme et niveau de preuve. Une configuration à quatre cœurs physiques ou seize vCPU couvre uniquement son profil. [Architecture CPU, jalons et recette](cpu-prestable.md)
+
 ## Décisions en vigueur pour le serveur
 
 **Premier mandat serveur du 15 novembre 2026.** Le mandat « Validation MOA de la stable serveur v0.30.0 et préparation de v0.20.0 » a pour SHA-256 `b19f19a1154519412df599e3b8b787524e44611d1477185a04e0e68df3b78a48`. Il a fixé les conditions de la stable et autorisé la publication documentaire sur la branche de réconciliation. ARC-014 à ARC-019 en conservent l’état au moment de cette décision.
@@ -103,3 +111,33 @@ Le mandat du 16 novembre 2026 autorise le catalogue embarqué, le lecteur natif 
 Le complément MOA/MOE de phase 1 fixe le français pour une étiquette BCP 47 syntaxiquement valide de langue principale `fr` et l’anglais dans tous les autres cas. L’option 2 maintient l’aide publique sans écriture P9 et exige une preuve distincte de la langue reçue par un ELF autonome. [Contrat et qualification](../documentation-v0.23.0-phase1.md)
 
 Le correctif définitif du même mandat précise la politique NovaOS après l’analyse syntaxique. Une écriture, une région ou une variante explicite doit être enregistrée. Le script IANA `Zzzz` conserve le français, la variante inconnue `zzzzz` entraîne le repli anglais. [Recette dans les deux invités](../cloture-documentation-v0.23.0-phase1.md).
+
+<a id="decision-5h"></a>
+
+## Décision 5H du 27 novembre 2026 — Autorité de distribution NovaOS
+
+Décision validée par la MOA. NovaOS prend en charge Secure Boot actif et inactif. La distribution dépend de l’autorité indépendante NovaOS. Aucun certificat commercial, abonnement ou audit commercial n’est exigé. En mode actif, appliquer la politique UEFI du propriétaire et refuser une image non admise. Seul le propriétaire peut décider d’enrôler une clé. Le diagnostic ne change ni le mode ni les clés. Hors Secure Boot, annoncer la limite de confiance et maintenir les vérifications internes.
+
+Cette décision remplace l’obligation générale d’activation formulée en 5G et son orientation commerciale. Les observations 5E–5G gardent leur portée d’origine. La frontière d’E/S approuvée en 5G, la protection DMA dès le chargement et la fermeture d’A8 demeurent applicables. Une nouvelle opération matérielle exige toujours l’arbitrage A7 correspondant. [Qualification et arbitrages](../diagnostic-uefi-5h.md)
+
+<a id="decision-5i"></a>
+
+## Décision 5I — Délégation technique A7 au laboratoire
+
+Référence de départ `4489fce73d8fe66b3406679dbb6d564d05a6c54d`. Le mandat 5I de la MOA délègue les arbitrages techniques A7 à la MOE et approuve les trois extensions de 5H pour le développement et la qualification en laboratoire. La MOE fixe les périmètres suivants.
+
+| Extension A7 | Décision MOE et limite |
+|---|---|
+| Observation passive | Mise en œuvre en 5I. Lectures typées et bornées, contrôle de la provenance des pages et des fenêtres. La capture sur Q35 suspendu est qualifiée. L’intervalle EFI repris jusqu’à HLT conserve un contre-exemple MMIO. Aucune admission DMA sur cette preuve. |
+| Protection précoce | Autorisée pour un lot ultérieur en laboratoire. Exiger un propriétaire identifié, la protection de la RAM avant usage, la séparation des demandeurs réseau/stockage et le maintien des mappings du stockage. |
+| Drainage et restitution | Autorisés pour un lot distinct en laboratoire. Exiger un bail lié au titulaire, à l’incarnation et à la génération, la clôture ciblée des transactions et les reçus d’invalidation pour chaque page. Quarantaine si la preuve manque. |
+
+L’ABI et les droits des applications restent ceux de 5H. A8 est fermé. [Matrice, preuves et conditions de 5J](../diagnostic-uefi-5i.md)
+
+## Décision MOE 5W révisée du 28 novembre 2026 — Démarrage UEFI standard
+
+Le MSI GE62 6QC reste la première cible physique. Pour STANDARD, la MOE admet une protection DMA antérieure indéterminée pour le diagnostic passif, affichée comme telle. La vérification interne des composants signés demeure obligatoire. Une future activation DMA par NovaOS exige des protections établies et contrôlées. RENFORCÉ conserve les garanties 5I–5V et refuse les preuves manquantes. Le choix du profil est explicite. L’autorisation d’essai physique A8 reste fermée. [Décision, mesures et conditions opérateur](../diagnostic-uefi-5w.md)
+
+## Clôture A8 du 28 novembre 2026 — Premier diagnostic physique STANDARD
+
+La MOA confirme la réussite du seul démarrage STANDARD x86_64 sur le MSI GE62 6QC avec la clé Kingston et Secure Boot inactif, puis le retour à Windows. L’EFI a terminé son inventaire avec zéro activation et une attribution VT-d ambiguë. A8 est clôturé pour ce support et cet essai. Tout nouvel essai physique, toute préparation de clé réelle et le passage au noyau sur matériel requièrent un mandat distinct. [Résultat physique, provenance et limites](../diagnostic-uefi-5y.md) · [Registre des qualifications](../validation/qualifications-demarrage.md)

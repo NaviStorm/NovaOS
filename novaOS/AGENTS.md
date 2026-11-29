@@ -2,6 +2,8 @@
 
 ## Noyau, ABI et services
 
+Appliquer le [contrat permanent d’extensibilité](docs/principes-extensibilite.md) aux nouvelles représentations, allocations et interfaces. Qualifier séparément capacité matérielle, format, code, quota et capacité mesurée.
+
 - Conserver le micro-noyau Rust `no_std`, la HAL propre à chaque architecture et l’isolation des processus en Ring 3 sur x86_64 et en EL0 sur AArch64. L’ABI est native. Les options inspirées de GNU appartiennent aux programmes utilisateur et n’imposent aucune sémantique POSIX au noyau. [Architecture](README.md) · [ABI native](docs/abi.md) · [Contrat CLI](docs/cli-v0.14.0.md)
 - Préserver les sélecteurs, les conventions de retour, les trames IPC et les droits des clients existants. Vérifier la capacité dans la table locale, les droits effectivement délégués et toute la plage mémoire avant la copie. Maintenir les bornes des files et l’effet de la révocation sur les descendants. [Définitions partagées](abi/native.rs) · [ABI IPC](docs/ipc-abi.md) · [Invariants de sécurité](docs/ipc-security.md)
 - Garder le chemin de stockage en espace utilisateur du client au service NovaFS, puis au service bloc et au pilote VirtIO. Le noyau valide et publie les descripteurs DMA. Le service de fichiers utilise le cœur de `novaFS/` et ses droits propres. Le shell `nsh` délègue aux commandes isolées les objets et opérations sélectionnés. [Stockage bloc](docs/stockage-bloc-v0.10.0.md) · [Intégration du moteur](docs/novafs-integration-v0.11.0.md) · [Espace de noms](docs/namespace-v0.12.0.md)
@@ -10,6 +12,10 @@
 - Garder `vi` dans un ELF utilisateur isolé. Seul `nsh` lit la réponse de confirmation et sélectionne la nouvelle destination dans la racine autorisée. Une sauvegarde refuse les noms occupés et conserve le tampon après un refus. Les réservations du texte et du journal doivent pouvoir échouer sans perdre le tampon ni la branche de rétablissement. Vérifier visuellement les changements de rendu dans la fenêtre Terminal UTM et rejouer `vi-ecran-test`. [Contrat de présentation](docs/vi-v0.16.2.md#contrat-terminal) Rejouer aussi les bancs `vi-memoire-test` et `vi-volumes-test` lors des modifications de l’éditeur. Pour une source paginée, conserver le handle et la révision ; une lecture ou une sauvegarde ambiguë doit signaler le conflit sans abandonner les modifications locales. Pour une modification de la lecture ou du transport, comparer les temps hors sondes et les compteurs du [banc de performances](docs/vi-v0.16.4.md#reproduire). [Contrat de l’éditeur](docs/vi-v0.16.1.md)
 
 - Pour un long MOUNT, distinguer une réponse de progression de l’octroi de la session. Le délai sans progression demeure borné. Une copie par plage écrit uniquement dans la candidate privée de la délégation active. [Contrats et bancs E/S](docs/es-v0.16.5.md)
+
+Pour toute future intégration des transactions natives, faire contrôler les chemins de délégation et les handles existants par la même autorité de volume. Distinguer livraison IPC, décision NovaFS durable et retrait matériel confirmé. Vérifier les trois SDK et les clients historiques avant d’exposer une opération. L’audit est soumis à la MOE pour décision. [Contrat proposé](../novaFS/docs/transactions-natives/api.fr.md) · [Recette](../novaFS/docs/transactions-natives/qualification.md)
+
+Pour les transactions du profil expérimental T1–T6, conserver le point de comparaison file-v2, les trois SDK, les baux 6F/6F.1 et le décompte distinct des dons acquittés, boîtes, dépôts et E/S. [Qualification intégrée T6](../novaFS/docs/transactions-natives/t6/README.md)
 
 ## Démarrage et protection du disque
 

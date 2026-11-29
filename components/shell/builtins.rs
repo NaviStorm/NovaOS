@@ -1,6 +1,21 @@
 use alloc::string::String;
 use nova_cli::{fileapi::Client, protocol as w, runtime as rt};
-pub const COMMANDS: &str = "[ alias break cat cd clear continue cp echo exit export false head help history journal ls man mkdir more mv nsh ps pwd return rm rmdir service tail test top touch true unalias unset vi wc";
+pub const COMMANDS: &str = "[ alias break cat cd clear continue cp df echo exit export false head help history journal ls man mkdir more mv nsh ps pwd return rm rmdir service tail test top touch true unalias unset vi wc";
+/// Session with no storage, service manager, raw console input or launcher capability.
+pub const FOCUSED_COMMANDS: &str = "[ alias break clear continue echo exit export false help history man nsh return test true unalias unset";
+pub fn available(fs: &Client) -> &'static str {
+    if fs.has_ports() { COMMANDS } else { FOCUSED_COMMANDS }
+}
+pub fn completes(name: &str, mounted: bool) -> bool {
+    mounted || FOCUSED_COMMANDS.split_whitespace().any(|enabled| enabled == name)
+        || nova_cli::command::Program::named(name, false).is_some()
+}
+pub fn focused_help(lang: nova_cli::documentation::Language) -> rt::Result<()> {
+    nova_cli::console::write(nova_cli::tty::OUTPUT, lang.select(
+        "Tab completes a command. Up/Down recall history. Ctrl+C cancels, Ctrl+D ends an empty prompt, Ctrl+L redraws.\nCtrl+O at an empty prompt hides input. Ctrl+R marks a line public for recall. File utilities accept --help and --version.\n",
+        "Tab complète une commande. Haut/Bas rappellent l’historique. Ctrl+C annule, Ctrl+D ferme une invite vide, Ctrl+L redessine.\nCtrl+O sur invite vide masque la saisie. Ctrl+R marque une ligne publique à mémoriser. Les utilitaires de fichiers acceptent --help et --version.\n",
+    ))
+}
 pub fn console_action(action: u64) -> rt::Result<()> {
     use nova_cli::tty;
     rt::value(rt::call(tty::CONSOLE, tty::SCREEN.into(), action, 0)).map(|_| ())

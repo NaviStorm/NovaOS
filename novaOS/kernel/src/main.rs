@@ -17,6 +17,22 @@ pub mod hal;
 mod hardware;
 mod heap;
 mod input;
+#[cfg(all(target_arch = "x86_64", feature = "live-video-6a"))]
+mod live_video;
+#[cfg(all(target_arch = "x86_64", feature = "live-logs-6c"))]
+mod live_logs;
+#[cfg(all(target_arch = "x86_64", feature = "live-logs-6c-qemu"))]
+mod live_usb;
+#[cfg(all(target_arch = "x86_64", feature = "live-smp-6b"))]
+mod live_smp;
+
+macro_rules! smp_stage {
+    ($stage:ident) => {
+        #[cfg(all(target_arch = "x86_64", feature = "live-smp-6b"))]
+        crate::live_smp::stage(crate::live_smp::Stage::$stage);
+    };
+}
+pub(crate) use smp_stage;
 mod memory;
 mod sched;
 mod smp;
@@ -33,14 +49,35 @@ const BANNER: &str = concat!("NovaOS v", env!("CARGO_PKG_VERSION"));
 // Sûreté : seul symbole d’entrée, désigné par ENTRY dans le script de liaison.
 #[unsafe(no_mangle)]
 pub extern "C" fn nova_start() -> ! {
+    #[cfg(all(target_arch = "x86_64", feature = "live-video-6a"))]
+    live_video::debut();
     smp::discover();
+    smp_stage!(Topology);
     hal::init();
-    let info = boot::memory().unwrap_or_else(|reason| panic!("{reason}"));
+    #[cfg(all(target_arch = "x86_64", feature = "live-video-6a"))]
+    if boot::scenario() != b"smp-test" {
+        live_video::refus(3);
+        panic!("Profil Live non admis");
+    }
+    let info = boot::memory().unwrap_or_else(|reason| {
+        #[cfg(all(target_arch = "x86_64", feature = "live-video-6a"))]
+        live_video::refus(1);
+        panic!("{reason}");
+    });
     // Sûreté : unique appel au point d’entrée Limine, sans AP ni allocateur antérieur.
     let mut memory = unsafe { memory::Memory::init(info) }
-        .unwrap_or_else(|error| panic!("Initialisation mémoire : {error:?}"));
+        .unwrap_or_else(|error| {
+            #[cfg(all(target_arch = "x86_64", feature = "live-video-6a"))]
+            live_video::refus(2);
+            panic!("Initialisation mémoire : {error:?}");
+        });
     log(format_args!("{BANNER}"));
     let scenario = boot::scenario();
+    #[cfg(feature = "net-q35-duo")]
+    if !sched::process::net_preparation::port_v1::admettre(scenario) {
+        log(format_args!("ETH3 Q35 double : scénario hors profil"));
+        hal::cpu::halt()
+    }
     if scenario.starts_with(b"mem-") {
         memory
             .test(scenario)
@@ -50,7 +87,13 @@ pub extern "C" fn nova_start() -> ! {
         memory.report("init", memory::Resident::default());
     }
     let kernel_space = memory.space_id();
+    #[cfg(all(target_arch = "x86_64", feature = "live-logs-6c"))]
+    live_logs::event(live_logs::PAGES_LIBRES, [memory.free_pages(), 0, 0, 0]);
     heap::install(memory);
+    #[cfg(all(target_arch = "x86_64", feature = "live-video-6a"))]
+    live_video::jalon(live_video::MEMOIRE);
+    #[cfg(all(target_arch = "x86_64", feature = "live-logs-6c-qemu"))]
+    live_usb::initialiser();
     if scenario.starts_with(b"heap-") {
         heap::test(scenario);
     }
@@ -58,8 +101,17 @@ pub extern "C" fn nova_start() -> ! {
 }
 
 fn main_thread() {
+    #[cfg(all(target_arch = "x86_64", feature = "live-video-6a"))]
+    live_video::jalon(live_video::ORDONNANCEUR);
+    smp_stage!(Bsp);
     boot_id::init();
     // Le diagnostic capture les tables tant que le chargeur les possède, sur le BSP seul.
+    #[cfg(all(target_arch = "x86_64", feature = "net-q35-lab"))]
+    if matches!(boot::scenario(), b"net-q35-relais" | b"net-q35-retrait") || (cfg!(feature="net-ethernet-lab") && boot::scenario()==b"net-q35-ethernet") {
+        let resultat = hardware::net_q35::executer(boot::scenario() != b"net-q35-relais");
+        log(format_args!("NET Q35 etat={resultat:?} bail=false"));
+        hal::cpu::halt()
+    }
     let inventory = match boot::scenario() {
         b"materiel-inventaire" => Some(hardware::discovery::capture(false)),
         b"materiel-inventaire-qemu" => Some(hardware::discovery::capture(true)),
@@ -86,16 +138,28 @@ fn main_thread() {
         };
         (mode, admission)
     });
+    smp_stage!(Launch);
     crate::smp::launch();
+    smp_stage!(Online);
     let start = sched::ticks();
+    #[cfg(all(target_arch = "x86_64", feature = "live-smp-6b"))]
+    let start_cycles = hal::timer::counter();
     while crate::smp::ONLINE.load(core::sync::atomic::Ordering::Acquire)
         != (1 << crate::smp::count()) - 1
     {
+        #[cfg(all(target_arch = "x86_64", feature = "live-smp-6b"))]
+        {
+            live_smp::refresh();
+            if hal::timer::counter().wrapping_sub(start_cycles) > arch::stop_budget().saturating_mul(10) {
+                live_smp::timeout();
+            }
+        }
         if sched::ticks().wrapping_sub(start) >= 5 * u64::from(sched::HZ) {
             smp::shutdown("amorcage", format_args!("secondaire sans acquittement"));
         }
         core::hint::spin_loop();
     }
+    smp_stage!(Handoff);
     let (args, screen) = boot::handoff();
     // Sûreté : tous les CPU exécutent leur pile privée et leurs propres tables, GDT/TSS
     // ou VBAR. Les réponses ont été copiées ; aucun lecteur Limine ne subsiste.
@@ -118,6 +182,21 @@ fn main_thread() {
         }
     }
     let scenario = args.as_slice();
+    #[cfg(feature = "input-6d-lab")]
+    if matches!(scenario, b"input-hid-fr" | b"input-hid-us" | b"input-ps2-fr" | b"input-ps2-us" | b"input-usb-fr" | b"input-usb-us")
+        || (cfg!(feature = "nsh-hid-6e") && matches!(scenario,
+            b"input-usb-nsh-fr" | b"input-usb-nsh-us" | b"input-hid-nsh-fr" | b"input-hid-nsh-us")) || (cfg!(feature = "nsh-novafs-6f") && matches!(scenario,
+            b"input-usb-nsh-6f-fr" | b"input-usb-nsh-6f-us" | b"input-hid-nsh-6f-fr" | b"input-hid-nsh-6f-us")) || sched::process::ipc::input::shared_volume(scenario) {
+        let result = sched::process::ipc::input::run(scenario, screen.ok());
+        log(format_args!("INPUT6D terminal {result:?}"));
+        hal::cpu::halt()
+    }
+    #[cfg(all(target_arch = "aarch64", feature = "net-arm-mesure"))]
+    if scenario==b"net-arm-p9" {
+        let r=hardware::block::qualification::net_p9();
+        hal::log(format_args!("NET ARM bilan {r:?}"));
+        hal::cpu::halt()
+    }
     #[cfg(feature = "materiel-lab")]
     if let Some(bar) = lab {
         let ok = match bar {
@@ -387,5 +466,7 @@ fn interactive(
 #[panic_handler]
 fn panic(info: &PanicInfo<'_>) -> ! {
     hal::interrupts::mask();
+    #[cfg(all(target_arch = "x86_64", feature = "live-video-6a"))]
+    live_video::panique();
     smp::shutdown("panique", format_args!("Panique du noyau : {info}"))
 }

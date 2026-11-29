@@ -18,10 +18,10 @@ LONG = ("début " + "a" * 696 + "é\n").encode() + b"".join(
 BINARY = b"avant\x1b[31m\x00apres"
 
 
-def fixture(path, sector):
+def fixture(path, sector, *, extra_files=()):
     commands = ["mkdir /documents"]
     for name, data in (
-        ("/documents/exemple.txt", EXAMPLE), ("/lignes", LONG), ("/controle", BINARY)
+        ("/documents/exemple.txt", EXAMPLE), ("/lignes", LONG), ("/controle", BINARY), *extra_files
     ):
         commands.extend([f"create {name}", f"write {name} 0 {data.hex()}"])
     commands.extend("mkdir /" + "/".join(["p"] * depth) for depth in range(1, 33))
@@ -38,12 +38,12 @@ def fixture(path, sector):
         os.link(image.name, path)
 
 
-def fixture_p9(path, sector):
+def fixture_p9(path, sector, *, extra_files=()):
     """Publier une image NEUVE. Le démarrage sur une image existante ne la convertit jamais."""
     import re
     with tempfile.TemporaryDirectory(dir=path.parent, prefix=".nova-preparation-") as tmp:
         source = Path(tmp) / "fixture.raw"
-        fixture(source, sector)
+        fixture(source, sector, extra_files=extra_files)
         with source.open("rb") as disk:
             records = subprocess.check_output([HOST, "inspect", "512", str(sector)], stdin=disk)
         ids = re.search(rb"FS=(\w+) LV=(\w+)", records)

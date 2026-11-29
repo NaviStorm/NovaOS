@@ -127,7 +127,7 @@ impl<D: Device> Engine<D> {
                 Some(c) => (c.resolve(self, path)?, &mut c.extent),
                 None => (file(self, path)?, &mut local),
             };
-            self.read_extent_data(stat, extent, offset, limit)
+            read_extent_data(self, stat, extent, offset, limit)
         })
     }
 
@@ -144,55 +144,8 @@ impl<D: Device> Engine<D> {
             if stat.kind != Kind::File {
                 return Err(Error::IsDirectory);
             }
-            self.read_extent_data(stat, &mut None, offset, limit)
+            read_extent_data(self, stat, &mut None, offset, limit)
         })
-    }
-
-    fn read_extent_data(
-        &self,
-        stat: Stat,
-        extent: &mut Option<(u64, Run)>,
-        offset: u64,
-        limit: usize,
-    ) -> Result<Vec<u8>> {
-        let length = (stat.size.saturating_sub(offset)).min(limit as u64) as usize;
-        let mut output = Vec::new();
-        output
-            .try_reserve_exact(length)
-            .map_err(|_| Error::NoMemory)?;
-        while output.len() < length {
-            let pos = offset + output.len() as u64;
-            let index = pos / BLOCK_BYTES;
-            let mut inside = (pos % BLOCK_BYTES) as usize;
-            let hit = extent.as_ref().is_some_and(|(first, run)| {
-                index
-                    .checked_sub(*first)
-                    .is_some_and(|n| n < run.hashes.len() as u64)
-            });
-            if !hit {
-                *extent = covering(self, stat.id, index)?;
-            }
-            let Some((first, run)) = extent.as_ref() else {
-                let count = (4096 - inside).min(length - output.len());
-                output.resize(output.len() + count, 0);
-                continue;
-            };
-            // La vue est stable pour cette opération. Chaque page garde sa
-            // propre référence et son contrôle d'intégrité, même dans un extent contigu.
-            for i in (index - *first) as usize..run.hashes.len() {
-                let page = checked_page(self, run.reference(i), *first + i as u64, stat.size)?;
-                let count = (4096 - inside).min(length - output.len());
-                output.extend_from_slice(&page[inside..inside + count]);
-                if output.len() == length {
-                    break;
-                }
-                inside = 0;
-            }
-            if output.len() < length {
-                *extent = None;
-            }
-        }
-        Ok(output)
     }
 
     pub fn write(&mut self, path: &str, offset: u64, bytes: &[u8]) -> Result<()> {
@@ -235,140 +188,200 @@ impl<D: Device> Engine<D> {
         bytes: &[u8],
         object: impl FnOnce(&Tx<D>) -> Result<Object>,
     ) -> Result<(crate::PreparedWrite<'_, D>, Vec<Ref>)> {
-        let end = offset
-            .checked_add(bytes.len() as u64)
-            .filter(|&v| v <= i64::MAX as u64)
-            .ok_or(Error::Invalid("dépassement de la taille logique"))?;
-        if bytes.len() > MAX_IO {
-            return Err(Error::Limit("64 Kio de données par transaction"));
-        }
-        self.prepare_write_with(|tx| {
-            let mut obj = object(tx)?;
-            if obj.stat.kind != Kind::File {
-                return Err(Error::IsDirectory);
-            }
-            if bytes.is_empty() {
-                return Ok(Vec::new());
-            }
-            let new_size = obj.stat.size.max(end);
-            if tx.manifest().atime.is_some() && new_size == obj.stat.size {
-                let mut used = 0;
-                while used < bytes.len() {
-                    let pos = offset + used as u64;
-                    let index = pos / BLOCK_BYTES;
-                    let inside = (pos % BLOCK_BYTES) as usize;
-                    let count = (4096 - inside).min(bytes.len() - used);
-                    let equal = if let Some((first, run)) = covering(tx, obj.stat.id, index)? {
-                        let old = checked_page(
-                            tx,
-                            run.reference((index - first) as usize),
-                            index,
-                            obj.stat.size,
-                        )?;
-                        old[inside..inside + count] == bytes[used..used + count]
-                    } else {
-                        bytes[used..used + count].iter().all(|&b| b == 0)
-                    };
-                    if !equal {
-                        break;
-                    }
-                    used += count;
-                }
-                if used == bytes.len() {
-                    return Ok(Vec::new());
-                }
-            }
-            tx.resize_logical(obj.stat.size, new_size)?;
-            let id = obj.stat.id;
-            let first_page = offset / BLOCK_BYTES;
-            let after_last = end.div_ceil(BLOCK_BYTES);
-            // Le cap de 64 Kio borne à 17 pages, y compris un départ non aligné.
-            let mut replaced: Vec<(u64, Run)> = Vec::new();
-            let mut fresh = Vec::with_capacity((after_last - first_page) as usize);
-            let mut used = 0;
-            let mut logical = first_page;
-            while logical < after_last {
-                // L’index de pages d’un fichier validé ne contient aucun extent
-                // au-delà de son ancienne taille. Un append non aligné
-                // conserve toutefois le contrôle et la réécriture de la page de bord.
-                let beyond_eof = logical >= obj.stat.size.div_ceil(BLOCK_BYTES);
-                let extent = if beyond_eof {
-                    None
-                } else {
-                    covering(tx, id, logical)?
-                };
-                let stop = match &extent {
-                    None if beyond_eof => after_last,
-                    Some((first, run)) => run.end(*first)?.min(after_last),
-                    None => logical + 1,
-                };
-                while logical < stop {
-                    let mut page = if let Some((first, run)) = &extent {
-                        let old = run.reference((logical - first) as usize);
-                        let page = checked_page(tx, old, logical, obj.stat.size)?;
-                        tx.retire_block(old.block)?;
-                        page
-                    } else {
-                        [0; 4096]
-                    };
-                    let inside = if logical == first_page {
-                        (offset % BLOCK_BYTES) as usize
-                    } else {
-                        0
-                    };
-                    let count = (4096 - inside).min(bytes.len() - used);
-                    page[inside..inside + count].copy_from_slice(&bytes[used..used + count]);
-                    used += count;
-                    fresh.push(tx.alloc_data(&page)?);
-                    logical += 1;
-                }
-                if let Some(extent) = extent {
-                    replaced.push(extent);
-                }
-            }
-
-            let family = Family::Extents;
-            for (first, run) in replaced {
-                let after = run.end(first)?;
-                tx.remove(family, &extent_key(id, first))?;
-                if first < first_page {
-                    let before = run.slice(0..(first_page - first) as usize);
-                    tx.put(family, extent_key(id, first).to_vec(), before.encode())?;
-                }
-                if after > after_last {
-                    let tail = run.slice((after_last - first) as usize..run.hashes.len());
-                    tx.put(family, extent_key(id, after_last).to_vec(), tail.encode())?;
-                }
-            }
-            let mut start = 0;
-            while start < fresh.len() {
-                let head = fresh[start];
-                let mut stop = start + 1;
-                while stop < fresh.len()
-                    && stop - start < MAX_RUN
-                    && fresh[stop].birth == head.birth
-                    && fresh[stop].block == head.block + (stop - start) as u64
-                {
-                    stop += 1;
-                }
-                let run = Run {
-                    first: head.block,
-                    birth: head.birth,
-                    hashes: fresh[start..stop].iter().map(|r| r.hash).collect(),
-                };
-                tx.put(
-                    family,
-                    extent_key(id, first_page + start as u64).to_vec(),
-                    run.encode(),
-                )?;
-                start = stop;
-            }
-            obj.stat.size = new_size;
-            obj.stat.revision = generation(tx)?;
-            obj.times.mtime = tx.now;
-            obj.times.ctime = tx.now;
-            save_object(tx, &obj)?;
-            Ok(fresh)
-        })
+        let end = write_end(offset, bytes)?;
+        self.prepare_write_with(|tx| stage_write(tx, offset, bytes, end, object))
     }
+}
+
+pub(super) fn read_extent_data(
+    view: &impl View,
+    stat: Stat,
+    extent: &mut Option<(u64, Run)>,
+    offset: u64,
+    limit: usize,
+) -> Result<Vec<u8>> {
+    let length = (stat.size.saturating_sub(offset)).min(limit as u64) as usize;
+    let mut output = Vec::new();
+    output
+        .try_reserve_exact(length)
+        .map_err(|_| Error::NoMemory)?;
+    while output.len() < length {
+        let pos = offset + output.len() as u64;
+        let index = pos / BLOCK_BYTES;
+        let mut inside = (pos % BLOCK_BYTES) as usize;
+        let hit = extent.as_ref().is_some_and(|(first, run)| {
+            index
+                .checked_sub(*first)
+                .is_some_and(|n| n < run.hashes.len() as u64)
+        });
+        if !hit {
+            *extent = covering(view, stat.id, index)?;
+        }
+        let Some((first, run)) = extent.as_ref() else {
+            let count = (4096 - inside).min(length - output.len());
+            output.resize(output.len() + count, 0);
+            continue;
+        };
+        // La vue est stable pour cette opération. Chaque page garde sa
+        // propre référence et son contrôle d'intégrité, même dans un extent contigu.
+        for i in (index - *first) as usize..run.hashes.len() {
+            let page = checked_page(view, run.reference(i), *first + i as u64, stat.size)?;
+            let count = (4096 - inside).min(length - output.len());
+            output.extend_from_slice(&page[inside..inside + count]);
+            if output.len() == length {
+                break;
+            }
+            inside = 0;
+        }
+        if output.len() < length {
+            *extent = None;
+        }
+    }
+    Ok(output)
+}
+
+pub(super) fn write_end(offset: u64, bytes: &[u8]) -> Result<u64> {
+    let end = offset
+        .checked_add(bytes.len() as u64)
+        .filter(|&v| v <= i64::MAX as u64)
+        .ok_or(Error::Invalid("dépassement de la taille logique"))?;
+    if bytes.len() > MAX_IO {
+        return Err(Error::Limit("64 Kio de données par transaction"));
+    }
+    Ok(end)
+}
+
+pub(super) fn stage_write<D: Device>(
+    tx: &mut Tx<'_, D>,
+    offset: u64,
+    bytes: &[u8],
+    end: u64,
+    object: impl FnOnce(&Tx<D>) -> Result<Object>,
+) -> Result<Vec<Ref>> {
+    let mut obj = object(tx)?;
+    if obj.stat.kind != Kind::File {
+        return Err(Error::IsDirectory);
+    }
+    if bytes.is_empty() {
+        return Ok(Vec::new());
+    }
+    let new_size = obj.stat.size.max(end);
+    if tx.manifest().atime.is_some() && new_size == obj.stat.size {
+        let mut used = 0;
+        while used < bytes.len() {
+            let pos = offset + used as u64;
+            let index = pos / BLOCK_BYTES;
+            let inside = (pos % BLOCK_BYTES) as usize;
+            let count = (4096 - inside).min(bytes.len() - used);
+            let equal = if let Some((first, run)) = covering(tx, obj.stat.id, index)? {
+                let old = checked_page(
+                    tx,
+                    run.reference((index - first) as usize),
+                    index,
+                    obj.stat.size,
+                )?;
+                old[inside..inside + count] == bytes[used..used + count]
+            } else {
+                bytes[used..used + count].iter().all(|&b| b == 0)
+            };
+            if !equal {
+                break;
+            }
+            used += count;
+        }
+        if used == bytes.len() {
+            return Ok(Vec::new());
+        }
+    }
+    tx.resize_logical(obj.stat.size, new_size)?;
+    let id = obj.stat.id;
+    let first_page = offset / BLOCK_BYTES;
+    let after_last = end.div_ceil(BLOCK_BYTES);
+    // Le cap de 64 Kio borne à 17 pages, y compris un départ non aligné.
+    let mut replaced: Vec<(u64, Run)> = Vec::new();
+    let mut fresh = Vec::with_capacity((after_last - first_page) as usize);
+    let mut used = 0;
+    let mut logical = first_page;
+    while logical < after_last {
+        // L’index de pages d’un fichier validé ne contient aucun extent
+        // au-delà de son ancienne taille. Un append non aligné
+        // conserve toutefois le contrôle et la réécriture de la page de bord.
+        let beyond_eof = logical >= obj.stat.size.div_ceil(BLOCK_BYTES);
+        let extent = if beyond_eof {
+            None
+        } else {
+            covering(tx, id, logical)?
+        };
+        let stop = match &extent {
+            None if beyond_eof => after_last,
+            Some((first, run)) => run.end(*first)?.min(after_last),
+            None => logical + 1,
+        };
+        while logical < stop {
+            let mut page = if let Some((first, run)) = &extent {
+                let old = run.reference((logical - first) as usize);
+                let page = checked_page(tx, old, logical, obj.stat.size)?;
+                tx.retire_block(old.block)?;
+                page
+            } else {
+                [0; 4096]
+            };
+            let inside = if logical == first_page {
+                (offset % BLOCK_BYTES) as usize
+            } else {
+                0
+            };
+            let count = (4096 - inside).min(bytes.len() - used);
+            page[inside..inside + count].copy_from_slice(&bytes[used..used + count]);
+            used += count;
+            fresh.push(tx.alloc_data(&page)?);
+            logical += 1;
+        }
+        if let Some(extent) = extent {
+            replaced.push(extent);
+        }
+    }
+
+    let family = Family::Extents;
+    for (first, run) in replaced {
+        let after = run.end(first)?;
+        tx.remove(family, &extent_key(id, first))?;
+        if first < first_page {
+            let before = run.slice(0..(first_page - first) as usize);
+            tx.put(family, extent_key(id, first).to_vec(), before.encode())?;
+        }
+        if after > after_last {
+            let tail = run.slice((after_last - first) as usize..run.hashes.len());
+            tx.put(family, extent_key(id, after_last).to_vec(), tail.encode())?;
+        }
+    }
+    let mut start = 0;
+    while start < fresh.len() {
+        let head = fresh[start];
+        let mut stop = start + 1;
+        while stop < fresh.len()
+            && stop - start < MAX_RUN
+            && fresh[stop].birth == head.birth
+            && fresh[stop].block == head.block + (stop - start) as u64
+        {
+            stop += 1;
+        }
+        let run = Run {
+            first: head.block,
+            birth: head.birth,
+            hashes: fresh[start..stop].iter().map(|r| r.hash).collect(),
+        };
+        tx.put(
+            family,
+            extent_key(id, first_page + start as u64).to_vec(),
+            run.encode(),
+        )?;
+        start = stop;
+    }
+    obj.stat.size = new_size;
+    obj.stat.revision = generation(tx)?;
+    obj.times.mtime = tx.now;
+    obj.times.ctime = tx.now;
+    save_object(tx, &obj)?;
+    Ok(fresh)
 }

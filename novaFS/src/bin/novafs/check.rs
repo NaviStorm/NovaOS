@@ -98,7 +98,7 @@ pub(super) fn volume_space(s: &VolumeAccounting) -> Value {
     json!({
         "domaine":"fs","unite_bloc_octets":BLOCK_BYTES,"capacite_blocs":s.capacity_blocks,
         "alloues_blocs":s.allocated_blocks,"vivants_blocs":s.live_blocks,"recuperables_blocs":s.recoverable_blocks,
-        "reserves_maintenance_blocs":s.maintenance_reserved,"reserves_transaction_blocs":s.transaction_reserved,
+        "reserves_maintenance_blocs":s.maintenance_reserved,"reserves_admission_blocs":s.admission_reserved,"reserves_transaction_blocs":s.transaction_reserved,
         "disponibles_blocs":s.available_blocks,"logique_octets":s.logical_bytes.to_string(),
         "quota_logique_octets":s.logical_quota_bytes,"cible_maintenance_blocs":s.maintenance_target,
         "metadonnees_allocation_ram_octets":s.allocation_metadata_bytes

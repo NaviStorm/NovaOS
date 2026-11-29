@@ -5,6 +5,8 @@ use crate::runtime::*;
 #[path = "../../abi/block.rs"]
 mod w;
 use crate::runtime::bulk;
+#[path = "stream_lane.rs"]
+mod stream_lane;
 
 // Le courtier NVMe qualifie les commandes avec une échéance matérielle de 5 s.
 // La réception du relais doit pouvoir rapporter ce statut avant son propre délai.
@@ -26,10 +28,17 @@ pub(crate) struct Block {
     pub(crate) failed_cqe: Option<crate::nvme_diagnostic::Cause>,
 }
 impl Block {
+    #[allow(dead_code)]
+    pub(crate) fn exchange_count(&self) -> u64 {
+        self.tag
+    }
     #[inline(never)]
     fn exchange(&mut self, buf: &mut w::Wire) -> Result<()> {
         self.tag = self.tag.checked_add(1).ok_or(LIMIT)?;
         send(self.tx, self.tag, buf)?;
+        self.response(buf)
+    }
+    fn response(&mut self, buf: &mut w::Wire) -> Result<()> {
         let r = receive(self.rx)?;
         if r.tag != self.tag || r.kind != 1 {
             return Err(BAD_ARGUMENT);
@@ -65,7 +74,12 @@ impl Block {
         {
             return Ok(());
         }
-        let wanted = w::IMPLEMENTED;
+        let wanted = w::IMPLEMENTED
+            | if matches!(config(1), 41 | 42) {
+                w::FEATURE_STREAM
+            } else {
+                0
+            };
         let mut frame = w::discovery(wanted, false);
         match self.exchange(&mut frame) {
             Ok(()) => self.features = w::offered(&frame, wanted).ok_or(REFUSED)?,
@@ -73,6 +87,53 @@ impl Block {
             Err(e) => return Err(e),
         }
         Ok(())
+    }
+    pub(crate) fn group_pages(&self) -> usize {
+        if self.features & w::FEATURE_STREAM != 0 {
+            w::STREAM_PAGES
+        } else {
+            1
+        }
+    }
+    pub(crate) fn stream(
+        &mut self,
+        write: bool,
+        lbas: impl Iterator<Item = u64>,
+        mut move_page: impl FnMut(usize, u64) -> Result<()>,
+    ) -> Result<usize> {
+        if self.features & w::FEATURE_STREAM == 0 {
+            return Err(DENIED);
+        }
+        let mut addresses = [0u8; 4096];
+        let mut n = 0;
+        for (dst, lba) in addresses.chunks_exact_mut(8).zip(lbas) {
+            dst.copy_from_slice(&lba.to_le_bytes());
+            n += 1;
+        }
+        let mut frame = w::stream_frame(if write { w::WRITE } else { w::READ }, n);
+        if n == 0 {
+            return Err(BAD_ARGUMENT);
+        }
+        let expected = frame;
+        self.tag = self.tag.checked_add(1).ok_or(LIMIT)?;
+        w::stream_tag(self.tag, n).ok_or(LIMIT)?;
+        bulk::put(
+            config(10),
+            w::stream_tag(self.tag, 0).ok_or(LIMIT)?,
+            &addresses[..n * 8],
+        )?;
+        send(self.tx, self.tag, &frame)?;
+        for i in 0..n {
+            let tag = w::stream_tag(self.tag, i + 1).ok_or(LIMIT)?;
+            stream_lane::wait(if write { WOULD_BLOCK } else { REFUSED }, || {
+                move_page(i, tag)
+            })?;
+        }
+        self.response(&mut frame)?;
+        if frame != expected {
+            return Err(BAD_ARGUMENT);
+        }
+        Ok(n)
     }
     fn compat_page(&mut self, first: u64, data: &mut [u8; 4096], write: bool) -> Result<()> {
         if !matches!(self.sector_size, 512 | 4096) {
@@ -161,6 +222,8 @@ impl Block {
         self.command(w::CLOSE).map(|_| ())
     }
     pub(crate) fn flush(&mut self) -> Result<()> {
+        #[cfg(feature = "t4-flight")]
+        crate::publication_witness::arm_backend(self.rx);
         self.command(w::FLUSH).map(|_| ())
     }
     fn sector(&mut self, size: usize, lba: u64, write: bool) -> Result<()> {

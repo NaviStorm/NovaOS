@@ -1,6 +1,20 @@
 # Feuille de route du serveur NovaOS jusqu’à v0.30.0
 
-**Décision MOA du 15 novembre 2026.** NovaOS v0.30.0 sera la première stable serveur généraliste complète et utilisable en mode texte. Les usages engagés comprennent l’hébergement d’une application serveur native, son administration depuis une autre machine et le rétablissement du service et des droits après incident. Le verdict sera établi sur QEMU x86_64 et QEMU AArch64. Sur chacune de ces architectures, la MOA exige aussi de compiler, lier et exécuter depuis `nsh` un programme dans chacun des trois langages Rust, C et C++. [Registre des décisions](decisions.md) · [Parcours d’acceptation](acceptation-serveur.md)
+Pour chaque architecture, distribuer une image générique sous autorité NovaOS, avec découverte du matériel et sélection des pilotes compatibles à l’exécution. Qualifier le même support avec Secure Boot actif et inactif. L’activation et l’éventuel enrôlement d’une clé relèvent du propriétaire. Aucun certificat, abonnement ou audit commercial ne conditionne la distribution. [Décision 5H](decisions.md#decision-5h)
+
+**Périmètre serveur du 15 novembre 2026, jalon redéfini le 28 novembre.** NovaOS v0.30.0 est la première pré-stable autonome. Le serveur généraliste complet et utilisable en mode texte fait partie de ses critères. Les usages engagés comprennent l’hébergement d’une application serveur native, son administration depuis une autre machine et le rétablissement du service et des droits après incident. Les qualifications serveur doivent couvrir QEMU x86_64 et QEMU AArch64. L’installation physique de la pré-stable exige sa propre autorisation de qualification. Sur chacune de ces architectures, la MOA exige aussi de compiler, lier et exécuter depuis `nsh` un programme dans chacun des trois langages Rust, C et C++. [Registre des décisions](decisions.md) · [Parcours d’acceptation](acceptation-serveur.md)
+
+## Décision CPU pré-stable du 28 novembre 2026
+
+La MOA rend obligatoires la gestion générique des CPU modernes et hétérogènes sur x86_64 et AArch64, les trois politiques de placement et la qualification d’au moins 1 024 CPU logiques. La recette distingue chaque architecture, plateforme, mécanisme et niveau de preuve. Une configuration à quatre cœurs physiques ou seize vCPU couvre uniquement son profil. [Architecture CPU, jalons et recette](cpu-prestable.md)
+
+Les jalons CPU et d’extensibilité s’ajoutent aux dépendances pré-stables. Leur affectation détaillée à une sous-version reste à arbitrer dans le calendrier réseau déjà validé le 27 novembre. [Décision réseau v0.26.0–v0.29.x](https://github.com/NaviStorm/NovaOS/blob/39b4fd1a99b8591b317ac09a5633cd63ba524c6b/novaOS/docs/reconciliation-v0300/proposition.md)
+
+## Transactions natives NovaFS
+
+La décision du 28 novembre 2026 qualifie v0.30.0 de première pré-stable autonome. Pour le stockage, maintenir les exigences du serveur et soumettre les lots de conception à la MOE avant toute réalisation. La séquence proposée couvre l’admission atomique des réservations, le lot CoW mono-volume, les contrats des services et SDK, la reprise, puis la saturation et le budget IPC. La compatibilité P9 fait partie de chaque recette. [Décision de périmètre](https://github.com/NaviStorm/NovaOS/blob/cc4f80099881c580d7c8d3632b55a0ee641fa7be/novaOS/docs/reconciliation-v0300/jalon-prestable.md) · [Audit de l’existant](../../../novaFS/docs/transactions-natives/README.md) · [Prérequis et portes T0–T6](../../../novaFS/docs/transactions-natives/qualification.md)
+
+Le dossier T6 rassemble les qualifications du profil transactionnel expérimental. L’intégration de cette lignée au système relève d’une décision MOE. L’ouverture d’un nouveau lot reste soumise à une décision MOA explicite. [Dossier de clôture](../../../novaFS/docs/transactions-natives/t6/README.md)
 
 ## Travaux conservés et déplacés
 

@@ -23,14 +23,16 @@ def main():
     arch=os.environ["NOVA_ARCH"]
     sector=args.secteur
     target={"aarch64":"aarch64-unknown-none-softfloat","x86_64":"x86_64-unknown-none"}[arch]
-    kernel=ROOT/"target"/target/"release/novaos"
+    kernel=Path(os.environ.get("NOVA_KERNEL_ELF", ROOT/"target"/target/"release/novaos")).resolve(strict=True)
     fs=ROOT.parent/"novaFS"
     host="aarch64-apple-darwin"
     subprocess.run([fs/"lab/run","build","--offline","--lib","--bin","novafs"],
                    env={**os.environ,"NOVAFS_TARGET":host},check=True)
     with tempfile.TemporaryDirectory(dir=os.environ["NOVAOS_TMPDIR"]) as temp:
         work=Path(temp)
-        lib=fs/"target"/host/"release"
+        lib=Path(os.environ.get("CARGO_TARGET_DIR",fs/"target")).resolve()/host/"release"
+        import session_cli
+        session_cli.HOST=lib/"novafs"
         oracle=work/"oracle"
         subprocess.run(["rustup","run","stable","rustc","--edition=2024","--target",host,
                         "-L","dependency="+str(lib/"deps"),"--extern","novafs="+str(lib/"libnovafs.rlib"),

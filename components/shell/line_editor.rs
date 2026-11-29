@@ -6,6 +6,7 @@ use nova_cli::{
     runtime as rt, tty,
 };
 // Fenêtre en octets : le rendu d'un scalaire imprimable occupe au plus sa taille UTF-8.
+pub const END_OF_INPUT: u64 = u64::MAX; // Private editor outcome, never returned over the ABI.
 const WINDOW: usize = 56;
 fn start_at(s: &str, mut i: usize) -> usize {
     while !s.is_char_boundary(i) {
@@ -19,7 +20,14 @@ pub fn line(
     fs: &mut nova_cli::fileapi::Client,
     aliases: &super::aliases::Aliases,
     prompt: &str,
+    private: bool,
 ) -> rt::Result<String> {
+    input.remember = false;
+    input.private = private;
+    let mut prompt = if private { "[*]> " } else { prompt };
+    let window = if !fs.has_ports() {
+        (rt::config(2) as usize).saturating_sub(prompt.len() + 1).max(4)
+    } else { WINDOW };
     console_action(tty::FRESH_LINE)?;
     write(tty::OUTPUT, prompt)?;
     let mut s = String::new();
@@ -30,9 +38,35 @@ pub fn line(
     let mut last_tab = false;
     loop {
         let key = input.next()?;
+        // A release or modifier-only report leaves the last editing action intact.
+        if matches!(key, Key::Ignore) { continue; }
         let repeat = last_tab;
         last_tab = matches!(key, Key::Tab);
         match key {
+            #[cfg(feature = "nsh-hid-6e")]
+            Key::Cancel => { write(tty::OUTPUT, "^C\n")?; return Err(rt::CANCELLED); }
+            #[cfg(feature = "nsh-hid-6e")]
+            Key::Eof if s.is_empty() => { write(tty::OUTPUT, "\n")?; return Err(END_OF_INPUT); }
+            #[cfg(feature = "nsh-hid-6e")]
+            Key::Eof if pos < s.len() => { s.remove(pos); }
+            #[cfg(feature = "nsh-hid-6e")]
+            Key::Clear => {
+                console_action(tty::CLEAR_SCREEN)?;
+                if input.private { write(tty::OUTPUT, prompt)?; continue; }
+            }
+            #[cfg(feature = "nsh-hid-6e")]
+            Key::Private if s.is_empty() => {
+                input.private = true;
+                input.remember = false;
+                prompt = "[*]> ";
+                edit(0)?;
+                console_action(tty::ERASE_EOL)?;
+                write(tty::OUTPUT, prompt)?;
+                continue;
+            }
+            #[cfg(feature = "nsh-hid-6e")]
+            Key::Remember if !input.private => { input.remember = true; continue; }
+            Key::Tab if input.private => continue,
             Key::Tab => {
                 if !super::completion::complete(fs, aliases, &mut s, &mut pos, repeat)
                     .unwrap_or(false)
@@ -48,15 +82,16 @@ pub fn line(
                 invalid = Some(rt::BAD_ARGUMENT);
                 continue;
             }
-            Key::Ignore => continue,
             Key::Char(c) => {
                 if s.len() + c.len_utf8() > tty::LINE_MAX {
                     invalid = Some(rt::LIMIT);
                     continue;
                 }
+                s.try_reserve(c.len_utf8()).map_err(|_| rt::NO_MEMORY)?;
                 s.insert(pos, c);
                 pos += c.len_utf8();
-                if pos == s.len() && pos - left <= WINDOW {
+                if input.private { continue; }
+                if pos == s.len() && pos - left <= window {
                     write(tty::OUTPUT, &s[pos - c.len_utf8()..])?;
                     continue;
                 }
@@ -66,7 +101,7 @@ pub fn line(
             Key::Delete if pos < s.len() => {
                 s.remove(pos);
             }
-            Key::Up if index > 0 => {
+            Key::Up if !input.private && index > 0 => {
                 if index == history.len() {
                     draft = (s.clone(), pos);
                 }
@@ -75,7 +110,7 @@ pub fn line(
                 pos = s.len();
                 left = 0;
             }
-            Key::Down if index < history.len() => {
+            Key::Down if !input.private && index < history.len() => {
                 index += 1;
                 if let Some(entry) = history.get(index) {
                     s = entry.clone();
@@ -98,10 +133,11 @@ pub fn line(
             }
             _ => continue,
         }
-        if pos < left || pos - left > WINDOW {
-            left = start_at(&s, pos.saturating_sub(WINDOW / 2));
+        if input.private { continue; }
+        if pos < left || pos - left > window {
+            left = start_at(&s, pos.saturating_sub(window / 2));
         }
-        let mut right = (left + WINDOW).min(s.len());
+        let mut right = (left + window).min(s.len());
         while !s.is_char_boundary(right) {
             right -= 1
         }

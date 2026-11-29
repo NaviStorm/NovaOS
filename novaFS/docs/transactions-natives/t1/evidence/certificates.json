@@ -1,0 +1,1208 @@
+{
+  "aborted-private-pair": {
+    "case": "private",
+    "events": [
+      "begin:0",
+      "grant:0",
+      "apply:0",
+      "abort:0"
+    ],
+    "observed": {
+      "files": [
+        [
+          1,
+          0,
+          "",
+          null
+        ],
+        [
+          2,
+          1,
+          "d",
+          null
+        ],
+        [
+          3,
+          1,
+          "e",
+          null
+        ],
+        [
+          4,
+          2,
+          "a",
+          1
+        ],
+        [
+          5,
+          3,
+          "b",
+          1
+        ],
+        [
+          6,
+          2,
+          "sub",
+          null
+        ],
+        [
+          7,
+          6,
+          "leaf",
+          1
+        ]
+      ],
+      "generation": 0,
+      "results": [
+        [
+          "Aborted",
+          "cancelled",
+          [
+            null
+          ]
+        ],
+        [
+          "New",
+          "",
+          []
+        ]
+      ]
+    }
+  },
+  "anchor-uncertain-new": {
+    "case": "recovery-absent",
+    "events": [
+      "prepare",
+      "F1",
+      "anchor-submit",
+      "uncertain-new",
+      "query"
+    ],
+    "observed": {
+      "F2": false,
+      "delivered": "pending",
+      "head": "new",
+      "local": "",
+      "quarantine": true,
+      "restored": false,
+      "result": "Indeterminate"
+    }
+  },
+  "anchor-uncertain-old": {
+    "case": "recovery-absent",
+    "events": [
+      "prepare",
+      "F1",
+      "anchor-submit",
+      "uncertain-old",
+      "query"
+    ],
+    "observed": {
+      "F2": false,
+      "delivered": "pending",
+      "head": "old",
+      "local": "",
+      "quarantine": true,
+      "restored": false,
+      "result": "Indeterminate"
+    }
+  },
+  "anchor-uncertain-torn": {
+    "case": "recovery-absent",
+    "events": [
+      "prepare",
+      "F1",
+      "anchor-submit",
+      "uncertain-torn",
+      "query"
+    ],
+    "observed": {
+      "F2": false,
+      "delivered": "pending",
+      "head": "torn",
+      "local": "",
+      "quarantine": true,
+      "restored": false,
+      "result": "Indeterminate"
+    }
+  },
+  "dead-client-full-inbox": {
+    "case": "holder-lifecycle",
+    "events": [
+      "arrive:0",
+      "grant:0",
+      "submit:0",
+      "fill:reply",
+      "die:0",
+      "arrive:1",
+      "complete:0",
+      "grant:1",
+      "submit:1",
+      "complete:1"
+    ],
+    "observed": {
+      "credits": [
+        false,
+        false
+      ],
+      "held": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "phases": [
+        "Done",
+        "Done"
+      ],
+      "queue": []
+    }
+  },
+  "disjoint-bypass": {
+    "case": "disjoint-credit",
+    "events": [
+      "grant:2"
+    ],
+    "observed": {
+      "credits": [
+        false,
+        false,
+        true
+      ],
+      "held": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "phases": [
+        "Queue",
+        "Queue",
+        "Owned"
+      ],
+      "queue": [
+        0,
+        1
+      ]
+    }
+  },
+  "disjoint-conservative-conflict": {
+    "case": "two-independent",
+    "events": [
+      "begin:0",
+      "begin:1",
+      "apply:0",
+      "apply:1",
+      "prepare:0",
+      "prepare:1",
+      "validate:0",
+      "validate:1",
+      "submit:0",
+      "publish:0",
+      "conflict:1"
+    ],
+    "observed": {
+      "files": [
+        [
+          1,
+          0,
+          "",
+          null
+        ],
+        [
+          2,
+          1,
+          "d",
+          null
+        ],
+        [
+          3,
+          1,
+          "e",
+          null
+        ],
+        [
+          4,
+          2,
+          "a",
+          2
+        ],
+        [
+          5,
+          3,
+          "b",
+          1
+        ],
+        [
+          6,
+          2,
+          "sub",
+          null
+        ],
+        [
+          7,
+          6,
+          "leaf",
+          1
+        ]
+      ],
+      "generation": 1,
+      "results": [
+        [
+          "Committed",
+          "",
+          [
+            null
+          ]
+        ],
+        [
+          "Conflict",
+          "version",
+          [
+            null
+          ]
+        ]
+      ]
+    }
+  },
+  "expired-client": {
+    "case": "holder-lifecycle",
+    "events": [
+      "arrive:0",
+      "grant:0",
+      "arrive:1",
+      "expire:0",
+      "grant:1"
+    ],
+    "observed": {
+      "credits": [
+        false,
+        true
+      ],
+      "held": [
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "phases": [
+        "Cancelled",
+        "Owned"
+      ],
+      "queue": []
+    }
+  },
+  "indistinguishability": {
+    "historical_F2": [
+      true,
+      false
+    ],
+    "local_observation": [
+      "old",
+      "",
+      "Indeterminate",
+      "absent",
+      false
+    ],
+    "paths": [
+      "old-image-after-confirmed-publication",
+      "old-image-without-publication"
+    ]
+  },
+  "last-op-aborts-all": {
+    "case": "last-op-refusal",
+    "events": [
+      "begin:0",
+      "grant:0",
+      "apply:0",
+      "reject:0"
+    ],
+    "observed": {
+      "files": [
+        [
+          1,
+          0,
+          "",
+          null
+        ],
+        [
+          2,
+          1,
+          "d",
+          null
+        ],
+        [
+          3,
+          1,
+          "e",
+          null
+        ],
+        [
+          4,
+          2,
+          "a",
+          1
+        ],
+        [
+          5,
+          3,
+          "b",
+          1
+        ],
+        [
+          6,
+          2,
+          "sub",
+          null
+        ],
+        [
+          7,
+          6,
+          "leaf",
+          1
+        ]
+      ],
+      "generation": 0,
+      "results": [
+        [
+          "Aborted",
+          "Exists",
+          [
+            null
+          ]
+        ]
+      ]
+    }
+  },
+  "late-extension-new-rank": {
+    "case": "extend",
+    "events": [
+      "grant:0",
+      "replan:0",
+      "grant:1"
+    ],
+    "observed": {
+      "credits": [
+        false,
+        true
+      ],
+      "held": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "phases": [
+        "Queue",
+        "Owned"
+      ],
+      "queue": [
+        0
+      ]
+    }
+  },
+  "lost-IPC-reconciled": {
+    "case": "recovery-absent",
+    "events": [
+      "prepare",
+      "F1",
+      "anchor-submit",
+      "F2",
+      "lose-reply",
+      "query"
+    ],
+    "observed": {
+      "F2": true,
+      "delivered": "lost",
+      "head": "new",
+      "local": "Committed",
+      "quarantine": false,
+      "restored": false,
+      "result": "Committed"
+    }
+  },
+  "old-handle-after-move": {
+    "case": "move-old-handle",
+    "events": [
+      "begin:0",
+      "apply:0",
+      "prepare:0",
+      "validate:0",
+      "submit:0",
+      "publish:0",
+      "begin:1",
+      "apply:1",
+      "apply:1",
+      "prepare:1",
+      "validate:1",
+      "submit:1",
+      "publish:1"
+    ],
+    "observed": {
+      "files": [
+        [
+          1,
+          0,
+          "",
+          null
+        ],
+        [
+          2,
+          1,
+          "d",
+          null
+        ],
+        [
+          3,
+          1,
+          "e",
+          null
+        ],
+        [
+          4,
+          3,
+          "new-a",
+          8
+        ],
+        [
+          5,
+          3,
+          "b",
+          1
+        ],
+        [
+          6,
+          2,
+          "sub",
+          null
+        ],
+        [
+          7,
+          6,
+          "leaf",
+          1
+        ]
+      ],
+      "generation": 2,
+      "results": [
+        [
+          "Committed",
+          "",
+          [
+            null
+          ]
+        ],
+        [
+          "Committed",
+          "",
+          [
+            1,
+            null
+          ]
+        ]
+      ]
+    }
+  },
+  "old-image-after-confirmed-publication": {
+    "case": "recovery-absent",
+    "events": [
+      "prepare",
+      "F1",
+      "anchor-submit",
+      "F2",
+      "deliver",
+      "restart-new",
+      "restore-old-image",
+      "query"
+    ],
+    "observed": {
+      "F2": true,
+      "delivered": "Committed",
+      "head": "old",
+      "local": "",
+      "quarantine": true,
+      "restored": true,
+      "result": "Indeterminate"
+    }
+  },
+  "old-image-without-publication": {
+    "case": "recovery-absent",
+    "events": [
+      "restart-old",
+      "restore-old-image",
+      "query"
+    ],
+    "observed": {
+      "F2": false,
+      "delivered": "pending",
+      "head": "old",
+      "local": "",
+      "quarantine": true,
+      "restored": true,
+      "result": "Indeterminate"
+    }
+  },
+  "policy-ABA-at-ready": {
+    "case": "policy-incarnation",
+    "events": [
+      "begin:0",
+      "apply:0",
+      "prepare:0",
+      "validate:0",
+      "rotate:0",
+      "expired-authority:0"
+    ],
+    "observed": {
+      "files": [
+        [
+          1,
+          0,
+          "",
+          null
+        ],
+        [
+          2,
+          1,
+          "d",
+          null
+        ],
+        [
+          3,
+          1,
+          "e",
+          null
+        ],
+        [
+          4,
+          2,
+          "a",
+          1
+        ],
+        [
+          5,
+          3,
+          "b",
+          1
+        ],
+        [
+          6,
+          2,
+          "sub",
+          null
+        ],
+        [
+          7,
+          6,
+          "leaf",
+          1
+        ]
+      ],
+      "generation": 0,
+      "results": [
+        [
+          "Aborted",
+          "policy-incarnation",
+          [
+            null
+          ]
+        ],
+        [
+          "New",
+          "",
+          []
+        ]
+      ]
+    }
+  },
+  "publisher-survives-client": {
+    "case": "death",
+    "events": [
+      "begin:0",
+      "grant:0",
+      "apply:0",
+      "apply:0",
+      "prepare:0",
+      "submit:0",
+      "die:0",
+      "publish:0"
+    ],
+    "observed": {
+      "files": [
+        [
+          1,
+          0,
+          "",
+          null
+        ],
+        [
+          2,
+          1,
+          "d",
+          null
+        ],
+        [
+          3,
+          1,
+          "e",
+          null
+        ],
+        [
+          4,
+          2,
+          "a",
+          2
+        ],
+        [
+          5,
+          3,
+          "b",
+          2
+        ],
+        [
+          6,
+          2,
+          "sub",
+          null
+        ],
+        [
+          7,
+          6,
+          "leaf",
+          1
+        ]
+      ],
+      "generation": 1,
+      "results": [
+        [
+          "Committed",
+          "",
+          [
+            null,
+            null
+          ]
+        ],
+        [
+          "New",
+          "",
+          []
+        ]
+      ]
+    }
+  },
+  "read-own-write": {
+    "case": "private",
+    "events": [
+      "begin:0",
+      "grant:0",
+      "apply:0",
+      "apply:0",
+      "apply:0",
+      "prepare:0",
+      "submit:0",
+      "publish:0"
+    ],
+    "observed": {
+      "files": [
+        [
+          1,
+          0,
+          "",
+          null
+        ],
+        [
+          2,
+          1,
+          "d",
+          null
+        ],
+        [
+          3,
+          1,
+          "e",
+          null
+        ],
+        [
+          4,
+          2,
+          "a",
+          2
+        ],
+        [
+          5,
+          3,
+          "b",
+          2
+        ],
+        [
+          6,
+          2,
+          "sub",
+          null
+        ],
+        [
+          7,
+          6,
+          "leaf",
+          1
+        ]
+      ],
+      "generation": 1,
+      "results": [
+        [
+          "Committed",
+          "",
+          [
+            null,
+            2,
+            null
+          ]
+        ],
+        [
+          "New",
+          "",
+          []
+        ]
+      ]
+    }
+  },
+  "ready-revoked": {
+    "case": "revoke",
+    "events": [
+      "begin:0",
+      "apply:0",
+      "prepare:0",
+      "validate:0",
+      "revoke:0"
+    ],
+    "observed": {
+      "files": [
+        [
+          1,
+          0,
+          "",
+          null
+        ],
+        [
+          2,
+          1,
+          "d",
+          null
+        ],
+        [
+          3,
+          1,
+          "e",
+          null
+        ],
+        [
+          4,
+          2,
+          "a",
+          1
+        ],
+        [
+          5,
+          3,
+          "b",
+          1
+        ],
+        [
+          6,
+          2,
+          "sub",
+          null
+        ],
+        [
+          7,
+          6,
+          "leaf",
+          1
+        ]
+      ],
+      "generation": 0,
+      "results": [
+        [
+          "Aborted",
+          "revoke",
+          [
+            null
+          ]
+        ],
+        [
+          "New",
+          "",
+          []
+        ]
+      ]
+    }
+  },
+  "receipt-lost": {
+    "case": "recovery-absent",
+    "events": [
+      "prepare",
+      "F1",
+      "anchor-submit",
+      "F2",
+      "lose-reply",
+      "lose-local-receipt",
+      "query"
+    ],
+    "observed": {
+      "F2": true,
+      "delivered": "lost",
+      "head": "new",
+      "local": "",
+      "quarantine": false,
+      "restored": false,
+      "result": "Indeterminate"
+    }
+  },
+  "replan-invalidates-private-prefix": {
+    "case": "late-footprint",
+    "events": [
+      "begin:0",
+      "grant:0",
+      "apply:0",
+      "reject:0"
+    ],
+    "observed": {
+      "files": [
+        [
+          1,
+          0,
+          "",
+          null
+        ],
+        [
+          2,
+          1,
+          "d",
+          null
+        ],
+        [
+          3,
+          1,
+          "e",
+          null
+        ],
+        [
+          4,
+          2,
+          "a",
+          1
+        ],
+        [
+          5,
+          3,
+          "b",
+          1
+        ],
+        [
+          6,
+          2,
+          "sub",
+          null
+        ],
+        [
+          7,
+          6,
+          "leaf",
+          1
+        ]
+      ],
+      "generation": 0,
+      "results": [
+        [
+          "Aborted",
+          "ReplanRequired",
+          [
+            null
+          ]
+        ]
+      ]
+    }
+  },
+  "same-run-durable-read-after-lost-ack": {
+    "case": "joint-f2",
+    "events": [
+      "tx/begin:0",
+      "tx/grant:0",
+      "tx/apply:0",
+      "tx/apply:0",
+      "tx/prepare:0",
+      "handoff",
+      "io/F1",
+      "io/anchor-submit",
+      "durable-publish",
+      "io/lose-reply",
+      "tx/begin:1",
+      "tx/apply:1",
+      "tx/apply:1",
+      "tx/prepare:1",
+      "tx/validate:1",
+      "tx/submit:1",
+      "tx/publish:1",
+      "io/query"
+    ],
+    "observed": {
+      "query": "Committed",
+      "read": [
+        2,
+        2
+      ],
+      "response": "lost"
+    }
+  },
+  "same-run-quarantine": {
+    "case": "joint-f2",
+    "events": [
+      "tx/begin:0",
+      "tx/grant:0",
+      "tx/apply:0",
+      "tx/apply:0",
+      "tx/prepare:0",
+      "handoff",
+      "io/F1",
+      "io/anchor-submit",
+      "io/uncertain-new",
+      "io/query"
+    ],
+    "observed": {
+      "device": "new",
+      "last_visible_generation": 0,
+      "query": "Indeterminate"
+    }
+  },
+  "shared-holders": {
+    "case": "two-upgrades",
+    "events": [
+      "grant:0",
+      "grant:1"
+    ],
+    "observed": {
+      "credits": [
+        true,
+        true
+      ],
+      "held": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "phases": [
+        "Owned",
+        "Owned"
+      ],
+      "queue": []
+    }
+  },
+  "skew-refused": {
+    "case": "skew",
+    "events": [
+      "begin:0",
+      "apply:0",
+      "apply:0",
+      "begin:1",
+      "apply:1",
+      "apply:1",
+      "prepare:0",
+      "prepare:1",
+      "validate:0",
+      "submit:0",
+      "publish:0",
+      "conflict:1"
+    ],
+    "observed": {
+      "files": [
+        [
+          1,
+          0,
+          "",
+          null
+        ],
+        [
+          2,
+          1,
+          "d",
+          null
+        ],
+        [
+          3,
+          1,
+          "e",
+          null
+        ],
+        [
+          4,
+          2,
+          "a",
+          0
+        ],
+        [
+          5,
+          3,
+          "b",
+          1
+        ],
+        [
+          6,
+          2,
+          "sub",
+          null
+        ],
+        [
+          7,
+          6,
+          "leaf",
+          1
+        ]
+      ],
+      "generation": 1,
+      "results": [
+        [
+          "Committed",
+          "",
+          [
+            1,
+            null
+          ]
+        ],
+        [
+          "Conflict",
+          "version",
+          [
+            1,
+            null
+          ]
+        ]
+      ]
+    }
+  },
+  "torn-reopen": {
+    "case": "recovery-absent",
+    "events": [
+      "prepare",
+      "F1",
+      "anchor-submit",
+      "uncertain-torn",
+      "restart-torn",
+      "query"
+    ],
+    "observed": {
+      "F2": false,
+      "delivered": "pending",
+      "head": "torn",
+      "local": "",
+      "quarantine": true,
+      "restored": false,
+      "result": "RecoveryRequired"
+    }
+  },
+  "two-conversions-release-old-ranks": {
+    "case": "two-upgrades",
+    "events": [
+      "grant:0",
+      "grant:1",
+      "replan:0",
+      "replan:1",
+      "grant:0",
+      "finish:0",
+      "grant:1",
+      "finish:1"
+    ],
+    "observed": {
+      "credits": [
+        false,
+        false
+      ],
+      "held": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "phases": [
+        "Done",
+        "Done"
+      ],
+      "queue": []
+    }
+  },
+  "waiting-writer": {
+    "case": "readers-writer",
+    "events": [
+      "arrive:0",
+      "grant:0",
+      "arrive:1",
+      "arrive:2",
+      "arrive:3",
+      "finish:0",
+      "grant:1"
+    ],
+    "observed": {
+      "credits": [
+        false,
+        true,
+        false,
+        false
+      ],
+      "held": [
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      "phases": [
+        "Done",
+        "Owned",
+        "Queue",
+        "Queue"
+      ],
+      "queue": [
+        2,
+        3
+      ]
+    }
+  }
+}

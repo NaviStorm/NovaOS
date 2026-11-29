@@ -1,0 +1,15 @@
+{
+  "allocated_removed": {
+    "campaign_scratch": 2834664,
+    "private_worktree_build": 50024
+  },
+  "archived_bytes": 210119797,
+  "archived_sha256": "5e1249aa2ed3560758c1136a3127286e129555d0b3f1bb78dd7544824e94ae27",
+  "free_after": 351412076,
+  "free_before": 348603384,
+  "free_delta": 2808692,
+  "private_archive_verified_members": 648,
+  "reserve": 31457280,
+  "unit": "KiB",
+  "utc": "2026-11-29T12:08:24.350436+00:00"
+}

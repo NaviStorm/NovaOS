@@ -1,5 +1,7 @@
 # Plateformes de la première stable serveur v0.30.0
 
+**Décision MOA du 28 novembre 2026.** Le noyau cible exclusivement x86_64 et AArch64. Sur les PC x86_64, UEFI est obligatoire, Secure Boot reste optionnel selon le profil. BIOS Legacy/CSM et CPU x86 32 bits sont hors support. Priorité aux standards modernes. Une technologie ancienne est conservée si une plateforme moderne admissible en a encore besoin. Les périphériques obsolètes ne créent aucune obligation de compatibilité. L’admission dépend des capacités matérielles vérifiées, sans seuil d’âge. [Principes de plateforme](../principes-extensibilite.md#plateformes-et-standards-matériels)
+
 **Décision MOA du 15 novembre 2026.** QEMU x86_64 est la référence principale. QEMU AArch64 est la deuxième référence obligatoire. Chacune doit permettre d’installer un serveur utilisable en mode texte, de l’administrer depuis une autre machine et de le récupérer après incident. Le Dynabook Tecra A50-J conserve sa priorité expérimentale. Le présent document définit les preuves futures. [Décisions MOA](decisions.md) · [Parcours bloquants de qualification](acceptation-serveur.md)
 
 ## Profils de qualification

@@ -10,3 +10,6 @@ doctest = false
 
 [lints.rust]
 unexpected_cfgs = { level = "warn", check-cfg = ['cfg(nvme_rw)'] }
+
+[features]
+transactions-t3-ffi = []

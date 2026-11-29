@@ -72,6 +72,8 @@ pub(crate) fn attach(pid: u64, epoch: u64) -> bool {
             .is_ok()
 }
 pub(crate) fn admit(pid: u64, key: u64) -> bool {
+    #[cfg(feature = "nsh-novafs-6f")]
+    if !super::focus::permits(key) { return false; }
     pid != 0
         && OWNER.load(Ordering::Acquire) == pid
         && key != 0
@@ -97,6 +99,8 @@ pub(crate) fn retire() -> Result<()> {
         OWNER.store(0, Ordering::Release);
     }
     s.phase = Phase::Closed;
+    #[cfg(feature = "nsh-novafs-6f")]
+    if super::focus::pinned() { s.quarantine = true; return Err(Error::Quarantine); }
     let retrait = match s.device.take() {
         Some(d) => d.close(),
         None => ownership::reprendre(),
@@ -296,7 +300,9 @@ pub(crate) fn private_frames() -> Result<[u64; 24]> {
         d.unit.witnesses(&mut f);
         return Ok(f);
     }
-    #[cfg(target_arch = "aarch64")]
+    #[cfg(all(target_arch = "aarch64", feature = "net-arm-lab"))]
+    { d.unit.temoins(f) }
+    #[cfg(all(target_arch = "aarch64", not(feature = "net-arm-lab")))]
     {
         Ok(f)
     }
