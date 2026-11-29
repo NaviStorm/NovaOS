@@ -1,6 +1,6 @@
 # API catalogue · expanded extraction
 
-[Offline search](../reference/catalogue.en.html) · [Module coverage](../reference/couverture.en.html) · [Native manual](../reference/manuel.en.md) · [Français](inventaire-integral.fr.md)
+[Offline search](../reference/index.en.html) · [Module coverage](../reference/couverture.en.html) · [Native manual](../reference/manuel.en.md) · [Français](inventaire-integral.fr.md)
 
 Open `reference/index.en.html` in a browser supporting local scripts and `DecompressionStream("gzip")`. Search includes native APIs, historical entries and SDK observations. Select a provider, module, edition, target profile or letter and submit the search. An entry lists all observations for its identifier. Existing bookmarks to historical entries open their detailed reference.
 

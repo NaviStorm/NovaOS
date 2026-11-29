@@ -2,19 +2,21 @@
 
 [Catalogue étendu et couverture](catalogue/inventaire-integral.fr.md) · [Expanded catalogue and coverage](catalogue/inventaire-integral.en.md)
 
-Les mesures de 9 257 identifiants et 273 fichiers ci-dessous décrivent la livraison historique `8692d831`. / The 9,257 identifiers and 273 files below describe the historical release `8692d831`.
+Les deux accueils présentent le catalogue intégral. Le générateur compte une fois chaque identifiant et additionne les observations des fiches historiques et des collectes étendues. Les favoris des anciennes éditions conservent leur fiche, leur observation et leurs filtres. Le tableau de couverture ci-dessous décrit la livraison historique `8692d831`.
+
+Both homepages open the full catalogue. The generator counts each identifier once and adds the observations in the historical entries and the expanded collections. Earlier bookmarks retain the entry, observation and filters. The coverage table below describes the historical release `8692d831`.
 
 [Français — HTML](reference/index.html) · [English — HTML](reference/index.en.html) · [Manuel natif](reference/manuel.fr.md) · [Native manual](reference/manuel.en.md)
 
 ## Consultation en français
 
-Ouvrir `reference/index.html` dans un navigateur et conserver le dossier `reference/` entier pour le déplacer. La recherche accepte un nom ou un identifiant stable. L’index alphabétique classe les noms affichés. Les filtres système, composant, module, domaine et édition portent ensemble sur une même observation. Le lien d’un résultat ouvre précisément cette observation. Le sélecteur de la fiche donne accès aux autres éditions et architectures. Le changement de langue conserve la sélection.
+Ouvrir `reference/index.html` dans un navigateur et conserver le dossier `reference/` entier pour le déplacer. La recherche accepte un nom ou un identifiant stable. L’index alphabétique classe les noms affichés. Les filtres fournisseur, système, composant, module, domaine, architecture et édition portent ensemble sur une même observation. Le lien d’un résultat ouvre précisément cette observation. Le sélecteur de la fiche donne accès aux autres éditions et architectures. Le changement de langue conserve la sélection.
 
 Les fiches, la recherche, les exemples, les licences et les manuels fonctionnent sans serveur. JavaScript local est nécessaire pour les fiches HTML. Les références des éditeurs sont indiquées en clair et leur consultation en ligne est facultative. Chaque fiche présente les lacunes propres à l’observation choisie. Une version du SDK, du manuel fournisseur ou de la métadonnée garde son axe de version. Les retraits et les cibles planifiées restent consultables. Les indications d’implémentation et de qualification d’une API externe concernent son adaptation dans NovaOS.
 
 ## Reading in English
 
-Open `reference/index.en.html` in a browser. Copy the entire `reference/` directory to move the documentation. Search by name or stable ID. The alphabetical index uses displayed names. System, component, module, domain and edition filters must all match the same observation. Following a result opens that observation. The entry selector lists other editions and architectures. Switching languages preserves the selection.
+Open `reference/index.en.html` in a browser. Copy the entire `reference/` directory to move the documentation. Search by name or stable ID. The alphabetical index uses displayed names. Provider, system, component, module, domain, architecture and edition filters must all match the same observation. Following a result opens that observation. The entry selector lists other editions and architectures. Switching languages preserves the selection.
 
 Entries, search, examples, licences and both manuals work without a server. HTML entries require local JavaScript. Official references remain visible offline and can optionally be opened online. Each entry lists the gaps for its selected observation. SDK editions, vendor manual releases and metadata versions retain their own version axes. Withdrawn entries and planned targets remain accessible. External implementation and qualification fields describe the corresponding NovaOS adapter.
 
@@ -48,11 +50,11 @@ python3 -B novaOS/scripts/catalogue_api_externes.py
 python3 -B novaOS/tests/reference_api.py -v
 ```
 
-Le générateur lit le catalogue versionné, le registre, les fiches bilingues, les témoins et l’archive verrouillée du SDK. Les nouveaux identifiants entrent automatiquement dans l’index et les fiches. Les identifiants natifs entrent également dans les manuels. Le contrôle ordinaire du catalogue compare les sorties attendues aux octets distribués. `build --out DOSSIER` reconstruit une copie indépendante et `verify --out DOSSIER` la contrôle. Le script et la feuille de style locaux sont les deux ressources de présentation partagées.
+Le générateur lit le catalogue versionné, le registre, les fiches bilingues, les témoins et l’archive verrouillée du SDK. Les nouveaux identifiants entrent automatiquement dans l’index et les fiches. Les identifiants natifs entrent également dans les manuels. Le contrôle ordinaire du catalogue compare les sorties attendues aux octets distribués. `build --out DOSSIER` reconstruit une copie indépendante et `verify --out DOSSIER` la contrôle. Les deux langues partagent la feuille de style, le moteur de recherche et les lecteurs de fiches.
 
-The generator reads the versioned catalogue, register, bilingual sheets, workloads and pinned SDK archive. New IDs enter the index and entries automatically. Native IDs also enter the manuals. The ordinary catalogue check compares the expected output with the distributed bytes. Use `build --out DIRECTORY` for an independent build and `verify --out DIRECTORY` to check it. The local script and stylesheet are the two shared presentation assets.
+The generator reads the versioned catalogue, register, bilingual sheets, workloads and pinned SDK archive. New IDs enter the index and entries automatically. Native IDs also enter the manuals. The ordinary catalogue check compares the expected output with the distributed bytes. Use `build --out DIRECTORY` for an independent build and `verify --out DIRECTORY` to check it. Both languages share the stylesheet, search engine and entry readers.
 
-### Qualification de cette édition · Qualification of this edition
+### Qualification de la référence historique · Historical reference qualification
 
 - Les huit contrôles documentaires rapprochent tous les identifiants et observations de la source, les ancres des manuels et les liens internes. Ils vérifient la parité FR/EN, les inconnues, les exemples, l’historique et l’arrivée d’une API fictive. Les 15 contrôles historiques du catalogue ont réussi. / Eight documentation checks reconcile every ID and observation with the source, verify manual anchors and internal links, and exercise language parity, unknowns, examples, history and a synthetic future ID. All 15 historical catalogue checks passed.
 - Deux générations avec Python 3.15 et 3.12 ont produit les mêmes 273 fichiers, comparés par SHA-256. La distribution locale occupe 26 605 229 octets. / Two builds with Python 3.15 and 3.12 produced the same 273 files, compared by SHA-256. The local distribution contains 26,605,229 bytes.
@@ -63,4 +65,13 @@ Le test navigateur utilise Node et Chromium déjà installés sur l’hôte. Dé
 
 ```sh
 node novaOS/tests/reference_api_navigateur.mjs
+```
+
+
+Après publication, le même parcours peut vérifier les deux accueils HTTPS de `docs.novaos.fr` et les favoris des éditions précédentes. Le mode par défaut continue à exercer les fichiers locaux hors connexion.
+
+After deployment, the same browser checks both HTTPS entry points on `docs.novaos.fr` and bookmarks from previous releases. The default test still exercises local files offline.
+
+```sh
+node novaOS/tests/reference_api_navigateur.mjs --public
 ```

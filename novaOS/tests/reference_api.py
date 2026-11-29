@@ -58,7 +58,7 @@ class Reference(unittest.TestCase):
             self.assertEqual(len(profiles),len(c["rows"]))
             for idx,row in zip(profiles,c["rows"],strict=True):
                 self.assertEqual(self.index["profiles"][idx],
-                                 [row["platform"],row["component"],row["module"],row["domain"],row["edition_axis"]+" · "+row["edition"]])
+                                 [row["platform"],row["component"],row["module"],row["domain"],row["edition_axis"]+" · "+row["edition"],row.get("architecture","")])
 
     def test_all_native_manual_entries_and_anchors(self):
         ids = {r["id"] for r in self.raw if r["provider"] in ("novaos","nova-sdk")}
@@ -90,6 +90,30 @@ class Reference(unittest.TestCase):
                 for k in ("native_ids","replacement"):
                     for link in row.get(k,"").split():
                         self.assertIn(link,self.cards)
+
+    def test_combined_homepages_and_bookmarks(self):
+        assets = HERE.parents[1] / "scripts/inventaire_externe/integral"
+        sys.path.insert(0,str(assets))
+        import importlib.util
+        spec=importlib.util.spec_from_file_location("nova_site",assets/"site.py")
+        module=importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        homepage=module.homepage
+        meta=js_data(OUT/"integral/meta.js")
+        observed=meta["observations"]+sum(len(e[3]) for e in self.index["entries"])
+        self.assertEqual(meta["totalObservations"],observed)
+        for lang in LANGS:
+            home=(OUT/page_name(lang)).read_bytes()
+            self.assertEqual(home,(OUT/f"catalogue.{lang}.html").read_bytes())
+            self.assertEqual(home,homepage(lang,meta["total"],observed))
+            sep=" " if lang=="fr" else ","
+            text=home.decode()
+            for n in [meta["total"],observed]:
+                self.assertIn(f"{n:,}".replace(",",sep),text)
+            self.assertEqual(text.count("<form "),1)
+            self.assertIn("integral/meta.js",text)
+            self.assertNotIn("location.replace",text)
+            self.assertIn(f"{12345:,}".replace(",",sep),homepage(lang,12345,67890).decode())
 
     def test_language_parity(self):
         fr,en = [js_data(OUT/f"data/ui.{lang}.js") for lang in LANGS]
@@ -143,7 +167,7 @@ class Reference(unittest.TestCase):
         files = dict(outputs({ident:synthetic}))
         for lang in LANGS:
             self.assertIn(ident,files[f"manuel.{lang}.md"])
-            self.assertIn(page_name(lang),files)
+            self.assertNotIn(page_name(lang),files)  # The combined generator owns the two entry points.
         self.assertIn(ident,files["data/index.js"])
         self.assertIn(ident,files["data/"+hashlib.sha256(ident.encode()).hexdigest()[:2]+".js"])
 

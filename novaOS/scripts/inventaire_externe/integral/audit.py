@@ -95,10 +95,12 @@ def website():
             observations+=len(ps)
     historical=json.loads((folder/"data/index.js").read_text().split("=",1)[1][:-2])
     assert ids=={e[0] for e in historical["entries"]} and observations==m["observations"]
+    total_observations=observations+sum(len(entry[3]) for entry in historical["entries"])
+    assert total_observations==m["totalObservations"]
     files=[p for p in folder.rglob("*") if p.is_file()]
     assert max(p.stat().st_size for p in files)<100*1024**2
     assert sum(p.stat().st_size for p in files)<1024**3
-    print(json.dumps(dict(ids=m["total"],historical=len(ids),observations=observations,files=len(files),
+    print(json.dumps(dict(ids=m["total"],historical=len(ids),observations=observations,total_observations=total_observations,files=len(files),
                      bytes=sum(p.stat().st_size for p in files),largest=max(p.stat().st_size for p in files))))
 
 

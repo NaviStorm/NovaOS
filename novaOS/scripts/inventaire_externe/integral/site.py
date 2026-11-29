@@ -10,6 +10,7 @@ import os
 from pathlib import Path
 import sqlite3
 import tempfile
+import unicodedata
 import shutil
 from collections import Counter, defaultdict
 
@@ -57,6 +58,16 @@ class Destination:
         self.put("integral/"+name+".js",b'NovaPacked("'+name.encode()+b'","'+data+b'");\n')
 
 
+def homepage(lang, identifiers, observations):
+    template=(ASSETS/"web"/f"catalogue.{lang}.html").read_text()
+    separator=" " if lang=="fr" else ","
+    for marker,count in (("@@IDENTIFIERS@@",identifiers),("@@OBSERVATIONS@@",observations)):
+        if template.count(marker)!=1:
+            raise ValueError(f"missing or duplicate count marker: {marker}")
+        template=template.replace(marker,f"{count:,}".replace(",",separator))
+    return template.encode()
+
+
 def build(out,work,check=False):
     dest=Destination(out,check)
     profiles=[]
@@ -77,10 +88,10 @@ def build(out,work,check=False):
                                ((r[0],i,r[1],r[2],r[3],json_bytes(r[4]).decode()) for r in projected_rows(m)))
         old=json.loads((out/"data/index.js").read_text().split("=",1)[1].removesuffix(";\n"))
         oldprofiles=len(profiles)
-        for system,component,mod,dom,version in old["profiles"]:
+        for system,component,mod,dom,version,arch in old["profiles"]:
             def en(v):
                 return v[1] if isinstance(v,list) else v
-            profiles.append([en(system),en(mod),en(version),"",en(dom),"","",en(component)])
+            profiles.append([en(system),en(mod),en(version),en(arch),en(dom),"","",en(component)])
         for ident,name,_,ps in old["entries"]:
             db.execute("INSERT INTO idx VALUES(?,?,?,?,?)",(ident,name,name.casefold(),json_bytes([oldprofiles+p for p in sorted(set(ps))]).decode(),"reference"))
         # Group observations sharing exactly the same declaration; keep every independent profile.
@@ -102,10 +113,17 @@ def build(out,work,check=False):
                 result[ident]=[[ps,n,k,s,json.loads(f)] for (n,k,s,f),ps in group.items()]
             dest.payload("d"+bucket,result)
         search=[]
+        search_letters={}
         cur=db.execute("SELECT name,id,profiles,kind FROM idx ORDER BY sort,id")
         while rows:=cur.fetchmany(6000):
             name="s"+str(len(search))
             entries=[[n,i,json.loads(ps),kind] for n,i,ps,kind in rows]
+            initials=set()
+            for label, *_ in entries:
+                normalized="".join(c for c in unicodedata.normalize("NFKD",label) if not unicodedata.category(c).startswith("M"))
+                first=normalized.lower()[:1]
+                initials.add(first.upper() if "a"<=first<="z" else "#")
+            search_letters[name]="".join(sorted(initials))
             used=sorted({v for _,_,ps,_ in entries for v in ps})
             dest.payload(name,entries)
             search.append([name,len(rows),rows[0][0],rows[-1][0],used])
@@ -122,17 +140,22 @@ def build(out,work,check=False):
     with (BASE/"domaines.csv").open() as f:
         domain_labels={k:[r["fr"],r["en"]] for r in csv.DictReader(f) for k in (r["id"],r["en"])}
     enrichments=json.loads((ASSETS/"enrichment.json").read_bytes())
-    metadata=dict(domainLabels=domain_labels,enrichments=enrichments,mappings=mappings,schema=1,total=total,observations=obs,legacy=len(old["entries"]),profiles=profiles,
-                  search=search,stats=stats,legacyStart=oldprofiles,reviewed=sorted(e[0] for e in old["entries"]))
+    historical_observations=sum(len(entry[3]) for entry in old["entries"])
+    metadata=dict(totalObservations=obs+historical_observations,domainLabels=domain_labels,enrichments=enrichments,mappings=mappings,schema=1,total=total,observations=obs,legacy=len(old["entries"]),profiles=profiles,
+                  search=search,searchLetters=search_letters,stats=stats,legacyStart=oldprofiles,reviewed=sorted(e[0] for e in old["entries"]))
     dest.put("integral/meta.js",b"window.NOVA_CORPUS="+json_bytes(metadata)+b";\n")
     for lang in ("fr","en"):
         dest.put("couverture."+lang+".html",coverage_page(lang,manifests,stats,len(old["entries"]),total))
-    for filename in ("catalogue.js","catalogue.fr.html","catalogue.en.html"):
+        home="index.html" if lang=="fr" else "index.en.html"
+        html=homepage(lang,total,metadata["totalObservations"])
+        dest.put(home,html)
+        dest.put(f"catalogue.{lang}.html",html)
+    for filename in ("catalogue.js","interface.js"):
         dest.put(filename,(ASSETS/"web"/filename).read_bytes())
     extras={p.relative_to(out).as_posix() for p in (out/"integral").glob("*.js")}-dest.names
     if extras:
         raise ValueError("unreferenced generated files "+str(sorted(extras)))
-    print(json.dumps(dict(total=total,legacy=metadata["legacy"],observations=obs,providers=stats,files=len(dest.names)),ensure_ascii=False))
+    print(json.dumps(dict(total=total,legacy=metadata["legacy"],observations=obs,totalObservations=metadata["totalObservations"],providers=stats,files=len(dest.names)),ensure_ascii=False))
 
 
 if __name__=="__main__":

@@ -1,15 +1,20 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
-<title>API reference · NovaOS</title><link rel="stylesheet" href="style.css">
-<script defer src="data/ui.en.js"></script><script defer src="data/index.js"></script><script defer src="interface.js"></script></head>
-<body><header><strong>NovaOS / Offline documentation</strong><nav><a id="language" hreflang="fr" href="index.html">Français</a></nav></header>
-<main><noscript>Search and HTML entries require local JavaScript. The native manual is also available in Markdown.</noscript><section id="listing"><h1>API reference</h1><p>9,257 identifiers · 479 Native APIs · 22,379 observations</p>
-<p><a href="catalogue.en.html">Search the complete catalogue of SDKs, standards and NovaOS APIs</a></p><p class="muted">Filter observations by edition. Status describes the evidence for that edition. Planned targets and delivered availability have separate fields.</p><label>Search by name or identifier<input id="q" type="search" autocomplete="off"></label>
-<div class="filters"><label>System or platform<select id="system"><option value="">All</option></select></label><label>Component<select id="component"><option value="">All</option></select></label><label>Catalogue module<select id="module"><option value="">All</option></select></label><label>Domain<select id="domain"><option value="">All</option></select></label><label>Source and edition<select id="version"><option value="">All</option></select></label></div><button id="reset" type="button">Clear filters</button>
-<h2>Alphabetical index</h2><nav id="letters" aria-label="Alphabetical index"></nav>
-<h2 id="count" tabindex="-1" aria-live="polite">Results</h2><p id="none" hidden>No APIs match these filters.</p><ul id="results"></ul>
-<nav class="pager" aria-label="Page"><button id="previous" type="button">Previous</button><span id="position"></span><button id="next" type="button">Next</button></nav>
-</section><section id="detail" hidden><a id="back" href="#">Back to index</a><h1 id="detailName"></h1><p class="identifier" id="identifier"></p>
-<label>Observations by edition and architecture<select id="observation"></select></label><div id="fields"></div></section></main>
-<footer><a href="manuel.en.md">Native API manual in Markdown</a><a href="sources.en.html">Licences and provenance</a><small>Declarations and technical metadata retain their source language.</small></footer></body></html>
+<title>API catalogue · NovaOS</title><link rel="stylesheet" href="style.css">
+<script defer src="integral/meta.js"></script><script defer src="data/ui.en.js"></script><script defer src="data/index.js"></script><script defer src="interface.js"></script><script defer src="catalogue.js"></script></head>
+<body><header><strong>NovaOS / API</strong><nav><a id="language" hreflang="fr" href="index.html">Français</a></nav></header>
+<main><noscript>JavaScript is required to open catalogue shards.</noscript><section id="browse"><h1>API catalogue</h1><p id="total">1,521,083 identifiers · 4,737,688 observations</p><p>Search works offline. Editions identify the sources observed.</p>
+<form id="searchForm"><label>Name or identifier<input type="search" id="q" autocomplete="off"></label><div class="filters">
+<label>Provider or collection<select id="provider"></select></label>
+<label>System or platform<select id="system"></select></label>
+<label>Component or library<select id="component"></select></label>
+<label>Module<select id="module"></select></label>
+<label>Observed edition<select id="edition"></select></label>
+<label>Architecture or profile<select id="arch"></select></label>
+<label>Domain<select id="domain"></select></label>
+<label>All letters<select id="letter"></select></label>
+</div><button>Search</button> <button id="reset" type="button">Reset</button></form>
+<h2 id="count" aria-live="polite"></h2><ol id="results"></ol><nav class="pager"><button id="prev">Previous</button><span id="pos"></span><button id="next">Next</button></nav></section>
+<section id="detail" hidden><a id="back" href="#">Back to results</a><h1 id="name"></h1><p id="ident" class="identifier"></p><label>Observation<select id="observation"></select></label><dl id="facts"></dl><div id="fields"></div></section><p role="alert" id="error"></p></main>
+<footer><a href="sources.en.html">Sources and licences</a><a href="couverture.en.html">Coverage by source</a><a href="manuel.en.md">Native Markdown manual</a></footer></body></html>

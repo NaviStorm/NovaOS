@@ -1,6 +1,6 @@
 # Catalogue des API · extraction étendue
 
-[Recherche hors ligne](../reference/catalogue.fr.html) · [Couverture par module](../reference/couverture.fr.html) · [Manuel natif](../reference/manuel.fr.md) · [English](inventaire-integral.en.md)
+[Recherche hors ligne](../reference/index.html) · [Couverture par module](../reference/couverture.fr.html) · [Manuel natif](../reference/manuel.fr.md) · [English](inventaire-integral.en.md)
 
 Ouvrir `reference/index.html` dans un navigateur prenant en charge les scripts locaux et `DecompressionStream("gzip")`. La recherche porte sur les API natives, les fiches historiques et les observations des SDK. Choisir un fournisseur, un module, une édition, un profil ou une lettre puis lancer la recherche. Une fiche présente les observations disponibles pour son identifiant. Un lien conservé vers une ancienne fiche ouvre toujours sa référence détaillée.
 

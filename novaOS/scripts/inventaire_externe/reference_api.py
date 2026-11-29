@@ -30,32 +30,6 @@ def page_name(lang):
     return "index.html" if lang == "fr" else "index.en.html"
 
 
-def page(lang, totals):
-    t = {k:escape(translated(v, lang)) for k,v in TEXT.items()}
-    other = "English" if lang == "fr" else "Français"
-    complete = "Rechercher dans le catalogue intégral des SDK, standards et API NovaOS" if lang == "fr" else "Search the complete catalogue of SDKs, standards and NovaOS APIs"
-    filters = "".join(f'<label>{t[key]}<select id="{key}"><option value="">{t["all"]}</option></select></label>'
-                      for key in ("system", "component", "module", "domain", "version"))
-    count = " · ".join(f'{n:,} {t[k]}'.replace(",", " " if lang == "fr" else ",")
-                       for n,k in zip(totals, ("indexed","native","observations")))
-    return f"""<!doctype html>
-<html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' file:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
-<title>{t["title"]} · NovaOS</title><link rel="stylesheet" href="style.css">
-<script defer src="data/ui.{lang}.js"></script><script defer src="data/index.js"></script><script defer src="interface.js"></script></head>
-<body><header><strong>NovaOS / {t["local"]}</strong><nav><a id="language" hreflang="{'en' if lang=='fr' else 'fr'}" href="{page_name('en' if lang=='fr' else 'fr')}">{other}</a></nav></header>
-<main><noscript>{t["noscript"]}</noscript><section id="listing"><h1>{t["title"]}</h1><p>{count}</p>
-<p><a href="catalogue.{lang}.html">{complete}</a></p><p class="muted">{t["guide"]}</p><label>{t["search"]}<input id="q" type="search" autocomplete="off"></label>
-<div class="filters">{filters}</div><button id="reset" type="button">{t["reset"]}</button>
-<h2>{t["alphabet"]}</h2><nav id="letters" aria-label="{t["alphabet"]}"></nav>
-<h2 id="count" tabindex="-1" aria-live="polite">{t["results"]}</h2><p id="none" hidden>{t["empty"]}</p><ul id="results"></ul>
-<nav class="pager" aria-label="{t["page"]}"><button id="previous" type="button">{t["previous"]}</button><span id="position"></span><button id="next" type="button">{t["next"]}</button></nav>
-</section><section id="detail" hidden><a id="back" href="#">{t["back"]}</a><h1 id="detailName"></h1><p class="identifier" id="identifier"></p>
-<label>{t["records"]}<select id="observation"></select></label><div id="fields"></div></section></main>
-<footer><a href="manuel.{lang}.md">{t["manual"]}</a><a href="sources.{lang}.html">{t["licences"]}</a><small>{t["sourceText"]}</small></footer></body></html>
-"""
-
-
 def provenance(lang, licences, sdk_ref):
     t = lambda key: translated(TEXT[key], lang)
     # Preserve original upstream notices. Rebase the catalogue attribution document's
@@ -158,7 +132,6 @@ def assignment(name, value):
 
 
 def outputs(cards):
-    totals = (len(cards), sum(c["native"] for c in cards.values()), sum(len(c["rows"]) for c in cards.values()))
     # Stable shards and stable entry URLs when the catalogue grows.
     buckets = defaultdict(dict)
     entries, profiles, indexes = [], [], {}
@@ -167,7 +140,7 @@ def outputs(cards):
         buckets[key][ident] = card
         observations = []
         for r in card["rows"]:
-            p = (r["platform"],r["component"],r["module"],r["domain"],r["edition_axis"]+" · "+r["edition"])
+            p = (r["platform"],r["component"],r["module"],r["domain"],r["edition_axis"]+" · "+r["edition"],r.get("architecture",""))
             if p not in indexes:
                 indexes[p] = len(profiles)
                 profiles.append(p)
@@ -186,12 +159,10 @@ def outputs(cards):
     sdk_ref = next((r["reference"] for c in cards.values() for r in c["rows"] if r.get("library")=="nova-system"), "")
     for lang in LANGS:
         text = {k:translated(v,lang) for k,v in TEXT.items()}
-        yield page_name(lang), page(lang,totals)
         yield f"data/ui.{lang}.js", assignment("window.NOVA_UI", dict(lang=lang,labels=text,groups=GROUPS))
         yield f"manuel.{lang}.md", manual(cards,lang)
         yield f"sources.{lang}.html", provenance(lang,licences,sdk_ref)
-    for asset in ("style.css","interface.js"):
-        yield asset,(OUT/asset).read_bytes()
+    yield "style.css",(OUT/"style.css").read_bytes()
 
 
 def generate(out, verify=False):
@@ -211,8 +182,8 @@ def generate(out, verify=False):
         stale = {p.relative_to(out).as_posix() for p in (out/folder).glob("*") if p.is_file()} - expected
         if stale:
             raise ValueError("fichiers obsolètes à examiner : " + ", ".join(sorted(stale)))
-    print(f"{len(cards)} identifiants, {sum(c['native'] for c in cards.values())} natifs, "
-          f"{sum(len(c['rows']) for c in cards.values())} observations, {len(expected)} fichiers")
+    print(f"Fiches historiques · {len(cards)} identifiants, {sum(c['native'] for c in cards.values())} natifs, "
+          f"{sum(len(c['rows']) for c in cards.values())} observations, {len(expected)} fichiers",flush=True)
 
 
 if __name__ == "__main__":
