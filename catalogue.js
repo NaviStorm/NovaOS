@@ -5,10 +5,28 @@
   const say = (a, b) => fr ? a : b;
   const $ = id => document.getElementById(id);
   const legacy = fr ? "index.html" : "index.en.html";
-  const params = () => new URLSearchParams(location.hash.slice(1));
+  const params = () => {
+    const p = new URLSearchParams(location.hash.slice(1));
+    if (p.has("version") && !p.has("edition")) p.set("edition", p.get("version"));
+    p.delete("version");
+    p.delete("reference");
+    if (p.has("domain")) p.set("domain", domain(p.get("domain")));
+    return p;
+  };
   const normalize = s => s.normalize("NFKD").replace(/\p{M}/gu, "").toLowerCase();
   const alpha = s => /^[a-z]/.test(normalize(s)) ? normalize(s)[0].toUpperCase() : "#";
-  const facets = ["provider","module","edition","arch","domain"];
+  const facets = ["provider","module","edition","arch","domain","system","component"];
+  const domain = value => meta.domainLabels[value]?.[1] || value;
+  const systems = {
+    "Apple macOS":"macOS", "Apple C/Objective-C":"macOS", Microsoft:"Windows",
+    Linux:"Linux", "Linux UAPI":"Linux", "GNU C headers":"GNU/Linux", "GNU glibc":"GNU/Linux",
+    musl:"Linux", "POSIX man-pages":"POSIX", "POSIX Issue 8":"POSIX", Khronos:"Cross-platform",
+    Qt:"Cross-platform", "Qt meta-object":"Cross-platform", "Qt QML":"Cross-platform",
+    "GObject Introspection":"Cross-platform", SQLite:"Cross-platform", libuv:"Cross-platform",
+    OpenSSL:"Cross-platform"
+  };
+  const filterProfiles = meta.profiles.map(([provider, module, edition, arch, d, , , component], i) =>
+    [provider, module, edition, arch, domain(d), i >= meta.legacyStart ? provider : systems[provider] || "", component || module]);
   const pageSize = 48;
   const cache = new Map();
   const pending = new Map();
@@ -49,8 +67,10 @@
   function populate(p) {
     const selected = facets.map(k=>p.get(k)||"");
     facets.forEach((k,i) => {
-      const possible = meta.profiles.filter(row => i===0 || !selected[0] || row[0]===selected[0]);
-      const values = [...new Set(possible.map(row=>row[i]).filter(Boolean))].sort();
+      const possible = filterProfiles.filter(row =>
+        (k === "provider" || !selected[0] || row[0] === selected[0]) &&
+        (k === "system" || !selected[5] || row[5] === selected[5]));
+      const values = [...new Set([...possible.map(row=>row[i]), selected[i]].filter(Boolean))].sort();
       $(k).replaceChildren(option("",say("Tous","All")),...values.map(v=>option(v,k==="domain" ? (meta.domainLabels[v]?.[fr?0:1]||v) : v)));
       $(k).value=selected[i];
     });
@@ -151,7 +171,7 @@
     populate(p);
     const query=normalize((p.get("q")||"").trim()), letter=p.get("letter")||"";
     const filter=facets.map(k=>p.get(k)||"");
-    const allow=new Set(meta.profiles.flatMap((v,i)=>filter.every((f,j)=>!f||v[j]===f)?[i]:[]));
+    const allow=new Set(filterProfiles.flatMap((v,i)=>filter.every((f,j)=>!f||v[j]===f)?[i]:[]));
     const page=Math.max(1,Number.parseInt(p.get("page"),10)||1), start=(page-1)*pageSize;
     const fast=!query&&!letter&&filter.every(f=>!f);
     let hits=0;
@@ -161,6 +181,7 @@
     for (const [key,size,first,last,used] of meta.search) {
       if (fast && (hits+size<=start || hits>=start+pageSize)) {hits+=size;continue;}
       if (!used.some(i=>allow.has(i))) continue;
+      if (letter && meta.searchLetters && !meta.searchLetters[key].includes(letter)) continue;
       const rows=await load(key);
       if (ticket!==serial) return;
       for (const [name,id,ps,kind] of rows) {
@@ -176,10 +197,10 @@
     $("results").replaceChildren(...selected.map(([name,id,j,kind])=>{
       const li=document.createElement("li"), target=new URLSearchParams(p);
       target.set("id",id);
-      if(j<meta.legacyStart) target.set("profile",String(j));
+      target.set("profile",String(j));
       const old=j>=meta.legacyStart;
       li.dataset.kind=kind;
-      li.append(anchor(name,old?legacy+"#"+new URLSearchParams({id}):href(target)),document.createTextNode(" · "+meta.profiles[j].slice(0,2).join(" · ")+(old?"":" · "+kind)));return li;
+      li.append(anchor(name,href(target)),document.createTextNode(" · "+meta.profiles[j].slice(0,2).join(" · ")+(old?"":" · "+kind)));return li;
     }));
     const pages=Math.max(1,Math.ceil(hits/pageSize));
     $("pos").textContent=page+" / "+pages;
@@ -190,15 +211,31 @@
   }
   async function render() {
     const p=params(), ticket=++serial, id=p.get("id");
-    $("language").href=(fr?"catalogue.en.html":"catalogue.fr.html")+href(p);
+    $("language").href=(fr?"index.en.html":"index.html")+href(p);
+    document.title=say("Catalogue des API","API catalogue")+" · NovaOS";
+    const back=new URLSearchParams(p);
+    for (const key of ["id","obs","profile"]) back.delete(key);
+    $("back").href=href(back);
+    $("fields").replaceChildren();
+    $("ident").textContent=id||"";
     $("error").textContent="";$("name").textContent="";$("facts").replaceChildren();$("observation").replaceChildren();$("browse").hidden=!!id;$("detail").hidden=!id;
     try {
+      if (id && window.NovaReference.has(id)) {
+        await window.NovaReference.show(id,p,()=>ticket===serial);
+        return;
+      }
       if (typeof DecompressionStream!=="function") throw Error(say("Ce navigateur doit prendre en charge DecompressionStream (gzip).","This browser must support DecompressionStream (gzip)."));
       if (id) await detail(id,p,ticket); else await listing(p,ticket);
     } catch(e) { if(ticket===serial) $("error").textContent=say("Lecture impossible · ","Unable to read · ")+e.message; }
   }
-  $("total").textContent=meta.total.toLocaleString(fr?"fr":"en")+" "+say("identifiants dans le catalogue","catalogue identifiers");
-  $("searchForm").onsubmit=e=>{e.preventDefault();const p=formParams();if(location.hash===href(p)) render();else location.hash=p.toString();};
-  $("provider").onchange=()=>{const p=formParams();for(const key of facets.slice(1))p.delete(key);populate(p);};
+  function search(p) {
+    if (location.hash === href(p) || !p.size && !location.hash) render();
+    else location.hash = p.toString();
+  }
+  $("searchForm").onsubmit = e => { e.preventDefault(); search(formParams()); };
+  $("searchForm").onchange = e => {
+    if (e.target.tagName === "SELECT") search(formParams());
+  };
+  $("reset").onclick = () => search(new URLSearchParams());
   window.addEventListener("hashchange",render);render();
 })();
