@@ -141,10 +141,10 @@ impl Action {
             Ok((h, Object { path, chain }))
         };
         let op = q[2];
-        let dir = !matches!(op, w::READ | w::WRITE);
+        let dir = !matches!(op, w::READ | w::WRITE | w::WRITE_FROM);
         let rights = match op {
             w::READ => 1,
-            w::WRITE => 2,
+            w::WRITE | w::WRITE_FROM => 2,
             w::CREATE => 1 | 8 | 64,
             w::MKDIR => 1 | 8,
             w::REMOVE_FILE | w::REMOVE_DIR => 1 | 16,
@@ -164,6 +164,18 @@ impl Action {
             dest: String::new(),
         };
         match op {
+            w::WRITE_FROM if body.len() == 32 => {
+                let second = u64::from_le_bytes(body[..8].try_into().unwrap());
+                let (src, source) = checked(second, false, 1)?;
+                if src.id == first.id {
+                    return Err(w::INVALID);
+                }
+                if !claims.iter().any(|c| c.covers(&source.chain, false)) {
+                    return Err(w::REPLAN);
+                }
+                a.second = Some((second, src));
+                a.dest = source.path;
+            }
             w::READ if body.len() == 9 && usize::from(body[8]) <= w::CAPACITY => (),
             w::WRITE if body.len() > 8 => (),
             w::CREATE | w::MKDIR | w::REMOVE_FILE | w::REMOVE_DIR => a.path = child(a.path, body)?,
@@ -184,6 +196,17 @@ impl Action {
             _ => return Err(w::INVALID),
         }
         Ok(a)
+    }
+    pub fn source<D: Device>(&self, writer: &BatchWriter<D>) -> Result<Option<BatchObject>> {
+        if self.request[2] != w::WRITE_FROM {
+            return Ok(None);
+        }
+        let (_, src) = self.second.ok_or(w::DENIED)?;
+        let object = writer.object(&self.dest).map_err(engine_error)?;
+        if object.stat().id != src.id {
+            return Err(w::DENIED);
+        }
+        Ok(Some(object))
     }
     pub fn object<D: Device>(&self, w: &BatchWriter<D>) -> Result<Option<BatchObject>> {
         if self.first.1.directory {
@@ -232,9 +255,20 @@ impl Action {
                         .is_some_and(|rest| rest.starts_with('/'))
         })
     }
-    pub fn op<'a>(&'a self, obj: Option<&'a BatchObject>) -> Result<BatchOp<'a>> {
+    pub fn op<'a>(
+        &'a self,
+        obj: Option<&'a BatchObject>,
+        source: Option<&'a BatchObject>,
+    ) -> Result<BatchOp<'a>> {
         let body = w::body(&self.request).ok_or(w::INVALID)?;
         Ok(match self.request[2] {
+            w::WRITE_FROM => BatchOp::CopyFrom {
+                target: BatchTarget::Object(obj.ok_or(w::DENIED)?),
+                source: BatchTarget::Object(source.ok_or(w::DENIED)?),
+                source_at: u64::from_le_bytes(body[8..16].try_into().unwrap()),
+                dest_at: u64::from_le_bytes(body[16..24].try_into().unwrap()),
+                length: u64::from_le_bytes(body[24..32].try_into().unwrap()),
+            },
             w::READ | w::WRITE => {
                 let offset = u64::from_le_bytes(body[..8].try_into().unwrap());
                 let target = BatchTarget::Object(obj.ok_or(w::DENIED)?);

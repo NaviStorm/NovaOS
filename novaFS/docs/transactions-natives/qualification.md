@@ -2,6 +2,8 @@
 
 [Audit et mesures de référence](README.md) · [Invariants](architecture.md) · [Pannes et migration](durabilite.md) · [Contrats SDK](interfaces.md)
 
+Résultats du lot T5 sur volumes jetables. [Saturation, 4 Mio et mesures IPC](t5/README.md) · [État des dix-huit scénarios](t5/matrice.md).
+
 Résultats du lot de récupération locale soumis à la MOE le 29 novembre 2026. [Matrice T4](t4/matrice.md) · [Reprise administrative et limites](t4/reproduction.md)
 
 ## Risques et dépendances à instruire

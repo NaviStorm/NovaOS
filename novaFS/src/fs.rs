@@ -3,6 +3,7 @@ use alloc::{borrow::ToOwned, string::String, vec::Vec};
 #[cfg(feature = "experimental-transactions")]
 pub(crate) mod batch;
 mod check;
+mod composed;
 mod data;
 #[cfg(all(feature = "prototype-es-groupees", not(target_os = "none")))]
 #[path = "../lab/es-groupees/preparation.rs"]
@@ -521,6 +522,41 @@ impl<D: Device> Engine<D> {
 
     pub fn create_at(&mut self, base: u64, path: &str, kind: Kind) -> Result<Stat> {
         self.create_object(base, relative(path)?, kind)
+    }
+
+    /// Admission d'un répertoire vide et de son enregistrement privé sur P9.
+    /// Le moteur ne donne accès au crédit qu'à ces deux créations sous le même
+    /// parent. Les contenus applicatifs continuent de payer le plancher ordinaire.
+    pub fn create_recorded_directory(
+        &mut self,
+        parent: u64,
+        entry: &str,
+        directory: &str,
+        record: &[u8],
+    ) -> Result<u64> {
+        if self.atime_policy().is_none()
+            || !valid_name(entry)
+            || !valid_name(directory)
+            || entry == directory
+            || record.is_empty()
+            || record.len() > crate::BLOCK_BYTES
+        {
+            return Err(Error::Invalid("admission de répertoire"));
+        }
+        let (plan, id) = self.prepare_limited(
+            false,
+            self.maintenance_floor(),
+            crate::engine::IMPLICIT_PLAN_PAGES,
+            |tx| {
+                let file = stage_create(tx, parent, entry, Kind::File)?;
+                let root = stage_create(tx, parent, directory, Kind::Directory)?;
+                let end = data::write_end(0, record)?;
+                data::stage_write(tx, 0, record, end, |v| by_id(v, file.id))?;
+                Ok(root.id)
+            },
+        )?;
+        self.publish(plan)?;
+        Ok(id)
     }
 
     fn create_object(&mut self, base: u64, path: &str, kind: Kind) -> Result<Stat> {

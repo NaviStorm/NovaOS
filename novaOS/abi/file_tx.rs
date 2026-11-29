@@ -20,6 +20,9 @@ pub const MKDIR: u8 = 14;
 pub const REMOVE_FILE: u8 = 15;
 pub const REMOVE_DIR: u8 = 16;
 pub const RENAME_FREE: u8 = 17;
+/// Transfer bytes from a declared readable file into a declared writable file.
+pub const WRITE_FROM: u8 = 18;
+pub const FEATURE_WRITE_FROM: u64 = 1;
 pub const ISSUED: u8 = 1;
 pub const DECLARING: u8 = 2;
 pub const WAITING: u8 = 3;

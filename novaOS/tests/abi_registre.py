@@ -208,7 +208,9 @@ class Registre(unittest.TestCase):
             if path.resolve() in generated or file in probes:
                 continue
             text = path.read_text()
-            calls = re.findall(r"\bcall\(\s*(0x[\da-fA-F_]+|\d+)\s*,", text)
+            # A Rust receiver method such as lab.call(holder, ...) is a protocol helper.
+            # Bare call(...) and runtime::call(...) are the syscall entry points.
+            calls = re.findall(r"(?<!\.)\bcall\(\s*(0x[\da-fA-F_]+|\d+)\s*,", text)
             self.assertFalse({int(v, 0) for v in calls} - probes_bad_id.get(file, set()), file)
             literals = re.findall(r"\b(?:call\s*\(|const\s+\w+\s*:\s*u64\s*=|"
                                   r"mov\s+(?:e?ax|rax|x8)\s*,\s*#?)\s*(0x[\da-fA-F_]+|\d+)\b", text)

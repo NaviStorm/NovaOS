@@ -103,7 +103,15 @@ impl Session<'_, '_> {
                 store
             }
         };
-        let root = store.create(fs, owner).map_err(namespace::error)?;
+        let root = store.create(fs, owner).map_err(|error| {
+            let reason: &[u8] = match &error {
+                Error::NoSpace => b"TMP FULL budget admission CoW",
+                Error::QuotaExceeded => b"TMP FULL quota logique",
+                _ => return namespace::error(error),
+            };
+            log(reason);
+            namespace::error(error)
+        })?;
         let mut client = Client::new(1, w::DIR_ALL);
         client.mounted = true;
         client.private_root = Some(root);

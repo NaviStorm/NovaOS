@@ -23,6 +23,8 @@ pub(super) fn live_owner(key: u64) -> rt::Result<()> {
 }
 #[derive(Default)]
 pub(super) struct Transactions {
+    #[cfg(feature = "t5-cost")]
+    cost: crate::cost_probe::Window,
     arb: Option<Authority>,
     pressure: Option<(u64, u64)>,
 }
@@ -189,7 +191,11 @@ impl Session<'_, '_> {
         let pinned = |id| {
             c.pins(id) || other.is_some_and(|cl| cl.pins(id)) || grant.is_some_and(|g| g.pins(id))
         };
+        #[cfg(feature = "t5-cost")]
+        let start_io = self.dev.counters();
         *out = arb.request(fs, c.id, q, cap, pinned);
+        #[cfg(feature = "t5-cost")]
+        self.tx.cost.record(c.id, q, out, start_io, self.dev.counters());
         #[cfg(feature = "transactions-t3-prepare-death")]
         if witness_prepare {
             crate::publication_witness::end_prepare();

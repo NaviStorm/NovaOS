@@ -14,10 +14,15 @@ pub struct Ticket {
 pub struct Channel {
     pub epoch: [u8; 32],
     session: u64,
+    features: u64,
 }
 impl Channel {
     pub(crate) fn resume(session: u64, epoch: [u8; 32]) -> Self {
-        Self { epoch, session }
+        Self {
+            epoch,
+            session,
+            features: 0,
+        }
     }
     pub fn negotiate(client: &mut Client) -> rt::Result<Self> {
         let q = w::frame(client.session, &[0; 32], 0, w::HELLO);
@@ -29,6 +34,7 @@ impl Channel {
         Ok(Self {
             epoch,
             session: client.session,
+            features: w::word(&r, 32),
         })
     }
     pub fn id_new(&self, c: &mut Client) -> rt::Result<Ticket> {
@@ -65,6 +71,32 @@ impl Channel {
             return Err(w::HISTORY.into());
         }
         Ok(r)
+    }
+    /// Copy a checked byte range in the same reserved transaction. The source
+    /// handle requires READ and its own claim; the destination requires WRITE/X.
+    pub fn write_from(
+        &self,
+        c: &mut Client,
+        t: &Ticket,
+        ordinal: u64,
+        dst: u64,
+        src: u64,
+        source_at: u64,
+        dest_at: u64,
+        len: u64,
+    ) -> rt::Result<()> {
+        if self.features & w::FEATURE_WRITE_FROM == 0 {
+            return Err(w::UNSUPPORTED.into());
+        }
+        if t.epoch != self.epoch {
+            return Err(w::HISTORY.into());
+        }
+        let mut body = [0; 32];
+        for (field, n) in body.chunks_exact_mut(8).zip([src, source_at, dest_at, len]) {
+            field.copy_from_slice(&n.to_le_bytes());
+        }
+        self.call(c, t.id, w::WRITE_FROM, ordinal, dst, &body)
+            .map(|_| ())
     }
     /// Submit without waiting for the answer. Only QUERY can establish the outcome.
     pub fn submit_commit(&self, c: &mut Client, t: &Ticket) -> rt::Result<()> {

@@ -1,6 +1,12 @@
 #![no_std]
 #![no_main]
 extern crate alloc;
+#[cfg(feature = "t5-cost")]
+#[path = "../../tests/novafs_t5/cost_probe.rs"]
+mod cost_probe;
+#[cfg(feature = "t5-cut")]
+#[path = "../../tests/novafs_t5/cut_probe.rs"]
+mod cut_probe;
 mod device;
 mod files;
 #[cfg(feature = "novaauth-lab")]

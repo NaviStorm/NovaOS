@@ -586,7 +586,7 @@ fn saturation_and_recovery_on_disposable_p9() -> Result<()> {
 }
 
 #[test]
-fn old_handles_never_target_recreated_name_and_large_save_refuses_atomically() -> Result<()> {
+fn old_handles_never_target_recreated_name_and_small_volume_refuses_atomically() -> Result<()> {
     for sector in [512, 4096] {
         let src = fixture(sector, false)?;
         let (mut fs, c) = mount(&src)?;
@@ -624,10 +624,7 @@ fn old_handles_never_target_recreated_name_and_large_save_refuses_atomically() -
                 bytes: &bytes,
             })
             .collect();
-        assert!(matches!(
-            w.prepare(&base, &[], &ops),
-            Err(Error::Limit("données CoW"))
-        ));
+        assert!(matches!(w.prepare(&base, &[], &ops), Err(Error::NoSpace)));
         let mut detached = w.prepare(&base, &[], &[put("/b", b"other")])?;
         let (mut identical, _) = mount(&src)?;
         let mut other = BatchWriter::new(&mut identical)?;

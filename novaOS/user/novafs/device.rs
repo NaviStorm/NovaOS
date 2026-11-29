@@ -145,8 +145,74 @@ impl Device for &IpcDevice<'_> {
         #[cfg(feature = "nvme-lab")]
         self.qualification.before_page_write(block);
         self.exchange(|s| s.write_page(first, cap, data))?;
+        #[cfg(feature = "t5-cut")]
+        crate::cut_probe::anchor(block);
         self.qualification
             .sector(block, true, data.starts_with(b"NOVAP0FS"));
+        Ok(())
+    }
+    fn group_pages(&self) -> usize {
+        self.session.borrow().group_pages()
+    }
+    fn read_group(&self, blocks: &[u64], pages: &mut [novafs::Block]) -> Result<()> {
+        if blocks.len() != pages.len() {
+            return Err(Error::Invalid("nombre de pages"));
+        }
+        if blocks.len() < 4 || self.group_pages() == 1 {
+            for (&b, p) in blocks.iter().zip(pages) {
+                *p = self.read(b)?;
+            }
+            return Ok(());
+        }
+        for &b in blocks {
+            self.geometry.sectors(b, 1)?;
+        }
+        let ratio = 4096 / u64::from(self.geometry.sector_size());
+        let lane = crate::runtime::config(10);
+        let mut at = 0;
+        while at < blocks.len() {
+            let n = self.exchange(|s| {
+                s.stream(false, blocks[at..].iter().map(|b| b * ratio), |i, tag| {
+                    crate::runtime::bulk::take(lane, tag, &mut pages[at + i])
+                })
+            })?;
+            #[cfg(feature = "transactions-t3-observation")]
+            for _ in 0..n {
+                self.count_io(0);
+            }
+            at += n;
+        }
+        Ok(())
+    }
+    fn write_group(&mut self, pages: &[(u64, &novafs::Block)]) -> Result<()> {
+        if pages.len() < 4 || self.group_pages() == 1 {
+            for &(b, p) in pages {
+                self.write(b, p)?;
+            }
+            return Ok(());
+        }
+        for &(b, _) in pages {
+            self.geometry.sectors(b, 1)?;
+        }
+        let ratio = 4096 / u64::from(self.geometry.sector_size());
+        let lane = crate::runtime::config(10);
+        let mut at = 0;
+        while at < pages.len() {
+            let n = self.exchange(|s| {
+                s.stream(
+                    true,
+                    pages[at..].iter().map(|(b, _)| b * ratio),
+                    |i, tag| crate::runtime::bulk::put(lane, tag, pages[at + i].1),
+                )
+            })?;
+            #[cfg(feature = "transactions-t3-observation")]
+            for _ in 0..n {
+                self.count_io(1);
+            }
+            #[cfg(feature = "t5-cut")]
+            crate::cut_probe::dependencies(n);
+            at += n;
+        }
         Ok(())
     }
     fn flush(&mut self) -> Result<()> {
@@ -154,6 +220,8 @@ impl Device for &IpcDevice<'_> {
         self.count_io(2);
         self.qualification.before_flush();
         self.exchange(Block::flush)?;
+        #[cfg(feature = "t5-cut")]
+        crate::cut_probe::barrier();
         self.qualification.after_flush();
         #[cfg(feature = "transactions-t3-death")]
         crate::publication_witness::after_flush();

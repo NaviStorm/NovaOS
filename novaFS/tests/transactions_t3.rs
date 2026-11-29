@@ -18,6 +18,8 @@ use tx_wire as w;
 #[path = "transactions_t3/measure.rs"]
 mod measure;
 include!("common/transaction_lab.rs");
+#[path="transactions_t3/t5_transfer.rs"]
+mod t5_transfer;
 #[test]
 fn atomic_queue_fifo_and_reordered_aliases() {
     let mut l = Lab::new(512, Limits::default());

@@ -23,8 +23,17 @@ fn publish(
     data: &[u8],
     confirm: Option<&mut Input>,
     revoke: bool,
-    source: Option<(&str, &mut backing::Pages, usize)>,
+    mut source: Option<(&str, &mut backing::Pages, usize)>,
 ) -> rt::Result<()> {
+    let edit = if fs.compose_limit > 0
+        && !revoke
+        && let Some((_, pages, off)) = source.as_mut()
+        && pages.can_compose(*off, data.len(), fs.compose_limit)
+    {
+        pages.edit(fs, *off, data)?
+    } else {
+        None
+    };
     fs.simple(w::STAGE, 0)?;
     // La destination est sélectionnée en premier : un répertoire ne peut pas devenir une destination implicite de cp.
     fs.at(w::STAGE, 0, path.as_bytes(), w::SELECT_NEW)?;
@@ -46,6 +55,12 @@ fn publish(
             if !input.consent(path)? {
                 return Err(rt::DENIED);
             }
+        }
+        if let Some(q) = edit {
+            return view
+                .request(q)
+                .map(|_| ())
+                .map_err(|e| if e == rt::REVOKED { wire::CONFLICT } else { e });
         }
         let opened = view.simple(w::CREATE_NEW, 1);
         if revoke {
@@ -237,6 +252,40 @@ impl Session<'_> {
             (wire::KEY, []) => {
                 out[0] = self.input.key()?;
                 Ok(1)
+            }
+            (wire::FEATURES, []) => {
+                out[0] = 1;
+                Ok(1)
+            }
+            (wire::PATCH_PREFIX, data) if data.len() >= 4 => {
+                let u = self.upload.as_mut().ok_or(rt::BAD_ARGUMENT)?;
+                let offset = u
+                    .suffix
+                    .filter(|n| *n > 0 && *n <= wire::PAGE)
+                    .ok_or(rt::BAD_ARGUMENT)?;
+                let start = usize::from(u16::from_le_bytes([data[0], data[1]]));
+                let end = usize::from(u16::from_le_bytes([data[2], data[3]]));
+                if !u.text.is_empty()
+                    || start > end
+                    || end > offset
+                    || u.text_len != offset - (end - start) + data.len() - 4
+                {
+                    return Err(rt::BAD_ARGUMENT);
+                }
+                let src = self.source.as_mut().ok_or(rt::BAD_ARGUMENT)?;
+                let mut old = Vec::new();
+                old.try_reserve_exact(offset).map_err(|_| rt::NO_MEMORY)?;
+                old.resize(offset, 0);
+                if src.read(self.fs, 0, &mut old)? != offset {
+                    return Err(rt::REVOKED);
+                }
+                u.text
+                    .try_reserve_exact(u.text_len)
+                    .map_err(|_| rt::NO_MEMORY)?;
+                u.text.extend_from_slice(&old[..start]);
+                u.text.extend_from_slice(&data[4..]);
+                u.text.extend_from_slice(&old[end..]);
+                Ok(0)
             }
             (wire::BEGIN, sizes) if matches!(sizes.len(), 10 | 18) => {
                 self.upload = None;

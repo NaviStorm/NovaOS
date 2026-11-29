@@ -201,18 +201,12 @@ impl Store {
         }
         self.check_room(fs, 2)?;
         room_for_record(fs)?;
-        let file = fs.create_at(self.id, &entry, Kind::File)?;
-        // Le compteur d'OID ne peut pas avancer entre ce point et la création
-        // du dossier. Le moteur sérialise l’écrivain et les écritures d’un
-        // fichier existant n’allouent aucun nouvel objet de catalogue.
-        let next = fs.manifest().next_oid;
-        let record = self.record(fs, &owner, file.id, next);
-        fs.prepare_write_id(file.id, 0, &record)?.commit()?;
-        let dir = fs.create_at(self.id, &directory, Kind::Directory)?;
-        if dir.id != next {
-            return Err(Error::Invalid(UNVERIFIED));
-        }
-        Ok(dir.id)
+        // Un seul plan règle à la fois l'identité du titulaire et le répertoire.
+        // L'emprunt exclusif garantit les deux OID utilisés dans le sceau.
+        let file = fs.manifest().next_oid;
+        let next = file.checked_add(1).ok_or(Error::Limit("OID épuisé"))?;
+        let record = self.record(fs, &owner, file, next);
+        fs.create_recorded_directory(self.id, &entry, &directory, &record)
     }
 
     fn owned_root<D: Device>(&self, fs: &Engine<D>, owner: &[u8; 32], file: Stat) -> Result<u64> {

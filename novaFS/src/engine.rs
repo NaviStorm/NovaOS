@@ -15,9 +15,11 @@ use core::sync::atomic::{AtomicU8, Ordering};
 const HEALTHY: u8 = 0;
 const FAULTED: u8 = 1;
 const PUBLISHING: u8 = 2;
-const MAX_COW: usize = 64;
+pub(crate) const IMPLICIT_PLAN_PAGES: usize = 64;
 const RESERVE: u64 = 128;
 const SPACE_LEAF: usize = 112;
+mod staging;
+use staging::Staging;
 mod admission;
 mod migration;
 pub use admission::{PreparedWrite, ReservationCost, VolumeAccounting, VolumePolicy};
@@ -213,7 +215,7 @@ fn check_generation<D: Device>(
             family,
             |r| {
                 if family == Family::Space {
-                    if alloc.nodes.len() >= MAX_COW {
+                    if alloc.nodes.len() >= IMPLICIT_PLAN_PAGES {
                         return Err(Error::Limit("arbre espace trop grand"));
                     }
                     alloc.nodes.push(r.block);
@@ -307,6 +309,9 @@ pub struct Engine<D> {
     salvage: bool,
     staging_limit: usize,
     policy: VolumePolicy,
+    admission_credit: u64,
+    #[cfg(feature = "experimental-transactions")]
+    pub(crate) mount_id: Option<Arc<()>>,
 }
 impl<D> Engine<D> {
     /// Le propriétaire d'une racine P5 peut conserver le cache et l'état monté entre
@@ -327,6 +332,9 @@ impl<D> Engine<D> {
                 salvage: self.salvage,
                 staging_limit: self.staging_limit,
                 policy: self.policy,
+                admission_credit: self.admission_credit,
+                #[cfg(feature = "experimental-transactions")]
+                mount_id: None,
             },
             self.dev,
         )
@@ -503,6 +511,10 @@ impl<D: Device> Engine<D> {
     pub fn generation(&self) -> u64 {
         self.head.reference.birth
     }
+    pub(crate) fn backing(&self) -> &D {
+        &self.dev
+    }
+
     pub fn receipt(&self) -> Ref {
         self.head.reference
     }
@@ -535,7 +547,7 @@ impl<D: Device> Engine<D> {
     /// Crédit de pages privées en construction. Un refus précède toute E/S de
     /// publication et permet une nouvelle tentative après restitution du crédit.
     pub fn set_staging_budget(&mut self, bytes: usize) {
-        self.staging_limit = (bytes / 4096).min(MAX_COW);
+        self.staging_limit = bytes / crate::BLOCK_BYTES;
     }
     fn read_failure(&self, error: Error) -> Error {
         if !matches!(error, Error::Corrupt(_) | Error::Io(_)) {
@@ -644,9 +656,12 @@ impl<D: Device> Engine<D> {
             clock: None,
             promote: false,
             policy,
+            admission_credit: 0,
+            #[cfg(feature = "experimental-transactions")]
+            mount_id: None,
             head,
             alloc,
-            staging_limit: MAX_COW,
+            staging_limit: usize::MAX,
             health: AtomicU8::new(HEALTHY),
             cache: Default::default(),
             salvage: false,
@@ -666,9 +681,12 @@ impl<D: Device> Engine<D> {
             clock: None,
             promote: false,
             policy: VolumePolicy::default(),
+            admission_credit: 0,
+            #[cfg(feature = "experimental-transactions")]
+            mount_id: None,
             head: h,
             alloc,
-            staging_limit: MAX_COW,
+            staging_limit: usize::MAX,
             health: AtomicU8::new(HEALTHY),
             cache: Default::default(),
             salvage: true,
@@ -718,12 +736,11 @@ impl<D: Device> Engine<D> {
             ids,
             m,
             space: Space::fresh(blocks),
-            staged: BTreeMap::new(),
-            data_count: 0,
-            data_blocks: [0; 17],
+            staged: Staging::default(),
             logical_bytes: 0,
             logical_quota_bytes: dev.logical_quota_bytes(),
-            staging_limit: MAX_COW,
+            plan_bound: IMPLICIT_PLAN_PAGES,
+            staging_limit: usize::MAX,
         };
         crate::fs::initialize(&mut tx)?;
         let plan = tx.finish(&[], None, RESERVE)?;
@@ -732,8 +749,8 @@ impl<D: Device> Engine<D> {
             blocks,
             manifest: plan.head.reference,
         };
-        for (b, data) in &plan.staged {
-            dev.write(*b, data)?;
+        for (b, data) in plan.staged.ordered() {
+            dev.write(b, data)?;
         }
         dev.flush()?;
         for slot in [0, 1] {
@@ -755,9 +772,12 @@ impl<D: Device> Engine<D> {
             clock,
             promote: false,
             policy: VolumePolicy::default(),
+            admission_credit: 0,
+            #[cfg(feature = "experimental-transactions")]
+            mount_id: None,
             head,
             alloc,
-            staging_limit: MAX_COW,
+            staging_limit: usize::MAX,
             health: AtomicU8::new(HEALTHY),
             cache: Default::default(),
             salvage: false,
@@ -784,6 +804,15 @@ impl<D: Device> Engine<D> {
         releasing: bool,
         f: impl FnOnce(&mut Tx<D>) -> Result<T>,
     ) -> Result<(Option<Plan>, T)> {
+        self.prepare_limited(releasing, self.ordinary_floor(), IMPLICIT_PLAN_PAGES, f)
+    }
+    pub(crate) fn prepare_limited<T>(
+        &self,
+        releasing: bool,
+        ordinary_floor: u64,
+        budget: usize,
+        f: impl FnOnce(&mut Tx<D>) -> Result<T>,
+    ) -> Result<(Option<Plan>, T)> {
         if self.mode == Mode::ReadOnly {
             return Err(Error::ReadOnly);
         }
@@ -808,11 +837,10 @@ impl<D: Device> Engine<D> {
             ids: self.ids,
             m,
             space,
-            staged: BTreeMap::new(),
-            data_count: 0,
-            data_blocks: [0; 17],
+            staged: Staging::default(),
             logical_bytes: self.alloc.logical_bytes,
             logical_quota_bytes: self.logical_quota(),
+            plan_bound: budget,
             staging_limit: self.staging_limit,
         };
         // Seules unlink/collect sont admises sur la réserve. L'épuisement de
@@ -829,17 +857,13 @@ impl<D: Device> Engine<D> {
         {
             return Ok((None, result));
         }
-        let floor = if releasing {
-            0
-        } else {
-            self.policy.maintenance_blocks
-        };
+        let floor = if releasing { 0 } else { ordinary_floor };
         let plan = self
             .observe(tx.finish(&self.alloc.nodes, Some(self.head.reference.block), floor))
             .map_err(classify)?;
         Ok((Some(plan), result))
     }
-    fn publish(&mut self, plan: Option<Plan>) -> Result<()> {
+    pub(crate) fn publish(&mut self, plan: Option<Plan>) -> Result<()> {
         let Some(plan) = plan else { return Ok(()) };
         let anchor = Anchor {
             ids: self.ids,
@@ -851,9 +875,7 @@ impl<D: Device> Engine<D> {
         // adresses avant un nouveau montage. F1 précède toute écriture d'ancre.
         self.health.store(FAULTED, Ordering::Relaxed);
         let writes = (|| {
-            for (b, data) in &plan.staged {
-                self.dev.write(*b, data)?;
-            }
+            plan.staged.write_to(&mut self.dev)?;
             self.dev.flush()?;
             self.health.store(PUBLISHING, Ordering::Relaxed);
             self.dev
@@ -872,8 +894,8 @@ impl<D: Device> Engine<D> {
             cache.reclaim();
             return Err(e);
         }
-        for block in plan.staged.keys() {
-            cache.invalidate(*block);
+        for (block, _) in plan.staged.ordered() {
+            cache.invalidate(block);
         }
         self.head = plan.head;
         self.alloc = plan.alloc;
@@ -889,17 +911,16 @@ pub struct Tx<'a, D> {
     ids: Ids,
     m: Manifest,
     space: Space,
-    staged: BTreeMap<u64, crate::PrivatePage>,
-    data_count: usize,
-    data_blocks: [u64; 17],
+    staged: Staging,
     logical_bytes: u128,
     logical_quota_bytes: Option<u64>,
+    plan_bound: usize,
     staging_limit: usize,
 }
 pub(crate) struct Plan {
     head: Head,
     alloc: Allocation,
-    staged: BTreeMap<u64, crate::PrivatePage>,
+    staged: Staging,
     pub(crate) cost: ReservationCost,
 }
 impl<D: Device> View for Tx<'_, D> {
@@ -910,8 +931,8 @@ impl<D: Device> View for Tx<'_, D> {
         &self.m
     }
     fn raw(&self, b: u64) -> Result<Block> {
-        if let Some(data) = self.staged.get(&b) {
-            Ok(***data)
+        if let Some(data) = self.staged.get(b) {
+            Ok(*data)
         } else {
             self.dev.read(b)
         }
@@ -923,7 +944,7 @@ impl<D: Device> ReadTree for Tx<'_, D> {
             return Err(Error::Corrupt("référence transaction"));
         }
         // Une page préparée masque toujours la vue propre, même à la même adresse.
-        if !self.staged.contains_key(&r.block)
+        if self.staged.get(r.block).is_none()
             && r.birth <= self.m.previous
             && let Some(clean) = self.clean
         {
@@ -935,7 +956,7 @@ impl<D: Device> ReadTree for Tx<'_, D> {
 impl<D: Device> WriteTree for Tx<'_, D> {
     fn store(&mut self, old: Option<Ref>, node: &Node) -> Result<Ref> {
         let b = match old {
-            Some(r) if self.staged.contains_key(&r.block) => r.block,
+            Some(r) if self.staged.get(r.block).is_some() => r.block,
             old => {
                 if let Some(r) = old {
                     self.retire_block(r.block)?;
@@ -944,7 +965,7 @@ impl<D: Device> WriteTree for Tx<'_, D> {
             }
         };
         let (r, data) = node.encode(self.ids, b, self.m.previous + 1)?;
-        self.staged.insert(b, crate::private_page(data));
+        self.staged.insert(b, &data, false)?;
         Ok(r)
     }
     fn retire(&mut self, old: Ref) -> Result<()> {
@@ -994,7 +1015,7 @@ impl<D: Device> Tx<'_, D> {
     }
 
     fn reserve(&mut self) -> Result<u64> {
-        if self.staged.len() >= MAX_COW {
+        if self.staged.len() >= self.plan_bound {
             return Err(Error::Limit("64 blocs CoW"));
         }
         if self.staged.len() >= self.staging_limit {
@@ -1003,15 +1024,9 @@ impl<D: Device> Tx<'_, D> {
         self.space.take()
     }
     pub fn alloc_data(&mut self, data: &Block) -> Result<Ref> {
-        // 64 Kio non alignés peuvent toucher 17 blocs physiques.
-        if self.data_count == self.data_blocks.len() {
-            return Err(Error::Limit("données CoW"));
-        }
         let block = self.reserve()?;
-        self.data_blocks[self.data_count] = block;
-        self.data_count += 1;
         let birth = self.m.previous + 1;
-        self.staged.insert(block, crate::private_page(*data));
+        self.staged.insert(block, data, true)?;
         Ok(Ref {
             block,
             birth,
@@ -1019,14 +1034,7 @@ impl<D: Device> Tx<'_, D> {
         })
     }
     pub fn retire_block(&mut self, b: u64) -> Result<()> {
-        let age = if self.staged.remove(&b).is_some() {
-            if let Some(i) = self.data_blocks[..self.data_count]
-                .iter()
-                .position(|&x| x == b)
-            {
-                self.data_count -= 1;
-                self.data_blocks[i] = self.data_blocks[self.data_count];
-            }
+        let age = if self.staged.remove(b) {
             0
         } else {
             self.m.previous
@@ -1052,15 +1060,27 @@ impl<D: Device> Tx<'_, D> {
         loop {
             let leaves = self.space.0.len().div_ceil(SPACE_LEAF).max(1);
             let needed = if leaves == 1 { 1 } else { leaves + 1 };
+            // A historic P9 reader admits at most 64 allocation-tree nodes.
+            // Growing private data staging must never create an unreadable generation.
+            if needed > IMPLICIT_PLAN_PAGES {
+                return Err(Error::Limit("arbre espace trop grand"));
+            }
             if refs.len() >= needed {
                 break;
             }
-            if self.staged.len() + needed + 1 > MAX_COW {
+            let pages = self
+                .staged
+                .len()
+                .checked_add(needed + 1)
+                .ok_or(Error::NoMemory)?;
+            if pages > self.plan_bound {
                 return Err(Error::Limit("plan CoW et espace"));
             }
-            if self.staged.len() + needed + 1 > self.staging_limit {
+            if pages > self.staging_limit {
                 return Err(Error::NoMemory);
             }
+            refs.try_reserve_exact(needed - refs.len())
+                .map_err(|_| Error::NoMemory)?;
             while refs.len() < needed {
                 refs.push(self.space.take()?);
             }
@@ -1093,7 +1113,7 @@ impl<D: Device> Tx<'_, D> {
                 entries,
             };
             let (r, bytes) = node.encode(self.ids, b, g)?;
-            self.staged.insert(b, crate::private_page(bytes));
+            self.staged.insert(b, &bytes, false)?;
             children.push((key, r));
         }
         let root = if leaves == 1 {
@@ -1108,16 +1128,16 @@ impl<D: Device> Tx<'_, D> {
                     .collect(),
             };
             let (r, bytes) = node.encode(self.ids, refs[leaves], g)?;
-            self.staged.insert(r.block, crate::private_page(bytes));
+            self.staged.insert(r.block, &bytes, false)?;
             r
         };
         self.m.roots[Family::Space.index()] = root;
         let (reference, data) = self.m.encode(self.ids, mb, g)?;
-        self.staged.insert(mb, crate::private_page(data));
+        self.staged.insert(mb, &data, false)?;
         Ok(Plan {
             cost: ReservationCost {
-                data_blocks: self.data_count as u64,
-                metadata_blocks: (self.staged.len() - self.data_count) as u64,
+                data_blocks: self.staged.data_pages() as u64,
+                metadata_blocks: (self.staged.len() - self.staged.data_pages()) as u64,
             },
             head: Head {
                 m: self.m,

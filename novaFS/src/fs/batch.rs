@@ -5,6 +5,7 @@ use crate::engine::Plan;
 use crate::time::Times;
 use crate::{Ref, ReservationCost, sync::Arc};
 use zeroize::Zeroizing;
+mod copy;
 
 /// Une incarnation locale de l'écrivain. Le backend garantit son exclusivité.
 /// La référence mutable interdit toute modification externe du montage pendant ce bail.
@@ -79,6 +80,15 @@ pub enum BatchOp<'a> {
         offset: u64,
         bytes: &'a [u8],
     },
+    /// Transfer through two independently authorised stable object handles.
+    /// Both source and destination are resolved in this plan's private view.
+    CopyFrom {
+        source: BatchTarget<'a>,
+        target: BatchTarget<'a>,
+        source_at: u64,
+        dest_at: u64,
+        length: u64,
+    },
     Rename {
         from: &'a str,
         to: &'a str,
@@ -109,6 +119,8 @@ pub enum BatchState {
 #[must_use = "publier ou abandonner le lot préparé"]
 pub struct Batch {
     base: BatchBase,
+    mount: Arc<()>,
+    policy: (u64, Option<u64>, usize),
     state: BatchState,
     plan: Option<Plan>,
     cost: ReservationCost,
@@ -116,6 +128,27 @@ pub struct Batch {
 }
 
 impl Batch {
+    /// Resume an owned prepared plan on the exact original mount. A restored
+    /// clone cannot supply this process-local identity even with identical anchors.
+    pub fn publish_on<D: Device>(&mut self, engine: &mut Engine<D>) -> Result<Ref> {
+        if !engine
+            .mount_id
+            .as_ref()
+            .is_some_and(|id| Arc::ptr_eq(id, &self.mount))
+        {
+            return Err(Error::Invalid("montage du lot"));
+        }
+        if self.state == BatchState::Prepared && self.policy != engine.plan_policy() {
+            self.abort()?;
+            self.state = BatchState::Conflict;
+            return Err(Error::Busy);
+        }
+        let mut writer = BatchWriter {
+            engine,
+            incarnation: self.base.incarnation.clone(),
+        };
+        writer.commit(self)
+    }
     pub fn state(&self) -> BatchState {
         self.state
     }
@@ -152,6 +185,7 @@ impl<'a, D: Device> BatchWriter<'a, D> {
         if engine.manifest().atime.is_none() {
             return Err(Error::Invalid("un volume déjà au format P9 est requis"));
         }
+        engine.mount_id.get_or_insert_with(|| Arc::new(()));
         Ok(Self {
             engine,
             incarnation: Arc::new(()),
@@ -193,65 +227,140 @@ impl<'a, D: Device> BatchWriter<'a, D> {
         }
         // Un lot explicite utilise uniquement l'espace ordinaire. La réserve
         // de maintenance demeure accessible à unlink/collect implicites.
-        let (plan, inspections) = self.engine.prepare(false, |tx| {
-            for condition in conditions {
-                match condition {
-                    BatchCondition::Absent(path) => {
-                        let (parent, name) = directory_and_leaf(tx, ROOT, path)?;
-                        if get(tx, Family::Names, &name_key(parent.stat.id, name))?.is_some() {
-                            return Err(Error::Exists);
+        let (plan, inspections) =
+            self.engine
+                .prepare_limited(false, self.engine.ordinary_floor(), usize::MAX, |tx| {
+                    for condition in conditions {
+                        match condition {
+                            BatchCondition::Absent(path) => {
+                                let (parent, name) = directory_and_leaf(tx, ROOT, path)?;
+                                if get(tx, Family::Names, &name_key(parent.stat.id, name))?
+                                    .is_some()
+                                {
+                                    return Err(Error::Exists);
+                                }
+                            }
+                            BatchCondition::Entry(path, obj) => {
+                                if !obj.base.same(base) {
+                                    return Err(Error::Invalid(
+                                        "précondition étrangère ou périmée",
+                                    ));
+                                }
+                                let current = resolve(tx, &components(path)?)?;
+                                if current.stat != obj.stat || current.times != obj.times {
+                                    return Err(Error::Busy);
+                                }
+                            }
                         }
                     }
-                    BatchCondition::Entry(path, obj) => {
-                        if !obj.base.same(base) {
-                            return Err(Error::Invalid("précondition étrangère ou périmée"));
-                        }
-                        let current = resolve(tx, &components(path)?)?;
-                        if current.stat != obj.stat || current.times != obj.times {
-                            return Err(Error::Busy);
+                    let mut inspections = Vec::new();
+                    for op in operations {
+                        match *op {
+                            BatchOp::Create { path, kind } => {
+                                stage_create(tx, ROOT, path, kind)?;
+                            }
+                            BatchOp::Rename { from, to } => stage_move(tx, ROOT, from, ROOT, to)?,
+                            BatchOp::Remove { path, kind } => {
+                                stage_remove(tx, ROOT, path, Some(kind))?
+                            }
+                            BatchOp::Write {
+                                target,
+                                offset,
+                                bytes,
+                            } => {
+                                // Validate the entire range before staging its first window.
+                                let length =
+                                    u64::try_from(bytes.len()).map_err(|_| Error::Limit("lot"))?;
+                                offset
+                                    .checked_add(length)
+                                    .filter(|end| *end <= i64::MAX as u64)
+                                    .ok_or(Error::Invalid("dépassement de la taille logique"))?;
+                                let object = target.resolve(tx, base)?;
+                                if object.stat.kind != Kind::File {
+                                    return Err(Error::IsDirectory);
+                                }
+                                let mut at = offset;
+                                for part in bytes.chunks(MAX_IO) {
+                                    let end = data::write_end(at, part)?;
+                                    data::stage_write(tx, at, part, end, |view| {
+                                        by_id(view, object.stat.id)
+                                    })?;
+                                    at = end;
+                                }
+                            }
+                            BatchOp::CopyFrom {
+                                source,
+                                target,
+                                source_at,
+                                dest_at,
+                                length,
+                            } => {
+                                let src = source.resolve(tx, base)?.stat;
+                                let dst = target.resolve(tx, base)?.stat;
+                                if src.kind != Kind::File || dst.kind != Kind::File {
+                                    return Err(Error::IsDirectory);
+                                }
+                                if src.id == dst.id
+                                    || source_at
+                                        .checked_add(length)
+                                        .is_none_or(|end| end > src.size)
+                                    || dest_at
+                                        .checked_add(length)
+                                        .is_none_or(|end| end > i64::MAX as u64)
+                                {
+                                    return Err(Error::Invalid("plage de transfert privée"));
+                                }
+                                if source_at == 0
+                                    && length == src.size
+                                    && length > MAX_IO as u64
+                                    && self.engine.backing().group_pages() > 1
+                                    && src.revision <= base.head.birth
+                                    && self.engine.stat_id(src.id)? == src
+                                {
+                                    copy::copy_committed(self.engine, tx, src, dst.id, dest_at)?;
+                                    continue;
+                                }
+                                let mut done = 0;
+                                while done < length {
+                                    let n = (length - done).min(MAX_IO as u64) as usize;
+                                    let data = Zeroizing::new(data::read_extent_data(
+                                        tx,
+                                        src,
+                                        &mut None,
+                                        source_at + done,
+                                        n,
+                                    )?);
+                                    if data.len() != n {
+                                        return Err(Error::Corrupt("lecture privée tronquée"));
+                                    }
+                                    let at = dest_at + done;
+                                    data::stage_write(tx, at, &data, at + n as u64, |v| {
+                                        by_id(v, dst.id)
+                                    })?;
+                                    done += n as u64;
+                                }
+                            }
+                            BatchOp::Inspect {
+                                target,
+                                offset,
+                                limit,
+                            } => {
+                                if limit > MAX_IO || offset > i64::MAX as u64 {
+                                    return Err(Error::Invalid("plage de lecture"));
+                                }
+                                let stat = target.resolve(tx, base)?.stat;
+                                if stat.kind != Kind::File {
+                                    return Err(Error::IsDirectory);
+                                }
+                                inspections.try_reserve(1).map_err(|_| Error::NoMemory)?;
+                                inspections.push(Zeroizing::new(data::read_extent_data(
+                                    tx, stat, &mut None, offset, limit,
+                                )?));
+                            }
                         }
                     }
-                }
-            }
-            let mut inspections = Vec::new();
-            for op in operations {
-                match *op {
-                    BatchOp::Create { path, kind } => {
-                        stage_create(tx, ROOT, path, kind)?;
-                    }
-                    BatchOp::Rename { from, to } => stage_move(tx, ROOT, from, ROOT, to)?,
-                    BatchOp::Remove { path, kind } => stage_remove(tx, ROOT, path, Some(kind))?,
-                    BatchOp::Write {
-                        target,
-                        offset,
-                        bytes,
-                    } => {
-                        let end = data::write_end(offset, bytes)?;
-                        data::stage_write(tx, offset, bytes, end, |view| {
-                            target.resolve(view, base)
-                        })?;
-                    }
-                    BatchOp::Inspect {
-                        target,
-                        offset,
-                        limit,
-                    } => {
-                        if limit > MAX_IO || offset > i64::MAX as u64 {
-                            return Err(Error::Invalid("plage de lecture"));
-                        }
-                        let stat = target.resolve(tx, base)?.stat;
-                        if stat.kind != Kind::File {
-                            return Err(Error::IsDirectory);
-                        }
-                        inspections.try_reserve(1).map_err(|_| Error::NoMemory)?;
-                        inspections.push(Zeroizing::new(data::read_extent_data(
-                            tx, stat, &mut None, offset, limit,
-                        )?));
-                    }
-                }
-            }
-            Ok(inspections)
-        })?;
+                    Ok(inspections)
+                })?;
         let cost = plan.as_ref().map_or(
             ReservationCost {
                 data_blocks: 0,
@@ -261,6 +370,8 @@ impl<'a, D: Device> BatchWriter<'a, D> {
         );
         Ok(Batch {
             base: base.clone(),
+            mount: self.engine.mount_id.as_ref().unwrap().clone(),
+            policy: self.engine.plan_policy(),
             state: BatchState::Prepared,
             plan,
             cost,

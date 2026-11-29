@@ -45,10 +45,12 @@ struct Record {
     receipt: Option<Ref>,
     claims: Vec<Claim>,
     actions: Vec<Action>,
+    prepared: Option<novafs::Batch>,
 }
 impl Record {
     fn finish(&mut self, state: u8) {
         self.state = state;
+        self.prepared = None;
         self.actions = Vec::new();
         self.claims = Vec::new();
     }
@@ -167,6 +169,9 @@ impl Authority {
     /// A failed backend forbids further submissions. Retained decisions remain readable.
     pub fn quarantine(&mut self) {
         self.frozen = true;
+        for row in &mut self.rows {
+            row.prepared = None;
+        }
     }
     pub fn revoke(&mut self, owner: u64) {
         // Publication runs to completion on this executor before another callback can run.
@@ -284,6 +289,7 @@ impl Authority {
             if fs.atime_policy().is_none() {
                 return Err(w::UNSUPPORTED);
             }
+            w::set(out, 32, w::FEATURE_WRITE_FROM);
             return Ok(());
         }
         if q[40..72] != self.epoch {
@@ -297,6 +303,7 @@ impl Authority {
             w::ACK
                 | w::DECLARE
                 | w::WRITE
+                | w::WRITE_FROM
                 | w::READ
                 | w::CREATE
                 | w::MKDIR
@@ -356,6 +363,7 @@ impl Authority {
                 receipt: None,
                 claims: Vec::new(),
                 actions: Vec::new(),
+                prepared: None,
             });
             self.next = id;
             self.outcome(self.rows.len() - 1, out);
@@ -407,6 +415,7 @@ impl Authority {
             w::DECLARE
             | w::RESERVE
             | w::WRITE
+            | w::WRITE_FROM
             | w::READ
             | w::CREATE
             | w::MKDIR
@@ -457,6 +466,20 @@ impl Authority {
         cap: &impl Fn(u64) -> Option<Cap>,
         pinned: &impl Fn(u64) -> bool,
     ) -> Result<()> {
+        let large = q[2] == w::WRITE_FROM
+            || self.rows[i]
+                .actions
+                .iter()
+                .any(|a| a.request[2] == w::WRITE_FROM);
+        if large && !matches!(q[2], w::COMMIT | w::RESERVE | w::DECLARE) {
+            // One retained large plan per authority. Eviction releases only
+            // rebuildable staging, leaving claims and confirmed decisions intact.
+            for (index, row) in self.rows.iter_mut().enumerate() {
+                if index != i {
+                    row.prepared = None;
+                }
+            }
+        }
         let r = &mut self.rows[i];
         let (a, b) = (w::word(q, 24), w::word(q, 32));
         match q[2] {
@@ -492,23 +515,36 @@ impl Authority {
                 for a in &r.actions {
                     a.check_removal(fs, pinned)?
                 }
-                let mut writer = BatchWriter::new(fs).map_err(engine_error)?;
-                let objects = r.objects(&writer)?;
-                let ops = r.program(&objects)?;
-                let mut plan = writer
-                    .prepare(&writer.base(), &[], &ops)
-                    .map_err(engine_error)?;
+                let mut plan = if let Some(plan) = r.prepared.take() {
+                    plan
+                } else {
+                    let writer = BatchWriter::new(fs).map_err(engine_error)?;
+                    let objects = r.objects(&writer)?;
+                    let ops = r.program(&objects)?;
+                    writer
+                        .prepare(&writer.base(), &[], &ops)
+                        .map_err(engine_error)?
+                };
                 if q[2] == w::PREPARE {
+                    if large {
+                        r.prepared = Some(plan);
+                    }
                     r.state = w::READY
                 } else {
+                    #[cfg(target_os = "none")]
+                    #[cfg(feature = "t5-cut")]
+                    if plan.cost().data_blocks >= 1024 {
+                        crate::cut_probe::arm(fs).map_err(engine_error)?;
+                    }
                     r.state = w::PUBLISHING;
-                    let receipt = writer.commit(&mut plan).map_err(engine_error)?;
+                    let receipt = plan.publish_on(fs).map_err(engine_error)?;
                     r.receipt = Some(receipt);
                     r.finish(w::COMMITTED);
                     self.grant()
                 }
             }
             w::WRITE
+            | w::WRITE_FROM
             | w::READ
             | w::CREATE
             | w::MKDIR
@@ -547,6 +583,7 @@ impl Authority {
                     return Err(w::REPLAN);
                 }
                 r.actions.try_reserve(1).map_err(|_| 13u8)?;
+                r.prepared = None;
                 r.actions.push(action);
                 let writer = BatchWriter::new(fs).map_err(engine_error)?;
                 let objects = r.objects(&writer)?;
@@ -561,6 +598,9 @@ impl Authority {
                     answer.try_reserve_exact(bytes.len()).map_err(|_| 13u8)?;
                     answer.extend_from_slice(bytes);
                     w::put(out, bytes);
+                }
+                if large {
+                    r.prepared = Some(plan);
                 }
             }
             _ => {
@@ -584,22 +624,28 @@ impl Record {
             Err(w::DENIED)
         }
     }
-    fn objects<D: Device>(&self, w: &BatchWriter<D>) -> Result<Vec<Option<BatchObject>>> {
+    fn objects<D: Device>(
+        &self,
+        w: &BatchWriter<D>,
+    ) -> Result<Vec<(Option<BatchObject>, Option<BatchObject>)>> {
         let mut objects = Vec::new();
         objects
             .try_reserve_exact(self.actions.len())
             .map_err(|_| 13u8)?;
         for a in &self.actions {
-            objects.push(a.object(w)?)
+            objects.push((a.object(w)?, a.source(w)?))
         }
         Ok(objects)
     }
-    fn program<'a>(&'a self, objects: &'a [Option<BatchObject>]) -> Result<Vec<BatchOp<'a>>> {
+    fn program<'a>(
+        &'a self,
+        objects: &'a [(Option<BatchObject>, Option<BatchObject>)],
+    ) -> Result<Vec<BatchOp<'a>>> {
         let mut ops = Vec::new();
         ops.try_reserve_exact(self.actions.len())
             .map_err(|_| 13u8)?;
         for (a, o) in self.actions.iter().zip(objects) {
-            ops.push(a.op(o.as_ref())?)
+            ops.push(a.op(o.0.as_ref(), o.1.as_ref())?)
         }
         Ok(ops)
     }

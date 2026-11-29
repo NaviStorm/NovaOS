@@ -6,6 +6,7 @@ use crate::runtime::bulk;
 use crate::{protocol as w, runtime as rt};
 pub struct Client {
     bulk_reads: bool,
+    pub compose_limit: usize,
     #[cfg(nvme_rw)]
     failed_cqe: Option<crate::nvme_diagnostic::Cause>,
     tx: u64,
@@ -33,6 +34,7 @@ impl Client {
             session: 0,
             disconnected: false,
             bulk_reads: false,
+            compose_limit: 0,
             #[cfg(nvme_rw)]
             failed_cqe: None,
         })
@@ -58,6 +60,7 @@ impl Client {
             session: 1,
             disconnected: false,
             bulk_reads: false,
+            compose_limit: 0,
             #[cfg(nvme_rw)]
             failed_cqe: None,
         }
@@ -120,6 +123,7 @@ impl Client {
                 w::CREATE_NEW
                     | w::COPY_RANGE
                     | w::PUBLISH_COPY
+                    | w::PUBLISH_TEXT
                     | w::TOUCH_SELECTED
                     | w::MOVE_SELECTED
                     | w::SYNC
@@ -171,7 +175,13 @@ impl Client {
         q[2] = w::MOUNT_PROGRESS;
         let answer = self.request(q)?;
         self.session = w::word(&answer, 8);
-        self.bulk_reads = self.session != 0 && w::word(&answer, 16) == w::PAGE_FEATURE
+        self.compose_limit = if w::word(&answer, 24) == w::COMPOSE_FEATURE {
+            usize::try_from(w::word(&answer, 32)).unwrap_or(0)
+        } else {
+            0
+        };
+        self.bulk_reads = self.session != 0
+            && w::word(&answer, 16) == w::PAGE_FEATURE
             && rt::bulk::features(self.rx, rt::RECEIVE)? & rt::IPC_FEATURE_PAGE != 0;
         if self.session == 0 {
             Err(rt::BAD_ARGUMENT)

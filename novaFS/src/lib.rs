@@ -155,6 +155,26 @@ pub trait Device {
     }
     fn read(&self, block: u64) -> Result<Block>;
     fn write(&mut self, block: u64, data: &Block) -> Result<()>;
+    /// Taille de lot négociée avec ce backend. Un périphérique historique garde
+    /// le transfert page par page et les deux barrières de publication.
+    fn group_pages(&self) -> usize {
+        1
+    }
+    fn read_group(&self, blocks: &[u64], pages: &mut [Block]) -> Result<()> {
+        if blocks.len() != pages.len() {
+            return Err(Error::Invalid("lot de lecture"));
+        }
+        for (&block, page) in blocks.iter().zip(pages) {
+            *page = self.read(block)?;
+        }
+        Ok(())
+    }
+    fn write_group(&mut self, pages: &[(u64, &Block)]) -> Result<()> {
+        for &(block, data) in pages {
+            self.write(block, data)?;
+        }
+        Ok(())
+    }
     fn flush(&mut self) -> Result<()>;
 
     /// Un adaptateur chiffré contrôle le domaine attendu et la sous-clé de la page.
@@ -207,6 +227,15 @@ impl<D: Device> Device for &mut D {
     }
     fn write(&mut self, b: u64, data: &Block) -> Result<()> {
         (**self).write(b, data)
+    }
+    fn group_pages(&self) -> usize {
+        (**self).group_pages()
+    }
+    fn read_group(&self, blocks: &[u64], pages: &mut [Block]) -> Result<()> {
+        (**self).read_group(blocks, pages)
+    }
+    fn write_group(&mut self, pages: &[(u64, &Block)]) -> Result<()> {
+        (**self).write_group(pages)
     }
     fn flush(&mut self) -> Result<()> {
         (**self).flush()

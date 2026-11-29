@@ -28,6 +28,9 @@ mod journal;
 mod services;
 #[cfg(feature = "transactions-t3-probe")]
 mod transactions_probe;
+#[cfg(feature = "transactions-t5-probe")]
+#[path = "../../novaOS/tests/novafs_t5/client.rs"]
+mod transactions_t5_probe;
 #[cfg(feature = "transactions-t4-replay")]
 #[path = "../../novaOS/tests/novafs_t4/client.rs"]
 mod recovery_probe;
@@ -74,6 +77,8 @@ fn session() -> rt::Result<()> {
     #[cfg(feature = "transactions-t3-probe")]
     if mounted_focus {
         transactions_probe::run(&mut fs)?;
+        #[cfg(feature = "transactions-t5-probe")]
+        transactions_t5_probe::run(&mut fs)?;
     }
     #[cfg(feature = "transactions-t4-replay")]
     if mounted_focus {

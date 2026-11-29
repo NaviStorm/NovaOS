@@ -41,6 +41,9 @@ pub fn prefix(link: &mut wire::Link, len: usize) -> rt::Result<(String, Tail)> {
     } else {
         t.page(link, 0, Vec::new())?
     };
+    if link.delta_supported && t.len > s.len() && link.original.try_reserve_exact(s.len()).is_ok() {
+        link.original.extend_from_slice(s.as_bytes());
+    }
     t.next = s.len();
     t.first_eol = s.contains('\n');
     link.suffix = t.pending().then_some(t.next);

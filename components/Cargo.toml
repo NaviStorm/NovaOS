@@ -10,6 +10,7 @@ transactions-t3-death = ["transactions-t3-probe"]
 nsh-hid-6e = []
 nsh-novafs-6f = ["nsh-hid-6e"]
 transactions-t4-replay = ["nsh-novafs-6f"]
+transactions-t5-probe = ["transactions-t3-probe"]
 transactions-t3-probe = ["nsh-novafs-6f"]
 
 [workspace]

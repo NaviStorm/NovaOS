@@ -89,6 +89,7 @@ def boot(a,vol,reboot,*,after_admission=None):
             return dict(shell_status=status)
         independent={}
         saturation={}
+        large_io=[]
         at_entry=None
         retired=None
         offset=None
@@ -115,7 +116,9 @@ def boot(a,vol,reboot,*,after_admission=None):
             q.call("cont")
             # The independent offline reader checks the destination after teardown.
         else:
-            if a.case=="t4-recovery":
+            if a.case=="t5-transaction":
+                cli.success("cat /t5mark","4MiBdone")
+            elif a.case=="t4-recovery":
                 cli.success("cat /peerpub",a.recovery_text)
             elif a.case=="disk-first":
                 cli.success("cat /marque","persistant")
@@ -142,6 +145,8 @@ def boot(a,vol,reboot,*,after_admission=None):
                 independent.update(hid_after=box.get(41),after=q.disk("data6f"))
                 require(independent["hid_after"]>independent["hid_before"] and independent["before"]==independent["after"],
                         "keyboard progress or retired volume")
+            elif a.case=="large":
+                large_io=cli.large(q,reboot)
             elif a.case=="full":
                 saturation=cli.fill(vol.size,reboot)
             elif a.case=="smoke":
@@ -178,7 +183,7 @@ def boot(a,vol,reboot,*,after_admission=None):
                     commands=[r["command"] for r in cli.samples],receipt=receipt,reset=reset,witnesses=witnesses,after=after,
                     final_lapic=final_lapic,independent=independent,terminal=terminal.decode(),
                     witness_hashes=hashes,after_hashes=after_hashes,serial=c.log.decode(errors="replace"),
-                    hardware=hardware,**({"saturation":saturation} if saturation else {}),trace_file=trace_file.name,trace_sha256=digest(trace_file))
+                    hardware=hardware,**({"large_io":large_io} if large_io else {}),**({"saturation":saturation} if saturation else {}),trace_file=trace_file.name,trace_sha256=digest(trace_file))
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)

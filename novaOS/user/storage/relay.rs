@@ -18,12 +18,22 @@ fn serve() -> Result<()> {
     loop {
         let mut m = block_service::request(input, output, last, matches!(config(1), 41 | 42))?;
         if m.payload[1] == wire::DISCOVER {
-            let bits = wire::number(&m.payload, 40) & wire::IMPLEMENTED;
+            let bits = wire::number(&m.payload, 40)
+                & (wire::IMPLEMENTED
+                    | if matches!(config(1), 41 | 42) {
+                        wire::FEATURE_STREAM
+                    } else {
+                        0
+                    });
             wire::put(&mut m.payload, 40, bits);
         }
         last = m.tag;
         send(lower.0, m.tag, &m.payload)?;
-        let answer = receive(lower.1)?;
+        let answer = if m.payload[2] == wire::STREAM_PHASE {
+            receive_for(lower.1, 5000)?
+        } else {
+            receive(lower.1)?
+        };
         if answer.kind != 1 || answer.tag != m.tag || !matches!(answer.len, 1 | 128) {
             return Err(BAD_ARGUMENT);
         }

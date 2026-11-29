@@ -12,6 +12,8 @@ path = "main.rs"
 test = false
 
 [features]
+t5-cost = ["transactions-t3-observation"]
+t5-cut = ["transactions-t3-observation"]
 t4-flight = ["transactions-t3-death"]
 t4-exit-f1 = ["transactions-t3-death"]
 t4-exit-f2 = ["transactions-t3-death"]

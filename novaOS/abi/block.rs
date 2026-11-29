@@ -1,5 +1,6 @@
 //! Protocole privé du service bloc, sans pointeurs. Cette version ne modifie pas l'ABI IPC v1.
 include!("generated/block.rs");
+include!("block_stream.rs");
 pub const INFO: u8 = 1;
 pub const READ: u8 = 2;
 pub const WRITE: u8 = 3;

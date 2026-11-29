@@ -34,6 +34,11 @@ name = "t2-compat"
 path = "lab/transactions_t2/compat.rs"
 
 [[example]]
+name = "t5-measure"
+path = "examples/t5-measure.rs"
+required-features = ["experimental-transactions"]
+
+[[example]]
 name = "t2-measure"
 path = "lab/transactions_t2/measure.rs"
 required-features = ["experimental-transactions"]

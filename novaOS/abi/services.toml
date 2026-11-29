@@ -7,7 +7,7 @@ groups = [
   ["user/novafs/files.rs#dispatch", "MOUNT INFO OPEN READ WRITE SYNC CLOSE"],
   ["user/novafs/files/namespace.rs#directory_request", "PATH_FRAGMENT DIR_OPEN LOOKUP_AT OPEN_AT READDIR MKDIR_AT RMDIR UNLINK_AT RENAME_AT STAT DIR_CLOSE CHDIR GETCWD"],
   ["user/novafs/files.rs#serve", "DELEGATE STAGE"],
-  ["user/novafs/files/selected.rs#execute", "CREATE_NEW MOVE_SELECTED TOUCH_SELECTED PUBLISH_COPY COPY_RANGE"],
+  ["user/novafs/files/selected.rs#execute", "CREATE_NEW MOVE_SELECTED TOUCH_SELECTED PUBLISH_COPY COPY_RANGE PUBLISH_TEXT"],
   ["user/novafs/files.rs#read_page", "READ_PAGE"],
 ]
 [fichiers.api]
@@ -31,7 +31,7 @@ groups = [["user/novafs/files/temporary.rs#serve_tmp", "CREATE REMOVE IO"]]
 
 [edition]
 source = "../components/libraries/vi_wire.rs"
-groups = [["../components/shell/vi.rs#reply", "INFO READ KEY BEGIN NAME TEXT SAVE FIN VIEW LOCATE CLEAR_TAIL VERIFY"]]
+groups = [["../components/shell/vi.rs#reply", "INFO READ KEY BEGIN NAME TEXT SAVE FIN VIEW LOCATE CLEAR_TAIL VERIFY PATCH_PREFIX FEATURES"]]
 
 [cache]
 source = "abi/cache.rs"

@@ -107,7 +107,9 @@ def trial(a,vol,reboot=False,*,after_admission=None):
                         source.seek(mark)
                         disk_domain(source.read().decode(),d,True)
                     return {"shell_status":status}
-                if a.case=="t4-recovery":
+                if a.case=="t5-transaction":
+                    cli.success("cat /t5mark","4MiBdone")
+                elif a.case=="t4-recovery":
                     cli.success("cat /peerpub",a.recovery_text)
                 elif a.case=="power-cut":
                     if reboot:
@@ -166,7 +168,7 @@ def trial(a,vol,reboot=False,*,after_admission=None):
         trace=(wd/"trace").read_bytes()[mark:]
         retained=[s for s in trace.splitlines() if s.startswith((b"virtio_iommu_",b"smmuv3_cmdq_opcode",b"vtd_inv_desc_"))]
         row["iommu_trace"]=[s.decode(errors="strict") for s in retained]
-        if a.arch=="aarch64" and a.case in ("nominal","separate-novalogs","large","stat-latency","long-command","power-cut","full","withdraw","isolation-lost","t4-recovery"):
+        if a.arch=="aarch64" and a.case in ("nominal","separate-novalogs","large","stat-latency","long-command","power-cut","full","withdraw","isolation-lost","t4-recovery","t5-transaction"):
             from isolation import disk_domain
             row["storage_domain"]=disk_domain(trace.decode(),d,a.case!="isolation-lost")
             if getattr(a,"record_storage_apertures",False):

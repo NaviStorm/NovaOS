@@ -233,6 +233,12 @@ impl Session<'_, '_> {
         if self.writable && fs.atime_policy().is_some() {
             self.clock.sample()?;
             fs.set_clock(self.clock.clone());
+            if self.temporary.enabled {
+                fs.reserve_directory_admission();
+            }
+            if matches!(rt::config(1), 41 | 42) {
+                fs.set_staging_budget(w::EDIT_CREDIT);
+            }
         }
         self.fs = Some(fs);
         Ok(())
@@ -961,6 +967,10 @@ pub(crate) fn serve(dev: &IpcDevice<'_>, sector: u32, writable: bool) -> rt::Res
             && rt::bulk::features(ports[i].1, rt::SEND)? & rt::IPC_FEATURE_PAGE != 0
         {
             w::set(&mut a, 16, w::PAGE_FEATURE);
+            if s.writable && matches!(rt::config(1), 41 | 42) {
+                w::set(&mut a, 24, w::COMPOSE_FEATURE);
+                w::set(&mut a, 32, w::EDIT_CREDIT as u64);
+            }
         }
         if let Err(e) = r {
             if m.payload[1] == w::DELEGATE {

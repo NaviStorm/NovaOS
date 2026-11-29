@@ -32,10 +32,10 @@ Les noms qualifiés correspondent aux constantes Rust. Le lien noyau mène au tr
 | 0x1002d | native::IPC_TAKE | IPC / 0.16.6 / active | capacité, *const BulkV1, 32 → octets transférés | RECEIVE et canal page lié | DENIED, BAD_ARGUMENT, BAD_ADDRESS, REFUSED | [transfer](../kernel/src/sched/process/ipc/bulk.rs#L68) | — |
 | 0x1003b | native::IPC_FEATURES | IPC / 0.16.6 / active | capacité, direction, 1 → masque de fonctions | SEND ou RECEIVE selon la direction | DENIED, BAD_ARGUMENT | [features](../kernel/src/sched/process/ipc/bulk.rs#L47) | — |
 | 0x10040 | block::PORTAL | pilote bloc / 0.10.0 / active | bail, *mut trame bloc, 128 → 128 | pilote titulaire, thread principal | DENIED, BAD_ARGUMENT, BAD_ADDRESS, REVOKED, CLOSED, REFUSED | [device](../kernel/src/sched/process/syscall.rs#L263) | — |
-| 0x10041 | native::HEAP_RESIZE | mémoire / 0.11.0 / active | ancienne borne, nouvelle borne, 0 → borne exclusive du tas | tas du processus, zéro/zéro consulte la borne | BAD_ARGUMENT, NO_MEMORY | [call](../kernel/src/sched/process/syscall.rs#L105) | [memory::heap_end](../libs/nova-system/src/lib.rs#L67), [memory::resize_heap](../libs/nova-system/src/lib.rs#L76) |
+| 0x10041 | native::HEAP_RESIZE | mémoire / 0.11.0 / active | ancienne borne, nouvelle borne, 0 → borne exclusive du tas | tas du processus, zéro/zéro consulte la borne | BAD_ARGUMENT, NO_MEMORY | [call](../kernel/src/sched/process/syscall.rs#L105) | [memory::heap_end](../libs/nova-system/src/lib.rs#L69), [memory::resize_heap](../libs/nova-system/src/lib.rs#L78) |
 | 0x10042 | terminal::SPAWN | lanceur / 0.13.0 / active | indice, *const paquet, longueur → droit de suivi | LAUNCH, thread principal et catalogue | DENIED, BAD_ARGUMENT, BAD_ADDRESS, LIMIT, NO_MEMORY | [spawn_program](../kernel/src/sched/process/ipc/spawn.rs#L93) | — |
 | 0x10043 | terminal::CONSOLE | terminal / 0.13.0 / active | opération, adresse ou sous-opération, taille ou arguments → selon le port | droits terminal de la session, thread principal | DENIED, BAD_ARGUMENT, BAD_ADDRESS, TIMED_OUT, REFUSED | [console_io](../kernel/src/sched/process/syscall.rs#L415) | — |
-| 0x10044 | native::CLOCK_UTC | horloge / 0.14.0 / active | 0, 0, 0 → secondes UTC depuis 1970 | aucun droit additionnel | REFUSED, BAD_ARGUMENT | [call](../kernel/src/sched/process/syscall.rs#L105) | [clock::utc_seconds](../libs/nova-system/src/lib.rs#L61) |
+| 0x10044 | native::CLOCK_UTC | horloge / 0.14.0 / active | 0, 0, 0 → secondes UTC depuis 1970 | aucun droit additionnel | REFUSED, BAD_ARGUMENT | [call](../kernel/src/sched/process/syscall.rs#L105) | [clock::utc_seconds](../libs/nova-system/src/lib.rs#L63) |
 | 0x10045 | terminal::PROCESS_SAMPLE | observation / 0.16.3 / active | indice, *mut sortie, 24 → 0 absent ou 1 présent | OBSERVE_SESSION, thread principal | DENIED, BAD_ARGUMENT, BAD_ADDRESS | [sample_process](../kernel/src/sched/process/syscall.rs#L371) | — |
 | 0x10046 | block::PAGE_PORTAL | pilote bloc / 0.16.6 / active | bail, *mut trame bloc, adresse page → 4096 | pilote titulaire, thread principal | DENIED, BAD_ARGUMENT, BAD_ADDRESS, REVOKED, CLOSED, REFUSED | [device_page](../kernel/src/sched/process/syscall.rs#L223) | — |
 | 0x10060 | native::THREAD_CREATE | threads applicatifs / 0.20.0 / active | adresse RX, argument scalaire, pages pile → droit de jonction | extension admise au catalogue | DENIED, BAD_ARGUMENT, BAD_ADDRESS, LIMIT, NO_MEMORY | [create_member](../kernel/src/sched/process/threads.rs#L85) | [thread::spawn](../libs/nova-system/src/thread.rs#L18) |
@@ -93,55 +93,58 @@ Le courtier tmp sérialise les opérations internes CREATE, REMOVE et IO dans un
 
 | Protocole | Opcode | Opération | Trame | Traitement ou transport | SDK Rust |
 |---|---|---|---|---|---|
-| fichiers | 1 | MOUNT | [files.rs](../abi/files.rs) | [dispatch](../user/novafs/files.rs#L241) | — |
-| fichiers | 2 | INFO | [files.rs](../abi/files.rs) | [dispatch](../user/novafs/files.rs#L241) | — |
-| fichiers | 3 | OPEN | [files.rs](../abi/files.rs) | [dispatch](../user/novafs/files.rs#L241) | — |
-| fichiers | 4 | READ | [files.rs](../abi/files.rs) | [dispatch](../user/novafs/files.rs#L241) | [File::read](../libs/nova-system/src/files.rs#L62), [Session::read_view](../libs/nova-system/src/files.rs#L23) |
-| fichiers | 5 | WRITE | [files.rs](../abi/files.rs) | [dispatch](../user/novafs/files.rs#L241) | [File::write](../libs/nova-system/src/files.rs#L67) |
-| fichiers | 6 | SYNC | [files.rs](../abi/files.rs) | [dispatch](../user/novafs/files.rs#L241) | [File::sync](../libs/nova-system/src/files.rs#L72) |
-| fichiers | 7 | CLOSE | [files.rs](../abi/files.rs) | [dispatch](../user/novafs/files.rs#L241) | [File::close](../libs/nova-system/src/files.rs#L75) |
+| fichiers | 1 | MOUNT | [files.rs](../abi/files.rs) | [dispatch](../user/novafs/files.rs#L257) | — |
+| fichiers | 2 | INFO | [files.rs](../abi/files.rs) | [dispatch](../user/novafs/files.rs#L257) | — |
+| fichiers | 3 | OPEN | [files.rs](../abi/files.rs) | [dispatch](../user/novafs/files.rs#L257) | — |
+| fichiers | 4 | READ | [files.rs](../abi/files.rs) | [dispatch](../user/novafs/files.rs#L257) | [File::read](../libs/nova-system/src/files.rs#L64), [Session::read_view](../libs/nova-system/src/files.rs#L25) |
+| fichiers | 5 | WRITE | [files.rs](../abi/files.rs) | [dispatch](../user/novafs/files.rs#L257) | [File::write](../libs/nova-system/src/files.rs#L69) |
+| fichiers | 6 | SYNC | [files.rs](../abi/files.rs) | [dispatch](../user/novafs/files.rs#L257) | [File::sync](../libs/nova-system/src/files.rs#L74) |
+| fichiers | 7 | CLOSE | [files.rs](../abi/files.rs) | [dispatch](../user/novafs/files.rs#L257) | [File::close](../libs/nova-system/src/files.rs#L77) |
 | fichiers | 8 | PATH_FRAGMENT | [files.rs](../abi/files.rs) | [directory_request](../user/novafs/files/namespace.rs#L105) | — |
-| fichiers | 9 | DIR_OPEN | [files.rs](../abi/files.rs) | [directory_request](../user/novafs/files/namespace.rs#L105) | [Session::directory](../libs/nova-system/src/files.rs#L48) |
+| fichiers | 9 | DIR_OPEN | [files.rs](../abi/files.rs) | [directory_request](../user/novafs/files/namespace.rs#L105) | [Session::directory](../libs/nova-system/src/files.rs#L50) |
 | fichiers | 10 | LOOKUP_AT | [files.rs](../abi/files.rs) | [directory_request](../user/novafs/files/namespace.rs#L105) | — |
-| fichiers | 11 | OPEN_AT | [files.rs](../abi/files.rs) | [directory_request](../user/novafs/files/namespace.rs#L105) | [Session::open](../libs/nova-system/src/files.rs#L40) |
-| fichiers | 12 | READDIR | [files.rs](../abi/files.rs) | [directory_request](../user/novafs/files/namespace.rs#L105) | [Directory::read_fragment](../libs/nova-system/src/files.rs#L94), [Session::read_directory_view](../libs/nova-system/src/files.rs#L28) |
+| fichiers | 11 | OPEN_AT | [files.rs](../abi/files.rs) | [directory_request](../user/novafs/files/namespace.rs#L105) | [Session::open](../libs/nova-system/src/files.rs#L42) |
+| fichiers | 12 | READDIR | [files.rs](../abi/files.rs) | [directory_request](../user/novafs/files/namespace.rs#L105) | [Directory::read_fragment](../libs/nova-system/src/files.rs#L96), [Session::read_directory_view](../libs/nova-system/src/files.rs#L30) |
 | fichiers | 13 | MKDIR_AT | [files.rs](../abi/files.rs) | [directory_request](../user/novafs/files/namespace.rs#L105) | — |
 | fichiers | 14 | RMDIR | [files.rs](../abi/files.rs) | [directory_request](../user/novafs/files/namespace.rs#L105) | — |
 | fichiers | 15 | UNLINK_AT | [files.rs](../abi/files.rs) | [directory_request](../user/novafs/files/namespace.rs#L105) | — |
 | fichiers | 16 | RENAME_AT | [files.rs](../abi/files.rs) | [directory_request](../user/novafs/files/namespace.rs#L105) | — |
 | fichiers | 17 | STAT | [files.rs](../abi/files.rs) | [directory_request](../user/novafs/files/namespace.rs#L105) | — |
-| fichiers | 18 | DIR_CLOSE | [files.rs](../abi/files.rs) | [directory_request](../user/novafs/files/namespace.rs#L105) | [Directory::close](../libs/nova-system/src/files.rs#L104) |
+| fichiers | 18 | DIR_CLOSE | [files.rs](../abi/files.rs) | [directory_request](../user/novafs/files/namespace.rs#L105) | [Directory::close](../libs/nova-system/src/files.rs#L106) |
 | fichiers | 19 | CHDIR | [files.rs](../abi/files.rs) | [directory_request](../user/novafs/files/namespace.rs#L105) | — |
 | fichiers | 20 | GETCWD | [files.rs](../abi/files.rs) | [directory_request](../user/novafs/files/namespace.rs#L105) | — |
-| fichiers | 21 | DELEGATE | [files.rs](../abi/files.rs) | [serve](../user/novafs/files.rs#L698) | — |
-| fichiers | 22 | STAGE | [files.rs](../abi/files.rs) | [serve](../user/novafs/files.rs#L698) | — |
+| fichiers | 21 | DELEGATE | [files.rs](../abi/files.rs) | [serve](../user/novafs/files.rs#L736) | — |
+| fichiers | 22 | STAGE | [files.rs](../abi/files.rs) | [serve](../user/novafs/files.rs#L736) | — |
 | fichiers | 23 | CREATE_NEW | [files.rs](../abi/files.rs) | [execute](../user/novafs/files/selected.rs#L187) | — |
 | fichiers | 24 | MOVE_SELECTED | [files.rs](../abi/files.rs) | [execute](../user/novafs/files/selected.rs#L187) | — |
 | fichiers | 25 | TOUCH_SELECTED | [files.rs](../abi/files.rs) | [execute](../user/novafs/files/selected.rs#L187) | — |
 | fichiers | 26 | PUBLISH_COPY | [files.rs](../abi/files.rs) | [execute](../user/novafs/files/selected.rs#L187) | — |
 | fichiers | 27 | COPY_RANGE | [files.rs](../abi/files.rs) | [execute](../user/novafs/files/selected.rs#L187) | — |
-| fichiers | 28 | READ_PAGE | [files.rs](../abi/files.rs) | [read_page](../user/novafs/files.rs#L652) | — |
-| bloc | 1 | INFO | [block.rs](../abi/block.rs) | [driver](../user/storage/disk.rs#L11) | — |
-| bloc | 2 | READ | [block.rs](../abi/block.rs) | [driver](../user/storage/disk.rs#L11) | — |
-| bloc | 3 | WRITE | [block.rs](../abi/block.rs) | [driver](../user/storage/disk.rs#L11) | — |
-| bloc | 4 | FLUSH | [block.rs](../abi/block.rs) | [driver](../user/storage/disk.rs#L11) | — |
-| bloc | 5 | CLOSE | [block.rs](../abi/block.rs) | [driver](../user/storage/disk.rs#L11) | — |
-| bloc | 7 | DISCOVER | [block.rs](../abi/block.rs) | [driver](../user/storage/disk.rs#L11) | — |
-| tmp | 1 | CREATE | [tmp.rs](../abi/tmp.rs) | [serve_tmp](../user/novafs/files/temporary.rs#L205) | — |
-| tmp | 2 | REMOVE | [tmp.rs](../abi/tmp.rs) | [serve_tmp](../user/novafs/files/temporary.rs#L205) | — |
-| tmp | 3 | IO | [tmp.rs](../abi/tmp.rs) | [serve_tmp](../user/novafs/files/temporary.rs#L205) | — |
-| edition | 1 | INFO | [vi_wire.rs](../../components/libraries/vi_wire.rs) | [reply](../../components/shell/vi.rs#L182) | — |
-| edition | 2 | READ | [vi_wire.rs](../../components/libraries/vi_wire.rs) | [reply](../../components/shell/vi.rs#L182) | — |
-| edition | 3 | KEY | [vi_wire.rs](../../components/libraries/vi_wire.rs) | [reply](../../components/shell/vi.rs#L182) | — |
-| edition | 4 | BEGIN | [vi_wire.rs](../../components/libraries/vi_wire.rs) | [reply](../../components/shell/vi.rs#L182) | — |
-| edition | 5 | NAME | [vi_wire.rs](../../components/libraries/vi_wire.rs) | [reply](../../components/shell/vi.rs#L182) | — |
-| edition | 6 | TEXT | [vi_wire.rs](../../components/libraries/vi_wire.rs) | [reply](../../components/shell/vi.rs#L182) | — |
-| edition | 7 | SAVE | [vi_wire.rs](../../components/libraries/vi_wire.rs) | [reply](../../components/shell/vi.rs#L182) | — |
-| edition | 8 | FIN | [vi_wire.rs](../../components/libraries/vi_wire.rs) | [reply](../../components/shell/vi.rs#L182) | — |
-| edition | 9 | VIEW | [vi_wire.rs](../../components/libraries/vi_wire.rs) | [reply](../../components/shell/vi.rs#L182) | — |
-| edition | 10 | LOCATE | [vi_wire.rs](../../components/libraries/vi_wire.rs) | [reply](../../components/shell/vi.rs#L182) | — |
-| edition | 11 | CLEAR_TAIL | [vi_wire.rs](../../components/libraries/vi_wire.rs) | [reply](../../components/shell/vi.rs#L182) | — |
-| edition | 12 | VERIFY | [vi_wire.rs](../../components/libraries/vi_wire.rs) | [reply](../../components/shell/vi.rs#L182) | — |
+| fichiers | 30 | PUBLISH_TEXT | [files.rs](../abi/files.rs) | [execute](../user/novafs/files/selected.rs#L187) | — |
+| fichiers | 28 | READ_PAGE | [files.rs](../abi/files.rs) | [read_page](../user/novafs/files.rs#L690) | — |
+| bloc | 1 | INFO | [block.rs](../abi/block.rs) | [driver](../user/storage/disk.rs#L13) | — |
+| bloc | 2 | READ | [block.rs](../abi/block.rs) | [driver](../user/storage/disk.rs#L13) | — |
+| bloc | 3 | WRITE | [block.rs](../abi/block.rs) | [driver](../user/storage/disk.rs#L13) | — |
+| bloc | 4 | FLUSH | [block.rs](../abi/block.rs) | [driver](../user/storage/disk.rs#L13) | — |
+| bloc | 5 | CLOSE | [block.rs](../abi/block.rs) | [driver](../user/storage/disk.rs#L13) | — |
+| bloc | 7 | DISCOVER | [block.rs](../abi/block.rs) | [driver](../user/storage/disk.rs#L13) | — |
+| tmp | 1 | CREATE | [tmp.rs](../abi/tmp.rs) | [serve_tmp](../user/novafs/files/temporary.rs#L235) | — |
+| tmp | 2 | REMOVE | [tmp.rs](../abi/tmp.rs) | [serve_tmp](../user/novafs/files/temporary.rs#L235) | — |
+| tmp | 3 | IO | [tmp.rs](../abi/tmp.rs) | [serve_tmp](../user/novafs/files/temporary.rs#L235) | — |
+| edition | 1 | INFO | [vi_wire.rs](../../components/libraries/vi_wire.rs) | [reply](../../components/shell/vi.rs#L197) | — |
+| edition | 2 | READ | [vi_wire.rs](../../components/libraries/vi_wire.rs) | [reply](../../components/shell/vi.rs#L197) | — |
+| edition | 3 | KEY | [vi_wire.rs](../../components/libraries/vi_wire.rs) | [reply](../../components/shell/vi.rs#L197) | — |
+| edition | 4 | BEGIN | [vi_wire.rs](../../components/libraries/vi_wire.rs) | [reply](../../components/shell/vi.rs#L197) | — |
+| edition | 5 | NAME | [vi_wire.rs](../../components/libraries/vi_wire.rs) | [reply](../../components/shell/vi.rs#L197) | — |
+| edition | 6 | TEXT | [vi_wire.rs](../../components/libraries/vi_wire.rs) | [reply](../../components/shell/vi.rs#L197) | — |
+| edition | 7 | SAVE | [vi_wire.rs](../../components/libraries/vi_wire.rs) | [reply](../../components/shell/vi.rs#L197) | — |
+| edition | 8 | FIN | [vi_wire.rs](../../components/libraries/vi_wire.rs) | [reply](../../components/shell/vi.rs#L197) | — |
+| edition | 9 | VIEW | [vi_wire.rs](../../components/libraries/vi_wire.rs) | [reply](../../components/shell/vi.rs#L197) | — |
+| edition | 10 | LOCATE | [vi_wire.rs](../../components/libraries/vi_wire.rs) | [reply](../../components/shell/vi.rs#L197) | — |
+| edition | 11 | CLEAR_TAIL | [vi_wire.rs](../../components/libraries/vi_wire.rs) | [reply](../../components/shell/vi.rs#L197) | — |
+| edition | 12 | VERIFY | [vi_wire.rs](../../components/libraries/vi_wire.rs) | [reply](../../components/shell/vi.rs#L197) | — |
+| edition | 13 | PATCH_PREFIX | [vi_wire.rs](../../components/libraries/vi_wire.rs) | [reply](../../components/shell/vi.rs#L197) | — |
+| edition | 14 | FEATURES | [vi_wire.rs](../../components/libraries/vi_wire.rs) | [reply](../../components/shell/vi.rs#L197) | — |
 | cache | 1 | OPEN | [cache.rs](../abi/cache.rs) | [cache_operation](../user/novafs/files/cache.rs#L17) | — |
 | cache | 2 | READ | [cache.rs](../abi/cache.rs) | [cache_operation](../user/novafs/files/cache.rs#L17) | — |
 | cache | 3 | WRITE | [cache.rs](../abi/cache.rs) | [cache_operation](../user/novafs/files/cache.rs#L17) | — |
