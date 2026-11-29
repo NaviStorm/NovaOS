@@ -1,3 +1,0 @@
-provider,edition,module,basis,expected,extracted,matched,missing,additional,percent
-apple-sdk,27.2,public-C/aarch64,selected public SDK prototypes / verified linker imports on ISA,351,351,351,0,0,100.00
-apple-sdk,27.2,public-C/x86_64,selected public SDK prototypes / verified linker imports on ISA,351,351,351,0,0,100.00

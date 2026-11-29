@@ -1,9 +1,0 @@
-[workspace]
-members = ["kernel", "libs/nova-system"]
-resolver = "3"
-
-[profile.dev]
-panic = "abort"
-
-[profile.release]
-panic = "abort"
