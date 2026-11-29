@@ -1,5 +1,11 @@
 # Reproduction et portes de livraison · Reproduction and release gates
 
+## Qualification du 29 novembre 2026 · Qualification on 29 November 2026
+
+**20 contrôles sur 20** ont donné le résultat attendu à la révision `340d6a7da95d9226642c96ae11f1c21256b1ab55`. La recette inclut 15 tests du catalogue, cinq du registre transversal et neuf de l’ABI. Les témoins ont produit six succès et quatre refus attendus sur Darwin. Les deux refus de niveau commande portent sur la pré-stable sans corpus et une édition SDK inconnue. Les temps mesurés par contrôle, l’interpréteur et la réserve disque observée figurent dans le rapport structuré. [Résultats](qualification.json)
+
+**All 20 checks** produced the expected outcome at the recorded revision. The suite includes 15 catalogue tests, five register tests and nine ABI tests. The Darwin workloads produced six successes and four expected refusals. The two command-level refusals cover a release without its historical corpus and an unknown SDK edition. Per-check wall time, interpreter and observed free disk space are recorded. [Evidence](qualification.json)
+
 ## Relecture locale · Offline inspection
 
 Depuis la racine du dépôt, la relecture utilise uniquement la bibliothèque standard Python. Le verrou de 198 entrées contient URL, longueur et SHA-256. Les données publiques, témoins, licences et schémas sont couverts par `empreintes.json`. Les dénominateurs et les écarts sont conservés séparément par édition et module. La vérification Git attend le SHA complet de la dernière édition acceptée. Sur cette première livraison utiliser la référence de l’audit.
