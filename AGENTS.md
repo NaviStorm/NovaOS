@@ -6,26 +6,21 @@
 - Avant de travailler dans un composant, lire ses consignes locales. Pour un changement qui traverse la frontière entre système et stockage, lire les deux fichiers et vérifier le contrat des deux côtés. [Consignes NovaOS](novaOS/AGENTS.md) · [Consignes NovaFS](novaFS/AGENTS.md)
 - Travailler et répondre en français, avec concision, sans introduction ni conclusion. Pour une réponse de code, fournir uniquement le bloc nouveau ou corrigé. Expliquer la cause d’un bug corrigé et fournir les bilans expressément demandés.
 
-## Worktrees additionnels et preuves
+## Développement, intégration et stockage
 
-Le dépôt principal conserve son emplacement `/Users/thierry/SynologyDrive/Personnel/StudioProjects/OS`. Créer tous les worktrees Git additionnels de NovaOS exclusivement sous `/Users/thierry/SynologyDrive/Personnel/StudioProjects/OS-worktrees/`. Placer les temporaires de développement jetables dans le sous-répertoire frère `OS-worktrees/tmp/`. Ne créer volontairement aucun fichier de travail NovaOS dans `/tmp` ou `/private/tmp`. Cette politique concerne les outils de développement sur macOS. Le futur `tmp` des applications dans NovaOS relève du contrat du système invité.
+Développer dans le dépôt principal `OS/`, sur une branche dédiée au chantier. Garder la même branche entre les phases. Réserver un worktree sous `OS-worktrees/` aux développements parallèles et aux travaux suspendus qui doivent conserver leur état local.
 
-- Conserver les journaux, images disque, traces et résultats nécessaires aux qualifications. Toute preuve à conserver, y compris les traces, mesures et artefacts nécessaires à la reproduction, doit avoir une copie durable hors de `/tmp`, de `/private/tmp` et de `OS-worktrees/tmp/`. Vérifier son emplacement physique, son existence, sa lisibilité et son SHA-256 en lisant ses octets. Une empreinte publiée seule ne sauvegarde pas le fichier.
-- Avant un déplacement, relever le chemin, la branche, le HEAD et l’état des fichiers suivis, non suivis et ignorés. Inventorier les preuves et calculer leurs SHA-256. Vérifier qu’aucune tâche, VM ni aucun processus n’utilise le worktree ou ses images. Reporter le déplacement en cas de doute.
-- Utiliser `git worktree move` sans forcer. Préserver les permissions, les liens, les métadonnées Git et les modifications locales. À destination, relire les preuves, recalculer leurs SHA-256 et comparer les inventaires et références Git. Consigner les écarts et conserver les originaux si la migration est bloquée.
+Après validation MOE, intégrer la lignée qualifiée dans `main` selon l’autorisation de publication applicable. Vérifier le SHA distant sur GitHub. Avant de retirer une branche locale intermédiaire, vérifier que sa pointe est intégrée et que les commits locaux, HEAD détachés et modifications de tous ses worktrees restent récupérables. Retirer les worktrees terminés après contrôle des fichiers suivis, non suivis, ignorés, des processus, des consommateurs et des preuves restaurables.
 
-### Temporaires des outils macOS
+### Ressources de développement
 
-Pour chaque commande, compilation ou test NovaOS, définir ces variables dans le processus de travail et ses descendants. Laisser la configuration de macOS, du shell et de Git globale intacte.
+Viser 1 à 3 branches de développement actives, 0 à 3 worktrees actifs et 20 Gio de compilations et caches courants. Le budget initial d’archivage externe est de 100 Gio. Ces objectifs de gestion admettent des dépassements justifiés. Consigner le motif, le volume et la prochaine revue. Maintenir au moins 30 Gio disponibles sur le disque interne.
 
-```sh
-export NOVAOS_TMPDIR="/Users/thierry/SynologyDrive/Personnel/StudioProjects/OS-worktrees/tmp"
-mkdir -p "$NOVAOS_TMPDIR"
-export TMPDIR="$NOVAOS_TMPDIR/"
-```
+Placer les nouvelles compilations hors du dépôt dans le répertoire frère `OS-build/`. Réutiliser les caches compatibles par chaîne d’outils, architecture, profil et options. Isoler les cibles pour les essais qui le nécessitent. Pour les bancs historiques qui vérifient le chemin réel de `OS-worktrees/tmp/`, conserver une cible temporaire privée à cet emplacement jusqu’à migration du banc. Ne pas placer de preuves permanentes dans un temporaire.
 
-- Fournir le chemin explicitement lorsqu’un outil expose un paramètre de répertoire temporaire. Vérifier qu’il est accessible en écriture dans le contexte effectif. Python peut sélectionner une autre racine si le bac à sable refuse le chemin. Plusieurs bancs du dépôt utilisent `TemporaryDirectory(dir=BUILD)` et le constructeur d’ISO donne un chemin explicite à `mktemp`. Contrôler séparément ces chemins et signaler les outils qui imposent le leur. Les caches internes de macOS ou de dépendances peuvent suivre leurs propres règles.
-- Vérifier que `OS-worktrees/tmp/` reste hors de tout worktree. Limiter un nettoyage à des éléments identifiés comme jetables après la fin des tests, absence d’utilisateur actif et vérification des archives. Conserver les fichiers en cas de doute.
+À chaque mandat, mesurer les occupations avant et après. Proportionner la qualification aux composants et interfaces modifiés. Réutiliser les preuves dont la provenance et la portée restent valides. À la clôture, conserver les seuls éléments nécessaires et supprimer les compilations et temporaires devenus inutiles, y compris après échec.
+
+Vérifier l’identité et le montage du support de sauvegarde avant écriture. Sur le SSD autorisé, organiser `NovaOS/archives/` par qualification, `NovaOS/suspended/` par chantier suspendu et `NovaOS/backups/` par opération de reprise. Préserver la confidentialité des secrets et des travaux privés. Avant suppression de leur emplacement d’origine, vérifier une copie indépendante, ses empreintes, les métadonnées nécessaires et une restauration effective.
 
 ### Clôture des campagnes CodexDev pour NovaOS et NovaFS
 

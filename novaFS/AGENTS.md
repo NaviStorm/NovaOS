@@ -1,5 +1,7 @@
 # Consignes NovaFS
 
+Appliquer la [méthode commune de développement, d’intégration et de stockage](../AGENTS.md#développement-intégration-et-stockage). Travailler sur la branche du chantier dans le dépôt principal, réserver les worktrees au parallélisme et aux suspensions, dimensionner les essais au changement et réutiliser les caches compatibles. À la clôture, vérifier les preuves restaurables et nettoyer les sorties devenues inutiles.
+
 ## Moteur et compatibilité
 
 Appliquer la [grille d’extensibilité commune](../novaOS/docs/principes-extensibilite.md) aux volumes, extents, compteurs, formats persistants et caches. Conserver les preuves et la compatibilité des formats lors de toute évolution future.
