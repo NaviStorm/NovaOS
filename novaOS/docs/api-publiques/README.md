@@ -48,3 +48,5 @@ Une entrée regroupe des opérations qui partagent fournisseur, contrat et jalon
 La décision est soumise à la MOE pour les prochains mandats. Les critères de la pré-stable v0.30.0 s’appliquent aussi aux bibliothèques et composants futurs.
 
 Le profil expérimental de sockets datagrammes dispose de huit opérations SDK et de douze messages IPC. [Contrat et exemples UDP v1](../architecture-ethernet/udp-natif.md)
+
+Les sockets de flux du laboratoire exposent 13 opérations SDK et 12 messages IPC. [Contrat TCP v1 et exemples](../architecture-ethernet/tcp-natif.md)

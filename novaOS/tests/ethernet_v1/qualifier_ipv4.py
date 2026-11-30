@@ -10,7 +10,7 @@ import sys
 
 REPO = Path(__file__).resolve().parents[3]
 TRIPLES = {"q35": "x86_64-unknown-none", "arm": "aarch64-unknown-none-softfloat"}
-MODES = ("udp","udp-data","reseau","reseau-data","reseau-revocation","ipv4", "ipv4-data", "ipv4-revocation", "historique-88b5")
+MODES = ("tcp4","tcp6","udp","udp-data","reseau","reseau-data","reseau-revocation","ipv4", "ipv4-data", "ipv4-revocation", "historique-88b5")
 
 
 def empreinte(path):
@@ -51,12 +51,17 @@ def main():
     feature = "ethernet-v1-port" if historical else "ipv4-icmp-lab"
     if args.cas.startswith("reseau"):
         feature = "net-stack-lab"
+    if args.cas in ("tcp4","tcp6"):
+        feature = "tcp-lab"
     if args.cas in ("udp","udp-data"):
         feature = "udp-lab"
     env = dict(os.environ, RUSTC=rustc, CARGO_TARGET_DIR=str(target), NOVAOS_ETH3_CASE="veille" if historical else args.cas,
                PYTHONDONTWRITEBYTECODE="1", NOVAOS_TMPDIR=str(wt/"tmp"),
                PATH=str(python.parent) + os.pathsep + os.environ["PATH"])
     env.pop("NOVAOS_ETH3B_DETAIL",None)
+    env.pop("NOVAOS_TCP_ENTROPY",None)
+    if args.arch == "arm" and args.cas in ("tcp4", "tcp6"):
+        env["NOVAOS_TCP_ENTROPY"] = "qemu-max-rndr"
     with (run/"build.log").open("xb") as log:
         subprocess.run(["rustup","run","stable","cargo","build","--locked","--offline","--release",
                         "--features",f"net-{args.arch}-lab,{feature}","--target",triple],
@@ -64,18 +69,22 @@ def main():
     elf = target/triple/"release/novaos"
     construction=dict(elf=empreinte(elf),acteur=acteur_charge(elf),cas=args.cas,triple=triple,
                       rustc=subprocess.check_output([rustc,"--version"],text=True).strip())
-    if args.cas in ("udp","udp-data"):
+    if args.cas in ("tcp4","tcp6","udp","udp-data"):
         construction["applications"]={name:acteur_charge(elf,name) for name in ("udp_app_a","udp_app_b")}
     (run/"construction.json").write_text(json.dumps(construction,indent=2)+"\n")
     cmd = [str(python),"-B",str(Path(__file__).with_name("port_qemu.py")),args.arch,"filtre" if historical else args.cas,str(elf),
            str(run/"observation"),str(wt/"pilote-virtio-net"),str(wt/"archives-virtio-net"),
            str(tools/"limine-enroll"),str(tools/"BOOTAA64.EFI"),"--delai","90"]
     if args.arch=="arm":
+        if args.cas in ("tcp4","tcp6"):
+            cmd.append("--cpu-max")
         cmd += ["--esp-verifiee","--limine-arm",str(tools/"limine-a72.EFI")]
     if historical:
         cmd.extend(["--temoin-ipv4","--temoin-socle"])
     subprocess.run(cmd,cwd=REPO,env=env,check=True)
-    if args.cas in ("udp","udp-data"):
+    if args.cas.startswith("tcp"):
+        from relire_tcp import verify
+    elif args.cas in ("udp","udp-data"):
         from relire_udp import verify
     elif args.cas.startswith("reseau"):
         from relire_socle import verify

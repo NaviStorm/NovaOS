@@ -1,0 +1,1032 @@
+{
+  "base": "8e9377945125e0718e36e6c7e00efd135fb5b013",
+  "ipc_colonnes": [
+    "send",
+    "receive",
+    "put",
+    "take",
+    "features",
+    "autres"
+  ],
+  "membres_sha256": {
+    "ancienne-garde/arm/construction.json": "40fed612246a65bc12c4a88c097c7748c07b2526874c5872168d595133f042a0",
+    "ancienne-garde/arm/pair.pcap.gz": "521d853dd70d09ab2ced743f7ca76d79bc06b4cc8d4e406503c6229e448abb2e",
+    "ancienne-garde/arm/serie.log": "0f586f6d3d36cfd034435a5d89b84f800eee2d6f12be23d0c6d3733af1c43ea8",
+    "ancienne-garde/q35/construction.json": "7ac44c962aa9441a695915c5fbcdffb8f4a889c79b87bf30cf2bc4cd8805b23e",
+    "ancienne-garde/q35/pair.pcap.gz": "2b2238fcac2eb7b5f57a0dfc21964714bd1b3dc6ba28fad6f2512a3025360480",
+    "ancienne-garde/q35/serie.log": "56d0467ec613d48e5970f8a830dc18aa069c6bfd7ddffc7f366608949ede7964",
+    "hotes/aarch64/tcp4/pair.pcap.gz": "df66c10882c64e6e106c50f6be9101d879b408aceb23dbe90993ff34025decaa",
+    "hotes/aarch64/tcp4/service.txt": "b1c0e74853dc9e882faf95416a6936084f677f11e4707b20d26c26bc692affae",
+    "hotes/aarch64/tcp4/tcp.json": "eff24cb94679527bf67bb5a886a70890edc10ea35b8ae0b683736b1202f12483",
+    "hotes/aarch64/tcp6/pair.pcap.gz": "9868b946619a6cb47ae76b9b658381532b3f46988d8df53219c0141451273803",
+    "hotes/aarch64/tcp6/service.txt": "7989a82bb58c5edc9a1bb69ed210f972e442ca640eb8e55fd9959ab0959ce0d1",
+    "hotes/aarch64/tcp6/tcp.json": "98715632a09dab28a5106769b3bee4b3aeb3addf2ea0ff29844f72f13cd0fa5c",
+    "hotes/tests-aarch64.log": "74525422e0183a7460d79bee04c350656f7194e7478b7eaa307024c8799eda73",
+    "hotes/tests-x86_64.log": "9e6d9ae852605022316ec44156693b242542d06c362b981c846e2d64b0c76a66",
+    "hotes/x86_64/tcp4/pair.pcap.gz": "96d85fa0e131a80173636d4f1669e921bfa6caf08ca4d18e318f175504864e71",
+    "hotes/x86_64/tcp4/service.txt": "7ba272312e0bffaae710c1cf4a0f85641e277200654cdb64dcc799b3c66c7abe",
+    "hotes/x86_64/tcp4/tcp.json": "d5a1180add072aef080099f4f15b6113e9f5bd143ff52ae5b97de8eb9d69b36f",
+    "hotes/x86_64/tcp6/pair.pcap.gz": "556f1b6c4fb2c841cd6cf0e0aa2dd191557a2b9670e1f923d09a938668c25913",
+    "hotes/x86_64/tcp6/service.txt": "32e50b9a5a8979203246c937c4b16b2277ba0da39c73537851fe5ee7df95ad1c",
+    "hotes/x86_64/tcp6/tcp.json": "aa9a3902fc9b55f87ab4111f31f3d6f2ffd8c6c2d9d549590ddf0840a0bceaf3",
+    "interop/slirp-version.txt": "e0518621af09f6617e06a66178822a7232b9e7a0b75a30dc3d05731264701726",
+    "interop/slirp.log": "8ddbbfe5571978301a41dcb1391b82005cd47295a9c2e817a3d4772efc12f666",
+    "interop/slirp.pcap": "c8096eb1e43bc6b41fe98ebe058524ac87113cc1cc1faef4321a51ee028fef4f",
+    "reseau/arm/campagne.json": "741a2d81258410d5acba4c534f50a2ae068109699e749d6a7b938bf0e6ff785e",
+    "reseau/arm/construction.json": "4a26429a77ccc11be3858cf5881df92b5070b206e9a27469187a2df6a99f2f2c",
+    "reseau/arm/echo.json": "4db359724e6234a87d88e942acc68a39a0099db8930fd0b418737676f8e898ea",
+    "reseau/arm/fin.json": "85f6a4ca7572b4cb6497341c4afe81b5319bb5d8cef4baf5ad4de18e392680e5",
+    "reseau/arm/pair.pcap.gz": "2389fdfba20df658f3711ce343b15f068026ae43f80bd3ef7d8481d1ff44605a",
+    "reseau/arm/qemu.trace": "9db55a1a574a1fdf1da2ab0984f7a66ecac668fd215182d211cff7475ca07ee0",
+    "reseau/arm/reset.json": "270e94a66447313e9b12e8a4cade5cae2688b24c156c407b4b6d2eb3e5cd1aee",
+    "reseau/arm/serie.log": "e5f1cd7e6704fa2ad0c443d820934e95aa4bfd160ed6027cdeb9b4df67ebba12",
+    "reseau/q35/campagne.json": "c41f72dbd445c35143a8b8cf86275f6c9afc9af8b68188e2c3ca04677741f8fe",
+    "reseau/q35/construction.json": "dd376ba81ef48a283fe62dad494599d46e0d0a0f67cf0cde1fa1837d6b5ef2d4",
+    "reseau/q35/echo.json": "ad424fe65cd43fc9692db1ed7a95d567f971eef38fa0134ecd76c14d6f0ddfdc",
+    "reseau/q35/fin.json": "d7c03c462c1352ee281d670c531a5d6e244dd0ac9307bbdf61ef60684203228e",
+    "reseau/q35/pair.pcap.gz": "61b53d1d2a2da85e61e590d10bcb9b255cc8506ee162926300cea1110e44b74d",
+    "reseau/q35/qemu.trace": "cc5fb280db9ee6e9588151e12174e1ba5cb0c5057ad8e599a8b66de53703eb0e",
+    "reseau/q35/reset.json": "dbde09bd6b93898255dafe676e95f7fe559b018e54b04a188a879351202ffeed",
+    "reseau/q35/serie.log": "85eaa362847814e9eddc7d760670538ecb4beae3b0e2cd6d7ba38ef21070dc64",
+    "reseau/q35/tables.json": "22ef45869a480e303f229a4bcd8bd1987f1c674dc2a7a3957d11381c4e08f6a7",
+    "sdk/sdk-tcp-aarch64.txt": "6fe6e5fe7348e97d22bf484dbb77eae6276d0fd664c5fce2f18eb3edc46e7e5f",
+    "sdk/sdk-tcp-x86_64.txt": "cbbb8b85f79cf48e7350769891f4cf006bec3184a8c52a85aa079b0a9961fd08",
+    "sdk/sdk-udp-aarch64.txt": "5fb440b82c8c26636a2d679a69ee0514dd1caa2e28f329af67c9dee7edd598be",
+    "sdk/sdk-udp-x86_64.txt": "00a03bedc941ee996b039758b4e4d771349b8ab04d71b58985e057cce345bc3c",
+    "sources-sur-base.json": "2017076aaf163ba53e561b17287bff9cd98510e14f766190a478e2e9090e5e2a",
+    "tcp4/arm/campagne.json": "ef6aa6f1fc1d5f7425b198423a3544ad85f83c246c531d6b3430ac3dc899fde8",
+    "tcp4/arm/construction.json": "2f404c5f72062c11a91fce5d9a3114eed0cadd73b5a435a502df3f5d709dc4a4",
+    "tcp4/arm/fin.json": "85f6a4ca7572b4cb6497341c4afe81b5319bb5d8cef4baf5ad4de18e392680e5",
+    "tcp4/arm/pair.pcap.gz": "fa19fc76d52cb310183c1def5c278f7a82cff2ce14538195e7fc43b5ab31480e",
+    "tcp4/arm/qemu.trace": "29301f9fe0483dd71f6507bcb94fe4dabdfc58b4854e052090e55452b4cc4c15",
+    "tcp4/arm/reset.json": "270e94a66447313e9b12e8a4cade5cae2688b24c156c407b4b6d2eb3e5cd1aee",
+    "tcp4/arm/sequences.csv": "dfe7d14ec7cb1b21bb813ff434d3b1adfc958f21672df2e826614e0e1743bbef",
+    "tcp4/arm/serie.log": "e0795742ec857c855d047147d316a809d0adafdc028e2791c7b718ce03137cdd",
+    "tcp4/arm/tcp.json": "6f1d03a2bae1d0af28985f3a63b213a06f8fc6bf29fedc027efa4dc6bd3d422e",
+    "tcp4/q35/campagne.json": "6b52221cd688db2efff6e6103daa36cd9909dcd5743df0997647fe301f60886a",
+    "tcp4/q35/construction.json": "f7858d9eb944bf3cbb6886c65f62d1e083ba1860ffa226b802880f3601a76ee4",
+    "tcp4/q35/fin.json": "d7c03c462c1352ee281d670c531a5d6e244dd0ac9307bbdf61ef60684203228e",
+    "tcp4/q35/pair.pcap.gz": "8f07e39e7f352d8d46fc0312328c74ae00fb05a2dbec770634f0ef75d4dad006",
+    "tcp4/q35/qemu.trace": "e28ec239b30c4f8abbc7fd6b60a2016a6c3ee66881464dcba770660fd2448209",
+    "tcp4/q35/reset.json": "dbde09bd6b93898255dafe676e95f7fe559b018e54b04a188a879351202ffeed",
+    "tcp4/q35/sequences.csv": "9a1b02f96c1a0c937b033973d97d54ffae04603f7ef59cbef9e453a2e5713820",
+    "tcp4/q35/serie.log": "f4d5af93c7ee2bada59f9c1ff77c338633131e948419f9733ca0e1e1f78b0ff4",
+    "tcp4/q35/tables.json": "740e34e1f2f97a9e84737d23f1816f6e281ad20491ac64d2172f44b809d5d6aa",
+    "tcp4/q35/tcp.json": "b1817a16f3c927c2d2a6e0cb174273a3f0e51de6dae9de956dd9b90fabba7f07",
+    "tcp6/arm/campagne.json": "dd3d7e4600eecfe14803777cb5ef8e29593009e23ed31ca8d00770a4b0fb1814",
+    "tcp6/arm/construction.json": "d975079fb90a9fda7739a356fd1c7a0cececdd2020f159cc32f687135880f7a7",
+    "tcp6/arm/fin.json": "85f6a4ca7572b4cb6497341c4afe81b5319bb5d8cef4baf5ad4de18e392680e5",
+    "tcp6/arm/pair.pcap.gz": "4c0f1da2fee0f0a4a5ae426733b3ab592977010e89c9db08a104b655175087ad",
+    "tcp6/arm/qemu.trace": "59506b06617f97495d05a34151b846d187bfeb0d11409e5ef8d849feefb77214",
+    "tcp6/arm/reset.json": "270e94a66447313e9b12e8a4cade5cae2688b24c156c407b4b6d2eb3e5cd1aee",
+    "tcp6/arm/sequences.csv": "cafe9291899856518243a0138f148ec82133ed2a2625b980617cca87ddc97c93",
+    "tcp6/arm/serie.log": "acbf21b5219c363f779e29b5c76a42fba7e446c49523865b979a4bd8d56d4030",
+    "tcp6/arm/tcp.json": "ac5da38e7525463441990eae98df36254ec9904531dbb5379819bf846609f75f",
+    "tcp6/q35/campagne.json": "7495730c8ab0db8a567663e3c540e8526e6ad8f6c9734e2749f916f408055e9e",
+    "tcp6/q35/construction.json": "fd21be11f8c4e9201e8d4782b30b883aa21796cf689f2077f4084add87acb18d",
+    "tcp6/q35/fin.json": "d7c03c462c1352ee281d670c531a5d6e244dd0ac9307bbdf61ef60684203228e",
+    "tcp6/q35/pair.pcap.gz": "0f263d9709da88187b64119127ad7e2c0e916c6ee8eba27050fa8334874ea6b9",
+    "tcp6/q35/qemu.trace": "12cd616257b3f8fec265ca16a8d0e3e1ecd1f2c073c696fad3877ca38582d192",
+    "tcp6/q35/reset.json": "dbde09bd6b93898255dafe676e95f7fe559b018e54b04a188a879351202ffeed",
+    "tcp6/q35/sequences.csv": "234d59eeda4d0e1e4dd936b2a3e67110b8ac8646f8d0d607b083935a3fcd1ab5",
+    "tcp6/q35/serie.log": "c82cb0a0f406199558ea7ab369b74c7206734a31ff4361972162d107bfe31a6a",
+    "tcp6/q35/tables.json": "740e34e1f2f97a9e84737d23f1816f6e281ad20491ac64d2172f44b809d5d6aa",
+    "tcp6/q35/tcp.json": "9b3ee4f3cf32301a1026455d8c44a6f94ce5c652256bc344cf6b01e8999408a8",
+    "udp/arm/campagne.json": "fb42956f8070f782a8a18772501fe554dd5677801741bab9635a599e07006dba",
+    "udp/arm/construction.json": "c8176d88b057f70a39b20a919b9b2e4784913bab7ed2d27ba7c389f7973fb05a",
+    "udp/arm/fin.json": "85f6a4ca7572b4cb6497341c4afe81b5319bb5d8cef4baf5ad4de18e392680e5",
+    "udp/arm/pair.pcap.gz": "285f1f646a33e845c1cc4e50c31017e57494e09cebd71f617886c9efa55a6524",
+    "udp/arm/qemu.trace": "2ee92073266c42315cc695811bba1fee7440ac7273a03e06f8da6213dab859fb",
+    "udp/arm/reset.json": "270e94a66447313e9b12e8a4cade5cae2688b24c156c407b4b6d2eb3e5cd1aee",
+    "udp/arm/serie.log": "6200dddc2bdf6dd9379b3794d6887be525547383d699ba9c2488bb16c2878cef",
+    "udp/arm/udp.json": "24011dc957793f9b95ed077a94d6b99386a8921c394e3a08a9d421cfb6aa3d73",
+    "udp/q35/campagne.json": "c2590d0d07a1ed3ec5347a9149e465c00377c99e4b426f94b1a706b1d68b6ba6",
+    "udp/q35/construction.json": "1428c63454d9f199befcdd09c3858bb6ddffbf586a2301c86796a50e9f491b25",
+    "udp/q35/fin.json": "d7c03c462c1352ee281d670c531a5d6e244dd0ac9307bbdf61ef60684203228e",
+    "udp/q35/pair.pcap.gz": "6da6022d11f77832d229ad1d20119cc7d68743550e03ac4dbf1b8c33c4050865",
+    "udp/q35/qemu.trace": "b011466c3ac618ae4cdf9e15696f4a1024f042428f943a6bbabaa5f207122c81",
+    "udp/q35/reset.json": "dbde09bd6b93898255dafe676e95f7fe559b018e54b04a188a879351202ffeed",
+    "udp/q35/serie.log": "3d8f30a071ad1e2f436b6c28ed4faaffae53158f0869ad41bb32ba4d0a072a4f",
+    "udp/q35/tables.json": "740e34e1f2f97a9e84737d23f1816f6e281ad20491ac64d2172f44b809d5d6aa",
+    "udp/q35/udp.json": "c0eb16d6c23af0098932f69b9336659c398c6e4a33fde414f7fdcabe6ed187aa"
+  },
+  "profils": {
+    "reseau/arm": {
+      "arch": "arm",
+      "cpu_qemu": {
+        "reel_s": 5.778715000000375,
+        "systeme_s": 0.132995,
+        "utilisateur_s": 0.7737259999999999
+      },
+      "domaines": {
+        "compteurs": {
+          "attach_1": 2,
+          "attach_2": 1,
+          "attach_3": 2,
+          "detach_1": 2,
+          "detach_2": 1,
+          "detach_3": 2,
+          "map_1": 14,
+          "map_2": 818,
+          "map_3": 45,
+          "traductions_1": 3776,
+          "traductions_2": 6400,
+          "traductions_3": 449,
+          "unmap_done_1": 14,
+          "unmap_done_2": 818,
+          "unmap_done_3": 45
+        },
+        "domaines_finaux": {},
+        "slots_retenus": []
+      },
+      "elf": "867f87feb504a1bb465fe53db653c99ada77625b6e8e6c5f9f222ae0ae457f73",
+      "qemu": {
+        "package": "",
+        "qemu": {
+          "major": 10,
+          "micro": 12,
+          "minor": 0
+        }
+      },
+      "trames_invite_vers_pair": 20,
+      "trames_pair_vers_invite": 32,
+      "volume_relu_identique": true
+    },
+    "reseau/q35": {
+      "arch": "q35",
+      "cpu_qemu": {
+        "reel_s": 2.6800933749982505,
+        "systeme_s": 0.20202799999999999,
+        "utilisateur_s": 2.4260029999999997
+      },
+      "dma": {
+        "attributions": 1,
+        "bme_final": false,
+        "echantillons": 449,
+        "pages_touchees": 22
+      },
+      "elf": "7d657849c23c5d1dda0707b36e7079e3282edf7ceba9b17f78691b4a7edd8a79",
+      "preuve_qi": {
+        "cookie": 3,
+        "descripteurs": [
+          [
+            17,
+            0,
+            210,
+            0,
+            4294967333,
+            1138688
+          ],
+          [
+            17,
+            0,
+            210,
+            0,
+            8589934629,
+            1138688
+          ],
+          [
+            17,
+            0,
+            210,
+            0,
+            12884901925,
+            1138688
+          ]
+        ],
+        "iqh": 144,
+        "iqt": 144,
+        "queue": 1134592,
+        "racine": 1110016,
+        "racine_vide": true,
+        "statut": 1138688
+      },
+      "qemu": {
+        "package": "",
+        "qemu": {
+          "major": 11,
+          "micro": 3,
+          "minor": 1
+        }
+      },
+      "temoin_q35": {
+        "ecritures": 0,
+        "intact": true,
+        "lectures": 0,
+        "octets_ecrits": 0,
+        "sha256_apres": "76ee60c983f4a37f6434b9742fe7f2358f31d5f018e467b669cacf8f32a6b2fa",
+        "sha256_avant": "76ee60c983f4a37f6434b9742fe7f2358f31d5f018e467b669cacf8f32a6b2fa"
+      },
+      "trames_invite_vers_pair": 20,
+      "trames_pair_vers_invite": 32
+    },
+    "tcp4/arm": {
+      "arch": "arm",
+      "cadres_retenus_total": 20,
+      "cpu_qemu": {
+        "reel_s": 11.751206458000524,
+        "systeme_s": 0.14012499999999997,
+        "utilisateur_s": 6.663914999999999
+      },
+      "domaines": {
+        "compteurs": {
+          "attach_1": 2,
+          "attach_2": 1,
+          "attach_3": 2,
+          "detach_1": 2,
+          "detach_2": 1,
+          "detach_3": 1,
+          "map_1": 14,
+          "map_2": 959,
+          "map_3": 45,
+          "traductions_1": 3771,
+          "traductions_2": 7536,
+          "traductions_3": 1707,
+          "unmap_done_1": 14,
+          "unmap_done_2": 959,
+          "unmap_done_3": 34
+        },
+        "domaines_finaux": {
+          "56": 3
+        },
+        "slots_retenus": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          9,
+          10,
+          11,
+          12,
+          13
+        ]
+      },
+      "elf": "6304788679c3c98b0975712f90afad65c3d5b5c552f6c7cba378d0e22d29e2c8",
+      "fermeture": [
+        8,
+        87,
+        87,
+        99
+      ],
+      "flux": [
+        {
+          "doublons_rx": 1,
+          "doublons_tx": 2,
+          "flux_us": 5982523,
+          "handshake_us": 3461,
+          "ip": 4,
+          "octets_rx": 1847,
+          "octets_tx": 2061,
+          "port": 42101,
+          "sha256_rx": "40ead6ecfa9c850536dcbb06a4df65ce1517c842c197ccd34aa937fae98dddee",
+          "sha256_tx": "6e88f13333fe35c8dde7476deb196acc8c78da7490ed1f2c6e29d2dde5481b53"
+        },
+        {
+          "doublons_rx": 1,
+          "doublons_tx": 0,
+          "flux_us": 103486,
+          "handshake_us": 18720,
+          "ip": 6,
+          "octets_rx": 1691,
+          "octets_tx": 1691,
+          "port": 42102,
+          "sha256_rx": "96c6d2d0dd5e7a762ba73f9234172a48ecd6ceff7ae75d59186f6cac0d66d829",
+          "sha256_tx": "62186e882810c46362be84b9f3445ca0e5156085134aec6ed458cd3d94e45805"
+        }
+      ],
+      "ipc": {
+        "application_a": [
+          74,
+          75,
+          0,
+          0,
+          0,
+          0
+        ],
+        "application_b": [
+          52,
+          54,
+          0,
+          0,
+          0,
+          0
+        ],
+        "ethernet": [
+          2955,
+          4086,
+          173,
+          173,
+          0,
+          0
+        ],
+        "ip": [
+          1745,
+          3742,
+          99,
+          74,
+          1,
+          2
+        ],
+        "pilote": [
+          2959,
+          1435,
+          74,
+          99,
+          0,
+          0
+        ]
+      },
+      "memoire_sessions_octets": 5392,
+      "pair": [
+        {
+          "active_guest": true,
+          "duration_ns": 11716705833,
+          "finished": true,
+          "invalid_injected": true,
+          "ip": 4,
+          "port": 42101,
+          "received": 2061,
+          "reordered": true,
+          "retransmission_ns": 2903729833,
+          "sent": 1847,
+          "sha256_received": "6e88f13333fe35c8dde7476deb196acc8c78da7490ed1f2c6e29d2dde5481b53",
+          "sha256_sent": "40ead6ecfa9c850536dcbb06a4df65ce1517c842c197ccd34aa937fae98dddee",
+          "zero_window": "reopened"
+        },
+        {
+          "active_guest": false,
+          "duration_ns": 5802623875,
+          "finished": true,
+          "invalid_injected": false,
+          "ip": 6,
+          "port": 42102,
+          "received": 1691,
+          "reordered": true,
+          "retransmission_ns": null,
+          "sent": 1691,
+          "sha256_received": "62186e882810c46362be84b9f3445ca0e5156085134aec6ed458cd3d94e45805",
+          "sha256_sent": "96c6d2d0dd5e7a762ba73f9234172a48ecd6ceff7ae75d59186f6cac0d66d829",
+          "zero_window": "unused"
+        }
+      ],
+      "qemu": {
+        "package": "",
+        "qemu": {
+          "major": 10,
+          "micro": 12,
+          "minor": 0
+        }
+      },
+      "refus": 2,
+      "requetes_ipc": 128,
+      "segments_rx": 83,
+      "stockage_arm": {
+        "ecritures": 0,
+        "lectures": 524,
+        "octets_ecrits": 0
+      },
+      "trames_invite_vers_pair": 99,
+      "trames_pair_vers_invite": 87,
+      "volume_relu_identique": true
+    },
+    "tcp4/q35": {
+      "arch": "q35",
+      "cpu_qemu": {
+        "reel_s": 7.7754888749987,
+        "systeme_s": 0.212517,
+        "utilisateur_s": 7.527335999999999
+      },
+      "dma": {
+        "attributions": 1,
+        "bme_final": false,
+        "echantillons": 1707,
+        "pages_touchees": 22
+      },
+      "elf": "a7e633b70c3c93372d41a00ff32757a6736eacaf1d09faa5b8a0d42ebe65bda5",
+      "fermeture": [
+        8,
+        87,
+        87,
+        99
+      ],
+      "flux": [
+        {
+          "doublons_rx": 1,
+          "doublons_tx": 2,
+          "flux_us": 5122707,
+          "handshake_us": 2530,
+          "ip": 4,
+          "octets_rx": 1847,
+          "octets_tx": 2061,
+          "port": 42101,
+          "sha256_rx": "fdd6e329ae3615914d14c5e2329ce4bc636a044774fb9c211374b5f5f913f00c",
+          "sha256_tx": "3b99dfa5f0a2de572977a9514a723d4afdeb3e96980e8280213fa9fa172bf7a0"
+        },
+        {
+          "doublons_rx": 1,
+          "doublons_tx": 0,
+          "flux_us": 67217,
+          "handshake_us": 5832,
+          "ip": 6,
+          "octets_rx": 1691,
+          "octets_tx": 1691,
+          "port": 42102,
+          "sha256_rx": "f88942500ede41c7b2ae01d2c7d3b30891b215dc384e5955d79768f1ec7c7964",
+          "sha256_tx": "baf02ddc03f53790c2fbc5f5572c72f57ed97f38d4bd3847595f95f316e94b43"
+        }
+      ],
+      "ipc": {
+        "application_a": [
+          74,
+          75,
+          0,
+          0,
+          0,
+          0
+        ],
+        "application_b": [
+          52,
+          54,
+          0,
+          0,
+          0,
+          0
+        ],
+        "ethernet": [
+          3401,
+          4755,
+          173,
+          173,
+          0,
+          0
+        ],
+        "ip": [
+          1969,
+          4411,
+          99,
+          74,
+          1,
+          2
+        ],
+        "pilote": [
+          3405,
+          1659,
+          74,
+          99,
+          2,
+          0
+        ]
+      },
+      "memoire_sessions_octets": 5392,
+      "pair": [
+        {
+          "active_guest": true,
+          "duration_ns": 7405556750,
+          "finished": true,
+          "invalid_injected": true,
+          "ip": 4,
+          "port": 42101,
+          "received": 2061,
+          "reordered": true,
+          "retransmission_ns": 2060500791,
+          "sent": 1847,
+          "sha256_received": "3b99dfa5f0a2de572977a9514a723d4afdeb3e96980e8280213fa9fa172bf7a0",
+          "sha256_sent": "fdd6e329ae3615914d14c5e2329ce4bc636a044774fb9c211374b5f5f913f00c",
+          "zero_window": "reopened"
+        },
+        {
+          "active_guest": false,
+          "duration_ns": 2332502583,
+          "finished": true,
+          "invalid_injected": false,
+          "ip": 6,
+          "port": 42102,
+          "received": 1691,
+          "reordered": true,
+          "retransmission_ns": null,
+          "sent": 1691,
+          "sha256_received": "baf02ddc03f53790c2fbc5f5572c72f57ed97f38d4bd3847595f95f316e94b43",
+          "sha256_sent": "f88942500ede41c7b2ae01d2c7d3b30891b215dc384e5955d79768f1ec7c7964",
+          "zero_window": "unused"
+        }
+      ],
+      "preuve_qi": {
+        "cookie": 3,
+        "descripteurs": [
+          [
+            17,
+            0,
+            210,
+            0,
+            4294967333,
+            1142784
+          ],
+          [
+            17,
+            0,
+            210,
+            0,
+            8589934629,
+            1142784
+          ],
+          [
+            17,
+            0,
+            210,
+            0,
+            12884901925,
+            1142784
+          ]
+        ],
+        "iqh": 144,
+        "iqt": 144,
+        "queue": 1138688,
+        "racine": 1114112,
+        "racine_vide": true,
+        "statut": 1142784
+      },
+      "qemu": {
+        "package": "",
+        "qemu": {
+          "major": 11,
+          "micro": 3,
+          "minor": 1
+        }
+      },
+      "refus": 2,
+      "requetes_ipc": 128,
+      "segments_rx": 83,
+      "temoin_q35": {
+        "ecritures": 0,
+        "intact": true,
+        "lectures": 0,
+        "octets_ecrits": 0,
+        "sha256_apres": "76ee60c983f4a37f6434b9742fe7f2358f31d5f018e467b669cacf8f32a6b2fa",
+        "sha256_avant": "76ee60c983f4a37f6434b9742fe7f2358f31d5f018e467b669cacf8f32a6b2fa"
+      },
+      "trames_invite_vers_pair": 99,
+      "trames_pair_vers_invite": 87
+    },
+    "tcp6/arm": {
+      "arch": "arm",
+      "cadres_retenus_total": 20,
+      "cpu_qemu": {
+        "reel_s": 10.924218083000596,
+        "systeme_s": 0.14665299999999998,
+        "utilisateur_s": 5.882195
+      },
+      "domaines": {
+        "compteurs": {
+          "attach_1": 2,
+          "attach_2": 1,
+          "attach_3": 2,
+          "detach_1": 2,
+          "detach_2": 1,
+          "detach_3": 1,
+          "map_1": 14,
+          "map_2": 959,
+          "map_3": 45,
+          "traductions_1": 3776,
+          "traductions_2": 7536,
+          "traductions_3": 1707,
+          "unmap_done_1": 14,
+          "unmap_done_2": 959,
+          "unmap_done_3": 34
+        },
+        "domaines_finaux": {
+          "56": 3
+        },
+        "slots_retenus": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          9,
+          10,
+          11,
+          12,
+          13
+        ]
+      },
+      "elf": "e4bb7a0f778f56ec8f850f02ecd9b8be6feba5c699b1fc8be65706bac9aefa8c",
+      "fermeture": [
+        8,
+        87,
+        87,
+        99
+      ],
+      "flux": [
+        {
+          "doublons_rx": 1,
+          "doublons_tx": 0,
+          "flux_us": 97179,
+          "handshake_us": 14871,
+          "ip": 4,
+          "octets_rx": 1691,
+          "octets_tx": 1691,
+          "port": 42102,
+          "sha256_rx": "855ba4d3c2650e4f98a7f470ba5432995dff9b20f8e81af482a228fac9bec88d",
+          "sha256_tx": "5ee2eae7dbb35017c4879d3339c58735a27cb101b1cdbe9947be3e14ab0c4acb"
+        },
+        {
+          "doublons_rx": 1,
+          "doublons_tx": 2,
+          "flux_us": 5140329,
+          "handshake_us": 3454,
+          "ip": 6,
+          "octets_rx": 1847,
+          "octets_tx": 2061,
+          "port": 42101,
+          "sha256_rx": "1a0ac192f97525e76cfb8e2e5517eab60122b13cfe29b63c2274cb7438c7d52a",
+          "sha256_tx": "e7971bca2e9b2b2e2c2195de86dbcadbb4aef77e58cb3228fff95989c9f6f557"
+        }
+      ],
+      "ipc": {
+        "application_a": [
+          74,
+          75,
+          0,
+          0,
+          0,
+          0
+        ],
+        "application_b": [
+          52,
+          54,
+          0,
+          0,
+          0,
+          0
+        ],
+        "ethernet": [
+          2569,
+          3507,
+          173,
+          173,
+          0,
+          0
+        ],
+        "ip": [
+          1552,
+          3163,
+          99,
+          74,
+          1,
+          2
+        ],
+        "pilote": [
+          2573,
+          1242,
+          74,
+          99,
+          0,
+          0
+        ]
+      },
+      "memoire_sessions_octets": 5392,
+      "pair": [
+        {
+          "active_guest": false,
+          "duration_ns": 5776223417,
+          "finished": true,
+          "invalid_injected": false,
+          "ip": 4,
+          "port": 42102,
+          "received": 1691,
+          "reordered": true,
+          "retransmission_ns": null,
+          "sent": 1691,
+          "sha256_received": "5ee2eae7dbb35017c4879d3339c58735a27cb101b1cdbe9947be3e14ab0c4acb",
+          "sha256_sent": "855ba4d3c2650e4f98a7f470ba5432995dff9b20f8e81af482a228fac9bec88d",
+          "zero_window": "unused"
+        },
+        {
+          "active_guest": true,
+          "duration_ns": 10850202209,
+          "finished": true,
+          "invalid_injected": true,
+          "ip": 6,
+          "port": 42101,
+          "received": 2061,
+          "reordered": true,
+          "retransmission_ns": 2057415792,
+          "sent": 1847,
+          "sha256_received": "e7971bca2e9b2b2e2c2195de86dbcadbb4aef77e58cb3228fff95989c9f6f557",
+          "sha256_sent": "1a0ac192f97525e76cfb8e2e5517eab60122b13cfe29b63c2274cb7438c7d52a",
+          "zero_window": "reopened"
+        }
+      ],
+      "qemu": {
+        "package": "",
+        "qemu": {
+          "major": 10,
+          "micro": 12,
+          "minor": 0
+        }
+      },
+      "refus": 2,
+      "requetes_ipc": 128,
+      "segments_rx": 83,
+      "stockage_arm": {
+        "ecritures": 0,
+        "lectures": 524,
+        "octets_ecrits": 0
+      },
+      "trames_invite_vers_pair": 99,
+      "trames_pair_vers_invite": 87,
+      "volume_relu_identique": true
+    },
+    "tcp6/q35": {
+      "arch": "q35",
+      "cpu_qemu": {
+        "reel_s": 7.747047291002673,
+        "systeme_s": 0.20263499999999998,
+        "utilisateur_s": 7.416646
+      },
+      "dma": {
+        "attributions": 1,
+        "bme_final": false,
+        "echantillons": 1707,
+        "pages_touchees": 22
+      },
+      "elf": "701c07a37f9ef27a899535e83007ed011ae6b128aecdf0fe123937adb390919b",
+      "fermeture": [
+        8,
+        87,
+        87,
+        99
+      ],
+      "flux": [
+        {
+          "doublons_rx": 1,
+          "doublons_tx": 0,
+          "flux_us": 69019,
+          "handshake_us": 6791,
+          "ip": 4,
+          "octets_rx": 1691,
+          "octets_tx": 1691,
+          "port": 42102,
+          "sha256_rx": "8ad34e2624ec9b336b38de185342c2306fa844741fadce427fcd0c12e90fb872",
+          "sha256_tx": "6df92f7074dc5f9650287cf0a004d4658b7e730504d7ac61086e1c3de2c78ec7"
+        },
+        {
+          "doublons_rx": 1,
+          "doublons_tx": 2,
+          "flux_us": 5112287,
+          "handshake_us": 2426,
+          "ip": 6,
+          "octets_rx": 1847,
+          "octets_tx": 2061,
+          "port": 42101,
+          "sha256_rx": "5f43da3e381e4f9526ada4e1f08e186201b35661f6848ebfe65927ad83ff65bf",
+          "sha256_tx": "38c56856ca658f484a3c76ba4fb75865785481d17ae22a34aed70609f53c368d"
+        }
+      ],
+      "ipc": {
+        "application_a": [
+          74,
+          75,
+          0,
+          0,
+          0,
+          0
+        ],
+        "application_b": [
+          52,
+          54,
+          0,
+          0,
+          0,
+          0
+        ],
+        "ethernet": [
+          3309,
+          4617,
+          173,
+          173,
+          0,
+          0
+        ],
+        "ip": [
+          1922,
+          4273,
+          99,
+          74,
+          1,
+          2
+        ],
+        "pilote": [
+          3313,
+          1613,
+          74,
+          99,
+          2,
+          0
+        ]
+      },
+      "memoire_sessions_octets": 5392,
+      "pair": [
+        {
+          "active_guest": false,
+          "duration_ns": 2355443250,
+          "finished": true,
+          "invalid_injected": false,
+          "ip": 4,
+          "port": 42102,
+          "received": 1691,
+          "reordered": true,
+          "retransmission_ns": null,
+          "sent": 1691,
+          "sha256_received": "6df92f7074dc5f9650287cf0a004d4658b7e730504d7ac61086e1c3de2c78ec7",
+          "sha256_sent": "8ad34e2624ec9b336b38de185342c2306fa844741fadce427fcd0c12e90fb872",
+          "zero_window": "unused"
+        },
+        {
+          "active_guest": true,
+          "duration_ns": 7418462417,
+          "finished": true,
+          "invalid_injected": true,
+          "ip": 6,
+          "port": 42101,
+          "received": 2061,
+          "reordered": true,
+          "retransmission_ns": 2053273834,
+          "sent": 1847,
+          "sha256_received": "38c56856ca658f484a3c76ba4fb75865785481d17ae22a34aed70609f53c368d",
+          "sha256_sent": "5f43da3e381e4f9526ada4e1f08e186201b35661f6848ebfe65927ad83ff65bf",
+          "zero_window": "reopened"
+        }
+      ],
+      "preuve_qi": {
+        "cookie": 3,
+        "descripteurs": [
+          [
+            17,
+            0,
+            210,
+            0,
+            4294967333,
+            1142784
+          ],
+          [
+            17,
+            0,
+            210,
+            0,
+            8589934629,
+            1142784
+          ],
+          [
+            17,
+            0,
+            210,
+            0,
+            12884901925,
+            1142784
+          ]
+        ],
+        "iqh": 144,
+        "iqt": 144,
+        "queue": 1138688,
+        "racine": 1114112,
+        "racine_vide": true,
+        "statut": 1142784
+      },
+      "qemu": {
+        "package": "",
+        "qemu": {
+          "major": 11,
+          "micro": 3,
+          "minor": 1
+        }
+      },
+      "refus": 2,
+      "requetes_ipc": 128,
+      "segments_rx": 83,
+      "temoin_q35": {
+        "ecritures": 0,
+        "intact": true,
+        "lectures": 0,
+        "octets_ecrits": 0,
+        "sha256_apres": "76ee60c983f4a37f6434b9742fe7f2358f31d5f018e467b669cacf8f32a6b2fa",
+        "sha256_avant": "76ee60c983f4a37f6434b9742fe7f2358f31d5f018e467b669cacf8f32a6b2fa"
+      },
+      "trames_invite_vers_pair": 99,
+      "trames_pair_vers_invite": 87
+    },
+    "udp/arm": {
+      "arch": "arm",
+      "cpu_qemu": {
+        "reel_s": 5.809844167000847,
+        "systeme_s": 0.10622499999999999,
+        "utilisateur_s": 0.736865
+      },
+      "domaines": {
+        "compteurs": {
+          "attach_1": 2,
+          "attach_2": 1,
+          "attach_3": 2,
+          "detach_1": 2,
+          "detach_2": 1,
+          "detach_3": 2,
+          "map_1": 14,
+          "map_2": 959,
+          "map_3": 45,
+          "traductions_1": 3776,
+          "traductions_2": 7528,
+          "traductions_3": 215,
+          "unmap_done_1": 14,
+          "unmap_done_2": 959,
+          "unmap_done_3": 45
+        },
+        "domaines_finaux": {},
+        "slots_retenus": []
+      },
+      "elf": "5d07c4b8a10acb0aa8c26b46eb06c4186a19f4ca79246d2822c4634ce5ac9f6e",
+      "qemu": {
+        "package": "",
+        "qemu": {
+          "major": 10,
+          "micro": 12,
+          "minor": 0
+        }
+      },
+      "trames_invite_vers_pair": 9,
+      "trames_pair_vers_invite": 16,
+      "volume_relu_identique": true
+    },
+    "udp/q35": {
+      "arch": "q35",
+      "cpu_qemu": {
+        "reel_s": 2.6788121669997054,
+        "systeme_s": 0.186199,
+        "utilisateur_s": 2.470538
+      },
+      "dma": {
+        "attributions": 1,
+        "bme_final": false,
+        "echantillons": 215,
+        "pages_touchees": 19
+      },
+      "elf": "0a88ed0ea6502418849d089907dcd84a8f1d0fdc4513eb805fbb11ba777ac7d7",
+      "preuve_qi": {
+        "cookie": 3,
+        "descripteurs": [
+          [
+            17,
+            0,
+            210,
+            0,
+            4294967333,
+            1142784
+          ],
+          [
+            17,
+            0,
+            210,
+            0,
+            8589934629,
+            1142784
+          ],
+          [
+            17,
+            0,
+            210,
+            0,
+            12884901925,
+            1142784
+          ]
+        ],
+        "iqh": 144,
+        "iqt": 144,
+        "queue": 1138688,
+        "racine": 1114112,
+        "racine_vide": true,
+        "statut": 1142784
+      },
+      "qemu": {
+        "package": "",
+        "qemu": {
+          "major": 11,
+          "micro": 3,
+          "minor": 1
+        }
+      },
+      "temoin_q35": {
+        "ecritures": 0,
+        "intact": true,
+        "lectures": 0,
+        "octets_ecrits": 0,
+        "sha256_apres": "76ee60c983f4a37f6434b9742fe7f2358f31d5f018e467b669cacf8f32a6b2fa",
+        "sha256_avant": "76ee60c983f4a37f6434b9742fe7f2358f31d5f018e467b669cacf8f32a6b2fa"
+      },
+      "trames_invite_vers_pair": 9,
+      "trames_pair_vers_invite": 16
+    }
+  },
+  "sdk_source_sha256": "afb374c2a1f76bd550fc85ff34643a4cec506a46f96c72da2c6bbe86d5bcbe3b"
+}

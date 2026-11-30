@@ -60,3 +60,5 @@ The experimental UDP v1 profile adds 35 declarations extracted from Rust, C11, C
 python3 -B novaOS/scripts/inventaire_externe/udp_natif.py verify
 python3 -B novaOS/scripts/inventaire_externe/historique.py list novaos v0.25.0-udp-lab --status lab
 ```
+
+The TCP v1 catalogue records 51 declarations for 13 SDK operations, including local construction, and 12 IPC messages. [TCP observations](tcp-v1.csv) · [Contract](../../architecture-ethernet/tcp-natif.en.md)

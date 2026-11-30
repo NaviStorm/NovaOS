@@ -2,7 +2,7 @@
 pub use crate::abi::{BAD_ARGUMENT, DENIED, LIMIT, REVOKED, TIMED_OUT, WOULD_BLOCK};
 use crate::runtime;
 #[path = "../../../abi/udp.rs"]
-mod wire;
+pub(crate) mod wire;
 pub use wire::{Endpoint, Ip, RX, TX};
 type Result<T> = core::result::Result<T, u64>;
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]

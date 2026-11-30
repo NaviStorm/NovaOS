@@ -1,0 +1,83 @@
+// Serveur applicatif indépendant. Le client du banc choisit les octets du flux.
+#include "nova_tcp_v1.hpp"
+extern "C" uint64_t udp_fixture_revoke(void);
+template <class F>
+static uint64_t wait_for(nova::tcp::session &session, uint64_t handle,
+                         uint16_t events, F op) {
+  auto r = op();
+  if (r != NOVA_TCP_V1_WOULD_BLOCK)
+    return r;
+  uint16_t actual = 0;
+  if (auto e = session.wait(handle, events, 2500, actual))
+    return e;
+  return op();
+}
+extern "C" uint64_t tcp_application_b(uint64_t tx, uint64_t rx) {
+  nova::tcp::session s;
+  uint64_t listener = 0, child = 0;
+  nova::tcp::endpoint local{}, peer{};
+#ifdef TCP_ACTIVE_V6
+  local.family = 4;
+  local.address[0] = 192;
+  local.address[2] = 2;
+  local.address[3] = 1;
+#else
+  local.family = 6;
+  local.address[0] = 32;
+  local.address[1] = 1;
+  local.address[2] = 13;
+  local.address[3] = 184;
+  local.address[5] = 1;
+  local.address[15] = 1;
+#endif
+  local.port = 42102;
+  if (auto e = s.init(tx, rx))
+    return e;
+  if (auto e = s.socket(3, listener))
+    return e;
+  if (auto e = s.bind(listener, local))
+    return e;
+  if (auto e = s.listen(listener))
+    return e;
+  if (auto e = wait_for(s, listener, NOVA_TCP_V1_ACCEPTABLE,
+                        [&] { return s.accept(listener, child, peer); }))
+    return e;
+  if (child == listener || peer.port != 43100 || peer.family != local.family)
+    return 12;
+  uint8_t buf[77];
+  size_t seen = 0;
+  while (seen < 1691) {
+    size_t n = 0;
+    if (auto e = wait_for(s, child, NOVA_TCP_V1_READABLE,
+                          [&] { return s.recv(child, buf, sizeof(buf), n); }))
+      return e;
+    if (!n || n > 1691 - seen)
+      return 12;
+    for (size_t i = 0; i < n; i++)
+      buf[i] ^= 0x5a;
+    for (size_t offset = 0; offset < n;) {
+      size_t used = 0;
+      if (auto e = wait_for(s, child, NOVA_TCP_V1_WRITABLE, [&] {
+            return s.send(child, buf + offset, n - offset, used);
+          }))
+        return e;
+      offset += used;
+    }
+    seen += n;
+  }
+  nova::tcp::info info{};
+  if (auto e = wait_for(s, child, NOVA_TCP_V1_TERMINAL, [&]() -> uint64_t {
+        auto v = s.status(child, info);
+        if (v)
+          return v;
+        return info.state == NOVA_TCP_V1_RESET ? 0 : NOVA_TCP_V1_WOULD_BLOCK;
+      }))
+    return e;
+  if (auto e = s.close(child))
+    return e;
+  if (auto e = s.status(listener, info))
+    return e;
+  if (info.state != NOVA_TCP_V1_LISTENING)
+    return 12;
+  return udp_fixture_revoke();
+}

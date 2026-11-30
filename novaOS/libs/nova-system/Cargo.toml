@@ -14,3 +14,4 @@ unexpected_cfgs = { level = "warn", check-cfg = ['cfg(nvme_rw)'] }
 [features]
 transactions-t3-ffi = []
 udp-v1-ffi = []
+tcp-v1-ffi = []

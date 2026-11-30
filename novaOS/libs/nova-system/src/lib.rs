@@ -31,6 +31,9 @@ pub mod process;
 pub mod sync;
 pub mod thread;
 pub mod udp;
+pub mod tcp;
+#[cfg(any(feature="udp-v1-ffi",feature="tcp-v1-ffi"))]
+mod socket_ffi;
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub struct Error(pub u64);

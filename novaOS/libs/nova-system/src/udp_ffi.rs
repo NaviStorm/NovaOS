@@ -1,49 +1,10 @@
 //! C ABI in the client process. The caller supplies live, aligned, non-overlapping
 //! storage valid for the full call and serializes access to each session.
-use super::{Capabilities, Endpoint, Ip, Session, Socket, wire};
+use super::{Capabilities, Session, Socket, wire};
 use crate::abi::{BAD_ARGUMENT, LIMIT, OK};
 use core::{ptr, slice};
 
-#[repr(C)]
-#[derive(Clone, Copy)]
-pub struct Address {
-    family: u8,
-    reserved: u8,
-    port: u16,
-    address: [u8; 16],
-}
-impl Address {
-    fn endpoint(self) -> Result<Endpoint, u64> {
-        if self.reserved != 0 {
-            return Err(BAD_ARGUMENT);
-        }
-        let ip = match self.family {
-            4 if self.address[4..] == [0; 12] => Ip::V4(self.address[..4].try_into().unwrap()),
-            6 => Ip::V6(self.address),
-            _ => return Err(BAD_ARGUMENT),
-        };
-        Ok(Endpoint {
-            ip,
-            port: self.port,
-        })
-    }
-    fn from_endpoint(e: Endpoint) -> Self {
-        let mut a = Self {
-            family: 4,
-            reserved: 0,
-            port: e.port,
-            address: [0; 16],
-        };
-        match e.ip {
-            Ip::V4(v) => a.address[..4].copy_from_slice(&v),
-            Ip::V6(v) => {
-                a.family = 6;
-                a.address = v;
-            }
-        }
-        a
-    }
-}
+use crate::socket_ffi::{Address,valid,status};
 #[repr(C)]
 pub struct Info {
     dropped: u64,
@@ -69,13 +30,6 @@ impl From<Capabilities> for Info {
 }
 const _: () =
     assert!(size_of::<Session>() == 24 && size_of::<Address>() == 20 && size_of::<Info>() == 24);
-
-fn valid<T>(p: *const T) -> bool {
-    !p.is_null() && p.is_aligned()
-}
-fn status(r: Result<(), u64>) -> u64 {
-    r.err().unwrap_or(OK)
-}
 
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn nova_udp_v1_init(s: *mut Session, requests: u64, replies: u64) -> u64 {

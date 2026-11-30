@@ -60,3 +60,5 @@ Le profil expérimental UDP v1 ajoute 35 déclarations issues des signatures Rus
 python3 -B novaOS/scripts/inventaire_externe/udp_natif.py verify
 python3 -B novaOS/scripts/inventaire_externe/historique.py list novaos v0.25.0-udp-lab --status lab
 ```
+
+Le catalogue TCP v1 regroupe 51 déclarations pour 13 opérations SDK, dont la construction locale, et 12 messages IPC. [Observations TCP](tcp-v1.csv) · [Contrat](../../architecture-ethernet/tcp-natif.md)

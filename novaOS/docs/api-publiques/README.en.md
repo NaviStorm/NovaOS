@@ -48,3 +48,5 @@ An entry may group operations with the same provider, contract and milestone. O 
 Submitted to the engineering authority (MOE) for future mandates. The v0.30.0 pre-stable gates also apply to libraries and future components.
 
 The experimental datagram socket profile provides eight SDK operations and twelve IPC messages. [UDP v1 contract and examples](../architecture-ethernet/udp-natif.en.md)
+
+Lab stream sockets expose 13 SDK operations and 12 IPC messages. [TCP v1 contract and examples](../architecture-ethernet/tcp-natif.en.md)

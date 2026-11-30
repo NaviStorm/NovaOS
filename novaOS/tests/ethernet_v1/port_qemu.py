@@ -268,7 +268,7 @@ def main():
     import cycle_vie
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("arch", choices=("arm", "q35"))
-    p.add_argument("cas", choices=("udp","udp-data","reseau","reseau-data","reseau-revocation","ipv4", "ipv4-data", "ipv4-revocation", "boite", "data", "deces", "incertain", "endurance", "revocation", "veille", "filtre", "court", "temoin16", "port","plein","mesure60","mesure1514", "mixte100k","historique100k","historique1514","ancien","choix-data","segment-interrompu","recu-collecte", *cycle_vie.NOUVEAUX, *PERF))
+    p.add_argument("cas", choices=("tcp4","tcp6","udp","udp-data","reseau","reseau-data","reseau-revocation","ipv4", "ipv4-data", "ipv4-revocation", "boite", "data", "deces", "incertain", "endurance", "revocation", "veille", "filtre", "court", "temoin16", "port","plein","mesure60","mesure1514", "mixte100k","historique100k","historique1514","ancien","choix-data","segment-interrompu","recu-collecte", *cycle_vie.NOUVEAUX, *PERF))
     for name in ("elf", "sortie", "temoin", "archive", "limine", "relais"):
         p.add_argument(name, type=lambda v: Path(v).resolve())
     p.add_argument("--sans-reset-perf", action="store_true", help="Même ELF ARM echo1514-reset, seule l’offre PCI du bit 40 change")
@@ -294,7 +294,10 @@ def main():
         p.error("le témoin IPv4 exige le filtre historique")
     socle = a.cas.startswith("reseau")
     udp = a.cas in ("udp","udp-data")
-    ipv4 = udp or socle or a.cas in ("ipv4","ipv4-data","ipv4-revocation")
+    tcp = a.cas in ("tcp4","tcp6")
+    if tcp and a.arch=="arm" and not a.cpu_max:
+        p.error("le service TCP de laboratoire requiert le profil CPU max avec RNDR")
+    ipv4 = tcp or udp or socle or a.cas in ("ipv4","ipv4-data","ipv4-revocation")
     if a.gestionnaire_4f and (a.arch != "q35" or not a.cycle_vie or a.gestionnaire_4e1 or a.gestionnaire_4d):
         p.error("La vérification 4F exige le profil Q35 avec cycle de vie")
     if a.six_boites_4d and (not a.gestionnaire_4d or a.cas!="port"):
@@ -449,7 +452,10 @@ def main():
                     witness_start = digest(witness)
                     args.extend(["-drive",f"if=none,id=temoin,format=raw,file={witness}",
                                  "-device","ide-hd,drive=temoin,bus=ide.1"])
-                if udp:
+                if tcp:
+                    import pair_tcp
+                    peer=pair_tcp.Pair(host,out,a.cas)
+                elif udp:
                     import pair_udp
                     peer=pair_udp.Pair(host,out,a.cas)
                 elif socle:
@@ -490,6 +496,9 @@ def main():
                             stats = next(dev["stats"] for dev in qmp(vm,"query-blockstats") if dev.get("device")=="temoin")
                             report["temoin_q35"] = dict(sha256_avant=witness_start, lectures=stats["rd_operations"],
                                                         ecritures=stats["wr_operations"],octets_ecrits=stats["wr_bytes"])
+                        if tcp and a.arch=="arm":
+                            stats=next(d["stats"] for d in qmp(vm,"query-blockstats") if d.get("device")=="source")
+                            report["stockage_arm"]=dict(lectures=stats["rd_operations"],ecritures=stats["wr_operations"],octets_ecrits=stats["wr_bytes"])
                         final=capture(vm,out,"fin",a.arch=="arm")
                         if a.arch=="arm" and (a.cas=="court" or a.cas in cycle_vie.RESET) and a.cycle_vie and a.gestionnaire_4e1 not in ("refus-certain","limite-numeros"):
                             report["capacite_pci_arm"]=cycle_vie.capacite_pci_arm(vm, serial)
@@ -536,6 +545,9 @@ def main():
             if a.arch=="arm":
                 if ipv4:
                     retained = cycle_vie.pages_retenues(1 if socle else 0, 0) if a.cas.endswith("-revocation") else set()
+                    if tcp:
+                        from pair_tcp import expected_retained
+                        retained=expected_retained(serial)
                     report["domaines"] = cycle_vie.domaines_arm(out, retained)
                 elif "NET ARM bilan" in serial and a.cas!="endurance" and not a.cycle_vie:
                     report["domaines"]=verifier_domaines(out,True,ethernet=True,quarantaine="quarantaine disque_lisible=true" in serial)
@@ -558,7 +570,7 @@ def main():
                     proof = report["temoin_q35"]
                     proof.update(sha256_apres=witness_end,
                                  intact=(witness_end == witness_start and proof["octets_ecrits"] == proof["ecritures"] == 0))
-                report["succes"] = (pair_udp if udp else pair_ipv4).verify(report,peer,serial)
+                report["succes"] = (pair_tcp if tcp else pair_udp if udp else pair_ipv4).verify(report,peer,serial)
                 return
 
             report["succes"]=(peer.frames==(65552 if a.cas=="endurance" else 4608 if a.cas in ("mesure60","mesure1514") else 144) and not peer.error and

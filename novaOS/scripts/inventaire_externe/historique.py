@@ -29,7 +29,7 @@ AXES = {
 }
 STATUS_FIELDS = ("introduced","first_available","stabilized","deprecated","deprecated_date",
                  "removal_planned","removed","replacement")
-INPUTS = ("observations.csv","sdk-apple.csv","historique-natif.csv","sdk-nova.csv","winmd.csv","udp-v1.csv")
+INPUTS = ("observations.csv","sdk-apple.csv","historique-natif.csv","sdk-nova.csv","winmd.csv","udp-v1.csv","tcp-v1.csv")
 
 
 def availability_class(row):

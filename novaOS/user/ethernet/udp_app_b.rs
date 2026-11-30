@@ -6,6 +6,9 @@ extern crate nova_system;
 #[path = "../storage/runtime.rs"]
 mod runtime;
 unsafe extern "C" {
+    #[cfg(ethernet_tcp)]
+    fn tcp_application_b(tx: u64, rx: u64) -> u64;
+    #[cfg(not(ethernet_tcp))]
     fn udp_application_b(tx: u64, rx: u64) -> u64;
 }
 #[unsafe(no_mangle)]
@@ -41,5 +44,9 @@ extern "C" fn udp_fixture_revoke() -> u64 {
 }
 #[unsafe(no_mangle)]
 extern "C" fn run() -> ! {
-    runtime::exit(unsafe { udp_application_b(runtime::config(1), runtime::config(2)) })
+    #[cfg(ethernet_tcp)]
+    use tcp_application_b as entry;
+    #[cfg(not(ethernet_tcp))]
+    use udp_application_b as entry;
+    runtime::exit(unsafe { entry(runtime::config(1), runtime::config(2)) })
 }

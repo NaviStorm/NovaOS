@@ -1,4 +1,4 @@
-"""Assemble le SDK source UDP du laboratoire ou lie ses deux clients hors du dépôt."""
+"""Assemble le SDK réseau source et lie les applications UDP ou TCP hors du dépôt."""
 import argparse
 import gzip
 import hashlib
@@ -16,12 +16,13 @@ TARGETS = {"x86_64": "x86_64-unknown-none", "aarch64": "aarch64-unknown-none-sof
 def sources():
     members = {p.relative_to(ROOT).as_posix(): p for p in (ROOT / SDK / "src").rglob("*.rs")}
     for name in ("LICENSE", "abi/native.rs", "abi/bulk_call.rs", "abi/files.rs", "abi/file_tx.rs",
-                 "abi/udp.rs", "user/gate.rs", "user/storage/runtime.rs", "user/storage/client_io.rs",
+                 "abi/udp.rs", "abi/tcp.rs", "user/gate.rs", "user/storage/runtime.rs", "user/storage/client_io.rs",
                  "user/storage/fileapi.rs", "user/storage/file_transactions.rs", "user/novafs/service.ld",
                  "user/ethernet/udp_app.rs", "user/ethernet/udp_app_b.rs", "tests/ethernet_v1/udp_app_b.cpp",
-                 "tests/ethernet_v1/udp_app_c.c", "libs/nova-system/Cargo.toml"):
+                 "tests/ethernet_v1/udp_app_c.c", "user/ethernet/tcp_app.rs", "tests/ethernet_v1/tcp_app_b.cpp",
+                 "tests/ethernet_v1/tcp_client_c.c", "libs/nova-system/Cargo.toml"):
         members[name] = ROOT / name
-    for name in ("nova_udp_v1.h", "nova_udp_v1.hpp"):
+    for name in ("nova_udp_v1.h", "nova_udp_v1.hpp", "nova_tcp_v1.h", "nova_tcp_v1.hpp"):
         members["include/nova/" + name] = ROOT / SDK / "include" / name
     members["sdk.py"] = HERE
     return members
@@ -30,7 +31,7 @@ def sources():
 def package_bytes():
     items = {n: p.read_bytes() for n, p in sources().items()}
     items["BUILD.md"] = (
-        "# SDK UDP v1 de laboratoire / UDP v1 lab SDK\n\n"
+        "# SDK UDP et TCP v1 de laboratoire / UDP and TCP v1 lab SDK\n\n"
         "Depuis cette extraction, choisir x86_64 ou aarch64. Utiliser un répertoire de sortie neuf. "
         "La commande produit la bibliothèque Rust avec les symboles C v1 et les deux ELF applicatifs du banc. "
         "La liaison des appels C11/C++ utilise la même implémentation Rust.\n\n"
@@ -38,7 +39,8 @@ def package_bytes():
         "The command builds the Rust library with its C v1 symbols and both lab application ELFs. "
         "C11 and C++ link against the same Rust implementation.\n\n"
         "```sh\npython3 sdk.py --arch x86_64 --out out-x86_64\n"
-        "python3 sdk.py --arch aarch64 --out out-aarch64\n```\n\n"
+        "python3 sdk.py --arch aarch64 --out out-aarch64\n"
+        "python3 sdk.py --protocol tcp --arch aarch64 --out tcp-aarch64\n```\n\n"
         "Prérequis / Prerequisites: rustup stable with x86_64-unknown-none and "
         "aarch64-unknown-none-softfloat, clang, clang++, rust-lld.\n"
     ).encode()
@@ -54,28 +56,29 @@ def package_bytes():
     return stream.getvalue()
 
 
-def build(arch, output):
+def build(arch, output, protocol="udp"):
     output = output.resolve()
     output.mkdir(parents=True, exist_ok=False)
     rustc = subprocess.check_output(["rustup", "which", "--toolchain", "stable", "rustc"], text=True).strip()
     target = TARGETS[arch]
     common = ["--edition=2024", "--target", target, "-Cpanic=abort", "-Copt-level=s",
               "-Crelocation-model=static", "-Cno-redzone=yes", f"--remap-path-prefix={ROOT}=."]
-    library = output / "libnova_system_udp.rlib"
+    tcp = protocol == "tcp"
+    library = output / f"libnova_system_{protocol}.rlib"
     subprocess.run([rustc, *common, "--crate-type=rlib", "--crate-name", "nova_system",
-                    "--cfg", 'feature="udp-v1-ffi"', SDK / "src/lib.rs", "-o", library], cwd=ROOT, check=True)
+                    "--cfg", f'feature="{protocol}-v1-ffi"', SDK / "src/lib.rs", "-o", library], cwd=ROOT, check=True)
     objects = []
     flags = (["--target=x86_64-none-elf", "-mno-red-zone", "-mno-sse", "-mno-mmx"] if arch == "x86_64"
              else ["--target=aarch64-none-elf", "-mgeneral-regs-only"])
-    for compiler, filename, language in (("clang", "udp_app_c.c", ["-std=c11"]),
-                                        ("clang++", "udp_app_b.cpp", ["-std=c++20", "-fno-exceptions", "-fno-rtti"])):
+    for compiler, filename, language in (("clang", "tcp_client_c.c" if tcp else "udp_app_c.c", ["-std=c11"]),
+                                        ("clang++", f"{protocol}_app_b.cpp", ["-std=c++20", "-fno-exceptions", "-fno-rtti", "-nostdinc++"])):
         obj = output / (filename + ".o")
         subprocess.run([compiler, *flags, *language, "-Os", "-ffreestanding", "-fno-stack-protector",
                         "-fno-builtin", "-Wall", "-Wextra", "-Werror", "-Iinclude/nova", "-c",
                         Path("tests/ethernet_v1") / filename, "-o", obj], cwd=ROOT, check=True)
         objects.append(obj)
-    for name, source, deps in (("app-a.elf", "udp_app", []), ("app-b.elf", "udp_app_b", objects)):
-        subprocess.run([rustc, *common, "--extern", f"nova_system={library}",
+    for name, source, deps in (("app-a.elf", f"{protocol}_app", []), ("app-b.elf", "udp_app_b", objects)):
+        subprocess.run([rustc, *common, *(["--cfg", "ethernet_tcp"] if tcp else []), "--extern", f"nova_system={library}",
                         "-Clink-arg=-Tuser/novafs/service.ld", "-Clink-arg=-zmax-page-size=4096",
                         *[f"-Clink-arg={obj}" for obj in deps], f"user/ethernet/{source}.rs",
                         "-o", output / name], cwd=ROOT, check=True)
@@ -91,6 +94,7 @@ if __name__ == "__main__":
     command.add_argument("--check", type=Path)
     command.add_argument("--arch", choices=TARGETS)
     parser.add_argument("--out", type=Path)
+    parser.add_argument("--protocol", choices=("udp","tcp"), default="udp")
     args = parser.parse_args()
     if args.pack:
         args.pack.write_bytes(package_bytes())
@@ -101,4 +105,4 @@ if __name__ == "__main__":
     elif not args.out or HERE.parent != ROOT:
         parser.error("extraire le SDK et donner --out avec --arch")
     else:
-        build(args.arch, args.out)
+        build(args.arch, args.out, args.protocol)

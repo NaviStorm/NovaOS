@@ -1,12 +1,14 @@
 """Extraire les signatures du profil de laboratoire UDP et ses messages IPC."""
 import argparse
+import csv
 import hashlib
+import io
 import re
+import subprocess
 import tomllib
 
 from collecte import BASE, ROOT, FIELDS, csv_bytes, read_csv
 
-EDITION = "v0.25.0-udp-lab"
 RUST = "novaOS/libs/nova-system/src/udp.rs"
 C = "novaOS/libs/nova-system/include/nova_udp_v1.h"
 CPP = "novaOS/libs/nova-system/include/nova_udp_v1.hpp"
@@ -19,16 +21,16 @@ def source(path):
     return (ROOT / path).read_text()
 
 
-def row(path, identifier, module, kind, declaration, operation, registry):
-    key = "network.udp-" + operation.replace("_", "-")
+def row(path, identifier, module, kind, declaration, operation, registry, protocol="udp"):
+    key = f"network.{protocol}-" + operation.replace("_", "-")
     contract = registry[key]
     data = (ROOT / path).read_bytes()
     blob = hashlib.sha1(f"blob {len(data)}\0".encode() + data).hexdigest()
     record = dict.fromkeys(FIELDS, "")
-    record.update(id=identifier, provider="novaos", edition=EDITION, module=module, kind=kind,
+    record.update(id=identifier, provider="novaos", edition=f"v0.25.0-{protocol}-lab", module=module, kind=kind,
                   domain="network", declaration=" ".join(declaration.split()), architecture=contract["isa"],
                   native_ids=key, lifecycle=contract["stability"], implementation=contract["implementation"],
-                  qualification=contract["qualification"], availability="udp-lab / QEMU",
+                  qualification=contract["qualification"], availability=f"{protocol}-lab / QEMU",
                   limits=contract["authority"], semantic_profile=contract["evidence"],
                   reference=f"https://api.github.com/repos/NaviStorm/NovaOS/git/blobs/{blob}",
                   evidence=f"sha256:{hashlib.sha256(data).hexdigest()}:{path}")
@@ -69,6 +71,19 @@ if __name__ == "__main__":
     cli.add_argument("mode", choices=("build", "verify"))
     args = cli.parse_args()
     entries = observations()
+    # L'édition UDP qualifiée conserve la provenance des déclarations livrées.
+    # Toute divergence du contrat courant nécessite une nouvelle observation versionnée.
+    qualified = "8e9377945125e0718e36e6c7e00efd135fb5b013"
+    filename = (BASE / "udp-v1.csv").relative_to(ROOT).as_posix()
+    prior = subprocess.check_output(["git", "show", f"{qualified}:{filename}"], cwd=ROOT, text=True)
+    historical = {x["id"]: x for x in csv.DictReader(io.StringIO(prior))}
+    if set(historical) != {entry["id"] for entry in entries}:
+        raise ValueError("le jeu de déclarations UDP nécessite une nouvelle édition")
+    for entry in entries:
+        original = historical[entry["id"]]
+        if any(entry[k] != original[k] for k in FIELDS if k not in ("reference", "evidence")):
+            raise ValueError(f"contrat UDP modifié : {entry['id']}")
+        entry.update(reference=original["reference"], evidence=original["evidence"])
     content = csv_bytes(FIELDS, entries)
     dest = BASE / "udp-v1.csv"
     if args.mode == "build":

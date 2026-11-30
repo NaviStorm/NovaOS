@@ -76,8 +76,11 @@ impl Message {
         }
     }
     pub fn encode(&self, out: &mut [u8; 128]) -> usize {
+        self.encode_for(out, b"UD")
+    }
+    pub fn encode_for(&self, out: &mut [u8; 128], magic: &[u8; 2]) -> usize {
         out.fill(0);
-        out[0..2].copy_from_slice(b"UD");
+        out[0..2].copy_from_slice(magic);
         out[2] = VERSION;
         out[3] = self.op;
         out[4] = self.status;
@@ -101,8 +104,11 @@ impl Message {
         HEADER + self.len
     }
     pub fn decode(b: &[u8]) -> Option<Self> {
+        Self::decode_for(b, b"UD")
+    }
+    pub fn decode_for(b: &[u8], magic: &[u8; 2]) -> Option<Self> {
         if !(HEADER..=128).contains(&b.len())
-            || &b[..2] != b"UD"
+            || &b[..2] != magic
             || b[2] != VERSION
             || b[36..40] != [0; 4]
         {

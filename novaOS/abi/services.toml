@@ -59,3 +59,21 @@ DISARM = "Session::recv_from"
 CLOSE = "Session::close"
 REVOKE = "Session::revoke"
 CAPS = "Session::capabilities"
+
+[flux_tcp]
+source = "abi/tcp.rs"
+sdk_module = "tcp"
+groups = [["user/ethernet/tcp_session.rs#operate", "SOCKET BIND LISTEN ACCEPT CONNECT SEND RECV SHUTDOWN CLOSE STATUS REVOKE WAIT"]]
+[flux_tcp.api]
+SOCKET = "Session::socket"
+BIND = "Session::bind"
+LISTEN = "Session::listen"
+ACCEPT = "Session::accept"
+CONNECT = "Session::connect"
+SEND = "Session::send"
+RECV = "Session::recv"
+SHUTDOWN = "Session::shutdown"
+CLOSE = "Session::close"
+STATUS = "Session::status"
+REVOKE = "Session::revoke"
+WAIT = "Session::wait"

@@ -36,7 +36,7 @@ def check(reference):
     for path in paths:
         name=Path(path).name
         cols=None
-        if name in {"observations.csv","historique-natif.csv","sdk-apple.csv","sdk-nova.csv","winmd.csv","udp-v1.csv"} or re.fullmatch(r"sdk-apple-[0-9.]+\.csv",name):
+        if name in {"observations.csv","historique-natif.csv","sdk-apple.csv","sdk-nova.csv","winmd.csv","udp-v1.csv","tcp-v1.csv"} or re.fullmatch(r"sdk-apple-[0-9.]+\.csv",name):
             cols=("provider","edition","module","id","architecture")
         elif name=="entrees.csv":
             cols=("id",)
