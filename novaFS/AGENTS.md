@@ -2,6 +2,8 @@
 
 Appliquer la [méthode commune de développement, d’intégration et de stockage](../AGENTS.md#développement-intégration-et-stockage). Travailler sur la branche du chantier dans le dépôt principal, réserver les worktrees au parallélisme et aux suspensions, dimensionner les essais au changement et réutiliser les caches compatibles. À la clôture, vérifier les preuves restaurables et nettoyer les sorties devenues inutiles.
 
+Appliquer la [politique des images de campagne](../AGENTS.md#images-de-campagne) aux volumes de test, clones et images de coupure. Après chaque campagne, vérifier les dépendances des lecteurs, des clones et des images de base avant de supprimer les volumes temporaires. Pour une panne reproductible, conserver le générateur, la géométrie, le point de coupure, les observations du lecteur indépendant et les empreintes utiles. Justifier individuellement chaque volume conservé pour une récupération ou un contre-exemple irremplaçable.
+
 ## Moteur et compatibilité
 
 Appliquer la [grille d’extensibilité commune](../novaOS/docs/principes-extensibilite.md) aux volumes, extents, compteurs, formats persistants et caches. Conserver les preuves et la compatibilité des formats lors de toute évolution future.

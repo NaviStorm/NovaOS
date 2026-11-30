@@ -22,6 +22,12 @@ Placer les nouvelles compilations hors du dépôt dans le répertoire frère `OS
 
 Vérifier l’identité et le montage du support de sauvegarde avant écriture. Sur le SSD autorisé, organiser `NovaOS/archives/` par qualification, `NovaOS/suspended/` par chantier suspendu et `NovaOS/backups/` par opération de reprise. Préserver la confidentialité des secrets et des travaux privés. Avant suppression de leur emplacement d’origine, vérifier une copie indépendante, ses empreintes, les métadonnées nécessaires et une restauration effective.
 
+### Images de campagne
+
+Après chaque campagne, y compris après un échec, supprimer les images temporaires dès que leurs dépendances ont été vérifiées. Contrôler les lecteurs de chaque VM à conserver, les supports externes, les chaînes QCOW2 dans les deux sens (images de base et dépendants), les fichiers de données externes et les chemins utilisés par les chantiers suspendus. Consigner les chemins dont la propriété reste incertaine et poursuivre les retraits indépendants.
+
+L’archivage systématique des images de qualification est interdit. Pour une campagne reproductible, garder les scripts, versions, paramètres, journaux utiles, résultats et empreintes SHA-256 qui permettent de reproduire et de vérifier le résultat. Réutiliser les preuves vérifiées déjà disponibles. Pour chaque image conservée durablement, inscrire son chemin, son rôle, sa taille allouée, la VM, la livraison ou la qualification qui en dépend, ainsi que la condition permettant de la retirer. Documenter pourquoi les preuves minimales ne suffisent pas lorsqu’une image constitue un contre-exemple irremplaçable.
+
 ### Clôture des campagnes CodexDev pour NovaOS et NovaFS
 
 Ces règles s’appliquent à toute tâche NovaOS ou NovaFS et aux campagnes communes.

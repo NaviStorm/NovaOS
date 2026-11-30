@@ -2,6 +2,8 @@
 
 Appliquer la [méthode commune de développement, d’intégration et de stockage](../AGENTS.md#développement-intégration-et-stockage). Travailler sur la branche du chantier dans le dépôt principal, réserver les worktrees au parallélisme et aux suspensions, dimensionner les essais au changement et réutiliser les caches compatibles. À la clôture, vérifier les preuves restaurables et nettoyer les sorties devenues inutiles.
 
+Appliquer la [politique des images de campagne](../AGENTS.md#images-de-campagne) aux disques UTM et QEMU. Avant de supprimer les copies de travail après chaque campagne, contrôler les lecteurs des VM utilisées, les disques de base QCOW2 et leurs dépendants. Identifier individuellement les images de livraison et les supports indispensables à une reprise. Archiver les preuves minimales de chaque qualification reproductible et justifier individuellement toute image conservée.
+
 ## Noyau, ABI et services
 
 Appliquer le [contrat permanent d’extensibilité](docs/principes-extensibilite.md) aux nouvelles représentations, allocations et interfaces. Qualifier séparément capacité matérielle, format, code, quota et capacité mesurée.
