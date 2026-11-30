@@ -4,6 +4,8 @@ Appliquer la [méthode commune de développement, d’intégration et de stockag
 
 Appliquer la [politique des images de campagne](../AGENTS.md#images-de-campagne) aux volumes de test, clones et images de coupure. Après chaque campagne, vérifier les dépendances des lecteurs, des clones et des images de base avant de supprimer les volumes temporaires. Pour une panne reproductible, conserver le générateur, la géométrie, le point de coupure, les observations du lecteur indépendant et les empreintes utiles. Justifier individuellement chaque volume conservé pour une récupération ou un contre-exemple irremplaçable.
 
+Appliquer le [contrat public transversal](../novaOS/docs/api-publiques/contrat.fr.md) aux interfaces moteur, VFS, bloc et outils. Distinguer le format P9, le protocole et la façade FFI. Pour la pré-stable v0.30.0, relier les clés de volume à la politique [NovaKeyStore](../novaOS/docs/novakeystore/contrat.fr.md) et éprouver les anciennes vues et les restaurations sans réactiver un droit retiré.
+
 ## Moteur et compatibilité
 
 Appliquer la [grille d’extensibilité commune](../novaOS/docs/principes-extensibilite.md) aux volumes, extents, compteurs, formats persistants et caches. Conserver les preuves et la compatibilité des formats lors de toute évolution future.

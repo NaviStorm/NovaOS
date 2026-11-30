@@ -1,4 +1,4 @@
-# Architecture CPU avant la première stable v0.30.0
+# Architecture CPU avant la pré-stable v0.30.0
 
 Décision MOA du 28 novembre 2026. La cible de qualification minimale est **1 024 CPU logiques**. Les propositions antérieures de 128 et 256 deviennent des étapes. Chaque architecture conserve une image générique. Les limites admises à l’exécution découleront du budget de mémoire, des capacités découvertes, des limites publiées du contrôleur et des configurations qualifiées. Le code du jalon 6B.1 corrige le calibrage et l’observation du noyau Live. [Audit du code et des essais](../audit-cpu-6b1.md)
 

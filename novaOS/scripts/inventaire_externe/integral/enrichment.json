@@ -1,0 +1,45 @@
+{
+  "SQLite": {
+    "sqlite3_libversion": {
+      "fr": "Renvoie la chaîne de version de la bibliothèque SQLite chargée par le programme.",
+      "en": "Returns the version string of the SQLite library loaded by the program.",
+      "example": "const char *version = sqlite3_libversion();",
+      "reference": "https://www.sqlite.org/c3ref/libversion.html"
+    },
+    "sqlite3_libversion_number": {
+      "fr": "Renvoie la version numérique de la bibliothèque SQLite liée. Le programme peut la comparer à SQLITE_VERSION_NUMBER fourni par son en-tête.",
+      "en": "Returns the numeric version of the linked SQLite library. A program can compare it with SQLITE_VERSION_NUMBER from its header.",
+      "example": "int runtime_version = sqlite3_libversion_number();",
+      "reference": "https://www.sqlite.org/c3ref/libversion.html"
+    },
+    "sqlite3_sourceid": {
+      "fr": "Identifie la révision des sources de la bibliothèque SQLite en cours d’exécution.",
+      "en": "Identifies the source revision of the running SQLite library.",
+      "example": "const char *source = sqlite3_sourceid();",
+      "reference": "https://www.sqlite.org/c3ref/libversion.html"
+    }
+  },
+  "libuv": {
+    "uv_version": {
+      "fr": "Renvoie les composantes majeure, mineure et corrective de la bibliothèque liée, encodées dans un entier.",
+      "en": "Returns the linked library’s major, minor and patch components encoded in an integer.",
+      "example": "unsigned int version = uv_version();",
+      "reference": "https://docs.libuv.org/en/v1.x/version.html"
+    },
+    "uv_version_string": {
+      "fr": "Renvoie la version de la bibliothèque libuv sous forme de chaîne de caractères.",
+      "en": "Returns the libuv library version as a string.",
+      "example": "const char *version = uv_version_string();",
+      "reference": "https://docs.libuv.org/en/v1.x/version.html"
+    }
+  },
+  "Microsoft": {
+    "Apis.GetCurrentProcessId": {
+      "fr": "Renvoie l’identifiant Windows du processus appelant. Le système garantit son unicité jusqu’à la fin du processus.",
+      "en": "Returns the Windows identifier of the calling process. It remains unique until the process terminates.",
+      "example": "DWORD process_id = GetCurrentProcessId();",
+      "reference": "https://learn.microsoft.com/en-us/windows/win32/api/processthreadsapi/nf-processthreadsapi-getcurrentprocessid",
+      "historical": "win.GetCurrentProcessId"
+    }
+  }
+}

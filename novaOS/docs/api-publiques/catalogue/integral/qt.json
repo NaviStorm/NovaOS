@@ -1,0 +1,5097 @@
+{
+  "fields": [
+    "id",
+    "name",
+    "kind",
+    "declaration",
+    "facts"
+  ],
+  "header_coverage": {
+    "Qt3DAnimation": {
+      "accepted": [
+        "qabstractanimation.h",
+        "qabstractanimationclip.h",
+        "qabstractchannelmapping.h",
+        "qabstractclipanimator.h",
+        "qabstractclipblendnode.h",
+        "qadditiveclipblend.h",
+        "qanimationaspect.h",
+        "qanimationcallback.h",
+        "qanimationclip.h",
+        "qanimationclipdata.h",
+        "qanimationcliploader.h",
+        "qanimationcontroller.h",
+        "qanimationgroup.h",
+        "qblendedclipanimator.h",
+        "qcallbackmapping.h",
+        "qchannel.h",
+        "qchannelcomponent.h",
+        "qchannelmapper.h",
+        "qchannelmapping.h",
+        "qclipanimator.h",
+        "qclipblendvalue.h",
+        "qclock.h",
+        "qkeyframe.h",
+        "qkeyframeanimation.h",
+        "qlerpclipblend.h",
+        "qmorphinganimation.h",
+        "qmorphtarget.h",
+        "qskeletonmapping.h",
+        "qt3danimationversion.h",
+        "qvertexblendanimation.h"
+      ],
+      "declared": 30,
+      "failed": {},
+      "missing": []
+    },
+    "Qt3DCore": {
+      "accepted": [
+        "qabstractaspect.h",
+        "qabstractfunctor.h",
+        "qabstractskeleton.h",
+        "qarmature.h",
+        "qaspectengine.h",
+        "qaspectjob.h",
+        "qattribute.h",
+        "qbackendnode.h",
+        "qboundingvolume.h",
+        "qbuffer.h",
+        "qcomponent.h",
+        "qcoreaspect.h",
+        "qcoresettings.h",
+        "qentity.h",
+        "qgeometry.h",
+        "qgeometryview.h",
+        "qjoint.h",
+        "qnode.h",
+        "qnodeid.h",
+        "qskeleton.h",
+        "qskeletonloader.h",
+        "qt3dcoreversion.h",
+        "qtransform.h"
+      ],
+      "declared": 23,
+      "failed": {},
+      "missing": []
+    },
+    "Qt3DExtras": {
+      "accepted": [
+        "qabstractcameracontroller.h",
+        "qabstractspritesheet.h",
+        "qconegeometry.h",
+        "qconegeometryview.h",
+        "qconemesh.h",
+        "qcuboidgeometry.h",
+        "qcuboidgeometryview.h",
+        "qcuboidmesh.h",
+        "qcylindergeometry.h",
+        "qcylindergeometryview.h",
+        "qcylindermesh.h",
+        "qdiffusemapmaterial.h",
+        "qdiffusespecularmapmaterial.h",
+        "qdiffusespecularmaterial.h",
+        "qextrudedtextgeometry.h",
+        "qextrudedtextmesh.h",
+        "qfirstpersoncameracontroller.h",
+        "qforwardrenderer.h",
+        "qgoochmaterial.h",
+        "qmetalroughmaterial.h",
+        "qmorphphongmaterial.h",
+        "qnormaldiffusemapalphamaterial.h",
+        "qnormaldiffusemapmaterial.h",
+        "qnormaldiffusespecularmapmaterial.h",
+        "qorbitcameracontroller.h",
+        "qpervertexcolormaterial.h",
+        "qphongalphamaterial.h",
+        "qphongmaterial.h",
+        "qplanegeometry.h",
+        "qplanegeometryview.h",
+        "qplanemesh.h",
+        "qskyboxentity.h",
+        "qspheregeometry.h",
+        "qspheregeometryview.h",
+        "qspheremesh.h",
+        "qspritegrid.h",
+        "qspritesheet.h",
+        "qspritesheetitem.h",
+        "qt3dextrasversion.h",
+        "qt3dwindow.h",
+        "qtext2dentity.h",
+        "qtexturematerial.h",
+        "qtorusgeometry.h",
+        "qtorusgeometryview.h",
+        "qtorusmesh.h"
+      ],
+      "declared": 45,
+      "failed": {},
+      "missing": []
+    },
+    "Qt3DInput": {
+      "accepted": [
+        "qabstractactioninput.h",
+        "qabstractaxisinput.h",
+        "qabstractphysicaldevice.h",
+        "qaction.h",
+        "qactioninput.h",
+        "qanalogaxisinput.h",
+        "qaxis.h",
+        "qaxisaccumulator.h",
+        "qaxissetting.h",
+        "qbuttonaxisinput.h",
+        "qinputaspect.h",
+        "qinputchord.h",
+        "qinputsequence.h",
+        "qinputsettings.h",
+        "qkeyboarddevice.h",
+        "qkeyboardhandler.h",
+        "qkeyevent.h",
+        "qlogicaldevice.h",
+        "qmousedevice.h",
+        "qmouseevent.h",
+        "qmousehandler.h",
+        "qt3dinputversion.h"
+      ],
+      "declared": 22,
+      "failed": {},
+      "missing": []
+    },
+    "Qt3DLogic": {
+      "accepted": [
+        "qframeaction.h",
+        "qlogicaspect.h",
+        "qt3dlogicversion.h"
+      ],
+      "declared": 3,
+      "failed": {},
+      "missing": []
+    },
+    "Qt3DQuick": {
+      "accepted": [
+        "qqmlaspectengine.h",
+        "qt3dquickversion.h"
+      ],
+      "declared": 2,
+      "failed": {},
+      "missing": []
+    },
+    "Qt3DQuickAnimation": {
+      "accepted": [
+        "qt3dquickanimationversion.h"
+      ],
+      "declared": 1,
+      "failed": {},
+      "missing": []
+    },
+    "Qt3DQuickExtras": {
+      "accepted": [
+        "qt3dquickextrasversion.h",
+        "qt3dquickwindow.h"
+      ],
+      "declared": 2,
+      "failed": {},
+      "missing": []
+    },
+    "Qt3DQuickInput": {
+      "accepted": [
+        "qt3dquickinputversion.h"
+      ],
+      "declared": 1,
+      "failed": {},
+      "missing": []
+    },
+    "Qt3DQuickLogic": {
+      "accepted": [
+        "qt3dquicklogicversion.h"
+      ],
+      "declared": 1,
+      "failed": {},
+      "missing": []
+    },
+    "Qt3DQuickRender": {
+      "accepted": [
+        "qt3dquickrenderversion.h"
+      ],
+      "declared": 1,
+      "failed": {},
+      "missing": []
+    },
+    "Qt3DQuickScene2D": {
+      "accepted": [
+        "qscene2d.h",
+        "qt3dquickscene2dversion.h"
+      ],
+      "declared": 2,
+      "failed": {},
+      "missing": []
+    },
+    "Qt3DQuickScene3D": {
+      "accepted": [
+        "qt3dquickscene3dversion.h"
+      ],
+      "declared": 1,
+      "failed": {},
+      "missing": []
+    },
+    "Qt3DRender": {
+      "accepted": [
+        "qabstractlight.h",
+        "qabstractraycaster.h",
+        "qabstracttexture.h",
+        "qabstracttextureimage.h",
+        "qalphacoverage.h",
+        "qalphatest.h",
+        "qblendequation.h",
+        "qblendequationarguments.h",
+        "qblitframebuffer.h",
+        "qbuffercapture.h",
+        "qcamera.h",
+        "qcameralens.h",
+        "qcameraselector.h",
+        "qclearbuffers.h",
+        "qclipplane.h",
+        "qcolormask.h",
+        "qcomputecommand.h",
+        "qcullface.h",
+        "qdebugoverlay.h",
+        "qdepthrange.h",
+        "qdepthtest.h",
+        "qdirectionallight.h",
+        "qdispatchcompute.h",
+        "qdithering.h",
+        "qeffect.h",
+        "qenvironmentlight.h",
+        "qfilterkey.h",
+        "qframegraphnode.h",
+        "qfrontface.h",
+        "qfrustumculling.h",
+        "qgeometryrenderer.h",
+        "qgraphicsapifilter.h",
+        "qlayer.h",
+        "qlayerfilter.h",
+        "qlevelofdetail.h",
+        "qlevelofdetailboundingsphere.h",
+        "qlevelofdetailswitch.h",
+        "qlinewidth.h",
+        "qmaterial.h",
+        "qmemorybarrier.h",
+        "qmesh.h",
+        "qmultisampleantialiasing.h",
+        "qnodepthmask.h",
+        "qnodraw.h",
+        "qnopicking.h",
+        "qobjectpicker.h",
+        "qpaintedtextureimage.h",
+        "qparameter.h",
+        "qpickevent.h",
+        "qpickingproxy.h",
+        "qpickingsettings.h",
+        "qpicklineevent.h",
+        "qpickpointevent.h",
+        "qpicktriangleevent.h",
+        "qpointlight.h",
+        "qpointsize.h",
+        "qpolygonoffset.h",
+        "qproximityfilter.h",
+        "qrastermode.h",
+        "qraycaster.h",
+        "qraycasterhit.h",
+        "qrenderapi.h",
+        "qrenderaspect.h",
+        "qrendercapabilities.h",
+        "qrendercapture.h",
+        "qrenderpass.h",
+        "qrenderpassfilter.h",
+        "qrendersettings.h",
+        "qrenderstate.h",
+        "qrenderstateset.h",
+        "qrendersurfaceselector.h",
+        "qrendertarget.h",
+        "qrendertargetoutput.h",
+        "qrendertargetselector.h",
+        "qsceneloader.h",
+        "qscissortest.h",
+        "qscreenraycaster.h",
+        "qseamlesscubemap.h",
+        "qsetfence.h",
+        "qshaderdata.h",
+        "qshaderimage.h",
+        "qshaderprogram.h",
+        "qshaderprogrambuilder.h",
+        "qsortpolicy.h",
+        "qspotlight.h",
+        "qstencilmask.h",
+        "qstenciloperation.h",
+        "qstenciloperationarguments.h",
+        "qstenciltest.h",
+        "qstenciltestarguments.h",
+        "qsubtreeenabler.h",
+        "qt3drenderversion.h",
+        "qtechnique.h",
+        "qtechniquefilter.h",
+        "qtexture.h",
+        "qtexturedata.h",
+        "qtexturedataupdate.h",
+        "qtextureimage.h",
+        "qtextureimagedata.h",
+        "qtextureimagedatagenerator.h",
+        "qtexturewrapmode.h",
+        "qviewport.h",
+        "qwaitfence.h"
+      ],
+      "declared": 103,
+      "failed": {},
+      "missing": []
+    },
+    "QtBluetooth": {
+      "accepted": [
+        "qbluetooth.h",
+        "qbluetoothaddress.h",
+        "qbluetoothdevicediscoveryagent.h",
+        "qbluetoothdeviceinfo.h",
+        "qbluetoothhostinfo.h",
+        "qbluetoothlocaldevice.h",
+        "qbluetoothserver.h",
+        "qbluetoothservicediscoveryagent.h",
+        "qbluetoothserviceinfo.h",
+        "qbluetoothsocket.h",
+        "qbluetoothuuid.h",
+        "qlowenergyadvertisingdata.h",
+        "qlowenergyadvertisingparameters.h",
+        "qlowenergycharacteristic.h",
+        "qlowenergycharacteristicdata.h",
+        "qlowenergyconnectionparameters.h",
+        "qlowenergycontroller.h",
+        "qlowenergydescriptor.h",
+        "qlowenergydescriptordata.h",
+        "qlowenergyservice.h",
+        "qlowenergyservicedata.h",
+        "qtbluetoothglobal.h",
+        "qtbluetoothversion.h"
+      ],
+      "declared": 23,
+      "failed": {},
+      "missing": []
+    },
+    "QtCanvas2D": {
+      "accepted": [
+        "qtcanvas2dversion.h"
+      ],
+      "declared": 1,
+      "failed": {},
+      "missing": []
+    },
+    "QtCanvasPainter": {
+      "accepted": [
+        "qcanvasboxgradient.h",
+        "qcanvasboxshadow.h",
+        "qcanvasbrush.h",
+        "qcanvasconicalgradient.h",
+        "qcanvascustombrush.h",
+        "qcanvasgradient.h",
+        "qcanvasgridpattern.h",
+        "qcanvasimage.h",
+        "qcanvasimagepattern.h",
+        "qcanvaslineargradient.h",
+        "qcanvasoffscreencanvas.h",
+        "qcanvaspainter.h",
+        "qcanvaspainterfactory.h",
+        "qcanvaspainteritem.h",
+        "qcanvaspainteritemrenderer.h",
+        "qcanvaspainterwidget.h",
+        "qcanvaspath.h",
+        "qcanvasradialgradient.h",
+        "qcanvasrhipaintdriver.h",
+        "qtcanvaspainterglobal.h",
+        "qtcanvaspainterversion.h"
+      ],
+      "declared": 21,
+      "failed": {},
+      "missing": []
+    },
+    "QtCharts": {
+      "accepted": [
+        "qabstractaxis.h",
+        "qabstractbarseries.h",
+        "qabstractseries.h",
+        "qarealegendmarker.h",
+        "qareaseries.h",
+        "qbarcategoryaxis.h",
+        "qbarlegendmarker.h",
+        "qbarmodelmapper.h",
+        "qbarseries.h",
+        "qbarset.h",
+        "qboxplotlegendmarker.h",
+        "qboxplotmodelmapper.h",
+        "qboxplotseries.h",
+        "qboxset.h",
+        "qcandlesticklegendmarker.h",
+        "qcandlestickmodelmapper.h",
+        "qcandlestickseries.h",
+        "qcandlestickset.h",
+        "qcategoryaxis.h",
+        "qchart.h",
+        "qchartglobal.h",
+        "qchartview.h",
+        "qcoloraxis.h",
+        "qdatetimeaxis.h",
+        "qhbarmodelmapper.h",
+        "qhboxplotmodelmapper.h",
+        "qhcandlestickmodelmapper.h",
+        "qhorizontalbarseries.h",
+        "qhorizontalpercentbarseries.h",
+        "qhorizontalstackedbarseries.h",
+        "qhpiemodelmapper.h",
+        "qhxymodelmapper.h",
+        "qlegend.h",
+        "qlegendmarker.h",
+        "qlineseries.h",
+        "qlogvalueaxis.h",
+        "qpercentbarseries.h",
+        "qpielegendmarker.h",
+        "qpiemodelmapper.h",
+        "qpieseries.h",
+        "qpieslice.h",
+        "qpolarchart.h",
+        "qscatterseries.h",
+        "qsplineseries.h",
+        "qstackedbarseries.h",
+        "qtchartsversion.h",
+        "qvalueaxis.h",
+        "qvbarmodelmapper.h",
+        "qvboxplotmodelmapper.h",
+        "qvcandlestickmodelmapper.h",
+        "qvpiemodelmapper.h",
+        "qvxymodelmapper.h",
+        "qxylegendmarker.h",
+        "qxymodelmapper.h",
+        "qxyseries.h"
+      ],
+      "declared": 55,
+      "failed": {},
+      "missing": []
+    },
+    "QtChartsQml": {
+      "accepted": [
+        "qtchartsqmlversion.h"
+      ],
+      "declared": 1,
+      "failed": {},
+      "missing": []
+    },
+    "QtConcurrent": {
+      "accepted": [
+        "qtaskbuilder.h",
+        "qtconcurrentcompilertest.h",
+        "qtconcurrentfilter.h",
+        "qtconcurrentfilterkernel.h",
+        "qtconcurrentfunctionwrappers.h",
+        "qtconcurrentiteratekernel.h",
+        "qtconcurrentmap.h",
+        "qtconcurrentmapkernel.h",
+        "qtconcurrentmedian.h",
+        "qtconcurrentreducekernel.h",
+        "qtconcurrentrun.h",
+        "qtconcurrentrunbase.h",
+        "qtconcurrentstoredfunctioncall.h",
+        "qtconcurrenttask.h",
+        "qtconcurrentthreadengine.h",
+        "qtconcurrentversion.h"
+      ],
+      "declared": 16,
+      "failed": {},
+      "missing": []
+    },
+    "QtCore": {
+      "accepted": [
+        "q17memory.h",
+        "q20algorithm.h",
+        "q20atomic.h",
+        "q20bit.h",
+        "q20chrono.h",
+        "q20functional.h",
+        "q20iterator.h",
+        "q20map.h",
+        "q20memory.h",
+        "q20utility.h",
+        "q20vector.h",
+        "q23functional.h",
+        "q23utility.h",
+        "q26numeric.h",
+        "qabstractanimation.h",
+        "qabstracteventdispatcher.h",
+        "qabstractitemmodel.h",
+        "qabstractnativeeventfilter.h",
+        "qabstractproxymodel.h",
+        "qalgorithms.h",
+        "qalloc.h",
+        "qanimationgroup.h",
+        "qanystringview.h",
+        "qapplicationstatic.h",
+        "qarraydata.h",
+        "qarraydataops.h",
+        "qarraydatapointer.h",
+        "qassert.h",
+        "qassociativeiterable.h",
+        "qatomic.h",
+        "qatomicscopedvaluerollback.h",
+        "qbasictimer.h",
+        "qbindingstorage.h",
+        "qbitarray.h",
+        "qbuffer.h",
+        "qbytearray.h",
+        "qbytearrayalgorithms.h",
+        "qbytearraylist.h",
+        "qbytearraymatcher.h",
+        "qbytearrayview.h",
+        "qcache.h",
+        "qcalendar.h",
+        "qcborarray.h",
+        "qcborcommon.h",
+        "qcbormap.h",
+        "qcborstream.h",
+        "qcborstreamreader.h",
+        "qcborstreamwriter.h",
+        "qcborvalue.h",
+        "qchar.h",
+        "qchronotimer.h",
+        "qcollator.h",
+        "qcommandlineoption.h",
+        "qcommandlineparser.h",
+        "qcompare.h",
+        "qcompilerdetection.h",
+        "qconcatenatetablesproxymodel.h",
+        "qconstructormacros.h",
+        "qcontainerfwd.h",
+        "qcontainerinfo.h",
+        "qcontiguouscache.h",
+        "qcoreapplication.h",
+        "qcoreevent.h",
+        "qcryptographichash.h",
+        "qdarwinhelpers.h",
+        "qdatastream.h",
+        "qdatetime.h",
+        "qdeadlinetimer.h",
+        "qdebug.h",
+        "qdir.h",
+        "qdiriterator.h",
+        "qdirlisting.h",
+        "qeasingcurve.h",
+        "qelapsedtimer.h",
+        "qendian.h",
+        "qeventloop.h",
+        "qexception.h",
+        "qexceptionhandling.h",
+        "qfactoryinterface.h",
+        "qfile.h",
+        "qfiledevice.h",
+        "qfileinfo.h",
+        "qfileselector.h",
+        "qfilesystemwatcher.h",
+        "qflags.h",
+        "qforeach.h",
+        "qfunctionpointer.h",
+        "qfuture.h",
+        "qfutureinterface.h",
+        "qfuturesynchronizer.h",
+        "qfuturewatcher.h",
+        "qgenericatomic.h",
+        "qglobal.h",
+        "qglobalstatic.h",
+        "qhash.h",
+        "qhashfunctions.h",
+        "qidentityproxymodel.h",
+        "qiodevice.h",
+        "qiodevicebase.h",
+        "qitemselectionmodel.h",
+        "qiterable.h",
+        "qiterator.h",
+        "qjsonarray.h",
+        "qjsondocument.h",
+        "qjsonobject.h",
+        "qjsonparseerror.h",
+        "qjsonvalue.h",
+        "qlatin1stringmatcher.h",
+        "qlatin1stringview.h",
+        "qlibrary.h",
+        "qlibraryinfo.h",
+        "qline.h",
+        "qlist.h",
+        "qlocale.h",
+        "qlockfile.h",
+        "qloggingcategory.h",
+        "qmalloc.h",
+        "qmap.h",
+        "qmargins.h",
+        "qmath.h",
+        "qmessageauthenticationcode.h",
+        "qmetaassociation.h",
+        "qmetacontainer.h",
+        "qmetaobject.h",
+        "qmetasequence.h",
+        "qmetatype.h",
+        "qmimedata.h",
+        "qmimedatabase.h",
+        "qmimetype.h",
+        "qminmax.h",
+        "qmutex.h",
+        "qnamespace.h",
+        "qnativeinterface.h",
+        "qnumeric.h",
+        "qobject.h",
+        "qobjectcleanuphandler.h",
+        "qobjectdefs.h",
+        "qoperatingsystemversion.h",
+        "qoverload.h",
+        "qpair.h",
+        "qparallelanimationgroup.h",
+        "qpauseanimation.h",
+        "qpermissions.h",
+        "qplugin.h",
+        "qpluginloader.h",
+        "qpoint.h",
+        "qpointer.h",
+        "qprocess.h",
+        "qprocessordetection.h",
+        "qpromise.h",
+        "qproperty.h",
+        "qpropertyanimation.h",
+        "qpropertyprivate.h",
+        "qqueue.h",
+        "qrandom.h",
+        "qrangemodel.h",
+        "qrangemodeladapter.h",
+        "qreadwritelock.h",
+        "qrect.h",
+        "qrefcount.h",
+        "qregularexpression.h",
+        "qresource.h",
+        "qresultstore.h",
+        "qrunnable.h",
+        "qsavefile.h",
+        "qscopedpointer.h",
+        "qscopedvaluerollback.h",
+        "qscopeguard.h",
+        "qsemaphore.h",
+        "qsequentialanimationgroup.h",
+        "qsequentialiterable.h",
+        "qset.h",
+        "qsettings.h",
+        "qshareddata.h",
+        "qsharedmemory.h",
+        "qsharedpointer.h",
+        "qsignalmapper.h",
+        "qsimd.h",
+        "qsize.h",
+        "qsocketnotifier.h",
+        "qsortfilterproxymodel.h",
+        "qspan.h",
+        "qstack.h",
+        "qstandardpaths.h",
+        "qstaticlatin1stringmatcher.h",
+        "qstdlibdetection.h",
+        "qstorageinfo.h",
+        "qstring.h",
+        "qstringalgorithms.h",
+        "qstringbuilder.h",
+        "qstringconverter.h",
+        "qstringfwd.h",
+        "qstringlist.h",
+        "qstringlistmodel.h",
+        "qstringliteral.h",
+        "qstringmatcher.h",
+        "qstringtokenizer.h",
+        "qstringview.h",
+        "qswap.h",
+        "qsysinfo.h",
+        "qsystemdetection.h",
+        "qsystemsemaphore.h",
+        "qtaggedpointer.h",
+        "qtclasshelpermacros.h",
+        "qtconfiginclude.h",
+        "qtconfigmacros.h",
+        "qtcoreglobal.h",
+        "qtcoreversion.h",
+        "qtdeprecationmarkers.h",
+        "qtemporarydir.h",
+        "qtemporaryfile.h",
+        "qtenvironmentvariables.h",
+        "qtextboundaryfinder.h",
+        "qtextstream.h",
+        "qthread.h",
+        "qthreadpool.h",
+        "qthreadstorage.h",
+        "qtimeline.h",
+        "qtimer.h",
+        "qtimezone.h",
+        "qtipccommon.h",
+        "qtmetamacros.h",
+        "qtmocconstants.h",
+        "qtnoop.h",
+        "qtpreprocessorsupport.h",
+        "qtranslator.h",
+        "qtransposeproxymodel.h",
+        "qtresource.h",
+        "qtsymbolmacros.h",
+        "qttranslation.h",
+        "qttypetraits.h",
+        "qtversion.h",
+        "qtversionchecks.h",
+        "qtypeinfo.h",
+        "qtyperevision.h",
+        "qtypes.h",
+        "qurl.h",
+        "qurlquery.h",
+        "qutf8stringview.h",
+        "quuid.h",
+        "qvariant.h",
+        "qvariantanimation.h",
+        "qvarianthash.h",
+        "qvariantlist.h",
+        "qvariantmap.h",
+        "qvarlengtharray.h",
+        "qvector.h",
+        "qversionnumber.h",
+        "qwaitcondition.h",
+        "qwineventnotifier.h",
+        "qxmlstream.h",
+        "qxpfunctional.h",
+        "qyieldcpu.h"
+      ],
+      "declared": 253,
+      "failed": {},
+      "missing": []
+    },
+    "QtCore5Compat": {
+      "accepted": [
+        "qbinaryjson.h",
+        "qcore5global.h",
+        "qlinkedlist.h",
+        "qregexp.h",
+        "qstringref.h",
+        "qtcore5compatversion.h",
+        "qtextcodec.h",
+        "qxml.h"
+      ],
+      "declared": 8,
+      "failed": {},
+      "missing": []
+    },
+    "QtDBus": {
+      "accepted": [
+        "qdbusabstractadaptor.h",
+        "qdbusabstractinterface.h",
+        "qdbusargument.h",
+        "qdbusconnection.h",
+        "qdbusconnectioninterface.h",
+        "qdbuscontext.h",
+        "qdbuserror.h",
+        "qdbusextratypes.h",
+        "qdbusinterface.h",
+        "qdbusmessage.h",
+        "qdbusmetatype.h",
+        "qdbuspendingcall.h",
+        "qdbuspendingreply.h",
+        "qdbusreply.h",
+        "qdbusserver.h",
+        "qdbusservicewatcher.h",
+        "qdbusunixfiledescriptor.h",
+        "qdbusvirtualobject.h",
+        "qtdbusglobal.h",
+        "qtdbusversion.h"
+      ],
+      "declared": 20,
+      "failed": {},
+      "missing": []
+    },
+    "QtDataVisualization": {
+      "accepted": [
+        "q3dbars.h",
+        "q3dcamera.h",
+        "q3dinputhandler.h",
+        "q3dlight.h",
+        "q3dobject.h",
+        "q3dscatter.h",
+        "q3dscene.h",
+        "q3dsurface.h",
+        "q3dtheme.h",
+        "qabstract3daxis.h",
+        "qabstract3dgraph.h",
+        "qabstract3dinputhandler.h",
+        "qabstract3dseries.h",
+        "qabstractdataproxy.h",
+        "qbar3dseries.h",
+        "qbardataitem.h",
+        "qbardataproxy.h",
+        "qcategory3daxis.h",
+        "qcustom3ditem.h",
+        "qcustom3dlabel.h",
+        "qcustom3dvolume.h",
+        "qdatavisualizationglobal.h",
+        "qheightmapsurfacedataproxy.h",
+        "qitemmodelbardataproxy.h",
+        "qitemmodelscatterdataproxy.h",
+        "qitemmodelsurfacedataproxy.h",
+        "qlogvalue3daxisformatter.h",
+        "qscatter3dseries.h",
+        "qscatterdataitem.h",
+        "qscatterdataproxy.h",
+        "qsurface3dseries.h",
+        "qsurfacedataitem.h",
+        "qsurfacedataproxy.h",
+        "qtdatavisualizationversion.h",
+        "qtouch3dinputhandler.h",
+        "qutils.h",
+        "qvalue3daxis.h",
+        "qvalue3daxisformatter.h"
+      ],
+      "declared": 38,
+      "failed": {},
+      "missing": []
+    },
+    "QtDataVisualizationQml": {
+      "accepted": [
+        "qtdatavisualizationqmlversion.h"
+      ],
+      "declared": 1,
+      "failed": {},
+      "missing": []
+    },
+    "QtDesigner": {
+      "accepted": [
+        "abstractactioneditor.h",
+        "abstractdnditem.h",
+        "abstractformbuilder.h",
+        "abstractformeditor.h",
+        "abstractformeditorplugin.h",
+        "abstractformwindow.h",
+        "abstractformwindowcursor.h",
+        "abstractformwindowmanager.h",
+        "abstractformwindowtool.h",
+        "abstractintegration.h",
+        "abstractlanguage.h",
+        "abstractmetadatabase.h",
+        "abstractnewformwidget.h",
+        "abstractobjectinspector.h",
+        "abstractoptionspage.h",
+        "abstractpromotioninterface.h",
+        "abstractpropertyeditor.h",
+        "abstractresourcebrowser.h",
+        "abstractsettings.h",
+        "abstractwidgetbox.h",
+        "abstractwidgetdatabase.h",
+        "abstractwidgetfactory.h",
+        "container.h",
+        "dynamicpropertysheet.h",
+        "extension.h",
+        "extrainfo.h",
+        "formbuilder.h",
+        "layoutdecoration.h",
+        "membersheet.h",
+        "propertysheet.h",
+        "qextensionmanager.h",
+        "qtdesignerversion.h",
+        "taskmenu.h"
+      ],
+      "declared": 33,
+      "failed": {},
+      "missing": []
+    },
+    "QtDesignerComponents": {
+      "accepted": [
+        "qtdesignercomponentsversion.h"
+      ],
+      "declared": 1,
+      "failed": {},
+      "missing": []
+    },
+    "QtGraphs": {
+      "accepted": [
+        "q3dscene.h",
+        "qabstract3daxis.h",
+        "qabstract3dseries.h",
+        "qabstractaxis.h",
+        "qabstractdataproxy.h",
+        "qabstractseries.h",
+        "qareaseries.h",
+        "qbar3dseries.h",
+        "qbarcategoryaxis.h",
+        "qbardataitem.h",
+        "qbardataproxy.h",
+        "qbarmodelmapper.h",
+        "qbarseries.h",
+        "qbarset.h",
+        "qcategory3daxis.h",
+        "qcustom3ditem.h",
+        "qcustom3dlabel.h",
+        "qcustom3dvolume.h",
+        "qcustomseries.h",
+        "qdatetimeaxis.h",
+        "qgraphs3dnamespace.h",
+        "qgraphsglobal.h",
+        "qgraphstheme.h",
+        "qheightmapsurfacedataproxy.h",
+        "qitemmodelbardataproxy.h",
+        "qitemmodelscatterdataproxy.h",
+        "qitemmodelsurfacedataproxy.h",
+        "qlineseries.h",
+        "qlogvalue3daxisformatter.h",
+        "qlogvalueaxis.h",
+        "qpiemodelmapper.h",
+        "qpieseries.h",
+        "qpieslice.h",
+        "qscatter3dseries.h",
+        "qscatterdataitem.h",
+        "qscatterdataproxy.h",
+        "qscatterseries.h",
+        "qspline3dseries.h",
+        "qsplineseries.h",
+        "qsurface3dseries.h",
+        "qsurfacedataitem.h",
+        "qsurfacedataproxy.h",
+        "qtgraphsversion.h",
+        "qutils.h",
+        "qvalue3daxis.h",
+        "qvalue3daxisformatter.h",
+        "qvalueaxis.h",
+        "qxymodelmapper.h",
+        "qxyseries.h"
+      ],
+      "declared": 49,
+      "failed": {},
+      "missing": []
+    },
+    "QtGraphs2DImpl": {
+      "accepted": [
+        "qtgraphs2dimplversion.h"
+      ],
+      "declared": 1,
+      "failed": {},
+      "missing": []
+    },
+    "QtGraphsWidgets": {
+      "accepted": [
+        "q3dbarswidgetitem.h",
+        "q3dgraphswidgetitem.h",
+        "q3dscatterwidgetitem.h",
+        "q3dsurfacewidgetitem.h",
+        "qgraphswidgetsglobal.h",
+        "qtgraphswidgetsversion.h"
+      ],
+      "declared": 6,
+      "failed": {},
+      "missing": []
+    },
+    "QtGrpc": {
+      "accepted": [
+        "qabstractgrpcchannel.h",
+        "qgrpccalloptions.h",
+        "qgrpccallreply.h",
+        "qgrpcchanneloptions.h",
+        "qgrpcclientbase.h",
+        "qgrpchttp2channel.h",
+        "qgrpcinterceptor.h",
+        "qgrpcinterceptorchain.h",
+        "qgrpcoperation.h",
+        "qgrpcoperationcontext.h",
+        "qgrpcserializationformat.h",
+        "qgrpcstatus.h",
+        "qgrpcstream.h",
+        "qtgrpcglobal.h",
+        "qtgrpcnamespace.h",
+        "qtgrpcversion.h"
+      ],
+      "declared": 16,
+      "failed": {},
+      "missing": []
+    },
+    "QtGrpcQuick": {
+      "accepted": [
+        "qqmlabstractgrpcchannel.h",
+        "qqmlgrpccalloptions.h",
+        "qqmlgrpcfunctionalhandlers.h",
+        "qtgrpcquickversion.h",
+        "qtqmlgrpcstreamsender.h"
+      ],
+      "declared": 5,
+      "failed": {},
+      "missing": []
+    },
+    "QtGui": {
+      "accepted": [
+        "qabstractfileiconprovider.h",
+        "qabstracttextdocumentlayout.h",
+        "qaccessibilityhints.h",
+        "qaccessible.h",
+        "qaccessiblebridge.h",
+        "qaccessibleobject.h",
+        "qaccessibleplugin.h",
+        "qaction.h",
+        "qactiongroup.h",
+        "qbackingstore.h",
+        "qbitmap.h",
+        "qbrush.h",
+        "qclipboard.h",
+        "qcolor.h",
+        "qcolorspace.h",
+        "qcolortransform.h",
+        "qcursor.h",
+        "qdesktopservices.h",
+        "qdrag.h",
+        "qevent.h",
+        "qeventpoint.h",
+        "qfilesystemmodel.h",
+        "qfont.h",
+        "qfontdatabase.h",
+        "qfontinfo.h",
+        "qfontmetrics.h",
+        "qfontvariableaxis.h",
+        "qgenericmatrix.h",
+        "qgenericplugin.h",
+        "qgenericpluginfactory.h",
+        "qglyphrun.h",
+        "qguiapplication.h",
+        "qicon.h",
+        "qiconengine.h",
+        "qiconengineplugin.h",
+        "qimage.h",
+        "qimageiohandler.h",
+        "qimagereader.h",
+        "qimagewriter.h",
+        "qinputdevice.h",
+        "qinputmethod.h",
+        "qkeysequence.h",
+        "qmatrix4x4.h",
+        "qmovie.h",
+        "qoffscreensurface.h",
+        "qopengl.h",
+        "qopenglcontext.h",
+        "qopenglextrafunctions.h",
+        "qopenglfunctions.h",
+        "qpagedpaintdevice.h",
+        "qpagelayout.h",
+        "qpageranges.h",
+        "qpagesize.h",
+        "qpaintdevice.h",
+        "qpaintdevicewindow.h",
+        "qpaintengine.h",
+        "qpainter.h",
+        "qpainterpath.h",
+        "qpainterstateguard.h",
+        "qpalette.h",
+        "qpdfoutputintent.h",
+        "qpdfwriter.h",
+        "qpen.h",
+        "qpicture.h",
+        "qpixelformat.h",
+        "qpixmap.h",
+        "qpixmapcache.h",
+        "qpointingdevice.h",
+        "qpolygon.h",
+        "qquaternion.h",
+        "qrasterwindow.h",
+        "qrawfont.h",
+        "qregion.h",
+        "qrgb.h",
+        "qrgba64.h",
+        "qrgbafloat.h",
+        "qscreen.h",
+        "qsessionmanager.h",
+        "qshortcut.h",
+        "qstandarditemmodel.h",
+        "qstatictext.h",
+        "qstylehints.h",
+        "qsurface.h",
+        "qsurfaceformat.h",
+        "qsyntaxhighlighter.h",
+        "qtextcursor.h",
+        "qtextdocument.h",
+        "qtextdocumentfragment.h",
+        "qtextdocumentwriter.h",
+        "qtextformat.h",
+        "qtextlayout.h",
+        "qtextlist.h",
+        "qtextobject.h",
+        "qtextoption.h",
+        "qtexttable.h",
+        "qtguiglobal.h",
+        "qtguiversion.h",
+        "qtransform.h",
+        "qundogroup.h",
+        "qundostack.h",
+        "qutimimeconverter.h",
+        "qvalidator.h",
+        "qvector2d.h",
+        "qvector3d.h",
+        "qvector4d.h",
+        "qvectornd.h",
+        "qwindow.h",
+        "qwindowdefs.h"
+      ],
+      "declared": 108,
+      "failed": {},
+      "missing": []
+    },
+    "QtHelp": {
+      "accepted": [
+        "qcompressedhelpinfo.h",
+        "qhelpcontentitem.h",
+        "qhelpcontentwidget.h",
+        "qhelpengine.h",
+        "qhelpenginecore.h",
+        "qhelpfilterdata.h",
+        "qhelpfilterengine.h",
+        "qhelpfiltersettingswidget.h",
+        "qhelpindexwidget.h",
+        "qhelplink.h",
+        "qhelpsearchengine.h",
+        "qhelpsearchenginecore.h",
+        "qhelpsearchquerywidget.h",
+        "qhelpsearchresult.h",
+        "qhelpsearchresultwidget.h",
+        "qthelpversion.h"
+      ],
+      "declared": 16,
+      "failed": {},
+      "missing": []
+    },
+    "QtHttpServer": {
+      "accepted": [
+        "qabstracthttpserver.h",
+        "qhttpserver.h",
+        "qhttpserverconfiguration.h",
+        "qhttpserverrequest.h",
+        "qhttpserverresponder.h",
+        "qhttpserverresponse.h",
+        "qhttpserverrouter.h",
+        "qhttpserverrouterrule.h",
+        "qhttpserverrouterviewtraits.h",
+        "qhttpserverwebsocketupgraderesponse.h",
+        "qthttpserverglobal.h",
+        "qthttpserverversion.h"
+      ],
+      "declared": 12,
+      "failed": {},
+      "missing": []
+    },
+    "QtHunspellInputMethod": {
+      "accepted": [
+        "qthunspellinputmethodversion.h"
+      ],
+      "declared": 1,
+      "failed": {},
+      "missing": []
+    },
+    "QtLabsAnimation": {
+      "accepted": [
+        "qtlabsanimationversion.h"
+      ],
+      "declared": 1,
+      "failed": {},
+      "missing": []
+    },
+    "QtLabsFolderListModel": {
+      "accepted": [
+        "qtlabsfolderlistmodelversion.h"
+      ],
+      "declared": 1,
+      "failed": {},
+      "missing": []
+    },
+    "QtLabsPlatform": {
+      "accepted": [
+        "qtlabsplatformversion.h"
+      ],
+      "declared": 1,
+      "failed": {},
+      "missing": []
+    },
+    "QtLabsQmlModels": {
+      "accepted": [
+        "qtlabsqmlmodelsversion.h"
+      ],
+      "declared": 1,
+      "failed": {},
+      "missing": []
+    },
+    "QtLabsSettings": {
+      "accepted": [
+        "qtlabssettingsversion.h"
+      ],
+      "declared": 1,
+      "failed": {},
+      "missing": []
+    },
+    "QtLabsSharedImage": {
+      "accepted": [
+        "qtlabssharedimageversion.h"
+      ],
+      "declared": 1,
+      "failed": {},
+      "missing": []
+    },
+    "QtLabsStyleKit": {
+      "accepted": [
+        "qstylekitstyle.h",
+        "qtlabsstylekitversion.h"
+      ],
+      "declared": 2,
+      "failed": {},
+      "missing": []
+    },
+    "QtLabsStyleKitImpl": {
+      "accepted": [
+        "qtlabsstylekitimplversion.h"
+      ],
+      "declared": 1,
+      "failed": {},
+      "missing": []
+    },
+    "QtLabsSynchronizer": {
+      "accepted": [
+        "qtlabssynchronizerversion.h"
+      ],
+      "declared": 1,
+      "failed": {},
+      "missing": []
+    },
+    "QtLabsWavefrontMesh": {
+      "accepted": [
+        "qtlabswavefrontmeshversion.h"
+      ],
+      "declared": 1,
+      "failed": {},
+      "missing": []
+    },
+    "QtLocation": {
+      "accepted": [
+        "qgeocodereply.h",
+        "qgeocodingmanager.h",
+        "qgeocodingmanagerengine.h",
+        "qgeomaneuver.h",
+        "qgeoroute.h",
+        "qgeoroutereply.h",
+        "qgeorouterequest.h",
+        "qgeoroutesegment.h",
+        "qgeoroutingmanager.h",
+        "qgeoroutingmanagerengine.h",
+        "qgeoserviceprovider.h",
+        "qgeoserviceproviderfactory.h",
+        "qlocation.h",
+        "qlocationglobal.h",
+        "qplace.h",
+        "qplaceattribute.h",
+        "qplacecategory.h",
+        "qplacecontactdetail.h",
+        "qplacecontent.h",
+        "qplacecontentreply.h",
+        "qplacecontentrequest.h",
+        "qplacedetailsreply.h",
+        "qplaceicon.h",
+        "qplaceidreply.h",
+        "qplacemanager.h",
+        "qplacemanagerengine.h",
+        "qplacematchreply.h",
+        "qplacematchrequest.h",
+        "qplaceproposedsearchresult.h",
+        "qplaceratings.h",
+        "qplacereply.h",
+        "qplaceresult.h",
+        "qplacesearchreply.h",
+        "qplacesearchrequest.h",
+        "qplacesearchresult.h",
+        "qplacesearchsuggestionreply.h",
+        "qplacesupplier.h",
+        "qplaceuser.h",
+        "qtlocationversion.h"
+      ],
+      "declared": 39,
+      "failed": {},
+      "missing": []
+    },
+    "QtLottie": {
+      "accepted": [
+        "qtlottieversion.h"
+      ],
+      "declared": 1,
+      "failed": {},
+      "missing": []
+    },
+    "QtLottieVectorImageGenerator": {
+      "accepted": [
+        "qtlottievectorimagegeneratorversion.h"
+      ],
+      "declared": 1,
+      "failed": {},
+      "missing": []
+    },
+    "QtLottieVectorImageHelpers": {
+      "accepted": [
+        "qtlottievectorimagehelpersversion.h"
+      ],
+      "declared": 1,
+      "failed": {},
+      "missing": []
+    },
+    "QtMultimedia": {
+      "accepted": [
+        "qabstractvideobuffer.h",
+        "qaudio.h",
+        "qaudiobuffer.h",
+        "qaudiobufferinput.h",
+        "qaudiobufferoutput.h",
+        "qaudiodecoder.h",
+        "qaudiodevice.h",
+        "qaudioformat.h",
+        "qaudioinput.h",
+        "qaudiooutput.h",
+        "qaudiosink.h",
+        "qaudiosource.h",
+        "qcamera.h",
+        "qcameradevice.h",
+        "qcapturablewindow.h",
+        "qimagecapture.h",
+        "qmediacapturesession.h",
+        "qmediadevices.h",
+        "qmediaformat.h",
+        "qmediametadata.h",
+        "qmediaplayer.h",
+        "qmediarecorder.h",
+        "qmediatimerange.h",
+        "qplaybackoptions.h",
+        "qscreencapture.h",
+        "qsoundeffect.h",
+        "qtaudio.h",
+        "qtmultimediaglobal.h",
+        "qtmultimediaversion.h",
+        "qtvideo.h",
+        "qvideoframe.h",
+        "qvideoframeformat.h",
+        "qvideoframeinput.h",
+        "qvideosink.h",
+        "qwavedecoder.h",
+        "qwindowcapture.h"
+      ],
+      "declared": 36,
+      "failed": {},
+      "missing": []
+    },
+    "QtMultimediaQuick": {
+      "accepted": [
+        "qtmultimediaquickglobal.h",
+        "qtmultimediaquickversion.h"
+      ],
+      "declared": 2,
+      "failed": {},
+      "missing": []
+    },
+    "QtMultimediaWidgets": {
+      "accepted": [
+        "qgraphicsvideoitem.h",
+        "qtmultimediawidgetsglobal.h",
+        "qtmultimediawidgetsversion.h",
+        "qvideowidget.h"
+      ],
+      "declared": 4,
+      "failed": {},
+      "missing": []
+    },
+    "QtNetwork": {
+      "accepted": [
+        "qabstractnetworkcache.h",
+        "qabstractsocket.h",
+        "qauthenticator.h",
+        "qdnslookup.h",
+        "qdtls.h",
+        "qformdatabuilder.h",
+        "qhostaddress.h",
+        "qhostinfo.h",
+        "qhstspolicy.h",
+        "qhttp1configuration.h",
+        "qhttp2configuration.h",
+        "qhttpheaders.h",
+        "qhttpmultipart.h",
+        "qlocalserver.h",
+        "qlocalsocket.h",
+        "qnetworkaccessmanager.h",
+        "qnetworkcookie.h",
+        "qnetworkcookiejar.h",
+        "qnetworkdatagram.h",
+        "qnetworkdiskcache.h",
+        "qnetworkinformation.h",
+        "qnetworkinterface.h",
+        "qnetworkproxy.h",
+        "qnetworkreply.h",
+        "qnetworkrequest.h",
+        "qnetworkrequestfactory.h",
+        "qocspresponse.h",
+        "qpassworddigestor.h",
+        "qrestaccessmanager.h",
+        "qrestreply.h",
+        "qssl.h",
+        "qsslcertificate.h",
+        "qsslcertificateextension.h",
+        "qsslcipher.h",
+        "qsslconfiguration.h",
+        "qssldiffiehellmanparameters.h",
+        "qsslellipticcurve.h",
+        "qsslerror.h",
+        "qsslkey.h",
+        "qsslkeyingmaterial.h",
+        "qsslpresharedkeyauthenticator.h",
+        "qsslserver.h",
+        "qsslsocket.h",
+        "qtcpserver.h",
+        "qtcpsocket.h",
+        "qtnetworkglobal.h",
+        "qtnetworkversion.h",
+        "qudpsocket.h"
+      ],
+      "declared": 48,
+      "failed": {},
+      "missing": []
+    },
+    "QtNetworkAuth": {
+      "accepted": [
+        "qabstractoauth.h",
+        "qabstractoauth2.h",
+        "qabstractoauthreplyhandler.h",
+        "qoauth1.h",
+        "qoauth1signature.h",
+        "qoauth2authorizationcodeflow.h",
+        "qoauth2deviceauthorizationflow.h",
+        "qoauthglobal.h",
+        "qoauthhttpserverreplyhandler.h",
+        "qoauthoobreplyhandler.h",
+        "qoauthurischemereplyhandler.h",
+        "qtnetworkauthversion.h"
+      ],
+      "declared": 12,
+      "failed": {},
+      "missing": []
+    },
+    "QtNfc": {
+      "accepted": [
+        "qndeffilter.h",
+        "qndefmessage.h",
+        "qndefnfcsmartposterrecord.h",
+        "qndefnfctextrecord.h",
+        "qndefnfcurirecord.h",
+        "qndefrecord.h",
+        "qnearfieldmanager.h",
+        "qnearfieldtarget.h",
+        "qtnfcglobal.h",
+        "qtnfcversion.h"
+      ],
+      "declared": 10,
+      "failed": {},
+      "missing": []
+    },
+    "QtOpenGL": {
+      "accepted": [
+        "qopenglbuffer.h",
+        "qopengldebug.h",
+        "qopenglframebufferobject.h",
+        "qopenglpaintdevice.h",
+        "qopenglpixeltransferoptions.h",
+        "qopenglshaderprogram.h",
+        "qopengltexture.h",
+        "qopengltextureblitter.h",
+        "qopengltimerquery.h",
+        "qopenglversionfunctions.h",
+        "qopenglversionfunctionsfactory.h",
+        "qopenglversionprofile.h",
+        "qopenglvertexarrayobject.h",
+        "qopenglwindow.h",
+        "qtopenglglobal.h",
+        "qtopenglversion.h"
+      ],
+      "declared": 16,
+      "failed": {},
+      "missing": []
+    },
+    "QtOpenGLWidgets": {
+      "accepted": [
+        "qopenglwidget.h",
+        "qtopenglwidgetsglobal.h",
+        "qtopenglwidgetsversion.h"
+      ],
+      "declared": 3,
+      "failed": {},
+      "missing": []
+    },
+    "QtPdf": {
+      "accepted": [
+        "qpdfbookmarkmodel.h",
+        "qpdfdocument.h",
+        "qpdfdocumentrenderoptions.h",
+        "qpdflink.h",
+        "qpdflinkmodel.h",
+        "qpdfpagenavigator.h",
+        "qpdfpagerenderer.h",
+        "qpdfsearchmodel.h",
+        "qpdfselection.h",
+        "qtpdfglobal.h",
+        "qtpdfversion.h"
+      ],
+      "declared": 11,
+      "failed": {},
+      "missing": []
+    },
+    "QtPdfQuick": {
+      "accepted": [
+        "qtpdfquickversion.h"
+      ],
+      "declared": 1,
+      "failed": {},
+      "missing": []
+    },
+    "QtPdfWidgets": {
+      "accepted": [
+        "qpdfpageselector.h",
+        "qpdfview.h",
+        "qtpdfwidgetsglobal.h",
+        "qtpdfwidgetsversion.h"
+      ],
+      "declared": 4,
+      "failed": {},
+      "missing": []
+    },
+    "QtPositioning": {
+      "accepted": [
+        "qgeoaddress.h",
+        "qgeoareamonitorinfo.h",
+        "qgeoareamonitorsource.h",
+        "qgeocircle.h",
+        "qgeocoordinate.h",
+        "qgeolocation.h",
+        "qgeopath.h",
+        "qgeopolygon.h",
+        "qgeopositioninfo.h",
+        "qgeopositioninfosource.h",
+        "qgeopositioninfosourcefactory.h",
+        "qgeorectangle.h",
+        "qgeosatelliteinfo.h",
+        "qgeosatelliteinfosource.h",
+        "qgeoshape.h",
+        "qnmeapositioninfosource.h",
+        "qnmeasatelliteinfosource.h",
+        "qpositioningglobal.h",
+        "qtpositioningversion.h"
+      ],
+      "declared": 19,
+      "failed": {},
+      "missing": []
+    },
+    "QtPositioningQuick": {
+      "accepted": [
+        "qpositioningquickglobal.h",
+        "qtpositioningquickversion.h"
+      ],
+      "declared": 2,
+      "failed": {},
+      "missing": []
+    },
+    "QtPrintSupport": {
+      "accepted": [
+        "qabstractprintdialog.h",
+        "qpagesetupdialog.h",
+        "qprintdialog.h",
+        "qprintengine.h",
+        "qprinter.h",
+        "qprinterinfo.h",
+        "qprintpreviewdialog.h",
+        "qprintpreviewwidget.h",
+        "qtprintsupportglobal.h",
+        "qtprintsupportversion.h"
+      ],
+      "declared": 10,
+      "failed": {},
+      "missing": []
+    },
+    "QtProtobuf": {
+      "accepted": [
+        "qabstractprotobufserializer.h",
+        "qprotobufjsonserializer.h",
+        "qprotobuflazymessagepointer.h",
+        "qprotobufmessage.h",
+        "qprotobufobject.h",
+        "qprotobufoneof.h",
+        "qprotobufpropertyordering.h",
+        "qprotobufregistration.h",
+        "qprotobufrepeatediterator.h",
+        "qprotobufserializer.h",
+        "qtprotobufglobal.h",
+        "qtprotobuftypes.h",
+        "qtprotobufversion.h"
+      ],
+      "declared": 13,
+      "failed": {},
+      "missing": []
+    },
+    "QtProtobufQtCoreTypes": {
+      "accepted": [
+        "qtprotobufqtcoretypes.h",
+        "qtprotobufqtcoretypesglobal.h",
+        "qtprotobufqtcoretypesversion.h"
+      ],
+      "declared": 3,
+      "failed": {},
+      "missing": []
+    },
+    "QtProtobufQtGuiTypes": {
+      "accepted": [
+        "qtprotobufqtguitypes.h",
+        "qtprotobufqtguitypesglobal.h",
+        "qtprotobufqtguitypesversion.h"
+      ],
+      "declared": 3,
+      "failed": {},
+      "missing": []
+    },
+    "QtProtobufQuick": {
+      "accepted": [
+        "qtprotobufquickversion.h"
+      ],
+      "declared": 1,
+      "failed": {},
+      "missing": []
+    },
+    "QtProtobufWellKnownTypes": {
+      "accepted": [
+        "qprotobufanysupport.h",
+        "qtprotobufwellknowntypesglobal.h",
+        "qtprotobufwellknowntypesversion.h"
+      ],
+      "declared": 3,
+      "failed": {},
+      "missing": []
+    },
+    "QtQml": {
+      "accepted": [
+        "qjsengine.h",
+        "qjslist.h",
+        "qjsmanagedvalue.h",
+        "qjsnumbercoercion.h",
+        "qjsprimitivevalue.h",
+        "qjsvalue.h",
+        "qjsvalueiterator.h",
+        "qqml.h",
+        "qqmlabstracturlinterceptor.h",
+        "qqmlapplicationengine.h",
+        "qqmlcomponent.h",
+        "qqmlcontext.h",
+        "qqmldebug.h",
+        "qqmlengine.h",
+        "qqmlerror.h",
+        "qqmlexpression.h",
+        "qqmlextensioninterface.h",
+        "qqmlextensionplugin.h",
+        "qqmlfile.h",
+        "qqmlfileselector.h",
+        "qqmlincubator.h",
+        "qqmlinfo.h",
+        "qqmllist.h",
+        "qqmlmoduleregistration.h",
+        "qqmlnetworkaccessmanagerfactory.h",
+        "qqmlparserstatus.h",
+        "qqmlprivate.h",
+        "qqmlproperty.h",
+        "qqmlpropertymap.h",
+        "qqmlpropertyvaluesource.h",
+        "qqmlregistration.h",
+        "qqmlscriptstring.h",
+        "qtqmlcompilerglobal.h",
+        "qtqmlglobal.h",
+        "qtqmlversion.h"
+      ],
+      "declared": 35,
+      "failed": {},
+      "missing": []
+    },
+    "QtQmlCompiler": {
+      "accepted": [
+        "qqmljsloggingutils.h",
+        "qqmlsa.h",
+        "qqmlsaconstants.h",
+        "qqmlsasourcelocation.h",
+        "qtqmlcompilerversion.h"
+      ],
+      "declared": 5,
+      "failed": {},
+      "missing": []
+    },
+    "QtQmlCore": {
+      "accepted": [
+        "qtqmlcoreversion.h"
+      ],
+      "declared": 1,
+      "failed": {},
+      "missing": []
+    },
+    "QtQmlDesignSupport": {
+      "accepted": [
+        "qabstractobjectregistryref.h",
+        "qmultiobjectregistryref.h",
+        "qobjectregistryref.h",
+        "qtqmldesignsupportversion.h"
+      ],
+      "declared": 4,
+      "failed": {},
+      "missing": []
+    },
+    "QtQmlLocalStorage": {
+      "accepted": [
+        "qtqmllocalstorageversion.h"
+      ],
+      "declared": 1,
+      "failed": {},
+      "missing": []
+    },
+    "QtQmlMeta": {
+      "accepted": [
+        "qtqmlmetaversion.h"
+      ],
+      "declared": 1,
+      "failed": {},
+      "missing": []
+    },
+    "QtQmlModels": {
+      "accepted": [
+        "qtqmlmodelsglobal.h",
+        "qtqmlmodelsversion.h"
+      ],
+      "declared": 2,
+      "failed": {},
+      "missing": []
+    },
+    "QtQmlNetwork": {
+      "accepted": [
+        "qtqmlnetworkversion.h"
+      ],
+      "declared": 1,
+      "failed": {},
+      "missing": []
+    },
+    "QtQmlWorkerScript": {
+      "accepted": [
+        "qtqmlworkerscriptglobal.h",
+        "qtqmlworkerscriptversion.h"
+      ],
+      "declared": 2,
+      "failed": {},
+      "missing": []
+    },
+    "QtQmlXmlListModel": {
+      "accepted": [
+        "qtqmlxmllistmodelversion.h"
+      ],
+      "declared": 1,
+      "failed": {},
+      "missing": []
+    },
+    "QtQuick": {
+      "accepted": [
+        "qquickframebufferobject.h",
+        "qquickgraphicsconfiguration.h",
+        "qquickgraphicsdevice.h",
+        "qquickimageprovider.h",
+        "qquickitem.h",
+        "qquickitemgrabresult.h",
+        "qquickopenglutils.h",
+        "qquickpainteditem.h",
+        "qquickrendercontrol.h",
+        "qquickrendertarget.h",
+        "qquickrhiitem.h",
+        "qquicktextdocument.h",
+        "qquickview.h",
+        "qquickwindow.h",
+        "qsgflatcolormaterial.h",
+        "qsggeometry.h",
+        "qsgimagenode.h",
+        "qsgmaterial.h",
+        "qsgmaterialshader.h",
+        "qsgmaterialtype.h",
+        "qsgninepatchnode.h",
+        "qsgnode.h",
+        "qsgrectanglenode.h",
+        "qsgrendererinterface.h",
+        "qsgrendernode.h",
+        "qsgsimplerectnode.h",
+        "qsgsimpletexturenode.h",
+        "qsgtextnode.h",
+        "qsgtexture.h",
+        "qsgtexturematerial.h",
+        "qsgtextureprovider.h",
+        "qsgvertexcolormaterial.h",
+        "qtquickglobal.h",
+        "qtquickversion.h"
+      ],
+      "declared": 34,
+      "failed": {},
+      "missing": []
+    },
+    "QtQuick3D": {
+      "accepted": [
+        "qquick3d.h",
+        "qquick3dgeometry.h",
+        "qquick3dinstancing.h",
+        "qquick3dobject.h",
+        "qquick3drenderextensions.h",
+        "qquick3dtexturedata.h",
+        "qquick3dtextureproviderextension.h",
+        "qtquick3dglobal.h",
+        "qtquick3dversion.h"
+      ],
+      "declared": 9,
+      "failed": {},
+      "missing": []
+    },
+    "QtQuick3DAssetImport": {
+      "accepted": [
+        "qtquick3dassetimportversion.h"
+      ],
+      "declared": 1,
+      "failed": {},
+      "missing": []
+    },
+    "QtQuick3DAssetUtils": {
+      "accepted": [
+        "qtquick3dassetutilsversion.h"
+      ],
+      "declared": 1,
+      "failed": {},
+      "missing": []
+    },
+    "QtQuick3DEffects": {
+      "status": "private-or-no-public-umbrella"
+    },
+    "QtQuick3DGlslParser": {
+      "accepted": [
+        "qtquick3dglslparserversion.h"
+      ],
+      "declared": 1,
+      "failed": {},
+      "missing": []
+    },
+    "QtQuick3DHelpers": {
+      "accepted": [
+        "qtquick3dhelpersversion.h"
+      ],
+      "declared": 1,
+      "failed": {},
+      "missing": []
+    },
+    "QtQuick3DHelpersImpl": {
+      "accepted": [
+        "qtquick3dhelpersimplversion.h"
+      ],
+      "declared": 1,
+      "failed": {},
+      "missing": []
+    },
+    "QtQuick3DIblBaker": {
+      "accepted": [
+        "qtquick3diblbakerversion.h"
+      ],
+      "declared": 1,
+      "failed": {},
+      "missing": []
+    },
+    "QtQuick3DParticleEffects": {
+      "status": "private-or-no-public-umbrella"
+    },
+    "QtQuick3DParticles": {
+      "accepted": [
+        "qtquick3dparticlesglobal.h",
+        "qtquick3dparticlesversion.h"
+      ],
+      "declared": 2,
+      "failed": {},
+      "missing": []
+    },
+    "QtQuick3DPhysics": {
+      "accepted": [
+        "qtquick3dphysicsglobal.h",
+        "qtquick3dphysicsversion.h"
+      ],
+      "declared": 2,
+      "failed": {},
+      "missing": []
+    },
+    "QtQuick3DPhysicsHelpers": {
+      "accepted": [
+        "qtquick3dphysicshelpersversion.h"
+      ],
+      "declared": 1,
+      "failed": {},
+      "missing": []
+    },
+    "QtQuick3DRuntimeRender": {
+      "accepted": [
+        "qtquick3druntimerenderglobal.h",
+        "qtquick3druntimerenderversion.h"
+      ],
+      "declared": 2,
+      "failed": {},
+      "missing": []
+    },
+    "QtQuick3DSpatialAudio": {
+      "accepted": [
+        "qtquick3daudioglobal.h",
+        "qtquick3dspatialaudioversion.h"
+      ],
+      "declared": 2,
+      "failed": {},
+      "missing": []
+    },
+    "QtQuick3DUtils": {
+      "accepted": [
+        "qtquick3dutilsversion.h"
+      ],
+      "declared": 1,
+      "failed": {},
+      "missing": []
+    },
+    "QtQuick3DXr": {
+      "accepted": [
+        "qtquick3dxrglobal.h",
+        "qtquick3dxrversion.h"
+      ],
+      "declared": 2,
+      "failed": {},
+      "missing": []
+    },
+    "QtQuickControls2": {
+      "accepted": [
+        "qquickattachedpropertypropagator.h",
+        "qquickstyle.h",
+        "qtquickcontrols2global.h",
+        "qtquickcontrols2version.h"
+      ],
+      "declared": 4,
+      "failed": {},
+      "missing": []
+    },
+    "QtQuickControls2Basic": {
+      "accepted": [
+        "qtquickcontrols2basicversion.h"
+      ],
+      "declared": 1,
+      "failed": {},
+      "missing": []
+    },
+    "QtQuickControls2BasicStyleImpl": {
+      "accepted": [
+        "qtquickcontrols2basicstyleimplversion.h"
+      ],
+      "declared": 1,
+      "failed": {},
+      "missing": []
+    },
+    "QtQuickControls2FluentWinUI3": {
+      "accepted": [
+        "qtquickcontrols2fluentwinui3version.h"
+      ],
+      "declared": 1,
+      "failed": {},
+      "missing": []
+    },
+    "QtQuickControls2FluentWinUI3StyleImpl": {
+      "accepted": [
+        "qtquickcontrols2fluentwinui3styleimplversion.h"
+      ],
+      "declared": 1,
+      "failed": {},
+      "missing": []
+    },
+    "QtQuickControls2Fusion": {
+      "accepted": [
+        "qtquickcontrols2fusionversion.h"
+      ],
+      "declared": 1,
+      "failed": {},
+      "missing": []
+    },
+    "QtQuickControls2FusionStyleImpl": {
+      "accepted": [
+        "qtquickcontrols2fusionstyleimplversion.h"
+      ],
+      "declared": 1,
+      "failed": {},
+      "missing": []
+    },
+    "QtQuickControls2IOS": {
+      "accepted": [
+        "qtquickcontrols2iosversion.h"
+      ],
+      "declared": 1,
+      "failed": {},
+      "missing": []
+    },
+    "QtQuickControls2IOSStyleImpl": {
+      "accepted": [
+        "qtquickcontrols2iosstyleimplversion.h"
+      ],
+      "declared": 1,
+      "failed": {},
+      "missing": []
+    },
+    "QtQuickControls2Imagine": {
+      "accepted": [
+        "qtquickcontrols2imagineversion.h"
+      ],
+      "declared": 1,
+      "failed": {},
+      "missing": []
+    },
+    "QtQuickControls2ImagineStyleImpl": {
+      "accepted": [
+        "qtquickcontrols2imaginestyleimplversion.h"
+      ],
+      "declared": 1,
+      "failed": {},
+      "missing": []
+    },
+    "QtQuickControls2Impl": {
+      "accepted": [
+        "qtquickcontrols2implversion.h"
+      ],
+      "declared": 1,
+      "failed": {},
+      "missing": []
+    },
+    "QtQuickControls2MacOSStyleImpl": {
+      "accepted": [
+        "qtquickcontrols2macosstyleimplversion.h"
+      ],
+      "declared": 1,
+      "failed": {},
+      "missing": []
+    },
+    "QtQuickControls2Macos": {
+      "accepted": [
+        "qtquickcontrols2macosversion.h"
+      ],
+      "declared": 1,
+      "failed": {},
+      "missing": []
+    },
+    "QtQuickControls2Material": {
+      "accepted": [
+        "qtquickcontrols2materialversion.h"
+      ],
+      "declared": 1,
+      "failed": {},
+      "missing": []
+    },
+    "QtQuickControls2MaterialStyleImpl": {
+      "accepted": [
+        "qtquickcontrols2materialstyleimplversion.h"
+      ],
+      "declared": 1,
+      "failed": {},
+      "missing": []
+    },
+    "QtQuickControls2Native": {
+      "accepted": [
+        "qtquickcontrols2nativeversion.h"
+      ],
+      "declared": 1,
+      "failed": {},
+      "missing": []
+    },
+    "QtQuickControls2Universal": {
+      "accepted": [
+        "qtquickcontrols2universalversion.h"
+      ],
+      "declared": 1,
+      "failed": {},
+      "missing": []
+    },
+    "QtQuickControls2UniversalStyleImpl": {
+      "accepted": [
+        "qtquickcontrols2universalstyleimplversion.h"
+      ],
+      "declared": 1,
+      "failed": {},
+      "missing": []
+    },
+    "QtQuickDialogs2": {
+      "accepted": [
+        "qtquickdialogs2version.h"
+      ],
+      "declared": 1,
+      "failed": {},
+      "missing": []
+    },
+    "QtQuickDialogs2QuickImpl": {
+      "accepted": [
+        "qtquickdialogs2quickimplversion.h"
+      ],
+      "declared": 1,
+      "failed": {},
+      "missing": []
+    },
+    "QtQuickDialogs2Utils": {
+      "accepted": [
+        "qtquickdialogs2utilsversion.h"
+      ],
+      "declared": 1,
+      "failed": {},
+      "missing": []
+    },
+    "QtQuickEffects": {
+      "accepted": [
+        "qtquickeffectsversion.h"
+      ],
+      "declared": 1,
+      "failed": {},
+      "missing": []
+    },
+    "QtQuickLayouts": {
+      "accepted": [
+        "qtquicklayoutsversion.h"
+      ],
+      "declared": 1,
+      "failed": {},
+      "missing": []
+    },
+    "QtQuickNativeStyle": {
+      "accepted": [
+        "qtquicknativestyleversion.h"
+      ],
+      "declared": 1,
+      "failed": {},
+      "missing": []
+    },
+    "QtQuickParticles": {
+      "accepted": [
+        "qtquickparticlesversion.h"
+      ],
+      "declared": 1,
+      "failed": {},
+      "missing": []
+    },
+    "QtQuickShapes": {
+      "accepted": [
+        "qquickshapesglobal.h",
+        "qtquickshapesversion.h"
+      ],
+      "declared": 2,
+      "failed": {},
+      "missing": []
+    },
+    "QtQuickShapesDesignHelpers": {
+      "accepted": [
+        "qquickshapesdesignhelpersglobal.h",
+        "qtquickshapesdesignhelpersversion.h"
+      ],
+      "declared": 2,
+      "failed": {},
+      "missing": []
+    },
+    "QtQuickTemplates2": {
+      "accepted": [
+        "qtquicktemplates2version.h"
+      ],
+      "declared": 1,
+      "failed": {},
+      "missing": []
+    },
+    "QtQuickTest": {
+      "accepted": [
+        "qtquicktestversion.h",
+        "quicktest.h",
+        "quicktestglobal.h"
+      ],
+      "declared": 3,
+      "failed": {},
+      "missing": []
+    },
+    "QtQuickTimeline": {
+      "accepted": [
+        "qtquicktimelineglobal.h",
+        "qtquicktimelineversion.h"
+      ],
+      "declared": 2,
+      "failed": {},
+      "missing": []
+    },
+    "QtQuickTimelineBlendTrees": {
+      "accepted": [
+        "qtquicktimelineblendtreesglobal.h",
+        "qtquicktimelineblendtreesversion.h"
+      ],
+      "declared": 2,
+      "failed": {},
+      "missing": []
+    },
+    "QtQuickVectorImage": {
+      "accepted": [
+        "qtquickvectorimageversion.h"
+      ],
+      "declared": 1,
+      "failed": {},
+      "missing": []
+    },
+    "QtQuickVectorImageGenerator": {
+      "accepted": [
+        "qtquickvectorimagegeneratorversion.h"
+      ],
+      "declared": 1,
+      "failed": {},
+      "missing": []
+    },
+    "QtQuickVectorImageHelpers": {
+      "accepted": [
+        "qtquickvectorimagehelpersversion.h"
+      ],
+      "declared": 1,
+      "failed": {},
+      "missing": []
+    },
+    "QtQuickWidgets": {
+      "accepted": [
+        "qquickwidget.h",
+        "qtquickwidgetsglobal.h",
+        "qtquickwidgetsversion.h"
+      ],
+      "declared": 3,
+      "failed": {},
+      "missing": []
+    },
+    "QtRemoteObjects": {
+      "accepted": [
+        "qconnectionfactories.h",
+        "qremoteobjectabstractitemmodelreplica.h",
+        "qremoteobjectdynamicreplica.h",
+        "qremoteobjectnode.h",
+        "qremoteobjectpendingcall.h",
+        "qremoteobjectregistry.h",
+        "qremoteobjectreplica.h",
+        "qremoteobjectsettingsstore.h",
+        "qremoteobjectsource.h",
+        "qtremoteobjectglobal.h",
+        "qtremoteobjectsversion.h"
+      ],
+      "declared": 11,
+      "failed": {},
+      "missing": []
+    },
+    "QtRemoteObjectsQml": {
+      "accepted": [
+        "qtremoteobjectsqmlversion.h"
+      ],
+      "declared": 1,
+      "failed": {},
+      "missing": []
+    },
+    "QtScxml": {
+      "accepted": [
+        "qscxmlcompiler.h",
+        "qscxmlcppdatamodel.h",
+        "qscxmldatamodel.h",
+        "qscxmlerror.h",
+        "qscxmlevent.h",
+        "qscxmlexecutablecontent.h",
+        "qscxmlglobals.h",
+        "qscxmlinvokableservice.h",
+        "qscxmlnulldatamodel.h",
+        "qscxmlstatemachine.h",
+        "qscxmltabledata.h",
+        "qtscxmlversion.h"
+      ],
+      "declared": 12,
+      "failed": {},
+      "missing": []
+    },
+    "QtScxmlQml": {
+      "accepted": [
+        "qtscxmlqmlversion.h"
+      ],
+      "declared": 1,
+      "failed": {},
+      "missing": []
+    },
+    "QtSensors": {
+      "accepted": [
+        "qaccelerometer.h",
+        "qambientlightsensor.h",
+        "qambienttemperaturesensor.h",
+        "qcompass.h",
+        "qgyroscope.h",
+        "qhumiditysensor.h",
+        "qirproximitysensor.h",
+        "qlidsensor.h",
+        "qlightsensor.h",
+        "qmagnetometer.h",
+        "qorientationsensor.h",
+        "qpressuresensor.h",
+        "qproximitysensor.h",
+        "qrotationsensor.h",
+        "qsensor.h",
+        "qsensorbackend.h",
+        "qsensormanager.h",
+        "qsensorplugin.h",
+        "qsensorsglobal.h",
+        "qtapsensor.h",
+        "qtiltsensor.h",
+        "qtsensorsversion.h"
+      ],
+      "declared": 22,
+      "failed": {},
+      "missing": []
+    },
+    "QtSensorsQuick": {
+      "accepted": [
+        "qtsensorsquickversion.h"
+      ],
+      "declared": 1,
+      "failed": {},
+      "missing": []
+    },
+    "QtSerialBus": {
+      "accepted": [
+        "qcanbus.h",
+        "qcanbusdevice.h",
+        "qcanbusdeviceinfo.h",
+        "qcanbusfactory.h",
+        "qcanbusframe.h",
+        "qcancommondefinitions.h",
+        "qcandbcfileparser.h",
+        "qcanframeprocessor.h",
+        "qcanmessagedescription.h",
+        "qcansignaldescription.h",
+        "qcanuniqueiddescription.h",
+        "qmodbusclient.h",
+        "qmodbusdataunit.h",
+        "qmodbusdevice.h",
+        "qmodbusdeviceidentification.h",
+        "qmodbuspdu.h",
+        "qmodbusreply.h",
+        "qmodbusrtuserialclient.h",
+        "qmodbusrtuserialserver.h",
+        "qmodbusserver.h",
+        "qmodbustcpclient.h",
+        "qmodbustcpserver.h",
+        "qtserialbusglobal.h",
+        "qtserialbusversion.h"
+      ],
+      "declared": 24,
+      "failed": {},
+      "missing": []
+    },
+    "QtSerialPort": {
+      "accepted": [
+        "qserialport.h",
+        "qserialportglobal.h",
+        "qserialportinfo.h",
+        "qtserialportversion.h"
+      ],
+      "declared": 4,
+      "failed": {},
+      "missing": []
+    },
+    "QtShaderTools": {
+      "accepted": [
+        "qtshadertoolsglobal.h",
+        "qtshadertoolsversion.h"
+      ],
+      "declared": 2,
+      "failed": {},
+      "missing": []
+    },
+    "QtSpatialAudio": {
+      "accepted": [
+        "qambientsound.h",
+        "qaudioengine.h",
+        "qaudiolistener.h",
+        "qaudioroom.h",
+        "qspatialsound.h",
+        "qtspatialaudioglobal.h",
+        "qtspatialaudioversion.h"
+      ],
+      "declared": 7,
+      "failed": {},
+      "missing": []
+    },
+    "QtSql": {
+      "accepted": [
+        "qsqldatabase.h",
+        "qsqldriver.h",
+        "qsqldriverplugin.h",
+        "qsqlerror.h",
+        "qsqlfield.h",
+        "qsqlindex.h",
+        "qsqlquery.h",
+        "qsqlquerymodel.h",
+        "qsqlrecord.h",
+        "qsqlrelationaldelegate.h",
+        "qsqlrelationaltablemodel.h",
+        "qsqlresult.h",
+        "qsqltablemodel.h",
+        "qtsqlglobal.h",
+        "qtsqlversion.h"
+      ],
+      "declared": 15,
+      "failed": {},
+      "missing": []
+    },
+    "QtStateMachine": {
+      "accepted": [
+        "qabstractstate.h",
+        "qabstracttransition.h",
+        "qeventtransition.h",
+        "qfinalstate.h",
+        "qhistorystate.h",
+        "qkeyeventtransition.h",
+        "qmouseeventtransition.h",
+        "qsignaltransition.h",
+        "qstate.h",
+        "qstatemachine.h",
+        "qstatemachineglobal.h",
+        "qtstatemachineversion.h"
+      ],
+      "declared": 12,
+      "failed": {},
+      "missing": []
+    },
+    "QtStateMachineQml": {
+      "accepted": [
+        "qtstatemachineqmlversion.h"
+      ],
+      "declared": 1,
+      "failed": {},
+      "missing": []
+    },
+    "QtSvg": {
+      "accepted": [
+        "qsvggenerator.h",
+        "qsvgrenderer.h",
+        "qtsvgglobal.h",
+        "qtsvgversion.h"
+      ],
+      "declared": 4,
+      "failed": {},
+      "missing": []
+    },
+    "QtSvgWidgets": {
+      "accepted": [
+        "qgraphicssvgitem.h",
+        "qsvgwidget.h",
+        "qtsvgwidgetsglobal.h",
+        "qtsvgwidgetsversion.h"
+      ],
+      "declared": 4,
+      "failed": {},
+      "missing": []
+    },
+    "QtTaskTree": {
+      "accepted": [
+        "qbarriertask.h",
+        "qconditional.h",
+        "qnetworkreplywrappertask.h",
+        "qprocesstask.h",
+        "qtasktree.h",
+        "qtasktreerunner.h",
+        "qtcpsocketwrappertask.h",
+        "qthreadfunctiontask.h",
+        "qttasktreeglobal.h",
+        "qttasktreeversion.h"
+      ],
+      "declared": 10,
+      "failed": {},
+      "missing": []
+    },
+    "QtTest": {
+      "accepted": [
+        "qabstractitemmodeltester.h",
+        "qbenchmark.h",
+        "qbenchmarkmetric.h",
+        "qsignalspy.h",
+        "qtest.h",
+        "qtestassert.h",
+        "qtestcase.h",
+        "qtestdata.h",
+        "qtesteventloop.h",
+        "qtestsystem.h",
+        "qtesttostring.h",
+        "qttestglobal.h",
+        "qttestversion.h"
+      ],
+      "declared": 13,
+      "failed": {},
+      "missing": []
+    },
+    "QtTextToSpeech": {
+      "accepted": [
+        "qtexttospeech.h",
+        "qtexttospeechengine.h",
+        "qtexttospeechplugin.h",
+        "qttexttospeechversion.h",
+        "qvoice.h"
+      ],
+      "declared": 5,
+      "failed": {},
+      "missing": []
+    },
+    "QtUiTools": {
+      "accepted": [
+        "qtuitoolsglobal.h",
+        "qtuitoolsversion.h",
+        "quiloader.h"
+      ],
+      "declared": 3,
+      "failed": {},
+      "missing": []
+    },
+    "QtVirtualKeyboard": {
+      "accepted": [
+        "qtvirtualkeyboardversion.h",
+        "qvirtualkeyboardabstractinputmethod.h",
+        "qvirtualkeyboarddictionary.h",
+        "qvirtualkeyboarddictionarymanager.h",
+        "qvirtualkeyboardinputcontext.h",
+        "qvirtualkeyboardinputengine.h",
+        "qvirtualkeyboardobserver.h",
+        "qvirtualkeyboardselectionlistmodel.h",
+        "qvirtualkeyboardtrace.h"
+      ],
+      "declared": 9,
+      "failed": {},
+      "missing": []
+    },
+    "QtVirtualKeyboardQml": {
+      "accepted": [
+        "qtvirtualkeyboardqmlversion.h"
+      ],
+      "declared": 1,
+      "failed": {},
+      "missing": []
+    },
+    "QtVirtualKeyboardSettings": {
+      "accepted": [
+        "qtvirtualkeyboardsettingsversion.h"
+      ],
+      "declared": 1,
+      "failed": {},
+      "missing": []
+    },
+    "QtWebChannel": {
+      "accepted": [
+        "qtwebchannelversion.h",
+        "qwebchannel.h",
+        "qwebchannelabstracttransport.h",
+        "qwebchannelglobal.h"
+      ],
+      "declared": 4,
+      "failed": {},
+      "missing": []
+    },
+    "QtWebChannelQuick": {
+      "accepted": [
+        "qqmlwebchannel.h",
+        "qtwebchannelquickversion.h",
+        "qwebchannelquickglobal.h"
+      ],
+      "declared": 3,
+      "failed": {},
+      "missing": []
+    },
+    "QtWebEngineCore": {
+      "accepted": [
+        "qtwebenginecoreglobal.h",
+        "qtwebenginecoreversion.h",
+        "qwebenginecertificateerror.h",
+        "qwebengineclientcertificateselection.h",
+        "qwebengineclientcertificatestore.h",
+        "qwebengineclienthints.h",
+        "qwebenginecontextmenurequest.h",
+        "qwebenginecookiestore.h",
+        "qwebenginedesktopmediarequest.h",
+        "qwebenginedownloadrequest.h",
+        "qwebengineextensioninfo.h",
+        "qwebengineextensionmanager.h",
+        "qwebenginefilesystemaccessrequest.h",
+        "qwebenginefindtextresult.h",
+        "qwebengineframe.h",
+        "qwebenginefullscreenrequest.h",
+        "qwebengineglobalsettings.h",
+        "qwebenginehistory.h",
+        "qwebenginehttprequest.h",
+        "qwebengineloadinginfo.h",
+        "qwebenginenavigationrequest.h",
+        "qwebenginenewwindowrequest.h",
+        "qwebenginenotification.h",
+        "qwebenginepage.h",
+        "qwebenginepermission.h",
+        "qwebengineprofile.h",
+        "qwebengineprofilebuilder.h",
+        "qwebenginequotarequest.h",
+        "qwebengineregisterprotocolhandlerrequest.h",
+        "qwebenginescript.h",
+        "qwebenginescriptcollection.h",
+        "qwebenginesettings.h",
+        "qwebengineurlrequestinfo.h",
+        "qwebengineurlrequestinterceptor.h",
+        "qwebengineurlrequestjob.h",
+        "qwebengineurlscheme.h",
+        "qwebengineurlschemehandler.h",
+        "qwebenginewebauthuxrequest.h"
+      ],
+      "declared": 38,
+      "failed": {},
+      "missing": []
+    },
+    "QtWebEngineQuick": {
+      "accepted": [
+        "qquickwebenginedownloadrequest.h",
+        "qquickwebengineprofile.h",
+        "qtwebenginequickglobal.h",
+        "qtwebenginequickversion.h"
+      ],
+      "declared": 4,
+      "failed": {},
+      "missing": []
+    },
+    "QtWebEngineQuickDelegatesQml": {
+      "status": "private-or-no-public-umbrella"
+    },
+    "QtWebEngineWidgets": {
+      "accepted": [
+        "qtwebenginewidgetsglobal.h",
+        "qtwebenginewidgetsversion.h",
+        "qwebengineview.h"
+      ],
+      "declared": 3,
+      "failed": {},
+      "missing": []
+    },
+    "QtWebSockets": {
+      "accepted": [
+        "qmaskgenerator.h",
+        "qtwebsocketsversion.h",
+        "qwebsocket.h",
+        "qwebsocketcorsauthenticator.h",
+        "qwebsockethandshakeoptions.h",
+        "qwebsocketprotocol.h",
+        "qwebsocketserver.h"
+      ],
+      "declared": 7,
+      "failed": {},
+      "missing": []
+    },
+    "QtWebView": {
+      "accepted": [
+        "qtwebviewfunctions.h",
+        "qtwebviewversion.h",
+        "qwebview.h",
+        "qwebviewloadinginfo.h",
+        "qwebviewsettings.h"
+      ],
+      "declared": 5,
+      "failed": {},
+      "missing": []
+    },
+    "QtWebViewQuick": {
+      "accepted": [
+        "qtwebviewquickversion.h"
+      ],
+      "declared": 1,
+      "failed": {},
+      "missing": []
+    },
+    "QtWidgets": {
+      "accepted": [
+        "qabstractbutton.h",
+        "qabstractitemdelegate.h",
+        "qabstractitemview.h",
+        "qabstractscrollarea.h",
+        "qabstractslider.h",
+        "qabstractspinbox.h",
+        "qaccessiblewidget.h",
+        "qaction.h",
+        "qactiongroup.h",
+        "qapplication.h",
+        "qboxlayout.h",
+        "qbuttongroup.h",
+        "qcalendarwidget.h",
+        "qcheckbox.h",
+        "qcolordialog.h",
+        "qcolormap.h",
+        "qcolumnview.h",
+        "qcombobox.h",
+        "qcommandlinkbutton.h",
+        "qcommonstyle.h",
+        "qcompleter.h",
+        "qdatawidgetmapper.h",
+        "qdatetimeedit.h",
+        "qdial.h",
+        "qdialog.h",
+        "qdialogbuttonbox.h",
+        "qdockwidget.h",
+        "qdrawutil.h",
+        "qerrormessage.h",
+        "qfiledialog.h",
+        "qfileiconprovider.h",
+        "qfilesystemmodel.h",
+        "qfocusframe.h",
+        "qfontcombobox.h",
+        "qfontdialog.h",
+        "qformlayout.h",
+        "qframe.h",
+        "qgesture.h",
+        "qgesturerecognizer.h",
+        "qgraphicsanchorlayout.h",
+        "qgraphicseffect.h",
+        "qgraphicsgridlayout.h",
+        "qgraphicsitem.h",
+        "qgraphicsitemanimation.h",
+        "qgraphicslayout.h",
+        "qgraphicslayoutitem.h",
+        "qgraphicslinearlayout.h",
+        "qgraphicsproxywidget.h",
+        "qgraphicsscene.h",
+        "qgraphicssceneevent.h",
+        "qgraphicstransform.h",
+        "qgraphicsview.h",
+        "qgraphicswidget.h",
+        "qgridlayout.h",
+        "qgroupbox.h",
+        "qheaderview.h",
+        "qinputdialog.h",
+        "qitemdelegate.h",
+        "qitemeditorfactory.h",
+        "qkeysequenceedit.h",
+        "qlabel.h",
+        "qlayout.h",
+        "qlayoutitem.h",
+        "qlcdnumber.h",
+        "qlineedit.h",
+        "qlistview.h",
+        "qlistwidget.h",
+        "qmainwindow.h",
+        "qmdiarea.h",
+        "qmdisubwindow.h",
+        "qmenu.h",
+        "qmenubar.h",
+        "qmessagebox.h",
+        "qplaintextedit.h",
+        "qprogressbar.h",
+        "qprogressdialog.h",
+        "qproxystyle.h",
+        "qpushbutton.h",
+        "qradiobutton.h",
+        "qrhiwidget.h",
+        "qrubberband.h",
+        "qscrollarea.h",
+        "qscrollbar.h",
+        "qscroller.h",
+        "qscrollerproperties.h",
+        "qshortcut.h",
+        "qsizegrip.h",
+        "qsizepolicy.h",
+        "qslider.h",
+        "qspinbox.h",
+        "qsplashscreen.h",
+        "qsplitter.h",
+        "qstackedlayout.h",
+        "qstackedwidget.h",
+        "qstatusbar.h",
+        "qstyle.h",
+        "qstyleditemdelegate.h",
+        "qstylefactory.h",
+        "qstyleoption.h",
+        "qstylepainter.h",
+        "qstyleplugin.h",
+        "qsystemtrayicon.h",
+        "qtabbar.h",
+        "qtableview.h",
+        "qtablewidget.h",
+        "qtabwidget.h",
+        "qtextbrowser.h",
+        "qtextedit.h",
+        "qtoolbar.h",
+        "qtoolbox.h",
+        "qtoolbutton.h",
+        "qtooltip.h",
+        "qtreeview.h",
+        "qtreewidget.h",
+        "qtreewidgetitemiterator.h",
+        "qtwidgetsglobal.h",
+        "qtwidgetsversion.h",
+        "qundoview.h",
+        "qwhatsthis.h",
+        "qwidget.h",
+        "qwidgetaction.h",
+        "qwizard.h"
+      ],
+      "declared": 122,
+      "failed": {},
+      "missing": []
+    },
+    "QtXml": {
+      "accepted": [
+        "qdom.h",
+        "qtxmlglobal.h",
+        "qtxmlversion.h"
+      ],
+      "declared": 3,
+      "failed": {},
+      "missing": []
+    }
+  },
+  "modules": [
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "7bf52d8805fdaa3b595e75f8fb40c64792c5d285d12fd8c15c61b0b7a806fb31",
+      "expected": 777,
+      "module": "Qt3DAnimation",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qt3danimation-index.html",
+      "repeated": 0,
+      "sha256": "dd274532b159f500522e97a0368564f2aba7d69f930d72c4e77c11494b77d7ec",
+      "skipped": {
+        "private": 204
+      },
+      "unique": 573
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "6987cd3b7d002e14dac6a73797f749a347cdf67af7c769b18e8fbf36bfe7992b",
+      "expected": 737,
+      "module": "Qt3DCore",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qt3dcore-index.html",
+      "repeated": 0,
+      "sha256": "8ea52f34beac7a3c9e523a4036c3fe89743499fd37730eed8c5b22a9e6577708",
+      "skipped": {
+        "private": 170
+      },
+      "unique": 567
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "6b3d8af4e3bf7071f9d233c064c42163dedd234fac1ed34dfe3862d8cf0c7e67",
+      "expected": 1498,
+      "module": "Qt3DExtras",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qt3dextras-index.html",
+      "repeated": 0,
+      "sha256": "29b569dbabef598df393bfa4a81480ec85ea99f3bd3d394ad6d77e453f7f9d47",
+      "skipped": {
+        "private": 421
+      },
+      "unique": 1077
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "68acce43fb4b4fbd0b87ffdfd1ca0b1ec6178e8556c1290f4426e70af67bbe73",
+      "expected": 640,
+      "module": "Qt3DInput",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qt3dinput-index.html",
+      "repeated": 0,
+      "sha256": "0135415486d79b067ccc08f30e1516a663029d1544d6c34fc56126f989a670a4",
+      "skipped": {
+        "private": 177
+      },
+      "unique": 463
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "c0a4ee1a9803bb36f848841d5783db67def7f409d5adf4a5c4ec0eaefd1b1a29",
+      "expected": 45,
+      "module": "Qt3DLogic",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qt3dlogic-index.html",
+      "repeated": 0,
+      "sha256": "8482bda03c68b0df8719b72794a7a0d1c94dac457ca916ceccd9eb0312befcd8",
+      "skipped": {
+        "private": 21
+      },
+      "unique": 24
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "a650575bf9d23a54f186581609f97b3943dd8c6324ee2e1441f5d07b85221b72",
+      "expected": 32,
+      "module": "Qt3DQuick",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qt3dquick-index.html",
+      "repeated": 0,
+      "sha256": "129bbb6b52c7ae71ad1741f78fcf6f6d4bd4d4b5434918795133ee3fbb621272",
+      "skipped": {
+        "private": 8
+      },
+      "unique": 24
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "7398313ec980c889cad64d42e3830557ae973296c212bc23e3f01678f032e238",
+      "expected": 2,
+      "module": "Qt3DQuickAnimation",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qt3dquickanimation-index.html",
+      "repeated": 0,
+      "sha256": "4dff63dad2213ea04de378c4f909756aa9b4a48c048b0f332f82c133c89af1c6",
+      "skipped": {},
+      "unique": 2
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "cbcc36c96941bd5d2d2f02ee467973dff950aebc9a44e87c0599da8c9d636193",
+      "expected": 43,
+      "module": "Qt3DQuickExtras",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qt3dquickextras-index.html",
+      "repeated": 0,
+      "sha256": "9bec051e84b098b719348d11c456bd85feb0f6ff3517cb4b900edabd4fe13bf7",
+      "skipped": {
+        "private": 12
+      },
+      "unique": 31
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "cc17cca8a48ff185dfd1432d842d4bafaf1908afa309311cd95ad5269e301cef",
+      "expected": 2,
+      "module": "Qt3DQuickInput",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qt3dquickinput-index.html",
+      "repeated": 0,
+      "sha256": "e141dce3c3034f37016e0bd15a8b0e3c4855175433edaa281ed4feac7973f650",
+      "skipped": {},
+      "unique": 2
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "b01b77209301b1dcb1d45ee512763fe765bb8ec5e03055e8fc17b3dfb56ff58a",
+      "expected": 2,
+      "module": "Qt3DQuickLogic",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qt3dquicklogic-index.html",
+      "repeated": 0,
+      "sha256": "71a456a2a81d8d50f839763eaf7d55e96d300733cd07fd19669a8c92dc39e7d8",
+      "skipped": {},
+      "unique": 2
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "07b7581d6361ad4ff85ecbb532da364366d0f74e4ec537466461a3e0e089558d",
+      "expected": 2,
+      "module": "Qt3DQuickRender",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qt3dquickrender-index.html",
+      "repeated": 0,
+      "sha256": "b1d3be66bbacb296f714f787085f1278a5b7df111b0946142fa416b51c85d1b4",
+      "skipped": {},
+      "unique": 2
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "bda1085433133ccd3ea5c29222ecd1586aab99c484d54b39048062a0c50ee073",
+      "expected": 40,
+      "module": "Qt3DQuickScene2D",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qt3dquickscene2d-index.html",
+      "repeated": 0,
+      "sha256": "75118f6eb897dd9401bd16b2dbf711b73b11c395f88b069263471fe7699b0f7c",
+      "skipped": {
+        "private": 6
+      },
+      "unique": 34
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "e78ac937441311801f5c516b669f1aaf84424f778b9eb42fba1fd67767b00cb0",
+      "expected": 2,
+      "module": "Qt3DQuickScene3D",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qt3dquickscene3d-index.html",
+      "repeated": 0,
+      "sha256": "70e8cd911592c997700d3ffe7c0a6f33575ffcd9a3966270746ae92218c356df",
+      "skipped": {},
+      "unique": 2
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "80bfcbf36be2e63c7587633104c5e44bcefaff6bc18c15df1403bc05e4a62f21",
+      "expected": 3582,
+      "module": "Qt3DRender",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qt3drender-index.html",
+      "repeated": 0,
+      "sha256": "ede90fe52cad3f0e66270e26941f1984ef2dec459687de3ddfe750c54aae97d0",
+      "skipped": {
+        "private": 851
+      },
+      "unique": 2731
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "1e2fafa1ec48e1478288ad2c6ae7930c8d9f9562628aec28edfab8414e2d3025",
+      "expected": 1495,
+      "module": "QtBluetooth",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qtbluetooth-index.html",
+      "repeated": 0,
+      "sha256": "d9bcbb12fae99e58fed474a72bc793eb80c1adeb0c46a281c33f34430edc9e7d",
+      "skipped": {
+        "private": 101
+      },
+      "unique": 1394
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "8c35ad5d994ba7240eb8f394dd9ada342e0243e175f2478cbb61e6af7713c88d",
+      "expected": 2,
+      "module": "QtCanvas2D",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qtcanvas2d-index.html",
+      "repeated": 0,
+      "sha256": "c62a58149f66a9cb2e071706794719bf41dfb33643ca6f37c13083a087701b8d",
+      "skipped": {},
+      "unique": 2
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "510e16850f80813fff21c5b80715ea3593f8400fc455a5c78d1b424a4bbe5701",
+      "expected": 865,
+      "module": "QtCanvasPainter",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qtcanvaspainter-index.html",
+      "repeated": 0,
+      "sha256": "cbb1116945bfdad40500a7d465ccff9c5b991db934a03859a6f0f12939cb47dc",
+      "skipped": {
+        "private": 79
+      },
+      "unique": 786
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "4656540db1431ee88449400827fe429a3caaaeaebd5438fb0a17cd12b8fc09fd",
+      "expected": 2226,
+      "module": "QtCharts",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qtcharts-index.html",
+      "repeated": 0,
+      "sha256": "7654312887a44e4e3f6575f6142359a465024fd010b8c75e5889801cfdbac7c0",
+      "skipped": {
+        "private": 452
+      },
+      "unique": 1774
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "ea674f64310975933f4edad363fcc0a1c6ef88d7124fbed130a91a293437eb67",
+      "expected": 2,
+      "module": "QtChartsQml",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qtchartsqml-index.html",
+      "repeated": 0,
+      "sha256": "7d64b6fb95be21cb9f6bbaff9866aa34009e978dcfa43324da3a7ec6fc015373",
+      "skipped": {},
+      "unique": 2
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "351182f7441676f5e8200ec44015955ded3e1cb34fc21308a4f480b91302fb9e",
+      "expected": 498,
+      "module": "QtConcurrent",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qtconcurrent-index.html",
+      "repeated": 0,
+      "sha256": "db07bad01686ccdde6d3681ca5e075568ed90b3f533321e6812c78f89631828a",
+      "skipped": {
+        "private": 104
+      },
+      "unique": 394
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "bc8bc9929aa05851580fb6132bd823ce069af21c8a2914c536ee046945155c22",
+      "expected": 23815,
+      "module": "QtCore",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qtcore-index.html",
+      "repeated": 0,
+      "sha256": "caa7142b2334d370df92092f4ee056d622ae343b4fcb81283395a66c76e3b071",
+      "skipped": {
+        "private": 3252
+      },
+      "unique": 20563
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "bf17a27a5b493f0b90715405a09c7a39f7e478e69821e06cf8bc1bd89d8f9afa",
+      "expected": 760,
+      "module": "QtCore5Compat",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qtcore5compat-index.html",
+      "repeated": 0,
+      "sha256": "db28b28909d65fc6ac4310182bae8eeb9c9c8f643453ea3f3674728e0beb59c0",
+      "skipped": {
+        "anonymous": 1,
+        "private": 47
+      },
+      "unique": 712
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "d3c859fa60e89f482535c146ed666f03b2f633f064a7b0947fbe5cfc6e3ee104",
+      "expected": 891,
+      "module": "QtDBus",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qtdbus-index.html",
+      "repeated": 0,
+      "sha256": "155955e6b6d69af11550768cdc0603794cb7d38ff5da91522fa4865c925585f7",
+      "skipped": {
+        "private": 97
+      },
+      "unique": 794
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "fddc06a3f8f17759f060413cde3f4fe5c2d5b9339159963709d2001546caaac5",
+      "expected": 1801,
+      "module": "QtDataVisualization",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qtdatavisualization-index.html",
+      "repeated": 0,
+      "sha256": "ac7e23ce8944842df9005d4ca2658ec28ecd8c7172d8234181e890103c08b659",
+      "skipped": {
+        "private": 275
+      },
+      "unique": 1526
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "d30db260d68f275fad4d96a2fb3b9354023eacc125a7ce0f5e108563b4a8b8ae",
+      "expected": 2,
+      "module": "QtDataVisualizationQml",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qtdatavisualizationqml-index.html",
+      "repeated": 0,
+      "sha256": "98537439449f53173c5cd57d5bc8d6e9358a0bb5bce3f5f4ed6c4bf5ab6de0bb",
+      "skipped": {},
+      "unique": 2
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "ffdf027af9cf1217256deb664bc840943cfc7003762d303bb365da2da6bd2ae2",
+      "expected": 1080,
+      "module": "QtDesigner",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qtdesigner-index.html",
+      "repeated": 0,
+      "sha256": "8b8665b305124b42d6eeea479e5757b4c10cc808174277539f53e699e14b6db7",
+      "skipped": {
+        "private": 107
+      },
+      "unique": 973
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "4e13d07a8df89cdcfb056c7bf28d1b3b1ff10682215e1b78173ff99242912c36",
+      "expected": 2,
+      "module": "QtDesignerComponents",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qtdesignercomponents-index.html",
+      "repeated": 0,
+      "sha256": "4b23c103dd2f0a872ce9e680f53925acc7a4a9ac72420bebe42ee2827867a796",
+      "skipped": {},
+      "unique": 2
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "8ffa0cff9ecd9b478ee6ea8726c63a63585bae402a51ef0434f8e21d660c209e",
+      "expected": 2928,
+      "module": "QtGraphs",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qtgraphs-index.html",
+      "repeated": 0,
+      "sha256": "a1b23c77b2b30749c527426fcfea6018442aa4650329469bfacf3767005a8584",
+      "skipped": {
+        "private": 495
+      },
+      "unique": 2433
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "759e1bbbcf5058dce4274f10e8226c281c6b1c075ed55a05d1963e3e264692cf",
+      "expected": 2,
+      "module": "QtGraphs2DImpl",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qtgraphs2dimpl-index.html",
+      "repeated": 0,
+      "sha256": "909cd65abc0108f8c5b09391012678a1f6edd6b3040808689d50b60579fef3b0",
+      "skipped": {},
+      "unique": 2
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "9be1e11a02dd9d6c8fb606f1b771f64df8f896cb90b4e891aea978d12ad9743b",
+      "expected": 334,
+      "module": "QtGraphsWidgets",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qtgraphswidgets-index.html",
+      "repeated": 0,
+      "sha256": "3522589d060130c8cdf64a213ebb9c01bb209395144acdcfb2d06dcd546dbf36",
+      "skipped": {
+        "private": 48
+      },
+      "unique": 286
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "2d0d809298450fb644978e163f2cbc89a946d65a2b64514aeeaf0baee4818612",
+      "expected": 679,
+      "module": "QtGrpc",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qtgrpc-index.html",
+      "repeated": 0,
+      "sha256": "0daf19cb5fa0cbb09d4006731cada480428cf6e0b6740c6c46fddd789885b409",
+      "skipped": {
+        "private": 131
+      },
+      "unique": 548
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "cf69985b01e4875786c16c227b6788e7813a1d9673b2eedb759f51612c1473de",
+      "expected": 107,
+      "module": "QtGrpcQuick",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qtgrpcquick-index.html",
+      "repeated": 0,
+      "sha256": "1f3119ede96e68f5a962e4e1a32e5cca4e587651eaa06b0159cbab4d3d531e9d",
+      "skipped": {
+        "private": 40
+      },
+      "unique": 67
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "1f04f594eb68b5d10df6b9f9d72adf3c5709643594c7ef12b750c50bb4ff7f21",
+      "expected": 10517,
+      "module": "QtGui",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qtgui-index.html",
+      "repeated": 0,
+      "sha256": "96f982a27f157c4493dd0d8ecd0eb8a1c95f5d4a4bf640f1e4040bd8d6323c2d",
+      "skipped": {
+        "private": 818
+      },
+      "unique": 9699
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "5ece553b3d73374cc53f18567fc2fcbc0f7a2325d35da6193965ed6956d40cb5",
+      "expected": 416,
+      "module": "QtHelp",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qthelp-index.html",
+      "repeated": 0,
+      "sha256": "63f5be066816a023ac3910172d261542d4897d0986ccdf4516bbb0b4def8b904",
+      "skipped": {
+        "private": 115
+      },
+      "unique": 301
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "b4819b66354d2fe7d18efaf5b09cd5861fd6607f30a73f599e33dd9f57b6cccf",
+      "expected": 435,
+      "module": "QtHttpServer",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qthttpserver-index.html",
+      "repeated": 0,
+      "sha256": "4052841dd5db5263b4b920fa34e70910e0511aec63bc5be823d471605f5bde6c",
+      "skipped": {
+        "private": 117
+      },
+      "unique": 318
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "8f7f8f66d99ef7542de378b9bc6fd7ca82a40b0b3eb1da3d88c9676f301d4c8f",
+      "expected": 2,
+      "module": "QtHunspellInputMethod",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qthunspellinputmethod-index.html",
+      "repeated": 0,
+      "sha256": "ebd604eff7e7f591c543de8d0c0218a0b850d53d434fcae8e120ef624ac8e6be",
+      "skipped": {},
+      "unique": 2
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "d70727d00a5f78377c88f8ceb98997b8376a7d1faaab31d8e9d2dacbbc407a1c",
+      "expected": 2,
+      "module": "QtLabsAnimation",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qtlabsanimation-index.html",
+      "repeated": 0,
+      "sha256": "923c5adf3579c86cf4659fc60114dd8e11e892643d8628d3fac32f7b4c48edfc",
+      "skipped": {},
+      "unique": 2
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "f919a433efed4407e348ce5c9b240dfafaa903dd0564d90b7f38633b60538b49",
+      "expected": 2,
+      "module": "QtLabsFolderListModel",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qtlabsfolderlistmodel-index.html",
+      "repeated": 0,
+      "sha256": "99805114f3b2a15ef51899d11d2a2acf07d258f86eabe21c8165cb03c9fc8442",
+      "skipped": {},
+      "unique": 2
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "212b3625ff106ad46695404bc77325f1ac14761efe6e4016523b6dc215e679fc",
+      "expected": 2,
+      "module": "QtLabsPlatform",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qtlabsplatform-index.html",
+      "repeated": 0,
+      "sha256": "029406c41f3c44d1ebd82cf9371327172d3470d89cc383d8eb8913757a24b9be",
+      "skipped": {},
+      "unique": 2
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "6f4c80c5ee3b9e03de4df54040d955003e232bae0d45528b4a1bd0119f7da667",
+      "expected": 2,
+      "module": "QtLabsQmlModels",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qtlabsqmlmodels-index.html",
+      "repeated": 0,
+      "sha256": "9d5fab018aa673b397f01729ce915b6f25866da4f8a7b444c12a61454098c0cb",
+      "skipped": {},
+      "unique": 2
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "2db22887c431d511721a085dab73d6035b60f3ba486a7bb5391c1936ce4dd6c0",
+      "expected": 2,
+      "module": "QtLabsSettings",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qtlabssettings-index.html",
+      "repeated": 0,
+      "sha256": "d3a2bd7ff4e69ca848233fcb76b33a3d1e8801555415465cc36ed1c296005af8",
+      "skipped": {},
+      "unique": 2
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "05d7ee9fa7fa4f8e4cb5d5bd6fd28f3f8a89cbf850fd2c26624aa2748d8b21bd",
+      "expected": 2,
+      "module": "QtLabsSharedImage",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qtlabssharedimage-index.html",
+      "repeated": 0,
+      "sha256": "434845d9048dd9ef28f3c5d5224451a0d88d29d089dec443a241c8d180fb6fc9",
+      "skipped": {},
+      "unique": 2
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "93a63bbdcd4823e9c5f979536fba16ecf8f3bdea762309bed227b67c72dbbd90",
+      "expected": 51,
+      "module": "QtLabsStyleKit",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qtlabsstylekit-index.html",
+      "repeated": 0,
+      "sha256": "fb76ae98b18f8cf67f70f67abd53ade3d2bbe79a9023cf202303fa632d6f9b49",
+      "skipped": {
+        "private": 12
+      },
+      "unique": 39
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "14721dd44842aa6e6b7c2ae3bfb274c6e2116b5ae27009cc923f0b5b76e523e0",
+      "expected": 2,
+      "module": "QtLabsStyleKitImpl",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qtlabsstylekitimpl-index.html",
+      "repeated": 0,
+      "sha256": "feca2bc79441b6cb49b410d6f1aff4760719e0ec155489ab535f51f3c7de99d2",
+      "skipped": {},
+      "unique": 2
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "b3d94a4ac0013b485ac2c80352073e494fb253e105c2d35e88bfcde173a90af7",
+      "expected": 2,
+      "module": "QtLabsSynchronizer",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qtlabssynchronizer-index.html",
+      "repeated": 0,
+      "sha256": "3381d4555bb5d73b5b42f5ebfb2241c41adb0dc207ed65959279beab9fbbc5e9",
+      "skipped": {},
+      "unique": 2
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "86f5cd66829a8f51103d52a6374ac48f248a2f1e214b6c9c74b61fd0c6a66b64",
+      "expected": 2,
+      "module": "QtLabsWavefrontMesh",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qtlabswavefrontmesh-index.html",
+      "repeated": 0,
+      "sha256": "a85414e423fdd74e9bc63426026da8f05d072e87cb7717cc38c436c529d2dfe8",
+      "skipped": {},
+      "unique": 2
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "80bb7a6cc9a45b1320e509b84ce7a07ad8f0c3467afa5605a4ad32217b4b58e1",
+      "expected": 1565,
+      "module": "QtLocation",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qtlocation-index.html",
+      "repeated": 0,
+      "sha256": "73c1f438f5207e07c9f38b9d1add9985d60cfa8aa9f7c094750d6bed555a33d1",
+      "skipped": {
+        "private": 247
+      },
+      "unique": 1318
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "c43b51e95e0ffe5fe45c7194a80e9b122a0b58fcea9362b1d34bbd3d9f1d61f2",
+      "expected": 2,
+      "module": "QtLottie",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qtlottie-index.html",
+      "repeated": 0,
+      "sha256": "2412f9fa8c6da3487f72ec19b92f034a2dbeb108df11e6d9e80093d5e5ae1bca",
+      "skipped": {},
+      "unique": 2
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "2b0fb22401c66a24814179813243e96636bac0a080814c3c634c080a2d327eb8",
+      "expected": 2,
+      "module": "QtLottieVectorImageGenerator",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qtlottievectorimagegenerator-index.html",
+      "repeated": 0,
+      "sha256": "fa27af83d8d75746da8bc5fd73432648547504c5fbcd31102f489186648ba720",
+      "skipped": {},
+      "unique": 2
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "94c59776cb1a5fc908a83d4dcbd5458cf4f6ac26716d28a6e2edc1899b7d4c77",
+      "expected": 2,
+      "module": "QtLottieVectorImageHelpers",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qtlottievectorimagehelpers-index.html",
+      "repeated": 0,
+      "sha256": "651762f4e2d04cd96ddf2968ff69f19ad88306c963a9880f6e30661400d6fe3c",
+      "skipped": {},
+      "unique": 2
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "9a3e58efe2402fb4526d56cffea22bf66558ca6572c3ee1d81b6d6c75f2f7703",
+      "expected": 1960,
+      "module": "QtMultimedia",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qtmultimedia-index.html",
+      "repeated": 0,
+      "sha256": "de14a4d1852ba7e2ca8182b51c33c3da1feb80377129b9132adbd6b2d8125423",
+      "skipped": {
+        "private": 308
+      },
+      "unique": 1652
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "4371adec6d8701b3a71cb73ae77148670681de62ec605a47e883422138ffd5b7",
+      "expected": 2,
+      "module": "QtMultimediaQuick",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qtmultimediaquick-index.html",
+      "repeated": 0,
+      "sha256": "ac54a97e59494e267d115674b2f15478c59042063ae84fd4a5cb450b00409dc1",
+      "skipped": {},
+      "unique": 2
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "5e0a7010e208450a98192a730b872ae453cc0ce990a30d9cbaef88e9619ddc5e",
+      "expected": 65,
+      "module": "QtMultimediaWidgets",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qtmultimediawidgets-index.html",
+      "repeated": 0,
+      "sha256": "daf462de348453e3d63670257059ce0b0faff6ba2c725ba030663467488e1141",
+      "skipped": {
+        "private": 16
+      },
+      "unique": 49
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "57077c68d6990306819c7898ac5f3f7368c2cb890c0936df7ebe0d3b532aa81b",
+      "expected": 3405,
+      "module": "QtNetwork",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qtnetwork-index.html",
+      "repeated": 0,
+      "sha256": "3263caeed403296722ac91b9ab292ec213103d4920c47484217eebe447dde3f2",
+      "skipped": {
+        "private": 360
+      },
+      "unique": 3045
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "3f0f813341c9db216e0457dacc84d01b6108e9794a679c38198696376ad5d582",
+      "expected": 466,
+      "module": "QtNetworkAuth",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qtnetworkauth-index.html",
+      "repeated": 0,
+      "sha256": "8d2d765e7d95ba50eb2a465fa6849c0522822aa85585abae255b08b6bc3b3b8d",
+      "skipped": {
+        "private": 86
+      },
+      "unique": 380
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "b20b55211e5a78225dff0ac8ae84a9056d71164d918f60be551246c0e9f5ce9d",
+      "expected": 286,
+      "module": "QtNfc",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qtnfc-index.html",
+      "repeated": 0,
+      "sha256": "1c54adced9dff74d19340918fee6a92b9e9cfeaadf5482aced612f226225588e",
+      "skipped": {
+        "private": 25
+      },
+      "unique": 261
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "738e436c3bf548653f34f2d96765e4ebdefa0847c835d3c7c2f59668422a78a0",
+      "expected": 2677,
+      "module": "QtOpenGL",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qtopengl-index.html",
+      "repeated": 0,
+      "sha256": "57eef917abf3c0c47cba29b9fc5190de745698d0ef47be2e7e0afb77102f955d",
+      "skipped": {
+        "private": 133
+      },
+      "unique": 2544
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "13853e927d59060208b753bee3dc7c14e7823f2abfe3452af7f14923c1f38043",
+      "expected": 60,
+      "module": "QtOpenGLWidgets",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qtopenglwidgets-index.html",
+      "repeated": 0,
+      "sha256": "367a8b623dfc177af143f8c4b48ed2515ef593fb3985cd1a1784b168db124ae6",
+      "skipped": {
+        "private": 10
+      },
+      "unique": 50
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.140.0",
+      "evidence": "69f3a87eec2035d5c8cf9003e37755952af52769163ba03dd602d54fa6e1cbdf",
+      "expected": 400,
+      "module": "QtPdf",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qtpdf-index.html",
+      "repeated": 0,
+      "sha256": "e33e8b2152e28d61f2587764b30fd7ed75ec760d2147e84a3e48fd96c65e97ae",
+      "skipped": {
+        "private": 72
+      },
+      "unique": 328
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.140.0",
+      "evidence": "81fbe5e2d7a0d4ead4cdcf219cd4d0e5d0b516a23fe236f20e33c70402438ecf",
+      "expected": 2,
+      "module": "QtPdfQuick",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qtpdfquick-index.html",
+      "repeated": 0,
+      "sha256": "5a5b1e7b7a0d61add0f9b6480edc270338ac30b6ee7afac72df83a8d5b593066",
+      "skipped": {},
+      "unique": 2
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.140.0",
+      "evidence": "3bb5407336e6084bf1900495cc3b0f87fb8428b2c57295be8842b20585f6e375",
+      "expected": 92,
+      "module": "QtPdfWidgets",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qtpdfwidgets-index.html",
+      "repeated": 0,
+      "sha256": "767a257a6329c8e7743f1855d2e07167fe110fb49da15daf06d1b9a836e1c187",
+      "skipped": {
+        "private": 18
+      },
+      "unique": 74
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "5fca4bd6602147779c8d2456074e2f9fe0fb77caed62ab96ce5e8bb9c69f827d",
+      "expected": 833,
+      "module": "QtPositioning",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qtpositioning-index.html",
+      "repeated": 0,
+      "sha256": "f2803e3f698354090b93ba0443d35124caaefd20017806a2325a07ba28a51d81",
+      "skipped": {
+        "private": 121
+      },
+      "unique": 712
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "9cb192faa1497eb72f6ab07430b12b753f0f72c33fb36d8e8b7dad7796157625",
+      "expected": 2,
+      "module": "QtPositioningQuick",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qtpositioningquick-index.html",
+      "repeated": 0,
+      "sha256": "6272182d01814af7b15188ac8d1d410088ac8d3d11bed55c88a904610544c81b",
+      "skipped": {},
+      "unique": 2
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "656dc73c6d851cfd55fece06582eed10871fde51f6b1414d08af52a95974f55d",
+      "expected": 383,
+      "module": "QtPrintSupport",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qtprintsupport-index.html",
+      "repeated": 0,
+      "sha256": "02b1a294644a3c8defdf9a48f7d6506c95828d29270f3066d4624ed2390b017e",
+      "skipped": {
+        "private": 51
+      },
+      "unique": 332
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "5cb9e44b0f96bbc24a865a3d5515f98409f25e83ff8e36d1a581d74e3653789d",
+      "expected": 435,
+      "module": "QtProtobuf",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qtprotobuf-index.html",
+      "repeated": 0,
+      "sha256": "a96b52a407bb81a07bda442d14cd60e04ffc88b188fa55afaf775811b1efb336",
+      "skipped": {
+        "private": 91
+      },
+      "unique": 344
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "b7cba69d6ba6e063375e4ff920793b61bdd8ba54842d0fe1bcdc26ae41eecdd7",
+      "expected": 4,
+      "module": "QtProtobufQtCoreTypes",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qtprotobufqtcoretypes-index.html",
+      "repeated": 0,
+      "sha256": "2b3c8460c2d27f66f78c587bc05e7bf3a263a0747967fa16d220a8239db631eb",
+      "skipped": {},
+      "unique": 4
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "cf89d2c43c6e9ba4188be7f9daf014b07bbce4ed016a83cf2b30f74565094fd6",
+      "expected": 4,
+      "module": "QtProtobufQtGuiTypes",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qtprotobufqtguitypes-index.html",
+      "repeated": 0,
+      "sha256": "aae962ff310b58d67070c1b19446f965319308c197969bd91201b576451c3441",
+      "skipped": {},
+      "unique": 4
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "d085d3c1fca76c6e6dbc2b2b227776ee7b8165becbe8cb1664055b2288f58915",
+      "expected": 2,
+      "module": "QtProtobufQuick",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qtprotobufquick-index.html",
+      "repeated": 0,
+      "sha256": "b2832011b4d75228e6b2066657f2bd246e8fb92e21bf6563b00dc894c16c35e3",
+      "skipped": {},
+      "unique": 2
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "a5ab81dd3fe703e6f024d844bea05fa3c9078c5f3e5fbe0620211f806f18537d",
+      "expected": 44,
+      "module": "QtProtobufWellKnownTypes",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qtprotobufwellknowntypes-index.html",
+      "repeated": 0,
+      "sha256": "4b4b673b23ca693d00b3417e44b9489d8f21d56fe77e54c7bd24c00f13922a8c",
+      "skipped": {
+        "private": 12
+      },
+      "unique": 32
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "3dfef4469a5e95080b7b33c64c0c77242587c1d2017b800eb538394f8ddb7a30",
+      "expected": 1795,
+      "module": "QtQml",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qtqml-index.html",
+      "repeated": 0,
+      "sha256": "731a53baf0973c91e5a0c57824e8a1a4a15c10a14185de7af5d9cdb420d99a1c",
+      "skipped": {
+        "private": 241
+      },
+      "unique": 1554
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "8af67690bb1123703edde821e0d55a4ecf6384a69522807d2f38d9359b8c1368",
+      "expected": 370,
+      "module": "QtQmlCompiler",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qtqmlcompiler-index.html",
+      "repeated": 0,
+      "sha256": "87898fb3602af8c830a4b547ad9f296f16f3b6c8bbdc9b31638f3d21e861a50f",
+      "skipped": {
+        "private": 51
+      },
+      "unique": 319
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "28fc634b43e93e0dfc6ec5cecac8816b8888392d165316f5ddb0512c966da68a",
+      "expected": 2,
+      "module": "QtQmlCore",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qtqmlcore-index.html",
+      "repeated": 0,
+      "sha256": "f429aee312868e33f030b84c726c79eb8758371536683066b5f97f19a7f32fc5",
+      "skipped": {},
+      "unique": 2
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "c3460152965e199fbf3b4b1155637576e6c07bbbfc5501eaa39d069557681960",
+      "expected": 75,
+      "module": "QtQmlDesignSupport",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qtqmldesignsupport-index.html",
+      "repeated": 0,
+      "sha256": "56b8378d65f90c2def2064f5d250c958db3ec2dfe0c307b9cac920a7dc00f50a",
+      "skipped": {
+        "private": 25
+      },
+      "unique": 50
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "3a3a64573ba26c226eba1f57efc37e04da3088e388dae808a9169c74c647acef",
+      "expected": 2,
+      "module": "QtQmlLocalStorage",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qtqmllocalstorage-index.html",
+      "repeated": 0,
+      "sha256": "a3bff32cc1c5ff154560ae78ea820e5aada64a4021391a22996da47ac98dc3ae",
+      "skipped": {},
+      "unique": 2
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "98a2716930234aaf67cb0f379a4ccb0ad38dbd50ef64b1c6b0e7323a686d42c4",
+      "expected": 2,
+      "module": "QtQmlMeta",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qtqmlmeta-index.html",
+      "repeated": 0,
+      "sha256": "c172aaf965f5d2a06b5233eb21aae85b844373148de84d9cb266aba524a2aaaa",
+      "skipped": {},
+      "unique": 2
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "55fd5a58ca87a08ce3d9be055402c1ae2ede3b9de8b26a114badd1d182b4592a",
+      "expected": 2,
+      "module": "QtQmlModels",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qtqmlmodels-index.html",
+      "repeated": 0,
+      "sha256": "30462f275f94a668ff5ad543dc2efab6a833e9af55b59e41f305e77b953e82a5",
+      "skipped": {},
+      "unique": 2
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "ea41ad75ead84c12fb45f83065b203c123f2bec17a154895389385ffce279ab3",
+      "expected": 2,
+      "module": "QtQmlNetwork",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qtqmlnetwork-index.html",
+      "repeated": 0,
+      "sha256": "e2d3617300671d4623c34912359905d6834c4970ea56a81fee6fbd3a0e06876d",
+      "skipped": {},
+      "unique": 2
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "15b01fffb701a15845fcdf0ee10370b8060670bb771512caaa0b5fb19a671f35",
+      "expected": 2,
+      "module": "QtQmlWorkerScript",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qtqmlworkerscript-index.html",
+      "repeated": 0,
+      "sha256": "2e74d8526f2e32a2eb99fe19c81c450a8c9e93fab3a7ca1afdd188bbde35316c",
+      "skipped": {},
+      "unique": 2
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "d42319c6fdd52b0329bb57a113fc5eabd12d899e8dd94a567ad49a46f82e79ac",
+      "expected": 2,
+      "module": "QtQmlXmlListModel",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qtqmlxmllistmodel-index.html",
+      "repeated": 0,
+      "sha256": "0a1e346b866a4d33be7c2530d8bae523e2a84b3ef3dd89e7f5962f432e23276f",
+      "skipped": {},
+      "unique": 2
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "5b88d08371cbad5f4a1ccd2990af094a27f41baa684d9c26846634f9fbf1d4de",
+      "expected": 1948,
+      "module": "QtQuick",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qtquick-index.html",
+      "repeated": 0,
+      "sha256": "6697c2e8c8d8cb724db4049141c96b89b1f409a0fd04064f1f0b1a30e68cdb56",
+      "skipped": {
+        "private": 232
+      },
+      "unique": 1716
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "e9d19953cd53f9f4e99a7152c64bb4dc7ea6153ef291cb9e2d5e6be883637635",
+      "expected": 349,
+      "module": "QtQuick3D",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qtquick3d-index.html",
+      "repeated": 0,
+      "sha256": "f37a5aa8fd0bf5e2a2ea63aa62af1219d84db56cc5561b657b8e22630c5d76cb",
+      "skipped": {
+        "private": 55
+      },
+      "unique": 294
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "40854eb85fdbf244a9d29afabf7598f0ecf1158af236eb4dd2e148ed7f7a8412",
+      "expected": 2,
+      "module": "QtQuick3DAssetImport",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qtquick3dassetimport-index.html",
+      "repeated": 0,
+      "sha256": "f3e52f23f290246af0d215b13ab4e770ba60d3856f431de5eb4a28a8cb751537",
+      "skipped": {},
+      "unique": 2
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "bb76a0105b4103d5946ff2f820a2b84da51af9101e1818825c6f1fa967193389",
+      "expected": 2,
+      "module": "QtQuick3DAssetUtils",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qtquick3dassetutils-index.html",
+      "repeated": 0,
+      "sha256": "f8ea8fe15671bfe2bcf2bb02e1a0253978f86864d79c15f363f1be839754d171",
+      "skipped": {},
+      "unique": 2
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "adf4b9b49e4f48dd73a2c466c17b90068b550208ef7b3873bde2ac041bec8dee",
+      "expected": 2,
+      "module": "QtQuick3DGlslParser",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qtquick3dglslparser-index.html",
+      "repeated": 0,
+      "sha256": "6467bcfec23ba8fdfab6d71e24f530b7d9b39b0ffcbf479e7e192246c5448cfc",
+      "skipped": {},
+      "unique": 2
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "3972b4354e2444285233732816126601e959aacdfbaadfa573b2752ca05acc75",
+      "expected": 2,
+      "module": "QtQuick3DHelpers",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qtquick3dhelpers-index.html",
+      "repeated": 0,
+      "sha256": "92ccd23d6cb3604ab42608448bf4b4161edb2a71b71b3467a51fdf3d6ff23551",
+      "skipped": {},
+      "unique": 2
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "6de04850cefc0b03a5d82a9cc6db2f9dce1900ab4c4d79c064651a2b63100641",
+      "expected": 2,
+      "module": "QtQuick3DHelpersImpl",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qtquick3dhelpersimpl-index.html",
+      "repeated": 0,
+      "sha256": "45c91ce1dc40febb610baac975a7af65288b1e2e90cdab7dfd5e3857be4eb973",
+      "skipped": {},
+      "unique": 2
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "6b240169a2d48091fd11e84ac9987cae4dab040003f5662e886384be12e39ea0",
+      "expected": 2,
+      "module": "QtQuick3DIblBaker",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qtquick3diblbaker-index.html",
+      "repeated": 0,
+      "sha256": "e886a0c0e3b9fbe7538f453306ab4d4a6ef2f6c42f9c04f6ea8d9af9cb2e504a",
+      "skipped": {},
+      "unique": 2
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "c01733c14f671bf7075587a2392e0fb50df4183bffa381538b7492fb974ab060",
+      "expected": 2,
+      "module": "QtQuick3DParticles",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qtquick3dparticles-index.html",
+      "repeated": 0,
+      "sha256": "c7b5d057a2d67e51467ff0e927a33d0593666848b668281be5d5281cf6d15a4a",
+      "skipped": {},
+      "unique": 2
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "e692527eb2d870e1a062077f909549ace660deb3e012d0e2d07ff37c4bd5e88d",
+      "expected": 4,
+      "module": "QtQuick3DPhysics",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qtquick3dphysics-index.html",
+      "repeated": 0,
+      "sha256": "ecc300b029ac7ed7f8e2754c220de164fc9a04af2d67dca5c03fb1a5e9b5bb5d",
+      "skipped": {},
+      "unique": 4
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "06055fcffeac1b13afdbfb95188862f29af997d56a288194bbe10a91e0964739",
+      "expected": 2,
+      "module": "QtQuick3DPhysicsHelpers",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qtquick3dphysicshelpers-index.html",
+      "repeated": 0,
+      "sha256": "6091917671071e7580c9d60911acb46436cc0cfbff4ca8c10c28ed1d94638333",
+      "skipped": {},
+      "unique": 2
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "c27119c67488327b302d84954a0c5c8facbbd60b698f9041954ba25bcbf07462",
+      "expected": 3,
+      "module": "QtQuick3DRuntimeRender",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qtquick3druntimerender-index.html",
+      "repeated": 0,
+      "sha256": "ceda91cb4f273bcc9f0ac7324a23e4b7f52c5b453a1a9c97c54a31bee90072bc",
+      "skipped": {},
+      "unique": 3
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "358553d35e6fa05a0f514e94fdba722175a66e5643feeef33396c54400247732",
+      "expected": 2,
+      "module": "QtQuick3DSpatialAudio",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qtquick3dspatialaudio-index.html",
+      "repeated": 0,
+      "sha256": "0cebd004fca84dee406d1808600ae1c462de8201969d7855591ca00d1356f5ac",
+      "skipped": {},
+      "unique": 2
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "bfe425bed13f3446288e8f26e17823f3773ca9b9f67d804298d5b8bca96d9d53",
+      "expected": 2,
+      "module": "QtQuick3DUtils",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qtquick3dutils-index.html",
+      "repeated": 0,
+      "sha256": "328ae7ebb0da895ad62020edae223a2f246c75ce6968e78838142bef7e5a9583",
+      "skipped": {},
+      "unique": 2
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "82609aeed031f0b73ab79e762ab0a729f7e9ecfaaf8eb7322b036886785481ca",
+      "expected": 2,
+      "module": "QtQuick3DXr",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qtquick3dxr-index.html",
+      "repeated": 0,
+      "sha256": "28d174fa1bc232ed33ccff8ccd2953feaca589e021d340736813a57e4aed1b7a",
+      "skipped": {},
+      "unique": 2
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "40bca572ef331c6764292d23578e9fe6a98a4d90ac2856f152498010acb1296d",
+      "expected": 29,
+      "module": "QtQuickControls2",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qtquickcontrols2-index.html",
+      "repeated": 0,
+      "sha256": "3326ae3cae52b043ce5ccc78495145c733f576c517d382182264f79c89689a06",
+      "skipped": {
+        "private": 8
+      },
+      "unique": 21
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "3f2c7c7659561e8a1466ecf66e75c3ea9a0e14315c5f5544d00445a9817a20c4",
+      "expected": 2,
+      "module": "QtQuickControls2Basic",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qtquickcontrols2basic-index.html",
+      "repeated": 0,
+      "sha256": "e604ae7ff121d1b704ec8600639f558821f4cb7cb58402dfd00cc4d259388304",
+      "skipped": {},
+      "unique": 2
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "5c971e6a1bd676dcf895aa44f5b4df1ca55f0fb7245e8c82aaa0fbadcc2c080d",
+      "expected": 2,
+      "module": "QtQuickControls2BasicStyleImpl",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qtquickcontrols2basicstyleimpl-index.html",
+      "repeated": 0,
+      "sha256": "5d237be699f15c83e67d633e714843940d747bbf191ad5950348b4bbef5a539f",
+      "skipped": {},
+      "unique": 2
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "15d664175b2d9aaba2042b4e9ba3107f0bb1834d59ace5c8ea1720b3f1b7c96a",
+      "expected": 2,
+      "module": "QtQuickControls2FluentWinUI3",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qtquickcontrols2fluentwinui3-index.html",
+      "repeated": 0,
+      "sha256": "3beb2548802a677ddc19efe0941ea9d336b28d7c35cc29b64c35b0f0405cae86",
+      "skipped": {},
+      "unique": 2
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "017df41b98a8d9c710a86f2731dfdeec53c4c2fe3f1ab708b09f2d566ca4a201",
+      "expected": 2,
+      "module": "QtQuickControls2FluentWinUI3StyleImpl",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qtquickcontrols2fluentwinui3styleimpl-index.html",
+      "repeated": 0,
+      "sha256": "f984de49a15eb4572b25eff6d0bc734011afa684f62abdc378cfeb05926a9a7a",
+      "skipped": {},
+      "unique": 2
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "cdc48560c608399485cfadf60686b4305c261ffee4e719ccbc49c81735b3f0a4",
+      "expected": 2,
+      "module": "QtQuickControls2Fusion",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qtquickcontrols2fusion-index.html",
+      "repeated": 0,
+      "sha256": "776bea248d0e361da87991ab4fce970e5b392fea2c29343e2770d4c37d521520",
+      "skipped": {},
+      "unique": 2
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "eb8539a45ad1847d070e94be45b4e753c6c370a9bf3aad009d4fdb9655ac3a7b",
+      "expected": 2,
+      "module": "QtQuickControls2FusionStyleImpl",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qtquickcontrols2fusionstyleimpl-index.html",
+      "repeated": 0,
+      "sha256": "0fa239cf6f7a79428ee5831f5b139a66bf76f45d760dac5f30c66d82af7d124e",
+      "skipped": {},
+      "unique": 2
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "bdba5d9680f7cbe8f559509d5647acb6ea1dbf54ec1cf5e05232f63c067a60d4",
+      "expected": 2,
+      "module": "QtQuickControls2IOS",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qtquickcontrols2ios-index.html",
+      "repeated": 0,
+      "sha256": "339100f43827ba958828fbf5bbbd62bfeebf4a1d288004a3c5b067ada5041555",
+      "skipped": {},
+      "unique": 2
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "2b2ef6209a1e6337d84bc3a63d60b78fbf11d73a376ef3e508af87a9cd19ba96",
+      "expected": 2,
+      "module": "QtQuickControls2IOSStyleImpl",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qtquickcontrols2iosstyleimpl-index.html",
+      "repeated": 0,
+      "sha256": "01c97b092a04d4828c6ab773717e6d9e658b76ae4d2fb57d2664f737a1ab05ac",
+      "skipped": {},
+      "unique": 2
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "1377f496132d8db04cc6fdac73dd2c0f1efab22af450cddb45f993be8ca6ca06",
+      "expected": 2,
+      "module": "QtQuickControls2Imagine",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qtquickcontrols2imagine-index.html",
+      "repeated": 0,
+      "sha256": "04e85d253a48aa82234558af152d1370a7ef845eef2655fd3df24cc9d70a1dfa",
+      "skipped": {},
+      "unique": 2
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "ea163afad1d47ffa8b1b2931cf5f88aab225d26f675e9af5541588bdb1829bf2",
+      "expected": 2,
+      "module": "QtQuickControls2ImagineStyleImpl",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qtquickcontrols2imaginestyleimpl-index.html",
+      "repeated": 0,
+      "sha256": "9527767e6c8f933ddf5c0f178a21271d40bd9824f371811ae7a5907fe3484637",
+      "skipped": {},
+      "unique": 2
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "a8a9ad01e2b1842689ee29012f9a632a4cac705bae013bb4a8ab09fb69f1831e",
+      "expected": 2,
+      "module": "QtQuickControls2Impl",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qtquickcontrols2impl-index.html",
+      "repeated": 0,
+      "sha256": "3e0d36ccbd5005e7d0c2e343dd03187c5bec0d319703227eb5a83d8fb37cbfd1",
+      "skipped": {},
+      "unique": 2
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "c4a7b479aa3eeb579c6bdee880ab3ccec9f8676da2c70609a24088cd4194a6d2",
+      "expected": 2,
+      "module": "QtQuickControls2MacOSStyleImpl",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qtquickcontrols2macosstyleimpl-index.html",
+      "repeated": 0,
+      "sha256": "0d32a83602ea20d9b2e33ee2bca128eb8078883674b27869b3d05b0d8115d811",
+      "skipped": {},
+      "unique": 2
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "2d0c3d2afebb3d42ff097df22c3814056341d17fd7b1d318024d221884067d34",
+      "expected": 2,
+      "module": "QtQuickControls2Macos",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qtquickcontrols2macos-index.html",
+      "repeated": 0,
+      "sha256": "5a549baad6708dc92bbdb623e1ae5283ef65d901441c83d34d896197c5b6cca7",
+      "skipped": {},
+      "unique": 2
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "c001906d11c834a6fe579cb30a73de7a803170989db7aabdbc334c4d692e1a86",
+      "expected": 2,
+      "module": "QtQuickControls2Material",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qtquickcontrols2material-index.html",
+      "repeated": 0,
+      "sha256": "03532f8a66184ea17a36a55a43a2f633a777ed11f545445a02b325a438b02ddd",
+      "skipped": {},
+      "unique": 2
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "15c39d0ae34b9859344a5930651c7e446ea316d6b8bf4487c672f662ca7b5289",
+      "expected": 2,
+      "module": "QtQuickControls2MaterialStyleImpl",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qtquickcontrols2materialstyleimpl-index.html",
+      "repeated": 0,
+      "sha256": "6f00868ff20e0ec94dd90804c2ac85465126117417b6e6da0d28c1d60a914ecf",
+      "skipped": {},
+      "unique": 2
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "b079a9cb554d61a66bd24506386c9b7e43a28d3b9ecaa540d83d596aa9369e6d",
+      "expected": 2,
+      "module": "QtQuickControls2Native",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qtquickcontrols2native-index.html",
+      "repeated": 0,
+      "sha256": "d61383926f3f2604c44e5aacc879cba2dc3981f4b622ef83686dea7289563639",
+      "skipped": {},
+      "unique": 2
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "658808e6fe383576e820b5c4a1e4437761350bd1386b448556d03def88df125e",
+      "expected": 2,
+      "module": "QtQuickControls2Universal",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qtquickcontrols2universal-index.html",
+      "repeated": 0,
+      "sha256": "f3a3fbaa12967ea5941bbb237897d7fc277d4015adc57e8f9019302842314c21",
+      "skipped": {},
+      "unique": 2
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "aa829f8e31d75a8d6733a86c11d29e6b4fa7719c9792b8a11a2a63e00ce272f7",
+      "expected": 2,
+      "module": "QtQuickControls2UniversalStyleImpl",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qtquickcontrols2universalstyleimpl-index.html",
+      "repeated": 0,
+      "sha256": "2d1383cb3feb527d344a1f50bd14abdd0a728e02cefd173b37024531bc81481f",
+      "skipped": {},
+      "unique": 2
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "7be06bcb4e8965283f203dd260c2e172df40543e92b8ce866854aaa93e8aae46",
+      "expected": 2,
+      "module": "QtQuickDialogs2",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qtquickdialogs2-index.html",
+      "repeated": 0,
+      "sha256": "f39b3ac9ccb80ec0b5848104e91bb3b63eac411a3a850b17bea6febeeab537e3",
+      "skipped": {},
+      "unique": 2
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "8a6144b9557734719f3efae5c23c0159a0d8b37b20828684497f5b3922e4f8c9",
+      "expected": 2,
+      "module": "QtQuickDialogs2QuickImpl",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qtquickdialogs2quickimpl-index.html",
+      "repeated": 0,
+      "sha256": "67ddb9ac2a305b4ce04d39733aecfe4d1e173bc1cc374f925000277c9f4b16e1",
+      "skipped": {},
+      "unique": 2
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "83dfe0dbe140e7553c37f05509bb70ce8fdc95a10d96c19846f0a5828ae2eac7",
+      "expected": 2,
+      "module": "QtQuickDialogs2Utils",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qtquickdialogs2utils-index.html",
+      "repeated": 0,
+      "sha256": "1b7752a8648de24da2fa2c0d7e42ad5e9065e9655c42e09f7bbf1aa4f33a0050",
+      "skipped": {},
+      "unique": 2
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "68339dc5c8dd3d81ea95584fb303bf14e1d7d32cd9d3073c753d8a105f5d95f5",
+      "expected": 2,
+      "module": "QtQuickEffects",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qtquickeffects-index.html",
+      "repeated": 0,
+      "sha256": "72cce67b37fae291bebc54dabc4e24678c1f827b925573d87551fc05400933d0",
+      "skipped": {},
+      "unique": 2
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "0f253c8c517a16d866d893a0e0ede079f4e1b568862e4c013a73478b38115e1b",
+      "expected": 2,
+      "module": "QtQuickLayouts",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qtquicklayouts-index.html",
+      "repeated": 0,
+      "sha256": "99c5ff01777a2ec8505ac582afd77cbaf74acad999a6b153af79e700ef6f9a9a",
+      "skipped": {},
+      "unique": 2
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "2596d4ce8287f1fbce8e73604ead226b8fe0089facd33dc0ba0774499c66cbe5",
+      "expected": 2,
+      "module": "QtQuickNativeStyle",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qtquicknativestyle-index.html",
+      "repeated": 0,
+      "sha256": "4f483bc9a2e21ae67f6fd16d29259ddc5508c34f8901a4669fb4cb5966aa9d4a",
+      "skipped": {},
+      "unique": 2
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "e0ae56499a7e2680098ffe8f04fe343cc09520c090323e5e3c629ed8219086ed",
+      "expected": 2,
+      "module": "QtQuickParticles",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qtquickparticles-index.html",
+      "repeated": 0,
+      "sha256": "748d0c4dc81daa00b8c366b22203da9b788f0292d9537361d40d8ac2b158a88b",
+      "skipped": {},
+      "unique": 2
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "eb30f06c27a3475a656a54e205cd60136e32f8237a867db39f957d58fe64c522",
+      "expected": 2,
+      "module": "QtQuickShapes",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qtquickshapes-index.html",
+      "repeated": 0,
+      "sha256": "558f25d0e7dd2a52d874efe7d541435ebc8ca1e22b271c0d8a76ffe840810d8e",
+      "skipped": {},
+      "unique": 2
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "63ceebc65fad6e02450b0d921fe73380604cb4fd0f9d0e4bfd6be9c3d213e387",
+      "expected": 2,
+      "module": "QtQuickShapesDesignHelpers",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qtquickshapesdesignhelpers-index.html",
+      "repeated": 0,
+      "sha256": "74c95b3ba7f2f773a9716e5c465a9ae7a312534289c4ca3c4d7f008d700c3554",
+      "skipped": {},
+      "unique": 2
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "077301e31067461ed8760e1e288a48da3b234fca71d4442d7356290f37a1bedb",
+      "expected": 2,
+      "module": "QtQuickTemplates2",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qtquicktemplates2-index.html",
+      "repeated": 0,
+      "sha256": "90fb24b04fcb2a2a63569121bd6f7f8cd48c0cb4fdb4cf5bc47dcb38ae8ca304",
+      "skipped": {},
+      "unique": 2
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "4cb001516ebd12ef76e551b32f9eb00ff295c25a68170b86091fb7aa6709d4ce",
+      "expected": 18,
+      "module": "QtQuickTest",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qtquicktest-index.html",
+      "repeated": 0,
+      "sha256": "03a395f9f2e7eb4164f9386af4c05bb33d4e0b4604640b2daa6c53765bef7fde",
+      "skipped": {},
+      "unique": 18
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "62332614440a786acfc2b4671e8facdc353af8be1acd95404fe47aaefde611b6",
+      "expected": 2,
+      "module": "QtQuickTimeline",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qtquicktimeline-index.html",
+      "repeated": 0,
+      "sha256": "fac136ea89f0432ec8b787744429c5a3bf41e7ee1405e09da2017b9f2184395a",
+      "skipped": {},
+      "unique": 2
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "2444f7c8a7e26d510ec9ae6c2e8e9c1aba0d2bcd2e980afce37f1b458ef586d6",
+      "expected": 2,
+      "module": "QtQuickTimelineBlendTrees",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qtquicktimelineblendtrees-index.html",
+      "repeated": 0,
+      "sha256": "992ce87ee91224d1986917c2c49265bac5a2cb985d63be1fc343d060a20d98d4",
+      "skipped": {},
+      "unique": 2
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "0849719e9f0296be64766c17dc43d04460e7413615b7acc064a5ddb0e98894e6",
+      "expected": 2,
+      "module": "QtQuickVectorImage",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qtquickvectorimage-index.html",
+      "repeated": 0,
+      "sha256": "281cf56e99d17a287ad165db4878b5ad5b76a26403a91605b74c576c6f8c54a0",
+      "skipped": {},
+      "unique": 2
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "6522b2d01d922b8a50f4d087797e087b2a0ff0b2c2afeb91163d19acf2a0b92f",
+      "expected": 2,
+      "module": "QtQuickVectorImageGenerator",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qtquickvectorimagegenerator-index.html",
+      "repeated": 0,
+      "sha256": "da4dde0066a1a3030a028f57c52072321034384b3d7fe32d2d08c9ce900ae965",
+      "skipped": {},
+      "unique": 2
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "97c533ce616eaf91aaf970f2645ab9ab23cb8cff3d0982af1ba99bcbeff2ffb5",
+      "expected": 2,
+      "module": "QtQuickVectorImageHelpers",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qtquickvectorimagehelpers-index.html",
+      "repeated": 0,
+      "sha256": "4f66a1f5158eeb45562db552ab71c894316df24054f47afe47f96251b07b86d1",
+      "skipped": {},
+      "unique": 2
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "b80a4e32544fa26593605d4a792d1fdf703480d95ba782b218bf3e87b9fe2c4e",
+      "expected": 82,
+      "module": "QtQuickWidgets",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qtquickwidgets-index.html",
+      "repeated": 0,
+      "sha256": "8c06e8d2ebaf8a99189e129f57baae42e631764428d34f64d7dafe85378a7b89",
+      "skipped": {
+        "private": 15
+      },
+      "unique": 67
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "8fd42a2a4caf949357e3f6f260cb840d06472f72779230feab6bc30c86888fe2",
+      "expected": 583,
+      "module": "QtRemoteObjects",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qtremoteobjects-index.html",
+      "repeated": 0,
+      "sha256": "767fe2a2c63fc5e0f75f71cef21b102570af535eee1708c5b4cb6cb9e12ddc94",
+      "skipped": {
+        "private": 135
+      },
+      "unique": 448
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "9a47b2902c07e9bca90c1763b295d4ced2f53d3c835209fb5807e22d7b91caac",
+      "expected": 2,
+      "module": "QtRemoteObjectsQml",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qtremoteobjectsqml-index.html",
+      "repeated": 0,
+      "sha256": "68556761df41450593021a3f4c000b2aae96104348b6578cb49148161017b66f",
+      "skipped": {},
+      "unique": 2
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "05aa3abce02bb43db2119963eefa4493b38fc2a246d5199c356332171946bf61",
+      "expected": 389,
+      "module": "QtScxml",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qtscxml-index.html",
+      "repeated": 0,
+      "sha256": "66d242b76f3bb5f0f1ee97ab5d9ce719bc953229e2e1a83efc69b1654a44d103",
+      "skipped": {
+        "private": 79
+      },
+      "unique": 310
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "8408f0c01d6bd58ce2096f761e9d5ddff2ebd506e9c8f26cdb6fa92b64cb1906",
+      "expected": 2,
+      "module": "QtScxmlQml",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qtscxmlqml-index.html",
+      "repeated": 0,
+      "sha256": "2ba4d345d137e8f423f60d456bb48650ea50cc4837260fcfb7b1435e4cacf546",
+      "skipped": {},
+      "unique": 2
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "884d50c9498dcde3c3a507ada4453f5db3c22a5ae857198b0b5f18e10d3b7029",
+      "expected": 959,
+      "module": "QtSensors",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qtsensors-index.html",
+      "repeated": 0,
+      "sha256": "85ef879b8eec884445ad9b305839bccbbe857d3f9b78f90d6f6f0e0e5dce074b",
+      "skipped": {
+        "private": 299
+      },
+      "unique": 660
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "f67a018c0710b9fc7dd6e17fb3757f4bb9c9e94c6e4709d10a4e0db66652f5f8",
+      "expected": 2,
+      "module": "QtSensorsQuick",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qtsensorsquick-index.html",
+      "repeated": 0,
+      "sha256": "ef06e0671d86c49002a9b00de75bfb6c1e37a2b8f5449ab849511ab3f50fe8b1",
+      "skipped": {},
+      "unique": 2
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "c9b99e0b30c8cf07688a85291cd2b5353f625d57e446a4b748225fbaf125154c",
+      "expected": 1090,
+      "module": "QtSerialBus",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qtserialbus-index.html",
+      "repeated": 0,
+      "sha256": "9259eb045bc7c78e871b5d1a3b40014c58454891d3536c0c41406fef5fd300be",
+      "skipped": {
+        "private": 134
+      },
+      "unique": 956
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "b082c1693849537241e47a8ce5d16118d37977fbc527d9f2d95c77efbedaa4ba",
+      "expected": 215,
+      "module": "QtSerialPort",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qtserialport-index.html",
+      "repeated": 0,
+      "sha256": "0f0b17d3a7cc4bd2fb8e2eee953b62a65b06706bbf3be9cf0b912a82289b87f2",
+      "skipped": {
+        "private": 14
+      },
+      "unique": 201
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "a7dd0d047fed95aaf374bbaa794259b8c406f7cec95b6af7d17a7978df2cf1b0",
+      "expected": 2,
+      "module": "QtShaderTools",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qtshadertools-index.html",
+      "repeated": 0,
+      "sha256": "b0b33213c5a4624d9d2825786f3eb55a8a8fcb43b4c908520324e39790d94d9b",
+      "skipped": {},
+      "unique": 2
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "1203c270eab620a638a908c2112166e518c5067f94370905367057fd38e1086f",
+      "expected": 251,
+      "module": "QtSpatialAudio",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qtspatialaudio-index.html",
+      "repeated": 0,
+      "sha256": "0c88f0993462e6b196250620d15c9f8d8e77f0e0431188138bae7880eca683cb",
+      "skipped": {
+        "private": 39
+      },
+      "unique": 212
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "e2f2af86cce0799a44e8f1801a5cd623cd29e121eaa11c53403a4222d3facc1e",
+      "expected": 699,
+      "module": "QtSql",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qtsql-index.html",
+      "repeated": 0,
+      "sha256": "b558639f29d2c90a77a7ac0410d637beff3f4dd3a7786761d2d0a0b53ed82a01",
+      "skipped": {
+        "private": 78
+      },
+      "unique": 621
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "6cedd1bda9b18c4400cbc0bcb54f12f8509d031ec7bba2c17e7cd831d755cd60",
+      "expected": 394,
+      "module": "QtStateMachine",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qtstatemachine-index.html",
+      "repeated": 0,
+      "sha256": "2df129cf2d0ac8b0b120df8b3d5eff9c67fff6db63b24a5dd0a059b016206c86",
+      "skipped": {
+        "private": 105
+      },
+      "unique": 289
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "00fa8f0e638acf561bcab592a91a5f3d8b5087d7f183b270e29ac31e87539fed",
+      "expected": 2,
+      "module": "QtStateMachineQml",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qtstatemachineqml-index.html",
+      "repeated": 0,
+      "sha256": "3415ff3568b4776fd94e7889a3acc0abccc0db43ce3e4f42350c1116ea5ab451",
+      "skipped": {},
+      "unique": 2
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "a0e025756148d68139f83fc8cfdc5809657584620113008b0c7e034d5894786d",
+      "expected": 107,
+      "module": "QtSvg",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qtsvg-index.html",
+      "repeated": 0,
+      "sha256": "9af810d7e844538d289a0133917cbb6d8a318f396a1df58cf8e11ac893c31386",
+      "skipped": {
+        "private": 11
+      },
+      "unique": 96
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "2d3be37d9fd5061aeeafc6c390cb73d3f6807be93d5540622224c4fc548a5681",
+      "expected": 61,
+      "module": "QtSvgWidgets",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qtsvgwidgets-index.html",
+      "repeated": 0,
+      "sha256": "4f2a8b6be006d54f49d1aa2c52e14bfcc9ad2c74668cb03e20e46ebd92d49b87",
+      "skipped": {
+        "private": 20
+      },
+      "unique": 41
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "2644ce99973ca93561fda79a2a37c340633e6f0d56695dbb8c70407038a4012e",
+      "expected": 667,
+      "module": "QtTaskTree",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qttasktree-index.html",
+      "repeated": 0,
+      "sha256": "4865396052c3595fd68d6be1b7cc0c2636cafc707b018233eaf8a553758870bb",
+      "skipped": {
+        "private": 145
+      },
+      "unique": 522
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "b47348de24f3e28764a4e545141d733e1f1e55d9168a8d47b5b2447285511e07",
+      "expected": 430,
+      "module": "QtTest",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qttest-index.html",
+      "repeated": 0,
+      "sha256": "6db8790107f7a8da8ef4e418f3f3e25ba598a96d6226c80353ff2b264871ad82",
+      "skipped": {
+        "private": 54
+      },
+      "unique": 376
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "451ed48e841424f6eca516bf19a0cc630e23f7f0a396ae2529ac7721b602ad1d",
+      "expected": 234,
+      "module": "QtTextToSpeech",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qttexttospeech-index.html",
+      "repeated": 0,
+      "sha256": "939fd37deda95686041f238c7abdfffad1b777fb41276312ac8fe1d3789c5201",
+      "skipped": {
+        "private": 29
+      },
+      "unique": 205
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "570704077fc78d57b4d6af6ead49ef5d7d1c33a56c10add5650dd3817cc28803",
+      "expected": 42,
+      "module": "QtUiTools",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qtuitools-index.html",
+      "repeated": 0,
+      "sha256": "f31ca9a218428bd6552281723bc4ab17181057dfb45bc2fcadc1ad025b51d5fe",
+      "skipped": {
+        "private": 13
+      },
+      "unique": 29
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "9accd8f49a495048ae2b9be5498710ddd44b73c7aa1391fc1e5df6bde464ad85",
+      "expected": 422,
+      "module": "QtVirtualKeyboard",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qtvirtualkeyboard-index.html",
+      "repeated": 0,
+      "sha256": "7ce1a7a23cc7d5910008a4bf0318c741700667cb7c9b4e67594a4729a003d612",
+      "skipped": {
+        "private": 88
+      },
+      "unique": 334
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "d6e5fbc11105bd6da2b82542f300c536735f71ab3fbe9b1fc3a2e47384eb3b31",
+      "expected": 2,
+      "module": "QtVirtualKeyboardQml",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qtvirtualkeyboardqml-index.html",
+      "repeated": 0,
+      "sha256": "cda5615dd63b8a0b88adcb2bab6b95950e9c10a709d1e9eded0e770dd8bc45c8",
+      "skipped": {},
+      "unique": 2
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "4e32a8c34027762cd0906e61350f86ee592e3f8e2d54292225cae9e23b2dbd8a",
+      "expected": 2,
+      "module": "QtVirtualKeyboardSettings",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qtvirtualkeyboardsettings-index.html",
+      "repeated": 0,
+      "sha256": "fae28367f9059fd90218c328a446e31855a62649129b5e412cf96bf854d6caf2",
+      "skipped": {},
+      "unique": 2
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "1e41b9875f41dd6ec11adb5305f2e82b930407a6d9f109907e1da61a62a13578",
+      "expected": 52,
+      "module": "QtWebChannel",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qtwebchannel-index.html",
+      "repeated": 0,
+      "sha256": "1bbb141d8fd2de49529f8f9a192ec305906454d24a899aa841ce57c60354c498",
+      "skipped": {
+        "private": 17
+      },
+      "unique": 35
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "aacaba03287205962ed05f7b1f389c6e468a9893d3d411c9e48bd123bb9efd88",
+      "expected": 45,
+      "module": "QtWebChannelQuick",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qtwebchannelquick-index.html",
+      "repeated": 0,
+      "sha256": "bedd50d6413f5c90d8afa32c87fb0a02932ca7cd3c79be82e2067175656f01ff",
+      "skipped": {
+        "private": 19
+      },
+      "unique": 26
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.140.0",
+      "evidence": "ae78c2c87ec9698fb7791b760792d5d65076931c8e7d9124bc7e73e5e0ed7c12",
+      "expected": 1761,
+      "module": "QtWebEngineCore",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qtwebenginecore-index.html",
+      "repeated": 0,
+      "sha256": "f2309f5044de9abfac4b63feb6b1f3f383d0aada49ccbacf56564e04b93c7911",
+      "skipped": {
+        "private": 305
+      },
+      "unique": 1456
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.140.0",
+      "evidence": "41b3905f8875047816aca0568a8cd8d443e1405320bd7ddf39e3c195c2d875a4",
+      "expected": 128,
+      "module": "QtWebEngineQuick",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qtwebenginequick-index.html",
+      "repeated": 0,
+      "sha256": "2e6c1594bac7a286f11e2a7d445b04afa9a873a1ddb8e257d63f8d972cba5ecc",
+      "skipped": {
+        "private": 20
+      },
+      "unique": 108
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.140.0",
+      "evidence": "85e41225ff9d59f75c7cc2cce9f45516a21ca885cd9e9cdbf46ade163ad119cc",
+      "expected": 80,
+      "module": "QtWebEngineWidgets",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qtwebenginewidgets-index.html",
+      "repeated": 0,
+      "sha256": "d69f578d466e5d6f0fe862e6be067e8804b8eca802a495a29cd1abebd24faa88",
+      "skipped": {
+        "private": 11
+      },
+      "unique": 69
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "50d3ffc77a55334a00be7ce79500c8ed9d15ec6e8c83937f4b17e3872a422bbe",
+      "expected": 225,
+      "module": "QtWebSockets",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qtwebsockets-index.html",
+      "repeated": 0,
+      "sha256": "d73f1dbfc13a5232a5d1279ceb666da27b055e352c550bd95e268a9be4dc086c",
+      "skipped": {
+        "private": 28
+      },
+      "unique": 197
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "62bd786b7f37cdd9b9c71ce1e5566f7db963275a36db8a0df892687158400e2d",
+      "expected": 121,
+      "module": "QtWebView",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qtwebview-index.html",
+      "repeated": 0,
+      "sha256": "9d2f1e74ab80b6bfc952ac03ec8d842e9f8933735b212cb969c05bbb49266fb8",
+      "skipped": {
+        "private": 31
+      },
+      "unique": 90
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "68496fae7e908827288114e6d853b1be02e9bac3ef3f317969c982fa161d8316",
+      "expected": 2,
+      "module": "QtWebViewQuick",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qtwebviewquick-index.html",
+      "repeated": 0,
+      "sha256": "b51ec4f4f2b2f2e1e8e623858a7567ed851a211abc381887298819cc53cf45b1",
+      "skipped": {},
+      "unique": 2
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "7801fda1afeae0c47b88bee1c2ce57a0f8caabb6a6a2615335ec3e18e63eb11e",
+      "expected": 10713,
+      "module": "QtWidgets",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qtwidgets-index.html",
+      "repeated": 0,
+      "sha256": "0abbb81eea9dfecc76c526d356bcedf42129114458b7b88595dd12c5306e4fb5",
+      "skipped": {
+        "private": 1318
+      },
+      "unique": 9395
+    },
+    {
+      "architecture": "arm64",
+      "edition": "6.12.0",
+      "evidence": "a3c6219a30a0f299f7109bcfe67463d8ef7f65f3cb24b18085925504d5fe281e",
+      "expected": 367,
+      "module": "QtXml",
+      "provider": "Qt",
+      "reference": "https://doc.qt.io/qt-6/qtxml-index.html",
+      "repeated": 0,
+      "sha256": "0165baab90276e0f9065a46d9b4f4dc3a87d0afb46e8e1d2fbe2415ab699e5fd",
+      "skipped": {
+        "private": 27
+      },
+      "unique": 340
+    }
+  ],
+  "schema": 1,
+  "scope": "Qt C++ frameworks; public umbrella membership on installed target; QML not included"
+}

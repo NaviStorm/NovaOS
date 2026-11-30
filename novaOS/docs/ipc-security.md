@@ -2,6 +2,10 @@
 
 **Périmètre de la v0.8.0.** Un processus utilisateur peut choisir chaque bit des arguments, connaître une clé étrangère exacte, abandonner une opération ou provoquer une faute. Le noyau, sa MMU et le lanceur de confiance font partie de la base de confiance. Les threads d’un processus partagent son autorité. Les campagnes fonctionnelles utilisent QEMU mono-CPU. [Objets et opérations](ipc-architecture.md) · [Formats et erreurs](ipc-abi.md) · [Oracles de validation](ipc-test-plan.md)
 
+## Autorité sur les clés et secrets · exigence pré-stable
+
+NovaKeyStore contrôle la garde par clé, version, service et opération. Un canal IPC, un PID, une session authentifiée ou un rôle d’administrateur ne fournissent à eux seuls aucun droit de lecture, d’usage ni d’administration. Une révocation doit prendre effet au point d’engagement. Les pages secrètes et les buffers d’un fournisseur exigent des protections CPU et DMA vérifiées avant usage. Les invariants du contrat IPC historique ci-dessous conservent leur portée de qualification. [Norme française](novakeystore/contrat.fr.md) · [English contract](novakeystore/contrat.en.md)
+
 ## Invariants à maintenir
 
 | Réf. | Propriété normative | Observation qui la réfuterait |
