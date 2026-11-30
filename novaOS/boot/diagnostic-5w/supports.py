@@ -1,6 +1,7 @@
 """Fichiers ordinaires du banc. Le firmware OVMF et son gabarit restent en lecture seule."""
 
 import argparse
+from hashlib import sha256
 import subprocess
 import sys
 import tarfile
@@ -16,7 +17,12 @@ from image5o import creer, lecteur, verifier
 OWNER = "45434150-cdbe-4c63-8fcd-a45fa42834df"
 
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
+from politique_ovmf import verifier_accord
+
+
 def preparer(efi, gabarit, sortie):
+    verifier_accord("5W", sortie, pe=sha256(efi.read_bytes()).hexdigest(), gabarit=sha256(gabarit.read_bytes()).hexdigest())
     sortie.mkdir(mode=0o700, parents=True, exist_ok=False)
     with lecteur(efi) as f:
         pe = f.read()

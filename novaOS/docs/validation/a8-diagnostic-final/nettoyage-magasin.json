@@ -1,0 +1,17 @@
+{
+  "archive_originale": "0489d119f99ab2929228d82fdebccfe56e26b3ed700bf07b9bf65f479e6436b9",
+  "copie_initiale": "ecb887da56099205b7b8d3a253f43cd7f605b25517976c378f31a608dc53cb72",
+  "copie_avant_suppression": "2cca47d48994c35063f81eff02472bfd5b3215b2e197ddfaf846aea7eeaecca4",
+  "bases_preservees": [
+    "PK",
+    "KEK",
+    "db",
+    "dbx",
+    "SecureBootEnable",
+    "CustomMode"
+  ],
+  "politique_apres_chaque_vm": true,
+  "lecteurs_ouverts": 0,
+  "copies_fd_restantes": 0,
+  "verrou_libere": true
+}

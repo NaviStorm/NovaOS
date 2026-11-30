@@ -16,6 +16,10 @@ import retrait_duo
 from port_qemu import AUDIT, Pair, digest, dump, qualification
 
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
+from politique_ovmf import verifier_accord, verifier_flash_reseau
+
+
 def verifier(chemin, cas, lecteur, avant, pair):
     from nvme_phase2 import application_order
     from nvme_phase2_oracle import chronology, inspect, io_trace, verify_transition
@@ -80,6 +84,7 @@ def main():
     p.add_argument("--instantane", action="store_true", help="Relire sous QTest le domaine NVMe pendant la conservation des 26 cadres NIC")
     p.add_argument("--panne-stockage-actif", choices=("wait","iqe"), help="5L : exercer un WAIT manquant ou une faute IQE pendant le bail de stockage")
     a = p.parse_args()
+    verifier_accord("stockage-q35", a.sortie, elf=digest(a.elf), cas=a.cas, gabarit=digest(a.archive / "finale-20261125/q35-pio-firmware-02/OVMF_VARS.fd"))
     if a.panne_stockage_actif and (a.cas != "duo-retrait" or a.instantane):
         p.error("La panne en activité exige le profil de retrait individuel")
     panne_qi = {"duo-wait-absent": "absent", "duo-wait-tardif": "tardif"}.get(a.cas)
@@ -108,6 +113,7 @@ def main():
         os.environ.update(NOVAOS_Q35_WAIT=panne_qi, NOVAOS_Q35_PREUVES_WAIT=str(cloture),
                           NOVAOS_QEMU_RX_Q35=str(cloture / "modele-wait/compilation/11.1.3-1/construction.json"))
     args = json.loads((ref / "arguments.json").read_text())
+    verifier_flash_reseau(args, "q35")
     mode = retrait_duo.CAS.get(a.cas, "nvme-panne-nic" if a.cas == "deces" else "nvme-charge")
     rapport = dict(succes=False, cas=a.cas, audit=AUDIT, modele=digest(Path(args[0])),
                    elf=digest(a.elf), graine=digest(seed), lecteur=digest(a.lecteur))

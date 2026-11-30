@@ -28,6 +28,10 @@ MODES = {
 }
 
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
+from politique_ovmf import verifier_accord
+
+
 def digest(b):
     return sha256(b).hexdigest()
 
@@ -60,6 +64,10 @@ def sigs(raw):
 def comparer_magasin(avant, apres, ajouts):
     a = Edk2VarStore(str(avant)).get_varlist()
     b = Edk2VarStore(str(apres)).get_varlist()
+    return comparer_variables(a, b, avant.read_bytes(), apres.read_bytes(), ajouts)
+
+
+def comparer_variables(a, b, initial, final, ajouts):
     check(
         set(a) == set(b) and {"db", "dbx", "PK", "KEK"} <= set(a),
         "Variables différentes",
@@ -86,7 +94,6 @@ def comparer_magasin(avant, apres, ajouts):
             horodatage_avant=str(x.time),
             horodatage_apres=str(y.time),
         )
-    initial, final = avant.read_bytes(), apres.read_bytes()
     check(len(initial) == len(final), "Taille du magasin")
     return dict(
         original=digest(initial),
@@ -99,6 +106,7 @@ def comparer_magasin(avant, apres, ajouts):
 
 
 def preparer(build5j, pe, out):
+    verifier_accord("5M", out, pe=digest(pe.read_bytes()), source=MODES["actif"][1])
     out.mkdir(parents=True, exist_ok=False)
     raw = pe.read_bytes()
     refs = NOVA / "boot/diagnostic-5e/vecteurs"

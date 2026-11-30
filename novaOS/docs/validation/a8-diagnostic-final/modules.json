@@ -1,0 +1,17 @@
+{
+  "PciHostBridgeDxe": {
+    "guid": "128fb770-5e79-4176-9e51-9bb268a17dd1",
+    "octets": 39360,
+    "sha256": "6db999457f1a985358d649a793606587697614507b67f4af2f16542efca17beb"
+  },
+  "PciBusDxe": {
+    "guid": "93b80004-9fb3-11d4-9a3a-0090273fc14d",
+    "octets": 60544,
+    "sha256": "956559cfaf165e3be066e5f9545b5a5b3233ddd4054a0eff1130f04925a171c1"
+  },
+  "XhciDxe": {
+    "guid": "b7f50e91-a759-412c-ade4-dcd03e7f7c28",
+    "octets": 53120,
+    "sha256": "0684878d0492687add995740a4f477b966f6a476374df85da3e2da9d4beaa777"
+  }
+}

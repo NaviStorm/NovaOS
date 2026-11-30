@@ -32,6 +32,10 @@ PERF = {mode + str(size): 12 + group * 2 + i
 PERF["echo1514-reset"] = 13
 PERF_FRAMES = 13 * 1024
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
+from politique_ovmf import verifier_accord, verifier_flash_reseau
+
+
 @lru_cache(maxsize=1024)
 def motif(size, low, retour):
     return bytes(((29 * low + 17 * i) & 255) ^ (165 if retour else 0) for i in range(size - 15))
@@ -290,6 +294,8 @@ def main():
     p.add_argument("--commandes", type=Path, help="commandes de la console config-shell")
     p.add_argument("--sonder-adresses", action="store_true", help="tester les adresses publiées par le shell via ICMP")
     a = p.parse_args()
+    if a.arch == "q35":
+        verifier_accord("ethernet-q35", a.sortie, elf=digest(a.elf), cas=a.cas, gabarit=digest(a.archive / "ovmf-q35-01/variante/OVMF_VARS.fd"))
     if a.temoin_socle and not a.temoin_ipv4:
         p.error("--temoin-socle exige le profil témoin IPv4")
     if a.temoin_ipv4 and a.cas != "filtre":
@@ -344,6 +350,7 @@ def main():
     a.elf=out/"novaos.elf"
     refdir = a.archive / "cloture-20261126" / f"confirmation-{a.arch}-endurance"
     args = json.loads((refdir/"arguments.json").read_text())
+    verifier_flash_reseau(args, a.arch)
     env_vm = os.environ.copy()
     env_vm.pop("NOVAOS_E3E_TX_RECEIPT", None)
     if a.modele_recus:
@@ -395,6 +402,9 @@ def main():
             stack.enter_context(qualification(Path(os.environ["NOVAOS_TMPDIR"]).resolve().parent, report))
             tmp = Path(stack.enter_context(tempfile.TemporaryDirectory(prefix="e3", dir=os.environ["NOVAOS_TMPDIR"])))
             if a.arch == "arm":
+                archive_arm = a.temoin / "distribution/images/novaos-0.17.0-utm-aarch64.tar.gz"
+                if digest(archive_arm) != "5930b0d6cb3d1e2307f8f630fefa52af8e76967f4f13a4c34674be8b94205f9c":
+                    raise ValueError("Origine des banques UEFI ArmVirt")
                 lanceurs(tmp)
                 report["distribution"] = firmware_files(tmp)
                 disk = tmp/"systeme.raw"

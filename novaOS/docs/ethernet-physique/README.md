@@ -48,3 +48,5 @@ Les réglages analogiques, NVM, eFuse, ASPM, veille/réveil et partage avec le m
 | Raccord du pilote | Trames Ethernet v1 de test sur 82574L QEMU, MAC unicast et EtherType 88B5h. Pile IP exercée séparément sur VirtIO-net. | Raccorder le courtier natif au gestionnaire et démontrer le chemin IP complet de chaque famille avec les délégations correspondantes. |
 
 [Configuration et routage](../architecture-ethernet/reseau-configurable.md) · [DHCP et DNS](../architecture-ethernet/dhcp-dns.md) · [Plan physique](a8.md)
+
+[Qualification finale du candidat passif et des écritures xHCI](../validation/a8-diagnostic-final/README.md)

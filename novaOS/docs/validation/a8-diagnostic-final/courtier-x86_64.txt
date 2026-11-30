@@ -1,0 +1,16 @@
+IRTE 6F.1 : 8 instantanés, deux ordres de retrait, route survivante vérifiée. Refus du mauvais RID, vecteur, APIC, mode, pointeur et route supplémentaire.
+running 3 tests
+test comptage_excessif_identite_invalide_et_modele_hors_bornes ... ok
+test fonctions_dupliquees_pont_ambigu_ou_inventaire_tronque ... ok
+test remise_bornee_sans_serie_et_confiance_explicite ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+running 5 tests
+test tests::dma_physique_ferme_et_aucun_effet_sans_isolation ... ok
+test tests::droits_sens_quotas_et_proprietaire ... ok
+test tests::mapping_et_publication_partiels_conservent_les_cadres ... ok
+test tests::pages_retenues_apres_retrait_non_confirme_et_capacite_perimee ... ok
+test tests::recus_hors_instance_ou_hors_etape_conservent_tous_les_cadres ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+3 contextes, 4 feuilles, 14 pages de tables, 10 contre-épreuves refusées

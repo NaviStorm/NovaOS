@@ -12,12 +12,17 @@ sys.path.insert(0, str(ROOT / "boot/diagnostic-5m"))
 from supports import Edk2VarStore, comparer_magasin, OWNER, pe_info
 
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
+from politique_ovmf import verifier_accord
+
+
 def require_original(path):
     if path.read_bytes() != public_member("actif.fd", STORES["actif"]):
         raise ValueError("Magasin 5M original différent")
 
 
 def preparer(out):
+    verifier_accord("5O", out, authenticode=pe_info(chargeur())["authenticode"], source=STORES["actif"])
     out.mkdir(mode=0o700)
     original = out / "original.fd"
     actif = out / "actif.fd"

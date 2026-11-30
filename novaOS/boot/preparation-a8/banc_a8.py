@@ -19,6 +19,19 @@ spec.loader.exec_module(live)
 
 def boot(out, image, var):
     fw = Path("/opt/homebrew/share/qemu/edk2-x86_64-secure-code.fd")
+    connus = {
+        "bf41a49e08223f8e0a0192371d8fb79602faf56e4c0a58a5ad79624a54f2ed8f",
+        "ecb887da56099205b7b8d3a253f43cd7f605b25517976c378f31a608dc53cb72",
+        "5d2ac383371b408398accee7ec27c8c09ea5b74a0de0ceea6513388b15be5d1e",
+    }
+    if (not var.is_file() or var.is_symlink() or live.digest(var) not in connus
+            or live.digest(fw) != "32807682a9e5c0e2d192ecb6077941d4be8bcfa6b9cd6e60830c3a9f48c0555a"):
+        raise ValueError("Politique de confiance ou firmware hors du profil A8")
+    # Les anciennes campagnes demandaient une nouvelle banque inscriptible par VM.
+    # L’autorisation de fabriquer la banque de référence ne couvre aucune de ces copies.
+    from politique_ovmf import verifier_accord
+    verifier_accord("copie-execution-a8", out / "variables.fd", magasin=live.digest(var),
+                    firmware=live.digest(fw), image=live.digest(image))
     return live.machine(
         out, image, fw, var, 384, 1, iommu=True, profil_a8=True, tcg_threads="single"
     )

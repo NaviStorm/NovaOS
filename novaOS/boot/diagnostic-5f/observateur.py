@@ -6,12 +6,17 @@ import struct
 from hashlib import sha256
 from importlib.resources import files
 from pathlib import Path
+import sys
 
 from cryptography import x509
 from cryptography.hazmat.primitives.serialization import Encoding
 from virt.firmware.efi.bootentry import BootEntry
 from virt.firmware.efi.siglist import EfiSigDB
 from virt.firmware.varstore.edk2 import Edk2VarStore
+
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
+from politique_ovmf import verifier_accord
 
 
 def sauver(path, value):
@@ -55,7 +60,8 @@ def magasin(source, output, chemins, ordre, prochain=None):
     vs["BootOrder"].set_boot_order(ordre)
     if prochain is not None:
         vs.set_boot_next(prochain)
-    base.write_varstore(output, vs)
+    with Path(output).open("xb") as f:
+        f.write(base.bytes_varstore(vs))
     got = variables(output)
     if got["ordre"] != list(ordre) or got["prochain"] != (
         [] if prochain is None else [prochain]
@@ -153,6 +159,7 @@ def traductions(qmp, phase):
 
 def db_tierce(source, dest):
     """Construire hors ligne une fixture OVMF qui ne fait confiance qu’à la CA publique tierce pour les images."""
+    verifier_accord("5F-db-tierce", dest, source=sha256(Path(source).read_bytes()).hexdigest(), certificat="f6124e34125bee3fe6d79a574eaa7b91c0e7bd9d929c1a321178efd611dad901")
     cert = files("virt.firmware").joinpath("certs/microsoft.com/ms-uefi-2023.pem")
     der = x509.load_pem_x509_certificate(cert.read_bytes()).public_bytes(Encoding.DER)
     if (
@@ -163,7 +170,8 @@ def db_tierce(source, dest):
     base = Edk2VarStore(source)
     vs = base.get_varlist()
     vs.add_cert("db", "45434150-cdbe-4c63-8fcd-a45fa42834df", str(cert), replace=True)
-    base.write_varstore(dest, vs)
+    with Path(dest).open("xb") as f:
+        f.write(base.bytes_varstore(vs))
     final = Edk2VarStore(dest).get_varlist()
     written = [item["data"] for group in EfiSigDB(final["db"].data) for item in group]
     if written != [der] or any(

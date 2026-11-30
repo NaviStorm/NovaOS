@@ -1,0 +1,100 @@
+{
+  "refus": "avant_entree_efi",
+  "sata": {
+    "unmap_operations": 0,
+    "failed_zone_append_operations": 0,
+    "failed_wr_operations": 0,
+    "failed_rd_operations": 0,
+    "wr_bytes": 0,
+    "failed_unmap_operations": 0,
+    "failed_flush_operations": 0,
+    "invalid_unmap_operations": 0,
+    "flush_operations": 0,
+    "wr_operations": 0,
+    "unmap_bytes": 0,
+    "rd_bytes": 46592,
+    "invalid_flush_operations": 0,
+    "zone_append_operations": 0,
+    "rd_operations": 58,
+    "zone_append_bytes": 0,
+    "invalid_zone_append_operations": 0,
+    "invalid_wr_operations": 0,
+    "invalid_rd_operations": 0
+  },
+  "sha256_sata": "bb9f8df61474d25e71fa00722318cd387396ca1736605e1248821cc0de3d3af8",
+  "journal": [
+    "BdsDxe: loading Boot0001 \"UEFI QEMU QEMU USB HARDDRIVE 1-0000:00:02.0-1\" from PciRoot(0x0)/Pci(0x2,0x0)/USB(0x0,0x0)",
+    "BdsDxe: failed to load Boot0001 \"UEFI QEMU QEMU USB HARDDRIVE 1-0000:00:02.0-1\" from PciRoot(0x0)/Pci(0x2,0x0)/USB(0x0,0x0): Access Denied",
+    "BdsDxe: No bootable option or device was found."
+  ],
+  "substitution": {
+    "authenticode": "7907074db17f4c58496ebf2c810e69d07427fc90f070db26bc8056006cda7610",
+    "pe": "640d74a889c45fd4c7d20de699082f2295a2ef1b5ca67a5a5286d669b5edbaa3",
+    "image": "8239ca6a6d1e3ecd1d120186a5a0337debd0f183716f84ad4d4cf1f0134438b1"
+  },
+  "img": "134bcb6504d9fdb4bf31c9aead3d47928b5583258017d4e30d61fb6fa215c0e2",
+  "firmware": "32807682a9e5c0e2d192ecb6077941d4be8bcfa6b9cd6e60830c3a9f48c0555a",
+  "magasin_avant_apres": {
+    "avant": {
+      "bases": {
+        "PK": {
+          "donnees": "469735e2a7d596eef588ccf67214e12fe606d2691571d3e525d77cbe1db056dd",
+          "metadonnees": "9a660fcdcd7bff84c8a9296a978fbc0c289b65d4c20479bb2a43f3704a2b3aeb"
+        },
+        "KEK": {
+          "donnees": "f7b69ebd6b7ea5e08747a80187e97bebc6a6aceb5e82999b637fd6b8b707d5b3",
+          "metadonnees": "a072fdf2f1d48279c96f55ec17ee76135a4677ea7f64605de4c12dd1ec3677b2"
+        },
+        "db": {
+          "donnees": "28589a041ea993f9c036a1476722251fee9b874d48c301464bd2812d6deb1cad",
+          "metadonnees": "958ff5f12017c30f0c52aac9bd6961444f1d8da0ebd7026e4c1310240a799b3e"
+        },
+        "dbx": {
+          "donnees": "857a88a42c81314554bbc397ec3ce5f6249db5e27c887d3d476635e12443260f",
+          "metadonnees": "92856a78a514cfd1c485a8025951f3736bd47fd67ed866d21f445c0eb27dae9f"
+        },
+        "SecureBootEnable": {
+          "donnees": "4bf5122f344554c53bde2ebb8cd2b7e3d1600ad631c385a5d7cce23c7785459a",
+          "metadonnees": "4dea9df1030cf9e3c5458ae7231ccdb363758a08bbd1b4af6521a3e1cd3f773d"
+        },
+        "CustomMode": {
+          "donnees": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+          "metadonnees": "7efde6b4c79948d341109d1e0eda4fdd813511e0efa0b5cbcf9ccc561994294c"
+        }
+      },
+      "fichier": "a8ab41ed07edcbff69a21d95eef4c524a37809ebc5fec465ebce90cb4b12b5b1",
+      "variables": 33
+    },
+    "apres": {
+      "bases": {
+        "PK": {
+          "donnees": "469735e2a7d596eef588ccf67214e12fe606d2691571d3e525d77cbe1db056dd",
+          "metadonnees": "9a660fcdcd7bff84c8a9296a978fbc0c289b65d4c20479bb2a43f3704a2b3aeb"
+        },
+        "KEK": {
+          "donnees": "f7b69ebd6b7ea5e08747a80187e97bebc6a6aceb5e82999b637fd6b8b707d5b3",
+          "metadonnees": "a072fdf2f1d48279c96f55ec17ee76135a4677ea7f64605de4c12dd1ec3677b2"
+        },
+        "db": {
+          "donnees": "28589a041ea993f9c036a1476722251fee9b874d48c301464bd2812d6deb1cad",
+          "metadonnees": "958ff5f12017c30f0c52aac9bd6961444f1d8da0ebd7026e4c1310240a799b3e"
+        },
+        "dbx": {
+          "donnees": "857a88a42c81314554bbc397ec3ce5f6249db5e27c887d3d476635e12443260f",
+          "metadonnees": "92856a78a514cfd1c485a8025951f3736bd47fd67ed866d21f445c0eb27dae9f"
+        },
+        "SecureBootEnable": {
+          "donnees": "4bf5122f344554c53bde2ebb8cd2b7e3d1600ad631c385a5d7cce23c7785459a",
+          "metadonnees": "4dea9df1030cf9e3c5458ae7231ccdb363758a08bbd1b4af6521a3e1cd3f773d"
+        },
+        "CustomMode": {
+          "donnees": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+          "metadonnees": "7efde6b4c79948d341109d1e0eda4fdd813511e0efa0b5cbcf9ccc561994294c"
+        }
+      },
+      "fichier": "2cca47d48994c35063f81eff02472bfd5b3215b2e197ddfaf846aea7eeaecca4",
+      "variables": 33
+    }
+  },
+  "verrou_libere": true
+}

@@ -1,0 +1,22 @@
+{
+  "flash_lecture_seule": {
+    "entree_efi_atteinte": false,
+    "expiration_s": 35,
+    "sondage_independant_s": 8,
+    "echantillon_smm": 1,
+    "echantillon_cpl": 0,
+    "rip": "0x17f780c4",
+    "serie_octets": 0,
+    "capture_qmp_sha256": "3214308f9a11348acbbc7d5535fa0fd0551e7cc585e7b7743dd50a30960226eb",
+    "portee": "échantillon de diagnostic, absence de conclusion de rejet Secure Boot"
+  },
+  "descripteur_unique": {
+    "avant_vcpu": true,
+    "erreur": "qemu-system-x86_64: -drive if=pflash,unit=1,format=raw,file=/dev/fdset/101: Failed to find file descriptor with matching flags=0x0"
+  },
+  "pixels_nominaux": {
+    "sha256": "a55143faa965b051faaa20b3dbe3ac164db4d575974dab88e0e6875faedb66f3",
+    "octets": 3072016,
+    "reference": "../preparation-a8/admis-ecran.ppm.gz"
+  }
+}

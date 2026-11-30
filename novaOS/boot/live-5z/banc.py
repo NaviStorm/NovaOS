@@ -38,12 +38,25 @@ def enregistrer(nom, contenu):
 
 
 @contextmanager
-def machine(dossier, image, fw, magasin, ram, cpus, video=True, *, cpu_model="max", tcg_threads="multi", supports=(), iommu=False, reserve=None, profil_a8=False):
+def machine(dossier, image, fw, magasin, ram, cpus, video=True, *, cpu_model="max", tcg_threads="multi", supports=(), iommu=False, reserve=None, profil_a8=False, magasin_lecture_seule=False, banque_a8=None):
     dossier.mkdir()
     avant = Path.cwd()
     os.chdir(dossier)
     try:
-        shutil.copyfile(magasin, "variables.fd")
+        if banque_a8 is not None:
+            if not profil_a8 or magasin_lecture_seule:
+                raise ValueError("Banque privée hors profil A8")
+            source = magasin.lstat()
+            if (source.st_nlink != 1 or len(banque_a8) != 2 or
+                    any(not os.path.samestat(source, os.fstat(d.fileno())) for d in banque_a8)):
+                raise ValueError("Descripteurs étrangers à l’unique banque A8")
+            # L’appelant fournit le descripteur déjà contrôlé ; QEMU ne rouvre aucun chemin.
+            variables = "if=pflash,unit=1,format=raw,file.driver=file,file.filename=/dev/fdset/101,file.locking=off"
+        elif magasin_lecture_seule:
+            variables = f"if=pflash,unit=1,format=raw,readonly=on,file={magasin.resolve(strict=True)}"
+        else:
+            shutil.copyfile(magasin, "variables.fd")
+            variables = "if=pflash,unit=1,format=raw,file=variables.fd"
         with open("interne.raw", "xb") as d:
             d.truncate(4 << 20)
         args = ["qemu-system-x86_64", "-machine", "q35,smm=on", "-accel", f"tcg,thread={tcg_threads}",
@@ -52,7 +65,7 @@ def machine(dossier, image, fw, magasin, ram, cpus, video=True, *, cpu_model="ma
                 "-qmp", "stdio", "-monitor", "none", "-S", "-no-reboot", "-no-shutdown",
                 "-gdb", "unix:observateur.sock,server=on,wait=off", "-D", "transactions.log",
                 "-drive", f"if=pflash,unit=0,format=raw,readonly=on,file={fw}",
-                "-drive", "if=pflash,unit=1,format=raw,file=variables.fd",
+                "-drive", variables,
                 "-device", "qemu-xhci,id=usb", "-drive", f"if=none,id=externe,format=raw,readonly=on,file={image}",
                 "-device", "usb-storage,drive=externe,bus=usb.0,bootindex=1",
                 "-drive", "if=none,id=interne,format=raw,file=interne.raw",
@@ -65,6 +78,9 @@ def machine(dossier, image, fw, magasin, ram, cpus, video=True, *, cpu_model="ma
                      "-device", "e1000,netdev=temoin,romfile=",
                      "-object", "filter-dump,id=cap0,netdev=prive,file=intel.pcap",
                      "-object", "filter-dump,id=cap1,netdev=temoin,file=inconnu.pcap"]
+        if banque_a8 is not None:
+            for descripteur in banque_a8:
+                args.extend(["-add-fd", f"fd={descripteur.fileno()},set=101,opaque=banque-a8"])
         if iommu:
             args += ["-device", "intel-iommu,intremap=off,caching-mode=on"]
         if supports:
@@ -80,7 +96,7 @@ def machine(dossier, image, fw, magasin, ram, cpus, video=True, *, cpu_model="ma
             args += ["-add-fd", f"fd={reserve.fileno()},set=99,opaque=remplacement",
                      "-drive","if=none,id=remplacement,format=raw,readonly=on,file.driver=file,file.filename=/dev/fdset/99,file.locking=off"]
         with open("qemu.log", "xb") as log, subprocess.Popen(args, stdin=subprocess.PIPE,
-                stdout=subprocess.PIPE, stderr=log, bufsize=0, pass_fds=tuple(f.fileno() for f in supports) + ((reserve.fileno(),) if reserve else ())) as proc:
+                stdout=subprocess.PIPE, stderr=log, bufsize=0, pass_fds=tuple(f.fileno() for f in supports) + ((reserve.fileno(),) if reserve else ()) + tuple(d.fileno() for d in (banque_a8 or ()))) as proc:
             try:
                 yield Qmp(proc)
             finally:

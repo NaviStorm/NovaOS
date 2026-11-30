@@ -17,6 +17,10 @@ from supports import Edk2VarStore, OWNER, comparer_magasin, pe_info
 PE_AUTORISE = "534af5bff075acdf191d0306d1ccb8da2503341fc04439745b1c757f47770039"
 
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
+from politique_ovmf import verifier_accord
+
+
 def verifier(condition, message):
     if not condition:
         raise ValueError(message)
@@ -34,6 +38,7 @@ def politique(path):
 
 
 def qualifier(media, sortie):
+    verifier_accord("ethernet-pci", sortie, pe=PE_AUTORISE, source=SOURCE)
     out = repertoire(sortie, neuf=True)
     qemu = (
         Path(subprocess.check_output(["brew", "--prefix", "qemu"], text=True).strip())

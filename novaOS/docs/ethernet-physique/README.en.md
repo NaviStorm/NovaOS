@@ -46,3 +46,5 @@ Analogue settings, NVM/eFuse, ASPM, power transitions and firmware sharing are o
 | Driver integration | Private Ethernet v1 test frames at EtherType 0x88b5 on QEMU 82574L. IP exercised separately on VirtIO-net. | Integrate the native broker with the manager and exercise the complete IP path for each family. |
 
 [Network configuration](../architecture-ethernet/reseau-configurable.en.md) · [DHCP and DNS](../architecture-ethernet/dhcp-dns.en.md)
+
+[Final passive candidate and xHCI write attribution](../validation/a8-diagnostic-final/README.en.md)

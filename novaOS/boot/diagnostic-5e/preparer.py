@@ -4,6 +4,7 @@ import argparse
 from datetime import datetime, timedelta, timezone
 from hashlib import sha256
 from pathlib import Path
+import sys
 import re
 import struct
 import subprocess
@@ -19,6 +20,10 @@ from pyfatfs.PyFatFS import PyFatFS
 OWNER = str(UUID("45434150-cdbe-4c63-8fcd-a45fa42834df"))
 BASE = Path(__file__).resolve().parent
 NOVA = BASE.parents[1]
+
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
+from politique_ovmf import verifier_accord
 
 
 def identity(name, phase="5E"):
@@ -74,6 +79,7 @@ def main():
     p.add_argument("--var-tool", default="virt-fw-vars")
     p.add_argument("--phase5h", action="store_true", help="produire aussi le témoin pkg01 et le magasin OVMF inactif")
     a = p.parse_args()
+    verifier_accord("5H" if a.phase5h else "5E", a.out, pe=sha256(a.unsigned.read_bytes()).hexdigest(), gabarit=sha256(a.template.read_bytes()).hexdigest())
     if not a.unsigned.is_file() or not a.template.is_file():
         raise ValueError("Le constructeur exige un PE et un gabarit ordinaires")
     out = a.out.resolve()

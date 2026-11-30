@@ -18,6 +18,10 @@ from scenarios import CAS, CHAMPS
 from supports import OWNER, Edk2VarStore, comparer_magasin
 
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
+from politique_ovmf import verifier_accord
+
+
 def ecrire(p, obj):
     p.write_text(json.dumps(obj, sort_keys=True, indent=2) + "\n")
 
@@ -47,6 +51,7 @@ def variante(body, case, key):
 
 
 def preparer(ref, pe, out):
+    verifier_accord("5R", out, pe=empreinte(pe), source=empreinte(ref))
     out.mkdir(mode=0o700)
     original = out / "original.fd"
     copie = out / "actif.fd"
