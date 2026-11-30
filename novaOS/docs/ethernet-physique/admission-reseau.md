@@ -1,5 +1,7 @@
 # A8 · Réseau actif / Active Ethernet
 
+**Porte OEM toujours fermée.** Une éventuelle signature de production instruit la confiance du chargeur. La délégation physique du réseau exige en plus les preuves de confinement ci-dessous. OEM admission alone grants no network rights. [Dossier FR](oem/README.md) · [EN](oem/README.en.md)
+
 **Maintenir la demande fermée sur MSI GE62 6QC et Dynabook TECRA A50-J.** Le candidat distribué termine avec zéro activation. Une autorisation passive, si elle est ultérieurement accordée, ne délègue aucun droit réseau. [Dossier passif](admission-passive.md) · [Courtier natif](../../kernel/src/hardware/physical_dma.rs) · [Périmètre des pilotes](README.md)
 
 | Porte | Preuve exigée avant demande active | État actuel |

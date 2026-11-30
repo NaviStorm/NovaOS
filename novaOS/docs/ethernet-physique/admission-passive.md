@@ -1,5 +1,7 @@
 # A8 · Diagnostic passif / Passive diagnostic
 
+**Admission OEM du premier EFI, en attente sur chaque PC.** Vérifier la CA tierce 2023 et la politique de révocation avant toute candidature. La signature et les observations requises portent sur les octets de production. Both PCs still require their own OEM decision. [Décision et coûts](oem/README.md) · [English decision](oem/README.en.md) · [Collecte en lecture seule](oem/verification.md)
+
 **Décision demandée ultérieurement, un démarrage et une machine par autorisation. A8 fermé pour les deux PC.** Les contrôles portent sur l’image commune ci-dessous. Le câble réseau reste débranché. Les journaux résident en RAM. [Rapport et empreintes](../validation/preparation-a8/README.md) · [English evidence](../validation/preparation-a8/README.en.md) · [Politique de confiance](confiance-a8.md)
 
 | Cible confirmée par la MOA | Acquis | Inconnues qui subsistent |
