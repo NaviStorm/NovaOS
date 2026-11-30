@@ -56,7 +56,9 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("sortie", type=lambda v: Path(v).resolve())
     p.add_argument("--revision", default="HEAD")
-    p.add_argument("--ipv4", action="store_true", help="Exercer Echo sur le profil NVMe nominal du laboratoire")
+    ip = p.add_mutually_exclusive_group()
+    ip.add_argument("--socle",action="store_true",help="Exercer ARP/IPv4 et NDP/IPv6 avec le NVMe actif")
+    ip.add_argument("--ipv4", action="store_true", help="Exercer Echo sur le profil NVMe nominal du laboratoire")
     p.add_argument("--phase3d", action="store_true", help="Appliquer le raccord de retrait individuel après vérification des modules audités")
     p.add_argument("--cas", nargs="+", choices=("port", "deces", "duo-retrait", "duo-differe", "duo-absent",
                    "duo-sans-reset", "duo-cycles", "duo-reouverture", "duo-postdisque", "duo-concurrence", "duo-disque", "duo-wait-absent", "duo-wait-tardif"))
@@ -67,7 +69,8 @@ def main():
     p.add_argument("--iqe-5l", action="store_true", help="5L : descripteur réservé lors du retrait NIC sur le namespace fictif")
     p.add_argument("--chrono-5l", action="store_true", help="Chronométrer le retrait individuel du profil de laboratoire")
     a = p.parse_args()
-    if a.ipv4 and (a.phase3d or a.cas):
+    profil_ip = a.ipv4 or a.socle
+    if profil_ip and (a.phase3d or a.cas or a.phase4f):
         p.error("--ipv4 utilise uniquement le profil double nominal")
     if a.chrono_5l and (not a.phase3d or a.phase4f or a.sonder_garde or a.cas != ["duo-retrait"]):
         p.error("La chronométrie 5L exige le retrait individuel")
@@ -82,15 +85,15 @@ def main():
         p.error("La sonde de garde exige --phase3d --cas duo-retrait")
     if a.cas and not a.phase3d:
         p.error("--cas nécessite --phase3d")
-    revision = git("rev-parse", "--verify", a.revision + ("^{tree}" if a.ipv4 else "^{commit}")).decode().strip()
-    if a.ipv4 and (NOVA.parent.parent / "OS-build").resolve() not in a.sortie.parents:
+    revision = git("rev-parse", "--verify", a.revision + ("^{tree}" if profil_ip else "^{commit}")).decode().strip()
+    if profil_ip and (NOVA.parent.parent / "OS-build").resolve() not in a.sortie.parents:
         p.error("Le répertoire IPv4 doit être privé sous OS-build")
     a.sortie.mkdir(parents=True, exist_ok=False)
     tmp = Path(os.environ["NOVAOS_TMPDIR"]).resolve(strict=True)
-    with tempfile.TemporaryDirectory(prefix="eth3-duo-src-", dir=a.sortie if a.ipv4 else tmp) as td:
+    with tempfile.TemporaryDirectory(prefix="eth3-duo-src-", dir=a.sortie if profil_ip else tmp) as td:
         root = Path(td)
         paths = ["novaOS", "novaFS", "components"]
-        if a.ipv4:
+        if profil_ip:
             paths += [":(exclude)novaOS/docs", ":(exclude)novaFS/docs"]
         with subprocess.Popen(["git", "-C", NOVA.parent, "archive", revision, *paths],
                               stdout=subprocess.PIPE) as proc:
@@ -110,7 +113,7 @@ def main():
                 raise ValueError(f"Module audité divergent {name}")
             sources[str(path)] = reference
         raccord = {}
-        if a.ipv4:
+        if profil_ip:
             # Conserver le superviseur double audité et compter les en-têtes ELF du socle courant.
             patch = root / "novaOS/tests/ethernet_v1/ipv4_resident_duo.patch"
             appliquer_raccord(root, patch, {"memory/mod.rs"})
@@ -185,8 +188,8 @@ def main():
             result["sonde_5l_sha256"] = hashlib.sha256(sonde_5l.read_bytes()).hexdigest()
         result["raccord_3d"] = raccord
         features = "net-q35-duo"
-        if a.ipv4:
-            features += ",ipv4-icmp-lab"
+        if profil_ip:
+            features += ",net-stack-lab" if a.socle else ",ipv4-icmp-lab"
         if a.phase4f:
             features += ",gestionnaire-4f"
             env["NOVAOS_4E1_CAS"] = a.phase4f
@@ -198,7 +201,7 @@ def main():
             result["modules_4f"] = {name: git("hash-object", root / name).decode().strip() for name in sources}
         if a.sonder_garde:
             result["sonde_garde_sha256"] = hashlib.sha256(sonde.read_bytes()).hexdigest()
-        for cas in a.cas or (("ipv4",) if a.ipv4 else ("port", "deces")):
+        for cas in a.cas or (("reseau" if a.socle else "ipv4",) if profil_ip else ("port", "deces")):
             env["NOVAOS_ETH3_CASE"] = cas
             with (a.sortie / f"{cas}-compilation.log").open("xb") as log:
                 subprocess.run(["rustup", "run", "stable", "cargo", "build", "--offline", "--locked",

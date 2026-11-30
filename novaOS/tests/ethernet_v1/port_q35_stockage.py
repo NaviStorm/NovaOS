@@ -55,8 +55,15 @@ def verifier(chemin, cas, lecteur, avant, pair):
             not re.search(r"DUO panne NIC pid=\d+ generation=1 BME=0 DMA_retenu=26 NVMe_verifie=true",serie) or
             "acteurs=[Exit(9), Exit(0), Exit(0)]" not in serie):
             raise ValueError("Continuité NVMe après la mort du pilote")
-    elif pair.frames != (2 if cas == "ipv4" else 144) or "materiel=Ok(()) retrait=Ok(0) acteurs=[Exit(0), Exit(0), Exit(0)]" not in serie:
+    elif pair.frames != (20 if cas=="reseau" else 2 if cas == "ipv4" else 144) or "materiel=Ok(()) retrait=Ok(0) acteurs=[Exit(0), Exit(0), Exit(0)]" not in serie:
         raise ValueError("Drainage Ethernet incomplet")
+    if cas=="reseau":
+        from relire_socle import verify
+        verify(chemin/"pair.pcap.gz")
+        if (pair.thread.is_alive() or pair.rx_seul!=32 or
+            "RESEAU fermeture credits=8 rx=30 rendus=30 tx_complets=20" not in serie or
+            "RESEAU decode invalides=6 sans_demande=4 correspondances=8 reponses=4" not in serie or not apres_retrait):
+            raise ValueError("Socle réseau ou continuité NVMe en coexistence")
     if cas == "ipv4" and (pair.thread.is_alive() or pair.rx_seul != 16 or
             "IPV4 fermeture credits=8 rx=14 rendus=14 tx_complets=2" not in serie or
             "IPV4 decode invalides=10 sans_demande=2 correspondances=1 reponses=1" not in serie):
@@ -67,7 +74,7 @@ def verifier(chemin, cas, lecteur, avant, pair):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("cas", choices=("port", "deces", "ipv4", *retrait_duo.CAS))
+    p.add_argument("cas", choices=("port", "deces", "ipv4","reseau", *retrait_duo.CAS))
     for nom in ("elf", "sortie", "temoin", "archive", "limine", "lecteur"):
         p.add_argument(nom, type=lambda s: Path(s).resolve())
     p.add_argument("--instantane", action="store_true", help="Relire sous QTest le domaine NVMe pendant la conservation des 26 cadres NIC")
@@ -147,8 +154,10 @@ def main():
                 elif v == "-fw_cfg" and "opt/novaos/boot.fat" in args[i+1]:
                     args[i+1] = f"name=opt/novaos/boot.fat,file={out}/boot.fat"
             dump(out / "arguments.json", args)
-            if a.cas == "ipv4":
+            if a.cas in ("ipv4","reseau"):
                 from pair_ipv4 import Pair as EchoPeer, private_link
+                if a.cas=="reseau":
+                    from pair_socle import Pair as EchoPeer
                 private_link(args, g.fileno())
                 pair = EchoPeer(h, out, a.cas)
             else:

@@ -167,6 +167,15 @@ class Pair:
                             if self.temoin_ipv4 and i % 4 == 0:
                                 from pair_ipv4 import LOCAL, PEER, IP_LOCAL, IP_PEER, packet
                                 frame = packet(LOCAL, PEER, IP_PEER, IP_LOCAL, 8, 1, i, b"temoin")
+                            elif getattr(self,"temoin_socle",False) and i in (2,6,10,14):
+                                from pair_socle import discover, echo
+                                from ipaddress import ip_address
+                                if i in (2,10):
+                                    frame=discover(PEER,LOCAL,IP_PEER,IP_LOCAL,True)
+                                else:
+                                    source=ip_address("2001:db8:1::2").packed
+                                    target=ip_address("2001:db8:1::1").packed
+                                    frame=echo(PEER,LOCAL,source,target,False,1,i,b"temoin") if i==6 else discover(PEER,LOCAL,source,target,True)
                             elif i % 2:
                                 frame[6:12] = bytes.fromhex("024e56000002")
                             else:
@@ -259,7 +268,7 @@ def main():
     import cycle_vie
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("arch", choices=("arm", "q35"))
-    p.add_argument("cas", choices=("ipv4", "ipv4-data", "ipv4-revocation", "boite", "data", "deces", "incertain", "endurance", "revocation", "veille", "filtre", "court", "temoin16", "port","plein","mesure60","mesure1514", "mixte100k","historique100k","historique1514","ancien","choix-data","segment-interrompu","recu-collecte", *cycle_vie.NOUVEAUX, *PERF))
+    p.add_argument("cas", choices=("reseau","reseau-data","reseau-revocation","ipv4", "ipv4-data", "ipv4-revocation", "boite", "data", "deces", "incertain", "endurance", "revocation", "veille", "filtre", "court", "temoin16", "port","plein","mesure60","mesure1514", "mixte100k","historique100k","historique1514","ancien","choix-data","segment-interrompu","recu-collecte", *cycle_vie.NOUVEAUX, *PERF))
     for name in ("elf", "sortie", "temoin", "archive", "limine", "relais"):
         p.add_argument(name, type=lambda v: Path(v).resolve())
     p.add_argument("--sans-reset-perf", action="store_true", help="Même ELF ARM echo1514-reset, seule l’offre PCI du bit 40 change")
@@ -268,6 +277,7 @@ def main():
     p.add_argument("--cycle-vie", action="store_true", help="Vérifier les reçus et la mémoire du profil 3C")
     p.add_argument("--source-elf", help="Révision de construction attestée par le manifeste SHA256 voisin")
     p.add_argument("--delai", type=int, default=90)
+    p.add_argument("--temoin-socle",action="store_true",help="Ajouter des témoins ARP et IPv6 au filtre historique")
     p.add_argument("--temoin-ipv4", action="store_true", help="Injecter aussi de vrais Echo dans le filtre historique 0x88b5")
     p.add_argument("--six-boites-4d",action="store_true",help="Contrôler six boîtes déjà attribuées avant l’ouverture du port")
     p.add_argument("--gestionnaire-4f", metavar="SCENARIO", help="Contrôler la reprise et les ressources du profil Q35")
@@ -278,9 +288,12 @@ def main():
     p.add_argument("--cpu-max", action="store_true", help="Témoin ArmVirt avec RNDR et chargeur direct")
     p.add_argument("--limine-arm", type=Path, help="Second étage Limine de laboratoire identifié")
     a = p.parse_args()
+    if a.temoin_socle and not a.temoin_ipv4:
+        p.error("--temoin-socle exige le profil témoin IPv4")
     if a.temoin_ipv4 and a.cas != "filtre":
         p.error("le témoin IPv4 exige le filtre historique")
-    ipv4 = a.cas in ("ipv4","ipv4-data","ipv4-revocation")
+    socle = a.cas.startswith("reseau")
+    ipv4 = socle or a.cas in ("ipv4","ipv4-data","ipv4-revocation")
     if a.gestionnaire_4f and (a.arch != "q35" or not a.cycle_vie or a.gestionnaire_4e1 or a.gestionnaire_4d):
         p.error("La vérification 4F exige le profil Q35 avec cycle de vie")
     if a.six_boites_4d and (not a.gestionnaire_4d or a.cas!="port"):
@@ -435,9 +448,14 @@ def main():
                     witness_start = digest(witness)
                     args.extend(["-drive",f"if=none,id=temoin,format=raw,file={witness}",
                                  "-device","ide-hd,drive=temoin,bus=ide.1"])
-                peer = pair_ipv4.Pair(host,out,a.cas)
+                if socle:
+                    from pair_socle import Pair as DualPeer
+                    peer = DualPeer(host,out,a.cas)
+                else:
+                    peer = pair_ipv4.Pair(host,out,a.cas)
             else:
                 peer = Pair(host,out,virtio_net_pair,a.cas,a.temoin_ipv4)
+                peer.temoin_socle=a.temoin_socle
                 if a.temoin_ipv4:
                     import pair_ipv4
                     pair_ipv4.private_link(args, guest.fileno())
@@ -513,7 +531,7 @@ def main():
                 report["dma"]=vtd_trafic(out, cycle_vie.nombre_cycles(a.cas,"q35") if a.cycle_vie else 1)
             if a.arch=="arm":
                 if ipv4:
-                    retained = cycle_vie.pages_retenues(0, 0) if a.cas == "ipv4-revocation" else set()
+                    retained = cycle_vie.pages_retenues(1 if socle else 0, 0) if a.cas.endswith("-revocation") else set()
                     report["domaines"] = cycle_vie.domaines_arm(out, retained)
                 elif "NET ARM bilan" in serial and a.cas!="endurance" and not a.cycle_vie:
                     report["domaines"]=verifier_domaines(out,True,ethernet=True,quarantaine="quarantaine disque_lisible=true" in serial)

@@ -10,7 +10,7 @@ import sys
 
 REPO = Path(__file__).resolve().parents[3]
 TRIPLES = {"q35": "x86_64-unknown-none", "arm": "aarch64-unknown-none-softfloat"}
-MODES = ("ipv4", "ipv4-data", "ipv4-revocation", "historique-88b5")
+MODES = ("reseau","reseau-data","reseau-revocation","ipv4", "ipv4-data", "ipv4-revocation", "historique-88b5")
 
 
 def empreinte(path):
@@ -49,6 +49,8 @@ def main():
     target = out/("cargo-"+args.arch)
     historical = args.cas == "historique-88b5"
     feature = "ethernet-v1-port" if historical else "ipv4-icmp-lab"
+    if args.cas.startswith("reseau"):
+        feature = "net-stack-lab"
     env = dict(os.environ, RUSTC=rustc, CARGO_TARGET_DIR=str(target), NOVAOS_ETH3_CASE="veille" if historical else args.cas,
                PYTHONDONTWRITEBYTECODE="1", NOVAOS_TMPDIR=str(wt/"tmp"),
                PATH=str(python.parent) + os.pathsep + os.environ["PATH"])
@@ -66,10 +68,17 @@ def main():
     if args.arch=="arm":
         cmd += ["--esp-verifiee","--limine-arm",str(tools/"limine-a72.EFI")]
     if historical:
-        cmd.append("--temoin-ipv4")
+        cmd.extend(["--temoin-ipv4","--temoin-socle"])
     subprocess.run(cmd,cwd=REPO,env=env,check=True)
-    from relire_ipv4 import verify
-    verify(run/"observation/pair.pcap.gz")
+    if args.cas.startswith("reseau"):
+        from relire_socle import verify
+    else:
+        from relire_ipv4 import verify
+    capture=run/"observation/pair.pcap.gz"
+    verify(capture)
+    if historical:
+        from relire_socle import verify_legacy
+        verify_legacy(capture)
 
 
 if __name__=="__main__":
