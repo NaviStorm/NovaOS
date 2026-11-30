@@ -31,12 +31,23 @@ pub struct Page {
 }
 pub static PAGES: &[Page] = &[
     Page {
+        name:"resolve",provider:"shell",
+        description:Text("Resolve a DNS name through the delegated service.","Résoudre un nom DNS via le service délégué."),
+        syntax:Text::same("resolve NAME A|AAAA"),
+        arguments:Text("A requests IPv4, AAAA requests IPv6.","A demande une adresse IPv4, AAAA une adresse IPv6."),
+        examples:Text::same("resolve node.test AAAA"),
+        rights:Text::same("RESOLVE"),
+        effects:Text("Returns one address and its remaining TTL.","Renvoie une adresse et son TTL restant."),
+        limits:Text("UDP DNS without DNSSEC. Errors 41–44 cover no data, server failure, truncation and missing server.","DNS sur UDP sans DNSSEC. Les erreurs 41 à 44 indiquent une absence de données, un échec serveur, une troncature ou une absence de serveur."),
+        topics:&[],
+    },
+    Page {
         name:"netctl",provider:"shell",
         description:Text("Inspect or configure the delegated IP interface.","Consulter ou configurer l’interface IP déléguée."),
-        syntax:Text::same("netctl show | route show | address set ADDRESS/PREFIX | route add NETWORK/PREFIX via GATEWAY | route del NETWORK/PREFIX"),
-        arguments:Text("Use IPv4 or IPv6 literals with a prefix length.","Utiliser des adresses littérales IPv4 ou IPv6 et une longueur de préfixe."),
-        examples:Text::same("netctl show ; netctl route show"),
-        rights:Text("OBSERVE for queries. CONFIGURE for changes.","OBSERVE pour consulter. CONFIGURE pour modifier."),
+        syntax:Text::same("netctl show | route show | address set ADDRESS/PREFIX | route add NETWORK/PREFIX via GATEWAY | route del NETWORK/PREFIX | lease|renew|release 4|6 | prefix 6 | dns show|auto|set ADDRESS... | resolve NAME A|AAAA"),
+        arguments:Text("Use 4/6 for the lease family. dns set accepts a list of admitted addresses. dns auto restores DHCP DNS.","4/6 choisit la famille du bail. dns set accepte une liste d’adresses admises. dns auto rétablit les DNS de DHCP."),
+        examples:Text::same("netctl show ; netctl lease 4 ; netctl dns show ; netctl resolve node.test AAAA"),
+        rights:Text("OBSERVE reads interface state. CONFIGURE changes leases and DNS servers. RESOLVE submits DNS questions.","OBSERVE lit l’état de l’interface. CONFIGURE modifie les baux et les serveurs DNS. RESOLVE interroge le DNS."),
         effects:Text("A successful update publishes one generation.","Une modification réussie publie une génération."),
         limits:Text("Requires delegated network service channels. Live sockets can delay configuration.","Nécessite les canaux délégués du service réseau. Des sockets ouvertes peuvent différer une modification."),
         topics:&[],

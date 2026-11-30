@@ -182,18 +182,28 @@ Le courtier tmp sérialise les opérations internes CREATE, REMOVE et IO dans un
 | flux_tcp | 10 | STATUS | [tcp.rs](../abi/tcp.rs) | [operate](../user/ethernet/tcp_session.rs#L294) | [Session::status](../libs/nova-system/src/tcp.rs#L168) |
 | flux_tcp | 11 | REVOKE | [tcp.rs](../abi/tcp.rs) | [operate](../user/ethernet/tcp_session.rs#L294) | [Session::revoke](../libs/nova-system/src/tcp.rs#L144) |
 | flux_tcp | 12 | WAIT | [tcp.rs](../abi/tcp.rs) | [operate](../user/ethernet/tcp_session.rs#L294) | [Session::wait](../libs/nova-system/src/tcp.rs#L148) |
-| configuration_ip | 11 | BOUND_PORT | [net_config.rs](../abi/net_config.rs) | [configure](../user/ethernet/config_hub.rs#L223) | [Session::request](../libs/nova-system/src/network.rs#L75) |
-| configuration_ip | 1 | DISCOVER | [net_config.rs](../abi/net_config.rs) | [apply](../user/ethernet/config_service.rs#L51) | [Session::request](../libs/nova-system/src/network.rs#L75) |
-| configuration_ip | 2 | INTERFACE4 | [net_config.rs](../abi/net_config.rs) | [apply](../user/ethernet/config_service.rs#L51) | [Session::request](../libs/nova-system/src/network.rs#L75) |
-| configuration_ip | 3 | INTERFACE6 | [net_config.rs](../abi/net_config.rs) | [apply](../user/ethernet/config_service.rs#L51) | [Session::request](../libs/nova-system/src/network.rs#L75) |
-| configuration_ip | 4 | ROUTE | [net_config.rs](../abi/net_config.rs) | [apply](../user/ethernet/config_service.rs#L51) | [Session::request](../libs/nova-system/src/network.rs#L75) |
-| configuration_ip | 5 | BEGIN | [net_config.rs](../abi/net_config.rs) | [apply](../user/ethernet/config_service.rs#L51) | [Session::request](../libs/nova-system/src/network.rs#L75) |
-| configuration_ip | 6 | ADDRESS | [net_config.rs](../abi/net_config.rs) | [apply](../user/ethernet/config_service.rs#L51) | [Session::request](../libs/nova-system/src/network.rs#L75) |
-| configuration_ip | 7 | INSTALL | [net_config.rs](../abi/net_config.rs) | [apply](../user/ethernet/config_service.rs#L51) | [Session::request](../libs/nova-system/src/network.rs#L75) |
-| configuration_ip | 8 | REMOVE | [net_config.rs](../abi/net_config.rs) | [apply](../user/ethernet/config_service.rs#L51) | [Session::request](../libs/nova-system/src/network.rs#L75) |
-| configuration_ip | 9 | COMMIT | [net_config.rs](../abi/net_config.rs) | [apply](../user/ethernet/config_service.rs#L51) | [Session::request](../libs/nova-system/src/network.rs#L75) |
-| configuration_ip | 10 | ABORT | [net_config.rs](../abi/net_config.rs) | [apply](../user/ethernet/config_service.rs#L51) | [Session::request](../libs/nova-system/src/network.rs#L75) |
-| configuration_ip | 12 | CLOSE | [net_config.rs](../abi/net_config.rs) | [apply](../user/ethernet/config_service.rs#L51) | [Session::request](../libs/nova-system/src/network.rs#L75) |
+| configuration_ip | 11 | BOUND_PORT | [net_config.rs](../abi/net_config.rs) | [configure](../user/ethernet/config_hub.rs#L223) | [Session::request](../libs/nova-system/src/network.rs#L146) |
+| configuration_ip | 1 | DISCOVER | [net_config.rs](../abi/net_config.rs) | [apply](../user/ethernet/config_service.rs#L51) | [Session::request](../libs/nova-system/src/network.rs#L146) |
+| configuration_ip | 2 | INTERFACE4 | [net_config.rs](../abi/net_config.rs) | [apply](../user/ethernet/config_service.rs#L51) | [Session::request](../libs/nova-system/src/network.rs#L146) |
+| configuration_ip | 3 | INTERFACE6 | [net_config.rs](../abi/net_config.rs) | [apply](../user/ethernet/config_service.rs#L51) | [Session::request](../libs/nova-system/src/network.rs#L146) |
+| configuration_ip | 4 | ROUTE | [net_config.rs](../abi/net_config.rs) | [apply](../user/ethernet/config_service.rs#L51) | [Session::request](../libs/nova-system/src/network.rs#L146) |
+| configuration_ip | 5 | BEGIN | [net_config.rs](../abi/net_config.rs) | [apply](../user/ethernet/config_service.rs#L51) | [Session::request](../libs/nova-system/src/network.rs#L146) |
+| configuration_ip | 6 | ADDRESS | [net_config.rs](../abi/net_config.rs) | [apply](../user/ethernet/config_service.rs#L51) | [Session::request](../libs/nova-system/src/network.rs#L146) |
+| configuration_ip | 7 | INSTALL | [net_config.rs](../abi/net_config.rs) | [apply](../user/ethernet/config_service.rs#L51) | [Session::request](../libs/nova-system/src/network.rs#L146) |
+| configuration_ip | 8 | REMOVE | [net_config.rs](../abi/net_config.rs) | [apply](../user/ethernet/config_service.rs#L51) | [Session::request](../libs/nova-system/src/network.rs#L146) |
+| configuration_ip | 9 | COMMIT | [net_config.rs](../abi/net_config.rs) | [apply](../user/ethernet/config_service.rs#L51) | [Session::request](../libs/nova-system/src/network.rs#L146) |
+| configuration_ip | 10 | ABORT | [net_config.rs](../abi/net_config.rs) | [apply](../user/ethernet/config_service.rs#L51) | [Session::request](../libs/nova-system/src/network.rs#L146) |
+| configuration_ip | 12 | CLOSE | [net_config.rs](../abi/net_config.rs) | [apply](../user/ethernet/config_service.rs#L51) | [Session::request](../libs/nova-system/src/network.rs#L146) |
+| reseau_automatique | 1 | LEASE | [net_auto.rs](../abi/net_auto.rs) | [command](../user/ethernet/auto_service.rs#L292) | [Session::automatic](../libs/nova-system/src/network.rs#L75) |
+| reseau_automatique | 2 | RENEW | [net_auto.rs](../abi/net_auto.rs) | [command](../user/ethernet/auto_service.rs#L292) | [Session::automatic](../libs/nova-system/src/network.rs#L75) |
+| reseau_automatique | 3 | RELEASE | [net_auto.rs](../abi/net_auto.rs) | [command](../user/ethernet/auto_service.rs#L292) | [Session::automatic](../libs/nova-system/src/network.rs#L75) |
+| reseau_automatique | 4 | SERVERS | [net_auto.rs](../abi/net_auto.rs) | [command](../user/ethernet/auto_service.rs#L292) | [Session::automatic](../libs/nova-system/src/network.rs#L75) |
+| reseau_automatique | 5 | SET | [net_auto.rs](../abi/net_auto.rs) | [command](../user/ethernet/auto_service.rs#L292) | [Session::automatic](../libs/nova-system/src/network.rs#L75) |
+| reseau_automatique | 10 | PREFIX | [net_auto.rs](../abi/net_auto.rs) | [command](../user/ethernet/auto_service.rs#L292) | [Session::automatic](../libs/nova-system/src/network.rs#L75) |
+| reseau_automatique | 7 | NAME_START | [net_auto.rs](../abi/net_auto.rs) | [command](../user/ethernet/auto_service.rs#L292) | [Session::resolve](../libs/nova-system/src/network.rs#L113) |
+| reseau_automatique | 8 | NAME_MORE | [net_auto.rs](../abi/net_auto.rs) | [command](../user/ethernet/auto_service.rs#L292) | [Session::resolve](../libs/nova-system/src/network.rs#L113) |
+| reseau_automatique | 9 | NAME_END | [net_auto.rs](../abi/net_auto.rs) | [command](../user/ethernet/auto_service.rs#L292) | [Session::resolve](../libs/nova-system/src/network.rs#L113) |
+| reseau_automatique | 6 | LOOKUP | [net_auto.rs](../abi/net_auto.rs) | [lookup](../user/ethernet/auto_service.rs#L237) | [Session::resolve](../libs/nova-system/src/network.rs#L113) |
 
 ## Utiliser le registre
 

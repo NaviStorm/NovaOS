@@ -268,7 +268,7 @@ def main():
     import cycle_vie
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("arch", choices=("arm", "q35"))
-    p.add_argument("cas", choices=("config-shell","config4","config6","tcp4","tcp6","udp","udp-data","reseau","reseau-data","reseau-revocation","ipv4", "ipv4-data", "ipv4-revocation", "boite", "data", "deces", "incertain", "endurance", "revocation", "veille", "filtre", "court", "temoin16", "port","plein","mesure60","mesure1514", "mixte100k","historique100k","historique1514","ancien","choix-data","segment-interrompu","recu-collecte", *cycle_vie.NOUVEAUX, *PERF))
+    p.add_argument("cas", choices=("auto-shell","config-shell","config4","config6","tcp4","tcp6","udp","udp-data","reseau","reseau-data","reseau-revocation","ipv4", "ipv4-data", "ipv4-revocation", "boite", "data", "deces", "incertain", "endurance", "revocation", "veille", "filtre", "court", "temoin16", "port","plein","mesure60","mesure1514", "mixte100k","historique100k","historique1514","ancien","choix-data","segment-interrompu","recu-collecte", *cycle_vie.NOUVEAUX, *PERF))
     for name in ("elf", "sortie", "temoin", "archive", "limine", "relais"):
         p.add_argument(name, type=lambda v: Path(v).resolve())
     p.add_argument("--sans-reset-perf", action="store_true", help="Même ELF ARM echo1514-reset, seule l’offre PCI du bit 40 change")
@@ -296,8 +296,9 @@ def main():
         p.error("le témoin IPv4 exige le filtre historique")
     socle = a.cas.startswith("reseau")
     udp = a.cas in ("udp","udp-data")
-    configurable=a.cas in ("config4","config6","config-shell")
-    shell=a.cas=="config-shell"
+    configurable=a.cas in ("config4","config6","config-shell","auto-shell")
+    automatic=a.cas=="auto-shell"
+    shell=a.cas=="config-shell" or automatic
     if a.sonder_adresses and (not shell or a.commandes):
         p.error("sonde réservée au dialogue standard de config-shell")
     tcp = configurable or a.cas in ("tcp4","tcp6")
@@ -466,7 +467,10 @@ def main():
                 if tcp:
                     import pair_tcp
                     if shell:
-                        peer_class = config_console.AddressPeer if a.sonder_adresses else config_console.SilentPeer
+                        if automatic:
+                            from pair_auto import AutoPeer as peer_class
+                        else:
+                            peer_class = config_console.AddressPeer if a.sonder_adresses else config_console.SilentPeer
                         peer = peer_class(host, out, a.cas)
                     elif configurable:
                         import pair_config
@@ -504,7 +508,11 @@ def main():
                             console=stack.enter_context(socket.socket(socket.AF_UNIX,socket.SOCK_STREAM))
                             console.connect(str(console_path))
                             console.setblocking(False)
-                            dialogue=config_console.Dialogue(a.commandes, peer if a.sonder_adresses else None)
+                            if automatic:
+                                from pair_auto import AutoDialogue
+                                dialogue=AutoDialogue(a.commandes, peer)
+                            else:
+                                dialogue=config_console.Dialogue(a.commandes, peer if a.sonder_adresses else None)
                         qmp(vm,"cont")
                         limit=time.monotonic()+a.delai
                         while time.monotonic()<limit and vm.poll() is None:
@@ -597,8 +605,11 @@ def main():
                                  intact=(witness_end == witness_start and proof["octets_ecrits"] == proof["ecritures"] == 0))
                 if shell:
                     report["commandes"]=dialogue.verified(serial)
-                    if peer.error or peer.thread.is_alive() or peer.frames != (2 if a.sonder_adresses else 0):
+                    if peer.error or peer.thread.is_alive() or (not automatic and peer.frames != (2 if a.sonder_adresses else 0)):
                         raise ValueError(f"trafic imprévu du shell : {peer.frames} trames, {peer.error}")
+                    if automatic:
+                        from relire_auto import verify
+                        report["auto"]=verify(out/"pair.pcap.gz",serial)
                     if a.sonder_adresses:
                         config_console.verify_addresses(out / "pair.pcap.gz")
                     report["succes"]=pair_tcp.verify_isolation(report,serial)

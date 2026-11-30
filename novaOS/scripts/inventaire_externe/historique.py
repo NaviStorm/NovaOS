@@ -29,7 +29,14 @@ AXES = {
 }
 STATUS_FIELDS = ("introduced","first_available","stabilized","deprecated","deprecated_date",
                  "removal_planned","removed","replacement")
-INPUTS = ("observations.csv","sdk-apple.csv","historique-natif.csv","sdk-nova.csv","winmd.csv","udp-v1.csv","tcp-v1.csv","configuration-ip-v1.csv")
+# Ordre d’intégration des profils du réseau ; leurs éditions restent distinctes des livraisons.
+NETWORK_EDITIONS = {
+    "v0.25.0-udp-lab": "udp-v1.csv",
+    "v0.25.0-tcp-lab": "tcp-v1.csv",
+    "v0.25.0-config-lab": "configuration-ip-v1.csv",
+    "v0.25.0-auto-lab": "dhcp-dns-v1.csv",
+}
+INPUTS = ("observations.csv","sdk-apple.csv","historique-natif.csv","sdk-nova.csv","winmd.csv", *NETWORK_EDITIONS.values())
 
 
 def availability_class(row):
@@ -207,7 +214,8 @@ def main():
         def edition_key(r):
             if r["provider"]=="novaos":
                 from natif import REVISIONS
-                return (r["edition_axis"],list(REVISIONS).index(r["edition"]),(),r["module"])
+                order = (*REVISIONS, *NETWORK_EDITIONS)
+                return (r["edition_axis"], order.index(r["edition"]), (), r["module"])
             segments=re.findall(r"\d+|\D+",r["edition"])
             normalized=tuple((0,int(s)) if s.isdigit() else (1,s) for s in segments)
             return (r["edition_axis"],0,normalized,r["module"])

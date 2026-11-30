@@ -10,7 +10,7 @@ import sys
 
 REPO = Path(__file__).resolve().parents[3]
 TRIPLES = {"q35": "x86_64-unknown-none", "arm": "aarch64-unknown-none-softfloat"}
-MODES = ("config-shell","config4","config6","tcp4","tcp6","udp","udp-data","reseau","reseau-data","reseau-revocation","ipv4", "ipv4-data", "ipv4-revocation", "historique-88b5")
+MODES = ("auto-shell","config-shell","config4","config6","tcp4","tcp6","udp","udp-data","reseau","reseau-data","reseau-revocation","ipv4", "ipv4-data", "ipv4-revocation", "historique-88b5")
 
 
 def empreinte(path):
@@ -39,10 +39,10 @@ def main():
                         help="config-shell : réutiliser le novaos.elf archivé dans observation/ avec son manifeste")
     parser.add_argument("--sonder-adresses", action="store_true", help="sonder les adresses appliquées depuis nsh")
     args = parser.parse_args()
-    if args.commandes and args.cas!="config-shell": parser.error("--commandes nécessite config-shell")
-    if args.elf_qualifie and args.cas != "config-shell":
+    if args.commandes and args.cas not in ("config-shell","auto-shell"): parser.error("--commandes nécessite config-shell")
+    if args.elf_qualifie and args.cas not in ("config-shell","auto-shell"):
         parser.error("--elf-qualifie nécessite config-shell")
-    if args.sonder_adresses and (args.cas != "config-shell" or args.commandes):
+    if args.sonder_adresses and (args.cas not in ("config-shell","auto-shell") or args.commandes):
         parser.error("--sonder-adresses utilise le dialogue config-shell par défaut")
     out = args.sortie.resolve()
     root = (REPO.parent/"OS-build").resolve(strict=True)
@@ -62,6 +62,8 @@ def main():
         feature = "net-stack-lab"
     if args.cas in ("tcp4","tcp6"):
         feature = "tcp-lab"
+    if args.cas=="auto-shell":
+        feature="net-auto-lab"
     if args.cas.startswith("config"):
         feature = "net-config-lab"
     if args.cas in ("udp","udp-data"):
@@ -71,7 +73,7 @@ def main():
                PATH=str(python.parent) + os.pathsep + os.environ["PATH"])
     env.pop("NOVAOS_ETH3B_DETAIL",None)
     env.pop("NOVAOS_TCP_ENTROPY",None)
-    if args.arch == "arm" and args.cas in ("tcp4", "tcp6","config4","config6","config-shell"):
+    if args.arch == "arm" and args.cas in ("tcp4", "tcp6","config4","config6","config-shell","auto-shell"):
         env["NOVAOS_TCP_ENTROPY"] = "qemu-max-rndr"
     if args.elf_qualifie:
         elf = args.elf_qualifie.resolve(strict=True)
@@ -88,14 +90,14 @@ def main():
                           rustc=subprocess.check_output([rustc,"--version"],text=True).strip())
         if args.cas in ("config4","config6","tcp4","tcp6","udp","udp-data"):
             construction["applications"]={name:acteur_charge(elf,name) for name in ("udp_app_a","udp_app_b")}
-        if args.cas=="config-shell":
+        if args.cas in ("config-shell","auto-shell"):
             construction["applications"]={"nsh":acteur_charge(elf,"nsh","elf"),"observateur":acteur_charge(elf,"udp_app_b")}
     (run/"construction.json").write_text(json.dumps(construction,indent=2)+"\n")
     cmd = [str(python),"-B",str(Path(__file__).with_name("port_qemu.py")),args.arch,"filtre" if historical else args.cas,str(elf),
            str(run/"observation"),str(wt/"pilote-virtio-net"),str(wt/"archives-virtio-net"),
            str(tools/"limine-enroll"),str(tools/"BOOTAA64.EFI"),"--delai","90"]
     if args.arch=="arm":
-        if args.cas in ("tcp4","tcp6","config4","config6","config-shell"):
+        if args.cas in ("tcp4","tcp6","config4","config6","config-shell","auto-shell"):
             cmd.append("--cpu-max")
         cmd += ["--esp-verifiee","--limine-arm",str(tools/"limine-a72.EFI")]
     if historical:
@@ -104,7 +106,7 @@ def main():
     if args.sonder_adresses:
         cmd.append("--sonder-adresses")
     subprocess.run(cmd,cwd=REPO,env=env,check=True)
-    if args.cas=="config-shell":
+    if args.cas in ("config-shell","auto-shell"):
         return
     if args.cas.startswith("config"):
         from relire_config import verify as verify_config

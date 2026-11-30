@@ -95,3 +95,19 @@ COMMIT = "Session::request"
 ABORT = "Session::request"
 BOUND_PORT = "Session::request"
 CLOSE = "Session::request"
+
+[reseau_automatique]
+source = "abi/net_auto.rs"
+sdk_module = "network"
+groups = [["user/ethernet/auto_service.rs#command", "LEASE RENEW RELEASE SERVERS SET PREFIX NAME_START NAME_MORE NAME_END"], ["user/ethernet/auto_service.rs#lookup", "LOOKUP"]]
+[reseau_automatique.api]
+LEASE = "Session::automatic"
+RENEW = "Session::automatic"
+RELEASE = "Session::automatic"
+SERVERS = "Session::automatic"
+SET = "Session::automatic"
+PREFIX = "Session::automatic"
+LOOKUP = "Session::resolve"
+NAME_START = "Session::resolve"
+NAME_MORE = "Session::resolve"
+NAME_END = "Session::resolve"

@@ -16,7 +16,7 @@ TARGETS = {"x86_64": "x86_64-unknown-none", "aarch64": "aarch64-unknown-none-sof
 def sources():
     members = {p.relative_to(ROOT).as_posix(): p for p in (ROOT / SDK / "src").rglob("*.rs")}
     for name in ("LICENSE", "abi/native.rs", "abi/bulk_call.rs", "abi/files.rs", "abi/file_tx.rs",
-                 "abi/udp.rs", "abi/tcp.rs", "abi/net_config.rs", "user/gate.rs", "user/storage/runtime.rs", "user/storage/client_io.rs",
+                 "abi/udp.rs", "abi/tcp.rs", "abi/net_config.rs", "abi/net_auto.rs", "user/gate.rs", "user/storage/runtime.rs", "user/storage/client_io.rs",
                  "user/storage/fileapi.rs", "user/storage/file_transactions.rs", "user/novafs/service.ld",
                  "user/ethernet/udp_app.rs", "user/ethernet/udp_app_b.rs", "tests/ethernet_v1/udp_app_b.cpp",
                  "tests/ethernet_v1/udp_app_c.c", "user/ethernet/tcp_app.rs", "tests/ethernet_v1/tcp_app_b.cpp",
@@ -41,6 +41,7 @@ def package_bytes():
         "The command builds the Rust library with its C v1 symbols and both lab application ELFs. "
         "C11 and C++ link against the same Rust implementation.\n\n"
         "Le profil config lie un observateur Rust et le client C11/C++ du banc. "
+        "Le profil auto inclut la résolution DNS via Rust, C11 et C++. / The auto profile includes DNS resolution from Rust, C11 and C++.\n\n"
         "The config profile links a Rust observer and the C11/C++ lab client.\n\n"
         "```sh\npython3 sdk.py --arch x86_64 --out out-x86_64\n"
         "python3 sdk.py --arch aarch64 --out out-aarch64\n"
@@ -68,8 +69,8 @@ def build(arch, output, protocol="udp"):
     target = TARGETS[arch]
     common = ["--edition=2024", "--target", target, "-Cpanic=abort", "-Copt-level=s",
               "-Crelocation-model=static", "-Cno-redzone=yes", f"--remap-path-prefix={ROOT}=."]
-    configurable = protocol == "config"
-    tcp = protocol in ("tcp", "config")
+    configurable = protocol in ("auto", "config")
+    tcp = protocol in ("auto","tcp", "config")
     features = ["network-v1", "udp-v1-ffi", "tcp-v1-ffi"] if configurable else [protocol + "-v1-ffi"]
     library = output / f"libnova_system_{protocol}.rlib"
     subprocess.run([rustc, *common, "--crate-type=rlib", "--crate-name", "nova_system",
@@ -84,6 +85,7 @@ def build(arch, output, protocol="udp"):
                                         ("clang++", f"{legacy}_app_b.cpp", ["-std=c++20", "-fno-exceptions", "-fno-rtti", "-nostdinc++"])):
         obj = output / (filename + ".o")
         subprocess.run([compiler, *flags, *language, *(["-DNOVA_NET_CONFIG"] if configurable else []),
+                        *(["-DNOVA_NET_AUTO","-DNOVA_NET_CONSOLE"] if protocol=="auto" else []),
                         "-Os", "-ffreestanding", "-fno-stack-protector",
                         "-fno-builtin", "-Wall", "-Wextra", "-Werror", "-Iinclude/nova", "-c",
                         Path("tests/ethernet_v1") / filename, "-o", obj], cwd=ROOT, check=True)
@@ -106,7 +108,7 @@ if __name__ == "__main__":
     command.add_argument("--check", type=Path)
     command.add_argument("--arch", choices=TARGETS)
     parser.add_argument("--out", type=Path)
-    parser.add_argument("--protocol", choices=("udp", "tcp", "config"), default="udp")
+    parser.add_argument("--protocol", choices=("udp", "tcp", "config","auto"), default="udp")
     args = parser.parse_args()
     if args.pack:
         args.pack.write_bytes(package_bytes())

@@ -34,8 +34,141 @@ fn connected(address: IpAddr, prefix: u8) -> Option<IpAddr> {
 fn output(w: &mut impl Write, args: fmt::Arguments) -> Result<()> {
     w.write_fmt(args).map_err(|_| REFUSED)
 }
+fn automatic(s: &mut Session, args: &[&str], w: &mut impl Write, fr: bool) -> Result<bool> {
+    use nova_system::network::automatic as a;
+    match args {
+        ["lease", family] | ["renew", family] | ["release", family] => {
+            let f = match *family {
+                "4" => 4,
+                "6" => 6,
+                _ => return Err(BAD_ARGUMENT),
+            };
+            let op = match args[0] {
+                "lease" => a::LEASE,
+                "renew" => a::RENEW,
+                _ => a::RELEASE,
+            };
+            let r = s.automatic(op, f, &[])?;
+            if op == a::LEASE {
+                let states = if fr {
+                    ["statique", "découverte", "demande", "attribué", "renouvellement", "réattribution", "libération"]
+                } else {
+                    ["static", "discover", "request", "bound", "renew", "rebind", "release"]
+                };
+                let state = states.get(usize::from(r.state)).ok_or(REFUSED)?;
+                output(
+                    w,
+                    format_args!(
+                        "DHCPv{} {} {} {} s T1 {} s T2 {} s\n",
+                        f,
+                        state,
+                        r.address.ok_or(REFUSED)?,
+                        r.value,
+                        r.renew_in,
+                        r.rebind_in
+                    ),
+                )?;
+            } else {
+                output(
+                    w,
+                    format_args!(
+                        "DHCPv{} {}\n",
+                        f,
+                        if fr {
+                            "demande acceptée"
+                        } else {
+                            "request accepted"
+                        }
+                    ),
+                )?;
+            }
+        }
+        ["prefix", "6"] => {
+            let r = s.automatic(a::PREFIX, 6, &[])?;
+            if let Some(ip) = r.address {
+                output(w, format_args!("IA_PD {}/{} {} s\n", ip, r.state, r.value))?;
+            } else {
+                output(
+                    w,
+                    format_args!(
+                        "{}\n",
+                        if fr {
+                            "Aucun préfixe délégué"
+                        } else {
+                            "No delegated prefix"
+                        }
+                    ),
+                )?;
+            }
+        }
+        ["dns", "show"] => {
+            let mut generation = None;
+            for i in 0..4 {
+                let r = s.automatic(a::SERVERS, i, &[])?;
+                if generation
+                    .replace(r.generation)
+                    .is_some_and(|g| g != r.generation)
+                {
+                    return Err(nova_system::raw::REVOKED);
+                }
+                if let Some(ip) = r.address {
+                    output(
+                        w,
+                        format_args!(
+                            "DNS {} {}\n",
+                            if r.state == 0 { "DHCP" } else if fr { "statique" } else { "static" },
+                            ip
+                        ),
+                    )?;
+                } else {
+                    if i == 0 {
+                        output(
+                            w,
+                            format_args!(
+                                "{}\n",
+                                if fr {
+                                    "Aucun serveur DNS"
+                                } else {
+                                    "No DNS server"
+                                }
+                            ),
+                        )?;
+                    }
+                    break;
+                }
+            }
+        }
+        ["dns", "set", servers @ ..] if !servers.is_empty() && servers.len() <= 4 => {
+            let mut list = [0; 68];
+            for (i, s) in servers.iter().enumerate() {
+                let ip = s.parse::<IpAddr>().map_err(|_| BAD_ARGUMENT)?;
+                list[i * 17..i * 17 + 17].copy_from_slice(&a::pack(ip));
+            }
+            s.automatic(a::SET, 0, &list[..17 * servers.len()])?;
+            output(w, format_args!("DNS {} OK\n", if fr { "statique" } else { "static" }))?;
+        }
+        ["dns", "auto"] => {
+            s.automatic(a::SET, 0, &[])?;
+            output(w, format_args!("DNS DHCP OK\n"))?;
+        }
+        ["resolve", name, kind] => {
+            let v6 = match *kind {
+                "A" => false,
+                "AAAA" => true,
+                _ => return Err(BAD_ARGUMENT),
+            };
+            let (ip, ttl) = s.resolve(name, v6)?;
+            output(w, format_args!("{} {} {} TTL {}\n", name, kind, ip, ttl))?;
+        }
+        _ => return Ok(false),
+    }
+    Ok(true)
+}
 pub fn run(s: &mut Session, args: &[&str], w: &mut impl Write, fr: bool) -> Result<()> {
     let info = s.request(Frame::new(Op::Discover))?;
+    if automatic(s, args, w, fr)? {
+        return Ok(());
+    }
     match args {
         [] | ["show"] => {
             let rows = [
@@ -46,15 +179,21 @@ pub fn run(s: &mut Session, args: &[&str], w: &mut impl Write, fr: bool) -> Resu
                 return Err(nova_system::raw::REVOKED);
             }
             for r in rows {
+                let origin = match r.value {
+                    0 => if fr { "statique" } else { "static" },
+                    1 => "DHCP",
+                    _ => return Err(REFUSED),
+                };
                 output(
                     w,
                     format_args!(
-                        "net{} {}/{}  {} {}\n",
+                        "net{} {}/{}  {} {} {}\n",
                         r.interface,
                         r.address.ok_or(REFUSED)?,
                         r.prefix,
                         if fr { "génération" } else { "generation" },
-                        r.generation
+                        r.generation,
+                        origin
                     ),
                 )?;
             }

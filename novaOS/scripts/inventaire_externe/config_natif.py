@@ -2,7 +2,7 @@
 import argparse
 import re
 from collecte import BASE, ROOT, FIELDS, csv_bytes, read_csv
-from udp_natif import row
+from udp_natif import row, preserve_edition
 
 
 def observations():
@@ -16,7 +16,7 @@ def observations():
         (sdk+"include/nova_net_v1.h", "c", "function", "nova.sdk.c.nova_net_v1_",
          r"^static inline \w+ nova_net_v1_(\w+)\([^{}]*?\)(?= \{)"),
         (sdk+"include/nova_net_v1.hpp", "cpp", "method", "nova.sdk.cpp.nova::network::session::",
-         r"^  (?:uint64_t |nova_net_v1_session \*)(\w+)\([^{}]*?\)(?: const)?(?= \{)"),
+         r"^  (?:uint64_t |nova_net_v1_session \*)(discover|native_handle|channels|request)\([^{}]*?\)(?: const)?(?= \{)"),
         ("novaOS/abi/net_config.rs", "rust", "method", "nova.sdk.rust.network::Frame::",
          r"^    pub fn (\w+)\([^{}]*?\) -> [^{}]+?(?= \{)"),
         ("novaOS/abi/net_config.rs", "ipc", "message", "nova.ipc.configuration_ip.",
@@ -42,7 +42,7 @@ if __name__=="__main__":
     cli=argparse.ArgumentParser(description=__doc__)
     cli.add_argument("mode",choices=("build","verify"))
     args=cli.parse_args()
-    result=observations()
+    result=preserve_edition(observations(),"configuration-ip-v1.csv","2fa57e6163e54c33b7d4ce8cd44f68442841ae60")
     data=csv_bytes(FIELDS,result)
     path=BASE/"configuration-ip-v1.csv"
     if args.mode=="build":path.write_bytes(data)

@@ -71,6 +71,77 @@ impl Session {
         (self.requests, self.replies)
     }
 
+    /// Contrôle DHCP/DNS sur le canal délégué, version de protocole NAUT 1.
+    pub fn automatic(&mut self, op: u8, arg: u8, data: &[u8]) -> Result<automatic::ResultRow, u64> {
+        let _guard = RequestGuard::acquire()?;
+        self.automatic_locked(op, arg, data)
+    }
+    fn automatic_locked(
+        &mut self,
+        op: u8,
+        arg: u8,
+        data: &[u8],
+    ) -> Result<automatic::ResultRow, u64> {
+        let mut bytes = [0; automatic::SIZE];
+        let n = automatic::request(op, arg, data, &mut bytes).ok_or(abi::BAD_ARGUMENT)?;
+        automatic::parse(&bytes[..n]).ok_or(abi::BAD_ARGUMENT)?;
+        let tag = next_tag()?;
+        self.tag = tag;
+        runtime::send_for(self.requests, tag, &bytes[..n], runtime::TIMEOUT)?;
+        loop {
+            let r = runtime::receive_for(self.replies, 10_000)?;
+            if r.kind != 1 {
+                return Err(abi::REVOKED);
+            }
+            if r.tag < tag {
+                continue;
+            }
+            if r.tag != tag {
+                return Err(abi::BAD_ARGUMENT);
+            }
+            let (status, row) = automatic::ResultRow::decode(&r.payload[..r.len as usize], op)
+                .ok_or(abi::BAD_ARGUMENT)?;
+            return if status == 0 {
+                Ok(row)
+            } else {
+                Err(status.into())
+            };
+        }
+    }
+
+    /// Première adresse A ou AAAA directement associée au nom demandé et TTL restant.
+    pub fn resolve(&mut self, name: &str, ipv6: bool) -> Result<(core::net::IpAddr, u32), u64> {
+        let bytes = name.strip_suffix('.').unwrap_or(name).as_bytes();
+        if bytes.is_empty() || bytes.len() > 253 || bytes.ends_with(b".") {
+            return Err(abi::BAD_ARGUMENT);
+        }
+        let _guard = RequestGuard::acquire()?;
+        let kind = if ipv6 { 28 } else { 1 };
+        let chunk = automatic::SIZE - automatic::BODY;
+        let mut parts = bytes.chunks(chunk).peekable();
+        let mut first = true;
+        let row = loop {
+            let part = parts.next().ok_or(abi::BAD_ARGUMENT)?;
+            let last = parts.peek().is_none();
+            let op = match (first, last) {
+                (true, true) => automatic::LOOKUP,
+                (true, false) => automatic::NAME_START,
+                (false, false) => automatic::NAME_MORE,
+                (false, true) => automatic::NAME_END,
+            };
+            let r = self.automatic_locked(op, kind, part)?;
+            if last {
+                break r;
+            }
+            first = false;
+        };
+        let addr = row.address.ok_or(abi::BAD_ARGUMENT)?;
+        if addr.is_ipv6() != ipv6 {
+            return Err(abi::BAD_ARGUMENT);
+        }
+        Ok((addr, row.value))
+    }
+
     /// Une seule opération en vol sur le couple de capacités.
     pub fn request(&mut self, m: Frame) -> Result<Frame, u64> {
         if !m.valid_request() {
@@ -177,4 +248,43 @@ pub unsafe extern "C" fn nova_net_v1_channels(
         replies.write(rx);
     }
     0
+}
+
+#[path = "../../../abi/net_auto.rs"]
+pub mod automatic;
+
+/// Contrat C : pointeurs valides, distincts, session exclusive, sortie de 17 octets.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn nova_dns_v1_resolve(
+    session: *mut Session,
+    name: *const u8,
+    len: usize,
+    kind: u8,
+    address: *mut [u8; 17],
+    ttl: *mut u32,
+) -> u64 {
+    if session.is_null()
+        || !session.is_aligned()
+        || name.is_null()
+        || address.is_null()
+        || ttl.is_null()
+        || !ttl.is_aligned()
+        || !(1..=254).contains(&len)
+        || !matches!(kind, 1 | 28)
+    {
+        return abi::BAD_ARGUMENT;
+    }
+    let Ok(s) = core::str::from_utf8(unsafe { core::slice::from_raw_parts(name, len) }) else {
+        return abi::BAD_ARGUMENT;
+    };
+    match unsafe { &mut *session }.resolve(s, kind == 28) {
+        Err(e) => e,
+        Ok((ip, seconds)) => {
+            unsafe {
+                address.write(automatic::pack(ip));
+                ttl.write(seconds);
+            }
+            0
+        }
+    }
 }
