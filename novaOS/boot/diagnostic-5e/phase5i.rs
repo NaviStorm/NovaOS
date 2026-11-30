@@ -40,6 +40,11 @@ fn read(p: *mut pci_io::Protocol, reg: Reg) -> Result<u32, u64> {
 }
 
 pub(crate) fn functions(bs: &efi::BootServices, windows: &[acpi::Ecam]) -> Result<Vec<Function>, u64> {
+    functions_with(bs, windows, |_, _| Ok(()))
+}
+
+pub(crate) fn functions_with(bs: &efi::BootServices, windows: &[acpi::Ecam],
+    mut observer: impl FnMut(&Function, u8) -> Result<(), u64>) -> Result<Vec<Function>, u64> {
     let mut handles = [ptr::null_mut(); MAX_HANDLES];
     let mut bytes = mem::size_of_val(&handles);
     let s = unsafe {
@@ -95,7 +100,8 @@ pub(crate) fn functions(bs: &efi::BootServices, windows: &[acpi::Ecam]) -> Resul
             return Err(REFUS);
         }
         let ident = read(p, Reg::Identity)?;
-        let class = read(p, Reg::Class)? >> 8;
+        let class_revision = read(p, Reg::Class)?;
+        let class = class_revision >> 8;
         let command = read(p, Reg::Command)? as u16;
         let header = read(p, Reg::Header)? as u8;
         if ident as u16 == 0xffff
@@ -109,14 +115,16 @@ pub(crate) fn functions(bs: &efi::BootServices, windows: &[acpi::Ecam]) -> Resul
         } else {
             None
         };
-        out.push(Function {
+        let fonction = Function {
             id,
             ident,
             class,
             command,
             header,
             bridge,
-        });
+        };
+        observer(&fonction, class_revision as u8)?;
+        out.push(fonction);
     }
     Ok(out)
 }

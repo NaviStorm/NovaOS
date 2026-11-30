@@ -1,0 +1,15 @@
+{
+  "octets": 71303168,
+  "sha256": "298759e59200a6e616203918eadbba65a03a8436f1c9051e95658f779f62403d",
+  "efi": "534af5bff075acdf191d0306d1ccb8da2503341fc04439745b1c757f47770039",
+  "pilotes": {
+    "alx": {
+      "elf": "32317b0abb4a807dadbe0e295fbf1f06ee2c6a2ef651833d96752690d68e72c9",
+      "paquet": "e8508f7d4d9a8d82d4acbe0bba4c285ec1155ff1ee72ddd25c4f1fb899b4edbb"
+    },
+    "e1000e": {
+      "elf": "8a25e4d10449d9bc859250b39cf89ac0233e01b1157212aa0eb760da7c562723",
+      "paquet": "138a7a91c8ba6f30737023a950b71b1b9ba708bad31bac45ee00ac719513b9d3"
+    }
+  }
+}

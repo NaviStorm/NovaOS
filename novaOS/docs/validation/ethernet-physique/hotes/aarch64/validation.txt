@@ -1,0 +1,14 @@
+running 11 tests
+test alx_b0_520_tx_rx ... ok
+test commandes_mdio_clauses_et_adresses_par_profil ... ok
+test erreurs_rx_retrait_et_perte_de_recu ... ok
+test identites_et_variantes ... ok
+test intel_82574_520_tx_rx ... ok
+test intel_tgp_520_tx_rx ... ok
+test mappings_errones_et_saturation ... ok
+test programmation_unique_et_sens_des_commandes_mac ... ok
+test refus_rejeu_apres_un_tour_et_writeback_etranger ... ok
+test registres_station_phy_et_irq ... ok
+test revision_propriete_phy_errata_et_repos ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s

@@ -59,6 +59,10 @@ NovaKeyStore est le gardien natif des clés et secrets, distinct de NovaAuth et 
 
 Avant toute publication, examiner **toutes** les URL de push et les réécritures Git effectives, sans exposer de secrets. Pousser par URL GitHub explicite avec un seul refspec de branche et vérifier le SHA sur la même URL. GitHub est la seule destination autorisée. Vérifier que le workflow historique de synchronisation demeure désactivé. [Incident 6C et procédure](novaOS/docs/api-publiques/recette.md#publication)
 
+## Pilotes matériels par famille
+
+Pour chaque nouveau pilote NovaOS, sélectionner dynamiquement une famille puis un profil de révision, de capacités et d’errata. Mutualiser le protocole et les mécanismes communs aux variantes. Conserver la provenance des tables de référence et distinguer dans les manifestes, les rapports et la documentation les identités recensées, les profils implémentés, les essais sur modèle et les qualifications physiques. Une correspondance incertaine laisse le périphérique inactif. [Règles des pilotes NovaOS](novaOS/AGENTS.md#pilotes-par-famille-de-contrôleurs)
+
 ## Composants et décisions
 
 - `novaOS/` contient le micro-noyau, la HAL, l’ABI native, les services et les pilotes. `novaFS/` possède le moteur portable, le format disque et son laboratoire. `components/` contient `nsh`, les commandes et leur bibliothèque. `distribution/` rassemble les livraisons. Préserver les workspaces et les licences respectives, MIT pour NovaOS et les composants CLI, MPL-2.0 pour NovaFS. [Organisation du dépôt](README.md) · [Composants utilisateur](components/README.md) · [Distribution](distribution/README.md)

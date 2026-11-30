@@ -75,6 +75,7 @@ def essai(
     actif_vtd=False,
     inconnu=False,
     temoin_console=None,
+    autre_famille_ethernet=False,
 ):
     dossier.mkdir()
     origine = Path.cwd()
@@ -149,6 +150,12 @@ def essai(
             )
         if inconnu:
             args.extend(["-device", "pci-testdev"])
+        if autre_famille_ethernet:
+            args.extend([
+                "-netdev", "hubport,id=autre,hubid=1",
+                "-device", "e1000,netdev=autre,romfile=",
+                "-object", "filter-dump,id=capautre,netdev=autre,file=hors-famille.pcap",
+            ])
         if vtd:
             args.extend(["-device", "intel-iommu"])
         with open("qemu.log", "xb") as log, subprocess.Popen(

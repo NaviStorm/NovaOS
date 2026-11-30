@@ -1,0 +1,457 @@
+// SPDX-License-Identifier: MIT
+//! Banc exclusivement CPU, dans un autre processus Ring 3, sans bail matériel.
+//! Le périphérique lit les octets du descripteur et le pair compose le retour Ethernet.
+#![no_std]
+#![no_main]
+#![allow(dead_code)]
+#[path = "../../user/ethernet/canal.rs"]
+mod canal;
+#[path = "../../user/storage/runtime.rs"]
+mod runtime;
+use canal::{Canal, FRAME, require};
+use runtime::*;
+const NIC: u64 = 0x4554485043490002;
+const LOCAL: [u8; 6] = [0x52, 0x54, 0, 0x12, 0x34, 0x56];
+const PAIR: [u8; 6] = [2, 0x4e, 0x56, 0, 0, 1];
+fn word(s: &[u8]) -> u64 {
+    u64::from_le_bytes(s[..8].try_into().unwrap())
+}
+struct Modele {
+    faute: u64,
+    injecte: bool,
+    intel: bool,
+    id: u32,
+    revision: u8,
+    base: usize,
+    nego: bool,
+    signal_lien: bool,
+    moteurs: usize,
+    arret: usize,
+    actif: bool,
+    tx: u64,
+    termine: u64,
+    rx: u64,
+    pretes: u64,
+    irq: u32,
+    desc_tx: [[u8; 16]; 8],
+    trames: [[u8; FRAME]; 8],
+    longueurs: [usize; 8],
+}
+impl Modele {
+    fn phy(&self) -> (u16, u32) {
+        match self.id {
+            0xe0a11969 => (0x1414, 0x07a00000),
+            0x15fc8086 => (0x20, 0x08400000),
+            0x10d38086 => (0x20, 0x08200000),
+            _ => (0, 0),
+        }
+    }
+    fn ident(&self) -> [u8; 66] {
+        let mut m = [0; 66];
+        m[0] = 1;
+        m[1..5].copy_from_slice(&self.id.to_le_bytes());
+        m[5] = self.revision;
+        m[6..10].copy_from_slice(&0x020000u32.to_le_bytes());
+        let (a, b) = if self.intel {
+            (0x12005452u32, 0x80005634u32)
+        } else {
+            (0x00123456, 0x5254)
+        };
+        m[10..14].copy_from_slice(&a.to_le_bytes());
+        m[14..18].copy_from_slice(&b.to_le_bytes());
+        m[18..24].copy_from_slice(&PAIR);
+        m[24..26].copy_from_slice(&[0x88, 0xb5]);
+        for (i, v) in [
+            0x1000u64,
+            0x2000,
+            if self.intel { 0 } else { 0x3000 },
+            0x100000,
+            0x200000,
+        ]
+        .iter()
+        .enumerate()
+        {
+            m[26 + 8 * i..34 + 8 * i].copy_from_slice(&v.to_le_bytes());
+        }
+        m
+    }
+    fn propositions(&self, b: &[u8], tx: bool) -> Result<u8> {
+        require(b.len() == 36)?;
+        let index = b[1];
+        let count = if tx { self.tx } else { self.pretes };
+        require(index == count as u8 && word(&b[2..]) == count + 1)?;
+        let offset = u16::from_le_bytes([b[27], b[28]]);
+        let wanted = match (self.intel, tx) {
+            (true, true) => 0x3818,
+            (true, false) => 0x2818,
+            (false, true) => 0x15f2,
+            (false, false) => 0x15e0,
+        };
+        require(offset == wanted && b[29] == if self.intel { 32 } else { 16 })?;
+        let expected = if self.intel && !tx {
+            index
+        } else {
+            index.wrapping_add(1)
+        };
+        require(u32::from_le_bytes(b[30..34].try_into().unwrap()) == u32::from(expected))?;
+        let addr = if tx && !self.intel {
+            word(&b[19..])
+        } else {
+            word(&b[11..])
+        };
+        let base = if tx { 0x100000 } else { 0x200000 };
+        require(
+            addr == base + 2048 * u64::from(index)
+                && b[10] == if self.intel || tx { 16 } else { 8 },
+        )?;
+        Ok(index)
+    }
+    fn servir(&mut self, c: Canal) -> Result<()> {
+        loop {
+            let msg = c.recevoir(NIC)?;
+            let b = &msg.payload[..msg.len as usize];
+            match b {
+                [1] => {
+                    let mut ident = self.ident();
+                    match self.faute {
+                        1 => {
+                            ident[5] ^= 1;
+                            self.injecte = true;
+                        }
+                        3 => {
+                            ident[1..5].fill(0xff);
+                            self.injecte = true;
+                        }
+                        _ => {}
+                    }
+                    c.envoyer(NIC, &ident)?;
+                    continue;
+                }
+                [10, 32, lo, hi, val @ ..] if val.len() == 4 && self.base < 10 && !self.actif => {
+                    let expected = if self.intel {
+                        [
+                            (0x3800, 4096u32),
+                            (0x3804, 0),
+                            (0x3808, 4096),
+                            (0x3810, 0),
+                            (0x3818, 0),
+                            (0x2800, 8192),
+                            (0x2804, 0),
+                            (0x2808, 4096),
+                            (0x2810, 0),
+                            (0x2818, 0),
+                        ]
+                    } else {
+                        [
+                            (0x1544, 0),
+                            (0x1580, 4096),
+                            (0x1584, 256),
+                            (0x1540, 0),
+                            (0x1550, 8192),
+                            (0x1560, 256),
+                            (0x1564, 2048),
+                            (0x1568, 12288),
+                            (0x1578, 256),
+                            (0x1534, 1),
+                        ]
+                    };
+                    require(
+                        (
+                            u16::from_le_bytes([*lo, *hi]),
+                            u32::from_le_bytes(val.try_into().unwrap()),
+                        ) == expected[self.base],
+                    )?;
+                    self.base += 1;
+                }
+                [14] if !self.actif && self.base == 0 => {
+                    let mut r = [0; 29];
+                    r[0] = 1;
+                    r[1..5].copy_from_slice(&0x20000u32.to_le_bytes());
+                    r[5] = 2;
+                    r[7] = 2;
+                    r[8] = 1;
+                    // Identité fictive réservée au modèle CPU, distincte du relevé PCI.
+                    for i in [9, 13, 17] {
+                        r[i..i + 4].copy_from_slice(&0x12345001u32.to_le_bytes());
+                    }
+                    if self.id == 0x15fc8086 {
+                        r[21] = 0x20;
+                        r[26] = 0x10;
+                    }
+                    match self.faute {
+                        2 => {
+                            r[17] ^= 1;
+                            self.injecte = true;
+                        }
+                        6 => {
+                            r[8] = 0;
+                            self.injecte = true;
+                        }
+                        _ => {}
+                    }
+                    c.envoyer(NIC, &r)?;
+                    continue;
+                }
+                [11, lo, hi, mots @ ..] if mots.len() == 12 && self.base == 10 && !self.nego => {
+                    let (bar, base) = self.phy();
+                    require(u16::from_le_bytes([*lo, *hi]) == bar)?;
+                    for (n, reg) in mots.chunks_exact(4).zip([0u32, 4, 9]) {
+                        require(u32::from_le_bytes(n.try_into().unwrap()) == base | reg << 16)?;
+                    }
+                    c.envoyer(NIC, &[0, 0x10, 0xe1, 1, 0, 2])?;
+                    continue;
+                }
+                [12, lo, hi, mots @ ..] if mots.len() == 4 && self.base == 10 && !self.nego => {
+                    let (bar, _) = self.phy();
+                    let write = match self.id {
+                        0xe0a11969 => 0x07801200,
+                        0x15fc8086 => 0x04401200,
+                        0x10d38086 => 0x04201200,
+                        _ => return Err(REFUSED),
+                    };
+                    require(
+                        u16::from_le_bytes([*lo, *hi]) == bar
+                            && u32::from_le_bytes(mots.try_into().unwrap()) == write,
+                    )?;
+                    self.nego = true;
+                }
+                [16, etape, lo, hi, mots @ ..]
+                    if mots.len() == 8 && self.pretes == 8 && self.nego && !self.actif =>
+                {
+                    let champs = if self.intel {
+                        [
+                            (0x5008, 0x8000u32, 0x8000u32),
+                            (0x100, !0, 0x04000002),
+                            (0x400, !0, 0x400fa),
+                            (0xd0, 0x85, 0x85),
+                        ]
+                    } else {
+                        [
+                            (0x15a0, 0xac000000, 0x80000000),
+                            (0x1590, 0xa0, 0x20),
+                            (0x1480, 0x0630fcef, 0x201ce3),
+                            (0x1604, !0, 0x19000),
+                        ]
+                    };
+                    require(usize::from(*etape) == self.moteurs && self.moteurs < champs.len())?;
+                    require(
+                        champs[self.moteurs]
+                            == (
+                                u16::from_le_bytes([*lo, *hi]),
+                                u32::from_le_bytes(mots[..4].try_into().unwrap()),
+                                u32::from_le_bytes(mots[4..].try_into().unwrap()),
+                            ),
+                    )?;
+                    self.moteurs += 1;
+                }
+                [13] if self.moteurs == 4 && !self.actif => self.actif = true,
+                [op @ (2 | 15)] if self.nego => {
+                    if *op == 15 {
+                        require(!self.signal_lien && !self.actif && self.pretes == 0)?;
+                        self.signal_lien = true;
+                        if self.faute == 8 {
+                            self.injecte = true;
+                        }
+                    }
+                    let mut r = [0, 0, 0x24, 0, 0, 0, 0, 0];
+                    let v = if self.intel { 0x83u32 } else { 0xa800 };
+                    r[4..].copy_from_slice(&v.to_le_bytes());
+                    if !self.signal_lien || self.faute == 8 {
+                        r[2] = 4;
+                    }
+                    c.envoyer(NIC, &r)?;
+                    continue;
+                }
+                [4, ..] if self.base == 10 => {
+                    self.propositions(b, false)?;
+                    require(self.pretes - self.rx < 8)?;
+                    self.pretes += 1;
+                }
+                [3, ..] if self.actif => {
+                    let i = usize::from(self.propositions(b, true)?) % 8;
+                    let taille = usize::from(u16::from_le_bytes([b[34], b[35]]));
+                    let d = &b[11..27];
+                    let n = if self.intel {
+                        require(d[11] == 0xb && d[12] == 0)?;
+                        u16::from_le_bytes([d[8], d[9]])
+                    } else {
+                        require(d[7] == 0x80)?;
+                        u16::from_le_bytes([d[0], d[1]])
+                    };
+                    require(
+                        (60..=FRAME).contains(&taille)
+                            && taille == usize::from(n)
+                            && self.tx - self.rx < 8
+                            && self.tx < self.pretes,
+                    )?;
+                    self.desc_tx[i].copy_from_slice(d);
+                    self.desc_tx[i][12] = 1;
+                    let f = &mut self.trames[i][..taille];
+                    c.prendre(1, f)?;
+                    require(f[..6] == PAIR && f[6..12] == LOCAL && f[12..14] == [0x88, 0xb5])?;
+                    f[..6].copy_from_slice(&LOCAL);
+                    f[6..12].copy_from_slice(&PAIR);
+                    let pos = if self.tx < 16 { 15 } else { 18 };
+                    for v in &mut f[pos..] {
+                        *v ^= 0xa5;
+                    }
+                    self.longueurs[i] = taille;
+                    self.tx += 1;
+                }
+                [6, _] if self.actif => {
+                    if self.termine == self.tx {
+                        c.envoyer(NIC, &[0])?;
+                        continue;
+                    }
+                    if self.faute == 7 {
+                        self.injecte = true;
+                        // La disparition du propriétaire ferme les capacités dérivées.
+                        return Ok(());
+                    }
+                    let count = if self.intel {
+                        self.termine + 1
+                    } else {
+                        self.tx
+                    };
+                    let mut r = [0; 31];
+                    r[0] = 1;
+                    self.irq = if self.intel { 1 } else { 0x8000 };
+                    r[1..5].copy_from_slice(&self.irq.to_le_bytes());
+                    r[5..13].copy_from_slice(&count.to_le_bytes());
+                    r[13] = if self.intel {
+                        self.termine as u8
+                    } else {
+                        count as u8
+                    };
+                    r[15..].copy_from_slice(&self.desc_tx[self.termine as usize % 8]);
+                    match self.faute {
+                        4 => {
+                            r[5..13].copy_from_slice(&(count + 1).to_le_bytes());
+                            self.injecte = true;
+                        }
+                        5 => {
+                            r[1..5].copy_from_slice(&0x40u32.to_le_bytes());
+                            self.injecte = true;
+                        }
+                        _ => {}
+                    }
+                    self.termine = count;
+                    c.envoyer(NIC, &r[..if self.intel { 31 } else { 15 }])?;
+                    continue;
+                }
+                [5] if self.actif => {
+                    if self.rx == self.tx {
+                        c.envoyer(NIC, &[0])?;
+                        continue;
+                    }
+                    let i = self.rx as usize % 8;
+                    let n = self.longueurs[i] as u16;
+                    let mut r = [0; 32];
+                    r[0] = 1;
+                    self.irq = if self.intel { 0x80 } else { 0x10000 };
+                    r[1..5].copy_from_slice(&self.irq.to_le_bytes());
+                    r[5..13].copy_from_slice(&(self.rx + 1).to_le_bytes());
+                    r[13] = self.rx as u8;
+                    r[14..16].copy_from_slice(&n.to_le_bytes());
+                    if self.intel {
+                        r[24] = 3;
+                        r[28..30].copy_from_slice(&n.to_le_bytes());
+                    } else {
+                        r[16..20].copy_from_slice(
+                            &(0x10000 | (u32::from(self.rx as u8) << 20)).to_le_bytes(),
+                        );
+                        r[28..].copy_from_slice(&(0x80000000 + u32::from(n) + 4).to_le_bytes());
+                    }
+                    self.rx += 1;
+                    c.envoyer(NIC, &r)?;
+                    c.offrir(1, &self.trames[i][..usize::from(n)])?;
+                    continue;
+                }
+                [8, bits @ ..] if bits.len() == 4 && !self.intel => {
+                    require(
+                        self.irq != 0 && u32::from_le_bytes(bits.try_into().unwrap()) == self.irq,
+                    )?;
+                    self.irq = 0;
+                }
+                [17, i, lo, hi, rest @ ..] if self.actif && rest.len() == 8 => {
+                    let intel = [(0xd8, !0u32, !0u32), (0x100, 2, 0), (0x400, 2, 0)];
+                    let alx = [
+                        (0x1604, !0u32, 0),
+                        (0x15a0, 1 << 31, 0),
+                        (0x1590, 32, 0),
+                        (0x1480, 3, 0),
+                    ];
+                    let expect = if self.intel { &intel[..] } else { &alx[..] };
+                    require(
+                        usize::from(*i) == self.arret
+                            && self.arret < expect.len()
+                            && expect[self.arret]
+                                == (
+                                    u16::from_le_bytes([*lo, *hi]),
+                                    u32::from_le_bytes(rest[..4].try_into().unwrap()),
+                                    u32::from_le_bytes(rest[4..].try_into().unwrap()),
+                                ),
+                    )?;
+                    self.arret += 1;
+                }
+                [9, 1] if self.actif && self.arret == if self.intel { 3 } else { 4 } => {
+                    require(self.tx == self.rx && self.tx == self.termine && self.tx > 0)?;
+                    self.actif = false;
+                    return c.envoyer(NIC, &[0, 1]);
+                }
+                _ => return Err(REFUSED),
+            }
+            c.envoyer(NIC, &[0])?;
+        }
+    }
+}
+#[unsafe(no_mangle)]
+extern "C" fn run() -> ! {
+    let (id, revision) = match config(0) {
+        1 => (0xe0a11969, 0x10),
+        2 => (0x15fc8086, 0x20),
+        3 => (0x10d38086, 0),
+        _ => exit(DENIED),
+    };
+    let mut m = Modele {
+        faute: config(3),
+        injecte: false,
+        intel: id as u16 == 0x8086,
+        id,
+        revision,
+        base: 0,
+        nego: false,
+        signal_lien: false,
+        moteurs: 0,
+        arret: 0,
+        actif: false,
+        tx: 0,
+        termine: 0,
+        rx: 0,
+        pretes: 0,
+        irq: 0,
+        desc_tx: [[0; 16]; 8],
+        trames: [[0; FRAME]; 8],
+        longueurs: [0; 8],
+    };
+    let res = Canal::new(config(2), config(1), config(1)).and_then(|c| m.servir(c));
+    if m.faute != 0 {
+        let etat = match m.faute {
+            1 | 2 | 3 | 6 => !m.actif && m.base == 0 && m.tx == 0,
+            8 => !m.actif && m.nego && m.pretes == 0 && m.tx == 0,
+            4 | 5 | 7 => m.actif && m.tx > 0 && m.pretes > 0,
+            _ => false,
+        };
+        let coupure = if m.faute == 7 {
+            res.is_ok()
+        } else {
+            res.is_err()
+        };
+        exit(if m.injecte && etat && coupure {
+            OK
+        } else {
+            BAD_ARGUMENT
+        });
+    }
+    exit(res.err().unwrap_or(OK))
+}

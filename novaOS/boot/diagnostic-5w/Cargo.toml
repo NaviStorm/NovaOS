@@ -15,6 +15,7 @@ required-features = ["efi"]
 
 [features]
 efi = []
+ethernet-pci = []
 default = ["diagnostic-5h", "diagnostic-5w"]
 diagnostic-5h = []
 diagnostic-5w = []

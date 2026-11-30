@@ -1,0 +1,78 @@
+{
+  "audit": "56db7d5c0d04490cd284b91567cbbd4736534266",
+  "arch": "arm",
+  "cas": "tcp6",
+  "elf": "f24d40a351a049b9dea9a849b07afaaa9359694a7978742c7108c2b2409f0967",
+  "modele": "539a6c4cefa699a730ddbabf8855aff3d77f2e79d0610fa864da3b98975c66d5",
+  "succes": true,
+  "sha256_lanceur": "1264e9f6d723f09e1b3e7f29ba9ea5c15805ef60067b6e879cb7a3c58aa7cec2",
+  "commit_sources": "48f4367cefcf1d483a1f46a85c1c5d679702f85c",
+  "sources_suivies_modifiees": true,
+  "debut_attente": "2026-11-30T19:45:55.175188+00:00",
+  "acquisition": "2026-11-30T19:45:55.175577+00:00",
+  "attente_s": 0.00039575000118929893,
+  "distribution": "5930b0d6cb3d1e2307f8f630fefa52af8e76967f4f13a4c34674be8b94205f9c",
+  "elf_relu_esp": "f24d40a351a049b9dea9a849b07afaaa9359694a7978742c7108c2b2409f0967",
+  "firmware": "921f2295821511fc113eece78bd757f4014b193a7113e047594551557d991805",
+  "limine_arm": "7b9cae50fc4649db9fb1ed48102c2b90d5df0ae2ad1113149d1b7f8707349b7e",
+  "relais": null,
+  "qemu": {
+    "qemu": {
+      "micro": 12,
+      "minor": 0,
+      "major": 10
+    },
+    "package": ""
+  },
+  "stockage_arm": {
+    "lectures": 525,
+    "ecritures": 0,
+    "octets_ecrits": 0
+  },
+  "cpu_qemu": {
+    "utilisateur_s": 6.379655,
+    "systeme_s": 0.13118599999999997,
+    "reel_s": 11.426603500003694
+  },
+  "trames_invite_vers_pair": 99,
+  "trames_pair_vers_invite": 87,
+  "octets_invite_vers_pair": 10370,
+  "erreur_pair": null,
+  "domaines": {
+    "compteurs": {
+      "attach_2": 1,
+      "map_2": 962,
+      "traductions_2": 7560,
+      "unmap_done_2": 962,
+      "detach_2": 1,
+      "attach_1": 2,
+      "map_1": 14,
+      "traductions_1": 3776,
+      "attach_3": 2,
+      "map_3": 45,
+      "unmap_done_3": 34,
+      "unmap_done_1": 14,
+      "detach_1": 2,
+      "detach_3": 1,
+      "traductions_3": 1707
+    },
+    "slots_retenus": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "domaines_finaux": {
+      "56": 3
+    }
+  },
+  "volume_relu_identique": true,
+  "liberation": "2026-11-30T19:46:07.228453+00:00"
+}

@@ -62,6 +62,8 @@ mod phase5h;
 #[path = "../diagnostic-5e/phase5i.rs"]
 mod phase5i;
 mod selection;
+#[cfg(feature = "ethernet-pci")]
+mod ethernet;
 #[path = "../diagnostic-5e/topologie5i.rs"]
 mod topologie5i;
 
@@ -95,6 +97,8 @@ fn diagnostic(st: &efi::SystemTable, handle: efi::Handle) -> Result<(), u64> {
     let img = unsafe { firmware::image(bs, handle) }?;
     let policy = catalogue::policy(3).map_err(|_| 6u64)?;
     let cat = catalogue::catalog(&policy).map_err(|_| 6u64)?;
+    #[cfg(feature = "ethernet-pci")]
+    let ethernet = ethernet::catalogue(&policy).map_err(|_| 6u64)?;
     afficher(
         st,
         "Catalogue de laboratoire : signatures des manifestes et ELF verifiees",
@@ -163,6 +167,16 @@ fn diagnostic(st: &efi::SystemTable, handle: efi::Handle) -> Result<(), u64> {
         },
     )
     .map_err(|_| 5u64)?;
+    #[cfg(feature = "ethernet-pci")]
+    let pci = phase5i::functions_with(bs, &inv.ecam, |f, rev| {
+        if f.class >> 8 == 0x0200 {
+            let verdict = ethernet::diagnostic(&ethernet, f, rev).map_err(|_| 7u64)?;
+            afficher(st, &format!("Ethernet {:04x}:{:04x} rev {:02x} | {verdict} | activation refusee",
+                                  f.ident as u16, f.ident >> 16, rev))?;
+        }
+        Ok(())
+    })?;
+    #[cfg(not(feature = "ethernet-pci"))]
     let pci = phase5i::functions(bs, &inv.ecam)?;
     topologie5i::validate_bridges(&pci)?;
     afficher(
