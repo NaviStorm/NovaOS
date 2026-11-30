@@ -114,11 +114,12 @@ def vtd_trafic(out, cycles=1):
 
 class Pair:
     """Vérifie chaque datagramme du socket QEMU et conserve les deux directions en PCAP."""
-    def __init__(self, sock, out, ref, cas):
+    def __init__(self, sock, out, ref, cas, temoin_ipv4=False):
         self.sock = sock
         self.out = out
         self.ref = ref
         self.cas = cas
+        self.temoin_ipv4 = temoin_ipv4
         self.rx_perf = 0
         self.rx_seul = 0
         self.filtrees = 0
@@ -163,7 +164,10 @@ class Pair:
                     if self.cas == "filtre":
                         for i in range(16):
                             frame = bytearray(self.ref.trame(i, True))
-                            if i % 2:
+                            if self.temoin_ipv4 and i % 4 == 0:
+                                from pair_ipv4 import LOCAL, PEER, IP_LOCAL, IP_PEER, packet
+                                frame = packet(LOCAL, PEER, IP_PEER, IP_LOCAL, 8, 1, i, b"temoin")
+                            elif i % 2:
                                 frame[6:12] = bytes.fromhex("024e56000002")
                             else:
                                 frame[12:14] = bytes.fromhex("88b6")
@@ -255,7 +259,7 @@ def main():
     import cycle_vie
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("arch", choices=("arm", "q35"))
-    p.add_argument("cas", choices=("boite", "data", "deces", "incertain", "endurance", "revocation", "veille", "filtre", "court", "temoin16", "port","plein","mesure60","mesure1514", "mixte100k","historique100k","historique1514","ancien","choix-data","segment-interrompu","recu-collecte", *cycle_vie.NOUVEAUX, *PERF))
+    p.add_argument("cas", choices=("ipv4", "ipv4-data", "ipv4-revocation", "boite", "data", "deces", "incertain", "endurance", "revocation", "veille", "filtre", "court", "temoin16", "port","plein","mesure60","mesure1514", "mixte100k","historique100k","historique1514","ancien","choix-data","segment-interrompu","recu-collecte", *cycle_vie.NOUVEAUX, *PERF))
     for name in ("elf", "sortie", "temoin", "archive", "limine", "relais"):
         p.add_argument(name, type=lambda v: Path(v).resolve())
     p.add_argument("--sans-reset-perf", action="store_true", help="Même ELF ARM echo1514-reset, seule l’offre PCI du bit 40 change")
@@ -264,6 +268,7 @@ def main():
     p.add_argument("--cycle-vie", action="store_true", help="Vérifier les reçus et la mémoire du profil 3C")
     p.add_argument("--source-elf", help="Révision de construction attestée par le manifeste SHA256 voisin")
     p.add_argument("--delai", type=int, default=90)
+    p.add_argument("--temoin-ipv4", action="store_true", help="Injecter aussi de vrais Echo dans le filtre historique 0x88b5")
     p.add_argument("--six-boites-4d",action="store_true",help="Contrôler six boîtes déjà attribuées avant l’ouverture du port")
     p.add_argument("--gestionnaire-4f", metavar="SCENARIO", help="Contrôler la reprise et les ressources du profil Q35")
     p.add_argument("--gestionnaire-4e1", metavar="SCENARIO", help="Vérifier les deux acteurs de contrôle survivants du profil ARM 4E.1")
@@ -273,6 +278,9 @@ def main():
     p.add_argument("--cpu-max", action="store_true", help="Témoin ArmVirt avec RNDR et chargeur direct")
     p.add_argument("--limine-arm", type=Path, help="Second étage Limine de laboratoire identifié")
     a = p.parse_args()
+    if a.temoin_ipv4 and a.cas != "filtre":
+        p.error("le témoin IPv4 exige le filtre historique")
+    ipv4 = a.cas in ("ipv4","ipv4-data","ipv4-revocation")
     if a.gestionnaire_4f and (a.arch != "q35" or not a.cycle_vie or a.gestionnaire_4e1 or a.gestionnaire_4d):
         p.error("La vérification 4F exige le profil Q35 avec cycle de vie")
     if a.six_boites_4d and (not a.gestionnaire_4d or a.cas!="port"):
@@ -418,8 +426,23 @@ def main():
                         del args[j-1:j+1]
             if a.trace_registres:
                 args.extend(["-trace", "memory_region_ops_read", "-trace", "memory_region_ops_write"])
+            if ipv4:
+                import pair_ipv4
+                pair_ipv4.private_link(args, guest.fileno())
+                if a.arch == "q35":
+                    witness = tmp/"temoin-sata.raw"
+                    witness.write_bytes(hashlib.shake_256(b"NovaOS IPv4 SATA witness").digest(1<<20))
+                    witness_start = digest(witness)
+                    args.extend(["-drive",f"if=none,id=temoin,format=raw,file={witness}",
+                                 "-device","ide-hd,drive=temoin,bus=ide.1"])
+                peer = pair_ipv4.Pair(host,out,a.cas)
+            else:
+                peer = Pair(host,out,virtio_net_pair,a.cas,a.temoin_ipv4)
+                if a.temoin_ipv4:
+                    import pair_ipv4
+                    pair_ipv4.private_link(args, guest.fileno())
+                    report["temoins_ipv4_injectes"] = 4
             dump(out/"arguments.json",args)
-            peer = Pair(host,out,virtio_net_pair,a.cas)
             with (out/"qemu.trace").open("xb") as log:
                 debut_cpu=resource.getrusage(resource.RUSAGE_CHILDREN)
                 debut_vm=time.monotonic()
@@ -441,6 +464,10 @@ def main():
                                 break
                             time.sleep(.1)
                         qmp(vm,"stop")
+                        if ipv4 and a.arch == "q35":
+                            stats = next(dev["stats"] for dev in qmp(vm,"query-blockstats") if dev.get("device")=="temoin")
+                            report["temoin_q35"] = dict(sha256_avant=witness_start, lectures=stats["rd_operations"],
+                                                        ecritures=stats["wr_operations"],octets_ecrits=stats["wr_bytes"])
                         final=capture(vm,out,"fin",a.arch=="arm")
                         if a.arch=="arm" and (a.cas=="court" or a.cas in cycle_vie.RESET) and a.cycle_vie and a.gestionnaire_4e1 not in ("refus-certain","limite-numeros"):
                             report["capacite_pci_arm"]=cycle_vie.capacite_pci_arm(vm, serial)
@@ -452,7 +479,7 @@ def main():
                                 with qt.makefile("rwb",buffering=0) as stream:
                                     retire = "NET Q35 retrait cookie=" in serial
                                     gel = a.gestionnaire_4f in ("journal-perdu", "non-corroborable")
-                                    if a.cycle_vie:
+                                    if a.cycle_vie or ipv4:
                                         report["preuve_qi"] = cycle_vie.preuve_qi(vm,stream,serial,retire or a.cas=="recu-vtd-absent" or gel)
                                     if a.cas == "cycles-256-court" and a.gestionnaire_4f:
                                         preuve = report["preuve_qi"]
@@ -476,12 +503,19 @@ def main():
                         fin_cpu=resource.getrusage(resource.RUSAGE_CHILDREN)
                         report["cpu_qemu"]=dict(utilisateur_s=fin_cpu.ru_utime-debut_cpu.ru_utime,systeme_s=fin_cpu.ru_stime-debut_cpu.ru_stime,reel_s=time.monotonic()-debut_vm)
                         peer.thread.join(3)
-                        report.update(rx_injectees_perf=peer.rx_perf, rx_sans_tx=peer.rx_seul, rx_filtrees=peer.filtrees, trames_par_sens=peer.frames, octets_par_sens=peer.octets, intervalle_pair_ns=peer.last-peer.first, erreur_pair=peer.error)
+                        if ipv4:
+                            report.update(trames_invite_vers_pair=peer.frames, trames_pair_vers_invite=peer.rx_seul,
+                                          octets_invite_vers_pair=peer.octets, erreur_pair=peer.error)
+                        else:
+                            report.update(rx_injectees_perf=peer.rx_perf, rx_sans_tx=peer.rx_seul, rx_filtrees=peer.filtrees, trames_par_sens=peer.frames, octets_par_sens=peer.octets, intervalle_pair_ns=peer.last-peer.first, erreur_pair=peer.error)
             serial=(out/"serie.log").read_text(errors="replace")
             if a.arch=="q35" and "NET Q35 etat=" in serial:
                 report["dma"]=vtd_trafic(out, cycle_vie.nombre_cycles(a.cas,"q35") if a.cycle_vie else 1)
             if a.arch=="arm":
-                if "NET ARM bilan" in serial and a.cas!="endurance" and not a.cycle_vie:
+                if ipv4:
+                    retained = cycle_vie.pages_retenues(0, 0) if a.cas == "ipv4-revocation" else set()
+                    report["domaines"] = cycle_vie.domaines_arm(out, retained)
+                elif "NET ARM bilan" in serial and a.cas!="endurance" and not a.cycle_vie:
                     report["domaines"]=verifier_domaines(out,True,ethernet=True,quarantaine="quarantaine disque_lisible=true" in serial)
                 volume=refdir/"volume-relu.p9"
                 with disk.open("rb") as fp:
@@ -495,6 +529,15 @@ def main():
                         lecteur=a.temoin/"novaFS/target/aarch64-apple-darwin/release/novafs"
                         report["volume_p9"]=dict(octets=len(contenu),sha256_relu=lu,sha256_temoin=digest(volume),
                                                 **verifier_volume(lecteur,contenu))
+
+            if ipv4:
+                if a.arch == "q35":
+                    witness_end = digest(witness)
+                    proof = report["temoin_q35"]
+                    proof.update(sha256_apres=witness_end,
+                                 intact=(witness_end == witness_start and proof["octets_ecrits"] == proof["ecritures"] == 0))
+                report["succes"] = pair_ipv4.verify(report,peer,serial)
+                return
 
             report["succes"]=(peer.frames==(65552 if a.cas=="endurance" else 4608 if a.cas in ("mesure60","mesure1514") else 144) and not peer.error and
                               "materiel=Ok(()) retrait=Ok(" in serial and "acteurs=[Exit(0), Exit(0), Exit(0)]" in serial and

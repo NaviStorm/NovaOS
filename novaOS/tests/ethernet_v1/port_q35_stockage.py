@@ -55,15 +55,19 @@ def verifier(chemin, cas, lecteur, avant, pair):
             not re.search(r"DUO panne NIC pid=\d+ generation=1 BME=0 DMA_retenu=26 NVMe_verifie=true",serie) or
             "acteurs=[Exit(9), Exit(0), Exit(0)]" not in serie):
             raise ValueError("Continuité NVMe après la mort du pilote")
-    elif pair.frames != 144 or "materiel=Ok(()) retrait=Ok(0) acteurs=[Exit(0), Exit(0), Exit(0)]" not in serie:
+    elif pair.frames != (2 if cas == "ipv4" else 144) or "materiel=Ok(()) retrait=Ok(0) acteurs=[Exit(0), Exit(0), Exit(0)]" not in serie:
         raise ValueError("Drainage Ethernet incomplet")
+    if cas == "ipv4" and (pair.thread.is_alive() or pair.rx_seul != 16 or
+            "IPV4 fermeture credits=8 rx=14 rendus=14 tx_complets=2" not in serie or
+            "IPV4 decode invalides=10 sans_demande=2 correspondances=1 reponses=1" not in serie):
+        raise ValueError("Capture Echo et compteurs du service en coexistence")
     return dict(p9=apres, ordre=ordre, operations=len(ops), io_apres_retrait_nic=apres_retrait,
                 racines=sorted(racines), bme=edges, recus_sid=sid_sequence, recouvrement=commun)
 
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("cas", choices=("port", "deces", *retrait_duo.CAS))
+    p.add_argument("cas", choices=("port", "deces", "ipv4", *retrait_duo.CAS))
     for nom in ("elf", "sortie", "temoin", "archive", "limine", "lecteur"):
         p.add_argument(nom, type=lambda s: Path(s).resolve())
     p.add_argument("--instantane", action="store_true", help="Relire sous QTest le domaine NVMe pendant la conservation des 26 cadres NIC")
@@ -143,7 +147,12 @@ def main():
                 elif v == "-fw_cfg" and "opt/novaos/boot.fat" in args[i+1]:
                     args[i+1] = f"name=opt/novaos/boot.fat,file={out}/boot.fat"
             dump(out / "arguments.json", args)
-            pair = Pair(h, out, virtio_net_pair, "duo-reouverture" if a.cas == "duo-reouverture" else "cycles" if a.cas == "duo-cycles" else "deces" if mode == "nvme-panne-nic" else "port")
+            if a.cas == "ipv4":
+                from pair_ipv4 import Pair as EchoPeer, private_link
+                private_link(args, g.fileno())
+                pair = EchoPeer(h, out, a.cas)
+            else:
+                pair = Pair(h, out, virtio_net_pair, "duo-reouverture" if a.cas == "duo-reouverture" else "cycles" if a.cas == "duo-cycles" else "deces" if mode == "nvme-panne-nic" else "port")
             with (out/"qemu.trace").open("xb") as log:
                 with subprocess.Popen(args, cwd=tmp, pass_fds=(g.fileno(),), stdin=subprocess.PIPE,
                                       stdout=subprocess.PIPE, stderr=log, bufsize=0) as vm:

@@ -1,0 +1,15 @@
+diff --git a/novaOS/kernel/src/memory/mod.rs b/novaOS/kernel/src/memory/mod.rs
+index 35baf9f924be3406f47e836743ad42bd1c679b69..934dbe07c7a6576f53b59ebc31fdda9fb49e3730 100644
+--- a/novaOS/kernel/src/memory/mod.rs
++++ b/novaOS/kernel/src/memory/mod.rs
+@@ -337,0 +338 @@ pub(crate) struct Resident {
++    pub elf_headers: usize,
+@@ -373 +374 @@ impl Memory {
+-            + (r.ipc + r.stacks + r.user + r.user_stacks + r.heap + r.buddy) as u64;
++            + (r.ipc + r.stacks + r.user + r.user_stacks + r.elf_headers + r.heap + r.buddy) as u64;
+@@ -376 +377 @@ impl Memory {
+-            "RAM phase={phase} image={image} tables={} kpile={} upile={} heap={} buddy={} ipc={} utilisateur={} processus={} meta_octets={} meta_actifs={} tcb_octets={} heap_va={} libres={} cache={} chargeur={loader} restitue={released} extra_elf={exec_extra} video={video} ram_video={ram_video} resident={} retenu={} dma={} elf_preparation={}",
++            "RAM phase={phase} image={image} tables={} kpile={} upile={} heap={} buddy={} ipc={} utilisateur={} processus={} meta_octets={} meta_actifs={} tcb_octets={} heap_va={} libres={} cache={} chargeur={loader} restitue={released} extra_elf={exec_extra} video={video} ram_video={ram_video} resident={} retenu={} dma={} elf_preparation={} elf_entetes={}",
+@@ -394 +395 @@ impl Memory {
+-            self.staging.resident()
++            self.staging.resident(), r.elf_headers

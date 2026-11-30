@@ -20,6 +20,8 @@ La phase 4A reprend ces garanties pour les autres classes de périphériques et 
 
 La phase 5A raccorde un pair CPU Killer E2400 au port v1 et chiffre le blocage d’admission du MSI. [Qualification logicielle](../killer-e2400-phase5a.md) · [Protocole physique soumis à A7 et A8](../killer-e2400-protocole-msi-5a.md)
 
+Le service utilisateur IPv4/ICMP échange des Echo sur un lien privé avec le pilote VirtIO-net et le port v1. [Résultats Q35 et ArmVirt](ipv4-icmp.md) · [English report](ipv4-icmp.en.md)
+
 ## Pièces soumises à décision
 
 | Livrable du mandat | Pièce et décision préparée |

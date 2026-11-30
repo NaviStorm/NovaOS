@@ -1,0 +1,76 @@
+"""Construire et exercer un profil IP sans écrire dans les sources ni sur un disque physique."""
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+
+REPO = Path(__file__).resolve().parents[3]
+TRIPLES = {"q35": "x86_64-unknown-none", "arm": "aarch64-unknown-none-softfloat"}
+MODES = ("ipv4", "ipv4-data", "ipv4-revocation", "historique-88b5")
+
+
+def empreinte(path):
+    with path.open("rb") as f:
+        return hashlib.file_digest(f, "sha256").hexdigest()
+
+
+def acteur_charge(kernel):
+    sys.path.insert(0, str(REPO/"novaOS/tests"))
+    from gestionnaire_4d.qualifier import elf as segments
+    image = kernel.read_bytes()
+    actors = {empreinte(p): p for p in kernel.parent.glob("build/novaos-*/out/ethernet_client.bin")
+              if p.read_bytes() in image}
+    if len(actors) != 1:
+        raise ValueError("l’ELF exécuté doit contenir un seul acteur Ethernet identifiable")
+    return segments(next(iter(actors.values())))
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("sortie", type=Path, help="répertoire privé sous le répertoire frère OS-build")
+    parser.add_argument("--arch", choices=TRIPLES, required=True)
+    parser.add_argument("--cas", choices=MODES, required=True)
+    args = parser.parse_args()
+    out = args.sortie.resolve()
+    root = (REPO.parent/"OS-build").resolve(strict=True)
+    if root not in out.parents or shutil.disk_usage(root).free < (30 << 30) + (1 << 30):
+        parser.error("répertoire privé OS-build et réserve de construction nécessaires")
+    run = out/args.cas/args.arch
+    run.mkdir(parents=True,exist_ok=False)
+    wt = REPO.parent/"OS-worktrees"
+    tools = wt/"archives-ethernet-phase3/reproduction-8bd3f9c"
+    python = wt/"tmp/ovmf-net-outils-20261125/venv12/bin/python"
+    rustc = subprocess.check_output(["rustup","which","--toolchain","stable","rustc"],text=True).strip()
+    triple = TRIPLES[args.arch]
+    target = out/("cargo-"+args.arch)
+    historical = args.cas == "historique-88b5"
+    feature = "ethernet-v1-port" if historical else "ipv4-icmp-lab"
+    env = dict(os.environ, RUSTC=rustc, CARGO_TARGET_DIR=str(target), NOVAOS_ETH3_CASE="veille" if historical else args.cas,
+               PYTHONDONTWRITEBYTECODE="1", NOVAOS_TMPDIR=str(wt/"tmp"),
+               PATH=str(python.parent) + os.pathsep + os.environ["PATH"])
+    env.pop("NOVAOS_ETH3B_DETAIL",None)
+    with (run/"build.log").open("xb") as log:
+        subprocess.run(["rustup","run","stable","cargo","build","--locked","--offline","--release",
+                        "--features",f"net-{args.arch}-lab,{feature}","--target",triple],
+                       cwd=REPO/"novaOS",env=env,stdout=log,stderr=subprocess.STDOUT,check=True)
+    elf = target/triple/"release/novaos"
+    (run/"construction.json").write_text(json.dumps(dict(elf=empreinte(elf),acteur=acteur_charge(elf),cas=args.cas,triple=triple,
+        rustc=subprocess.check_output([rustc,"--version"],text=True).strip()),indent=2)+"\n")
+    cmd = [str(python),"-B",str(Path(__file__).with_name("port_qemu.py")),args.arch,"filtre" if historical else args.cas,str(elf),
+           str(run/"observation"),str(wt/"pilote-virtio-net"),str(wt/"archives-virtio-net"),
+           str(tools/"limine-enroll"),str(tools/"BOOTAA64.EFI"),"--delai","90"]
+    if args.arch=="arm":
+        cmd += ["--esp-verifiee","--limine-arm",str(tools/"limine-a72.EFI")]
+    if historical:
+        cmd.append("--temoin-ipv4")
+    subprocess.run(cmd,cwd=REPO,env=env,check=True)
+    from relire_ipv4 import verify
+    verify(run/"observation/pair.pcap.gz")
+
+
+if __name__=="__main__":
+    main()
