@@ -26,6 +26,8 @@ mod paths;
 mod script;
 mod journal;
 mod services;
+mod netctl;
+mod netctl_command;
 #[cfg(feature = "transactions-t3-probe")]
 mod transactions_probe;
 #[cfg(feature = "transactions-t5-probe")]
@@ -60,9 +62,11 @@ fn session() -> rt::Result<()> {
     if config == 0x7433616c {
         return transactions_probe::alias();
     }
-    let offline = cfg!(feature = "nsh-hid-6e") && matches!(config, 0x6e00 | 0x6e01);
+    let network_console = config == 0x4e434653;
+    let hid_offline = cfg!(feature = "nsh-hid-6e") && matches!(config, 0x6e00 | 0x6e01);
     let mounted_focus = cfg!(feature = "nsh-novafs-6f") && matches!(config, 0x6f00 | 0x6f01);
-    let focused = offline || mounted_focus;
+    let focused = hid_offline || mounted_focus;
+    let offline = network_console || hid_offline;
     let mut fs = if offline { Client::without_volume() } else { Client::new()? };
     let test = rt::config(1) == 42;
     let mark = |text: &[u8]| {
@@ -153,7 +157,7 @@ fn session() -> rt::Result<()> {
             Ok(script::Flow::Exit(n)) => break n,
             Ok(_) => (),
             Err(rt::CANCELLED) if focused => { frame.status = 130; }
-            Err(line_editor::END_OF_INPUT) if focused => break 0,
+            Err(line_editor::END_OF_INPUT) if focused || network_console => break 0,
             Err(e) if focused && input.terminal_failed() => {
                 console::write(tty::ERROR, frame.language().select(
                     "Keyboard unavailable. Pending input discarded.\n",
@@ -183,6 +187,7 @@ fn session() -> rt::Result<()> {
     if focused {
         console::write(tty::OUTPUT, frame.language().select("Session closed.\n", "Session fermée.\n"))?;
     }
+    if network_console {netctl::close()?;}
     if !offline { fs.close(0)?; }
     if exit != 0 {
         return Err(exit);

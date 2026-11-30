@@ -5,6 +5,8 @@
 #[path = "../storage/runtime.rs"]
 mod runtime;
 use nova_system::tcp::{self, Endpoint, Ip, Session, Socket};
+#[cfg(ethernet_config)]
+mod config_app;
 use runtime::{DENIED, REFUSED, Result, TIMED_OUT, WOULD_BLOCK};
 fn wait<T>(mut op: impl FnMut() -> Result<T>) -> Result<T> {
     let start = runtime::value(runtime::call(runtime::CLOCK_UTC, 0, 0, 0))?;
@@ -41,6 +43,8 @@ fn ip(last: u8) -> Ip {
     }
 }
 fn exercise() -> Result<()> {
+    #[cfg(ethernet_config)]
+    let (mut admin,mut datagrams)=config_app::prepare()?;
     let mut session = Session::new(runtime::config(1), runtime::config(2));
     let probe = session.socket(tcp::TX)?;
     session.bind(
@@ -86,6 +90,8 @@ fn exercise() -> Result<()> {
         },
     )?;
     session.wait(h, tcp::WRITABLE, 2500)?;
+    #[cfg(ethernet_config)]
+    config_app::concurrent(&mut admin,&mut datagrams,cfg!(tcp_active_v6))?;
     if session.status(h)?.state != 3 {
         return Err(REFUSED);
     }

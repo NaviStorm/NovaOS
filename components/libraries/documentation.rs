@@ -31,6 +31,17 @@ pub struct Page {
 }
 pub static PAGES: &[Page] = &[
     Page {
+        name:"netctl",provider:"shell",
+        description:Text("Inspect or configure the delegated IP interface.","Consulter ou configurer l’interface IP déléguée."),
+        syntax:Text::same("netctl show | route show | address set ADDRESS/PREFIX | route add NETWORK/PREFIX via GATEWAY | route del NETWORK/PREFIX"),
+        arguments:Text("Use IPv4 or IPv6 literals with a prefix length.","Utiliser des adresses littérales IPv4 ou IPv6 et une longueur de préfixe."),
+        examples:Text::same("netctl show ; netctl route show"),
+        rights:Text("OBSERVE for queries. CONFIGURE for changes.","OBSERVE pour consulter. CONFIGURE pour modifier."),
+        effects:Text("A successful update publishes one generation.","Une modification réussie publie une génération."),
+        limits:Text("Requires delegated network service channels. Live sockets can delay configuration.","Nécessite les canaux délégués du service réseau. Des sockets ouvertes peuvent différer une modification."),
+        topics:&[],
+    },
+    Page {
         name: "nsh",
         provider: "shell",
         description: Text(

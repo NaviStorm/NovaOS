@@ -1,5 +1,8 @@
 // Serveur applicatif indépendant. Le client du banc choisit les octets du flux.
 #include "nova_tcp_v1.hpp"
+#ifdef NOVA_NET_CONFIG
+#include "config_client.hpp"
+#endif
 extern "C" uint64_t udp_fixture_revoke(void);
 template <class F>
 static uint64_t wait_for(nova::tcp::session &session, uint64_t handle,
@@ -13,6 +16,18 @@ static uint64_t wait_for(nova::tcp::session &session, uint64_t handle,
   return op();
 }
 extern "C" uint64_t tcp_application_b(uint64_t tx, uint64_t rx) {
+#ifdef NOVA_NET_CONFIG
+  nova::network::session control;
+#ifdef NOVA_NET_CONSOLE
+  nova_net_v1_frame descriptor{};
+  if(auto e=control.discover(descriptor))return e;
+  if(nova_net_v1_value(&descriptor)!=NOVA_NET_OBSERVE)return 12;
+  if(auto e=nova_example_observe(control.native_handle(),nova_net_v1_generation(&descriptor),true))return e;
+  return udp_fixture_revoke();
+#endif
+  if(auto e=config_observe(control))return e;
+  if(auto e=control.channels(tx,rx))return e;
+#endif
   nova::tcp::session s;
   uint64_t listener = 0, child = 0;
   nova::tcp::endpoint local{}, peer{};
@@ -39,6 +54,9 @@ extern "C" uint64_t tcp_application_b(uint64_t tx, uint64_t rx) {
     return e;
   if (auto e = s.listen(listener))
     return e;
+#ifdef NOVA_NET_CONFIG
+  if(auto e=config_datagram_b(tx,rx,control,local.family==6))return e;
+#endif
   if (auto e = wait_for(s, listener, NOVA_TCP_V1_ACCEPTABLE,
                         [&] { return s.accept(listener, child, peer); }))
     return e;

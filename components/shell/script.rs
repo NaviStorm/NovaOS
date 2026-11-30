@@ -413,6 +413,7 @@ impl<'a> Engine<'a> {
         let args = glob::arguments(self.fs, &words)?;
         let argv: Vec<_> = args.iter().map(String::as_str).collect();
         let code = match name.as_str() {
+            "netctl" => super::netctl::command(&argv,f.language()==nova_cli::documentation::Language::French)?,
             "journal" => super::journal::command(&argv)?,
             "service" => super::services::command(&argv)?,
             "@services" if depth == 0 => {

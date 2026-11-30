@@ -32,6 +32,8 @@ pub mod sync;
 pub mod thread;
 pub mod udp;
 pub mod tcp;
+#[cfg(feature="network-v1")]
+pub mod network;
 #[cfg(any(feature="udp-v1-ffi",feature="tcp-v1-ffi"))]
 mod socket_ffi;
 

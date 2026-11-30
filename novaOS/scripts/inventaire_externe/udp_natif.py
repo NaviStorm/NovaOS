@@ -66,24 +66,27 @@ def observations():
     return sorted(rows, key=lambda r: r["id"])
 
 
+def preserve_edition(entries, filename, qualified):
+    """Compare les contrats et conserve la provenance de leur première édition qualifiée."""
+    filename = (BASE / filename).relative_to(ROOT).as_posix()
+    prior = subprocess.check_output(["git", "show", f"{qualified}:{filename}"], cwd=ROOT, text=True)
+    historical = {x["id"]: x for x in csv.DictReader(io.StringIO(prior))}
+    if set(historical) != {entry["id"] for entry in entries}:
+        raise ValueError("le jeu de déclarations nécessite une nouvelle édition")
+    for entry in entries:
+        original = historical[entry["id"]]
+        if any(entry[k] != original[k] for k in FIELDS if k not in ("reference", "evidence")):
+            raise ValueError(f"contrat modifié : {entry['id']}")
+        entry.update(reference=original["reference"], evidence=original["evidence"])
+    return entries
+
+
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("mode", choices=("build", "verify"))
     args = cli.parse_args()
     entries = observations()
-    # L'édition UDP qualifiée conserve la provenance des déclarations livrées.
-    # Toute divergence du contrat courant nécessite une nouvelle observation versionnée.
-    qualified = "8e9377945125e0718e36e6c7e00efd135fb5b013"
-    filename = (BASE / "udp-v1.csv").relative_to(ROOT).as_posix()
-    prior = subprocess.check_output(["git", "show", f"{qualified}:{filename}"], cwd=ROOT, text=True)
-    historical = {x["id"]: x for x in csv.DictReader(io.StringIO(prior))}
-    if set(historical) != {entry["id"] for entry in entries}:
-        raise ValueError("le jeu de déclarations UDP nécessite une nouvelle édition")
-    for entry in entries:
-        original = historical[entry["id"]]
-        if any(entry[k] != original[k] for k in FIELDS if k not in ("reference", "evidence")):
-            raise ValueError(f"contrat UDP modifié : {entry['id']}")
-        entry.update(reference=original["reference"], evidence=original["evidence"])
+    preserve_edition(entries,"udp-v1.csv","8e9377945125e0718e36e6c7e00efd135fb5b013")
     content = csv_bytes(FIELDS, entries)
     dest = BASE / "udp-v1.csv"
     if args.mode == "build":

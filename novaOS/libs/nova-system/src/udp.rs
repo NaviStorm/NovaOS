@@ -31,7 +31,12 @@ impl Session {
         }
     }
     fn rpc(&mut self, m: wire::Message, wait: u64) -> Result<wire::Message> {
-        self.seq = self.seq.checked_add(1).ok_or(LIMIT)?;
+        #[cfg(feature = "network-v1")]
+        let _guard = crate::network::RequestGuard::acquire()?;
+        #[cfg(feature = "network-v1")]
+        { self.seq = crate::network::next_tag()?; }
+        #[cfg(not(feature = "network-v1"))]
+        { self.seq = self.seq.checked_add(1).ok_or(LIMIT)?; }
         let mut bytes = [0; 128];
         let n = m.encode(&mut bytes);
         runtime::send_for(self.requests, self.seq, &bytes[..n], runtime::TIMEOUT)?;

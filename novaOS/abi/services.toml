@@ -77,3 +77,21 @@ CLOSE = "Session::close"
 STATUS = "Session::status"
 REVOKE = "Session::revoke"
 WAIT = "Session::wait"
+
+[configuration_ip]
+source = "abi/net_config.rs"
+sdk_module = "network"
+groups = [["user/ethernet/config_hub.rs#configure", "BOUND_PORT"], ["user/ethernet/config_service.rs#apply", "DISCOVER INTERFACE4 INTERFACE6 ROUTE BEGIN ADDRESS INSTALL REMOVE COMMIT ABORT CLOSE"]]
+[configuration_ip.api]
+DISCOVER = "Session::request"
+INTERFACE4 = "Session::request"
+INTERFACE6 = "Session::request"
+ROUTE = "Session::request"
+BEGIN = "Session::request"
+ADDRESS = "Session::request"
+INSTALL = "Session::request"
+REMOVE = "Session::request"
+COMMIT = "Session::request"
+ABORT = "Session::request"
+BOUND_PORT = "Session::request"
+CLOSE = "Session::request"

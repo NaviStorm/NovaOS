@@ -25,7 +25,7 @@ def notices(target, destination, *, relais=False):
         folder = Path(package["manifest_path"]).parent
         files = sorted(p for p in folder.iterdir() if p.is_file()
                        and p.name.upper().startswith(("LICENSE", "COPYRIGHT", "NOTICE")))
-        if package["name"] in ("novaos-storage", "relais-bootid"):
+        if package["name"] in ("novaos-storage", "relais-bootid", "nova-system"):
             files.append(root / "LICENSE")
         if package["name"] == "r-efi":
             files.append(folder / "AUTHORS")  # Contient les notices amont complètes.

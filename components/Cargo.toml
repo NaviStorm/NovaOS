@@ -20,6 +20,7 @@ path = "libraries/lib.rs"
 test = false
 
 [dependencies]
+nova-system = { path = "../novaOS/libs/nova-system", features = ["network-v1"] }
 unicode-width = { version = "=0.2.2", default-features = false }
 dlmalloc = "0.2.14"
 spin = { version = "0.9.9", default-features = false, features = ["spin_mutex", "mutex"] }

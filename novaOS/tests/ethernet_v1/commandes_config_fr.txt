@@ -1,0 +1,12 @@
+export LANG=fr
+man netctl
+netctl show
+netctl address set 192.0.2.7/29
+netctl route add 198.51.100.0/24 via 192.0.2.6
+netctl show
+netctl route add 2001:db8:2::/64 via 2001:db8:1::3
+netctl route show
+netctl address set 192.0.2.4/29
+netctl show
+netctl --version
+exit

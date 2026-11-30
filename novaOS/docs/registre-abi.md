@@ -32,10 +32,10 @@ Les noms qualifiés correspondent aux constantes Rust. Le lien noyau mène au tr
 | 0x1002d | native::IPC_TAKE | IPC / 0.16.6 / active | capacité, *const BulkV1, 32 → octets transférés | RECEIVE et canal page lié | DENIED, BAD_ARGUMENT, BAD_ADDRESS, REFUSED | [transfer](../kernel/src/sched/process/ipc/bulk.rs#L68) | — |
 | 0x1003b | native::IPC_FEATURES | IPC / 0.16.6 / active | capacité, direction, 1 → masque de fonctions | SEND ou RECEIVE selon la direction | DENIED, BAD_ARGUMENT | [features](../kernel/src/sched/process/ipc/bulk.rs#L47) | — |
 | 0x10040 | block::PORTAL | pilote bloc / 0.10.0 / active | bail, *mut trame bloc, 128 → 128 | pilote titulaire, thread principal | DENIED, BAD_ARGUMENT, BAD_ADDRESS, REVOKED, CLOSED, REFUSED | [device](../kernel/src/sched/process/syscall.rs#L263) | — |
-| 0x10041 | native::HEAP_RESIZE | mémoire / 0.11.0 / active | ancienne borne, nouvelle borne, 0 → borne exclusive du tas | tas du processus, zéro/zéro consulte la borne | BAD_ARGUMENT, NO_MEMORY | [call](../kernel/src/sched/process/syscall.rs#L105) | [memory::heap_end](../libs/nova-system/src/lib.rs#L73), [memory::resize_heap](../libs/nova-system/src/lib.rs#L82) |
+| 0x10041 | native::HEAP_RESIZE | mémoire / 0.11.0 / active | ancienne borne, nouvelle borne, 0 → borne exclusive du tas | tas du processus, zéro/zéro consulte la borne | BAD_ARGUMENT, NO_MEMORY | [call](../kernel/src/sched/process/syscall.rs#L105) | [memory::heap_end](../libs/nova-system/src/lib.rs#L75), [memory::resize_heap](../libs/nova-system/src/lib.rs#L84) |
 | 0x10042 | terminal::SPAWN | lanceur / 0.13.0 / active | indice, *const paquet, longueur → droit de suivi | LAUNCH, thread principal et catalogue | DENIED, BAD_ARGUMENT, BAD_ADDRESS, LIMIT, NO_MEMORY | [spawn_program](../kernel/src/sched/process/ipc/spawn.rs#L93) | — |
 | 0x10043 | terminal::CONSOLE | terminal / 0.13.0 / active | opération, adresse ou sous-opération, taille ou arguments → selon le port | droits terminal de la session, thread principal | DENIED, BAD_ARGUMENT, BAD_ADDRESS, TIMED_OUT, REFUSED | [console_io](../kernel/src/sched/process/syscall.rs#L415) | — |
-| 0x10044 | native::CLOCK_UTC | horloge / 0.14.0 / active | 0, 0, 0 → secondes UTC depuis 1970 | aucun droit additionnel | REFUSED, BAD_ARGUMENT | [call](../kernel/src/sched/process/syscall.rs#L105) | [clock::utc_seconds](../libs/nova-system/src/lib.rs#L67) |
+| 0x10044 | native::CLOCK_UTC | horloge / 0.14.0 / active | 0, 0, 0 → secondes UTC depuis 1970 | aucun droit additionnel | REFUSED, BAD_ARGUMENT | [call](../kernel/src/sched/process/syscall.rs#L105) | [clock::utc_seconds](../libs/nova-system/src/lib.rs#L69) |
 | 0x10045 | terminal::PROCESS_SAMPLE | observation / 0.16.3 / active | indice, *mut sortie, 24 → 0 absent ou 1 présent | OBSERVE_SESSION, thread principal | DENIED, BAD_ARGUMENT, BAD_ADDRESS | [sample_process](../kernel/src/sched/process/syscall.rs#L371) | — |
 | 0x10046 | block::PAGE_PORTAL | pilote bloc / 0.16.6 / active | bail, *mut trame bloc, adresse page → 4096 | pilote titulaire, thread principal | DENIED, BAD_ARGUMENT, BAD_ADDRESS, REVOKED, CLOSED, REFUSED | [device_page](../kernel/src/sched/process/syscall.rs#L223) | — |
 | 0x10060 | native::THREAD_CREATE | threads applicatifs / 0.20.0 / active | adresse RX, argument scalaire, pages pile → droit de jonction | extension admise au catalogue | DENIED, BAD_ARGUMENT, BAD_ADDRESS, LIMIT, NO_MEMORY | [create_member](../kernel/src/sched/process/threads.rs#L85) | [thread::spawn](../libs/nova-system/src/thread.rs#L18) |
@@ -158,30 +158,42 @@ Le courtier tmp sérialise les opérations internes CREATE, REMOVE et IO dans un
 | cache | 9 | COMPLETE | [cache.rs](../abi/cache.rs) | [control](../kernel/src/sched/process/cache.rs#L446) | — |
 | cache | 12 | TEST_WRITE_SENT | [cache.rs](../abi/cache.rs) | [probe](../kernel/src/sched/process/cache.rs#L464) | — |
 | cache | 13 | TEST_PURGE_PENDING | [cache.rs](../abi/cache.rs) | [probe](../kernel/src/sched/process/cache.rs#L464) | — |
-| datagrammes | 1 | CREATE | [udp.rs](../abi/udp.rs) | [operation](../user/ethernet/udp_session.rs#L173) | [Session::create](../libs/nova-system/src/udp.rs#L63) |
-| datagrammes | 2 | BIND | [udp.rs](../abi/udp.rs) | [operation](../user/ethernet/udp_session.rs#L173) | [Session::bind](../libs/nova-system/src/udp.rs#L68) |
-| datagrammes | 3 | START_TX | [udp.rs](../abi/udp.rs) | [operation](../user/ethernet/udp_session.rs#L173) | [Session::send_to](../libs/nova-system/src/udp.rs#L88) |
-| datagrammes | 4 | APPEND | [udp.rs](../abi/udp.rs) | [operation](../user/ethernet/udp_session.rs#L173) | [Session::send_to](../libs/nova-system/src/udp.rs#L88) |
-| datagrammes | 5 | TRANSMIT | [udp.rs](../abi/udp.rs) | [operation](../user/ethernet/udp_session.rs#L173) | [Session::send_to](../libs/nova-system/src/udp.rs#L88) |
-| datagrammes | 6 | READ | [udp.rs](../abi/udp.rs) | [operation](../user/ethernet/udp_session.rs#L173) | [Session::recv_from](../libs/nova-system/src/udp.rs#L107) |
-| datagrammes | 7 | SLICE | [udp.rs](../abi/udp.rs) | [operation](../user/ethernet/udp_session.rs#L173) | [Session::recv_from](../libs/nova-system/src/udp.rs#L107) |
-| datagrammes | 8 | CONSUME | [udp.rs](../abi/udp.rs) | [operation](../user/ethernet/udp_session.rs#L173) | [Session::recv_from](../libs/nova-system/src/udp.rs#L107) |
-| datagrammes | 9 | CLOSE | [udp.rs](../abi/udp.rs) | [operation](../user/ethernet/udp_session.rs#L173) | [Session::close](../libs/nova-system/src/udp.rs#L148) |
-| datagrammes | 10 | REVOKE | [udp.rs](../abi/udp.rs) | [operation](../user/ethernet/udp_session.rs#L173) | [Session::revoke](../libs/nova-system/src/udp.rs#L153) |
-| datagrammes | 11 | CAPS | [udp.rs](../abi/udp.rs) | [operation](../user/ethernet/udp_session.rs#L173) | [Session::capabilities](../libs/nova-system/src/udp.rs#L73) |
-| datagrammes | 12 | DISARM | [udp.rs](../abi/udp.rs) | [operation](../user/ethernet/udp_session.rs#L173) | [Session::recv_from](../libs/nova-system/src/udp.rs#L107) |
-| flux_tcp | 1 | SOCKET | [tcp.rs](../abi/tcp.rs) | [operate](../user/ethernet/tcp_session.rs#L271) | [Session::socket](../libs/nova-system/src/tcp.rs#L68) |
-| flux_tcp | 2 | BIND | [tcp.rs](../abi/tcp.rs) | [operate](../user/ethernet/tcp_session.rs#L271) | [Session::bind](../libs/nova-system/src/tcp.rs#L84) |
-| flux_tcp | 3 | LISTEN | [tcp.rs](../abi/tcp.rs) | [operate](../user/ethernet/tcp_session.rs#L271) | [Session::listen](../libs/nova-system/src/tcp.rs#L91) |
-| flux_tcp | 4 | ACCEPT | [tcp.rs](../abi/tcp.rs) | [operate](../user/ethernet/tcp_session.rs#L271) | [Session::accept](../libs/nova-system/src/tcp.rs#L94) |
-| flux_tcp | 5 | CONNECT | [tcp.rs](../abi/tcp.rs) | [operate](../user/ethernet/tcp_session.rs#L271) | [Session::connect](../libs/nova-system/src/tcp.rs#L88) |
-| flux_tcp | 6 | SEND | [tcp.rs](../abi/tcp.rs) | [operate](../user/ethernet/tcp_session.rs#L271) | [Session::send](../libs/nova-system/src/tcp.rs#L102) |
-| flux_tcp | 7 | RECV | [tcp.rs](../abi/tcp.rs) | [operate](../user/ethernet/tcp_session.rs#L271) | [Session::recv](../libs/nova-system/src/tcp.rs#L117) |
-| flux_tcp | 8 | SHUTDOWN | [tcp.rs](../abi/tcp.rs) | [operate](../user/ethernet/tcp_session.rs#L271) | [Session::shutdown](../libs/nova-system/src/tcp.rs#L133) |
-| flux_tcp | 9 | CLOSE | [tcp.rs](../abi/tcp.rs) | [operate](../user/ethernet/tcp_session.rs#L271) | [Session::close](../libs/nova-system/src/tcp.rs#L136) |
-| flux_tcp | 10 | STATUS | [tcp.rs](../abi/tcp.rs) | [operate](../user/ethernet/tcp_session.rs#L271) | [Session::status](../libs/nova-system/src/tcp.rs#L163) |
-| flux_tcp | 11 | REVOKE | [tcp.rs](../abi/tcp.rs) | [operate](../user/ethernet/tcp_session.rs#L271) | [Session::revoke](../libs/nova-system/src/tcp.rs#L139) |
-| flux_tcp | 12 | WAIT | [tcp.rs](../abi/tcp.rs) | [operate](../user/ethernet/tcp_session.rs#L271) | [Session::wait](../libs/nova-system/src/tcp.rs#L143) |
+| datagrammes | 1 | CREATE | [udp.rs](../abi/udp.rs) | [operation](../user/ethernet/udp_session.rs#L191) | [Session::create](../libs/nova-system/src/udp.rs#L68) |
+| datagrammes | 2 | BIND | [udp.rs](../abi/udp.rs) | [operation](../user/ethernet/udp_session.rs#L191) | [Session::bind](../libs/nova-system/src/udp.rs#L73) |
+| datagrammes | 3 | START_TX | [udp.rs](../abi/udp.rs) | [operation](../user/ethernet/udp_session.rs#L191) | [Session::send_to](../libs/nova-system/src/udp.rs#L93) |
+| datagrammes | 4 | APPEND | [udp.rs](../abi/udp.rs) | [operation](../user/ethernet/udp_session.rs#L191) | [Session::send_to](../libs/nova-system/src/udp.rs#L93) |
+| datagrammes | 5 | TRANSMIT | [udp.rs](../abi/udp.rs) | [operation](../user/ethernet/udp_session.rs#L191) | [Session::send_to](../libs/nova-system/src/udp.rs#L93) |
+| datagrammes | 6 | READ | [udp.rs](../abi/udp.rs) | [operation](../user/ethernet/udp_session.rs#L191) | [Session::recv_from](../libs/nova-system/src/udp.rs#L112) |
+| datagrammes | 7 | SLICE | [udp.rs](../abi/udp.rs) | [operation](../user/ethernet/udp_session.rs#L191) | [Session::recv_from](../libs/nova-system/src/udp.rs#L112) |
+| datagrammes | 8 | CONSUME | [udp.rs](../abi/udp.rs) | [operation](../user/ethernet/udp_session.rs#L191) | [Session::recv_from](../libs/nova-system/src/udp.rs#L112) |
+| datagrammes | 9 | CLOSE | [udp.rs](../abi/udp.rs) | [operation](../user/ethernet/udp_session.rs#L191) | [Session::close](../libs/nova-system/src/udp.rs#L153) |
+| datagrammes | 10 | REVOKE | [udp.rs](../abi/udp.rs) | [operation](../user/ethernet/udp_session.rs#L191) | [Session::revoke](../libs/nova-system/src/udp.rs#L158) |
+| datagrammes | 11 | CAPS | [udp.rs](../abi/udp.rs) | [operation](../user/ethernet/udp_session.rs#L191) | [Session::capabilities](../libs/nova-system/src/udp.rs#L78) |
+| datagrammes | 12 | DISARM | [udp.rs](../abi/udp.rs) | [operation](../user/ethernet/udp_session.rs#L191) | [Session::recv_from](../libs/nova-system/src/udp.rs#L112) |
+| flux_tcp | 1 | SOCKET | [tcp.rs](../abi/tcp.rs) | [operate](../user/ethernet/tcp_session.rs#L294) | [Session::socket](../libs/nova-system/src/tcp.rs#L73) |
+| flux_tcp | 2 | BIND | [tcp.rs](../abi/tcp.rs) | [operate](../user/ethernet/tcp_session.rs#L294) | [Session::bind](../libs/nova-system/src/tcp.rs#L89) |
+| flux_tcp | 3 | LISTEN | [tcp.rs](../abi/tcp.rs) | [operate](../user/ethernet/tcp_session.rs#L294) | [Session::listen](../libs/nova-system/src/tcp.rs#L96) |
+| flux_tcp | 4 | ACCEPT | [tcp.rs](../abi/tcp.rs) | [operate](../user/ethernet/tcp_session.rs#L294) | [Session::accept](../libs/nova-system/src/tcp.rs#L99) |
+| flux_tcp | 5 | CONNECT | [tcp.rs](../abi/tcp.rs) | [operate](../user/ethernet/tcp_session.rs#L294) | [Session::connect](../libs/nova-system/src/tcp.rs#L93) |
+| flux_tcp | 6 | SEND | [tcp.rs](../abi/tcp.rs) | [operate](../user/ethernet/tcp_session.rs#L294) | [Session::send](../libs/nova-system/src/tcp.rs#L107) |
+| flux_tcp | 7 | RECV | [tcp.rs](../abi/tcp.rs) | [operate](../user/ethernet/tcp_session.rs#L294) | [Session::recv](../libs/nova-system/src/tcp.rs#L122) |
+| flux_tcp | 8 | SHUTDOWN | [tcp.rs](../abi/tcp.rs) | [operate](../user/ethernet/tcp_session.rs#L294) | [Session::shutdown](../libs/nova-system/src/tcp.rs#L138) |
+| flux_tcp | 9 | CLOSE | [tcp.rs](../abi/tcp.rs) | [operate](../user/ethernet/tcp_session.rs#L294) | [Session::close](../libs/nova-system/src/tcp.rs#L141) |
+| flux_tcp | 10 | STATUS | [tcp.rs](../abi/tcp.rs) | [operate](../user/ethernet/tcp_session.rs#L294) | [Session::status](../libs/nova-system/src/tcp.rs#L168) |
+| flux_tcp | 11 | REVOKE | [tcp.rs](../abi/tcp.rs) | [operate](../user/ethernet/tcp_session.rs#L294) | [Session::revoke](../libs/nova-system/src/tcp.rs#L144) |
+| flux_tcp | 12 | WAIT | [tcp.rs](../abi/tcp.rs) | [operate](../user/ethernet/tcp_session.rs#L294) | [Session::wait](../libs/nova-system/src/tcp.rs#L148) |
+| configuration_ip | 11 | BOUND_PORT | [net_config.rs](../abi/net_config.rs) | [configure](../user/ethernet/config_hub.rs#L223) | [Session::request](../libs/nova-system/src/network.rs#L75) |
+| configuration_ip | 1 | DISCOVER | [net_config.rs](../abi/net_config.rs) | [apply](../user/ethernet/config_service.rs#L51) | [Session::request](../libs/nova-system/src/network.rs#L75) |
+| configuration_ip | 2 | INTERFACE4 | [net_config.rs](../abi/net_config.rs) | [apply](../user/ethernet/config_service.rs#L51) | [Session::request](../libs/nova-system/src/network.rs#L75) |
+| configuration_ip | 3 | INTERFACE6 | [net_config.rs](../abi/net_config.rs) | [apply](../user/ethernet/config_service.rs#L51) | [Session::request](../libs/nova-system/src/network.rs#L75) |
+| configuration_ip | 4 | ROUTE | [net_config.rs](../abi/net_config.rs) | [apply](../user/ethernet/config_service.rs#L51) | [Session::request](../libs/nova-system/src/network.rs#L75) |
+| configuration_ip | 5 | BEGIN | [net_config.rs](../abi/net_config.rs) | [apply](../user/ethernet/config_service.rs#L51) | [Session::request](../libs/nova-system/src/network.rs#L75) |
+| configuration_ip | 6 | ADDRESS | [net_config.rs](../abi/net_config.rs) | [apply](../user/ethernet/config_service.rs#L51) | [Session::request](../libs/nova-system/src/network.rs#L75) |
+| configuration_ip | 7 | INSTALL | [net_config.rs](../abi/net_config.rs) | [apply](../user/ethernet/config_service.rs#L51) | [Session::request](../libs/nova-system/src/network.rs#L75) |
+| configuration_ip | 8 | REMOVE | [net_config.rs](../abi/net_config.rs) | [apply](../user/ethernet/config_service.rs#L51) | [Session::request](../libs/nova-system/src/network.rs#L75) |
+| configuration_ip | 9 | COMMIT | [net_config.rs](../abi/net_config.rs) | [apply](../user/ethernet/config_service.rs#L51) | [Session::request](../libs/nova-system/src/network.rs#L75) |
+| configuration_ip | 10 | ABORT | [net_config.rs](../abi/net_config.rs) | [apply](../user/ethernet/config_service.rs#L51) | [Session::request](../libs/nova-system/src/network.rs#L75) |
+| configuration_ip | 12 | CLOSE | [net_config.rs](../abi/net_config.rs) | [apply](../user/ethernet/config_service.rs#L51) | [Session::request](../libs/nova-system/src/network.rs#L75) |
 
 ## Utiliser le registre
 

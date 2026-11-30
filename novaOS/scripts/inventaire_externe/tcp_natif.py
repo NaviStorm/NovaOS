@@ -3,7 +3,7 @@ import argparse
 import re
 import tomllib
 from collecte import BASE, ROOT, FIELDS, csv_bytes, read_csv
-from udp_natif import row as network_row
+from udp_natif import preserve_edition, row as network_row
 
 SOURCES={
     "rust":"novaOS/libs/nova-system/src/tcp.rs",
@@ -37,7 +37,8 @@ def observations():
     return sorted(rows,key=lambda r:r["id"])
 if __name__=="__main__":
     cli=argparse.ArgumentParser(description=__doc__);cli.add_argument("mode",choices=("build","verify"));args=cli.parse_args()
-    data=csv_bytes(FIELDS,observations());path=BASE/"tcp-v1.csv"
+    entries=preserve_edition(observations(),"tcp-v1.csv","396b6ae51be8f6557d9b080a284404fd081cbac6")
+    data=csv_bytes(FIELDS,entries);path=BASE/"tcp-v1.csv"
     if args.mode=="build":path.write_bytes(data)
     elif path.read_bytes()!=data:raise SystemExit("Observations TCP périmées")
     print(f"{len(observations())} signatures et messages TCP v1")

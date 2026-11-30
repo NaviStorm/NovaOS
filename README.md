@@ -56,7 +56,7 @@ flowchart TD
 | Autres fonctions NovaFS | Selon profil | Le moteur macOS gère transactions CoW, snapshots, clones, compression LZ4, chiffrement et vérification des blocs. NovaOS expose le montage et les transactions sur les fichiers des volumes autonomes. |
 | Interface texte | Clavier HID et nsh qualifiés sous QEMU | Saisie française et américaine, édition UTF-8 et sessions isolées. Le clavier et le stockage NovaFS coexistent sur ArmVirt et Q35 en 6F/6F.1. [Qualification Q35](novaOS/docs/validation/nsh-novafs-6f1/rapport.md) |
 | Environnement utilisateur | Implémenté | Shell série et interpréteur de scripts avec édition UTF-8, historique privé et alias. Commandes isolées, dont `cp`, `mv`, `touch`, `more`, `wc` et `tail`. |
-| Réseau | IPv4/ARP et IPv6/ICMPv6/NDP sur lien QEMU privé | Q35 et ArmVirt résolvent les voisins et échangent des Echo dans les deux sens sur Ethernet v1. [Captures et qualification](novaOS/docs/architecture-ethernet/socle-reseau.md) |
+| Réseau | Double pile IPv4/IPv6, sockets UDP et TCP sur VirtIO-net | Sur Q35 et ArmVirt, le candidat de configuration permet de changer les adresses dans `nsh` et de joindre un pair derrière une passerelle. [Commande netctl et SDK](novaOS/docs/architecture-ethernet/reseau-configurable.md) · [Captures et qualification](novaOS/docs/validation/reseau-configurable/README.md) |
 | PCI, MMIO, IRQ et DMA | Profils expérimentaux | Pilote utilisateur EDU sous QEMU et Intel VT-d sur la topologie Q35 qualifiée. |
 | Distribution UTM AArch64 v0.17.0 | Qualifiée | Installation GPT et démarrage autonome sur un disque VirtIO avec NovaFS P9. |
 | Distribution serveur | Exigée pour v0.30.0 | Mises à jour signées et atomiques, retour de version autorisé et restauration des données protégées. |
@@ -114,7 +114,7 @@ Les images de développement se construisent aujourd’hui depuis le workspace N
 
 ## Feuille de route
 
-**Socle réseau v0.25.0.** La configuration statique, la résolution de voisins et les échanges Echo IPv4/IPv6 sont qualifiés sous QEMU dans la branche de chantier. L’intégration de cette extension est soumise à la MOE. [État livré et ordre de réalisation](novaOS/docs/reconciliation-v0300/priorites-apres-t6.md)
+**Socle réseau v0.25.0.** IPv4/IPv6, ARP/NDP, ICMP, UDP et TCP sont intégrés dans `main` jusqu’au commit `396b6ae5`. Le service de configuration, les routes et les ports éphémères sont qualifiés sur la branche de chantier et soumis à validation MOE. [État livré et ordre de réalisation](novaOS/docs/reconciliation-v0300/priorites-apres-t6.md)
 
 La lignée transactionnelle T1–T6 est intégrée à `main` dans son profil expérimental. Sur Q35 et ArmVirt, en secteurs de 512 et 4 096 octets, la suppression après saturation puis la création ont abouti. La sauvegarde de référence de 4 Mio a été confirmée en 404,688 à 456,000 ms côté hôte, avec 64 allers-retours, dons acquittés compris, puis relue après redémarrage. [Résultats et limites de T6](novaFS/docs/transactions-natives/t6/README.md)
 

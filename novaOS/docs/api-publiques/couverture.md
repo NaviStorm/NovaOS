@@ -15,10 +15,10 @@ Chaque ligne du [registre](registre.csv) compte une seule fois par décision. O,
 | ipc | 3 | 1 | 3 | 2 | 3 | 0 | 0 |
 | keystore | 15 | 7 | 8 | 5 | 15 | 0 | 0 |
 | memory | 11 | 10 | 5 | 3 | 11 | 0 | 0 |
-| network | 71 | 60 | 68 | 22 | 60 | 0 | 11 |
+| network | 86 | 75 | 83 | 22 | 75 | 0 | 11 |
 | platform | 9 | 8 | 5 | 7 | 8 | 1 | 0 |
 | process | 14 | 10 | 9 | 6 | 13 | 0 | 1 |
 | sdk | 7 | 1 | 6 | 0 | 5 | 2 | 0 |
 | services | 11 | 11 | 6 | 8 | 11 | 0 | 0 |
 | storage | 18 | 15 | 12 | 4 | 18 | 0 | 0 |
-| **Total** | 233 | 180 | 157 | 89 | 187 | 33 | 13 |
+| **Total** | 248 | 195 | 172 | 89 | 202 | 33 | 13 |
