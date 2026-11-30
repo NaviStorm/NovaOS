@@ -53,3 +53,10 @@ Load user modules on demand. An application using no layer incurs zero attributa
 | Resource and acceptance gates | Compare one native application without an installed module, the same binary with the module installed and unused, a port on first use and after warm-up, and two processes sharing code. Freeze workloads, regression thresholds and repeat counts before measurement. Report unique/shared/private physical pages, allocations, CPU, IPC, throughput and p50/p95/p99 latency. Exercise capability refusal and revocation, check functional results and publish per-ISA profiles. |
 
 From the repository root, `python3 -B novaOS/scripts/catalogue_api_externes.py` checks local inventory data. `python3 -B novaOS/scripts/catalogue_api_externes.py old.csv new.csv` compares inventories of the same schema. [Official roadmap](../../reconciliation-v0300/proposition.md)
+
+The experimental UDP v1 profile adds 35 declarations extracted from Rust, C11, C++ and the IPC operation list. The observations cover both lab architectures. Stabilization and release dates remain open. [UDP observations](udp-v1.csv) · [Contract and qualification](../../architecture-ethernet/udp-natif.en.md)
+
+```sh
+python3 -B novaOS/scripts/inventaire_externe/udp_natif.py verify
+python3 -B novaOS/scripts/inventaire_externe/historique.py list novaos v0.25.0-udp-lab --status lab
+```

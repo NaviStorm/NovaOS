@@ -39,3 +39,5 @@ The counts include rejections and closure. Each row contains four measurements f
 - **Regression.** Both architectures pass all three historical IPv4 profiles and the historical Ethernet filter. The latter receives valid ARP, IPv4 and IPv6 traffic among 16 rejected frames and delivers its 16 approved `0x88b5` frames. Seven stack tests and four historical ICMP tests pass on native Darwin ARM64 and x86_64 under Rosetta.
 
 **Limits.** The guest harness drives a finite sequence. The session engine accepts other admitted addresses and host tests exercise hosts 4, 5 and 6. The contract is internal to the user actor. Application sockets, routing and dynamic configuration remain on the roadmap. Physical gate A8 remains closed. [Native register](../api-publiques/registre.csv)
+
+The subsequent IPv4/IPv6 datagram socket qualification is documented in the [UDP v1 contract](udp-natif.en.md).

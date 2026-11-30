@@ -46,3 +46,5 @@ Une entrée regroupe des opérations qui partagent fournisseur, contrat et jalon
 5. L’inventaire doit s’étendre aux opérations exportées par chaque nouveau pilote, aux sorties détaillées par modèle de capteur ou de GPU, aux backends cryptographiques, à l’audio, à la caméra, à l’impression, aux formats d’assistance et aux bindings supplémentaires. Le registre consigne ces périmètres ou leurs dépendances. Les compatibilités binaires étrangères, les opérations illimitées par PID ou MMIO et les protocoles réseau interdits ne sont pas des objectifs du profil.
 
 La décision est soumise à la MOE pour les prochains mandats. Les critères de la pré-stable v0.30.0 s’appliquent aussi aux bibliothèques et composants futurs.
+
+Le profil expérimental de sockets datagrammes dispose de huit opérations SDK et de douze messages IPC. [Contrat et exemples UDP v1](../architecture-ethernet/udp-natif.md)

@@ -32,10 +32,10 @@ Les noms qualifiés correspondent aux constantes Rust. Le lien noyau mène au tr
 | 0x1002d | native::IPC_TAKE | IPC / 0.16.6 / active | capacité, *const BulkV1, 32 → octets transférés | RECEIVE et canal page lié | DENIED, BAD_ARGUMENT, BAD_ADDRESS, REFUSED | [transfer](../kernel/src/sched/process/ipc/bulk.rs#L68) | — |
 | 0x1003b | native::IPC_FEATURES | IPC / 0.16.6 / active | capacité, direction, 1 → masque de fonctions | SEND ou RECEIVE selon la direction | DENIED, BAD_ARGUMENT | [features](../kernel/src/sched/process/ipc/bulk.rs#L47) | — |
 | 0x10040 | block::PORTAL | pilote bloc / 0.10.0 / active | bail, *mut trame bloc, 128 → 128 | pilote titulaire, thread principal | DENIED, BAD_ARGUMENT, BAD_ADDRESS, REVOKED, CLOSED, REFUSED | [device](../kernel/src/sched/process/syscall.rs#L263) | — |
-| 0x10041 | native::HEAP_RESIZE | mémoire / 0.11.0 / active | ancienne borne, nouvelle borne, 0 → borne exclusive du tas | tas du processus, zéro/zéro consulte la borne | BAD_ARGUMENT, NO_MEMORY | [call](../kernel/src/sched/process/syscall.rs#L105) | [memory::heap_end](../libs/nova-system/src/lib.rs#L69), [memory::resize_heap](../libs/nova-system/src/lib.rs#L78) |
+| 0x10041 | native::HEAP_RESIZE | mémoire / 0.11.0 / active | ancienne borne, nouvelle borne, 0 → borne exclusive du tas | tas du processus, zéro/zéro consulte la borne | BAD_ARGUMENT, NO_MEMORY | [call](../kernel/src/sched/process/syscall.rs#L105) | [memory::heap_end](../libs/nova-system/src/lib.rs#L70), [memory::resize_heap](../libs/nova-system/src/lib.rs#L79) |
 | 0x10042 | terminal::SPAWN | lanceur / 0.13.0 / active | indice, *const paquet, longueur → droit de suivi | LAUNCH, thread principal et catalogue | DENIED, BAD_ARGUMENT, BAD_ADDRESS, LIMIT, NO_MEMORY | [spawn_program](../kernel/src/sched/process/ipc/spawn.rs#L93) | — |
 | 0x10043 | terminal::CONSOLE | terminal / 0.13.0 / active | opération, adresse ou sous-opération, taille ou arguments → selon le port | droits terminal de la session, thread principal | DENIED, BAD_ARGUMENT, BAD_ADDRESS, TIMED_OUT, REFUSED | [console_io](../kernel/src/sched/process/syscall.rs#L415) | — |
-| 0x10044 | native::CLOCK_UTC | horloge / 0.14.0 / active | 0, 0, 0 → secondes UTC depuis 1970 | aucun droit additionnel | REFUSED, BAD_ARGUMENT | [call](../kernel/src/sched/process/syscall.rs#L105) | [clock::utc_seconds](../libs/nova-system/src/lib.rs#L63) |
+| 0x10044 | native::CLOCK_UTC | horloge / 0.14.0 / active | 0, 0, 0 → secondes UTC depuis 1970 | aucun droit additionnel | REFUSED, BAD_ARGUMENT | [call](../kernel/src/sched/process/syscall.rs#L105) | [clock::utc_seconds](../libs/nova-system/src/lib.rs#L64) |
 | 0x10045 | terminal::PROCESS_SAMPLE | observation / 0.16.3 / active | indice, *mut sortie, 24 → 0 absent ou 1 présent | OBSERVE_SESSION, thread principal | DENIED, BAD_ARGUMENT, BAD_ADDRESS | [sample_process](../kernel/src/sched/process/syscall.rs#L371) | — |
 | 0x10046 | block::PAGE_PORTAL | pilote bloc / 0.16.6 / active | bail, *mut trame bloc, adresse page → 4096 | pilote titulaire, thread principal | DENIED, BAD_ARGUMENT, BAD_ADDRESS, REVOKED, CLOSED, REFUSED | [device_page](../kernel/src/sched/process/syscall.rs#L223) | — |
 | 0x10060 | native::THREAD_CREATE | threads applicatifs / 0.20.0 / active | adresse RX, argument scalaire, pages pile → droit de jonction | extension admise au catalogue | DENIED, BAD_ARGUMENT, BAD_ADDRESS, LIMIT, NO_MEMORY | [create_member](../kernel/src/sched/process/threads.rs#L85) | [thread::spawn](../libs/nova-system/src/thread.rs#L18) |
@@ -158,6 +158,18 @@ Le courtier tmp sérialise les opérations internes CREATE, REMOVE et IO dans un
 | cache | 9 | COMPLETE | [cache.rs](../abi/cache.rs) | [control](../kernel/src/sched/process/cache.rs#L446) | — |
 | cache | 12 | TEST_WRITE_SENT | [cache.rs](../abi/cache.rs) | [probe](../kernel/src/sched/process/cache.rs#L464) | — |
 | cache | 13 | TEST_PURGE_PENDING | [cache.rs](../abi/cache.rs) | [probe](../kernel/src/sched/process/cache.rs#L464) | — |
+| datagrammes | 1 | CREATE | [udp.rs](../abi/udp.rs) | [operation](../user/ethernet/udp_session.rs#L173) | [Session::create](../libs/nova-system/src/udp.rs#L63) |
+| datagrammes | 2 | BIND | [udp.rs](../abi/udp.rs) | [operation](../user/ethernet/udp_session.rs#L173) | [Session::bind](../libs/nova-system/src/udp.rs#L68) |
+| datagrammes | 3 | START_TX | [udp.rs](../abi/udp.rs) | [operation](../user/ethernet/udp_session.rs#L173) | [Session::send_to](../libs/nova-system/src/udp.rs#L88) |
+| datagrammes | 4 | APPEND | [udp.rs](../abi/udp.rs) | [operation](../user/ethernet/udp_session.rs#L173) | [Session::send_to](../libs/nova-system/src/udp.rs#L88) |
+| datagrammes | 5 | TRANSMIT | [udp.rs](../abi/udp.rs) | [operation](../user/ethernet/udp_session.rs#L173) | [Session::send_to](../libs/nova-system/src/udp.rs#L88) |
+| datagrammes | 6 | READ | [udp.rs](../abi/udp.rs) | [operation](../user/ethernet/udp_session.rs#L173) | [Session::recv_from](../libs/nova-system/src/udp.rs#L107) |
+| datagrammes | 7 | SLICE | [udp.rs](../abi/udp.rs) | [operation](../user/ethernet/udp_session.rs#L173) | [Session::recv_from](../libs/nova-system/src/udp.rs#L107) |
+| datagrammes | 8 | CONSUME | [udp.rs](../abi/udp.rs) | [operation](../user/ethernet/udp_session.rs#L173) | [Session::recv_from](../libs/nova-system/src/udp.rs#L107) |
+| datagrammes | 9 | CLOSE | [udp.rs](../abi/udp.rs) | [operation](../user/ethernet/udp_session.rs#L173) | [Session::close](../libs/nova-system/src/udp.rs#L148) |
+| datagrammes | 10 | REVOKE | [udp.rs](../abi/udp.rs) | [operation](../user/ethernet/udp_session.rs#L173) | [Session::revoke](../libs/nova-system/src/udp.rs#L153) |
+| datagrammes | 11 | CAPS | [udp.rs](../abi/udp.rs) | [operation](../user/ethernet/udp_session.rs#L173) | [Session::capabilities](../libs/nova-system/src/udp.rs#L73) |
+| datagrammes | 12 | DISARM | [udp.rs](../abi/udp.rs) | [operation](../user/ethernet/udp_session.rs#L173) | [Session::recv_from](../libs/nova-system/src/udp.rs#L107) |
 
 ## Utiliser le registre
 

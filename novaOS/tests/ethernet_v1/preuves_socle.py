@@ -90,6 +90,10 @@ def collect(root):
 
 def archive(root, output):
     members, summary = collect(root)
+    write_archive(output, members, summary)
+
+
+def write_archive(output, members, summary):
     output.mkdir(parents=True,exist_ok=True)
     path = output / "preuves.tar.gz"
     with path.open("wb") as stream, gzip.GzipFile(fileobj=stream,filename="",mode="wb",mtime=0) as gz:
@@ -103,11 +107,15 @@ def archive(root, output):
         f"{digest((output/name).read_bytes())}  {name}\n" for name in ("preuves.tar.gz","resultats.json")))
 
 
-def replay(directory):
+def replay(directory, profiles=None, check=check_capture):
+    pending={"preuves.tar.gz","resultats.json"}
     for line in (directory/"SHA256SUMS").read_text().splitlines():
         wanted,name=line.split("  ",1)
-        if name not in ("preuves.tar.gz","resultats.json") or digest((directory/name).read_bytes())!=wanted:
+        if name not in pending or digest((directory/name).read_bytes())!=wanted:
             raise ValueError(name)
+        pending.remove(name)
+    if pending:
+        raise ValueError("empreinte de livraison manquante")
     summary=json.loads((directory/"resultats.json").read_bytes())
     expected=summary["membres_sha256"]
     observed=set()
@@ -129,14 +137,15 @@ def replay(directory):
                     dest.write_bytes(data)
         if observed!=set(expected):
             raise ValueError("membres manquants")
-        profiles={f"{case}/{arch}" for case in SCENARIOS for arch in ("arm","q35")}|{"duo/q35"}
+        if profiles is None:
+            profiles={f"{case}/{arch}" for case in SCENARIOS for arch in ("arm","q35")}|{"duo/q35"}
         if set(summary["profils"])!=profiles:
             raise ValueError("matrice incomplète")
         for name in sorted(profiles):
             report=json.loads((Path(tmp)/name/"campagne.json").read_bytes())
             if not report["succes"] or report["elf"]!=summary["profils"][name]["elf"]:
                 raise ValueError(name)
-            check_capture(name.split("/")[0],Path(tmp)/name/"pair.pcap.gz")
+            check(name.split("/")[0],Path(tmp)/name/"pair.pcap.gz")
     print(f"{len(profiles)} captures relues, {len(observed)} membres SHA-256 vérifiés")
 
 

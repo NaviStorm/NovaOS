@@ -46,3 +46,5 @@ An entry may group operations with the same provider, contract and milestone. O 
 5. Extend coverage to each new driver’s operations, provider-specific sensor/GPU output, crypto backends, audio, camera, printing, assistive formats and further bindings. The register records these scopes or dependencies. Foreign binary compatibility, unrestricted access by PID or MMIO and prohibited network protocols are outside this profile.
 
 Submitted to the engineering authority (MOE) for future mandates. The v0.30.0 pre-stable gates also apply to libraries and future components.
+
+The experimental datagram socket profile provides eight SDK operations and twelve IPC messages. [UDP v1 contract and examples](../architecture-ethernet/udp-natif.en.md)

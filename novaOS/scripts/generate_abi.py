@@ -206,7 +206,7 @@ def document(registry, calls):
                 numbers.add(number)
                 api = protocol.get("api", {}).get(name)
                 out.append(f"| {service} | {number} | {name} | {link(path)} | {dest} | "
-                           f"{', '.join(sdk_link(item, 'files') for item in api.split()) if api else '—'} |")
+                           f"{', '.join(sdk_link(item, protocol.get('sdk_module', 'files')) for item in api.split()) if api else '—'} |")
     out.extend(["", "## Utiliser le registre", "",
                 "Depuis la racine du dépôt, exécuter `make -C novaOS abi-generate` après édition de "
                 + link("abi/syscalls.toml", "syscalls.toml")

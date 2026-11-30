@@ -53,3 +53,10 @@ Charger à la demande par module. Pour une application native qui n’utilise au
 | Ressources et acceptation | Comparer une application native témoin sans module installé, le même binaire avec module installé mais inutilisé, un port au premier usage puis à chaud et deux processus partageant le code. Figer charges, seuils de non-régression et répétitions avant mesure. Relever pages physiques uniques/partagées/privées, allocations, CPU, IPC, débit et latences p50/p95/p99. Qualifier refus de capacités et révocation, contrôler les résultats fonctionnels et publier les profils par ISA. |
 
 Depuis la racine du dépôt, `python3 -B novaOS/scripts/catalogue_api_externes.py` contrôle les données locales. `python3 -B novaOS/scripts/catalogue_api_externes.py ancien.csv nouveau.csv` compare deux inventaires de même schéma. [Feuille de route officielle](../../reconciliation-v0300/proposition.md)
+
+Le profil expérimental UDP v1 ajoute 35 déclarations issues des signatures Rust, C11 et C++ et des opérations IPC. Les observations portent sur les deux architectures de laboratoire. Les dates de stabilisation et de distribution restent ouvertes. [Observations UDP](udp-v1.csv) · [Contrat et qualification](../../architecture-ethernet/udp-natif.md)
+
+```sh
+python3 -B novaOS/scripts/inventaire_externe/udp_natif.py verify
+python3 -B novaOS/scripts/inventaire_externe/historique.py list novaos v0.25.0-udp-lab --status lab
+```

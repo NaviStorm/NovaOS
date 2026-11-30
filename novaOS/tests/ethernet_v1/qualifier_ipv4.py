@@ -10,7 +10,7 @@ import sys
 
 REPO = Path(__file__).resolve().parents[3]
 TRIPLES = {"q35": "x86_64-unknown-none", "arm": "aarch64-unknown-none-softfloat"}
-MODES = ("reseau","reseau-data","reseau-revocation","ipv4", "ipv4-data", "ipv4-revocation", "historique-88b5")
+MODES = ("udp","udp-data","reseau","reseau-data","reseau-revocation","ipv4", "ipv4-data", "ipv4-revocation", "historique-88b5")
 
 
 def empreinte(path):
@@ -18,11 +18,11 @@ def empreinte(path):
         return hashlib.file_digest(f, "sha256").hexdigest()
 
 
-def acteur_charge(kernel):
+def acteur_charge(kernel, name="ethernet_client"):
     sys.path.insert(0, str(REPO/"novaOS/tests"))
     from gestionnaire_4d.qualifier import elf as segments
     image = kernel.read_bytes()
-    actors = {empreinte(p): p for p in kernel.parent.glob("build/novaos-*/out/ethernet_client.bin")
+    actors = {empreinte(p): p for p in kernel.parent.glob(f"build/novaos-*/out/{name}.bin")
               if p.read_bytes() in image}
     if len(actors) != 1:
         raise ValueError("l’ELF exécuté doit contenir un seul acteur Ethernet identifiable")
@@ -51,6 +51,8 @@ def main():
     feature = "ethernet-v1-port" if historical else "ipv4-icmp-lab"
     if args.cas.startswith("reseau"):
         feature = "net-stack-lab"
+    if args.cas in ("udp","udp-data"):
+        feature = "udp-lab"
     env = dict(os.environ, RUSTC=rustc, CARGO_TARGET_DIR=str(target), NOVAOS_ETH3_CASE="veille" if historical else args.cas,
                PYTHONDONTWRITEBYTECODE="1", NOVAOS_TMPDIR=str(wt/"tmp"),
                PATH=str(python.parent) + os.pathsep + os.environ["PATH"])
@@ -60,8 +62,11 @@ def main():
                         "--features",f"net-{args.arch}-lab,{feature}","--target",triple],
                        cwd=REPO/"novaOS",env=env,stdout=log,stderr=subprocess.STDOUT,check=True)
     elf = target/triple/"release/novaos"
-    (run/"construction.json").write_text(json.dumps(dict(elf=empreinte(elf),acteur=acteur_charge(elf),cas=args.cas,triple=triple,
-        rustc=subprocess.check_output([rustc,"--version"],text=True).strip()),indent=2)+"\n")
+    construction=dict(elf=empreinte(elf),acteur=acteur_charge(elf),cas=args.cas,triple=triple,
+                      rustc=subprocess.check_output([rustc,"--version"],text=True).strip())
+    if args.cas in ("udp","udp-data"):
+        construction["applications"]={name:acteur_charge(elf,name) for name in ("udp_app_a","udp_app_b")}
+    (run/"construction.json").write_text(json.dumps(construction,indent=2)+"\n")
     cmd = [str(python),"-B",str(Path(__file__).with_name("port_qemu.py")),args.arch,"filtre" if historical else args.cas,str(elf),
            str(run/"observation"),str(wt/"pilote-virtio-net"),str(wt/"archives-virtio-net"),
            str(tools/"limine-enroll"),str(tools/"BOOTAA64.EFI"),"--delai","90"]
@@ -70,7 +75,9 @@ def main():
     if historical:
         cmd.extend(["--temoin-ipv4","--temoin-socle"])
     subprocess.run(cmd,cwd=REPO,env=env,check=True)
-    if args.cas.startswith("reseau"):
+    if args.cas in ("udp","udp-data"):
+        from relire_udp import verify
+    elif args.cas.startswith("reseau"):
         from relire_socle import verify
     else:
         from relire_ipv4 import verify

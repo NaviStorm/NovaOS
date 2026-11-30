@@ -30,6 +30,7 @@ pub mod ipc;
 pub mod process;
 pub mod sync;
 pub mod thread;
+pub mod udp;
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub struct Error(pub u64);

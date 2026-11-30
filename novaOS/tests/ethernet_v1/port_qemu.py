@@ -268,7 +268,7 @@ def main():
     import cycle_vie
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("arch", choices=("arm", "q35"))
-    p.add_argument("cas", choices=("reseau","reseau-data","reseau-revocation","ipv4", "ipv4-data", "ipv4-revocation", "boite", "data", "deces", "incertain", "endurance", "revocation", "veille", "filtre", "court", "temoin16", "port","plein","mesure60","mesure1514", "mixte100k","historique100k","historique1514","ancien","choix-data","segment-interrompu","recu-collecte", *cycle_vie.NOUVEAUX, *PERF))
+    p.add_argument("cas", choices=("udp","udp-data","reseau","reseau-data","reseau-revocation","ipv4", "ipv4-data", "ipv4-revocation", "boite", "data", "deces", "incertain", "endurance", "revocation", "veille", "filtre", "court", "temoin16", "port","plein","mesure60","mesure1514", "mixte100k","historique100k","historique1514","ancien","choix-data","segment-interrompu","recu-collecte", *cycle_vie.NOUVEAUX, *PERF))
     for name in ("elf", "sortie", "temoin", "archive", "limine", "relais"):
         p.add_argument(name, type=lambda v: Path(v).resolve())
     p.add_argument("--sans-reset-perf", action="store_true", help="Même ELF ARM echo1514-reset, seule l’offre PCI du bit 40 change")
@@ -293,7 +293,8 @@ def main():
     if a.temoin_ipv4 and a.cas != "filtre":
         p.error("le témoin IPv4 exige le filtre historique")
     socle = a.cas.startswith("reseau")
-    ipv4 = socle or a.cas in ("ipv4","ipv4-data","ipv4-revocation")
+    udp = a.cas in ("udp","udp-data")
+    ipv4 = udp or socle or a.cas in ("ipv4","ipv4-data","ipv4-revocation")
     if a.gestionnaire_4f and (a.arch != "q35" or not a.cycle_vie or a.gestionnaire_4e1 or a.gestionnaire_4d):
         p.error("La vérification 4F exige le profil Q35 avec cycle de vie")
     if a.six_boites_4d and (not a.gestionnaire_4d or a.cas!="port"):
@@ -448,7 +449,10 @@ def main():
                     witness_start = digest(witness)
                     args.extend(["-drive",f"if=none,id=temoin,format=raw,file={witness}",
                                  "-device","ide-hd,drive=temoin,bus=ide.1"])
-                if socle:
+                if udp:
+                    import pair_udp
+                    peer=pair_udp.Pair(host,out,a.cas)
+                elif socle:
                     from pair_socle import Pair as DualPeer
                     peer = DualPeer(host,out,a.cas)
                 else:
@@ -554,7 +558,7 @@ def main():
                     proof = report["temoin_q35"]
                     proof.update(sha256_apres=witness_end,
                                  intact=(witness_end == witness_start and proof["octets_ecrits"] == proof["ecritures"] == 0))
-                report["succes"] = pair_ipv4.verify(report,peer,serial)
+                report["succes"] = (pair_udp if udp else pair_ipv4).verify(report,peer,serial)
                 return
 
             report["succes"]=(peer.frames==(65552 if a.cas=="endurance" else 4608 if a.cas in ("mesure60","mesure1514") else 144) and not peer.error and

@@ -39,3 +39,5 @@ Les compteurs couvrent tout le parcours, refus et fermeture compris. Les quatre 
 - **Non-régression.** Les trois profils ICMP statiques et le filtre historique réussissent sur les deux architectures. Ce dernier reçoit notamment des trames ARP, IPv4 et IPv6 valides, écarte les 16 entrées hors filtre et remet les 16 trames témoins `0x88b5`. Les sept tests du socle et les quatre tests ICMP historiques passent sur Darwin ARM64 et sous Rosetta x86_64.
 
 **Limites.** Le programme du banc pilote une séquence finie. Le moteur de session accepte d’autres adresses autorisées et les tests hôtes exercent les hôtes 4, 5 et 6. Le contrat reste interne à l’acteur utilisateur. Les sockets applicatives, le routage et la configuration dynamique relèvent de la feuille de route. A8 reste fermé. [Registre natif](../api-publiques/registre.csv)
+
+La qualification ultérieure des sockets datagrammes IPv4/IPv6 figure dans le [contrat UDP v1](udp-natif.md).

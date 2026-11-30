@@ -41,3 +41,21 @@ groups = [
   ["kernel/src/sched/process/cache.rs#control", "NEXT COMPLETE"],
   ["kernel/src/sched/process/cache.rs#probe", "TEST_WRITE_SENT TEST_PURGE_PENDING"],
 ]
+
+[datagrammes]
+source = "abi/udp.rs"
+sdk_module = "udp"
+groups = [["user/ethernet/udp_session.rs#operation", "CREATE BIND START_TX APPEND TRANSMIT READ SLICE CONSUME CLOSE REVOKE CAPS DISARM"]]
+[datagrammes.api]
+CREATE = "Session::create"
+BIND = "Session::bind"
+START_TX = "Session::send_to"
+APPEND = "Session::send_to"
+TRANSMIT = "Session::send_to"
+READ = "Session::recv_from"
+SLICE = "Session::recv_from"
+CONSUME = "Session::recv_from"
+DISARM = "Session::recv_from"
+CLOSE = "Session::close"
+REVOKE = "Session::revoke"
+CAPS = "Session::capabilities"
