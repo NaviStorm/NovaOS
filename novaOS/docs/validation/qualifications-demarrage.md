@@ -1,5 +1,8 @@
 # Registre des qualifications de démarrage UEFI x86_64
 
+La MOA a précisé le modèle du Dynabook après les relevés historiques : **TECRA A50-J, Intel Core i7-1165G7, Intel I219-V13**. Le GE62 6QC utilise le Killer E2400. La nouvelle image commune à Secure Boot actif a été exercée exclusivement sous QEMU. [Rapport et décisions A8](preparation-a8/README.md)
+
+
 | Jalon | Environnement et provenance | Résultat retenu | Limite de la preuve |
 |---|---|---|---|
 | [5W · STANDARD et RENFORCÉ](../diagnostic-uefi-5w.md) | QEMU Q35, OVMF, traces des périphériques, journal RAM et écran | STANDARD termine l’inventaire dans les deux modes Secure Boot. Les refus cryptographiques et le repli OVMF ont été observés. | Mesures sur périphériques émulés. Les garanties RENFORCÉ portent sur le PE et les reçus de ce profil. |

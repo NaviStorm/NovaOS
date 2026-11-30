@@ -26,7 +26,7 @@ def empreinte(b):
     return hashlib.sha256(b).hexdigest()
 
 
-def compile(out, octets):
+def compile(out, octets, *, identification=False, paquets_seuls=False):
     build_root = (NOVA.parent.parent / "OS-build").resolve(strict=True)
     if build_root not in out.parents or shutil.disk_usage(build_root).free < (32 << 30):
         raise ValueError("Répertoire neuf sous OS-build et réserve disque requis")
@@ -85,6 +85,7 @@ def compile(out, octets):
         run(
             [
                 *rust,
+                *(["--cfg", "identification_passive"] if identification else []),
                 "--crate-name",
                 nom,
                 "--cfg",
@@ -119,6 +120,8 @@ def compile(out, octets):
         ):
             (out / f"{nom}.{ext}").write_bytes(data)
         hashes[nom] = dict(elf=empreinte(pay), paquet=empreinte(pkg))
+    if paquets_seuls:
+        return hashes
     env["RUSTFLAGS"] = " ".join(
         opts
         + [

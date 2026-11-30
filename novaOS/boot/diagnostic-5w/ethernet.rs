@@ -1,8 +1,9 @@
 // SPDX-License-Identifier: MIT
+#[cfg(not(feature = "inventaire-passif"))]
 use crate::topologie5i::Function;
 use novaos_catalogue::{Blob, Bus, Catalog, Error, Limits, Policy, Target};
 #[path = "../../user/ethernet-pci/selection.rs"]
-mod pci;
+pub(super) mod pci;
 
 pub(super) fn catalogue(p: &Policy) -> Result<Catalog<'_>, Error> {
     let mut c = Catalog::new(p);
@@ -28,17 +29,29 @@ pub(super) fn catalogue(p: &Policy) -> Result<Catalog<'_>, Error> {
     Ok(c)
 }
 
+#[cfg(not(feature = "inventaire-passif"))]
 pub(super) fn diagnostic(cat: &Catalog, f: &Function, revision: u8) -> Result<&'static str, Error> {
+    diagnostic_identite(cat, f.class, f.ident, revision).map(|p| p.1)
+}
+
+pub(super) fn diagnostic_identite(
+    cat: &Catalog,
+    classe: u32,
+    ident: u32,
+    revision: u8,
+) -> Result<(Option<(pci::Profil, [u8; 32])>, &'static str), Error> {
     use pci::{Famille, Profil, Selection};
-    let vendor = f.ident as u16;
-    let device = (f.ident >> 16) as u16;
-    let profil = match pci::choisir(f.class, vendor, device, revision) {
+    let vendor = ident as u16;
+    let device = (ident >> 16) as u16;
+    let profil = match pci::choisir(classe, vendor, device, revision) {
         Selection::Modele(p) => p,
-        Selection::Reference(Famille::Alx) => return Ok("alx reference, variante non qualifiee"),
-        Selection::Reference(Famille::E1000e) => {
-            return Ok("e1000e reference, variante non qualifiee");
+        Selection::Reference(Famille::Alx) => {
+            return Ok((None, "alx reference, variante non qualifiee"));
         }
-        Selection::Inconnue => return Ok("profil inconnu"),
+        Selection::Reference(Famille::E1000e) => {
+            return Ok((None, "e1000e reference, variante non qualifiee"));
+        }
+        Selection::Inconnue => return Ok((None, "profil inconnu")),
     };
     let t = Target {
         revision: 1,
@@ -77,9 +90,18 @@ pub(super) fn diagnostic(cat: &Catalog, f: &Function, revision: u8) -> Result<&'
     };
     let plan = cat.select(&t, None)?;
     match (profil, plan.driver()) {
-        (Profil::AlxB0, "org.novaos.lab.alx") => Ok("alx B0 ELF verifie, simulation"),
-        (Profil::I219Tgp, "org.novaos.lab.e1000e") => Ok("e1000e TGP ELF verifie, simulation"),
-        (Profil::I82574L, "org.novaos.lab.e1000e") => Ok("e1000e 82574L ELF verifie, laboratoire"),
+        (Profil::AlxB0, "org.novaos.lab.alx") => Ok((
+            Some((profil, plan.image_digest())),
+            "alx B0 ELF verifie, simulation",
+        )),
+        (Profil::I219Tgp, "org.novaos.lab.e1000e") => Ok((
+            Some((profil, plan.image_digest())),
+            "e1000e TGP ELF verifie, simulation",
+        )),
+        (Profil::I82574L, "org.novaos.lab.e1000e") => Ok((
+            Some((profil, plan.image_digest())),
+            "e1000e 82574L ELF verifie, laboratoire",
+        )),
         _ => Err(Error::Conflict),
     }
 }

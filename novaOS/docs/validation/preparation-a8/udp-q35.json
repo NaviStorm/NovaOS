@@ -1,0 +1,97 @@
+{
+  "acquisition": "2026-11-30T21:22:59.995028+00:00",
+  "arch": "q35",
+  "cas": "udp",
+  "elf": "c175cb55f8546f297028cc1d28286a59cc53bbef4182479c0b3885aa01a9144a",
+  "fermeture": [
+    8,
+    16,
+    16,
+    9
+  ],
+  "ipc": {
+    "A": [
+      108,
+      109,
+      0,
+      0,
+      0,
+      0
+    ],
+    "B": [
+      113,
+      112,
+      0,
+      0,
+      0,
+      0
+    ],
+    "Ethernet": [
+      187,
+      201,
+      18,
+      18,
+      4,
+      0
+    ],
+    "IP": [
+      328,
+      469,
+      9,
+      9,
+      1,
+      2
+    ],
+    "pilote": [
+      183,
+      83,
+      9,
+      9,
+      0,
+      0
+    ]
+  },
+  "latences": [
+    {
+      "challenge_ns": 12556250,
+      "ip": 4,
+      "port": 42001
+    },
+    {
+      "challenge_ns": 7970459,
+      "ip": 4,
+      "port": 42002
+    },
+    {
+      "challenge_ns": 7144041,
+      "ip": 6,
+      "port": 42001
+    },
+    {
+      "challenge_ns": 4576375,
+      "ip": 6,
+      "port": 42002
+    }
+  ],
+  "liberation": "2026-11-30T21:23:03.725151+00:00",
+  "memoire_sessions_octets": 9312,
+  "qemu": {
+    "package": "",
+    "qemu": {
+      "major": 11,
+      "micro": 3,
+      "minor": 1
+    }
+  },
+  "succes": true,
+  "temoin_q35": {
+    "ecritures": 0,
+    "intact": true,
+    "lectures": 0,
+    "octets_ecrits": 0,
+    "sha256_apres": "76ee60c983f4a37f6434b9742fe7f2358f31d5f018e467b669cacf8f32a6b2fa",
+    "sha256_avant": "76ee60c983f4a37f6434b9742fe7f2358f31d5f018e467b669cacf8f32a6b2fa"
+  },
+  "trames_invite_vers_pair": 9,
+  "trames_pair_vers_invite": 16
+}

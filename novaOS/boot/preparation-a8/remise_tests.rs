@@ -1,0 +1,62 @@
+// SPDX-License-Identifier: MIT
+//! Tests du décodeur effectivement inclus dans le noyau passif.
+extern crate alloc;
+#[path = "rapport.rs"]
+mod rapport;
+
+fn page() -> [u8; 4096] {
+    let mut p = [0; 4096];
+    p[..8].copy_from_slice(b"NOVA8PCI");
+    p[8..12].copy_from_slice(&[1, 1, 1, 0]);
+    p[80 + 4..80 + 8].copy_from_slice(&0x10d38086u32.to_le_bytes());
+    p
+}
+
+#[test]
+fn remise_bornee_sans_serie_et_confiance_explicite() {
+    let mut p = page();
+    p[12..18].copy_from_slice(b"Temoin");
+    assert!(rapport::lire(&p[..4095]).is_err());
+    let r = rapport::lire(&p).unwrap();
+    assert!(r.secure);
+    assert_eq!(r.modele, Some("Temoin"));
+    assert_eq!(r.fonctions[0].ident, 0x10d38086);
+    p[8] = 2;
+    assert!(!rapport::lire(&p).unwrap().secure);
+    p[8] = 0;
+    assert!(rapport::lire(&p).is_err());
+}
+
+#[test]
+fn fonctions_dupliquees_pont_ambigu_ou_inventaire_tronque() {
+    let mut p = page();
+    p[10] = 2;
+    p.copy_within(80..96, 96);
+    assert!(rapport::lire(&p).is_err());
+    p[10] = 1;
+    p[92] = 1;
+    p[94] = 2;
+    p[95] = 1;
+    assert!(rapport::lire(&p).is_err());
+    p[95] = 2;
+    assert_eq!(rapport::lire(&p).unwrap().fonctions[0].pont, Some((2, 2)));
+    p[9] = 0;
+    assert!(rapport::lire(&p).is_err());
+}
+
+#[test]
+fn comptage_excessif_identite_invalide_et_modele_hors_bornes() {
+    for n in [0u16, 252, 65535] {
+        let mut p = page();
+        p[10..12].copy_from_slice(&n.to_le_bytes());
+        assert!(rapport::lire(&p).is_err());
+    }
+    let mut p = page();
+    p[84..86].fill(0xff);
+    assert!(rapport::lire(&p).is_err());
+    for bytes in [[0xff; 64], [b'A'; 64]] {
+        let mut p = page();
+        p[12..76].copy_from_slice(&bytes);
+        assert!(rapport::lire(&p).is_err());
+    }
+}

@@ -158,9 +158,14 @@ dependencies = [
  "font8x8",
  "hmac",
  "limine",
+ "novaos-vtd-multi",
  "pc-keyboard",
  "sha2",
 ]
+
+[[package]]
+name = "novaos-vtd-multi"
+version = "0.1.0"
 
 [[package]]
 name = "pc-keyboard"

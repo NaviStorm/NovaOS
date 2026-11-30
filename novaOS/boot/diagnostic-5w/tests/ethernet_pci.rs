@@ -75,3 +75,45 @@ fn catalogue_signe_et_perimetre_reel_de_l_image() {
         "profil inconnu"
     );
 }
+
+#[test]
+fn refus_de_substitution_des_manifeste_signature_paquet_et_elf() {
+    use novaos_catalogue::{Blob, Catalog};
+    let policy = catalogue::policy(3).unwrap();
+    for famille in ["alx", "e1000e"] {
+        let base = std::path::Path::new(env!("NOVA_PAQUETS_ETHERNET"));
+        let lire = |ext: &str| std::fs::read(base.join(format!("{famille}.{ext}"))).unwrap();
+        let manifeste = lire("toml");
+        let signature = lire("sig");
+        let paquet = lire("pkg01");
+        let autre = lire("elf");
+        assert!(paquet.ends_with(&autre));
+        let accepte = |m: &[u8], s: &[u8], p: &[u8]| {
+            Catalog::new(&policy)
+                .admit(
+                    m,
+                    s,
+                    &[Blob {
+                        isa: "x86_64",
+                        bytes: p,
+                    }],
+                )
+                .is_ok()
+        };
+        assert!(accepte(&manifeste, &signature, &paquet));
+        let mut m = manifeste.clone();
+        m.push(b'\n');
+        assert!(!accepte(&m, &signature, &paquet));
+        let mut sig = signature.clone();
+        sig[0] ^= 1;
+        assert!(!accepte(&manifeste, &sig, &paquet));
+        let mut p = paquet.clone();
+        let longueur = u32::from_le_bytes(p[..4].try_into().unwrap()) as usize;
+        p[4 + longueur] ^= 1;
+        assert!(!accepte(&manifeste, &signature, &p));
+        let i = paquet.len() - autre.len() + 128;
+        let mut p = paquet.clone();
+        p[i] ^= 1;
+        assert!(!accepte(&manifeste, &signature, &p));
+    }
+}

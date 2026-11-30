@@ -1,0 +1,25 @@
+{
+  "halt": true,
+  "sata": {
+    "failed_flush_operations": 0,
+    "failed_rd_operations": 0,
+    "failed_unmap_operations": 0,
+    "failed_wr_operations": 0,
+    "failed_zone_append_operations": 0,
+    "flush_operations": 0,
+    "invalid_flush_operations": 0,
+    "invalid_rd_operations": 0,
+    "invalid_unmap_operations": 0,
+    "invalid_wr_operations": 0,
+    "invalid_zone_append_operations": 0,
+    "rd_bytes": 4608,
+    "rd_operations": 6,
+    "unmap_bytes": 0,
+    "unmap_operations": 0,
+    "wr_bytes": 0,
+    "wr_operations": 0,
+    "zone_append_bytes": 0,
+    "zone_append_operations": 0
+  },
+  "serie": "BdsDxe: loading Boot0001 \"UEFI QEMU QEMU USB HARDDRIVE 1-0000:00:02.0-1\" from PciRoot(0x0)/Pci(0x2,0x0)/USB(0x0,0x0)\r\nBdsDxe: starting Boot0001 \"UEFI QEMU QEMU USB HARDDRIVE 1-0000:00:02.0-1\" from PciRoot(0x0)/Pci(0x2,0x0)/USB(0x0,0x0)\r\nPANIC: !!! CHECKSUM MISMATCH FOR CONFIG FILE !!!Stacktrace:  [0x11a1d169] <panic+0x99>  [0x11a16bab] <init_config+0x95b>  [0x11a16090] <init_config_disk+0x110>  [0x11a2e9da] <_menu+0x11a>End of trace. System halted."
+}

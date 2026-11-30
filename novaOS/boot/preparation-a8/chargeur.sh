@@ -1,0 +1,18 @@
+#!/bin/sh
+# Usage: chargeur.sh archive source-neuve. Sorties dans l'espace privé de construction.
+set -eu
+d=$(cd "$(dirname "$0")" && pwd)
+src=$2
+printf '%s  %s\n' 84e1e2789a0be980f791627da0e9b189b9ae95cf629acd1994992ba3dc275c5d "$1" | shasum -a 256 -c -
+mkdir "$src"
+tar -xf "$1" -C "$src" --strip-components=1
+cd "$src"
+patch -p1 < "$d/../live-5z/limine-usb.patch"
+cp "$d/inventaire.h" common/protos/nova_a8.h
+patch -p1 < "$d/limine.patch"
+export PATH="/opt/homebrew/opt/llvm/bin:$PATH"
+rustc=$(rustup which --toolchain stable rustc)
+host=$("$rustc" -vV | sed -n 's/^host: //p')
+export LD_FOR_TARGET=$("$rustc" --print sysroot)/lib/rustlib/$host/bin/gcc-ld/ld.lld
+./configure --enable-uefi-x86-64
+make -j4

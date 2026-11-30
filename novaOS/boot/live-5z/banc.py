@@ -38,7 +38,7 @@ def enregistrer(nom, contenu):
 
 
 @contextmanager
-def machine(dossier, image, fw, magasin, ram, cpus, video=True, *, cpu_model="max", tcg_threads="multi", supports=(), iommu=False, reserve=None):
+def machine(dossier, image, fw, magasin, ram, cpus, video=True, *, cpu_model="max", tcg_threads="multi", supports=(), iommu=False, reserve=None, profil_a8=False):
     dossier.mkdir()
     avant = Path.cwd()
     os.chdir(dossier)
@@ -58,6 +58,13 @@ def machine(dossier, image, fw, magasin, ram, cpus, video=True, *, cpu_model="ma
                 "-drive", "if=none,id=interne,format=raw,file=interne.raw",
                 "-device", "ide-hd,drive=interne,bus=ide.0,bootindex=2",
                 "-netdev", "hubport,id=prive,hubid=0", "-device", "e1000e,netdev=prive,romfile="]
+        if profil_a8:
+            args += ["-global", "driver=cfi.pflash01,property=secure,value=on",
+                     "-smbios", "type=1,manufacturer=NovaOS-Lab,product=Q35 temoin passif",
+                     "-netdev", "hubport,id=temoin,hubid=1",
+                     "-device", "e1000,netdev=temoin,romfile=",
+                     "-object", "filter-dump,id=cap0,netdev=prive,file=intel.pcap",
+                     "-object", "filter-dump,id=cap1,netdev=temoin,file=inconnu.pcap"]
         if iommu:
             args += ["-device", "intel-iommu,intremap=off,caching-mode=on"]
         if supports:

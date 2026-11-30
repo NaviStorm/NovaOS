@@ -1,5 +1,7 @@
 # PCI Ethernet driver families
 
+Current application for the common kernel with Secure Boot enabled under QEMU. [Passive diagnostic](admission-passive.md) · [Active network](admission-reseau.md) · [Qualification](../validation/preparation-a8/README.en.md)
+
 The generic x86_64 STANDARD image carries two Rust userspace drivers. It identifies an Ethernet function by PCI class, vendor, device and revision, displays the selected profile on the EFI console and leaves physical activation closed. Ethernet v1 traffic was exercised on QEMU’s Intel 82574L and with three separate profile models. Physical network testing requires a separate A8 decision. [Français](README.md) · [Results and image](../validation/ethernet-physique/README.en.md) · [A8 dossier](a8.en.md) · [References and licences](sources.md)
 
 | Family | Reference PCI device IDs | Selectable device/revision pairs | Evidence |

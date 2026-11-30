@@ -1,0 +1,90 @@
+{
+  "acquisition": "2026-11-30T21:22:51.693954+00:00",
+  "arch": "arm",
+  "cas": "udp",
+  "elf": "f25432ac67a1af15d9578f23ad1c6b760d0ec3f047f2a56ac6d5452a1b694c3f",
+  "fermeture": [
+    8,
+    16,
+    16,
+    9
+  ],
+  "ipc": {
+    "A": [
+      108,
+      109,
+      0,
+      0,
+      0,
+      0
+    ],
+    "B": [
+      113,
+      112,
+      0,
+      0,
+      0,
+      0
+    ],
+    "Ethernet": [
+      230,
+      243,
+      18,
+      18,
+      0,
+      0
+    ],
+    "IP": [
+      349,
+      496,
+      9,
+      9,
+      1,
+      2
+    ],
+    "pilote": [
+      227,
+      105,
+      9,
+      9,
+      0,
+      0
+    ]
+  },
+  "latences": [
+    {
+      "challenge_ns": 26484750,
+      "ip": 4,
+      "port": 42001
+    },
+    {
+      "challenge_ns": 16255125,
+      "ip": 4,
+      "port": 42002
+    },
+    {
+      "challenge_ns": 12229667,
+      "ip": 6,
+      "port": 42001
+    },
+    {
+      "challenge_ns": 7203208,
+      "ip": 6,
+      "port": 42002
+    }
+  ],
+  "liberation": "2026-11-30T21:22:58.441619+00:00",
+  "memoire_sessions_octets": 9312,
+  "qemu": {
+    "package": "",
+    "qemu": {
+      "major": 10,
+      "micro": 12,
+      "minor": 0
+    }
+  },
+  "succes": true,
+  "trames_invite_vers_pair": 9,
+  "trames_pair_vers_invite": 16,
+  "volume_relu_identique": true
+}

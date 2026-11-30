@@ -1,0 +1,32 @@
+{
+  "composants": {
+    "controle-source": {
+      "BOOTX64.EFI": "61856c13511ddbe3e2d687274714daa44ccaa887436f962cc3855da0ed560f90",
+      "NOVAOS.ELF": "cde0e615965e6c8945a0c63698bd0466dc66b47daeaa2fc72cf288b88328daf0",
+      "TIERS.TXT": "0da4f91a7e65e967275efba21155ef2e275b54b2cc0bf0eb29df0e8431ad4e57",
+      "limine.conf": "8104a24b4ac4a0bc0e8277124d8cb2663beaa629ab7cae53e3108ea099b61cf1"
+    },
+    "release": {
+      "BOOTX64.EFI": "61856c13511ddbe3e2d687274714daa44ccaa887436f962cc3855da0ed560f90",
+      "NOVAOS.ELF": "cde0e615965e6c8945a0c63698bd0466dc66b47daeaa2fc72cf288b88328daf0",
+      "TIERS.TXT": "0da4f91a7e65e967275efba21155ef2e275b54b2cc0bf0eb29df0e8431ad4e57",
+      "limine.conf": "8104a24b4ac4a0bc0e8277124d8cb2663beaa629ab7cae53e3108ea099b61cf1"
+    },
+    "reproduction": {
+      "BOOTX64.EFI": "61856c13511ddbe3e2d687274714daa44ccaa887436f962cc3855da0ed560f90",
+      "NOVAOS.ELF": "cde0e615965e6c8945a0c63698bd0466dc66b47daeaa2fc72cf288b88328daf0",
+      "TIERS.TXT": "0da4f91a7e65e967275efba21155ef2e275b54b2cc0bf0eb29df0e8431ad4e57",
+      "limine.conf": "8104a24b4ac4a0bc0e8277124d8cb2663beaa629ab7cae53e3108ea099b61cf1"
+    },
+    "scelle": {
+      "BOOTX64.EFI": "61856c13511ddbe3e2d687274714daa44ccaa887436f962cc3855da0ed560f90",
+      "NOVAOS.ELF": "cde0e615965e6c8945a0c63698bd0466dc66b47daeaa2fc72cf288b88328daf0",
+      "TIERS.TXT": "0da4f91a7e65e967275efba21155ef2e275b54b2cc0bf0eb29df0e8431ad4e57",
+      "limine.conf": "8104a24b4ac4a0bc0e8277124d8cb2663beaa629ab7cae53e3108ea099b61cf1"
+    }
+  },
+  "images_68_mio": [
+    "e42c560e8a8ed844f6b1d842a8e485ff8687f79d5ee48cc68cccfc77f41c146e",
+    "e42c560e8a8ed844f6b1d842a8e485ff8687f79d5ee48cc68cccfc77f41c146e"
+  ]
+}

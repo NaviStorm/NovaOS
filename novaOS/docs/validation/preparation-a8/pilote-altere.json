@@ -1,0 +1,39 @@
+{
+  "authenticode_altere": null,
+  "hlt": true,
+  "sata": {
+    "failed_flush_operations": 0,
+    "failed_rd_operations": 0,
+    "failed_unmap_operations": 0,
+    "failed_wr_operations": 0,
+    "failed_zone_append_operations": 0,
+    "flush_operations": 0,
+    "invalid_flush_operations": 0,
+    "invalid_rd_operations": 0,
+    "invalid_unmap_operations": 0,
+    "invalid_wr_operations": 0,
+    "invalid_zone_append_operations": 0,
+    "rd_bytes": 4608,
+    "rd_operations": 6,
+    "unmap_bytes": 0,
+    "unmap_operations": 0,
+    "wr_bytes": 0,
+    "wr_operations": 0,
+    "zone_append_bytes": 0,
+    "zone_append_operations": 0
+  },
+  "sata_sha256": "bb9f8df61474d25e71fa00722318cd387396ca1736605e1248821cc0de3d3af8",
+  "serie": [
+    "BdsDxe: loading Boot0001 \"UEFI QEMU QEMU USB HARDDRIVE 1-0000:00:02.0-1\" from PciRoot(0x0)/Pci(0x2,0x0)/USB(0x0,0x0)",
+    "BdsDxe: starting Boot0001 \"UEFI QEMU QEMU USB HARDDRIVE 1-0000:00:02.0-1\" from PciRoot(0x0)/Pci(0x2,0x0)/USB(0x0,0x0)",
+    "limine: Loading executable `boot():/NOVAOS.ELF`...PANIC: Blake2b hash for URI `boot():/NOVAOS.ELF` does not match!Stacktrace:  [0x11a1d169] <panic+0x99>  [0x11a2cdd5] <uri_open+0x415>  [0x11a32c9b] <limine_load+0x6b>  [0x11a30232] <boot+0xb2>  [0x11a2fc3a] <_menu+0x137a>End of trace. System halted."
+  ],
+  "sha256_efi_altere": null,
+  "sha256_support": "8c8c852e9c9800db6aa4dcbb4076b0c61877482973dbf1f3dedd1abfbe81844b",
+  "variables_preservees": {
+    "KEK": true,
+    "PK": true,
+    "db": true,
+    "dbx": true
+  }
+}
