@@ -20,6 +20,7 @@ fn main() {
         .arg("-B")
         .arg(&a[2])
         .arg("--materiel")
+        .args(&a[3..])
         .arg(dir)
         .spawn()
         .unwrap();

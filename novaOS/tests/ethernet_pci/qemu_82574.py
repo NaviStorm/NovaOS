@@ -71,7 +71,7 @@ def until(callback):
     )
 
 
-def emuler(q, io, peer, root):
+def emuler(q, io, peer, root, verifier_refus=False):
     reg, write, read, pci = acces_qtest(io)
     rid = 3 << 3
     bar = 0xE0000000
@@ -95,15 +95,17 @@ def emuler(q, io, peer, root):
     # Une racine privée et un contexte pour la seule fonction NIC. Sept pages à 1 Mio.
     pt = 0x100000
     pa = lambda n: pt + 4096 * n
-    for i in range(7):
+    nombre_tables = 11 if verifier_refus else 7
+    for i in range(nombre_tables):
         exiger(read(pa(i), 4096) == bytes(4096), "Page de table non vierge")
     reg(pa(0), 8, pa(1) | 1)
     reg(pa(1) + 16 * rid, 8, pa(2) | 1)
     reg(pa(1) + 16 * rid + 8, 8, 0x102)
-    reg(pa(2), 8, pa(3) | 3)
-    reg(pa(3), 8, pa(4) | 3)
-    reg(pa(4), 8, pa(5) | 3)
-    reg(pa(4) + 8, 8, pa(6) | 3)
+    if not verifier_refus:
+        reg(pa(2), 8, pa(3) | 3)
+        reg(pa(3), 8, pa(4) | 3)
+        reg(pa(4), 8, pa(5) | 3)
+        reg(pa(4) + 8, 8, pa(6) | 3)
     leaves = {}
     for addr, n, mode in (
         (0x1000, 1, 3),
@@ -115,7 +117,30 @@ def emuler(q, io, peer, root):
             iova = addr + 4096 * k
             data = 0x800000 + iova
             leaves[iova] = (data, mode)
-            reg(pa(5 + (iova >> 21)) + 8 * ((iova >> 12) & 511), 8, data | mode)
+            if not verifier_refus:
+                reg(pa(5 + (iova >> 21)) + 8 * ((iova >> 12) & 511), 8, data | mode)
+    sata = 0xFA  # 00:1f.2, contrôleur SATA du banc Q35
+    garde = 0x300000
+    canari = bytes(range(256)) * 16
+    plans = {}
+    if verifier_refus:
+        exiger(pci(sata, 0) == 0x29228086, "Identité du témoin SATA")
+        reg(pa(1) + 16 * sata, 8, pa(7) | 1)
+        reg(pa(1) + 16 * sata + 8, 8, 0x202)
+        cap = reg(unit + 8, 8)
+        for did, pool, droits in [(1, range(2, 7), leaves), (2, range(7, 11), {garde: (garde, 3)})]:
+            manifeste = [f"{cap} 48 2 {did}", " ".join(str(pa(i)) for i in pool)]
+            manifeste.extend(f"{va} {p} {mode}" for va, (p, mode) in droits.items())
+            raw = subprocess.check_output([root / "traductions"], input="\n".join(manifeste).encode())
+            exiger(len(raw) == 4096 * len(pool), "Budget des tables natives")
+            for n, i in enumerate(pool):
+                page = raw[4096*n:4096*(n+1)]
+                for off in range(0, 4096, 256):
+                    write(pa(i) + off, page[off:off+256])
+                exiger(read(pa(i), 4096) == page, "Différence après installation des tables privées")
+            plans[did] = hashlib.sha256(raw).hexdigest()
+        for offset in range(0, len(canari), 256):
+            write(garde + offset, canari[offset:offset + 256])
     reg(unit + 32, 8, pt)
     reg(unit + 24, val=1 << 30)
     reg(unit + 24, val=1 << 31)
@@ -128,9 +153,12 @@ def emuler(q, io, peer, root):
                 rtaddr=reg(unit + 32, 8),
                 cap=reg(unit + 8, 8),
             ),
-            {pa(i): read(pa(i), 4096) for i in range(7)},
-            {v[0] for v in leaves.values()},
+            {pa(i): read(pa(i), 4096) for i in range(nombre_tables)},
+            {v[0] for v in leaves.values()} | ({garde} if verifier_refus else set()),
         )
+        if verifier_refus:
+            exiger(lu.pop(sata) == {"did": 2, "mappings": [
+                {"iova": garde, "cadre": garde, "droits": 3}]}, "Domaine témoin modifié")
         exiger(set(lu) == {rid} and lu[rid]["did"] == 1, "Attribution erronée")
         exiger(
             {x["iova"]: (x["cadre"], x["droits"]) for x in lu[rid]["mappings"]}
@@ -163,6 +191,9 @@ def emuler(q, io, peer, root):
         reg(bar + o, val=v)
     write(0x801000, (root / "tx-desc.bin").read_bytes())
     write(0x802000, (root / "rx-desc.bin").read_bytes())
+    if verifier_refus:
+        # Seul le banc négatif dirige le deuxième RX vers sa propre page témoin.
+        reg(0x802010, 8, garde)
     write(0x900000, (root / "tx.bin").read_bytes())
     # Choix explicite du format RX étendu et suppression du FCS. Aucun offload.
     reg(bar + 0x5008, val=reg(bar + 0x5008) | 0x8000)
@@ -203,6 +234,23 @@ def emuler(q, io, peer, root):
     q.call("trace-event-set-state", name="e1000e_irq_legacy_notify", enable=False)
     verifier()
     exiger(reg(unit + 0x34) & 0x7F == 0, "Faute IOMMU inattendue")
+    faute = None
+    if verifier_refus:
+        peer.sendall(struct.pack("!I", len(rx)) + rx)
+        fsts = until(lambda: v if (v := reg(unit + 0x34)) & 2 else 0)
+        cap = reg(unit + 8, 8)
+        index = (fsts >> 8) & 0xff
+        exiger(index <= ((cap >> 40) & 0xff), "Index de faute")
+        frcd = unit + 16 * (((cap >> 24) & 1023) + index)
+        adresse, details = reg(frcd, 8), reg(frcd + 8, 8)
+        raison = (details >> 32) & 255
+        exiger(adresse == garde and details >> 62 == 2 and details & 65535 == rid
+               and raison == 5, "Faute DMA écriture attendue: " + hex(details))
+        contenu = read(garde, 4096)
+        exiger(contenu == canari, "Page témoin altérée")
+        faute = dict(fsts=fsts, cap=cap, index=index, frcd_bas=adresse, frcd_haut=details,
+                     iova=adresse, sid=details & 65535, raison=raison,
+                     canari_sha256=hashlib.sha256(contenu).hexdigest())
     reg(bar + 0xD8, val=0xFFFFFFFF)
     reg(bar + 0x100, val=0)
     reg(bar + 0x400, val=0)
@@ -228,7 +276,9 @@ def emuler(q, io, peer, root):
         pages_rw=2,
         pages_r=128,
         pages_w=128,
-        domaines=1,
+        domaines=2 if verifier_refus else 1,
+        plans_natifs=plans,
+        faute_dma=faute,
         phy=hex(phy_id),
         reset_mac=True,
         tx=len(tx),
@@ -240,7 +290,7 @@ def emuler(q, io, peer, root):
     )
 
 
-def materiel(root):
+def materiel(root, verifier_refus=False):
     root = root.resolve()
     os.chdir(root)
     inert = bytearray(65536)
@@ -306,7 +356,7 @@ def materiel(root):
                     s.settimeout(8)
                     s.connect("qtest.sock")
                     with s.makefile("rwb", buffering=0) as io:
-                        result = emuler(q, io, a, root)
+                        result = emuler(q, io, a, root, verifier_refus)
                 exiger(digest() == h, "Canari modifié")
                 result["canari_sha256"] = h
                 Path("82574.json").write_text(json.dumps(result, indent=2) + "\n")
@@ -333,9 +383,11 @@ def materiel(root):
             exiger(size == wire and pos + size <= len(data), "Capture tronquée")
             frames.append(data[pos : pos + size])
             pos += size
+        attendues = [Path(f).read_bytes() for f in ("pair-recu.bin", "pair-emis.bin")]
+        if verifier_refus:
+            attendues.append(attendues[1])
         exiger(
-            frames
-            == [Path(f).read_bytes() for f in ("pair-recu.bin", "pair-emis.bin")],
+            frames == attendues,
             "Capture distincte du pair",
         )
         subprocess.run(
@@ -354,6 +406,7 @@ def materiel(root):
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--materiel", action="store_true")
+    p.add_argument("--refus-dma", action="store_true", help="Vérifier la protection d'une page du domaine témoin")
     p.add_argument("sortie", type=Path)
     p.add_argument("--libs", type=Path)
     opt = p.parse_args()
@@ -361,7 +414,7 @@ if __name__ == "__main__":
         with qualification(
             NOVA.parent.parent / "OS-worktrees", {}, action="Modèle 82574L et VT-d"
         ):
-            materiel(repertoire(opt.sortie, neuf=False))
+            materiel(repertoire(opt.sortie, neuf=False), opt.refus_dma)
     else:
         out = repertoire(opt.sortie, neuf=True)
         libs = opt.libs.resolve(strict=True)
@@ -378,8 +431,13 @@ if __name__ == "__main__":
         ]
         for n in ("ethernet_pci", "ethernet_v1"):
             cmd += ["--extern", f"{n}={libs}/lib{n}.rlib"]
+        if opt.refus_dma:
+            src = Path(__file__).with_name("vtd_collectes") / "traductions.rs"
+            subprocess.run(["rustup", "run", "stable", "rustc", "--edition=2024", "-Dwarnings",
+                            "-Coverflow-checks=yes", src, "-o", out / "traductions"], check=True)
         subprocess.run(
             [*cmd, Path(__file__).with_name("temoin_82574.rs"), "-o", out / "temoin"],
             check=True,
         )
-        subprocess.run([out / "temoin", out, Path(__file__).resolve()], check=True)
+        options = ["--refus-dma"] if opt.refus_dma else []
+        subprocess.run([out / "temoin", out, Path(__file__).resolve(), *options], check=True)

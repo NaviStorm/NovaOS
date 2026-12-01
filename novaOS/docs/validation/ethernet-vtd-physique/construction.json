@@ -1,0 +1,16 @@
+{
+  "base": "b059a592b88d9802997c30c235afc4982ed69d8e",
+  "octets": 4005560320,
+  "sha256": "383985d21fec6655d14150b8a35c18551153ccc4fcb7f2b036ac74202de29926",
+  "compact_decompresse": "eee8f8a131f96d7459ad4adfb9b8ba6cb7c43bbc15148aaae7b79647f2690797",
+  "limine_archive": "84e1e2789a0be980f791627da0e9b189b9ae95cf629acd1994992ba3dc275c5d",
+  "fichiers_esp": {
+    "BOOTX64.EFI": "a3a2f5ee6c8609a51b553ea15f44219f7e259c740dc3e9100663962a644199e2",
+    "NOVAOS.ELF": "aa5f273efed99c69303136bdec8c58a930a0cf54dc9fa8459e4e205c21910acf",
+    "TIERS.TXT": "0da4f91a7e65e967275efba21155ef2e275b54b2cc0bf0eb29df0e8431ad4e57",
+    "limine.conf": "c6d4bd5a1ef51ca67c3ee52c2d1a52a3fcfd349b55e8247ac1a2cf5e73cc84b5"
+  },
+  "constructions_novaos_deux_sorties": true,
+  "stage_sources_finales_identique": true,
+  "reconstruction_depuis_compact_cmp": true
+}

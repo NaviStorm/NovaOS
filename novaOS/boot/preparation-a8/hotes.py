@@ -139,7 +139,12 @@ def controler(out):
             )
             results.append(result.strip())
         (out / (arch + ".txt")).write_text("\n".join(results) + "\n")
-    print("Deux architectures hôtes, relecture des cadres Q35 des trois domaines")
+    subprocess.run(
+        [sys.executable, "-B", NOVA / "tests/ethernet_pci/vtd_collectes/qualifier.py",
+         out / "rejeu-public"],
+        check=True,
+    )
+    print("Deux architectures hôtes, relecture des trois domaines Q35 et des deux fixtures matérielles")
 
 
 if __name__ == "__main__":

@@ -83,7 +83,7 @@ if __name__ == "__main__":
     p.add_argument(
         "cas",
         nargs="?",
-        choices=("mono", "quad", "discontinu", "nouveau-irq0", "efi-inactif"),
+        choices=("mono", "duo", "quad", "discontinu", "nouveau-irq0", "efi-inactif"),
     )
     p.add_argument("--essai", help="Nom unique du résultat sur la même banque")
     a = p.parse_args()
