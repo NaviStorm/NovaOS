@@ -9,7 +9,7 @@ mod lecture;
 #[unsafe(no_mangle)]
 pub unsafe extern "C" fn relever(page: usize) {
     // Le banc a identifié le périphérique dans le FlatView avant de lancer son BSP.
-    if let Some(r) = unsafe { lecture::lire(page) } {
+    if let Ok(r) = unsafe { lecture::lire(page) } {
         let out = 0x6000 as *mut u64;
         for (i, mot) in [u64::from(r.version), r.cap, r.ecap, u64::from(r.gsts)]
             .into_iter()

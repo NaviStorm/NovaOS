@@ -18,6 +18,25 @@ def stats(q):
 def registre(q,offset,taille):
     return lecture(q,0xfed90000+offset,taille)
 
+def etat_drhd(q):
+    etat = {k:registre(q, o, n) for k, o, n in (
+        ("VER",0,4), ("CAP",8,8), ("ECAP",16,8), ("GSTS",0x1c,4), ("FSTS",0x34,4))}
+    for k, off, applicable in (("RT",0x20,True), ("IQ",0x90,etat["ECAP"] & 2),
+                               ("IR",0xb8,etat["ECAP"] & 8)):
+        etat[k] = int(bool(registre(q, off, 8) >> 12)) if applicable else 2
+    return etat
+
+def remise_nic(q, run):
+    bus, = q.call("query-pci")
+    commandes = {}
+    for dev in bus["devices"]:
+        rid = dev["slot"] * 8 + dev["function"]
+        commandes[f"{rid:04x}"] = lecture(q, 0xe0000004 + (rid << 12), 4) & 65535
+    traces = (run / "qemu.log").read_bytes().splitlines()
+    transactions = sum(l.startswith((b"e1000e_tx_descr ", b"e1000e_rx_descr ")) for l in traces)
+    return dict(commandes=commandes, gsts=registre(q, 0x1c, 4), rtaddr=registre(q, 0x20, 8),
+                descripteurs=transactions)
+
 def lecture(q,adresse,taille):
     sortie=q.call("human-monitor-command", **{"command-line":
         f"xp /1{'g' if taille==8 else 'w'}x {adresse:#x}"})
@@ -26,6 +45,15 @@ def lecture(q,adresse,taille):
     return int(m[1],16)
 
 def controleur_protege(q,mode,bars):
+    if mode == "sata":
+        base = bars["fa/5"][1]
+        pi = lecture(q,base+0x0c,4)
+        exiger(pi == 63, "Ports AHCI Q35")
+        # Registres ordinaires. Aucune lecture des FIFO de données ou de statut héritées.
+        champs = ((0,8), (8,8), (0x18,4), (0x34,4), (0x38,4))
+        return {"pi":pi, "commande_pci":lecture(q,0xe00fa004,4)&65535,
+                "ports":[[lecture(q,base+0x100+0x80*p+off,n) for off,n in champs]
+                         for p in range(6)]}
     base=bars["30/0"][1]
     if mode=="nvme":
         registres=((0x14,4),(0x1c,4),(0x24,4),(0x28,8),(0x30,8))
@@ -135,6 +163,8 @@ def pci_ethernet(q):
 def suivre(q,debug,elf,run,pair,journal,mode):
     nm=subprocess.check_output(["/opt/homebrew/opt/llvm/bin/llvm-nm","--defined-only",elf],text=True)
     noms=["nova_start","nova_vtd_racine_observable","nova_vtd_reemploi_observable","nova_vtd_arret_observable"]
+    if mode == "icmp":
+        noms.append("nova_vtd_bme_ferme_observable")
     def symbole(nom):
         ligne,=[l for l in nm.splitlines() if l.endswith(" "+nom)]
         return int(ligne.split()[0],16)
@@ -162,9 +192,18 @@ def suivre(q,debug,elf,run,pair,journal,mode):
                 if nom=="nova_start":
                     journal["compteurs_entree"]=stats(q)
                     journal["bars"]=pci_ethernet(q)
-                    if mode in ("xhci","nvme"):
+                    if mode == "icmp":
+                        journal["avant_fermeture"] = remise_nic(q, run)
+                    if mode in ("xhci","nvme","sata"):
                         journal["controleur_entree"]=controleur_protege(q,mode,journal["bars"])
-                elif nom=="nova_vtd_racine_observable":journal["tables_avant"]=niv(q,run)
+                        journal["commandes_entree"] = remise_nic(q, run)["commandes"]
+                elif nom=="nova_vtd_bme_ferme_observable":
+                    journal["apres_fermeture"] = remise_nic(q, run)
+                    journal["froids"] = etat_drhd(q)
+                elif nom=="nova_vtd_racine_observable":
+                    journal["tables_avant"]=niv(q,run)
+                    if mode == "icmp":
+                        journal["propres"] = etat_drhd(q)
                 elif nom=="nova_vtd_reemploi_observable":
                     etat=journal["tables_avant"]
                     exiger(niv(q,run,feuilles=(),route=False)["fsts"]==0,"Réemploi avant retrait")
@@ -184,9 +223,11 @@ def suivre(q,debug,elf,run,pair,journal,mode):
                         journal["tables_apres"]=niv(q,run,feuilles=feuilles,route=False)
                     elif mode!="sans-unite":
                         exiger(registre(q,0x1c,4)==0 and registre(q,0x20,8)==0,"DRHD activée malgré le refus")
-                    if mode in ("xhci","nvme"):
+                    if mode in ("xhci","nvme","sata"):
                         journal["controleur_fin"]=controleur_protege(q,mode,journal["bars"])
+                        journal["commandes_fin"] = remise_nic(q, run)["commandes"]
                         exiger(journal["controleur_entree"]==journal["controleur_fin"],"Contrôleur protégé modifié")
+                        exiger(journal["commandes_entree"]==journal["commandes_fin"],"Commande PCI différente après refus")
                     if mode=="dmafaute":
                         cap=registre(q,8,8)
                         idx=(registre(q,0x34,4)>>8)&255

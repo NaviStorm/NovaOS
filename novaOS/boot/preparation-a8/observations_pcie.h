@@ -35,42 +35,69 @@ static bool nova_relever_pcie(EFI_PCI_IO_PROTOCOL *io, struct nova_obs_pcie *o) 
         }
         pos = (tete >> 8) & 255;
     }
-    if (o->etat != 2) return true;
-    pos = 0x100;
-    do {
-        if (!nova_cfg32(io, pos, &tete)) return false;
-        if (!tete) return pos == 0x100;
-        unsigned id = tete & 65535, bit = 0, fin = pos + 4;
-        if (!id || id == 65535 || !((tete >> 16) & 15)) return false;
+    return true;
+}
+
+// 2 : complet, 3 : lecture inaccessible, 4 : structure invalide.
+// Les bits partiels ne sortent jamais du relevé privé.
+static unsigned nova_relever_etendu(EFI_PCI_IO_PROTOCOL *io, struct nova_obs_pcie *o) {
+    unsigned pos = 0x100;
+    uint64_t occupes[16] = {0}; // Un bit par DWORD de l'espace de configuration PCIe.
+    while (pos) {
+        UINT32 tete, v;
+        if (pos < 0x100 || pos > 4092 || (pos & 3)) return 4;
+        unsigned mot = pos / 4;
+        if (occupes[mot / 64] & (1ull << (mot % 64))) return 4;
+        if (!nova_cfg32(io, pos, &tete)) return 3;
+        if (!tete) return pos == 0x100 ? 2 : 4;
+        unsigned id = tete & 65535, version = (tete >> 16) & 15;
+        if (!id || id == 65535 || !version) return 4;
+        unsigned mots = 1;
         if (id == 0x0d || id == 0x0f || id == 0x13 || id == 0x1b) {
-            UINT32 v;
-            if (((tete >> 16) & 15) != 1 || !nova_cfg32(io, pos + 4, &v)) return false;
-            fin = pos + (id == 0x13 ? 16 : 8);
-            if (fin > 4096) return false;
+            mots = id == 0x13 ? 4 : 2;
+            if (version != 1 || mots > 1024 - mot) return 4;
+            if (!nova_cfg32(io, pos + 4, &v)) return 3;
             if (id == 0x0d) {
-                if (o->acs) return false;
+                if (o->acs) return 4;
                 o->acs = 1;
                 o->acs_cap = (uint16_t)v;
                 o->acs_ctl = (uint16_t)(v >> 16);
+                if (v & (1u << 5)) {
+                    unsigned bits = (v >> 8) & 255;
+                    mots += ((bits ? bits : 256) + 31) / 32;
+                }
             } else {
-                bit = id == 0x0f ? 1 : id == 0x13 ? 2 : 4;
-                if (o->disponibles & bit) return false;
+                unsigned bit = id == 0x0f ? 1 : id == 0x13 ? 2 : 4;
+                if (o->disponibles & bit) return 4;
                 o->disponibles |= bit;
                 if (v & (id == 0x0f ? 1u << 31 : id == 0x13 ? 1u : 1u << 16))
                     o->actifs |= bit;
             }
         }
+        if (mots > 1024 - mot) return 4;
+        for (unsigned i = mot; i < mot + mots; ++i) {
+            uint64_t masque = 1ull << (i % 64);
+            if (occupes[i / 64] & masque) return 4;
+            occupes[i / 64] |= masque;
+        }
         pos = tete >> 20;
-        if (pos && (pos < fin || pos > 4092 || (pos & 3))) return false;
-    } while (pos);
-    return true;
+    }
+    return 2;
 }
 
 static void nova_notation_pcie(EFI_PCI_IO_PROTOCOL *io, const struct nova_a8_pci *f,
                                unsigned index, void *destination) {
     struct nova_obs_pcie a = {0}, b = {0};
-    if (!nova_relever_pcie(io, &a) || !nova_relever_pcie(io, &b) ||
-        memcmp(&a, &b, sizeof(a))) memset(&a, 0, sizeof(a));
+    bool ok = nova_relever_pcie(io, &a);
+    struct nova_obs_pcie ext_a = a;
+    unsigned ea = ok && a.etat == 2 ? nova_relever_etendu(io, &ext_a) : 0;
+    if (!ok || !nova_relever_pcie(io, &b) || memcmp(&a, &b, sizeof(a))) {
+        memset(&a, 0, sizeof(a));
+    } else if (a.etat == 2) {
+        unsigned eb = nova_relever_etendu(io, &b);
+        if (ea == 2 && eb == 2 && !memcmp(&ext_a, &b, sizeof(b))) a = b;
+        else a.etat = (ea == eb && ea != 2) ? ea : 5;
+    }
     a.index = index;
     a.segment = f->segment;
     a.bus = f->bus;

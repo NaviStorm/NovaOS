@@ -296,6 +296,14 @@ def verifier(run):
     if panne:
         exiger(o["jalons"][-1]["tables"]["domaines"]["56"]==o["jalons"][-2]["tables"]["domaines"]["56"],
                "Cadres du domaine en quarantaine restitués")
+    if mode == "multi-icmp":
+        from icmp import verifier_echange
+        verifier_echange(frames[:2])
+        verifier_echange(frames[2:])
+        exiger(frames[0][42:58] != frames[2][42:58] and
+               serie.count("VTDM Ethernet v1 client=Exit(0) service=Exit(0)") == 2,
+               "Association des réponses aux deux incarnations")
+        return
     for tx,rx in zip(frames[::2],frames[1::2]):
         exiger(tx[:18]==bytes.fromhex("024e5600000152540012345688b5")+b"NVT1" and any(tx[18:34])
                and rx==tx[6:12]+tx[:6]+tx[12:14]+b"NVR1"+tx[18:],"Réponse du pair")

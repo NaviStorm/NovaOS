@@ -107,9 +107,9 @@ def verifier_banque(nom, o, recu, ouvertures):
     exiger(tuple(o[k]["fichier"] for k in ("avant","apres")) == ouvertures[nom], "Provenance du magasin")
 
 
-def verifier_passif(run, cas, police):
+def verifier_passif(run, cas, police, *, image=IMAGE, vcpu=None):
     r = json.loads((run / "resultat.json").read_bytes())
-    exiger(r["image"] == IMAGE and r["cas"] == cas and
+    exiger(r["image"] == image and r["cas"] == cas and
            any("VERDICT PASSIF OK" in s for s in r["journal"]), "Candidat passif")
     ecran = (run / "ecran.ppm").read_bytes()
     pixels = comparer(ecran, r["journal"], police)
@@ -125,7 +125,7 @@ def verifier_passif(run, cas, police):
         exiger(traces["efi"] == traces["appel_ebs"] == [] and
                traces["retour_ebs"] == traces["noyau"] == traces["arret"] == deux, "Transition PCI")
     else:
-        n = PASSIFS[cas]
+        n = PASSIFS[cas] if vcpu is None else vcpu
         exiger(empreinte(ecran) == r["ppm"] and r["cpu_hlt"] == [True] * n and
                len(set(r["apic"])) == n and r["cpl"] == 3 and
                r["sata_arret"] == r["sata_entree_tache"], "Terminal passif")

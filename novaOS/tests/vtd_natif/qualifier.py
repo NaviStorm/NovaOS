@@ -7,7 +7,8 @@ import re
 import struct
 
 
-NOMINAUX = ("msi", "msix", "x2msi", "x2msix")
+NOMINAUX_HISTORIQUES = ("msi", "msix", "x2msi", "x2msix")
+NOMINAUX = (*NOMINAUX_HISTORIQUES, "icmp")
 REFUS = {
     "sata": ("AHCI herite actif",),
     "xhci": ("propriete xHCI non remise",),
@@ -57,7 +58,32 @@ def verifier(dossier):
     exiger(o["compteurs_entree"] == o["compteurs_fin"], "Accès au disque protégé")
     capture = trames((dossier / "ethernet.pcap").read_bytes())
     exiger([p.hex() for p in capture] == o["pair"], "Désaccord pair/PCAP")
-    if capture:
+    if mode == "icmp":
+        from icmp import verifier_echange
+        verifier_echange(capture)
+        avant, apres = (o[k] for k in ("avant_fermeture", "apres_fermeture"))
+        commandes = dict(avant["commandes"])
+        exiger(commandes["0038"] & 4 and len(commandes) > 1, "BME hérité absent")
+        commandes["0038"] &= ~4
+        exiger(apres["commandes"] == commandes and all(
+            e[k] == 0 for e in (avant, apres) for k in ("rtaddr", "gsts", "descripteurs")),
+            "Fermeture BME ou confinement des voisins")
+        trace = (dossier / "qemu.log").read_text().splitlines()
+        exiger(all(any(l.startswith(event) for l in trace) for event in ("e1000e_tx_descr ", "e1000e_rx_descr ")),
+               "Témoins de consommation des anneaux absents après remise")
+        noyau = "\n".join(o["noyau"])
+        for phase in ("froids", "propres"):
+            obs = o[phase]
+            champs = ("VER","CAP","ECAP","GSTS","FSTS","RT","IQ","IR")
+            exiger(set(obs) == set(champs) and
+                   "VTDM registres " + phase + " " + " ".join(f"{k}={obs[k]:x}" for k in champs)
+                   in o["noyau"], "Désaccord QMP/lecteur sur les registres VT-d")
+        exiger(o["froids"]["RT"] == 0 and o["propres"]["RT"] == o["propres"]["IQ"] == o["propres"]["IR"] == 1,
+               "Structures VT-d du banc")
+        e = re.search(r"VTDM Ethernet v1 pilote=(\d+) service=(\d+) client=(\d+)", noyau)
+        exiger(e and len(set(e.groups())) == 3 and "Ethernet v1 client=Exit(0) service=Exit(0)" in noyau,
+               "Trois processus et fermeture du port v1")
+    elif capture:
         tx = capture[0]
         exiger(tx[:18] == bytes.fromhex("024e5600000152540012345688b5") + b"NVT1"
                and any(tx[18:34]) and tx[34:] == bytes(26), "Trame TX")

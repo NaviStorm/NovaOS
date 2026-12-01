@@ -7,9 +7,9 @@ import re
 import subprocess
 from zipfile import ZIP_DEFLATED, Path as ZipPath, ZipFile, ZipInfo
 
-from qualifier import NOMINAUX, REFUS, exiger, verifier
+from qualifier import NOMINAUX_HISTORIQUES, REFUS, exiger, verifier
 
-PROFILS = (*NOMINAUX, *REFUS)
+PROFILS = (*NOMINAUX_HISTORIQUES, *REFUS)
 FICHIERS = ("controle.json", "ethernet.pcap", "qemu.log")
 LOGS = {
     "modeles.txt": "modeles-hotes.log",
@@ -34,7 +34,8 @@ def empreinte(data):
 
 def trace_publique(data):
     motifs = (b"vtd_ir_remap_msi ", b"vtd_dmar_fault ", b"e1000e_irq_msi_notify ",
-              b"e1000e_irq_msix_notify_vec ", b"qemu-system-x86_64: Interrupt Mask set, ",
+              b"e1000e_irq_msix_notify_vec ", b"e1000e_tx_descr ", b"e1000e_rx_descr ",
+              b"qemu-system-x86_64: Interrupt Mask set, ",
               b"qemu-system-x86_64: New fault is not recorded due to compression of faults",
               b"qemu-system-x86_64: vtd_iommu_translate: detected translation failure (dev=",
               b"qemu-system-x86_64: vtd_iova_to_sspte: detected sspte permission error (iova=")

@@ -93,7 +93,8 @@ pub fn lire(page: &[u8]) -> Result<Rapport<'_>, &'static str> {
     }
     let version = u32::from_le_bytes(page[76..80].try_into().unwrap());
     if version != 0 {
-        if version & !255 != 0x4d440100 {
+        let revision = version & !255;
+        if !matches!(revision, 0x4d440100 | 0x4d440200) {
             return Err("version inventaire PCIe");
         }
         let count = (version & 255) as usize;
@@ -109,7 +110,8 @@ pub fn lire(page: &[u8]) -> Result<Rapport<'_>, &'static str> {
                 || !(f.pont.is_some()
                     || matches!(f.classe_pci() >> 16, 1 | 2)
                     || f.classe_pci() >> 8 == 0x0c03)
-                || r[6] > 2
+                || r[6] > if revision == 0x4d440100 { 2 } else { 5 }
+                || r[6] > 2 && r[9..].iter().any(|b| *b != 0)
                 || r[7] > 7
                 || r[8] > 15
                 || r[9] > 1

@@ -44,13 +44,21 @@ int main(void) {
                                   {0x100,0xffc1000d},{0x34,0x42},{0x40,0x424010}};
     for(unsigned i=0;i<sizeof erreurs/sizeof erreurs[0];i++){
         struct pci q=p; q.lectures=0; q.mots[erreurs[i][0]/4]=erreurs[i][1];
-        nova_notation_pcie(&q,&f,0,&o); assert(o.etat==0 && !o.actifs && !o.acs);
+        nova_notation_pcie(&q,&f,0,&o); assert(o.etat==(i>=4 ? 0 : i==2 ? 3 : 4) && !o.actifs && !o.acs);
     }
     for(unsigned i=0;i<2;i++){
         struct pci q=p; q.lectures=0;
         if(i) q.refus=0x104; else q.instable=4;
-        nova_notation_pcie(&q,&f,0,&o); assert(!o.etat && !o.commande);
+        nova_notation_pcie(&q,&f,0,&o); assert(o.etat==(i ? 3 : 0) && o.commande==(i ? 4 : 0));
     }
+    struct pci q=p; q.lectures=0;
+    q.mots[0x100/4]=0x1201000d; q.mots[0x120/4]=0x1081001b;
+    q.mots[0x110/4]=0x00010013;
+    nova_notation_pcie(&q,&f,0,&o); assert(o.etat==2 && o.disponibles==7);
+    q.lectures=0; q.instable=0x104;
+    nova_notation_pcie(&q,&f,0,&o); assert(o.etat==5 && o.commande==4 && !o.acs);
+    q=p; q.lectures=0; q.mots[0x100/4]=0;
+    nova_notation_pcie(&q,&f,0,&o); assert(o.etat==2 && !o.disponibles && !o.acs);
     p.lectures=0; p.mots[4/4]=4;
     nova_notation_pcie(&p,&f,2,&o); assert(o.etat==1 && o.commande==4 && !o.acs);
 }

@@ -10,8 +10,17 @@ from sonde import _register, devices
 from support_a8 import require
 
 
-def observer(q, debut, lignes):
+def observer(q, debut, lignes, *, remise=False):
     bilan=confinement.observer(q,debut,lignes)
+    if remise and "registres non etablis" in bilan["observation_noyau"]:
+        require("registres non etablis : " in bilan["observation_noyau"], "Motif DRHD absent")
+    elif remise:
+        from sonde import cpu_flatview,hmp,windows
+        borne,=windows(cpu_flatview(hmp(q,"info mtree -f")), "intel_iommu")
+        require(borne[0] == int(bilan["drhd"],16), "Fenêtre matérielle VT-d")
+        fsts=_register(q,borne,0x34,4)
+        gsts=_register(q,borne,0x1c,4)
+        require(f"A8 GSTS {gsts:08x} FSTS {fsts:08x}" in lignes,"Statut de faute VT-d")
     ecam,=debut["ecam"]
     observations=[]
     for f in devices(q.call("query-pci")):
@@ -40,7 +49,10 @@ def observer(q, debut, lignes):
             acs=None
             presents=actifs=0
             accessible=True
+            vus=set()
             while pos:
+                require(pos not in vus, "Cycle PCIe du témoin")
+                vus.add(pos)
                 tete=lire(pos,4)
                 if tete==0xffffffff:
                     accessible=False
@@ -54,7 +66,7 @@ def observer(q, debut, lignes):
                     off,masque={15:(6,0x8000),19:(4,1),27:(6,1)}[ident]
                     if lire(pos+off,2)&masque:actifs|=bit
                 suivant=tete>>20
-                require(not suivant or pos+4<=suivant<=4092 and suivant%4==0,"Liste PCIe du témoin")
+                require(not suivant or 256<=suivant<=4092 and suivant%4==0,"Liste PCIe du témoin")
                 pos=suivant
             if accessible:
                 mesure="absent" if acs is None else f"{acs[0]:04x}/{acs[1]:04x}"
@@ -62,7 +74,9 @@ def observer(q, debut, lignes):
                 if role in ("pont","reseau") or presents:
                     require(f"A8 RID {rid:04x} ATS PRI PASID cap/actif {presents:x}/{actifs:x} (bits 1/2/4)" in lignes,
                             "Caches de périphérique du rapport")
-            else:require(ligne==tag+"PCIe indetermine","Espace PCIe illisible")
+            else:
+                attendu = f"BME {bme} PCIe {pcie:x} etendu illisible" if remise else "PCIe indetermine"
+                require(ligne==tag+attendu,"Espace PCIe illisible")
         observations.append(ligne)
     require(len(observations)==sum(l.startswith("A8 Heritage ") for l in lignes)
             and "A8 Remise absente : alias, PHY et DMA en vol non prouves" in lignes,
@@ -74,13 +88,15 @@ def observer(q, debut, lignes):
 if __name__=="__main__":
     cli=argparse.ArgumentParser(description=__doc__)
     cli.add_argument("racine",type=Path)
-    cli.add_argument("cas",choices=("mono","discontinu","nouveau-irq0","efi-inactif"))
+    cli.add_argument("cas",choices=("mono","duo","quad","discontinu","nouveau-irq0","efi-inactif"))
     cli.add_argument("empreinte")
     cli.add_argument("--essai", help="Nom distinct pour une reprise de la qualification")
     args=cli.parse_args()
     root=args.racine.resolve(strict=True)
-    require(root == Path(__file__).resolve().parents[4] / "OS-build/vtd-multidomaines-physiques",
+    build = Path(__file__).resolve().parents[4] / "OS-build"
+    remise = root == build / "vtd-remise-materielle"
+    require(remise or root == build / "vtd-multidomaines-physiques",
             "Racine de campagne")
     essai=args.essai or "passif-"+args.cas
     require(essai.startswith("passif-"+args.cas),"Identité du cas passif")
-    regression.mesurer(root,args.cas,essai,image_inactive=args.empreinte,observation=observer)
+    regression.mesurer(root,args.cas,essai,image_inactive=args.empreinte,observation=lambda q,d,l: observer(q,d,l,remise=remise))

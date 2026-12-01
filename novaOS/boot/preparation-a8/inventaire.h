@@ -167,7 +167,7 @@ static void nova_inventaire(struct nova_a8_rapport *r) {
             r->nombre++;
         }
         r->complet = r->nombre == count;
-        if (r->complet && place) r->reserve = 0x4d440100u | (uint32_t)observations;
+        if (r->complet && place) r->reserve = 0x4d440200u | (uint32_t)observations;
     }
     if (handles) gBS->FreePool(handles);
 }

@@ -18,3 +18,9 @@ subprocess.run([*flags,'--crate-name','e1000e','--cfg','famille_e1000e','--cfg',
                 '-Cstrip=symbols','-Clink-arg=-zmax-page-size=4096',
                 f'-Clink-arg=-T{n}/user/gestionnaire-4d/acteur.ld','-L',out,*externes,
                 n/'user/ethernet-pci/acteur.rs','-o',out/'82574-natif.elf'],check=True)
+
+for role in ("service", "client"):
+    subprocess.run([*flags, "--crate-name", "ethernet_" + role, "--cfg", "ethernet_ipv4",
+                    "--cfg", "ethernet_82574", "-Cstrip=symbols", "-Clink-arg=-zmax-page-size=4096",
+                    f"-Clink-arg=-T{n}/user/novafs/service.ld",
+                    n / f"user/ethernet/{role}.rs", "-o", out / f"82574-{role}.elf"], check=True)

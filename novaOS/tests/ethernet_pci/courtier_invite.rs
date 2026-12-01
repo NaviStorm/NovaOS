@@ -164,7 +164,7 @@ impl Modele {
                     self.base += 1;
                 }
                 [14] if !self.actif && self.base == 0 => {
-                    let mut r = [0; 29];
+                    let mut r = [0; 37];
                     r[0] = 1;
                     r[1..5].copy_from_slice(&0x20000u32.to_le_bytes());
                     r[5] = 2;
@@ -175,8 +175,14 @@ impl Modele {
                         r[i..i + 4].copy_from_slice(&0x12345001u32.to_le_bytes());
                     }
                     if self.id == 0x15fc8086 {
+                        r[0] = 2;
+                        r[33] = 0x20;
                         r[21] = 0x20;
                         r[26] = 0x10;
+                    } else if self.id == 0xe0a11969 {
+                        r[0] = 2;
+                        r[29..33].copy_from_slice(&0x402u32.to_le_bytes());
+                        r[33] = 2;
                     }
                     match self.faute {
                         2 => {
@@ -189,7 +195,7 @@ impl Modele {
                         }
                         _ => {}
                     }
-                    c.envoyer(NIC, &r)?;
+                    c.envoyer(NIC, if r[0] == 1 { &r[..29] } else { &r })?;
                     continue;
                 }
                 [11, lo, hi, mots @ ..] if mots.len() == 12 && self.base == 10 && !self.nego => {
