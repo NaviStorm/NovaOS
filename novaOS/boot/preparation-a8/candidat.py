@@ -132,7 +132,11 @@ def compiler_systeme(out, source):
         ],
         cfg,
     )
-    legal = stage / "TIERS.TXT"
+    notices(stage / "TIERS.TXT", source, cfg)
+    return stage
+
+
+def notices(legal, source, cfg):
     run(
         [
             sys.executable,
@@ -163,7 +167,6 @@ def compiler_systeme(out, source):
             f.write(b"\n" + p.name.encode() + b"\n" + p.read_bytes())
         stb = (source / "common/lib/stb_image.h").read_bytes()
         f.write(stb[stb.index(b"ALTERNATIVE A - MIT License") :])
-    return stage
 
 
 if __name__ == "__main__":

@@ -1,5 +1,7 @@
 # PCI Ethernet driver families
 
+The native VT-d provider qualified the Ring 3 82574L on Q35. [Backend status, withdrawal and physical blockers](../validation/vtd-backend-production/README.en.md)
+
 Current development candidate for both Secure Boot modes. [Operator procedures](admission-passive.md) · [Active network](admission-reseau.md) · [Evidence](../validation/a8-developpement-physique/README.en.md)
 
 The generic x86_64 STANDARD image carries two Rust userspace drivers. It identifies an Ethernet function by PCI class, vendor, device and revision, displays the selected profile on the EFI console and leaves physical activation closed. Ethernet v1 traffic was exercised on QEMU’s Intel 82574L and with three separate profile models. Physical network testing requires a separate A8 decision. [Français](README.md) · [Results and image](../validation/ethernet-physique/README.en.md) · [A8 dossier](a8.en.md) · [References and licences](sources.md)

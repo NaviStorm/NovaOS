@@ -20,6 +20,9 @@ def qualifier(out, prive):
         dest = before / nom
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_bytes(subprocess.check_output(["git", "show", base + ":novaOS/boot/" + nom], cwd=repo))
+    outil_avant = before / "rejouer.rs"
+    outil_avant.write_bytes(subprocess.check_output(
+        ["git", "show", "6b9137432d2ba43148b45e1258833d9cb6aaba37:novaOS/tests/ethernet_pci/vtd_collectes/rejouer.rs"], cwd=repo))
     for arch in ("aarch64", "x86_64"):
         dossier = out / arch
         dossier.mkdir()
@@ -28,7 +31,7 @@ def qualifier(out, prive):
             lib = dossier / ("lib" + nom + ".rlib")
             subprocess.run([*rustc, "--crate-name", "novaos_vtd_multi", "--crate-type=rlib",
                             src, "-o", lib], check=True)
-            subprocess.run([*rustc, HERE / "rejouer.rs", "--extern", f"novaos_vtd_multi={lib}",
+            subprocess.run([*rustc, outil_avant if nom == "avant" else HERE / "rejouer.rs", "--extern", f"novaos_vtd_multi={lib}",
                             "-o", dossier / nom], check=True)
         options = ["--archives-privees", prive.resolve(strict=True)] if prive else []
         with (dossier / "resultat.txt").open("xb") as log:

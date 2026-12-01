@@ -1,5 +1,7 @@
 # Pilotes Ethernet PCI par famille
 
+Le fournisseur VT-d natif a qualifié le 82574L en Ring 3 sur Q35. [État du backend, retraits et blocages physiques](../validation/vtd-backend-production/README.md)
+
 Candidat de développement courant pour les deux modes Secure Boot. [Procédures opérateur](admission-passive.md) · [Réseau actif](admission-reseau.md) · [Qualification](../validation/a8-developpement-physique/README.md)
 
 L’image STANDARD x86_64 contient deux pilotes Rust en espace utilisateur et sélectionne leur profil à partir de la classe PCI, du fabricant, du produit et de la révision. Elle affiche le résultat sur la console EFI et garde les contrôleurs physiques inactifs. Le chemin de données Ethernet v1 a été exercé sur un Intel 82574L émulé et sur trois modèles de profil. **A8 reste fermé pour le réseau physique.** [English](README.en.md) · [Rapport et image](../validation/ethernet-physique/README.md) · [Dossier A8](a8.md) · [Sources et licences](sources.md)

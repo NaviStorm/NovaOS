@@ -33,7 +33,7 @@ fn main() {
                 let rr = v
                     .reservations
                     .iter()
-                    .filter(|(m, _)| m & (1u64 << i) != 0)
+                    .filter(|(m, _)| m.contient(i))
                     .count();
                 println!(
                     "PCI {:04x}:{:04x} U{} RMRR {}",
