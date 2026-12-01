@@ -11,11 +11,15 @@ REFERENCE = "e42c560e8a8ed844f6b1d842a8e485ff8687f79d5ee48cc68cccfc77f41c146e"
 LIVRAISON = NOVA / "docs/validation/preparation-a8/novaos-a8-labo-68mio.img.gz"
 
 
-def adapter(archive, dest, taille):
+REFERENCE_DEV = "e16202e5e8fe65509b9db590a80100bd91e597f7e9899b1072b4b988d5801c59"
+LIVRAISON_DEV = NOVA / "docs/validation/a8-developpement-physique/novaos-developpement-68mio.img.gz"
+
+
+def adapter(archive, dest, taille, *, reference=REFERENCE):
     with gzip.open(archive, "rb") as f:
         raw = f.read((68 << 20) + 1)
     require(
-        len(raw) == 68 << 20 and sha256(raw).hexdigest() == REFERENCE,
+        len(raw) == 68 << 20 and sha256(raw).hexdigest() == reference,
         "Image de référence inconnue",
     )
     parts = geometry(raw)
@@ -33,5 +37,11 @@ if __name__ == "__main__":
     p.add_argument("sortie", type=Path)
     p.add_argument("--octets", type=int, required=True)
     p.add_argument("--archive", type=Path, default=LIVRAISON)
+    p.add_argument("--developpement", action="store_true", help="Employer la livraison de développement commune")
     a = p.parse_args()
-    print(adapter(a.archive, a.sortie, a.octets))
+    if a.developpement:
+        if a.archive != LIVRAISON:
+            p.error("--archive et --developpement sont exclusifs")
+        print(adapter(LIVRAISON_DEV, a.sortie, a.octets, reference=REFERENCE_DEV))
+    else:
+        print(adapter(a.archive, a.sortie, a.octets))

@@ -21,7 +21,7 @@ class Memoire(Edk2VarStore):
         self.filedata = self.filename
 
 
-def records(raw):
+def records(raw, historique=None):
     store = Memoire(raw)
     pos = store.start
     vus = {}
@@ -36,6 +36,8 @@ def records(raw):
         if n < 2 or n % 2 or fin > store.end or raw[pos+58+n:pos+60+n] != bytes(2):
             raise ValueError("Limites de la variable EDK II")
         nom = raw[pos+60:pos+58+n].decode("utf-16le")
+        if historique is not None:
+            historique.append((nom, raw[pos+44:pos+60], etat, raw[pos:fin]))
         if etat == 0x3f:
             cle = (nom, raw[pos+44:pos+60])
             if cle in vus:
@@ -78,7 +80,8 @@ def comparer_bases(initial, actuel, db_attendue):
 
 
 @contextmanager
-def utilisation(chemin, suivi, *, attendu, inscriptible):
+def utilisation(chemin, suivi, *, attendu, inscriptible, verifier_politique=None):
+    mesurer = verifier_politique or controler
     chemin = Path(chemin)
     root = (NOVA.parent.parent/"OS-build").resolve(strict=True)
     s = chemin.lstat()
@@ -87,7 +90,7 @@ def utilisation(chemin, suivi, *, attendu, inscriptible):
             or not stat.S_ISREG(s.st_mode) or s.st_nlink != 1 or s.st_uid != os.getuid()
             or s.st_mode & 0o077):
         raise PermissionError("La banque unique doit être privée sous OS-build")
-    avant = controler(chemin)
+    avant = mesurer(chemin)
     suivi["avant"] = avant
     if avant["fichier"] != attendu:
         raise ValueError("Banque différente de celle autorisée pour ce démarrage")
@@ -106,7 +109,7 @@ def utilisation(chemin, suivi, *, attendu, inscriptible):
         if inscriptible:
             chemin.chmod(mode)
         try:
-            apres = controler(chemin)
+            apres = mesurer(chemin)
         except (OSError, ValueError) as erreur:
             suivi["refus_apres"] = str(erreur)
             raise

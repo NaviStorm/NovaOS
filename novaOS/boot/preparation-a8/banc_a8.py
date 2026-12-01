@@ -123,7 +123,7 @@ def observer_acteur(d, q, elf):
     )
 
 
-def observer(out, media, image, var, entree, attendu):
+def observer(out, media, image, var, entree, attendu, *, ouvrir=boot, verifier_efi=None):
     pe = (media / "stage/BOOTX64.EFI").read_bytes()
     pe_header = struct.unpack_from("<I", pe, 60)[0]
     opt = pe_header + 24
@@ -141,12 +141,22 @@ def observer(out, media, image, var, entree, attendu):
     syms = live.symboles(
         release / "novaos", ("nova_a8_terminal", "nova_a8_identifier_pilote")
     )
-    with boot(out, image, var) as q:
+    with ouvrir(out, image, var) as q:
         d = live.Debug()
         try:
             stats = {"reset": q.stats()}
             avant = live.digest(Path("interne.raw"))
-            live.atteindre(d, entree)
+            if isinstance(entree, tuple):
+                for adresse in entree:
+                    d.watch(adresse)
+                d.resume()
+                adresse = d.pc()
+                verifier(adresse in entree, "Entrée du PE hors des points observés")
+                for point in entree:
+                    d.remove(point)
+                entree = adresse
+            else:
+                live.atteindre(d, entree)
             regs = bytes.fromhex(d.command("g"))
             st = struct.unpack_from("<Q", regs, 24)[0]
             verifier(
@@ -169,6 +179,13 @@ def observer(out, media, image, var, entree, attendu):
 
             jalons = {"efi": trace()}
             u64 = lambda a: struct.unpack("<Q", live.gmem(d, a, 8))[0]
+            if verifier_efi:
+                verifier_efi()
+                rt = u64(st + 88)
+                verifier(live.gmem(d, rt, 8) == b"RUNTSERV", "Signature EFI_RUNTIME_SERVICES")
+                setter = u64(rt + 24 + 8 * 8)
+                verifier(setter != 0, "SetVariable absent")
+                d.watch(setter)
             ebs = u64(u64(st + 96) + 24 + 26 * 8)
             for ev in live.TRACE:
                 q.call("trace-event-set-state", name=ev, enable=True)
@@ -239,6 +256,8 @@ def observer(out, media, image, var, entree, attendu):
                     if l.startswith(("A8 ", "PROC "))
                 ],
             )
+            if verifier_efi:
+                mesures["surveillance_set_variable"] = dict(adresse=setter, appels=0, fin="HLT")
         finally:
             d.sock.close()
     lignes = (out / "transactions.log").read_text().splitlines()

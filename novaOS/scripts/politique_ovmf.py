@@ -8,6 +8,7 @@ import time
 
 PROFILS = {
     "variables-ordinaires-a8": (),
+    "initialisation-ovmf-a8": ("certdb=04000000", "VendorKeysNv=01"),
     "copie-execution-a8": (),
     "5E": ("PK", "KEK", "db", "dbx", "SecureBootEnable"),
     "5H": ("PK", "KEK", "db", "dbx", "SecureBootEnable"),

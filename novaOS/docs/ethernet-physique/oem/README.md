@@ -1,5 +1,7 @@
 # Admission Secure Boot OEM de NovaOS
 
+**Décision MOA du 1er décembre 2026.** Certification Microsoft reportée. La compatibilité Secure Boot demeure obligatoire pour v0.30.0. La MOA a communiqué les deux inventaires Windows. Le développement peut employer le profil à confiance réduite après autorisation A8 distincte. [MSI / Dynabook](../admission-passive.md)
+
 **Décision proposée à la MOA, 30 novembre 2026.** Pour la distribution publique, retenir comme cible un **shim NovaOS signé par Microsoft UEFI CA 2023**, suivi d’un **Limine signé par NovaOS**. NovaOS pourrait ainsi publier les nouvelles versions de son noyau et de ses services avec ses propres clés. Deux conditions précèdent toute dépense : vérifier que la CA applicative 2023 est admise sur chaque PC et accepter de maintenir la jonction shim–Limine. Limine indique explicitement que shim est hors de son support amont. Le comité shim exige une revue complète pour un second étage autre que GRUB ou systemd-boot. La signature directe de Limine constitue le choix de repli pour une distribution publique si cette maintenance est écartée. **Aujourd’hui, aucun des deux PC n’est admis.** [English](README.en.md) · [Position de Limine](https://github.com/Limine-Bootloader/Limine/issues/512) · [Critères de revue](https://github.com/rhboot/shim-review/blob/main/docs/reviewer-guidelines.md)
 
 ## Décision par PC

@@ -69,3 +69,12 @@
 -    gRT->ResetSystem(EfiResetWarm, EFI_SUCCESS, 0, NULL);
 -    panic(true, "Failed to reboot to firmware UI");
 +    panic(false, "NovaOS: firmware setup outside passive profile");
+@@ -1204,7 +1170,1 @@
+-#if defined (UEFI)
+-                gRT->SetVariable(L"LimineLastBootedEntry",
+-                                 &limine_efi_vendor_guid,
+-                                 EFI_VARIABLE_NON_VOLATILE | EFI_VARIABLE_BOOTSERVICE_ACCESS | EFI_VARIABLE_RUNTIME_ACCESS,
+-                                 sizeof(size_t),
+-                                 &selected_entry);
+-#endif
++                /* Diagnostic passif : aucune memorisation du dernier demarrage. */

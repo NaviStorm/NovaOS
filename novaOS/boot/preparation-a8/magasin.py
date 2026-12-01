@@ -24,9 +24,15 @@ PE_SHA = "61856c13511ddbe3e2d687274714daa44ccaa887436f962cc3855da0ed560f90"
 
 AUTH = "5205b7ad84ca2abee2ffe007fc68c80e8fc95fa588530a3b03ba2069e1d2380c"
 COPIE = "ecb887da56099205b7b8d3a253f43cd7f605b25517976c378f31a608dc53cb72"
+PE_DEV = "372dd3c3eb63966c2fa853c8542dd5fdc06e257dbb5273d60fee1fbe9af8473b"
+AUTH_DEV = "6105e61053e93632094bfd1bc89d6bce9e251db3bc928377c9d34e5c4793e473"
+COPIE_DEV = "9a8426a946c77b592118f7aaa7e25fa06c4441d51f5f302a48020fdd00f049ac"
 
 
-def creer(stage, temp, *, original_sur_disque=False):
+def creer(stage, temp, *, original_sur_disque=False, developpement=False):
+    pe_ref, auth_ref, copie_ref = (PE_DEV, AUTH_DEV, COPIE_DEV) if developpement else (PE_SHA, AUTH, COPIE)
+    if developpement and original_sur_disque:
+        raise ValueError("Une seule copie active autorisée")
     temp = temp.resolve(strict=True)
     if (NOVA.parent.parent / "OS-build").resolve() not in temp.parents:
         raise ValueError("Magasin jetable sous OS-build requis")
@@ -34,15 +40,15 @@ def creer(stage, temp, *, original_sur_disque=False):
         raise ValueError("Répertoire privé requis")
     archive = ARCHIVE.read_bytes()
     pe = (stage / "BOOTX64.EFI").read_bytes()
-    if sha256(archive).hexdigest() != ARCHIVE_SHA or sha256(pe).hexdigest() != PE_SHA:
+    if sha256(archive).hexdigest() != ARCHIVE_SHA or sha256(pe).hexdigest() != pe_ref:
         raise ValueError("Magasin original ou PE hors mandat")
     with pefile.PE(data=pe) as exe:
         digest = pe_authenticode_hash(exe)
-    if digest.hex() != AUTH:
+    if digest.hex() != auth_ref:
         raise ValueError("Empreinte Authenticode différente")
     copie = temp / "admission.fd"
     profil = "diagnostic-a8-historique" if original_sur_disque else "diagnostic-a8"
-    verifier_accord(profil, copie, archive=ARCHIVE_SHA, pe=PE_SHA, authenticode=AUTH)
+    verifier_accord(profil, copie, archive=ARCHIVE_SHA, pe=pe_ref, authenticode=auth_ref)
     initial = gzip.decompress(archive)
     store = Memoire(initial)
     vs = store.get_varlist()
@@ -51,8 +57,8 @@ def creer(stage, temp, *, original_sur_disque=False):
     vs["db"].data = bytes(vs["db"].sigdb)
     final = store.bytes_varstore(vs)
     diff = comparer_variables(Memoire(initial).get_varlist(),
-                              Memoire(final).get_varlist(), initial, final, [AUTH])
-    if diff["copie"] != COPIE or ARCHIVE.read_bytes() != archive:
+                              Memoire(final).get_varlist(), initial, final, [auth_ref])
+    if diff["copie"] != copie_ref or ARCHIVE.read_bytes() != archive:
         raise ValueError("Magasin hors qualification")
     if original_sur_disque:
         with (temp / "original.fd").open("xb") as f:
@@ -62,13 +68,13 @@ def creer(stage, temp, *, original_sur_disque=False):
         with f:
             f.write(final)
         copie.chmod(0o400)
-        if sha256(copie.read_bytes()).hexdigest() != COPIE:
+        if sha256(copie.read_bytes()).hexdigest() != copie_ref:
             raise ValueError("Relecture du magasin")
     except BaseException:
         copie.unlink()
         raise
-    return dict(archive_sha256=ARCHIVE_SHA, pe_sha256=PE_SHA,
-                authenticode=AUTH, comparaison=diff)
+    return dict(archive_sha256=ARCHIVE_SHA, pe_sha256=pe_ref,
+                authenticode=auth_ref, comparaison=diff)
 
 
 def politique(initial, final):
@@ -85,11 +91,12 @@ def politique(initial, final):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("action", choices=("preparer", "copie-unique", "comparer", "empreinte"))
+    p.add_argument("action", choices=("preparer", "copie-unique", "developpement", "comparer", "empreinte"))
     p.add_argument("chemins", type=Path, nargs="+")
     a = p.parse_args()
-    if a.action in {"copie-unique", "preparer"}:
-        resultat = creer(*a.chemins, original_sur_disque=a.action == "preparer")
+    if a.action in {"copie-unique", "preparer", "developpement"}:
+        resultat = creer(*a.chemins, original_sur_disque=a.action == "preparer",
+                         developpement=a.action == "developpement")
     elif a.action == "comparer":
         resultat = politique(*a.chemins)
     else:

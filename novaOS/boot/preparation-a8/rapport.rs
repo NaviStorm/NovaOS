@@ -19,7 +19,7 @@ pub fn lire(page: &[u8]) -> Result<Rapport<'_>, &'static str> {
         return Err("remise absente");
     }
     if !matches!(page[8], 1 | 2) {
-        return Err("Secure Boot inactif ou indetermine");
+        return Err("etat Secure Boot indetermine");
     }
     if page[9] != 1 {
         return Err("inventaire PCI incomplet");

@@ -1,5 +1,7 @@
 # OEM Secure Boot admission for NovaOS
 
+**Owner decision, 1 December 2026.** Microsoft certification is deferred. Secure Boot compatibility remains mandatory for v0.30.0. Both development targets may use reduced trust under a separate A8 decision. The owner supplied both Windows inventories. [MSI / Dynabook](../admission-passive.md)
+
 **Proposed owner decision, 30 November 2026.** For public distribution, target a **NovaOS shim signed under Microsoft UEFI CA 2023**, followed by **Limine signed by NovaOS**. NovaOS would control regular kernel and service releases. Two decisions precede any expense: confirm that each target trusts the 2023 third-party application CA, and assign maintenance of the shim–Limine handoff. Limine upstream explicitly places shim outside its support. The shim board requires a full review for a second stage other than GRUB or systemd-boot. Direct signing of Limine is the alternative for a public product if NovaOS declines the handoff work. **Neither physical PC is admitted today.** [Français](README.md) · [Limine maintainer position](https://github.com/Limine-Bootloader/Limine/issues/512) · [Review criteria](https://github.com/rhboot/shim-review/blob/main/docs/reviewer-guidelines.md)
 
 ## Decision per PC

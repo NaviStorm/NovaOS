@@ -1,5 +1,7 @@
 # Secure Boot · Choix de distribution / Distribution decision
 
+**Décision MOA du 1er décembre 2026.** Certification Microsoft reportée. La compatibilité Secure Boot demeure obligatoire pour v0.30.0. La MOA a communiqué les deux inventaires Windows. Le développement peut employer le profil à confiance réduite après autorisation A8 distincte. [MSI / Dynabook](admission-passive.md)
+
 **Décision à instruire, 30 novembre 2026.** La comparaison actualisée couvre la fin des nouvelles signatures 2011, la position amont de Limine sur shim, l’état mesuré du premier PE et les coûts. Updated evidence, licensing and decision per PC are recorded here. [Étude FR](oem/README.md) · [Study EN](oem/README.en.md) · [Relecture](oem/verification.md)
 
 **Recommandation MOE.** Pour une distribution indépendante et maintenable, signer les mises à jour NovaOS par une autorité de production distincte, avec clé de signature protégée hors ligne ou par HSM, politique de version, rotation et révocation. Sur une machine où le propriétaire décide de conserver sa politique OEM à l’identique, la chaîne doit partir d’un signataire déjà admis. L’acceptation effective du premier PE et des révocations reste à vérifier par machine. Soumettre le choix à la MOA. Aucun achat, enrôlement ou réglage firmware n’a été effectué. [Spécification UEFI](https://uefi.org/specs/UEFI/2.10/32_Secure_Boot_and_Driver_Signing.html) · [Dossier 5G](../secure-boot-5g/README.md)

@@ -1,0 +1,25 @@
+{
+  "copies": {
+    "actif": {
+      "avant_suppression": "d737cbfe750eb9ca09374a3e57c88f977d164f2df5a2b899ab08298d472cfd6e",
+      "journal_authentifie": "conforme",
+      "lecteurs": 0,
+      "verrou_libere": true
+    },
+    "inactif": {
+      "avant_suppression": "55dff490dca7ce7be68a49d1665a8f06da05c68578596e46e88554c597ebd972",
+      "journal_authentifie": "conforme",
+      "lecteurs": 0,
+      "verrou_libere": true
+    }
+  },
+  "copies_restantes": 0,
+  "originaux": {
+    "actif": "bf41a49e08223f8e0a0192371d8fb79602faf56e4c0a58a5ad79624a54f2ed8f",
+    "inactif": "8c09b326b45951f539619b4d0f33e5e8fdbafa1cca9b173468f9df7e4a7725e0"
+  },
+  "archives": {
+    "actif": "0489d119f99ab2929228d82fdebccfe56e26b3ed700bf07b9bf65f479e6436b9",
+    "inactif": "89a08e1980ebd69c2e55f8cc7aa6d6e123b1a8ce927f7dc6fbfc37f44daf3a8c"
+  }
+}
