@@ -1,0 +1,5 @@
+TECRA A50-J | Version 2.90 | 2026-12-01 UTC
+21 fonctions PCI visibles sous Windows.
+DMAR 184 octets, MCFG 60 octets, APIC 300 octets, HPET 56 octets.
+Faits matériels relus sur la collecte Windows. ACPI/DMAR.bin est synthétique.
+Les fenêtres complètes des ponts, les alias et les domaines actifs restent indéterminés.

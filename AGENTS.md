@@ -71,6 +71,10 @@ Pour chaque nouveau pilote NovaOS, sélectionner dynamiquement une famille puis 
 
 Le dossier de clôture T1–T6 fait référence pour le profil transactionnel expérimental. Soumettre toute intégration à la décision de la MOE. Tout nouveau lot exige une décision explicite de la MOA. [Dossier T6](novaFS/docs/transactions-natives/t6/README.md)
 
+## Collectes matérielles permanentes
+
+Après contrôle de provenance, d’intégrité, de confidentialité et des droits de redistribution, conserver les références matérielles dans `main` par commit documentaire indépendant. En cas de droits incertains, archiver les originaux en privé et publier la projection factuelle et les fixtures synthétiques identifiées. Créer ensuite la branche technique depuis ce nouveau `main`. Les développements requièrent leur propre validation MOE. [Registre matériel](novaOS/tests/fixtures/hardware/README.md)
+
 ## Validation et commits
 
 - Exécuter les suites applicables au changement sur les deux architectures selon les consignes locales. Distinguer invités QEMU, exécution Darwin ARM64 native, x86_64 sous Rosetta et application UTM. Consigner le commit, les commandes, les profils, les résultats observés et la raison de tout essai non exécuté. Pour une modification documentaire, vérifier les références, les commandes et la portée des affirmations.

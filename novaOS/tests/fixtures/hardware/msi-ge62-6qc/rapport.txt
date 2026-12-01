@@ -1,0 +1,5 @@
+GE62 6QC | E16J5IMS.11D | 2026-12-01 UTC
+16 fonctions PCI visibles sous Windows.
+DMAR 168 octets, MCFG 60 octets, APIC 132 octets, HPET 56 octets.
+Faits matériels relus sur la collecte Windows. ACPI/DMAR.bin est synthétique.
+Les fenêtres complètes des ponts, les alias et les domaines actifs restent indéterminés.
