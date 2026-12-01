@@ -77,3 +77,18 @@ fn comptage_excessif_identite_invalide_et_modele_hors_bornes() {
         assert!(rapport::lire(&p).is_err());
     }
 }
+
+#[test]
+fn releve_optionnel_uniquement_sur_fonction_ethernet() {
+    let mut p = page();
+    p[88..92].copy_from_slice(&0x02000042u32.to_le_bytes());
+    assert_eq!(rapport::lire(&p).unwrap().fonctions[0].config_eth, None);
+    p[93..96].copy_from_slice(&[0x87, 0x84, 0x85]);
+    let nic = rapport::lire(&p).unwrap().fonctions[0];
+    assert_eq!(nic.config_eth, Some([7, 0x84, 0x85]));
+    assert_eq!(nic.pont, None);
+    p[88..92].copy_from_slice(&0x01060142u32.to_le_bytes());
+    assert_eq!(rapport::lire(&p).unwrap().fonctions[0].config_eth, None);
+    p[92..96].copy_from_slice(&[1, 0, 1, 7]);
+    assert_eq!(rapport::lire(&p).unwrap().fonctions[0].pont, Some((1, 7)));
+}

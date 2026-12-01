@@ -15,6 +15,8 @@ REFERENCE_DEV = "e16202e5e8fe65509b9db590a80100bd91e597f7e9899b1072b4b988d5801c5
 LIVRAISON_DEV = NOVA / "docs/validation/a8-developpement-physique/novaos-developpement-68mio.img.gz"
 REFERENCE_SMP = "63819cceb81a81d98c96c575c2f80b424e20c08472142f639816c8564ea228cf"
 LIVRAISON_SMP = NOVA / "docs/validation/correction-regression-dynabook/novaos-passif-68mio.img.gz"
+REFERENCE_DMA = "a7340c1de3967c13dea5a207a6c66fa351e239105decb48bc79b1cbbe8ff8ddc"
+LIVRAISON_DMA = NOVA / "docs/validation/ethernet-confinement-natif/novaos-passif-68mio.img.gz"
 
 
 def adapter(archive, dest, taille, *, reference=REFERENCE):
@@ -42,8 +44,13 @@ if __name__ == "__main__":
     profil = p.add_mutually_exclusive_group()
     profil.add_argument("--developpement", action="store_true", help="Employer la livraison de développement commune")
     profil.add_argument("--regression-smp", action="store_true", help="Employer le candidat commun après correction SMP")
+    profil.add_argument("--confinement", action="store_true", help="Employer le diagnostic passif DRHD et PCI")
     a = p.parse_args()
-    if a.regression_smp:
+    if a.confinement:
+        if a.archive != LIVRAISON:
+            p.error("--archive et --confinement sont exclusifs")
+        print(adapter(LIVRAISON_DMA, a.sortie, a.octets, reference=REFERENCE_DMA))
+    elif a.regression_smp:
         if a.archive != LIVRAISON:
             p.error("--archive et --regression-smp sont exclusifs")
         print(adapter(LIVRAISON_SMP, a.sortie, a.octets, reference=REFERENCE_SMP))

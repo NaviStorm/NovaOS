@@ -26,6 +26,49 @@ static bool nova_flag(CHAR16 *nom, uint8_t attendu, bool optionnel) {
     return (s == EFI_NOT_FOUND && optionnel) || (!s && n == 1 && valeur == attendu);
 }
 
+// Fonction Ethernet type 0 uniquement. Lecture de configuration conventionnelle
+// via son handle EFI, sans sizing de BAR, MMIO, reset ou écriture de commande.
+// Les octets de bus ne sont définis par PCI que pour un pont de type 1.
+static void nova_eth_config(EFI_PCI_IO_PROTOCOL *io, struct nova_a8_pci *f) {
+    UINT32 cs, bar;
+    if (io->Pci.Read(io,EfiPciIoWidthUint32,4,1,&cs) ||
+        io->Pci.Read(io,EfiPciIoWidthUint32,0x10,1,&bar)) return;
+    f->primaire = (cs & 7) | 0x80;
+    // Attributs uniquement : aucune déduction de taille ou de propriété.
+    f->secondaire = bar == 0 || bar == UINT32_MAX ? 0 : (0x80 | (bar & (bar & 1 ? 3 : 15)));
+    UINT8 caps = 0, pos = 0;
+    if ((cs & (1u << 20)) &&
+        (io->Pci.Read(io,EfiPciIoWidthUint8,0x34,1,&pos) || !pos)) return;
+    uint64_t vus = 0;
+    while (pos) {
+        if (pos < 0x40 || (pos & 3)) return;
+        uint64_t bit = (uint64_t)1 << (pos / 4);
+        if (vus & bit) return;
+        UINT16 entete;
+        if (io->Pci.Read(io,EfiPciIoWidthUint16,pos,1,&entete)) return;
+        UINT8 id = entete & 255;
+        unsigned longueur = 4;
+        if (id == 0xff) return;
+        if (id == 5 || id == 0x11) {
+            UINT16 ctrl;
+            if (io->Pci.Read(io,EfiPciIoWidthUint16,pos+2,1,&ctrl)) return;
+            UINT8 present = id == 5 ? 1 : 4;
+            if (caps & present) return;
+            if (id == 5 && (((ctrl >> 1) & 7) > 5 || ((ctrl >> 4) & 7) > ((ctrl >> 1) & 7))) return;
+            longueur = id == 0x11 ? 12 : (ctrl & 0x80 ? 16 : 12);
+            if (id == 5 && (ctrl & 0x100)) longueur += 8;
+            caps |= present;
+            if (ctrl & (id == 5 ? 1u : 0x8000u)) caps |= present << 1;
+        }
+        if (pos + longueur > 256u) return;
+        uint64_t plage = ((1ull << (longueur / 4)) - 1) << (pos / 4);
+        if (vus & plage) return;
+        vus |= plage;
+        pos = entete >> 8;
+    }
+    f->dernier = 0x80 | caps;
+}
+
 // Le protocole PI SMBIOS fournit un enregistrement de type 1, nom de produit à l'index 5.
 // Vérifier aussi la borne du descripteur RAM UEFI avant de parcourir les chaînes.
 typedef struct nova_smbios nova_smbios;
@@ -108,6 +151,8 @@ static void nova_inventaire(struct nova_a8_rapport *r) {
             uint8_t kind=(hdr>>16)&127;
             if (kind==1 && io->Pci.Read(io,EfiPciIoWidthUint32,24,1,&pont)) break;
             r->pci[i]=(struct nova_a8_pci){seg,bus,dev*8+fn,id,classe,kind,pont,pont>>8,pont>>16};
+            if (kind == 0 && (classe >> 16) == 0x0200)
+                nova_eth_config(io, &r->pci[i]);
             r->nombre++;
         }
         r->complet = r->nombre == count;

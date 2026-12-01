@@ -55,7 +55,7 @@ def sauver(path, data):
         f.write("\n")
 
 
-def preparer(root, mode):
+def preparer(root, mode, *, image_inactive=IMAGE):
     path = verifier_chemins(root, mode)
     ref = originaux()
     require(live.digest(FW) == FW_SHA, "Firmware OVMF")
@@ -82,7 +82,7 @@ def preparer(root, mode):
         sauver(path.parent / "origine.json", preuve)
     else:
         verifier_accord(
-            "copie-execution-a8", path, magasin=OFF, firmware=FW_SHA, image=IMAGE
+            "copie-execution-a8", path, magasin=OFF, firmware=FW_SHA, image=image_inactive
         )
         with path.open("xb") as f:
             f.write(ref[mode])
@@ -121,7 +121,7 @@ def attendre(marque, delai=65):
     raise ValueError(f"Jalon {marque!r} absent : {serie[-500:]!r}")
 
 
-def inspecter(out, image, media, banque, fd, cas, controles):
+def inspecter(out, image, media, banque, fd, cas, controles, observation=None):
     n, sockets, cores, smt, x2, resolution, couper = CAS[cas]
     topo = f"{n},sockets={sockets},cores={cores},threads={smt}"
     noms = ("NOVA6B_PROGRES", "NOVA6B1_CAL", "NOVA6B1_IRQ", "nova_a8_terminal")
@@ -296,6 +296,8 @@ def inspecter(out, image, media, banque, fd, cas, controles):
             pcaps=[24, 24],
             ppm=h(Path("ecran.ppm").read_bytes()),
         )
+        if observation is not None:
+            preuve["confinement"] = observation(q, start, lignes)
         return preuve
 
 
@@ -324,7 +326,7 @@ def points_efi(root):
     return tuple(sorted(points))
 
 
-def mesurer(root, cas, essai):
+def mesurer(root, cas, essai, *, image_inactive=CANDIDAT, observation=None):
     require(re.fullmatch(r"[a-z0-9-]+", essai) is not None, "Nom essai")
     mode = "actif" if cas in ("actif", "efi-actif") else "inactif"
     banque = verifier_chemins(root, mode)
@@ -338,7 +340,7 @@ def mesurer(root, cas, essai):
         if historique
         else root / "final.img"
     )
-    attendu = IMAGE if historique else CANDIDAT
+    attendu = IMAGE if historique else (image_inactive if mode == "inactif" else CANDIDAT)
     require(
         img.stat().st_size == 4005560320
         and verifier(img, media / "stage") == attendu
@@ -434,7 +436,7 @@ def mesurer(root, cas, essai):
                         "Écriture NVRAM après entrée",
                     )
                 else:
-                    preuve = inspecter(run, img, media, banque, fd, cas, controle)
+                    preuve = inspecter(run, img, media, banque, fd, cas, controle, observation)
         sauver(run / "resultat.json", dict(image=attendu, cas=cas, **preuve))
     finally:
         require(ref == originaux(), "Magasin original différent")

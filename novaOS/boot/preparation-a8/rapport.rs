@@ -8,6 +8,8 @@ pub struct Fonction {
     pub ident: u32,
     pub classe: u32,
     pub pont: Option<(u8, u8)>,
+    /// Octets observés de la commande, du type BAR0 et de la liste MSI/MSI-X.
+    pub config_eth: Option<[u8; 3]>,
 }
 impl Fonction {
     /// Classe, sous-classe et interface du registre PCI 0x08, sans la révision.
@@ -59,6 +61,8 @@ pub fn lire(page: &[u8]) -> Result<Rapport<'_>, &'static str> {
             ident: u32::from_le_bytes(r[4..8].try_into().unwrap()),
             classe: u32::from_le_bytes(r[8..12].try_into().unwrap()),
             pont: (r[12] == 1).then_some((r[14], r[15])),
+            config_eth: (r[12] == 0 && r[10..12] == [0,2] && r[13] & 0x80 != 0)
+                .then_some([r[13] & 7, r[14], r[15]]),
         };
         if f.ident as u16 == 0xffff
             || fonctions
