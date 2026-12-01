@@ -9,6 +9,7 @@ tar -xf "$1" -C "$src" --strip-components=1
 cd "$src"
 patch -p1 < "$d/../live-5z/limine-usb.patch"
 cp "$d/inventaire.h" common/protos/nova_a8.h
+cp "$d/observations_pcie.h" common/protos/nova_observations_pcie.h
 patch -p1 < "$d/limine.patch"
 export PATH="/opt/homebrew/opt/llvm/bin:$PATH"
 rustc=$(rustup which --toolchain stable rustc)

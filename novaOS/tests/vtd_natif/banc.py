@@ -25,7 +25,8 @@ from candidat import notices
 
 
 class Pair:
-    def __init__(self, lien, repondre=True):
+    def __init__(self, lien, repondre=True, tours=1):
+        self.tours = tours
         self.repondre = repondre
         self.lien = lien
         self.tampon = bytearray()
@@ -47,7 +48,7 @@ class Pair:
             del self.tampon[:4+n]
             if data[:18] != bytes.fromhex("024e5600000152540012345688b5") + b"NVT1":
                 continue
-            require(len(data)==60 and len(self.echanges)==0, "Trame inattendue du pilote")
+            require(len(data)==60 and len(self.echanges) < 2*self.tours, "Trame inattendue du pilote")
             retour=data[6:12]+data[:6]+data[12:14]+b"NVR1"+data[18:]
             self.echanges.append(data.hex())
             if self.repondre:
@@ -56,6 +57,8 @@ class Pair:
 
 
 PROFILS=("msi","msix","x2msi","x2msix","sata","xhci","nvme","sans-unite","piloteperdu","delai","irqinattendue","initpartielle","dmafaute")
+
+MULTI=("multi-contention","multi-faute","multi-piloteperdu","multi-msi","multi-msix","x2multi-msi","x2multi-msix")
 
 def medium(root, run, mode):
     stage = run / "stage"
@@ -88,7 +91,8 @@ def medium(root, run, mode):
     (run / "entrees.json").write_text(json.dumps(dict(image=digest, noyau=h(data), profil=mode))+"\n")
 
 
-def executer(root, run, mode):
+def executer(root, run, mode, topo="1"):
+    multi = mode in MULTI
     image = run / "demarrage.img"
     ident = json.loads((run / "entrees.json").read_bytes())
     require(mode==ident["profil"] and h(image.read_bytes()) == ident["image"], "Image non vérifiée")
@@ -110,6 +114,13 @@ def executer(root, run, mode):
     with canari.open("xb") as f:
         f.truncate(4 << 20)
     pre = h(canari.read_bytes())
+    donnees = run / "temoin.raw"
+    if multi:
+        with donnees.open("xb") as f:
+            for n in range(128):
+                f.write(bytes((n*17+i)&255 for i in range(512)))
+            f.truncate(4 << 20)
+        pre_donnees = h(donnees.read_bytes())
     qemu = shutil.which("qemu-system-x86_64")
     require(qemu, "QEMU")
     try:
@@ -126,7 +137,7 @@ def executer(root, run, mode):
                         "xhci":"qemu-xhci,addr=06.0,id=protege"}.get(mode,
                         "virtio-blk-pci,addr=06.0,drive=interne,disable-modern=on,romfile=")
                     args=[qemu,"-machine","q35,accel=tcg,smm=on"+("" if sata else ",sata=off"),"-global","driver=cfi.pflash01,property=secure,value=on",
-                          "-cpu",("max,+x2apic" if mode.startswith("x2") else "max,-x2apic"),"-smp","1","-m","384","-nodefaults","-display","none","-monitor","none",
+                          "-cpu",("max,+x2apic" if mode.startswith("x2") else "max,-x2apic"),"-smp",topo,"-m","384","-nodefaults","-display","none","-monitor","none",
                           "-serial","file:"+str(run/"serie.log"),"-qmp","stdio","-gdb","unix:observateur.sock,server=on,wait=off","-no-reboot","-S",
                           "-drive","if=pflash,unit=0,format=raw,readonly=on,file="+str(FW),
                           "-add-fd",f"fd={fd.fileno()},set=95,opaque=banque-privee",
@@ -139,6 +150,9 @@ def executer(root, run, mode):
                           "-netdev",f"socket,id=pair,fd={nic.fileno()}",
                           "-object",f"filter-dump,id=capture,netdev=pair,file={run/'ethernet.pcap'}",
                           "-device","e1000e,addr=07.0,id=ethernet,romfile=,netdev=pair,mac=52:54:00:12:34:56"]
+                    if multi:
+                        args+=["-drive",f"if=none,id=donnees,readonly=on,format=raw,file={donnees}",
+                               "-device","virtio-blk-pci,id=stockage,addr=08.0,drive=donnees,disable-legacy=on,iommu_platform=on,romfile="]
                     if mode!="sans-unite":
                         args+=["-device","intel-iommu,aw-bits=48,intremap=on,eim="+("on" if mode.startswith("x2") else "off")+",device-iotlb=off"]
                     if mode=="xhci":
@@ -149,8 +163,12 @@ def executer(root, run, mode):
                                           pass_fds=(lecture.fileno(),fd.fileno(),nic.fileno()),bufsize=0,cwd=run) as vm:
                         try:
                             q=regression.live.Qmp(vm)
-                            temoin=Pair(pair,mode!="delai")
-                            suivre(q,regression.live.Debug,root/"cargo/x86_64-unknown-none/release/novaos",run,temoin,journal,mode)
+                            temoin=Pair(pair,mode!="delai",2 if multi else 1)
+                            if multi:
+                                from multidomaines import suivre as observer
+                            else:
+                                observer=suivre
+                            observer(q,regression.live.Debug,root/"cargo/x86_64-unknown-none/release/novaos",run,temoin,journal,mode)
                             raw=(run/"serie.log").read_text(errors="replace")
                             lines=[x for x in raw.splitlines() if x.startswith(("VTDM","PROC pid="))]
                             require(lines and lines[-1].startswith("VTDM terminal"), "Verdict noyau absent")
@@ -160,12 +178,19 @@ def executer(root, run, mode):
                         finally:
                             if vm.poll() is None: vm.terminate()
                             vm.wait(timeout=10)
-        require(h(canari.read_bytes())==pre, "Support SATA altéré")
+        require(h(canari.read_bytes())==pre, "Support protégé altéré")
+        if multi:
+            require(h(donnees.read_bytes())==pre_donnees,"Témoin altéré")
+            journal["sha256_donnees"]=pre_donnees
     finally:
         require(refs==originaux(), "Original modifié")
         (run/"controle.json").write_text(json.dumps(dict(essai=mode, **ident, ovmf=journal,
                    verrou_libere="liberation" in verrou, sata_sha256=pre),indent=2)+"\n")
-    verifier_resultat(run)
+    if multi:
+        from multidomaines import verifier
+        verifier(run)
+    else:
+        verifier_resultat(run)
 
 def retirer(root):
     """Vérifier la continuité de la copie unique et la retirer sous le verrou du banc."""
@@ -184,15 +209,28 @@ def retirer(root):
         bases = comparer_bases(initial, initial, db)
         precedent = OFF
         mesures = []
-        for path in sorted(root.glob("*/controle.json"), key=lambda p: p.stat().st_mtime_ns):
-            d = json.loads(path.read_bytes())
-            avant, apres = (d["ovmf"][k] for k in ("avant", "apres"))
-            require(d["verrou_libere"] and avant["fichier"] == precedent
+        avant_ouverture = []
+        actifs=list(root.glob("*/controle.json"))
+        passifs=list(banque.parent.glob("passif-*-controle.json"))
+        for path in sorted(actifs+passifs, key=lambda p:p.stat().st_mtime_ns):
+            d=json.loads(path.read_bytes())
+            if path in passifs:
+                nom=path.name.removesuffix("-controle.json")
+                if not d["banque"] and not (banque.parent/nom).exists() and "liberation" in d["verrou"]:
+                    avant_ouverture.append(nom)
+                    continue
+                avant,apres=(d["banque"][k] for k in ("avant","apres"))
+                libere="liberation" in d["verrou"]
+            else:
+                nom=path.parent.name
+                avant,apres=(d["ovmf"][k] for k in ("avant","apres"))
+                libere=d["verrou_libere"]
+            require(libere and avant["fichier"] == precedent
                     and avant["bases"] == apres["bases"] == bases, "Discontinuité de la copie 5M")
             for etat in (avant, apres):
                 require(all({"certdb": "04000000", "VendorKeysNv": "01"}.get(k) == v
                             for k, v in etat["exceptions"].items()), "Initialisation hors autorisation")
-            mesures.append(dict(essai=path.parent.name, avant=precedent, apres=apres["fichier"],
+            mesures.append(dict(essai=nom, avant=precedent, apres=apres["fichier"],
                                 bases_verifiees=True, initialisations=apres["exceptions"]))
             precedent = apres["fichier"]
         brut = banque.read_bytes()
@@ -206,7 +244,7 @@ def retirer(root):
         require(not banque.exists() and h(originaux()["inactif"]) == OFF, "Retrait ou original")
     with rapport.open("x") as f:
         json.dump(dict(original=OFF, archive_originale=ARCHIVE_OFF_SHA, firmware=FW_SHA,
-                       bases=bases, controles=mesures, copie_supprimee=True,
+                       bases=bases, controles=mesures, avant_ouverture=avant_ouverture, copie_supprimee=True,
                        verrou_libere="liberation" in verrou), f, indent=2)
         f.write("\n")
 
@@ -216,10 +254,11 @@ if __name__=="__main__":
     cli.add_argument("racine",type=Path)
     cli.add_argument("cas")
     cli.add_argument("action",choices=("image","copie","vm","retirer"))
-    cli.add_argument("--profil",choices=PROFILS,default="msi")
+    cli.add_argument("--profil",choices=PROFILS+MULTI,default="msi")
+    cli.add_argument("--topologie",choices=("1","2","4","8","4,sockets=1,cores=2,threads=2","6,sockets=2,cores=3,threads=1"),default="1")
     a=cli.parse_args()
     root=a.racine.resolve(strict=True)
-    require(root==NOVA.parent.parent/"OS-build/vtd-backend-production" and
+    require(root in (NOVA.parent.parent/"OS-build/vtd-backend-production",NOVA.parent.parent/"OS-build/vtd-multidomaines-physiques") and
             (a.cas.isalnum() or a.cas=="sans-unite"),"Chemin privé")
     run=root/a.cas
     if a.action=="image":
@@ -228,4 +267,4 @@ if __name__=="__main__":
     elif a.action=="copie":
         regression.preparer(root,"inactif",image_inactive=json.loads((run/"entrees.json").read_bytes())["image"])
     elif a.action=="retirer": retirer(root)
-    else: executer(root,run,a.profil)
+    else: executer(root,run,a.profil,a.topologie)

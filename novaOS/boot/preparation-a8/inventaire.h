@@ -18,6 +18,8 @@ struct nova_a8_rapport {
 };
 _Static_assert(sizeof(struct nova_a8_rapport) == 4096, "page de transfert");
 
+#include "nova_observations_pcie.h"
+
 static bool nova_flag(CHAR16 *nom, uint8_t attendu, bool optionnel) {
     EFI_GUID global = EFI_GLOBAL_VARIABLE;
     uint8_t valeur = 0xff;
@@ -139,6 +141,8 @@ static void nova_inventaire(struct nova_a8_rapport *r) {
     UINTN count = 0;
     if (gBS->LocateHandleBuffer(ByProtocol, &pci, NULL, &count, &handles)) return;
     if (handles && count && count <= sizeof(r->pci)/sizeof(r->pci[0])) {
+        UINTN observations = 0;
+        bool place = true;
         for (UINTN i=0; i<count; i++) {
             EFI_PCI_IO_PROTOCOL *io = NULL;
             UINTN seg, bus, dev, fn;
@@ -153,9 +157,17 @@ static void nova_inventaire(struct nova_a8_rapport *r) {
             r->pci[i]=(struct nova_a8_pci){seg,bus,dev*8+fn,id,classe,kind,pont,pont>>8,pont>>16};
             if (kind == 0 && (classe >> 16) == 0x0200)
                 nova_eth_config(io, &r->pci[i]);
+            unsigned base = classe >> 24;
+            if (kind == 1 || base == 1 || base == 2 || (classe >> 16) == 0x0c03) {
+                if (count + observations < sizeof(r->pci)/sizeof(r->pci[0])) {
+                    nova_notation_pcie(io, &r->pci[i], i, &r->pci[count + observations]);
+                    observations++;
+                } else place = false;
+            }
             r->nombre++;
         }
         r->complet = r->nombre == count;
+        if (r->complet && place) r->reserve = 0x4d440100u | (uint32_t)observations;
     }
     if (handles) gBS->FreePool(handles);
 }

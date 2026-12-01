@@ -1,6 +1,16 @@
 // SPDX-License-Identifier: MIT
 //! Format privé d'une page de remise. Les octets restants n'accordent aucun droit.
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub struct ObservationPcie {
+    pub etat: u8,
+    pub commande: u8,
+    pub type_port: u8,
+    pub acs: Option<(u16, u16)>,
+    pub disponibles: u8,
+    pub actifs: u8,
+}
+
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub struct Fonction {
     pub segment: u16,
     pub bus: u8,
@@ -10,6 +20,7 @@ pub struct Fonction {
     pub pont: Option<(u8, u8)>,
     /// Octets observés de la commande, du type BAR0 et de la liste MSI/MSI-X.
     pub config_eth: Option<[u8; 3]>,
+    pub pcie: Option<ObservationPcie>,
 }
 impl Fonction {
     /// Classe, sous-classe et interface du registre PCI 0x08, sans la révision.
@@ -55,14 +66,18 @@ pub fn lire(page: &[u8]) -> Result<Rapport<'_>, &'static str> {
         .map_err(|_| "memoire inventaire")?;
     for r in records.chunks_exact(16) {
         let f = Fonction {
+            pcie: None,
             segment: u16::from_le_bytes([r[0], r[1]]),
             bus: r[2],
             devfn: r[3],
             ident: u32::from_le_bytes(r[4..8].try_into().unwrap()),
             classe: u32::from_le_bytes(r[8..12].try_into().unwrap()),
             pont: (r[12] == 1).then_some((r[14], r[15])),
-            config_eth: (r[12] == 0 && r[10..12] == [0,2] && r[13] & 0x80 != 0)
-                .then_some([r[13] & 7, r[14], r[15]]),
+            config_eth: (r[12] == 0 && r[10..12] == [0, 2] && r[13] & 0x80 != 0).then_some([
+                r[13] & 7,
+                r[14],
+                r[15],
+            ]),
         };
         if f.ident as u16 == 0xffff
             || fonctions
@@ -75,6 +90,54 @@ pub fn lire(page: &[u8]) -> Result<Rapport<'_>, &'static str> {
             return Err("pont PCI ambigu");
         }
         fonctions.push(f);
+    }
+    let version = u32::from_le_bytes(page[76..80].try_into().unwrap());
+    if version != 0 {
+        if version & !255 != 0x4d440100 {
+            return Err("version inventaire PCIe");
+        }
+        let count = (version & 255) as usize;
+        let start = 80 + 16 * n;
+        let annexe = page
+            .get(start..start + 16 * count)
+            .ok_or("taille annexe PCIe")?;
+        for r in annexe.chunks_exact(16) {
+            let mot = |off| u16::from_le_bytes([r[off], r[off + 1]]);
+            let f = fonctions.get_mut(usize::from(mot(0))).ok_or("index PCIe")?;
+            if f.pcie.is_some()
+                || (f.segment, f.bus, f.devfn) != (mot(2), r[4], r[5])
+                || !(f.pont.is_some()
+                    || matches!(f.classe_pci() >> 16, 1 | 2)
+                    || f.classe_pci() >> 8 == 0x0c03)
+                || r[6] > 2
+                || r[7] > 7
+                || r[8] > 15
+                || r[9] > 1
+                || r[10] > 7
+                || r[11] & !r[10] != 0
+                || r[6] < 2 && r[8..].iter().any(|b| *b != 0)
+                || r[6] == 0 && r[7] != 0
+                || r[9] == 0 && (mot(12) != 0 || mot(14) != 0)
+            {
+                return Err("observation PCIe incoherente");
+            }
+            f.pcie = Some(ObservationPcie {
+                etat: r[6],
+                commande: r[7],
+                type_port: r[8],
+                acs: (r[9] == 1).then(|| (mot(12), mot(14))),
+                disponibles: r[10],
+                actifs: r[11],
+            });
+        }
+        if fonctions.iter().any(|f| {
+            f.pcie.is_none()
+                && (f.pont.is_some()
+                    || matches!(f.classe_pci() >> 16, 1 | 2)
+                    || f.classe_pci() >> 8 == 0x0c03)
+        }) {
+            return Err("annexe PCIe incomplete");
+        }
     }
     Ok(Rapport {
         secure: page[8] == 1,

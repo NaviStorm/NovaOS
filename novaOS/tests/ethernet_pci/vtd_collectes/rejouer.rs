@@ -47,7 +47,12 @@ fn main() {
         Err(e) => println!("REFUS {e:?} {pos:?}"),
     }
     match Inventaire::decouvrir(&[&table], &fs) {
-        Err(r) => println!("ADMISSION refus {r:?}"),
+        Err(r) => {
+            let groupe = Inventaire::decouvrir_groupes(&[&table], &fs);
+            let nic = fs.iter().find(|f| f.classe == 0x020000).expect("Ethernet de la fixture");
+            let refus = groupe.and_then(|g| g.groupe_dma(nic.adresse, false)).unwrap_err();
+            println!("ADMISSION refus {r:?} groupe={refus:?}");
+        }
         Ok(_) => panic!("Titulaire inconnu admis"),
     }
 }

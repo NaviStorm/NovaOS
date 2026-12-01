@@ -1,5 +1,7 @@
 # Pilotes Ethernet PCI par famille
 
+Deux domaines VT-d ont fonctionné simultanément sur Q35. Le disque témoin a poursuivi ses lectures pendant le retrait et la réactivation du 82574L. Le candidat passif commun documente les ressources héritées sur les deux PC. [Qualification multi-domaines et état A8](../validation/vtd-multidomaines-physiques/README.md)
+
 Le fournisseur VT-d natif a qualifié le 82574L en Ring 3 sur Q35. [État du backend, retraits et blocages physiques](../validation/vtd-backend-production/README.md)
 
 Candidat de développement courant pour les deux modes Secure Boot. [Procédures opérateur](admission-passive.md) · [Réseau actif](admission-reseau.md) · [Qualification](../validation/a8-developpement-physique/README.md)

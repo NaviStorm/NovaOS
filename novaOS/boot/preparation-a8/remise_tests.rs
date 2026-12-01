@@ -92,3 +92,19 @@ fn releve_optionnel_uniquement_sur_fonction_ethernet() {
     p[92..96].copy_from_slice(&[1, 0, 1, 7]);
     assert_eq!(rapport::lire(&p).unwrap().fonctions[0].pont, Some((1, 7)));
 }
+
+#[test]
+fn annexe_pcie_liee_a_la_fonction_et_versions_anterieures() {
+    let mut p = page();
+    p[88..92].copy_from_slice(&0x02000003u32.to_le_bytes());
+    assert!(rapport::lire(&p).unwrap().fonctions[0].pcie.is_none());
+    p[76..80].copy_from_slice(&0x4d440101u32.to_le_bytes());
+    p[102..108].copy_from_slice(&[2,4,0,1,7,3]);
+    p[108..112].copy_from_slice(&[31,0,29,0]);
+    let o = rapport::lire(&p).unwrap().fonctions[0].pcie.unwrap();
+    assert_eq!((o.acs,o.commande,o.disponibles,o.actifs), (Some((31,29)),4,7,3));
+    for (offset, val) in [(96,1),(98,1),(100,1),(102,0),(103,8),(105,2),(107,8),(76,0),(77,2)] {
+        let mut c = p; c[offset]=val;
+        assert!(rapport::lire(&c).is_err());
+    }
+}

@@ -4,7 +4,11 @@ set -eu
 racine=$(cd "$(dirname "$0")/../.." && pwd -P)
 build=$(cd "$racine/../../OS-build" && pwd -P)
 parent=$(cd "$(dirname "$2")" && pwd -P)
-[ "$parent" = "$build/vtd-backend-production" ] && [ "$(basename "$2")" = limine ] || exit 2
+case "$parent" in
+    "$build/vtd-backend-production"|"$build/vtd-multidomaines-physiques") ;;
+    *) exit 2 ;;
+esac
+[ "$(basename "$2")" = limine ] || exit 2
 source="$parent/limine"
 printf '%s  %s\n' 84e1e2789a0be980f791627da0e9b189b9ae95cf629acd1994992ba3dc275c5d "$1" | shasum -a 256 -c -
 mkdir "$source"

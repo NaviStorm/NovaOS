@@ -1,5 +1,7 @@
 # PCI Ethernet driver families
 
+Two VT-d domains operated simultaneously on Q35. The witness disk continued reading across 82574L withdrawal and reactivation. The common passive candidate reports inherited resources on both PC platforms. [Multi-domain qualification and A8 decision](../validation/vtd-multidomaines-physiques/README.en.md)
+
 The native VT-d provider qualified the Ring 3 82574L on Q35. [Backend status, withdrawal and physical blockers](../validation/vtd-backend-production/README.en.md)
 
 Current development candidate for both Secure Boot modes. [Operator procedures](admission-passive.md) · [Active network](admission-reseau.md) · [Evidence](../validation/a8-developpement-physique/README.en.md)

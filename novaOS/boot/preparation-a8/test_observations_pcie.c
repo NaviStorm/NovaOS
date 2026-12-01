@@ -1,0 +1,56 @@
+// SPDX-License-Identifier: MIT
+#include <assert.h>
+#include <stdbool.h>
+#include <stdint.h>
+#include <string.h>
+typedef uint32_t UINT32;
+enum { EfiPciIoWidthUint32 = 2 };
+struct nova_a8_pci { uint16_t segment; uint8_t bus, devfn; uint32_t ident, classe, config; };
+typedef struct pci EFI_PCI_IO_PROTOCOL;
+struct pci {
+    struct { int (*Read)(struct pci *, unsigned, unsigned, unsigned, void *); } Pci;
+    uint32_t mots[1024];
+    unsigned lectures, refus, instable;
+};
+#include "observations_pcie.h"
+static int lire(struct pci *p, unsigned width, unsigned pos, unsigned n, void *out) {
+    assert(width == EfiPciIoWidthUint32 && n == 1 && pos <= 4092 && pos % 4 == 0);
+    assert(++p->lectures < 100);
+    if (p->refus == pos) return 1;
+    *(uint32_t *)out = p->mots[pos/4];
+    if (p->instable == pos) p->mots[pos/4] ^= 4;
+    return 0;
+}
+int main(void) {
+    struct nova_a8_pci f={.segment=1,.bus=3,.devfn=8};
+    struct pci p={.Pci.Read=lire};
+    p.mots[4/4]=0x100004;
+    p.mots[0x34/4]=0x40;
+    p.mots[0x40/4]=0x420010;
+    p.mots[0x100/4]=0x1081000d;
+    p.mots[0x104/4]=0x001d001f;
+    p.mots[0x108/4]=0x1101000f;
+    p.mots[0x10c/4]=0x80000000;
+    p.mots[0x110/4]=0x12010013;
+    p.mots[0x114/4]=1;
+    p.mots[0x120/4]=0x0001001b;
+    p.mots[0x124/4]=0;
+    struct nova_obs_pcie o;
+    nova_notation_pcie(&p,&f,5,&o);
+    assert(o.index==5 && o.segment==1 && o.bus==3 && o.devfn==8 && o.etat==2 &&
+           o.commande==4 && o.type_port==4 && o.acs==1 && o.acs_cap==31 && o.acs_ctl==29 &&
+           o.disponibles==7 && o.actifs==3);
+    const unsigned erreurs[][2]={{0x100,0x1001000d},{0x108,0x1101000d},{0x100,0xffffffff},
+                                  {0x100,0xffc1000d},{0x34,0x42},{0x40,0x424010}};
+    for(unsigned i=0;i<sizeof erreurs/sizeof erreurs[0];i++){
+        struct pci q=p; q.lectures=0; q.mots[erreurs[i][0]/4]=erreurs[i][1];
+        nova_notation_pcie(&q,&f,0,&o); assert(o.etat==0 && !o.actifs && !o.acs);
+    }
+    for(unsigned i=0;i<2;i++){
+        struct pci q=p; q.lectures=0;
+        if(i) q.refus=0x104; else q.instable=4;
+        nova_notation_pcie(&q,&f,0,&o); assert(!o.etat && !o.commande);
+    }
+    p.lectures=0; p.mots[4/4]=4;
+    nova_notation_pcie(&p,&f,2,&o); assert(o.etat==1 && o.commande==4 && !o.acs);
+}

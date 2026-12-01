@@ -19,6 +19,8 @@ REFERENCE_DMA = "a7340c1de3967c13dea5a207a6c66fa351e239105decb48bc79b1cbbe8ff8dd
 LIVRAISON_DMA = NOVA / "docs/validation/ethernet-confinement-natif/novaos-passif-68mio.img.gz"
 REFERENCE_VTD = "eee8f8a131f96d7459ad4adfb9b8ba6cb7c43bbc15148aaae7b79647f2690797"
 LIVRAISON_VTD = NOVA / "docs/validation/ethernet-vtd-physique/novaos-passif-68mio.img.gz"
+REFERENCE_MULTI = "9a832f46b727dfae73931aa21533433585a5eb3579720980e5150b9647cd3355"
+LIVRAISON_MULTI = NOVA / "docs/validation/vtd-multidomaines-physiques/novaos-passif-68mio.img.gz"
 
 
 def adapter(archive, dest, taille, *, reference=REFERENCE):
@@ -48,8 +50,13 @@ if __name__ == "__main__":
     profil.add_argument("--regression-smp", action="store_true", help="Employer le candidat commun après correction SMP")
     profil.add_argument("--confinement", action="store_true", help="Employer le diagnostic passif DRHD et PCI")
     profil.add_argument("--vtd-physique", action="store_true", help="Employer le candidat vérifié sur les collectes DMAR")
+    profil.add_argument("--vtd-multidomaines", action="store_true", help="Employer le diagnostic passif des ressources héritées")
     a = p.parse_args()
-    if a.vtd_physique:
+    if a.vtd_multidomaines:
+        if a.archive != LIVRAISON:
+            p.error("--archive et --vtd-multidomaines sont exclusifs")
+        print(adapter(LIVRAISON_MULTI, a.sortie, a.octets, reference=REFERENCE_MULTI))
+    elif a.vtd_physique:
         if a.archive != LIVRAISON:
             p.error("--archive et --vtd-physique sont exclusifs")
         print(adapter(LIVRAISON_VTD, a.sortie, a.octets, reference=REFERENCE_VTD))
