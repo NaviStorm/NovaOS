@@ -38,7 +38,7 @@ def enregistrer(nom, contenu):
 
 
 @contextmanager
-def machine(dossier, image, fw, magasin, ram, cpus, video=True, *, cpu_model="max", tcg_threads="multi", supports=(), iommu=False, reserve=None, profil_a8=False, magasin_lecture_seule=False, banque_a8=None):
+def machine(dossier, image, fw, magasin, ram, cpus, video=True, *, cpu_model="max", tcg_threads="multi", supports=(), iommu=False, reserve=None, profil_a8=False, magasin_lecture_seule=False, banque_a8=None, dimensions=None):
     dossier.mkdir()
     avant = Path.cwd()
     os.chdir(dossier)
@@ -59,9 +59,10 @@ def machine(dossier, image, fw, magasin, ram, cpus, video=True, *, cpu_model="ma
             variables = "if=pflash,unit=1,format=raw,file=variables.fd"
         with open("interne.raw", "xb") as d:
             d.truncate(4 << 20)
+        vga = "VGA" if dimensions is None else "VGA,xres=%d,yres=%d" % dimensions
         args = ["qemu-system-x86_64", "-machine", "q35,smm=on", "-accel", f"tcg,thread={tcg_threads}",
                 "-cpu", cpu_model, "-m", str(ram), "-smp", str(cpus), "-nodefaults",
-                *(["-device", "VGA"] if video else []), "-display", "none", "-serial", "file:serie.log",
+                *(["-device", vga] if video else []), "-display", "none", "-serial", "file:serie.log",
                 "-qmp", "stdio", "-monitor", "none", "-S", "-no-reboot", "-no-shutdown",
                 "-gdb", "unix:observateur.sock,server=on,wait=off", "-D", "transactions.log",
                 "-drive", f"if=pflash,unit=0,format=raw,readonly=on,file={fw}",

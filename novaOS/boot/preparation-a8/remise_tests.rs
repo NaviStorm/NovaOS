@@ -13,6 +13,23 @@ fn page() -> [u8; 4096] {
 }
 
 #[test]
+fn registre_pci_08_separe_classe_sous_classe_interface_et_revision() {
+    for (registre, classe, stockage) in [
+        (0x010601f1u32, 0x010601, true), // SATA AHCI, révision non nulle
+        (0x01080200, 0x010802, true),    // NVMe
+        (0x02010101, 0x020101, false),   // sous-classe 01 hors stockage
+        (0x06040002, 0x060400, false),   // pont PCI
+    ] {
+        let mut p = page();
+        p[88..92].copy_from_slice(&registre.to_le_bytes());
+        let f = rapport::lire(&p).unwrap().fonctions[0];
+        assert_eq!(f.classe, registre);
+        assert_eq!(f.classe_pci(), classe);
+        assert_eq!(f.est_stockage(), stockage);
+    }
+}
+
+#[test]
 fn remise_bornee_sans_serie_et_confiance_explicite() {
     let mut p = page();
     p[12..18].copy_from_slice(b"Temoin");

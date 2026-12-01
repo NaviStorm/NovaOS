@@ -9,6 +9,16 @@ pub struct Fonction {
     pub classe: u32,
     pub pont: Option<(u8, u8)>,
 }
+impl Fonction {
+    /// Classe, sous-classe et interface du registre PCI 0x08, sans la révision.
+    pub fn classe_pci(&self) -> u32 {
+        self.classe >> 8
+    }
+
+    pub fn est_stockage(&self) -> bool {
+        self.classe_pci() >> 16 == 0x01
+    }
+}
 pub struct Rapport<'a> {
     pub secure: bool,
     pub modele: Option<&'a str>,

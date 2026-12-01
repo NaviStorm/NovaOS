@@ -1,0 +1,24 @@
+{
+  "ancien_rip": "ffffffff8001e7cd",
+  "ancien_symbole": "novaos::sched::idle",
+  "ancienne_image": "fc1bbe42a3b14d71c9a4c66056065a439d72555a76f1efe072ebc1ea5b81da58",
+  "constructions": [
+    "a26ce854c69095daad097db70dae4615b6959baedc709abd7139b15bde7a2d1a",
+    "a26ce854c69095daad097db70dae4615b6959baedc709abd7139b15bde7a2d1a"
+  ],
+  "esp": {
+    "BOOTX64.EFI": "6c404a68610af68b15c347a8b3dae9fd48b56e6486f122db00ecfb46cdb3a781",
+    "NOVAOS.ELF": "ba570fbaac16b77103c9dca75da14e49a40a5e3142feed9b813e1f631c37446d",
+    "TIERS.TXT": "0da4f91a7e65e967275efba21155ef2e275b54b2cc0bf0eb29df0e8431ad4e57",
+    "limine.conf": "5c0119edab6e88450ea4a28850bc9c39d8cb928716a8989144f5bad9ef8c7ca5"
+  },
+  "gic_incompatible_pc": "ffffffff80057ca0",
+  "gic_incompatible_symbole": "novaos::arch::aarch64::gic::init",
+  "limine": "10.8.5",
+  "octets": 4005560320,
+  "octets_alloues_candidat": 9224192,
+  "qemu": "QEMU emulator version 11.1.3",
+  "reconstitution_depuis_68_mio": "a26ce854c69095daad097db70dae4615b6959baedc709abd7139b15bde7a2d1a",
+  "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+  "sha256_archive_limine": "84e1e2789a0be980f791627da0e9b189b9ae95cf629acd1994992ba3dc275c5d"
+}

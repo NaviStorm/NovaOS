@@ -13,6 +13,8 @@ LIVRAISON = NOVA / "docs/validation/preparation-a8/novaos-a8-labo-68mio.img.gz"
 
 REFERENCE_DEV = "e16202e5e8fe65509b9db590a80100bd91e597f7e9899b1072b4b988d5801c59"
 LIVRAISON_DEV = NOVA / "docs/validation/a8-developpement-physique/novaos-developpement-68mio.img.gz"
+REFERENCE_SMP = "63819cceb81a81d98c96c575c2f80b424e20c08472142f639816c8564ea228cf"
+LIVRAISON_SMP = NOVA / "docs/validation/correction-regression-dynabook/novaos-passif-68mio.img.gz"
 
 
 def adapter(archive, dest, taille, *, reference=REFERENCE):
@@ -37,9 +39,15 @@ if __name__ == "__main__":
     p.add_argument("sortie", type=Path)
     p.add_argument("--octets", type=int, required=True)
     p.add_argument("--archive", type=Path, default=LIVRAISON)
-    p.add_argument("--developpement", action="store_true", help="Employer la livraison de développement commune")
+    profil = p.add_mutually_exclusive_group()
+    profil.add_argument("--developpement", action="store_true", help="Employer la livraison de développement commune")
+    profil.add_argument("--regression-smp", action="store_true", help="Employer le candidat commun après correction SMP")
     a = p.parse_args()
-    if a.developpement:
+    if a.regression_smp:
+        if a.archive != LIVRAISON:
+            p.error("--archive et --regression-smp sont exclusifs")
+        print(adapter(LIVRAISON_SMP, a.sortie, a.octets, reference=REFERENCE_SMP))
+    elif a.developpement:
         if a.archive != LIVRAISON:
             p.error("--archive et --developpement sont exclusifs")
         print(adapter(LIVRAISON_DEV, a.sortie, a.octets, reference=REFERENCE_DEV))
