@@ -5,14 +5,19 @@
 @@ -925,0 +927,2 @@
 +    extern char nova_efi_entry[] asm("_start");
 +    print("NOVA8 EFI entree=%X\n", (uint64_t)nova_efi_entry);
-@@ -1465,0 +1469,8 @@
+@@ -1465,0 +1469,13 @@
 +FEAT_START
 +    // Inventorier après la dernière sélection GOP et avant ExitBootServices.
 +    struct limine_bootloader_info_request *nova_req = _get_request((uint64_t[4]){
 +        LIMINE_COMMON_MAGIC, 0x5cb79cd754046d65, 0x82744d08107e721b});
 +    if (!nova_req || nova_req->revision != 0) break;
++    struct limine_bootloader_info_request *collecte = _get_request((uint64_t[4]){
++        LIMINE_COMMON_MAGIC, 0x06cdd9c3d026ab7a, 0x9ab44f4174a8f930});
++    nova_trace_active = collecte && collecte->revision == 0;
 +    struct nova_a8_rapport *rapport = nova_inventaire();
 +    nova_req->response = reported_addr(rapport);
++    if (nova_trace_active)
++        collecte->response = reported_addr(nova_collecte(rapport));
 +FEAT_END
 --- a/common/entry.s3.c
 +++ b/common/entry.s3.c

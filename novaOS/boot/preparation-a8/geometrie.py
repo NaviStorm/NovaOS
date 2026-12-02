@@ -32,6 +32,10 @@ REFERENCE_NORMALISATION = "28036d9ae101da00ba1b8690712f3a8f4dc140573fd3cea25a97b
 LIVRAISON_NORMALISATION = NOVA / "docs/validation/vtd-normalisation-ressources/novaos-passif-43e0dd72f4a4-68mio.img.gz"
 
 
+REFERENCE_COLLECTE = "f5b28530dbb8ab17079810b8f537afee6433a1c14f838ef7887c742f12ced279"
+LIVRAISON_COLLECTE = NOVA / "docs/validation/vtd-collecte-descripteurs/collecte-pci-68mio.img.gz"
+
+
 def adapter(archive, dest, taille, *, reference=REFERENCE):
     with gzip.open(archive, "rb") as f:
         raw = f.read((68 << 20) + 1)
@@ -64,8 +68,13 @@ if __name__ == "__main__":
     profil.add_argument("--vtd-mmio", action="store_true", help="Employer le diagnostic passif ECAM et MMIO")
     profil.add_argument("--vtd-console", action="store_true", help="Employer le diagnostic passif avec attribution PCI et console paginée")
     profil.add_argument("--vtd-normalisation", action="store_true", help="Employer le candidat à ressources PCI normalisées")
+    profil.add_argument("--collecte-pci", action="store_true", help="Employer le candidat passif de collecte optique")
     a = p.parse_args()
-    if a.vtd_normalisation:
+    if a.collecte_pci:
+        if a.archive != LIVRAISON:
+            p.error("--archive et --collecte-pci sont exclusifs")
+        print(adapter(LIVRAISON_COLLECTE,a.sortie,a.octets,reference=REFERENCE_COLLECTE))
+    elif a.vtd_normalisation:
         if a.archive != LIVRAISON:
             p.error("--archive et --vtd-normalisation sont exclusifs")
         print(adapter(LIVRAISON_NORMALISATION, a.sortie, a.octets, reference=REFERENCE_NORMALISATION))

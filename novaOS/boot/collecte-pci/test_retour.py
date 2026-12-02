@@ -1,0 +1,65 @@
+"""Tests indépendants du canal optique et des deux catégories physiques, sur octets synthétiques."""
+import hashlib
+import struct
+import unittest
+from relire import assembler, decoder, HEADER
+
+
+def record(kind, cause, index, raw=b""):
+    return HEADER.pack(kind,cause,index,len(raw),0)+raw
+
+
+def enveloppe(payload):
+    return b"NVPCID01"+struct.pack("<II",16+len(payload),0)+payload
+
+
+def cas_initiaux():
+    # MSI : une plage mémoire à bornes fixes a une longueur contradictoire.
+    d=bytes([0x8a,43,0,0,12,0])+struct.pack("<5Q",32,0x80000000,0x80000fff,0,2048)
+    end=b"\x79\x00"
+    return enveloppe(record(11,5,1)+record(4,5,0,d)+record(5,8,0,end)+
+                     record(11,8,0)+record(5,8,0,end))
+
+
+def pages(raw):
+    h=hashlib.sha256(raw).hexdigest().upper()
+    chunks=[raw[i:i+480] for i in range(0,len(raw),480)]
+    return [f"NVP1:{h}:{i}:{len(chunks)}:{c.hex().upper()}" for i,c in enumerate(chunks)]
+
+
+class Retour(unittest.TestCase):
+    def test_bar64_et_pont(self):
+        def reg(offset, v):
+            return record(8, 0, offset, struct.pack("<I", v))
+        brut=enveloppe(record(7,0,2,struct.pack("<4Q",1,2,3,4))+reg(12,1<<16)+
+                       reg(16,0x4004)+reg(20,1)+reg(24,0x030302)+reg(32,0x82008100))
+        f=decoder(brut)["topologie"][0]
+        self.assertEqual(f["bdf"],"0001:02:03.4")
+        self.assertEqual(len(f["barres_configuration"]),1)
+        self.assertEqual(f["barres_configuration"][0]["base_pci"],0x100004000)
+        self.assertEqual(f["pont"]["memoire"],0x82008100)
+        self.assertIsNone(f["pont"]["prefetch_base_haute"])
+
+    def test_octets_et_fin(self):
+        raw=cas_initiaux()
+        report=decoder(assembler(pages(raw)))
+        self.assertEqual(bytes.fromhex(report["enregistrements"][1]["brut"])[0],0x8a)
+        self.assertEqual(report["enregistrements"][1]["champs"]["longueur"],2048)
+
+    def test_ordre_doublons_et_sha(self):
+        raw=bytes(range(256))*4; p=pages(raw)
+        self.assertEqual(assembler(p[::-1]+[p[0]]),raw)
+        for faux in (p[:1], p+[p[0][:-2]+"AA"],[p[0][:-2]+"CD"]+p[1:],
+                     p+pages(bytes(4)),["NVP1:"+"0"*64+":0:9999:FF"]):
+            with self.assertRaises(ValueError): assembler(faux)
+
+    def test_troncatures(self):
+        raw=cas_initiaux()
+        for fin in range(len(raw)):
+            with self.assertRaises(ValueError): decoder(raw[:fin])
+        with self.assertRaises(ValueError): decoder(enveloppe(HEADER.pack(4,0,0,0xffffffff,0)))
+        self.assertTrue(decoder(b"NVPCID01"+struct.pack("<II",16,1))["budget_epuise"])
+
+
+if __name__=="__main__":
+    unittest.main()

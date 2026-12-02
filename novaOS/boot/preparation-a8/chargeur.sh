@@ -12,6 +12,14 @@ cp "$d/inventaire.h" common/protos/nova_a8.h
 cp "$d/observations_pcie.h" common/protos/nova_observations_pcie.h
 cp "$d/normalisation_pci.h" common/protos/nova_normalisation_pci.h
 cp "$d/ressources_mmio.h" common/protos/nova_ressources_mmio.h
+cp "$d/collecte_pci.h" common/protos/nova_collecte_pci.h
+case "${3:-}" in
+    "") ;;
+    --temoin-collecte)
+        cp "$d/../collecte-pci/cas-limites.h" common/protos/nova_tests_collecte.h
+        { echo '#define NOVA_COLLECTE_FIXTURES 1'; cat "$d/collecte_pci.h"; } > common/protos/nova_collecte_pci.h ;;
+    *) exit 2 ;;
+esac
 patch -p1 < "$d/limine.patch"
 patch -p1 < "$d/console-gop.patch"
 export PATH="/opt/homebrew/opt/llvm/bin:$PATH"

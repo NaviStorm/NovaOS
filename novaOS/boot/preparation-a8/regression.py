@@ -121,7 +121,7 @@ def attendre(marque, delai=65):
     raise ValueError(f"Jalon {marque!r} absent : {serie[-500:]!r}")
 
 
-def inspecter(out, image, media, banque, fd, cas, controles, observation=None, prevol=None, video=False, mode_video=None, controleur_video="VGA"):
+def inspecter(out, image, media, banque, fd, cas, controles, observation=None, prevol=None, video=False, mode_video=None, controleur_video="VGA", collecte_qr=False, deux_racines=False,supports=()):
     n, sockets, cores, smt, x2, resolution, couper = CAS[cas]
     topo = f"{n},sockets={sockets},cores={cores},threads={smt}"
     noms = ("NOVA6B_PROGRES", "NOVA6B1_CAL", "NOVA6B1_IRQ", "nova_a8_terminal")
@@ -145,6 +145,7 @@ def inspecter(out, image, media, banque, fd, cas, controles, observation=None, p
             dimensions=mode_video or resolution,
             controleur_video=controleur_video,
             banque_a8=fd,
+            deux_racines=deux_racines,supports=supports,
         ) as q,
         debugger() as d,
     ):
@@ -157,6 +158,16 @@ def inspecter(out, image, media, banque, fd, cas, controles, observation=None, p
             live.atteindre(d,syms["nova_start"])
             symbol=live.symboles(elf,("novaos::boot::FRAMEBUFFER",))["novaos::boot::FRAMEBUFFER"]
             gop=mesurer_gop(d,symbol,live.gmem)
+        if collecte_qr:
+            require(video, "Extraction PCI à nova_start requise")
+            nom="novaos::boot::collecte_pci::REQUEST"
+            req=live.symboles(elf,(nom,))[nom]
+            adresse_collecte,=struct.unpack("<Q",live.gmem(d,req+40,8))
+            hdr=live.gmem(d,adresse_collecte,16)
+            taille,perte=struct.unpack_from("<II",hdr,8)
+            require(hdr[:8]==b"NVPCID01" and not perte and 16<=taille<=(1<<20)+16,"Remise PCI brute")
+            raw=b"".join(live.gmem(d,adresse_collecte+i,min(512,taille-i)) for i in range(0,taille,512))
+            Path("remise-pci.bin").write_bytes(raw)
         live.atteindre(d, syms["novaos::main_thread"])
         sata = q.stats()
         start = live.state(q)
@@ -255,6 +266,11 @@ def inspecter(out, image, media, banque, fd, cas, controles, observation=None, p
             )
             preuve.update(calibrage=cal, apic=ids)
         q.call("cont")
+        if collecte_qr:
+            total=(taille+479)//480
+            for i in range(1,total+1):
+                attendre(f"NVQR {i}/{total}".encode())
+                q.call("screendump", filename=f"qr-{i:04d}.ppm")
         log = attendre(b"A8 VERDICT PASSIF OK")
         time.sleep(0.25)
         q.call("stop")
@@ -349,7 +365,7 @@ def points_efi(root):
     return tuple(sorted(points))
 
 
-def mesurer(root, cas, essai, *, image_inactive=CANDIDAT, observation=None, temoin_mmio=False, prevol=None, video=False, mode_video=None, controleur_video="VGA"):
+def mesurer(root, cas, essai, *, image_inactive=CANDIDAT, observation=None, temoin_mmio=False, prevol=None, video=False, mode_video=None, controleur_video="VGA", collecte_qr=False, deux_racines=False, fixtures_collecte=False,supports=()):
     require(re.fullmatch(r"[a-z0-9-]+", essai) is not None, "Nom essai")
     mode = "actif" if cas in ("actif", "efi-actif") else "inactif"
     banque = verifier_chemins(root, mode)
@@ -365,7 +381,7 @@ def mesurer(root, cas, essai, *, image_inactive=CANDIDAT, observation=None, temo
             and callable(prevol),
             "Le témoin MMIO exige le prévol du banc noyau inactif",
         )
-    media = root / ("ancien" if historique else "temoin" if temoin_mmio else "final")
+    media = root / ("ancien" if historique else "temoin" if temoin_mmio else "fixtures" if fixtures_collecte else "final")
     img = (
         root.parent.parent
         / "OS-archives/a8-developpement-physique/novaos-a8-developpement-4005560320.img"
@@ -474,7 +490,7 @@ def mesurer(root, cas, essai, *, image_inactive=CANDIDAT, observation=None, temo
                         "Écriture NVRAM après entrée",
                     )
                 else:
-                    preuve = inspecter(run, img, media, banque, fd, cas, controle, observation, prevol, video, mode_video, controleur_video)
+                    preuve = inspecter(run, img, media, banque, fd, cas, controle, observation, prevol, video, mode_video, controleur_video, collecte_qr, deux_racines,supports)
         sauver(run / "resultat.json", dict(image=attendu, cas=cas, **preuve))
     finally:
         require(ref == originaux(), "Magasin original différent")

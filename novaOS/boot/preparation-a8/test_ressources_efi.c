@@ -106,8 +106,10 @@ static void barres_mixtes(struct nova_a8_rapport *r) {
     free(l.entrees); free(l.sortie);
 }
 #include "test_normalisation_pci.h"
+#include "../collecte-pci/cas-limites.h"
 int main(void) {
     gBS->AllocatePool=allouer;gBS->FreePool=liberer;gBS->GetMemoryMap=sans_carte;
+    assert(nova_fixtures_collecte());
     gBS->HandleProtocol=ouvrir;io.Pci.Read=pci;
     tables();
     cas_normalisation();

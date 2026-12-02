@@ -226,3 +226,5 @@ fin:;
     if (handles) gBS->FreePool(handles);
     return final;
 }
+
+#include "nova_collecte_pci.h"

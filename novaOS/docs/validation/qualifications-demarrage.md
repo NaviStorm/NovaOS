@@ -59,3 +59,19 @@ Image source identifiée par la MOA, SHA-256 `5abd30d5642146e9cebed5d372f562ec8c
 | Pilotes actifs et verdict | 0, passif OK | 0, passif OK |
 
 La photographie ne permet pas de confirmer tous les champs bruts. La relecture SHA-256 du support après écriture et le retour Windows n’ont été vérifiés sur aucun des deux PC. Les observations portent sur cette image et ces deux démarrages. [Analyse des descripteurs et qualification du correctif](vtd-normalisation-ressources/README.md)
+
+### Collecteur normalisé · résultats communiqués par la MOA le 2 décembre 2026
+
+Image source `43e0dd72f4a46e1123e4cb74caf76813839e8e1d8728377ed43e03ccc76fd7a6`. Les valeurs ci-dessous proviennent des deux démarrages physiques.
+
+| Observation | MSI GE62 6QC | Dynabook TECRA A50-J |
+|---|---|---|
+| CPU opérationnels, RAM utilisable, capture APIC | 4/4, 16 184 Mio, 201 µs | 8/8, 24 055 Mio, 214 µs |
+| Étape EFI, BDF, détail | Descripteur racine (8), 0000:00:00.0, 0000 | Descripteur BAR (16), 0000:00:02.0, 0010 |
+| Motif et statut EFI | Intervalle contradictoire (5), statut 0 | Ressource attendue absente (8), statut 0 |
+| PCIEXBAR, MCHBAR | E0000001, FED10001 | C0000001, FEDC0001 |
+| Décodeur, DRHD lisibles | 256 Mio, 0/2 | 256 Mio, 0/4 |
+| Console | 1920 × 1080, police 8 × 8, 240 × 135 | 1920 × 1080, police 8 × 8, 240 × 135 |
+| Pilotes actifs et verdict | 0, passif OK | 0, passif OK |
+
+La relecture SHA-256 du support après écriture et le retour Windows restent non vérifiés. Les codes situent le refus. L’attribution de sa cause physique attend les octets UEFI correspondants. [Collecte passive et restitution](vtd-collecte-descripteurs/README.md)

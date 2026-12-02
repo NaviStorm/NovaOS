@@ -183,13 +183,16 @@ static bool nova_route_hote(const struct nova_liste *l,uint64_t pci,uint64_t len
     return !traduite;
 }
 
+static void nova_refus_brut(const uint8_t *,size_t,bool,unsigned);
 static bool nova_decrire(const void *p, struct nova_liste *l, bool racine) {
     struct nova_carte actuelle={0};
     l->cause=7;
     bool ok=false;
     if (nova_carte_efi(&actuelle)) {
         size_t n=nova_disponible(&actuelle,p,false);
-        if (n) ok=nova_fenetres(p,n<NOVA_BUDGET_REMIS ? n : NOVA_BUDGET_REMIS,l,racine);
+        if (n>NOVA_BUDGET_REMIS) n=NOVA_BUDGET_REMIS;
+        if (n) ok=nova_fenetres(p,n,l,racine);
+        if (!ok) nova_refus_brut(p,n,racine,l->cause);
     }
     if (actuelle.p) gBS->FreePool(actuelle.p);
     return ok;

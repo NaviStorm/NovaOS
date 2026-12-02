@@ -67,7 +67,7 @@ def accord(root, profil, **entrees):
         json.dump(dict(demande,expire_unix=int(time.time())+600),f)
 
 
-def campagne(root, operation, cas, serie, video=False, mode_video=None, controleur_video="VGA"):
+def campagne(root, operation, cas, serie, video=False, mode_video=None, controleur_video="VGA", collecte_qr=False, deux_racines=False, fixtures_collecte=False, supports=()):
     bank=root/"inactif/admission.fd"
     if operation=="flatview":
         return mesurer_plateforme(root)
@@ -96,7 +96,7 @@ def campagne(root, operation, cas, serie, video=False, mode_video=None, controle
                            rx=len(o["pair"])//2,tx=len(o["pair"])//2))
         return
     temoin=operation=="temoin"
-    nom="temoin" if temoin else "final"
+    nom="temoin" if temoin else "fixtures" if fixtures_collecte else "final"
     image=root/(nom+".img")
     stage=root/nom/"stage"
     if mode_video:
@@ -117,13 +117,49 @@ def campagne(root, operation, cas, serie, video=False, mode_video=None, controle
     essai="mmio-"+nom+"-"+cas+("-"+serie if serie else "")
     accord(root,"initialisation-ovmf-a8",fichier=live.digest(bank),firmware=FW_SHA,
            image=digest,essai=str(bank.parent/essai))
+    def verifier_supports(q):
+        if not supports: return
+        lecteurs={b["device"]:b for b in q.call("query-block")}
+        for i in (1,2):
+            nom=f"media{i}"
+            dev=f"/machine/peripheral/cle{i}"
+            block=lecteurs[nom]
+            fdsets=q.call("query-fdsets")
+            port=q.call("qom-get",path=dev,property="port")
+            boot=q.call("qom-get",path=dev,property="bootindex")
+            require(block["inserted"]["ro"] and block["inserted"]["file"]==f"/dev/fdset/{i}"
+                    and f"/cle{i}/" in block["qdev"] and str(port)==str(i)
+                    and (boot==1 if i==1 else boot!=1)
+                    and any(s["fdset-id"]==i and any(f.get("opaque")==nom for f in s["fds"]) for s in fdsets),
+                    f"Attachement USB divergent {i} {block['qdev']} {block['inserted']['file']} port={port} boot={boot}")
     def prevol(q):
+        verifier_supports(q)
         require(not q.call("query-status")["running"] and
                 aperture(q)==(root/"aperture-q35.bin").read_bytes(),"Identité de la FlatView avant CPU")
     def verifier(q,debut,lignes):
+        verifier_supports(q)
         resultat=observer(q,debut,lignes,remise=True)
         # Le témoin passif lit indépendamment la configuration par QMP. Comparer
         # ses résultats complets aux lignes du second lecteur natif après EBS.
+        if deux_racines:
+            # La seconde racine expose un pont dont la fenêtre est refusée par la
+            # garde historique. Vérifier ce refus et la collecte indépendante.
+            from struct import unpack_from
+            brut=Path("remise-pci.bin").read_bytes()
+            pos=16; racines=[]; bus=set()
+            while pos<len(brut):
+                typ,_,index,n,statut=unpack_from("<BBHIQ",brut,pos)
+                pos+=16
+                require(n<=len(brut)-pos,"TLV matériel tronqué")
+                if typ==2 and not statut: racines.append(index)
+                if typ==7 and n==32 and not statut: bus.add(unpack_from("<Q",brut,pos+8)[0])
+                pos+=n
+            require(racines==[0,1] and {0,64}<=bus,"Deux racines effectivement acquises")
+            require("A8 ECAM natif indisponible : ressources PCI incompletes : ECAM interdit" in lignes
+                    and any("registres non etablis : inventaire des ressources PCI incomplet" in l for l in lignes)
+                    and not any(l.startswith("A8 Reservation MMIO ") for l in lignes),"Refus de mapping multi-racine")
+            resultat.update(racines_observees=racines,bus_observes=sorted(bus))
+            return resultat
         ecam=[]
         for ligne in resultat["observations_pcie"]:
             f=re.fullmatch(r"A8 Heritage \S+ 0000:([0-9a-f]{4}) BME [01] PCIe [0-9a-f]+ ACS (\S+)",ligne)
@@ -155,7 +191,7 @@ def campagne(root, operation, cas, serie, video=False, mode_video=None, controle
         resultat["lectures_independantes"]=regs
         return resultat
     regression.mesurer(root,cas,essai,image_inactive=digest,observation=verifier,temoin_mmio=temoin,prevol=prevol,
-                       video=video,mode_video=mode_video,controleur_video=controleur_video)
+                       video=video,mode_video=mode_video,controleur_video=controleur_video,collecte_qr=collecte_qr,deux_racines=deux_racines,fixtures_collecte=fixtures_collecte,supports=supports)
 
 
 if __name__=="__main__":
@@ -168,8 +204,15 @@ if __name__=="__main__":
     cli.add_argument("--video",action="store_true",help="Lire le protocole framebuffer à nova_start")
     cli.add_argument("--mode-video",nargs=2,type=int,metavar=("LARGEUR","HAUTEUR"))
     cli.add_argument("--carte-video",choices=("VGA","bochs-display"),default="VGA")
+    cli.add_argument("--collecte-qr",action="store_true")
+    cli.add_argument("--deux-racines",action="store_true")
+    cli.add_argument("--fixtures-collecte",action="store_true")
     a=cli.parse_args()
+    if a.fixtures_collecte and not (a.collecte_qr and a.video and a.operation=="candidat"):
+        cli.error("Témoin artificiel réservé au banc de collecte")
+    if a.deux_racines and not (a.collecte_qr and a.video and a.operation=="candidat"):
+        cli.error("Deux racines réservées à la collecte optique")
     root=a.racine.resolve(strict=True)
     require(root==NOVA.parent.parent/"OS-build/vtd-mmio-physique" and root.stat().st_mode & 0o077==0,
             "Répertoire privé de campagne")
-    campagne(root,a.operation,a.cas,a.serie,a.video,tuple(a.mode_video) if a.mode_video else None,a.carte_video)
+    campagne(root,a.operation,a.cas,a.serie,a.video,tuple(a.mode_video) if a.mode_video else None,a.carte_video,a.collecte_qr,a.deux_racines,a.fixtures_collecte)

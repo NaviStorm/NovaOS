@@ -1,0 +1,190 @@
+"""Reconstitution hors ligne, vérification SHA-256 et décodage sans accès matériel."""
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import struct
+import sys
+
+MAXIMUM = (1 << 20) + 16
+CHUNK = 480
+HEADER = struct.Struct("<BBHIQ")
+NOMS = ("", "enumeration", "racine", "appel", "descripteur", "fin_liste",
+        "refus", "fonction", "configuration_pci", "diagnostic", "parent", "refus_initial")
+
+
+def exiger(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def assembler(lignes):
+    pages = {}
+    ident = None
+    for ligne in lignes:
+        m = re.fullmatch(r"NVP1:([0-9A-F]{64}):(0|[1-9][0-9]{0,3}):([1-9][0-9]{0,3}):([0-9A-F]{2,960})", ligne.strip())
+        exiger(m, "Page optique invalide")
+        sha, index, total, contenu = m.groups()
+        i, n, data = int(index), int(total), bytes.fromhex(contenu)
+        exiger(0 <= i < n <= (MAXIMUM + CHUNK-1)//CHUNK and
+               (len(data) == CHUNK or i == n-1), "Bornes de page")
+        if ident is None:
+            ident = (sha, n)
+        exiger(ident == (sha, n) and pages.setdefault(i, data) == data, "Collectes mélangées ou page contradictoire")
+    exiger(ident and len(pages) == ident[1], "Collecte incomplète")
+    brut = b"".join(pages[i] for i in range(len(pages)))
+    exiger(hashlib.sha256(brut).hexdigest().upper() == ident[0], "SHA-256 divergent")
+    return brut
+
+
+def champs_descripteur(data):
+    tag=data[0]
+    champs={"tag": f"{tag:02x}"}
+    largeur={0x88:2, 0x87:4, 0x8a:8, 0x8b:8}.get(tag)
+    if largeur:
+        debut=8 if tag==0x8b else 6
+        exiger(len(data)==(56 if tag==0x8b else 6+5*largeur), "Taille du descripteur adresse")
+        champs.update(espace=data[3],flags=data[4],attributs=data[5])
+        for nom in ("granularite","minimum","maximum","translation_brute","longueur"):
+            champs[nom]=int.from_bytes(data[debut:debut+largeur],"little")
+            debut+=largeur
+    elif tag in (0x81,0x85,0x86):
+        largeur=2 if tag==0x81 else 4
+        noms=("base","longueur") if tag==0x86 else ("minimum","maximum","alignement","longueur")
+        exiger(len(data)==4+largeur*len(noms),"Taille du descripteur mémoire")
+        champs.update(attributs=data[3],unite_adresse=256 if tag==0x81 else 1)
+        for i,nom in enumerate(noms):
+            debut=4+largeur*i
+            champs[nom]=int.from_bytes(data[debut:debut+largeur],"little")
+    else:
+        raise ValueError("Format descripteur hors version 1")
+    return champs
+
+
+def topologie(enregistrements):
+    """Interprétation du seul en-tête PCI ; les lectures EFI en échec restent absentes."""
+    fonctions = []
+    fonction = None
+    for r in enregistrements:
+        if r["type"] == "fonction":
+            fonction = {"ordinal": r["index"], "bdf": r.get("bdf"), "registres": {}}
+            fonctions.append(fonction)
+        elif fonction is not None and r["type"] == "parent":
+            fonction["racine"] = r.get("valeur")
+        elif fonction is not None and r["type"] == "configuration_pci" and "valeur" in r:
+            fonction["registres"][f"{r['index']:02x}"] = r["valeur"]
+    for f in fonctions:
+        reg = f["registres"]
+        if "00" in reg:
+            f["vendeur"], f["peripherique"] = reg["00"] & 0xffff, reg["00"] >> 16
+        if "08" in reg:
+            f["revision"], f["classe"] = reg["08"] & 0xff, reg["08"] >> 8
+        if "0c" not in reg:
+            continue
+        entete = reg["0c"] >> 16 & 127
+        f["type_entete"] = entete
+        if entete == 0 and "2c" in reg:
+            f["sous_vendeur"], f["sous_systeme"] = reg["2c"] & 0xffff, reg["2c"] >> 16
+        if entete == 1:
+            f["pont"] = {nom: reg.get(offset) for nom, offset in (
+                ("bus", "18"), ("io_bas_et_statut", "1c"), ("memoire", "20"),
+                ("prefetchable", "24"), ("prefetch_base_haute", "28"),
+                ("prefetch_limite_haute", "2c"), ("io_haut", "30"))}
+        nombre = {0: 6, 1: 2}.get(entete, 0)
+        barres = []
+        index = 0
+        while index < nombre:
+            offset = 16 + 4 * index
+            valeur = reg.get(f"{offset:02x}")
+            bar = {"dword": index, "offset": offset, "bas": valeur}
+            barres.append(bar)
+            index += 1
+            if valeur is None:
+                # La largeur de ce BAR est inconnue ; le DWORD suivant pourrait être sa partie haute.
+                bar["type"] = "lecture_indisponible"
+                break
+            if valeur & 1:
+                bar.update(type="io", base_pci=valeur & ~3)
+                continue
+            typ = valeur >> 1 & 3
+            bar["type"] = ("memoire32", "memoire_sous_1M", "memoire64", "reserve")[typ]
+            bar["prefetchable"] = bool(valeur & 8)
+            if typ == 2:
+                haut = reg.get(f"{offset+4:02x}") if index < nombre else None
+                bar["haut"] = haut
+                if haut is not None:
+                    bar["base_pci"] = (haut << 32) | (valeur & ~15)
+                index += 1
+            elif typ != 3:
+                bar["base_pci"] = valeur & ~15
+        f["barres_configuration"] = barres
+    return fonctions
+
+
+def decoder(brut):
+    exiger(16 <= len(brut) <= MAXIMUM and brut[:8] == b"NVPCID01", "En-tête de collecte")
+    taille, perte = struct.unpack_from("<II", brut, 8)
+    exiger(taille == len(brut) and perte in (0, 1), "Longueur de collecte")
+    sortie = []
+    contexte = {}
+    pos = 16
+    while pos < taille:
+        exiger(taille-pos >= HEADER.size, "En-tête tronqué")
+        kind, cause, index, n, statut = HEADER.unpack_from(brut, pos)
+        pos += HEADER.size
+        exiger(0 < kind < len(NOMS) and n <= taille-pos, "Enregistrement hors limites")
+        data = brut[pos:pos+n]
+        pos += n
+        r = dict(type=NOMS[kind], index=index, indicateur=cause, statut_efi=f"{statut:016x}", brut=data.hex())
+        if kind in (1,9,11): contexte={}
+        if kind in (2,7): contexte={"protocole":"racine" if kind==2 else "fonction", "ordinal":index}
+        if kind==11: contexte={"source":"refus_initial","liste":"racine" if index else "BAR"}
+        if kind==3: contexte["appel"]="Configuration" if cause else "GetBarAttributes"
+        if kind==3 and not cause: contexte["index_bar"]=index
+        if kind==4:
+            exiger(n>=3 and int.from_bytes(data[1:3],"little")==n-3,"Longueur ACPI")
+            r["champs"]=champs_descripteur(data)
+        if kind == 7 and n == 32:
+            seg,bus,dev,fn = struct.unpack("<4Q",data)
+            r["bdf"] = f"{seg:04x}:{bus:02x}:{dev:02x}.{fn}"
+            contexte["bdf"]=r["bdf"]
+        elif kind == 9:
+            exiger(n == 136 and data[:8] == b"NVPCIR02", "Diagnostic historique invalide")
+            r["modele"] = data[12:76].split(b"\0",1)[0].decode("ascii")
+            r["etape"],r["detail"],r["segment"],r["bus"],r["devfn"],r["statut_normaliseur"],r["pciexbar"],r["mchbar"]=struct.unpack_from("<HHHBBQQQ", data,88)
+            r["cause_normaliseur"]=data[123]
+        elif kind in (1,2,3,8,10) and n:
+            r["valeur"] = int.from_bytes(data,"little")
+        if contexte: r["contexte"]=contexte.copy()
+        sortie.append(r)
+    return dict(schema="NovaOS/PCI/1", sha256=hashlib.sha256(brut).hexdigest(), topologie=topologie(sortie),
+                octets=taille, budget_epuise=bool(perte), entete=brut[:16].hex(), enregistrements=sortie)
+
+
+def main():
+    cli=argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("sortie",type=Path)
+    cli.add_argument("--depuis-json",type=Path,help="Vérifier et restituer NVPCID01 depuis le rapport")
+    args=cli.parse_args()
+    if args.depuis_json:
+        doc=json.loads(args.depuis_json.read_text())
+        data=bytearray.fromhex(doc["entete"])
+        for r in doc["enregistrements"]:
+            brut=bytes.fromhex(r["brut"])
+            data+=HEADER.pack(NOMS.index(r["type"]),r["indicateur"],r["index"],len(brut),int(r["statut_efi"],16))
+            data+=brut
+            exiger(len(data)<=MAXIMUM,"Rapport trop grand")
+        exiger(decoder(data)==doc,"Rapport modifié")
+        with os.fdopen(os.open(args.sortie,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600),"wb") as f:
+            f.write(data)
+        return
+    doc=decoder(assembler(sys.stdin))
+    with os.fdopen(os.open(args.sortie,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600),"w") as f:
+        json.dump(doc,f,indent=2,ensure_ascii=False)
+        f.write("\n")
+
+
+if __name__=="__main__":
+    main()
