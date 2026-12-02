@@ -34,25 +34,70 @@ impl Fonction {
 }
 #[path = "apertures.rs"]
 pub mod apertures;
+#[derive(Clone, Copy, Debug)]
+pub struct Diagnostic {
+    pub etape: u16, pub detail: u16, pub segment: u16, pub bus: u8, pub devfn: u8,
+    pub cause: u8, pub statut: u64, pub hote: u8, pub pcie: u64, pub mch: u64,
+}
+impl Diagnostic {
+    pub fn descripteur(self) -> &'static str {
+        match self.cause {
+            0=>"ok",1=>"fin absente/tronquee",2=>"type non pris en charge",3=>"taille/type invalide",
+            4=>"traduction/decode non admis",5=>"intervalle contradictoire",6=>"BAR non alignee/type",
+            7=>"RAM firmware illisible",8=>"ressource attendue absente",9=>"checksum invalide",_=>"inconnu",
+        }
+    }
+    pub fn operation(self) -> &'static str {
+        match self.etape {
+            0=>"complet", 1=>"handles PCI", 2=>"budget inventaire", 3=>"identite PCI",
+            4=>"carte memoire EFI", 5=>"handles ponts racines", 6=>"protocole racine",
+            7=>"Configuration racine", 8=>"descripteur racine", 9=>"protocole/type PCI",
+            10=>"lecture ROM", 11=>"ROM active sans taille", 12=>"fenetre pont PCI",
+            13=>"BAR basse/type", 14=>"BAR haute", 15=>"GetBarAttributes",
+            16=>"descripteur BAR", 17=>"adresse BAR contradictoire", 18=>"carte PI GCD",
+            19=>"budget annexe", _=>"code inconnu",
+        }
+    }
+}
+const ENTETE: usize = 136;
+pub const BUDGET: usize = 1 << 20;
+fn mot(p: &[u8], i: usize) -> u32 {
+    u32::from_le_bytes(p[i..i+4].try_into().unwrap())
+}
+fn large(p: &[u8], i: usize) -> u64 {
+    u64::from_le_bytes(p[i..i+8].try_into().unwrap())
+}
 pub struct Rapport<'a> {
+    pub diagnostic: Option<Diagnostic>,
     pub ressources: Option<apertures::Ressources<'a>>,
     pub secure: bool,
     pub modele: Option<&'a str>,
     pub fonctions: alloc::vec::Vec<Fonction>,
 }
 pub fn lire(page: &[u8]) -> Result<Rapport<'_>, &'static str> {
-    if page.len() != 4096 || &page[..8] != b"NOVA8PCI" {
+    let v2 = page.starts_with(b"NVPCIR02");
+    let debut = if v2 { ENTETE } else { 80 };
+    if v2 {
+        if !(ENTETE..=BUDGET).contains(&page.len()) || mot(page,80) as usize != page.len() {
+            return Err("taille remise PCI R2");
+        }
+    } else if page.len() != 4096 || &page[..8] != b"NOVA8PCI" {
         return Err("remise absente");
     }
     if !matches!(page[8], 1 | 2) {
         return Err("etat Secure Boot indetermine");
     }
     if page[9] != 1 {
-        return Err("inventaire PCI incomplet");
+        return Err(if v2 {
+            match u16::from_le_bytes([page[88],page[89]]) {
+                1=>"PCI I/O : enumeration indisponible", 2=>"budget inventaire PCI",
+                3=>"identite ou configuration PCI illisible", _=>"inventaire PCI incomplet"
+            }
+        } else {"inventaire PCI incomplet"});
     }
     let n = usize::from(u16::from_le_bytes([page[10], page[11]]));
     let records = page
-        .get(80..80 + 16 * n)
+        .get(debut..debut + 16 * n)
         .filter(|s| !s.is_empty())
         .ok_or("taille PCI")?;
     let champ = &page[12..76];
@@ -96,17 +141,50 @@ pub fn lire(page: &[u8]) -> Result<Rapport<'_>, &'static str> {
     }
     let version = u32::from_le_bytes(page[76..80].try_into().unwrap());
     let mut ressources = None;
-    if version != 0 {
-        let revision = version & !255;
+    let mut diagnostic=None;
+    if v2 || version != 0 {
+        let revision = if v2 {0x4d440300} else {version & !255};
         if !matches!(revision, 0x4d440100 | 0x4d440200 | 0x4d440300) {
             return Err("version inventaire PCIe");
         }
-        let count = (version & 255) as usize;
-        let start = 80 + 16 * n;
+        let count = if v2 {mot(page,84) as usize} else {(version & 255) as usize};
+        if count>n {return Err("nombre observations PCIe");}
+        let start = debut + 16 * n;
         let annexe = page
             .get(start..start + 16 * count)
             .ok_or("taille annexe PCIe")?;
-        if revision == 0x4d440300 {
+        if v2 {
+            let d=Diagnostic {
+                etape:u16::from_le_bytes([page[88],page[89]]),
+                detail:u16::from_le_bytes([page[90],page[91]]),
+                segment:u16::from_le_bytes([page[92],page[93]]),
+                bus:page[94], devfn:page[95], statut:large(page,96),
+                pcie:large(page,104), mch:large(page,112), hote:page[120], cause:page[123],
+            };
+            let rest=&page[start+annexe.len()..];
+            if version!=0 || d.hote>5 || page[121]>1 || page[122]>1 || (d.etape==0 && page[123]!=0) ||
+                (d.hote<4 && d.pcie!=0) || (d.hote!=4 && d.mch!=0) {
+                return Err("entete ressources incoherente");
+            }
+            if d.etape==0 {
+                let pci=mot(page,124) as usize;
+                let mmio=mot(page,128) as usize;
+                let autre=mot(page,132) as usize;
+                if pci+mmio+autre!=rest.len()/16 || rest.len()%16!=0 ||
+                    (page[121]==0 && (mmio!=0 || autre!=0 || page[122]!=0)) ||
+                    apertures::plages(rest).any(|(b,n)| n==0 || b.checked_add(n).is_none()) {
+                    return Err("taille ou geometrie ressources PCI");
+                }
+                let (p,r)=rest.split_at(16*pci);
+                let (m,x)=r.split_at(16*mmio);
+                ressources=Some(apertures::Ressources {pci:p,plateforme:m,interdits:x,
+                    pi_complet:page[121]==1,ecam_reserve:page[122]==1,
+                    pont:(d.hote>=4).then_some((d.pcie,d.mch))});
+            } else if !rest.is_empty() || page[124..136].iter().any(|b|*b!=0) {
+                return Err("annexe partielle");
+            }
+            diagnostic=Some(d);
+        } else if revision == 0x4d440300 {
             ressources = apertures::Ressources::lire(&page[start+annexe.len()..]);
         }
         for r in annexe.chunks_exact(16) {
@@ -149,6 +227,7 @@ pub fn lire(page: &[u8]) -> Result<Rapport<'_>, &'static str> {
         }
     }
     Ok(Rapport {
+        diagnostic,
         ressources,
         secure: page[8] == 1,
         modele,

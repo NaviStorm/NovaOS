@@ -7,9 +7,18 @@ import re
 from pathlib import Path
 
 
-def comparer(ppm, journal, police):
+def comparer(ppm, journal, police, *, lignes_qmp_alignees=False):
     typ, dims, maxval, rgb = ppm.split(b"\n", 3)
     w, h = map(int, dims.split())
+    if lignes_qmp_alignees and len(rgb) != w*h*3:
+        # Le screendump QMP peut inclure le bourrage Pixman de chaque ligne.
+        utile = 3*w
+        pas = (utile+3) & ~3
+        if w <= 0 or h <= 0 or len(rgb) != pas*h or any(
+            any(rgb[i+utile:i+pas]) for i in range(0,len(rgb),pas)
+        ):
+            raise ValueError("Stride QMP ou bourrage inattendu")
+        rgb = b"".join(rgb[i:i+utile] for i in range(0,len(rgb),pas))
     if (typ, maxval, len(rgb)) != (b"P6", b"255", w * h * 3):
         raise ValueError("Format PPM")
     table = (
@@ -29,27 +38,47 @@ def comparer(ppm, journal, police):
         raise ValueError("Police de référence")
     lignes = [s[3:] for s in journal if s.startswith("A8 ")]
     papier, encre = bytes((16, 24, 39)), bytes((232, 241, 251))
-    for scale in (2, 1):
-        col = w // (8 * scale) - 2
-        if col < 1:
-            continue
-        rows = [s[i : i + col] for s in lignes for i in range(0, len(s), col)]
-        if (8 + 10 * len(rows)) * scale <= h:
-            break
+    if "Console paginee 8x8 | journal RAM" in lignes:
+        scale=1
+        cols,corps=w//8,h//8-1
+        if cols<20 or corps<2:
+            raise ValueError("Surface incompatible")
+        rows=[part for line in lignes for part in
+              ([line[j:j+cols] for j in range(0,len(line),cols)] or [""])]
+        pages=max(1,(len(rows)+corps-1)//corps)
+        verdict="OK" if lignes[-1].startswith("VERDICT PASSIF OK") else "REFUS"
+        vue=list(enumerate(rows[(pages-1)*corps:]))
+        vue.append((corps,f"{verdict} | {pages}/{pages}"))
+        oracle=bytearray(papier*(w*h))
+        for row,line in vue:
+            for col,ch in enumerate(line[:cols]):
+                for j,bits in enumerate(glyphes[ord(ch)]):
+                    for i in range(8):
+                        if bits & 1<<i:
+                            pos=3*((8*row+j)*w+8*col+i)
+                            oracle[pos:pos+3]=encre
     else:
-        raise ValueError("Rapport trop grand")
-    oracle = bytearray(papier * (w * h))
-    for n, line in enumerate(rows):
-        for c, ch in enumerate(line):
-            for j, bits in enumerate(glyphes[ord(ch)]):
-                for i in range(8):
-                    if bits & 1 << i:
-                        x = scale * (8 + c * 8 + i)
-                        y = scale * (8 + n * 10 + j)
-                        for dy in range(scale):
-                            pos = 3 * ((y + dy) * w + x)
-                            oracle[pos : pos + 3 * scale] = encre * scale
-    differences = sum(
+        for scale in (2, 1):
+            col = w // (8 * scale) - 2
+            if col < 1:
+                continue
+            rows = [s[i : i + col] for s in lignes for i in range(0, len(s), col)]
+            if (8 + 10 * len(rows)) * scale <= h:
+                break
+        else:
+            raise ValueError("Rapport trop grand")
+        oracle = bytearray(papier * (w * h))
+        for n, line in enumerate(rows):
+            for c, ch in enumerate(line):
+                for j, bits in enumerate(glyphes[ord(ch)]):
+                    for i in range(8):
+                        if bits & 1 << i:
+                            x = scale * (8 + c * 8 + i)
+                            y = scale * (8 + n * 10 + j)
+                            for dy in range(scale):
+                                pos = 3 * ((y + dy) * w + x)
+                                oracle[pos : pos + 3 * scale] = encre * scale
+    differences = 0 if rgb == oracle else sum(
         any(rgb[o + k] != oracle[o + k] for k in range(3))
         for o in range(0, len(rgb), 3)
     )

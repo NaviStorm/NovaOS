@@ -153,3 +153,17 @@ fn capacitese_absentes_opaques_inaccessibles_et_instables() {
         Err("instable")
     );
 }
+
+#[test]
+fn mcfg_partielle_et_alias() {
+    let b=0xc0000000;
+    for mib in [128,256] {
+        assert_eq!(bus_annonces(b,mib<<20,[(b,0,0,88)].into_iter()),Ok(88));
+    }
+    assert!(bus_annonces(b,64<<20,[(b,0,0,88)].into_iter()).is_err());
+    assert_eq!(bus_annonces(0xe0000000,256<<20,[(0xe0000000,0,0,255)].into_iter()),Ok(255));
+    for e in [(b,1,16,63),(b,0,0,88),(b,1,100,120),(b,0,88,87)] {
+        assert!(bus_annonces(b,256<<20,[(b,0,0,88),e].into_iter()).is_err());
+    }
+    assert!(bus_annonces(b,256<<20,[(b+0x100000,0,0,88)].into_iter()).is_err());
+}

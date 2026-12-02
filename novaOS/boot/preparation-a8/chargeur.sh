@@ -12,6 +12,7 @@ cp "$d/inventaire.h" common/protos/nova_a8.h
 cp "$d/observations_pcie.h" common/protos/nova_observations_pcie.h
 cp "$d/ressources_mmio.h" common/protos/nova_ressources_mmio.h
 patch -p1 < "$d/limine.patch"
+patch -p1 < "$d/console-gop.patch"
 export PATH="/opt/homebrew/opt/llvm/bin:$PATH"
 rustc=$(rustup which --toolchain stable rustc)
 host=$("$rustc" -vV | sed -n 's/^host: //p')

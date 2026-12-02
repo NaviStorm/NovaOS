@@ -1,0 +1,14 @@
+[package]
+name = "qualification-console"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[workspace]
+
+[lib]
+path = "tests.rs"
+
+[dependencies]
+font8x8 = { version = "=0.3.1", default-features = false }
+limine = "=0.5.0"

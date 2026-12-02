@@ -1,0 +1,26 @@
+{
+  "dynabook-tecra-a50-j": {
+    "octets": 60,
+    "plages": [
+      {
+        "base": "0xc0000000",
+        "dernier_bus": 88,
+        "premier_bus": 0,
+        "segment": 0
+      }
+    ],
+    "sha256": "346dbebb2ba8962f4fee6b2f3e2c456e094cb837f1df07e274268669eb56237d"
+  },
+  "msi-ge62-6qc": {
+    "octets": 60,
+    "plages": [
+      {
+        "base": "0xe0000000",
+        "dernier_bus": 255,
+        "premier_bus": 0,
+        "segment": 0
+      }
+    ],
+    "sha256": "33f2f6bddab5500c4e868be7101d48c55b5865644906703de2725f75b188964c"
+  }
+}

@@ -4,11 +4,27 @@
 struct nova_extent { uint64_t base, longueur; };
 struct nova_liste {
     uint8_t *sortie;
-    size_t capacite, pci, mmio, interdits;
+    size_t capacite, limite, pci, mmio, interdits;
+    bool plein;
+    uint8_t cause;
 };
 static uint64_t nova_u64(const void *p) { uint64_t v; memcpy(&v,p,8); return v; }
+static bool nova_place(struct nova_liste *l) {
+    size_t utilises=l->pci+l->mmio+l->interdits;
+    if (utilises<l->capacite) return true;
+    size_t n=l->capacite ? 2*l->capacite : 16;
+    if (n>l->limite) n=l->limite;
+    void *p=NULL;
+    if (n<=utilises || gBS->AllocatePool(EfiLoaderData,16*n,&p)) {
+        l->plein=true;
+        return false;
+    }
+    if (l->sortie) { memcpy(p,l->sortie,16*utilises); gBS->FreePool(l->sortie); }
+    l->sortie=p; l->capacite=n;
+    return true;
+}
 static bool nova_extent_add(struct nova_liste *l, uint64_t base, uint64_t len, bool pci) {
-    if (!len || base > UINT64_MAX-len || l->pci+l->mmio+l->interdits >= l->capacite) return false;
+    if (!len || base > UINT64_MAX-len || !nova_place(l)) return false;
     struct nova_extent r={base,len};
     memcpy(l->sortie+16*(l->pci+l->mmio), &r, 16);
     if (pci) l->pci++; else l->mmio++;
@@ -38,7 +54,7 @@ static size_t nova_disponible(const struct nova_carte *m, const void *ptr, bool 
         uint64_t fin=d.PhysicalStart+4096*d.NumberOfPages;
         if (p<d.PhysicalStart || p>=fin) continue;
         bool type=code ? (d.Type==EfiBootServicesCode || d.Type==EfiRuntimeServicesCode) :
-            (d.Type==EfiBootServicesData || d.Type==EfiRuntimeServicesData ||
+            (d.Type==EfiLoaderData || d.Type==EfiBootServicesData || d.Type==EfiRuntimeServicesData ||
              d.Type==EfiACPIReclaimMemory || d.Type==EfiACPIMemoryNVS ||
              d.Type==EfiBootServicesCode || d.Type==EfiRuntimeServicesCode);
         if (n || !type || (d.Attribute & EFI_MEMORY_RP) ||
@@ -47,26 +63,63 @@ static size_t nova_disponible(const struct nova_carte *m, const void *ptr, bool 
     }
     return n;
 }
-// QWORD Address Space Descriptor, en vue CPU. Refuser les traductions PCI
-// non identitaires jusqu'à leur qualification, même si le firmware les décrit.
+// ACPI 6.6 §6.4.3.5. Le format de GetBarAttributes est spécifiquement QWORD.
+static uint64_t nova_entier(const uint8_t *p, unsigned largeur) {
+    uint64_t v=0;
+    for (unsigned i=0;i<largeur;i++) v|=(uint64_t)p[i]<<(8*i);
+    return v;
+}
 static bool nova_fenetres(const uint8_t *p, size_t n, struct nova_liste *l, bool racine) {
     bool bus=false, mem=false;
-    while (n>=2 && p[0]!=0x79) {
-        if (n<46 || p[0]!=0x8a || p[1]!=43 || p[2] || p[3]>2) return false;
-        uint64_t bas=nova_u64(p+14), haut=nova_u64(p+22), longueur=nova_u64(p+38);
-        if (!longueur || longueur>UINT64_MAX-bas || nova_u64(p+30)) return false;
-        // Configuration donne une dernière adresse; GetBarAttributes fournit
-        // le masque d'alignement dans ce même champ (UEFI PCI I/O).
-        if (racine && (haut<bas || haut-bas!=longueur-1)) return false;
+    const uint8_t *debut=p;
+    for (;;) {
+        l->cause=1;
+        if (!p || n<2) return false;
+        if (p[0]==0x79) {
+            if (p[1]) {
+                uint8_t somme=0;
+                for (const uint8_t *q=debut;q<p+2;q++) somme+=*q;
+                if (somme) {l->cause=9; return false;}
+            }
+            l->cause=8;
+            if (!(racine ? bus : mem)) return false;
+            l->cause=0;
+            return true;
+        }
+        unsigned w=p[0]==0x8a ? 8 : p[0]==0x87 ? 4 : p[0]==0x88 ? 2 : 0;
+        l->cause=2;
+        if (!w || (!racine && w!=8)) return false;
+        size_t longueur=6+5*w;
+        l->cause=3;
+        if (n<longueur || nova_entier(p+1,2)!=longueur-3 || p[3]>2) return false;
+        uint64_t bas=nova_entier(p+6+w,w),haut=nova_entier(p+6+2*w,w);
+        uint64_t tr=nova_entier(p+6+3*w,w),len=nova_entier(p+6+4*w,w);
+        l->cause=4;
+        if (tr || (p[4]&2) || (p[3]==0 && (p[5]&0x20))) return false;
+        l->cause=5;
+        if (!len || len>UINT64_MAX-bas) return false;
+        if (racine && (haut<bas || haut-bas!=len-1)) return false;
+        l->cause=6;
         if (!racine && (p[3]!=0 || (haut & (haut+1)) || (bas & haut))) return false;
         if (p[3]==0) {
-            if (!nova_extent_add(l,bas,longueur,true)) return false;
+            if (!nova_extent_add(l,bas,len,true)) return false;
             mem=true;
         }
         if (p[3]==2) { if (haut>255) return false; bus=true; }
-        p+=46; n-=46;
+        p+=longueur; n-=longueur;
     }
-    return n>=2 && p[0]==0x79 && (racine ? bus : mem);
+}
+
+static bool nova_decrire(const void *p, struct nova_liste *l, bool racine) {
+    struct nova_carte actuelle={0};
+    l->cause=7;
+    bool ok=false;
+    if (nova_carte_efi(&actuelle)) {
+        size_t n=nova_disponible(&actuelle,p,false);
+        if (n) ok=nova_fenetres(p,n<NOVA_BUDGET_REMIS ? n : NOVA_BUDGET_REMIS,l,racine);
+    }
+    if (actuelle.p) gBS->FreePool(actuelle.p);
+    return ok;
 }
 
 struct nova_gcd { uint64_t base,taille,capacites,attributs; uint32_t type,pad; EFI_HANDLE image,appareil; };
@@ -136,7 +189,7 @@ static enum nova_pi nova_ressources_pi(struct nova_carte *m,struct nova_liste *l
         struct nova_gcd *e=&g[i];
         if (e->type!=0 && !nova_mmio_pi_libre(e)) {
             size_t k=l->pci+l->mmio+l->interdits;
-            if (k>=l->capacite) {ok=false; break;}
+            if (!nova_place(l)) {ok=false; break;}
             struct nova_extent r={e->base,e->taille};
             memcpy(l->sortie+16*k,&r,16);
             l->interdits++;
@@ -166,84 +219,131 @@ static bool nova_fenetres_pont(EFI_PCI_IO_PROTOCOL *io, struct nova_liste *l) {
     return true;
 }
 
-// Registres du pont hôte, dans sa configuration conventionnelle. Le noyau
-// confronte PCIEXBAR à MCFG et relit ces valeurs sur le bus avant usage.
-static bool nova_ponts_decode(EFI_PCI_IO_PROTOCOL *io, uint64_t *config, uint64_t *mch, bool lire_mch) {
-    UINT32 vals[4]={0}, copie[4]={0};
-    unsigned offsets[]={0x60,0x64,0x48,0x4c};
-    for (unsigned passe=0;passe<2;passe++)
-        for (unsigned i=0;i<(lire_mch ? 4u : 2u);i++)
-            if (!nova_cfg32(io,offsets[i],passe ? &copie[i] : &vals[i])) return false;
-    if (memcmp(vals,copie,sizeof(vals))) return false;
-    *config=((uint64_t)vals[1]<<32)|vals[0];
-    *mch=((uint64_t)vals[3]<<32)|vals[2];
+// Le profil décrit le pont hôte, indépendamment du constructeur du PC.
+struct nova_profil { uint32_t ident; uint8_t config, mch; };
+static const struct nova_profil nova_profils[]={
+    {0x29c08086,0x60,0}, {0x19108086,0x60,0x48}, {0x9a148086,0x60,0x48}
+};
+static bool nova_paire(EFI_PCI_IO_PROTOCOL *io, unsigned off, uint64_t *val) {
+    uint32_t lo,hi;
+    if (!nova_cfg32(io,off,&lo) || !nova_cfg32(io,off+4,&hi)) return false;
+    *val=(uint64_t)hi<<32 | lo;
+    return true;
+}
+static void nova_hote(struct nova_a8_rapport *r, EFI_HANDLE *enfants, EFI_GUID *pci) {
+    for (UINTN i=0;i<r->nombre;i++) {
+        const struct nova_a8_pci *f=&r->pci[i];
+        if (f->segment || f->bus || f->devfn || (f->classe>>8)!=0x060000) continue;
+        r->hote=1;
+        for (size_t j=0;j<sizeof(nova_profils)/sizeof(nova_profils[0]);j++) {
+            const struct nova_profil *p=&nova_profils[j];
+            if (p->ident!=f->ident) continue;
+            EFI_PCI_IO_PROTOCOL *io=NULL;
+            uint64_t a,b;
+            r->hote=2;
+            if (gBS->HandleProtocol(enfants[i],pci,(void **)&io) || !io ||
+                !nova_paire(io,p->config,&a) || !nova_paire(io,p->config,&b)) return;
+            if (a!=b) {r->hote=3; return;}
+            r->pcie=a;
+            r->hote=4;
+            if (!p->mch) return;
+            if (!nova_paire(io,p->mch,&a) || !nova_paire(io,p->mch,&b) || a!=b) {
+                r->hote=5;
+                return;
+            }
+            r->mch=a;
+            return;
+        }
+    }
+}
+
+// j parcourt les DWORD de configuration. L'index de GetBarAttributes
+// avance une fois par BAR, même lorsque son adresse occupe deux DWORD.
+static bool nova_barres(struct nova_a8_rapport *r, EFI_PCI_IO_PROTOCOL *io,
+                        unsigned entete, struct nova_liste *l) {
+    unsigned barres=entete ? 2 : 6;
+    for (unsigned j=0,index=0;j<barres;j++,index++) {
+        UINT32 lo,hi=0;
+        r->etape=13; r->detail=(index<<8) | (16+4*j);
+        r->statut=io->Pci.Read(io,EfiPciIoWidthUint32,16+4*j,1,&lo);
+        if (r->statut || lo==UINT32_MAX) return false;
+        if (lo&1) continue;
+        unsigned type=(lo>>1)&3;
+        if (type==3) return false;
+        if (type==2) {
+            r->etape=14;
+            if (++j>=barres) return false;
+            r->statut=io->Pci.Read(io,EfiPciIoWidthUint32,16+4*j,1,&hi);
+            if (r->statut) return false;
+        }
+        uint64_t base=((uint64_t)hi<<32)|(lo&~15u);
+        if (!base) continue;
+        void *p=NULL;
+        r->etape=15;
+        if (!io->GetBarAttributes) return false;
+        r->statut=io->GetBarAttributes(io,index,NULL,&p);
+        if (r->statut || !p) return false;
+        size_t avant=l->pci;
+        r->etape=16;
+        bool ok=nova_decrire(p,l,false);
+        gBS->FreePool(p);
+        if (!ok) return false;
+        r->etape=17;
+        if (avant+1!=l->pci || nova_u64(l->sortie+16*avant)!=base) return false;
+        uint64_t len=nova_u64(l->sortie+16*avant+8);
+        uint64_t limite=type==1 ? (1ull<<20) : (1ull<<32);
+        if ((len&(len-1)) || (base&(len-1)) ||
+            (type!=2 && (base>=limite || len>limite-base))) return false;
+    }
     return true;
 }
 
-static void nova_ressources(struct nova_a8_rapport *r, UINTN notes, EFI_HANDLE *enfants) {
-    size_t premier=r->nombre+notes;
-    if (premier>=251) return;
-    uint8_t *dir=(uint8_t *)&r->pci[premier];
-    struct nova_liste l={.sortie=dir+16,.capacite=250-premier};
+static void nova_ressources(struct nova_a8_rapport *r, EFI_HANDLE *enfants, struct nova_liste *l) {
     struct nova_carte carte={0};
     EFI_GUID guid=EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL_GUID, pci=EFI_PCI_IO_PROTOCOL_GUID;
     EFI_HANDLE *racines=NULL; UINTN n=0;
-    if (!nova_carte_efi(&carte) || gBS->LocateHandleBuffer(ByProtocol,&guid,NULL,&n,&racines) ||
-        !racines || !n) goto fin;
+    nova_hote(r,enfants,&pci);
+    r->etape=4;
+    if (!nova_carte_efi(&carte)) goto fin;
+    r->etape=5;
+    r->statut=gBS->LocateHandleBuffer(ByProtocol,&guid,NULL,&n,&racines);
+    if (r->statut || !racines || !n) goto fin;
     for (UINTN i=0;i<n;i++) {
         EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL *root=NULL; void *p=NULL;
-        if (gBS->HandleProtocol(racines[i],&guid,(void **)&root) || !root ||
-            !root->Configuration || root->Configuration(root,&p) ||
-            !nova_fenetres(p,nova_disponible(&carte,p,false),&l,true)) goto fin;
+        r->etape=6; r->detail=i;
+        r->statut=gBS->HandleProtocol(racines[i],&guid,(void **)&root);
+        if (r->statut || !root || !root->Configuration) goto fin;
+        r->segment=root->SegmentNumber;
+        r->etape=7;
+        r->statut=root->Configuration(root,&p);
+        if (r->statut || !p) goto fin;
+        r->etape=8;
+        if (!nova_decrire(p,l,true)) goto fin;
     }
-    // Inventaire également les BAR mémoire assignées. GetBarAttributes fournit
-    // la géométrie connue du firmware sans cycle de sizing effectué par NovaOS.
-    uint64_t pcie=0, mch=0;
     for (UINTN i=0;i<r->nombre;i++) {
         EFI_PCI_IO_PROTOCOL *io=NULL;
-        unsigned entete=r->pci[i].header;
-        if (entete>1 || gBS->HandleProtocol(enfants[i],&pci,(void **)&io) || !io) goto fin;
         const struct nova_a8_pci *f=&r->pci[i];
+        r->segment=f->segment; r->bus=f->bus; r->devfn=f->devfn;
+        r->etape=9; r->detail=f->header;
+        r->statut=gBS->HandleProtocol(enfants[i],&pci,(void **)&io);
+        if (r->statut || !io || f->header>1) goto fin;
         uint32_t rom;
-        // Une ROM active n'a pas de taille démontrée par GetBarAttributes.
-        if (!nova_cfg32(io,entete ? 0x38 : 0x30,&rom) || (rom&1) ||
-            (entete && !nova_fenetres_pont(io,&l))) goto fin;
-        if (!f->segment && !f->bus && !f->devfn && (f->classe>>8)==0x060000 &&
-            (f->ident==0x29c08086 || f->ident==0x19108086 || f->ident==0x9a148086))
-            nova_ponts_decode(io,&pcie,&mch,f->ident!=0x29c08086);
-        unsigned barres=entete==0 ? 6 : 2;
-        for (unsigned j=0;j<barres;j++) {
-            UINT32 lo,hi=0;
-            if (io->Pci.Read(io,EfiPciIoWidthUint32,16+4*j,1,&lo) || lo==UINT32_MAX) goto fin;
-            if (lo&1) continue;
-            unsigned type=(lo>>1)&3, index=j;
-            if (type==3) goto fin;
-            if (type==2 && (++j>=barres || io->Pci.Read(io,EfiPciIoWidthUint32,16+4*j,1,&hi))) goto fin;
-            uint64_t base=((uint64_t)hi<<32)|(lo&~15u);
-            if (!base) continue;
-            void *p=NULL;
-            if (!io->GetBarAttributes || io->GetBarAttributes(io,index,NULL,&p) || !p) goto fin;
-            size_t avant=l.pci;
-            bool ok=nova_fenetres(p,nova_disponible(&carte,p,false),&l,false) &&
-                avant+1==l.pci && nova_u64(l.sortie+16*avant)==base;
-            gBS->FreePool(p);
-            if (!ok) goto fin;
-        }
+        r->etape=10; r->detail=f->header ? 0x38 : 0x30;
+        if (!nova_cfg32(io,r->detail,&rom)) goto fin;
+        if (rom&1) {r->etape=11; goto fin;}
+        r->etape=12; r->detail=0x20;
+        if (f->header && !nova_fenetres_pont(io,l)) goto fin;
+        if (!nova_barres(r,io,f->header,l)) goto fin;
     }
-    dir[8]=l.pci;
-    enum nova_pi pi=nova_ressources_pi(&carte,&l,pcie,&dir[13]);
+    r->etape=18;
+    enum nova_pi pi=nova_ressources_pi(&carte,l,r->pcie,&r->ecam_reserve);
     if (pi==NOVA_PI_INVALIDE) goto fin;
-    dir[9]=l.mmio;
-    dir[10]=pi==NOVA_PI_COMPLET;
-    dir[12]=l.interdits;
-    size_t k=(size_t)dir[8]+dir[9]+dir[12];
-    if (pcie && k<l.capacite) {
-        struct nova_extent decode={pcie,mch};
-        memcpy(l.sortie+16*k,&decode,16);
-        dir[11]=1;
-    }
-    memcpy(dir,"NVMMIO01",8);
+    r->pi=pi==NOVA_PI_COMPLET;
+    r->etape=0; r->detail=0; r->segment=0; r->bus=0; r->devfn=0; r->statut=0;
+    r->n_pci=l->pci; r->n_mmio=l->mmio; r->n_exclus=l->interdits;
 fin:
+    r->cause=l->cause;
+    if (l->plein) r->etape=19;
     if (racines) gBS->FreePool(racines);
     if (carte.p) gBS->FreePool(carte.p);
 }

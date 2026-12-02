@@ -121,7 +121,7 @@ def attendre(marque, delai=65):
     raise ValueError(f"Jalon {marque!r} absent : {serie[-500:]!r}")
 
 
-def inspecter(out, image, media, banque, fd, cas, controles, observation=None, prevol=None):
+def inspecter(out, image, media, banque, fd, cas, controles, observation=None, prevol=None, video=False, mode_video=None, controleur_video="VGA"):
     n, sockets, cores, smt, x2, resolution, couper = CAS[cas]
     topo = f"{n},sockets={sockets},cores={cores},threads={smt}"
     noms = ("NOVA6B_PROGRES", "NOVA6B1_CAL", "NOVA6B1_IRQ", "nova_a8_terminal")
@@ -142,7 +142,8 @@ def inspecter(out, image, media, banque, fd, cas, controles, observation=None, p
             iommu=True,
             profil_a8=True,
             cpu_model="max,vendor=GenuineIntel," + ("+" if x2 else "-") + "x2apic",
-            dimensions=resolution,
+            dimensions=mode_video or resolution,
+            controleur_video=controleur_video,
             banque_a8=fd,
         ) as q,
         debugger() as d,
@@ -150,6 +151,12 @@ def inspecter(out, image, media, banque, fd, cas, controles, observation=None, p
         if prevol:
             prevol(q)
         d.sock.settimeout(100)
+        gop=None
+        if video:
+            from modes_console import mesurer as mesurer_gop
+            live.atteindre(d,syms["nova_start"])
+            symbol=live.symboles(elf,("novaos::boot::FRAMEBUFFER",))["novaos::boot::FRAMEBUFFER"]
+            gop=mesurer_gop(d,symbol,live.gmem)
         live.atteindre(d, syms["novaos::main_thread"])
         sata = q.stats()
         start = live.state(q)
@@ -298,6 +305,20 @@ def inspecter(out, image, media, banque, fd, cas, controles, observation=None, p
             pcaps=[24, 24],
             ppm=h(Path("ecran.ppm").read_bytes()),
         )
+        if gop is not None:
+            selection=[gop["largeur"],gop["hauteur"]]
+            natif=gop["natif"]
+            cible=list(mode_video or ())
+            if natif in gop["modes"]:
+                require(selection==natif,"Mode natif disponible")
+            elif cible in gop["modes"]:
+                require(selection==cible,"Mode GOP demandé disponible")
+            else:
+                require(selection[0]*selection[1]==max(w*h for w,h in gop["modes"]),
+                        "Mode maximal compatible du banc")
+            require(Path("ecran.ppm").read_bytes().split(b"\n",2)[1] ==
+                    f"{selection[0]} {selection[1]}".encode(),"GOP et capture divergents")
+            preuve["gop"]=dict(gop,controleur=controleur_video)
         if observation is not None:
             preuve["confinement"] = observation(q, start, lignes)
         return preuve
@@ -328,7 +349,7 @@ def points_efi(root):
     return tuple(sorted(points))
 
 
-def mesurer(root, cas, essai, *, image_inactive=CANDIDAT, observation=None, temoin_mmio=False, prevol=None):
+def mesurer(root, cas, essai, *, image_inactive=CANDIDAT, observation=None, temoin_mmio=False, prevol=None, video=False, mode_video=None, controleur_video="VGA"):
     require(re.fullmatch(r"[a-z0-9-]+", essai) is not None, "Nom essai")
     mode = "actif" if cas in ("actif", "efi-actif") else "inactif"
     banque = verifier_chemins(root, mode)
@@ -352,9 +373,15 @@ def mesurer(root, cas, essai, *, image_inactive=CANDIDAT, observation=None, temo
         else root / (media.name+".img")
     )
     attendu = IMAGE if historique else (image_inactive if mode == "inactif" else CANDIDAT)
+    stage=media/"stage"
+    if mode_video is not None:
+        require(video and mode=="inactif" and not temoin_mmio and cas=="mono", "Profil des modes GOP")
+        largeur,hauteur=mode_video
+        stage=root/"modes"/f"{largeur}x{hauteur}"
+        img=stage.with_suffix(".img")
     require(
-        img.stat().st_size == 4005560320
-        and verifier(img, media / "stage") == attendu
+        img.stat().st_size == (68<<20 if mode_video else 4005560320)
+        and verifier(img, stage) == attendu
         and live.digest(FW) == FW_SHA,
         "Image ou firmware hors campagne",
     )
@@ -447,7 +474,7 @@ def mesurer(root, cas, essai, *, image_inactive=CANDIDAT, observation=None, temo
                         "Écriture NVRAM après entrée",
                     )
                 else:
-                    preuve = inspecter(run, img, media, banque, fd, cas, controle, observation, prevol)
+                    preuve = inspecter(run, img, media, banque, fd, cas, controle, observation, prevol, video, mode_video, controleur_video)
         sauver(run / "resultat.json", dict(image=attendu, cas=cas, **preuve))
     finally:
         require(ref == originaux(), "Magasin original différent")

@@ -67,7 +67,7 @@ def accord(root, profil, **entrees):
         json.dump(dict(demande,expire_unix=int(time.time())+600),f)
 
 
-def campagne(root, operation, cas, serie):
+def campagne(root, operation, cas, serie, video=False, mode_video=None, controleur_video="VGA"):
     bank=root/"inactif/admission.fd"
     if operation=="flatview":
         return mesurer_plateforme(root)
@@ -98,7 +98,15 @@ def campagne(root, operation, cas, serie):
     temoin=operation=="temoin"
     nom="temoin" if temoin else "final"
     image=root/(nom+".img")
-    digest=regression.verifier(image,root/nom/"stage")
+    stage=root/nom/"stage"
+    if mode_video:
+        from modes_console import construire_mode
+        w,h=mode_video
+        require(video and cas=="mono" and operation=="candidat","Profil vidéo de laboratoire")
+        construire_mode(root,w,h)
+        stage=root/"modes"/f"{w}x{h}"
+        image=stage.with_suffix(".img")
+    digest=regression.verifier(image,stage)
     if operation=="copie":
         verrou={}
         with qualification(root.parent.parent/"OS-worktrees",verrou,action="Création unique du magasin 5M"):
@@ -146,7 +154,8 @@ def campagne(root, operation, cas, serie):
                     "Interprétation des pointeurs opaques")
         resultat["lectures_independantes"]=regs
         return resultat
-    regression.mesurer(root,cas,essai,image_inactive=digest,observation=verifier,temoin_mmio=temoin,prevol=prevol)
+    regression.mesurer(root,cas,essai,image_inactive=digest,observation=verifier,temoin_mmio=temoin,prevol=prevol,
+                       video=video,mode_video=mode_video,controleur_video=controleur_video)
 
 
 if __name__=="__main__":
@@ -156,8 +165,11 @@ if __name__=="__main__":
     cli.add_argument("cas",nargs="?",default="quad",choices=["mono","duo","quad","discontinu","nouveau-irq0","efi-inactif"])
     cli.add_argument("--serie",type=lambda s: s if re.fullmatch(r"[a-z0-9]+",s) else
                      cli.error("Nom de série alphanumérique requis"))
+    cli.add_argument("--video",action="store_true",help="Lire le protocole framebuffer à nova_start")
+    cli.add_argument("--mode-video",nargs=2,type=int,metavar=("LARGEUR","HAUTEUR"))
+    cli.add_argument("--carte-video",choices=("VGA","bochs-display"),default="VGA")
     a=cli.parse_args()
     root=a.racine.resolve(strict=True)
     require(root==NOVA.parent.parent/"OS-build/vtd-mmio-physique" and root.stat().st_mode & 0o077==0,
             "Répertoire privé de campagne")
-    campagne(root,a.operation,a.cas,a.serie)
+    campagne(root,a.operation,a.cas,a.serie,a.video,tuple(a.mode_video) if a.mode_video else None,a.carte_video)

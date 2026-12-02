@@ -38,7 +38,7 @@ def enregistrer(nom, contenu):
 
 
 @contextmanager
-def machine(dossier, image, fw, magasin, ram, cpus, video=True, *, cpu_model="max", tcg_threads="multi", supports=(), iommu=False, reserve=None, profil_a8=False, magasin_lecture_seule=False, banque_a8=None, dimensions=None):
+def machine(dossier, image, fw, magasin, ram, cpus, video=True, *, cpu_model="max", tcg_threads="multi", supports=(), iommu=False, reserve=None, profil_a8=False, magasin_lecture_seule=False, banque_a8=None, dimensions=None, controleur_video="VGA"):
     dossier.mkdir()
     avant = Path.cwd()
     os.chdir(dossier)
@@ -59,7 +59,9 @@ def machine(dossier, image, fw, magasin, ram, cpus, video=True, *, cpu_model="ma
             variables = "if=pflash,unit=1,format=raw,file=variables.fd"
         with open("interne.raw", "xb") as d:
             d.truncate(4 << 20)
-        vga = "VGA" if dimensions is None else "VGA,xres=%d,yres=%d" % dimensions
+        if controleur_video != "VGA" and not (controleur_video=="bochs-display" and profil_a8 and banque_a8):
+            raise ValueError("Contrôleur vidéo hors banc passif")
+        vga = controleur_video if dimensions is None else controleur_video+",xres=%d,yres=%d" % dimensions
         args = ["qemu-system-x86_64", "-machine", "q35,smm=on", "-accel", f"tcg,thread={tcg_threads}",
                 "-cpu", cpu_model, "-m", str(ram), "-smp", str(cpus), "-nodefaults",
                 *(["-device", vga] if video else []), "-display", "none", "-serial", "file:serie.log",

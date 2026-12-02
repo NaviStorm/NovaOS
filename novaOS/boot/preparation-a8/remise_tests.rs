@@ -130,3 +130,32 @@ fn annexe_v2_partielle_ne_transmet_aucun_attribut_etendu() {
         }
     }
 }
+
+#[test]
+fn lecture_du_pont_survit_au_refus_sans_accorder_le_mmio() {
+    let mut r=vec![0u8;152];
+    r[..8].copy_from_slice(b"NVPCIR02");
+    r[8..12].copy_from_slice(&[2,1,1,0]);
+    r[80..84].copy_from_slice(&152u32.to_le_bytes());
+    r[88]=15; r[90]=2; r[95]=0x14;
+    r[96..104].copy_from_slice(&0x8000000000000003u64.to_le_bytes());
+    r[104..112].copy_from_slice(&0xc0000001u64.to_le_bytes());
+    r[120]=4;
+    let r2=rapport::lire(&r).unwrap();
+    let d=r2.diagnostic.unwrap();
+    assert_eq!((d.operation(),d.detail,d.pcie),("GetBarAttributes",2,0xc0000001));
+    assert!(r2.ressources.is_none());
+    r[124]=1;
+    assert!(rapport::lire(&r).is_err());
+    r[124]=0; r[88]=0; r[90]=0; r[95]=0;r[96..104].fill(0);
+    r[124..128].copy_from_slice(&300u32.to_le_bytes());
+    r.resize(152+300*16,0);
+    let taille=r.len() as u32;
+    r[80..84].copy_from_slice(&taille.to_le_bytes());
+    for (i,p) in r[152..].chunks_exact_mut(16).enumerate() {
+        p[..8].copy_from_slice(&(4096*i as u64).to_le_bytes());
+        p[8..].copy_from_slice(&4096u64.to_le_bytes());
+    }
+    assert_eq!(rapport::lire(&r).unwrap().ressources.unwrap().pci.len(),4800);
+    r.pop();assert!(rapport::lire(&r).is_err());
+}

@@ -1,0 +1,16 @@
+msi-ge62-6qc synthetique 0 avant REFUS Ambigu Structure { offset: 96, genre: 0, portee: Some(4) } ADMISSION refus Ambigu
+msi-ge62-6qc synthetique 0 apres DRHD 2 16 PCI ADMISSION refus Ambigu groupe=Alias
+msi-ge62-6qc synthetique 1 avant REFUS Ambigu Structure { offset: 96, genre: 0, portee: Some(4) } ADMISSION refus Ambigu
+msi-ge62-6qc synthetique 1 apres DRHD 2 16 PCI ADMISSION refus Ambigu groupe=Alias
+msi-ge62-6qc original-prive 0 avant REFUS Ambigu Structure { offset: 96, genre: 0, portee: Some(4) } ADMISSION refus Ambigu
+msi-ge62-6qc original-prive 0 apres DRHD 2 16 PCI ADMISSION refus Ambigu groupe=Alias
+msi-ge62-6qc original-prive 1 avant REFUS Ambigu Structure { offset: 96, genre: 0, portee: Some(4) } ADMISSION refus Ambigu
+msi-ge62-6qc original-prive 1 apres DRHD 2 16 PCI ADMISSION refus Ambigu groupe=Alias
+dynabook-tecra-a50-j synthetique 0 avant REFUS Table Entete ADMISSION refus Table
+dynabook-tecra-a50-j synthetique 0 apres DRHD 4 21 PCI ADMISSION refus Alias groupe=Alias
+dynabook-tecra-a50-j synthetique 1 avant REFUS Table Entete ADMISSION refus Table
+dynabook-tecra-a50-j synthetique 1 apres DRHD 4 21 PCI ADMISSION refus Alias groupe=Alias
+dynabook-tecra-a50-j original-prive 0 avant REFUS Table Entete ADMISSION refus Table
+dynabook-tecra-a50-j original-prive 0 apres DRHD 4 21 PCI ADMISSION refus Alias groupe=Alias
+dynabook-tecra-a50-j original-prive 1 avant REFUS Table Entete ADMISSION refus Table
+dynabook-tecra-a50-j original-prive 1 apres DRHD 4 21 PCI ADMISSION refus Alias groupe=Alias

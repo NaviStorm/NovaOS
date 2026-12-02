@@ -25,6 +25,8 @@ REFERENCE_REMISE = "de07cca0fa64e9c280825916820cfe6d03d2f8f89a50e5b0c65c6e98395f
 LIVRAISON_REMISE = NOVA / "docs/validation/vtd-remise-materielle/novaos-passif-68mio.img.gz"
 REFERENCE_MMIO = "69fd1de6aed6b2877bdbf402b911a017b55d66f7329e5f3fde33708301f7575d"
 LIVRAISON_MMIO = NOVA / "docs/validation/vtd-mmio-physique/novaos-passif-6bdb117dafd0-68mio.img.gz"
+REFERENCE_CONSOLE = "98f56aa27e41a130ddf2108c62dcb800ea539e8897ce5bcc75dd0a712d57d02e"
+LIVRAISON_CONSOLE = NOVA / "docs/validation/vtd-ressources-console/novaos-passif-5abd30d56421-68mio.img.gz"
 
 
 def adapter(archive, dest, taille, *, reference=REFERENCE):
@@ -57,8 +59,13 @@ if __name__ == "__main__":
     profil.add_argument("--vtd-multidomaines", action="store_true", help="Employer le diagnostic passif des ressources héritées")
     profil.add_argument("--vtd-remise", action="store_true", help="Employer le diagnostic passif avec attribution des refus DRHD")
     profil.add_argument("--vtd-mmio", action="store_true", help="Employer le diagnostic passif ECAM et MMIO")
+    profil.add_argument("--vtd-console", action="store_true", help="Employer le diagnostic passif avec attribution PCI et console paginée")
     a = p.parse_args()
-    if a.vtd_mmio:
+    if a.vtd_console:
+        if a.archive != LIVRAISON:
+            p.error("--archive et --vtd-console sont exclusifs")
+        print(adapter(LIVRAISON_CONSOLE, a.sortie, a.octets, reference=REFERENCE_CONSOLE))
+    elif a.vtd_mmio:
         if a.archive != LIVRAISON:
             p.error("--archive et --vtd-mmio sont exclusifs")
         print(adapter(LIVRAISON_MMIO, a.sortie, a.octets, reference=REFERENCE_MMIO))

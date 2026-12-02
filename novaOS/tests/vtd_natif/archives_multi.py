@@ -107,12 +107,12 @@ def verifier_banque(nom, o, recu, ouvertures):
     exiger(tuple(o[k]["fichier"] for k in ("avant","apres")) == ouvertures[nom], "Provenance du magasin")
 
 
-def verifier_passif(run, cas, police, *, image=IMAGE, vcpu=None):
+def verifier_passif(run, cas, police, *, image=IMAGE, vcpu=None, lignes_qmp_alignees=False):
     r = json.loads((run / "resultat.json").read_bytes())
     exiger(r["image"] == image and r["cas"] == cas and
            any("VERDICT PASSIF OK" in s for s in r["journal"]), "Candidat passif")
     ecran = (run / "ecran.ppm").read_bytes()
-    pixels = comparer(ecran, r["journal"], police)
+    pixels = comparer(ecran, r["journal"], police, lignes_qmp_alignees=lignes_qmp_alignees)
     exiger(not pixels["divergents"] and all(not trames((run / f).read_bytes())
            for f in ("intel.pcap", "inconnu.pcap")), "Écran ou réseau passif")
     if cas == "efi-inactif":

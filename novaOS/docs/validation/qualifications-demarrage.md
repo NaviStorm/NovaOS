@@ -26,3 +26,21 @@ La MOA a précisé le modèle du Dynabook après les relevés historiques : **TE
 | Noyau 6B.1 · MSI GE62 6QC · 28 novembre 2026 | Relevé physique communiqué par la MOA. Identité de la clé utilisée à confirmer. | Entrée noyau, mémoire et ordonnanceur OK. 4 CPU découverts, démarrés et ordonnancés, APIC 0, 2, 4, 6. RDV/fin 000F/000F. xAPIC, capacités 0xBF, diviseur LAPIC 16. PIT0 à 1 193 182 Hz, LAPIC à 24 000 072 Hz, TSC à 2 304 004 928 Hz sur 20 024 µs. Deux interruptions locales, A00, verdict terminal OK et redémarrage Windows confirmé. | Non-régression physique 6B.1 réussie pour le scénario observé. L’isolation DMA et les E/S internes restent sans mesure physique. A8 fermé pour les nouveaux essais. |
 | Noyau 6B · Dynabook · 28 novembre 2026 | Relevé de la MOA, SHA-256 de l’image source vérifié ; relecture intégrale du support après écriture à confirmer | Entrée, mémoire et ordonnanceur atteints. R05, dernière étape « Calibrage APIC ». 8 CPU découverts, 1 démarré, 1 dans l’ordonnanceur, RDV/fin 0000/0000. APIC 0, 2, 4, 6, 1, 3, 5, 7. Extinction manuelle, redémarrage Windows confirmé. | Cause matérielle indéterminée. A8 fermé pour un nouvel essai. |
 | Noyau 6A · Dynabook · 28 novembre 2026 | Relevé physique de la MOA, même image et même Kingston. Constructeur précédemment désigné Lenovo, modèle exact inconnu. | Entrée noyau, mémoire initialisée, ordonnanceur actif, puis blocage persistant. Extinction manuelle et retour à Windows confirmé. | Aucun verdict SMP ou terminal. Les 8 CPU proviennent de l’inventaire EFI précédent. Essai partiel. Cette consignation rétrospective ne vaut pas autorisation A8 préalable. A8 fermé pour les nouveaux essais. |
+
+### Diagnostic passif MMIO · relevés communiqués le 2 décembre 2026
+
+Image source identifiée par la MOA, SHA-256 `6bdb117dafd0018bf9360e2a94dcea44380ba32ad7dfa801c38a942b1a60fd10`. Le diagnostic physique a atteint le verdict passif OK avec zéro pilote Ethernet actif sur chaque PC.
+
+| Observation | MSI GE62 6QC | Dynabook TECRA A50-J |
+|---|---|---|
+| CPU, minuterie et mémoire utilisable | 4/4, xAPIC, étape 5, 0 erreur, 2 IRQ, capture 200 µs, 16 185 Mio | 8/8, x2APIC, étape 5, 0 erreur, 2 IRQ, capture 207 µs, 24 056 Mio |
+| DRHD déclarées, sans attribution | FED90000, FED91000 | FED90000, FED84000, FED85000, FED91000 |
+| RMRR | 2 | 1 |
+| Pilote identifié | ALX B0 | e1000e TGP |
+| ACS observé avant EBS | Absent sur 00:01.0 et les contrôleurs réseau concernés. 000f/0000 sur 00:1c.0 et 00:1c.3. Collision HPET/PCI. | 001f/0000 sur 00:07.0, 00:07.1, 00:1c.0 et 00:1d.0. Les deux premiers ponts sont désormais décodés. |
+| ATS, PRI et PASID sur les fonctions observées | Capacités/activation 0/0 | Capacités/activation 0/0 |
+| Après ExitBootServices | « PCIEXBAR indisponible », « inventaire PCI incomplet » | Mêmes refus |
+
+Ces observations PCIe proviennent des lectures du firmware. La lecture native ECAM et celle des registres VT-d restent sans mesure physique. L’identification du support, les photographies, la relecture intégrale après écriture, l’état Secure Boot et le retour sous Windows ne sont pas renseignés dans cette transmission. Les chiffres ci-dessus proviennent du relevé de la MOA.
+
+Le candidat suivant conserve la lecture du pont hôte et localise les refus de ressources. Son essai sur ces deux machines reste à autoriser. [Qualification en laboratoire et fiche opérateur](vtd-ressources-console/README.md)

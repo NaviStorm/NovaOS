@@ -22,6 +22,10 @@ Placer les nouvelles compilations hors du dépôt dans le répertoire frère `OS
 
 Vérifier l’identité et le montage du support de sauvegarde avant écriture. Sur le SSD autorisé, organiser `NovaOS/archives/` par qualification, `NovaOS/suspended/` par chantier suspendu et `NovaOS/backups/` par opération de reprise. Préserver la confidentialité des secrets et des travaux privés. Avant suppression de leur emplacement d’origine, vérifier une copie indépendante, ses empreintes, les métadonnées nécessaires et une restauration effective.
 
+### Essais physiques passifs
+
+Pour un essai passif autorisé, vérifier le SHA-256 de l’image source, identifier le support USB et photographier le diagnostic. La relecture SHA-256 intégrale du support après écriture et la vérification du retour sous Windows sont facultatives. Inscrire dans le relevé chaque contrôle effectué, omis ou non communiqué. Les essais matériels actifs et les installations natives conservent leurs propres critères et nécessitent leur autorisation.
+
 ### Autorisation permanente du magasin OVMF 5M inactif
 
 Jusqu’à révocation explicite, la MOA et la MOE autorisent, pour tous les mandats NovaOS en laboratoire QEMU, la création et l’utilisation d’une seule copie temporaire du magasin OVMF 5M **inactif** par campagne, sans nouvelle demande d’approbation. Réutiliser cette même copie pour les démarrages de la campagne et appliquer les contrôles du banc.

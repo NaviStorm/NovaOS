@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
-// Extension privée du chargeur USB Limine. Aucune adresse de périphérique transmise.
-// Le consommateur n'obtient qu'une copie de champs descriptifs.
+// Extension privée du chargeur USB Limine. Les bases physiques sont descriptives.
+// Le noyau vérifie la provenance et les exclusions avant tout accès MMIO.
 #include <efi.h>
 
 struct nova_a8_pci {
@@ -14,9 +14,17 @@ struct nova_a8_rapport {
     uint16_t nombre;
     char modele[64];
     uint32_t reserve;
-    struct nova_a8_pci pci[251];
+    uint32_t octets, observations;
+    uint16_t etape, detail, segment;
+    uint8_t bus, devfn;
+    uint64_t statut, pcie, mch;
+    uint8_t hote, pi, ecam_reserve, cause;
+    uint32_t n_pci, n_mmio, n_exclus;
+    struct nova_a8_pci pci[];
 };
-_Static_assert(sizeof(struct nova_a8_rapport) == 4096, "page de transfert");
+_Static_assert(__builtin_offsetof(struct nova_a8_rapport,pci)==136, "remise PCI R2");
+// Budget de mémoire du diagnostic pré-OS. Allocation proportionnelle à la collecte.
+#define NOVA_BUDGET_REMIS (1024u * 1024u)
 
 #include "nova_observations_pcie.h"
 #include "nova_ressources_mmio.h"
@@ -148,26 +156,38 @@ static void nova_modele(char sortie[64]) {
     gBS->FreePool(carte);
 }
 
-static void nova_inventaire(struct nova_a8_rapport *r) {
+static struct nova_a8_rapport *nova_inventaire(void) {
+    struct nova_a8_rapport initial={0}, *r=&initial;
+    struct nova_liste l={0};
+    EFI_HANDLE *handles=NULL;
+    UINTN count=0;
     memset(r, 0, sizeof(*r));
-    memcpy(r->magic, "NOVA8PCI", 8);
+    memcpy(r->magic, "NVPCIR02", 8);
     if (nova_flag(L"SecureBoot",1,false) && nova_flag(L"SetupMode",0,false) &&
         nova_flag(L"AuditMode",0,true)) r->confiance = 1;
     else if (nova_flag(L"SecureBoot",0,false) &&
              (nova_flag(L"SetupMode",0,false) || nova_flag(L"SetupMode",1,false))) r->confiance = 2;
-    else return;
+    else goto fin;
     nova_modele(r->modele);
     EFI_GUID pci = EFI_PCI_IO_PROTOCOL_GUID;
-    EFI_HANDLE *handles = NULL;
-    UINTN count = 0;
-    if (gBS->LocateHandleBuffer(ByProtocol, &pci, NULL, &count, &handles)) return;
-    if (handles && count && count <= sizeof(r->pci)/sizeof(r->pci[0])) {
+
+    r->etape=1;
+    r->statut=gBS->LocateHandleBuffer(ByProtocol, &pci, NULL, &count, &handles);
+    if (r->statut || !handles || !count) goto fin;
+    r->etape=2;
+    if (count > (NOVA_BUDGET_REMIS-sizeof(*r))/(2*sizeof(*r->pci))) goto fin;
+    size_t capacite=sizeof(*r)+2*count*sizeof(*r->pci);
+    if (gBS->AllocatePool(EfiLoaderData,capacite,(void **)&r)) {r=&initial; goto fin;}
+    memset(r,0,capacite);
+    memcpy(r,&initial,sizeof(*r));
+    {
         UINTN observations = 0;
-        bool place = true;
+
         for (UINTN i=0; i<count; i++) {
             EFI_PCI_IO_PROTOCOL *io = NULL;
             UINTN seg, bus, dev, fn;
             UINT32 id, classe, hdr, pont = 0;
+            r->etape=3; r->detail=(uint16_t)i;
             if (gBS->HandleProtocol(handles[i], &pci, (void **)&io) || !io ||
                 io->GetLocation(io,&seg,&bus,&dev,&fn) || seg>65535 || bus>255 || dev>31 || fn>7 ||
                 io->Pci.Read(io,EfiPciIoWidthUint32,0,1,&id) || (id&65535)==65535 ||
@@ -180,18 +200,29 @@ static void nova_inventaire(struct nova_a8_rapport *r) {
                 nova_eth_config(io, &r->pci[i]);
             unsigned base = classe >> 24;
             if (kind == 1 || base == 1 || base == 2 || (classe >> 16) == 0x0c03) {
-                if (count + observations < sizeof(r->pci)/sizeof(r->pci[0])) {
+                {
                     nova_notation_pcie(nova_configurer_lecture(handles[i], io, &r->pci[i]), &r->pci[i], i, &r->pci[count + observations]);
                     observations++;
-                } else place = false;
+                }
             }
             r->nombre++;
         }
         r->complet = r->nombre == count;
-        if (r->complet && place) {
-            r->reserve = 0x4d440300u | (uint32_t)observations;
-            nova_ressources(r, observations, handles);
+        if (r->complet) {
+            r->observations=observations;
+            l.limite=(NOVA_BUDGET_REMIS-sizeof(*r))/16-count-observations;
+            nova_ressources(r, handles, &l);
         }
     }
+fin:;
+    size_t entete=sizeof(*r)+16*((size_t)r->nombre+r->observations);
+    size_t longueur=r->etape==0 ? 16*(l.pci+l.mmio+l.interdits) : 0;
+    r->octets=entete+longueur;
+    struct nova_a8_rapport *final=ext_mem_alloc(r->octets);
+    memcpy(final,r,entete);
+    if (longueur) memcpy((uint8_t *)final+entete,l.sortie,longueur);
+    if (l.sortie) gBS->FreePool(l.sortie);
+    if (r!=&initial) gBS->FreePool(r);
     if (handles) gBS->FreePool(handles);
+    return final;
 }
