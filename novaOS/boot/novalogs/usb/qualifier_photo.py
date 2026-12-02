@@ -19,17 +19,24 @@ from regression import attendre, lire_serie
 TAILLE = 4_005_560_320
 
 
-def demarrer(dossier, image, digest, banque, fd, elf, qr):
-    n = 2 if qr else 4
-    sym = live.symboles(elf, ['nova_a8_terminal'])
+def demarrer(dossier, image, digest, banque, fd, elf, qr, *, n=None, topo=None, ram=384, x2=False, fragment=False, ancien=False, pairs=False):
+    n = n or (2 if qr else 4)
+    from fragmentation_r02 import observer, partage, symboles_image
+    sym = symboles_image(image) if ancien else live.symboles(elf, ['nova_a8_terminal'])
     with image.open('r+b') as media, image.open('rb') as ro, live.machine(
-            dossier, image, FW, banque, 384, n, iommu=True, profil_a8=True, banque_a8=fd,
-            cpu_model='max,vendor=GenuineIntel,-x2apic', dimensions=(1024,768),
+            dossier, image, FW, banque, ram, topo or n, iommu=True, profil_a8=True, banque_a8=fd,
+            cpu_model='max,vendor=GenuineIntel,'+('+' if x2 else '-')+'x2apic', dimensions=(1024,768),
             supports=[media], lectures_novalogs=[ro]) as q, debugger() as d:
         evenements = tuple(dict.fromkeys(EVENEMENTS + ECRITURES_XHCI + live.TRACE + ('vtd_reg_read',)))
         for e in evenements:
             q.call('trace-event-set-state', name=e, enable=True)
-        d.sock.settimeout(180)
+        d.sock.settimeout(100)
+        if pairs:
+            slots=q.call('query-hotpluggable-cpus')
+            for slot in slots:
+                props=slot['props']
+                if 'qom-path' not in slot and props['thread-id']==0:
+                    q.call('device_add',driver=slot['type'],id='ap'+str(props['core-id']),**props)
         if qr:
             def choisir():
                 attendre(b'Booting automatically',45)
@@ -45,6 +52,21 @@ def demarrer(dossier, image, digest, banque, fd, elf, qr):
                 'Origine USB du démarrage')
         trace=Path('transactions.log')
         debut=trace.stat().st_size
+        carte=observer(d,live.gmem,sym['novaos::boot::MAP'])
+        fixture=partage(d,live.gmem,sym['novaos::boot::MAP']) if fragment else None
+        if ancien and fragment:
+            q.call('cont')
+            fin_attente=time.monotonic()+40
+            while b'Occupied' not in lire_serie():
+                if time.monotonic()>fin_attente:
+                    raise ValueError('R02 Occupied absent : '+repr(lire_serie()[-320:]))
+                time.sleep(.05)
+            q.call('stop')
+            fin=statistiques(q)
+            require(avant==fin and all(v['wr_bytes']==0 for v in fin.values()),'Supports ancien R02')
+            q.call('screendump',filename='refus.png',format='png')
+            return dict(carte=carte,fixture=fixture,image=digest,avant=avant,terminal=fin,
+                        panique=lire_serie().decode(errors='replace').splitlines()[-4:])
         if qr:
             def photographier():
                 def attendre_page(marque):
@@ -66,6 +88,10 @@ def demarrer(dossier, image, digest, banque, fd, elf, qr):
         else:
             live.atteindre(d,sym['nova_a8_terminal'])
         fin=statistiques(q)
+        hw=q.call('query-hotpluggable-cpus')
+        apics=sorted(q.call('qom-get',path=c['qom-path'],property='apic-id') for c in hw if 'qom-path' in c)
+        if pairs or (n==6 and topo):
+            require(apics==([0,2,4,6] if pairs else [0,1,2,4,5,6]),'Identifiants APIC')
         require(len(q.call('query-cpus-fast'))==n,'Topologie CPU QMP')
         q.call('screendump',filename='photo.ppm')
         lignes=Path('serie.log').read_text(errors='replace').splitlines()
@@ -85,11 +111,12 @@ def demarrer(dossier, image, digest, banque, fd, elf, qr):
         require(all(Path(p).stat().st_size==24 for p in ('intel.pcap','inconnu.pcap')),'Trames Ethernet')
     empreintes={p:live.digest(dossier/p) for p in ('interne.raw','nvme.raw')}
     require(set(empreintes.values())=={h(bytes(4<<20))} and live.digest(image)==digest,'Empreintes des supports')
-    return dict(cpu=n,avant=avant,terminal=fin,empreintes=empreintes,image=digest,pixels=pixels,
+    return dict(cpu=n,ram=ram,topologie=topo or str(n),carte=carte,fixture=fixture,
+                apics=apics,lapic=[l for l in lignes if 'SMP LAPIC' in l],identifiants=[l for l in lignes if 'materiel=' in l],avant=avant,terminal=fin,empreintes=empreintes,image=digest,pixels=pixels,
                 serie=selection,debut_trace=debut,trace_sha256=h(brut))
 
 
-def campagne(root):
+def campagne(root, r02=False, cas_demandes=None):
     root=root.resolve(strict=True)
     require((NOVA.parent.parent/'OS-build/novalogs-usb-physique').resolve() in root.parents
             and not root.stat().st_mode & 0o077 and shutil.disk_usage(root).free>32<<30,'Répertoire privé')
@@ -109,12 +136,34 @@ def campagne(root):
             f.write(original)
         try:
             precedent=OFF
-            for cas in ('standard','qr'):
+            profils={'standard':{},'qr':{}}
+            if r02:
+                historique=NOVA.parent.parent/'OS-archives/vtd-collecte-decodeurs-physiques/novaos-vtd-passif-4005560320.img'
+                old=d/'ancien.img'
+                shutil.copyfile(historique,old)
+                old_hash=live.digest(old)
+                require(old_hash=='f34db95b5f12cfc2575754a67d04a03c6bdf2c0786aec31b0d91667cd78a4025','Ancienne image')
+                pairs=dict(n=4,topo='1,maxcpus=8,sockets=1,cores=4,threads=2',pairs=True,ram=384)
+                profils.update(ancien_standard=dict(ancien=True,**pairs),qr_ancien=dict(ancien=True,**pairs),mono=dict(n=1,ram=384),six=dict(n=6,topo='6,sockets=2,cores=3,threads=1',ram=512),
+                               huit=dict(n=8,topo='8,sockets=1,cores=4,threads=2',x2=True,ram=640),
+                               ancien_fragment=dict(ancien=True,fragment=True,**pairs),
+                               standard_fragment=dict(fragment=True,**pairs),
+                               qr_fragment=dict(fragment=True,**pairs))
+            if cas_demandes:
+                profils={cas:profils[cas] for cas in cas_demandes}
+            for cas,params in profils.items():
                 suivi=result['banques'][cas]={}
                 with utilisation(bank,suivi,attendu=precedent,inscriptible=True,
                                  verifier_politique=lambda p:etat_banque(p,initial,db)) as fd:
-                    result['cas'][cas]=demarrer(d/cas,image,digest,bank,fd,
-                        root/'diagnostic/cargo/x86_64-unknown-none/release/novaos',cas=='qr')
+                    try:
+                        result['cas'][cas]=demarrer(d/cas,old if params.get('ancien') else image,
+                            old_hash if params.get('ancien') else digest,bank,fd,
+                            root/'diagnostic/cargo/x86_64-unknown-none/release/novaos',cas.startswith('qr'),**params)
+                    except (ValueError,RuntimeError,TimeoutError) as err:
+                        # Les vérifications du magasin sont hors de ce bloc.
+                        result['cas'][cas]={'erreur':str(err)}
+                        raise
+
                 precedent=suivi['apres']['fichier']
         finally:
             bank.unlink()
@@ -127,4 +176,7 @@ def campagne(root):
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('racine',type=Path)
-    campagne(p.parse_args().racine)
+    p.add_argument('--r02',action='store_true')
+    p.add_argument('--cas',nargs='+',help='Sélection pour la reprise ciblée d’une campagne')
+    args=p.parse_args()
+    campagne(args.racine,args.r02,args.cas)

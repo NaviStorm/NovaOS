@@ -39,7 +39,7 @@ pub mod decodeurs;
 #[derive(Clone, Copy, Debug)]
 pub struct Diagnostic {
     pub etape: u16, pub detail: u16, pub segment: u16, pub bus: u8, pub devfn: u8,
-    pub cause: u8, pub statut: u64, pub hote: u8, pub pcie: u64, pub mch: u64,
+    pub brut: Option<[u64;3]>, pub cause: u8, pub statut: u64, pub hote: u8, pub pcie: u64, pub mch: u64,
 }
 impl Diagnostic {
     pub fn descripteur(self) -> &'static str {
@@ -156,7 +156,8 @@ pub fn lire(page: &[u8]) -> Result<Rapport<'_>, &'static str> {
             .get(start..start + 16 * count)
             .ok_or("taille annexe PCIe")?;
         if v2 {
-            let d=Diagnostic {
+            let mut d=Diagnostic {
+                brut:None,
                 etape:u16::from_le_bytes([page[88],page[89]]),
                 detail:u16::from_le_bytes([page[90],page[91]]),
                 segment:u16::from_le_bytes([page[92],page[93]]),
@@ -182,8 +183,14 @@ pub fn lire(page: &[u8]) -> Result<Rapport<'_>, &'static str> {
                 ressources=Some(apertures::Ressources {pci:p,plateforme:m,interdits:x,
                     pi_complet:page[121]==1,ecam_reserve:page[122]==1,
                     pont:(d.hote>=4).then_some((d.pcie,d.mch))});
-            } else if !rest.is_empty() || page[124..136].iter().any(|b|*b!=0) {
-                return Err("annexe partielle");
+            } else {
+                if page[124..136].iter().any(|b|*b!=0) { return Err("annexe partielle"); }
+                if !rest.is_empty() {
+                    if !matches!(d.etape,16|18) || rest.len()!=32 || &rest[..8]!=b"NVDERR01" {
+                        return Err("annexe partielle");
+                    }
+                    d.brut=Some([large(rest,8),large(rest,16),large(rest,24)]);
+                }
             }
             diagnostic=Some(d);
         } else if revision == 0x4d440300 {

@@ -217,9 +217,12 @@ static struct nova_a8_rapport *nova_inventaire(void) {
 fin:;
     size_t entete=sizeof(*r)+16*((size_t)r->nombre+r->observations);
     size_t longueur=r->etape==0 ? 16*(l.pci+l.mmio+l.interdits) : 0;
-    r->octets=entete+longueur;
+    bool brut=(r->etape==16 || r->etape==18) && l.erreur.magic==NOVA_ERREUR_BRUTE &&
+        entete<=NOVA_BUDGET_REMIS-sizeof(l.erreur);
+    r->octets=entete+longueur+(brut ? sizeof(l.erreur) : 0);
     struct nova_a8_rapport *final=ext_mem_alloc(r->octets);
     memcpy(final,r,entete);
+    if (brut) memcpy((uint8_t *)final+entete,&l.erreur,sizeof(l.erreur));
     if (longueur) memcpy((uint8_t *)final+entete,l.sortie,longueur);
     if (l.sortie) gBS->FreePool(l.sortie);
     if (r!=&initial) gBS->FreePool(r);

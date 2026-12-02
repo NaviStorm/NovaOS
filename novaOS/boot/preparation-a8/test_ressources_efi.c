@@ -119,6 +119,8 @@ static void barres_mixtes(struct nova_a8_rapport *r) {
     assert(!nova_barres(r,&io,0,&l) && r->etape==16 && l.cause==9);
     somme_fin=0;forcer_vide=true;l.pci=0;
     assert(!nova_barres(r,&io,0,&l) && r->etape==16 && l.cause==8 && !l.pci);
+    assert(l.erreur.magic==NOVA_ERREUR_BRUTE && l.erreur.a==0x80000004 &&
+           l.erreur.b==1 && l.erreur.c==0x10079);
     forcer_vide=false;liste_vide=false;
     incoherent=true;appels=0;l.pci=0;
     assert(!nova_barres(r,&io,0,&l) && r->etape==17 && r->detail==0x118);

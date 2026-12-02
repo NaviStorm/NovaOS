@@ -10,7 +10,11 @@ struct nova_proprietaire {
 };
 struct nova_entree { struct nova_ressource r; struct nova_proprietaire titulaire; };
 struct nova_extent { uint64_t base, longueur; };
+// Annexe de diagnostic en échec seulement. Aucun handle, aucune autorité.
+struct nova_erreur_brute { uint64_t magic, a, b, c; };
+#define NOVA_ERREUR_BRUTE 0x313052524544564eull /* NVDERR01 */
 struct nova_liste {
+    struct nova_erreur_brute erreur;
     uint8_t *sortie;
     size_t capacite, limite, pci, mmio, interdits;
     bool plein;
@@ -200,7 +204,13 @@ static bool nova_decrire(const void *p, struct nova_liste *l, bool racine, bool 
             l->cause=0;
             ok=true;
         } else if (n) ok=nova_fenetres(p,n,l,racine);
-        if (!ok) nova_refus_brut(p,n,racine,l->cause);
+        if (!ok) {
+            if (!racine && l->erreur.magic && n>=2) {
+                // Seulement le type et son octet de longueur/checksum.
+                l->erreur.c=(1ull<<16)|nova_entier(octets,2);
+            }
+            nova_refus_brut(p,n,racine,l->cause);
+        }
     }
     if (actuelle.p) gBS->FreePool(actuelle.p);
     return ok;
@@ -232,7 +242,8 @@ static bool nova_mmio_pi_libre(const struct nova_gcd *e) {
         !(e->attributs & incompatibles) && !(e->base & 4095) && !(e->taille & 4095);
 }
 static enum nova_pi nova_ressources_pi(struct nova_carte *m,struct nova_liste *l,
-                                      uint64_t pcie, uint8_t *ecam_reserve) {
+                                      struct nova_a8_rapport *r) {
+    uint64_t pcie=r->pcie;
     EFI_GUID guid={0x05ad34ba,0x6f02,0x4214,{0x95,0x2e,0x4d,0xa0,0x39,0x8e,0x2b,0xb9}};
     struct nova_dxe *dxe=NULL;
     if (gST->NumberOfTableEntries>SIZE_MAX/sizeof(EFI_CONFIGURATION_TABLE) ||
@@ -241,24 +252,43 @@ static enum nova_pi nova_ressources_pi(struct nova_carte *m,struct nova_liste *l
     for (UINTN i=0;i<gST->NumberOfTableEntries;i++) {
         EFI_CONFIGURATION_TABLE *t=&gST->ConfigurationTable[i];
         if (!memcmp(&guid,&t->VendorGuid,sizeof guid)) {
-            if (dxe || !t->VendorTable) return NOVA_PI_INVALIDE;
+            if (dxe || !t->VendorTable) {r->detail=1; return NOVA_PI_INVALIDE;}
             dxe=t->VendorTable;
         }
     }
     if (!dxe) return NOVA_PI_ABSENT;
-    if (!nova_entete_pi(dxe,nova_disponible(m,dxe,false)) ||
-        !nova_disponible(m,(void *)dxe->get_map,true)) return NOVA_PI_INVALIDE;
+    size_t dispo=nova_disponible(m,dxe,false);
+    r->detail=2;
+    if (!nova_entete_pi(dxe,dispo)) {
+        l->erreur=(struct nova_erreur_brute){NOVA_ERREUR_BRUTE,dispo,0,0};
+        if (dispo>=sizeof(EFI_TABLE_HEADER)) {
+            l->erreur.b=dxe->hdr.Signature;
+            l->erreur.c=((uint64_t)dxe->hdr.HeaderSize<<32)|dxe->hdr.CRC32;
+        }
+        return NOVA_PI_INVALIDE;
+    }
+    r->detail=3;
+    if (!nova_disponible(m,(void *)dxe->get_map,true)) return NOVA_PI_INVALIDE;
     struct nova_gcd *g=NULL; UINTN n=0;
-    if (dxe->get_map(&n,&g) || !g) return NOVA_PI_INVALIDE;
+    r->detail=4;
+    r->statut=dxe->get_map(&n,&g);
+    if (r->statut || !g) return NOVA_PI_INVALIDE;
     // Le service retourne un tableau alloué. Une nouvelle allocation peut
     // modifier la carte EFI; le pointeur et la longueur sont le contrat PI.
     struct nova_carte actuelle={0};
+    r->detail=5;
     bool ok=n && n<=SIZE_MAX/sizeof(*g) && nova_carte_efi(&actuelle) &&
         nova_disponible(&actuelle,g,false)>=n*sizeof(*g);
     uint64_t fin=0;
     for (UINTN i=0;ok && i<n;i++) {
         struct nova_gcd *e=&g[i];
-        if (e->type>6 || !e->taille || e->base<fin || e->taille>UINT64_MAX-e->base) { ok=false; break; }
+        r->detail=e->type>6 ? 6 : !e->taille ? 7 : e->base<fin ? 8 :
+            e->taille>UINT64_MAX-e->base ? 9 : 0;
+        if (r->detail) {
+            l->erreur=(struct nova_erreur_brute){NOVA_ERREUR_BRUTE,e->base,e->taille,((uint64_t)i<<32)|e->type};
+            ok=false;
+            break;
+        }
         fin=e->base+e->taille;
 #ifdef NOVA_OBSERVER_XHCI
         nova_usb_identifier_producteur(&actuelle,l,e);
@@ -270,7 +300,7 @@ static enum nova_pi nova_ressources_pi(struct nova_carte *m,struct nova_liste *l
         if (e->type==1 && !e->appareil && (e->capacites&31)==1 &&
             !(e->attributs & (0x800000000000201eull)) && (pcie&1) && taille<=2 &&
             (pcie&~7ull)==e->base && e->taille==(0x10000000ull>>taille))
-            *ecam_reserve=1;
+            r->ecam_reserve=1;
         if (nova_mmio_pi_libre(e))
             ok=nova_extent_add(l,e->base,e->taille,false);
     }
@@ -399,6 +429,7 @@ static bool nova_barres(struct nova_a8_rapport *r, EFI_PCI_IO_PROTOCOL *io,
         size_t avant=l->pci;
         r->etape=16;
         bool vide=false;
+        l->erreur=(struct nova_erreur_brute){NOVA_ERREUR_BRUTE,lo,hi,0};
         bool ok=nova_decrire(p,l,false,lo==0 && hi==0 ? &vide : NULL);
         gBS->FreePool(p);
         if (!ok) return false;
@@ -477,8 +508,14 @@ static void nova_ressources(struct nova_a8_rapport *r, EFI_HANDLE *enfants, stru
         if (f->header && ((f->classe>>8)==0x060401 || !nova_fenetres_pont(io,l))) goto fin;
         if (!nova_barres(r,io,f->header,l)) goto fin;
     }
-    r->etape=18;
-    enum nova_pi pi=nova_ressources_pi(&carte,l,r->pcie,&r->ecam_reserve);
+    r->etape=18; r->detail=0; r->segment=0; r->bus=0; r->devfn=0; r->statut=0;
+    l->erreur=(struct nova_erreur_brute){0};
+    // Les appels PCI/FreePool peuvent changer les descripteurs du firmware.
+    // Utiliser une carte actuelle pour valider la table et le code DXE.
+    gBS->FreePool(carte.p);
+    carte=(struct nova_carte){0};
+    if (!nova_carte_efi(&carte)) {r->detail=10; goto fin;}
+    enum nova_pi pi=nova_ressources_pi(&carte,l,r);
     if (pi==NOVA_PI_INVALIDE) goto fin;
     r->pi=pi==NOVA_PI_COMPLET;
     r->etape=0; r->detail=l->constats; r->segment=0; r->bus=0; r->devfn=0; r->statut=0;

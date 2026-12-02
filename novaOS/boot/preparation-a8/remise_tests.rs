@@ -145,6 +145,21 @@ fn lecture_du_pont_survit_au_refus_sans_accorder_le_mmio() {
     let d=r2.diagnostic.unwrap();
     assert_eq!((d.operation(),d.detail,d.pcie),("GetBarAttributes",2,0xc0000001));
     assert!(r2.ressources.is_none());
+    for phase in [16,18] {
+        let mut erreur=r.clone();
+        erreur[88]=phase;
+        erreur.extend_from_slice(b"NVDERR01");
+        for v in [4u64, 0, 0x10079] { erreur.extend_from_slice(&v.to_le_bytes()); }
+        let taille=erreur.len() as u32;
+        erreur[80..84].copy_from_slice(&taille.to_le_bytes());
+        let lu=rapport::lire(&erreur).unwrap();
+        assert_eq!(lu.diagnostic.unwrap().brut,Some([4,0,0x10079]));
+        assert!(lu.ressources.is_none());
+        erreur[88]=17;
+        assert!(rapport::lire(&erreur).is_err());
+        erreur[88]=phase; erreur[124]=1;
+        assert!(rapport::lire(&erreur).is_err());
+    }
     r[124]=1;
     assert!(rapport::lire(&r).is_err());
     r[124]=0; r[88]=0; r[90]=0; r[95]=0;r[96..104].fill(0);
