@@ -56,11 +56,13 @@ pub fn plages(p: &[u8]) -> impl Iterator<Item = (u64, u64)> + '_ {
     })
 }
 
-pub fn attribuer(
+/// Only the separately built laboratory observer can supply this window.
+#[cfg(any(test, feature = "mmio-temoin-q35"))]
+pub fn attribuer_temoin(
     page: u64,
     unites: &[u64],
     r: Ressources<'_>,
-    source_q35: Option<(u64, u64)>,
+    fenetre_q35: (u64, u64),
 ) -> Result<&'static str, &'static str> {
     let fin = page.checked_add(4096).ok_or("geometrie DRHD")?;
     if page == 0 || page % 4096 != 0 || unites.iter().filter(|p| **p == page).count() != 1 {
@@ -72,12 +74,12 @@ pub fn attribuer(
     if plages(r.interdits).any(|(b, n)| b < fin && b + n > page) {
         return Err("ressource PI occupee ou incompatible");
     }
-    let mut source = None;
+    let mut couvert = false;
     for (b, n) in plages(r.plateforme) {
         if b >= fin || b + n <= page {
             continue;
         }
-        if source.is_some()
+        if couvert
             || !r.pi_complet
             || (b | n) % 4096 != 0
             || n / 4096 > unites.len() as u64
@@ -87,19 +89,13 @@ pub fn attribuer(
         {
             return Err("ressource PI ambigue ou trop large");
         }
-        source = Some("PI GCD");
+        couvert = true;
     }
-    if let Some((b, n)) = source_q35 {
-        if b != page || !(0xc0..=4096).contains(&n) {
-            return Err("fenetre Q35 contradictoire");
-        }
-        return Ok(source.unwrap_or("FlatView Q35 labo"));
+    let (b, n) = fenetre_q35;
+    if b != page || !(0xc0..=4096).contains(&n) {
+        return Err("fenetre Q35 contradictoire");
     }
-    source.ok_or(if r.pi_complet {
-        "aucune aperture PI attribuable"
-    } else {
-        "carte PI indisponible"
-    })
+    Ok("FlatView Q35 labo")
 }
 
 /// Sous-ensemble commun des PCIEXBAR Intel (Q35, SKL-H, TGL-U). Les
@@ -134,28 +130,8 @@ pub fn bus_annonces(base:u64, octets:u64, entrees:impl Iterator<Item=(u64,u16,u8
     }
     dernier.ok_or("bus zero PCIEXBAR absent de MCFG")
 }
-pub fn mch_decode(reg: u64) -> Option<u64> {
-    let base = reg & !1;
-    // Sous-ensemble commun aligné à 64 Kio du décodeur MCHBAR. Refus des
-    // bits supérieurs ou réservés, y compris d'une aperture désactivée.
-    (reg & 1 != 0 && base != 0 && base % 65536 == 0 && base.checked_add(65536)? <= 1u64 << 39)
-        .then_some(base)
-}
 pub fn vtd_decode(reg: u64) -> Option<u64> {
     let base = reg & !1;
     (reg & 1 != 0 && base != 0 && base % 4096 == 0 && base.checked_add(4096)? <= 1u64 << 39)
         .then_some(base)
-}
-
-/// Two raw reads precede decoding. A disabled BAR carries no attribution.
-pub fn decodeurs_stables(a: [u64; 2], b: [u64; 2]) -> Result<[Option<u64>; 2], &'static str> {
-    if a != b { return Err("decodeurs VT-d instables"); }
-    let mut pages = [None; 2];
-    for (page, valeur) in pages.iter_mut().zip(a) {
-        if valeur & 1 != 0 {
-            *page = Some(vtd_decode(valeur).ok_or("geometrie VT BAR active invalide")?);
-        }
-    }
-    if pages[0].is_some() && pages[0] == pages[1] { return Err("decodeurs VT-d dupliques"); }
-    Ok(pages)
 }

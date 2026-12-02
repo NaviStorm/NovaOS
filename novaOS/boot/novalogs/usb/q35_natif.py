@@ -44,7 +44,26 @@ def observer_pont(q):
     return dict(nvme_aval=[0,pont['slot'],nvme['bus'],nvme['slot']], configuration=mots,
                 fenetres=pont['pci_bridge']['bus'])
 
-def essai(root, image, digest, bank, fd, cas, observer_mmio=False):
+def temoin_decodeurs(q):
+    """Étalon externe, au point d'entrée arrêté, avant la fenêtre de mesure invitée."""
+    from sonde import _register, cpu_flatview, hmp, windows
+    require(not q.call('query-status')['running'], 'BSP en marche')
+    vue = cpu_flatview(hmp(q, 'info mtree -f'))
+    regs = windows(vue, 'intel_iommu')
+    if not regs:
+        return None
+    unite, = regs
+    ecam, = windows(vue, 'pcie-mmcfg-mmio')
+    host = {nom: _register(q, ecam, off, taille) for nom, off, taille in
+            [('ident',0,4), ('classe_revision',8,4), ('mchbar',0x48,8), ('pciexbar',0x60,8)]}
+    lectures = {nom: _register(q, unite, off, taille) for nom, off, taille in
+                [('VER',0,4), ('CAP',8,8), ('ECAP',16,8), ('GSTS',0x1c,4), ('RTADDR',0x20,8), ('FSTS',0x34,4)]}
+    for nom, off, bit in [('IQA',0x90,1), ('IRTA',0xb8,3)]:
+        if lectures['ECAP'] & (1 << bit):
+            lectures[nom] = _register(q, unite, off, 8)
+    return dict(pont=host, aperture=unite, ecam=ecam, registres=lectures)
+
+def essai(root, image, digest, bank, fd, cas, observer_mmio=False, decodeurs=False):
     run = root / cas
     elf = root.parent/'diagnostic/cargo/x86_64-unknown-none/release/novaos'
     sym = live.symboles(elf, ['nova_a8_terminal'])
@@ -82,6 +101,8 @@ def essai(root, image, digest, bank, fd, cas, observer_mmio=False):
         if observer_mmio:
             for nom in LECTURES:
                 q.call('trace-event-set-state', name=nom, enable=True)
+        debut_temoin = trace.stat().st_size
+        temoin = temoin_decodeurs(q) if decodeurs else None
         debut_trace = trace.stat().st_size
         require(b'usb_msd_cmd_submit' in trace.read_bytes(), 'Temoin BOT pre-EBS absent')
         arbre = lambda: q.call('human-monitor-command', **{'command-line':'info usb'})
@@ -146,11 +167,11 @@ def essai(root, image, digest, bank, fd, cas, observer_mmio=False):
     for nom in ('interne.raw','nvme.raw'):
         supports[nom] = live.digest(run/nom)
         require(supports[nom] == vide, 'Modification stockage interne')
-    return dict(serie=selection, pages_cpu=pages, usb_avant=usb_avant, usb_apres=usb_apres,
+    return dict(temoin_vtd=temoin, debut_temoin=debut_temoin, serie=selection, pages_cpu=pages, usb_avant=usb_avant, usb_apres=usb_apres,
                 usb_intermediaire=intervalle, lun_remplacement=lun, pont_qmp=pont, lectures_mmio=lectures_mmio, qmp_bdf=bdf, entree=avant, terminal=fin, evenements_apres=compte,
                 trace_sha256=h(traces), trace_intervalle=[debut_trace,fin_trace], supports_apres=supports, secondes=temps)
 
-def main(root, remise=False, pont_seul=False):
+def main(root, remise=False, pont_seul=False, decodeurs=False, temoin=False):
     root = root.resolve(strict=True)
     espace = (NOVA.parent.parent/'OS-build/novalogs-usb-physique').resolve(strict=True)
     require(espace in root.parents and root.stat().st_mode & 0o077 == 0 and
@@ -164,7 +185,7 @@ def main(root, remise=False, pont_seul=False):
     db, = (h(data) for (nom,_),(_,data) in initial.items() if nom == 'db')
     require(h(original) == OFF and live.digest(FW) == FW_SHA, 'Firmware original')
     bank = root/'admission.fd'
-    sortie = dict(image=empreinte, original=OFF, firmware=FW_SHA, cas={}, banques={})
+    sortie = dict(politique_aperture='decodeur-natif-v1', image=empreinte, original=OFF, firmware=FW_SHA, cas={}, banques={})
     with live.qualification(NOVA.parent.parent/'OS-worktrees', {}, action='Origine USB sans autorite Q35'):
         with bank.open('xb') as f:
             os.fchmod(f.fileno(),0o400)
@@ -174,12 +195,20 @@ def main(root, remise=False, pont_seul=False):
             cas_prevus = ['origine','clone','deconnexion','sans-dmar']
             if remise: cas_prevus.extend(('reconnexion', 'irq-remappee', 'lun-change', 'pont-nvme'))
             if pont_seul: cas_prevus = ['pont-nvme']
+            if decodeurs: cas_prevus = ['origine', 'sans-dmar', 'pont-nvme', 'irq-remappee']
             for cas in cas_prevus:
                 suivi = sortie['banques'][cas] = {}
                 with utilisation(bank, suivi, attendu=precedent, inscriptible=True,
                                  verifier_politique=lambda p:etat_banque(p, initial, db)) as fd:
-                    sortie['cas'][cas] = essai(root,image,empreinte,bank,fd,cas,remise or pont_seul)
+                    sortie['cas'][cas] = essai(root,image,empreinte,bank,fd,cas,remise or pont_seul or decodeurs,decodeurs)
                 precedent = suivi['apres']['fichier']
+            if temoin:
+                import temoin_aperture
+                suivi = sortie['banque_temoin'] = {}
+                with utilisation(bank, suivi, attendu=precedent, inscriptible=True,
+                                 verifier_politique=lambda p:etat_banque(p, initial, db)) as fd:
+                    sortie['temoin_mappings'] = temoin_aperture.essai(
+                        root,bank,fd,statistiques,temoin_decodeurs,EVENEMENTS + ECRITURES_XHCI)
         finally:
             bank.unlink()
             require(h(originaux()['inactif']) == OFF and live.digest(FW) == FW_SHA, 'Originaux apres essais')
@@ -205,5 +234,9 @@ if __name__ == '__main__':
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument('--remise', action='store_true', help='Matrice complète de remise et contrôle des registres')
     mode.add_argument('--pont-seul', action='store_true', help='Reproduire séparément le cas du NVMe derrière le pont')
+    mode.add_argument('--decodeurs', action='store_true', help='Contrelecture VT-d QMP avant la mesure native')
+    parser.add_argument('--temoin-mappings', action='store_true', help='Ajouter le binaire témoin FlatView distinct')
     options = parser.parse_args()
-    main(options.racine, options.remise, options.pont_seul)
+    if options.temoin_mappings and not options.decodeurs:
+        parser.error('--temoin-mappings exige --decodeurs')
+    main(options.racine, options.remise, options.pont_seul, options.decodeurs, options.temoin_mappings)

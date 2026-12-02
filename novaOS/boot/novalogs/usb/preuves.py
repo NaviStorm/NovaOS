@@ -10,6 +10,7 @@ from pages_cpu import verifier as verifier_pages_cpu
 
 CAS = ('origine', 'clone', 'deconnexion', 'sans-dmar')
 REMISE = CAS + ('reconnexion', 'irq-remappee', 'lun-change', 'pont-nvme')
+DECODEURS = ('origine', 'sans-dmar', 'pont-nvme', 'irq-remappee')
 TRACE = ('ide_bus_exec_cmd','scsi_req_parsed','usb_msd_cmd_submit','usb_xhci_doorbell_write',
          'usb_xhci_reset','usb_xhci_stop','vtd_reg_write')
 def h(b):
@@ -46,7 +47,7 @@ def relire_fichiers_historiques(path):
     print(f'{len(fichiers)} fichiers historiques vérifiés, {sum(map(len, fichiers.values()))} octets utiles')
 
 def matrice(d):
-    for ordre in (CAS, REMISE):
+    for ordre in (CAS, REMISE, DECODEURS):
         if set(d['cas']) == set(ordre) == set(d['banques']):
             return ordre
     raise ValueError('Matrice incomplète')
@@ -114,7 +115,11 @@ def archiver(root, path, remise=False):
     with zipfile.ZipFile(path, 'x', zipfile.ZIP_DEFLATED) as z:
         z.write(root/'releve.json','releve.json')
         traces = set()
-        for cas in matrice(json.loads((root/'releve.json').read_text())):
+        releve = json.loads((root/'releve.json').read_text())
+        cas_enregistres = list(matrice(releve))
+        if 'temoin_mappings' in releve:
+            cas_enregistres.append('temoin')
+        for cas in cas_enregistres:
             z.write(root/cas/'serie.log',cas+'/serie.log')
             trace = (root/cas/'transactions.log').read_bytes()
             nom = f'traces/{h(trace)}.log'
@@ -151,16 +156,45 @@ def verifier(path, remise=False):
             exiger(b'usb_msd_cmd_submit ' in traces[:a] and b'scsi_req_parsed ' in traces[:a]
                    and b'usb_xhci_stop ' in traces[:a], 'Témoins USB avant noyau')
             lignes = traces[a:f].splitlines()
-            if ordre == REMISE:
+            if ordre == DECODEURS:
+                exiger(d.get('politique_aperture') == 'decodeur-natif-v1', 'Politique native requise')
+                temoin = obs['temoin_vtd']
+                debut = obs['debut_temoin']
+                exiger(0 < debut <= a, 'Intervalle du témoin externe')
+                if cas == 'sans-dmar':
+                    exiger(temoin is None and b'vtd_reg_read ' not in traces[debut:a], 'Unité inattendue')
+                else:
+                    exiger(temoin['pont']['ident'] == 0x29c08086 and temoin['pont']['classe_revision'] == 0x06000000 and
+                           temoin['pont']['mchbar'] == 0 and temoin['pont']['pciexbar'] & 7 == 1 and
+                           temoin['pont']['pciexbar'] & ~7 == temoin['ecam'][0], 'Pont Q35')
+                    regs = temoin['registres']
+                    attendus = {'VER','CAP','ECAP','GSTS','FSTS','RTADDR'}
+                    if regs['ECAP'] & 2: attendus.add('IQA')
+                    if regs['ECAP'] & 8: attendus.add('IRTA')
+                    exiger(set(regs) == attendus and regs['VER'] >> 4 in (1,2), 'Registres annoncés')
+                    commandes = {'VER':(0,4),'CAP':(8,8),'ECAP':(16,8),'GSTS':(0x1c,4),
+                                 'RTADDR':(0x20,8),'FSTS':(0x34,4),'IQA':(0x90,8),'IRTA':(0xb8,8)}
+                    observe = []
+                    for l in traces[debut:a].splitlines():
+                        m = re.fullmatch(rb'vtd_reg_read addr (0x[0-9a-f]+) size (0x[0-9a-f]+)',l)
+                        exiger(m, 'Accès inattendu pendant la contrelecture')
+                        observe.append(tuple(int(v,16) for v in m.groups()))
+                    exiger(observe == [v for k,v in commandes.items() if k in attendus],
+                           'Offsets, largeurs ou nombre de lectures du témoin')
+                    base, dernier = temoin['aperture']
+                    exiger(base % 4096 == 0 and base > 0 and 0xc0 <= dernier-base+1 <= 4096 and
+                           any(f'DRHD {base:x} | registres non etablis : decodeur VT-d independant absent'
+                               in l for l in log), 'Aperture QMP et refus du noyau')
+            if ordre in (REMISE, DECODEURS):
                 lectures_natives(cas,obs,lignes,log)
             ecritures_xhci = ('usb_xhci_oper_write','usb_xhci_port_write','usb_xhci_runtime_write')
-            if ordre == REMISE:
+            if ordre in (REMISE, DECODEURS):
                 # OVMF utilise chaque chemin avant l'arrêt à nova_start. Ceci
                 # distingue un compteur réellement armé d'un tracepoint muet.
                 for nom in ecritures_xhci:
                     exiger(any(l.startswith(nom.encode()+b' ') for l in traces[:a].splitlines()),
                            'Témoin d’écriture pré-EBS absent '+nom)
-            for nom in TRACE + (ecritures_xhci if ordre == REMISE else ()):
+            for nom in TRACE + (ecritures_xhci if ordre in (REMISE, DECODEURS) else ()):
                 exiger(obs['evenements_apres'][nom] == 0 and
                        not any(l.startswith(nom.encode()+b' ') for l in lignes), 'Commande après entrée')
             cle = lambda s: s.split('A8 Origine USB EFI ',1)[1]
@@ -178,7 +212,11 @@ def verifier(path, remise=False):
                 exiger(obs['lun_remplacement']==1, 'LUN du remplaçant')
             for texte in ('RUN 1 HALT 0','NOVALOGS REFUS','NVQR ','Collecte PCI QR terminee','VERDICT PASSIF OK'):
                 exiger(any(texte in s for s in log),texte)
-            raison = 'DRHD non resolue' if cas == 'sans-dmar' else 'aucune aperture PI attribuable'
+            politique = d.get('politique_aperture')
+            exiger(politique in (None, 'decodeur-natif-v1'), 'Politique de preuve inconnue')
+            raison = 'decodeur VT-d independant absent' if politique else 'aucune aperture PI attribuable'
+            if cas == 'sans-dmar':
+                raison = 'DRHD non resolue'
             exiger(any('NOVALOGS REFUS | ' + raison in s for s in log), 'Motif de refus')
             exiger(not any('export verifie' in s for s in log),'Annonce de dépôt')
             attendu = {'diagnostic.img': d['image'],'interne.raw':h(bytes(4<<20)),'nvme.raw':h(bytes(4<<20))}
@@ -196,9 +234,22 @@ def verifier(path, remise=False):
                 fin = obs['terminal'].get(dev)
                 if dev=='media1' and fin is None and cas in ('deconnexion','reconnexion','lun-change'): continue
                 exiger(avant==fin and fin['wr_bytes']==0, 'Compteurs média '+dev)
+        if 'temoin_mappings' in d or 'banque_temoin' in d:
+            import temoin_aperture
+            exiger(ordre == DECODEURS and 'temoin_mappings' in d and 'banque_temoin' in d,
+                   'Témoin réservé à la campagne décodeurs')
+            b = d['banque_temoin']
+            exiger(b['avant']['fichier']==precedent and b['avant']['bases']==b['apres']['bases']
+                   and {'PK','KEK','db','dbx'} <= set(b['avant']['bases']), 'Banque du témoin')
+            obs = d['temoin_mappings']
+            ref = 'traces/'+obs['trace_sha256']+'.log'
+            membres.update(('temoin/serie.log',ref))
+            temoin_aperture.verifier(obs,z.read(ref),z.read('temoin/serie.log').decode())
         exiger(len(set(origines))==1,'Comparaison des chemins hérités')
         exiger(len(z.infolist())==len(membres) and set(z.namelist())==membres, 'Membres inattendus')
-    print(f'{len(ordre)} démarrages, provenance EFI, retrait QMP, traces, empreintes et banques vérifiés')
+    print(f'{len(ordre)} démarrages du diagnostic, traces, empreintes et banques vérifiés')
+    if 'temoin_mappings' in d:
+        print('Témoin VT-d distinct : feuillet unique, PAT, retrait et lectures vérifiés')
 
 if __name__ == '__main__':
     p = argparse.ArgumentParser(description=__doc__)

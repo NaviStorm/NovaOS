@@ -34,6 +34,8 @@ impl Fonction {
 }
 #[path = "apertures.rs"]
 pub mod apertures;
+#[path = "decodeurs.rs"]
+pub mod decodeurs;
 #[derive(Clone, Copy, Debug)]
 pub struct Diagnostic {
     pub etape: u16, pub detail: u16, pub segment: u16, pub bus: u8, pub devfn: u8,

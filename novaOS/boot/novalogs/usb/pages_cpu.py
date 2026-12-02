@@ -12,7 +12,7 @@ def exiger(valide, message):
         raise ValueError(message)
 
 
-def points(elf):
+def table_symboles(elf):
     """Résoudre dans l’ELF courant les lecteurs et le retour de leur propre RDMSR PAT."""
     nm = subprocess.check_output(["llvm-nm", "-S", "--demangle", "--defined-only", elf], text=True)
     symboles = []
@@ -20,19 +20,28 @@ def points(elf):
         champs = ligne.split(maxsplit=3)
         if len(champs) == 4 and champs[2] in ("t", "T"):
             symboles.append((int(champs[0], 16), int(champs[1], 16), champs[3]))
+    return symboles
+
+
+def retour_pat(elf, candidats):
+    exiger(len(candidats) == 1, "Site d’observation PAT absent ou ambigu")
+    a, n = candidats[0]
+    code = subprocess.check_output(["llvm-objdump", "-d", "--no-show-raw-insn",
+        "--start-address=" + hex(a), "--stop-address=" + hex(a+n), elf], text=True)
+    retour, = re.findall(r'(?m)^\s*[0-9a-f]+:\s+movl\s+\$0x277, %ecx[^\n]*\n'
+                         r'\s*[0-9a-f]+:\s+rdmsr\s*\n\s*([0-9a-f]+):', code)
+    return int(retour, 16)
+
+
+def points(elf):
+    symboles = table_symboles(elf)
     resultat = {}
     for nom, type_etat in (("observer", "Etat"), ("interrupteur", "Interrupteur")):
         prefixe = "novaos::admission_a8::registres_usb::" + nom + "::<"
         lecteur, = [a for a, _, s in symboles if s.startswith(prefixe) and s.endswith(">")]
         candidats = [(b, t) for b, t, s in symboles if s.startswith("<novaos::heap::global::KernelAllocator>::with::")
                      and "registres_usb::" + type_etat + "," in s and "Observation>::xhci::" in s]
-        exiger(len(candidats) == 1, "Site d’observation PAT absent ou ambigu")
-        a, n = candidats[0]
-        code = subprocess.check_output(["llvm-objdump", "-d", "--no-show-raw-insn",
-            "--start-address=" + hex(a), "--stop-address=" + hex(a+n), elf], text=True)
-        retour, = re.findall(r'(?m)^\s*[0-9a-f]+:\s+movl\s+\$0x277, %ecx[^\n]*\n'
-                             r'\s*[0-9a-f]+:\s+rdmsr\s*\n\s*([0-9a-f]+):', code)
-        resultat[nom] = (int(retour, 16), lecteur)
+        resultat[nom] = (retour_pat(elf, candidats), lecteur)
     return resultat
 
 
@@ -87,7 +96,12 @@ def verifier(s, rts):
     exiger(s["va"] == VA and s["ram_mio"] == 384 and s["bar0"] >= (384 << 20),
            "Ressources Q35 de la preuve CPU")
     exiger(rts & 31 == 0 and rts + 64 <= s["taille"], "Fenêtre runtime hors du BAR QMP")
-    for nom, base in (("observer", s["bar0"]), ("interrupteur", (s["bar0"] + rts + 32) & ~4095), ("terminal", None)):
+    verifier_feuillets(s, [("observer", s["bar0"]), ("interrupteur", (s["bar0"] + rts + 32) & ~4095), ("terminal", None)])
+
+
+def verifier_feuillets(s, attendus):
+    exiger(s["va"] == VA and s["ram_mio"] == 384, "Géométrie BSP")
+    for nom, base in attendus:
         p = s[nom]["page"]
         cr3 = p["cr3"] & MASQUE
         exiger(p["cr0"] & (1 << 16) and p["efer"] & (1 << 11) and not p["cr4"] & (1 << 12), "WP, NXE ou LA57")

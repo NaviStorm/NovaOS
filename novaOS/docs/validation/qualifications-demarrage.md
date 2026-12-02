@@ -79,3 +79,7 @@ La relecture SHA-256 du support après écriture et le retour Windows restent no
 ### Relecture optique privée du MSI et du Dynabook · 2 décembre 2026
 
 Les deux démarrages du diagnostic PCI ont été filmés avec l’image `8f4cdc1adb67b98208c2fe38527bdcadb2b90830e24187b769d414e99de02a94`. Les en-têtes identifient le GE62 6QC et le TECRA A50-J. Sur le MSI, 17 des 25 pages sont disponibles. La quatrième fenêtre de la racine est une fenêtre mémoire de longueur nulle. Sur le Dynabook, 23 des 30 pages sont disponibles. Le premier refus enregistré est un End Tag seul sur le BAR nul du pont hôte 0000:00:00.0. Le refus du GPU 0000:00:02.0 est également reproductible hors ligne. Les octets de fin et les verdicts physiques postérieurs restent inconnus. Le nouveau candidat a été exercé uniquement sous Q35. [Rejeu, mesures, candidats et limites](vtd-correction-descripteurs-reels/README.md)
+
+### Attribution des six unités VT-d · relecture du 2 décembre 2026
+
+Les préfixes PCI et les DMAR déjà collectées identifient les deux registres à observer sur le MSI et les quatre sur le Dynabook, dont ceux des ports Thunderbolt 00:07.0 et 00:07.1. La valeur des décodeurs manque pour les six unités. Quatre nouveaux démarrages Q35 ont exercé le refus et un binaire distinct a qualifié le lecteur passif et le retrait de sa page en laboratoire. Aucun nouveau démarrage physique. [Rapport, sources et preuves](vtd-decodeurs-natifs/README.md)
