@@ -43,4 +43,19 @@ Image source identifiée par la MOA, SHA-256 `6bdb117dafd0018bf9360e2a94dcea4438
 
 Ces observations PCIe proviennent des lectures du firmware. La lecture native ECAM et celle des registres VT-d restent sans mesure physique. L’identification du support, les photographies, la relecture intégrale après écriture, l’état Secure Boot et le retour sous Windows ne sont pas renseignés dans cette transmission. Les chiffres ci-dessus proviennent du relevé de la MOA.
 
-Le candidat suivant conserve la lecture du pont hôte et localise les refus de ressources. Son essai sur ces deux machines reste à autoriser. [Qualification en laboratoire et fiche opérateur](vtd-ressources-console/README.md)
+Le candidat suivant conservait la lecture du pont hôte et localisait les refus de ressources. Les observations physiques de ce candidat figurent dans le relevé ci-dessous. [Qualification en laboratoire et fiche opérateur](vtd-ressources-console/README.md)
+
+### Diagnostic passif PCIEXBAR et console · relevés communiqués le 2 décembre 2026
+
+Image source identifiée par la MOA, SHA-256 `5abd30d5642146e9cebed5d372f562ec8c47e6257ad88d8cac5eb892e4497046`.
+
+| Observation physique | MSI GE62 6QC | Dynabook TECRA A50-J |
+|---|---|---|
+| CPU opérationnels et mode APIC | 4/4, xAPIC | 8/8, x2APIC |
+| Surface automatique, police, grille, page | 1920 × 1080, 8 × 8, 240 × 135, 1/1 | 1920 × 1080, 8 × 8, 240 × 135, 1/1 |
+| PCIEXBAR, capacité du décodeur | Actif, 256 Mio | Actif, 256 Mio |
+| Inventaire de ressources PCI | Incomplet. Contradiction signalée au pont racine | Incomplet. Anomalie apparente de type ou d’alignement de BAR sur le GPU intégré 00:02.0 |
+| ECAM natif après EBS et DRHD lisibles | Refusé, 0/2 | Refusé, 0/4 |
+| Pilotes actifs et verdict | 0, passif OK | 0, passif OK |
+
+La photographie ne permet pas de confirmer tous les champs bruts. La relecture SHA-256 du support après écriture et le retour Windows n’ont été vérifiés sur aucun des deux PC. Les observations portent sur cette image et ces deux démarrages. [Analyse des descripteurs et qualification du correctif](vtd-normalisation-ressources/README.md)

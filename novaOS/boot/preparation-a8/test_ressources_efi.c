@@ -56,6 +56,7 @@ static void tables(void) {
         assert(!nova_fenetres(d,n+2,&l,true) && l.cause==5);
         d[6+3*w]=1;assert(!nova_fenetres(d,n+2,&l,true) && l.cause==4);
         d[0]=0x89;assert(!nova_fenetres(d,n+2,&l,true) && l.cause==2);
+        free(l.entrees);
     }
     struct nova_liste l={.limite=400};
     for (unsigned i=0;i<400;i++) assert(nova_extent_add(&l,4096*i,4096,true));
@@ -65,7 +66,7 @@ static void tables(void) {
 }
 static uint8_t *descripteur;
 static unsigned appels;
-static bool incoherent;
+static bool incoherent, uefi;
 static EFI_STATUS EFIAPI carte_bar(UINTN *n, EFI_MEMORY_DESCRIPTOR *m, UINTN *cle,
                                    UINTN *pas, UINT32 *rev) {
     (void)cle;(void)rev;
@@ -86,6 +87,7 @@ static EFI_STATUS EFIAPI attributs(EFI_PCI_IO_PROTOCOL *p,UINT8 index,UINT64 *ca
     if (index>1) return EFI_UNSUPPORTED;
     uint64_t base=index ? 0x90000000u : 0x180000000ull, len=4096,align=len-1;
     if (incoherent && index) base+=4096;
+    if (uefi) align=base+len-1;
     assert(index==appels++);
     descripteur=calloc(1,48); *rep=descripteur;
     descripteur[0]=0x8a;descripteur[1]=43;descripteur[46]=0x79;
@@ -97,14 +99,18 @@ static void barres_mixtes(struct nova_a8_rapport *r) {
     struct nova_liste l={.limite=16};
     assert(nova_barres(r,&io,0,&l) && l.pci==2 && appels==2);
     assert(nova_u64(l.sortie)==0x180000000ull && nova_u64(l.sortie+16)==0x90000000u);
+    uefi=true;appels=0;l.pci=0;
+    assert(nova_barres(r,&io,0,&l) && l.pci==2 && appels==2);
     incoherent=true;appels=0;l.pci=0;
     assert(!nova_barres(r,&io,0,&l) && r->etape==17 && r->detail==0x118);
-    free(l.sortie);
+    free(l.entrees); free(l.sortie);
 }
+#include "test_normalisation_pci.h"
 int main(void) {
     gBS->AllocatePool=allouer;gBS->FreePool=liberer;gBS->GetMemoryMap=sans_carte;
     gBS->HandleProtocol=ouvrir;io.Pci.Read=pci;
     tables();
+    cas_normalisation();
     EFI_HANDLE enfant=&io;
     struct nova_a8_rapport *r=calloc(1,sizeof(*r)+sizeof(r->pci[0]));
     assert(r);r->nombre=1;r->pci[0].classe=0x06000001;

@@ -28,6 +28,9 @@ LIVRAISON_MMIO = NOVA / "docs/validation/vtd-mmio-physique/novaos-passif-6bdb117
 REFERENCE_CONSOLE = "98f56aa27e41a130ddf2108c62dcb800ea539e8897ce5bcc75dd0a712d57d02e"
 LIVRAISON_CONSOLE = NOVA / "docs/validation/vtd-ressources-console/novaos-passif-5abd30d56421-68mio.img.gz"
 
+REFERENCE_NORMALISATION = "28036d9ae101da00ba1b8690712f3a8f4dc140573fd3cea25a97ba66dc4ed7fa"
+LIVRAISON_NORMALISATION = NOVA / "docs/validation/vtd-normalisation-ressources/novaos-passif-43e0dd72f4a4-68mio.img.gz"
+
 
 def adapter(archive, dest, taille, *, reference=REFERENCE):
     with gzip.open(archive, "rb") as f:
@@ -60,8 +63,13 @@ if __name__ == "__main__":
     profil.add_argument("--vtd-remise", action="store_true", help="Employer le diagnostic passif avec attribution des refus DRHD")
     profil.add_argument("--vtd-mmio", action="store_true", help="Employer le diagnostic passif ECAM et MMIO")
     profil.add_argument("--vtd-console", action="store_true", help="Employer le diagnostic passif avec attribution PCI et console paginée")
+    profil.add_argument("--vtd-normalisation", action="store_true", help="Employer le candidat à ressources PCI normalisées")
     a = p.parse_args()
-    if a.vtd_console:
+    if a.vtd_normalisation:
+        if a.archive != LIVRAISON:
+            p.error("--archive et --vtd-normalisation sont exclusifs")
+        print(adapter(LIVRAISON_NORMALISATION, a.sortie, a.octets, reference=REFERENCE_NORMALISATION))
+    elif a.vtd_console:
         if a.archive != LIVRAISON:
             p.error("--archive et --vtd-console sont exclusifs")
         print(adapter(LIVRAISON_CONSOLE, a.sortie, a.octets, reference=REFERENCE_CONSOLE))

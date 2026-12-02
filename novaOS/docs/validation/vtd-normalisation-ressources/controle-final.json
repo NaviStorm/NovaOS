@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "sources_sha256": {
+    "normalisation_pci.h": "bbe941626c81d8c4257c0a64947cae504ad90854ee75d2e309af99c7df2847f3",
+    "ressources_mmio.h": "8382749cee13309e7d2b3e9a0c1b4fe8cfe99603de813ac8ecf5f2d618b67a75",
+    "test_normalisation_pci.h": "52ca728cb8294d8f8a3eb00d8a5c86bd87a5d048998b2faebdda5bdba70f24ff",
+    "test_ressources_efi.c": "9c4dbf49634cd0894af867d8fdc61e353fac3d590b3d1c62df16469d634d495c"
+  },
+  "tests_hotes": {
+    "arm64": "OK",
+    "x86_64_rosetta": "OK",
+    "asan_ubsan_arm64_code_sortie": 0
+  },
+  "limine_avant_insertion_configuration_sha256": "a599f0e389f8af3bd69eb5de09b80410c89d21e250a3c24b15d18ddb41abcbb7",
+  "stage_sha256": {
+    "BOOTX64.EFI": "f4b1f205b7f73a5e720125031438a691fe899b74846cf091b22bf8e3a6760add",
+    "limine.conf": "b8d235d1661d668c5b26a0795c4079329d93e6fa15bec87f8645f608bad669d8",
+    "NOVAOS.ELF": "e904996e6de3cb7ebbdef9c98c01ad1e404412405305c3b28b49c44da295e1b6",
+    "TIERS.TXT": "0da4f91a7e65e967275efba21155ef2e275b54b2cc0bf0eb29df0e8431ad4e57"
+  },
+  "image_octets": 4005560320,
+  "troisieme_construction_sha256": "43e0dd72f4a46e1123e4cb74caf76813839e8e1d8728377ed43e03ccc76fd7a6",
+  "comparaison_par_octets": "identique",
+  "relectures_historiques": {
+    "vtd-mmio-physique": {
+      "preuve_sha256": "a37791659cc4db6f6f6b9e448c5396a4617d2a048e967a58731f85f813d6b000",
+      "fichiers_verifies": 8,
+      "sortie_relecture_sha256": "d6b19b1bf93c73995e1ad6541099305f8a626b98767f91e5a4c50953ae7641b7"
+    },
+    "vtd-multidomaines-physiques": {
+      "preuve_sha256": "9c3c9ed49f27d3927af97d07d227d0b2f83e141ba74d8df4a7de2f95ddf339b5",
+      "fichiers_verifies": 2,
+      "sortie_relecture_sha256": "8e7a5f10214fc9f4e6e8b5284d504c0abb9f7537d59531be598e29c6fad19a7a"
+    },
+    "vtd-remise-materielle": {
+      "preuve_sha256": "0efce9fe438b20429807bb439ee9286746d7bf0822a6ca29ef5ceb184441d5ac",
+      "fichiers_verifies": 3,
+      "sortie_relecture_sha256": "4d631f628d7fdd14bad696f1f8745ae16c3e00aa502b5978f8056a440a9f8fb5"
+    },
+    "vtd-ressources-console": {
+      "preuve_sha256": "fdc34d583fae56c53302fd5452b94bb1523db0897583241e754db5077977d5cc",
+      "fichiers_verifies": 9,
+      "sortie_relecture_sha256": "d15d32d3016dd6aea8c4002a8e329c7986474792247550a13b66bc389c8dd65b"
+    }
+  },
+  "relecture_gicv2": "4784896 pixels concordants sur les huit essais corrigés"
+}
