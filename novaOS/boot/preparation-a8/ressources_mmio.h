@@ -106,6 +106,7 @@ static bool nova_parent(const struct nova_liste *l,const struct nova_entree *p,c
     return false;
 }
 static bool nova_inscrire(struct nova_liste *l,struct nova_ressource r) {
+    if (r.role==NOVA_FENETRE_VIDE) return true;
     l->derniere=r;
     struct nova_entree e={r,l->titulaire};
     if (r.role==NOVA_INDETERMINEE || r.role==NOVA_ALLOCATION) l->constats|=1;
@@ -184,14 +185,21 @@ static bool nova_route_hote(const struct nova_liste *l,uint64_t pci,uint64_t len
 }
 
 static void nova_refus_brut(const uint8_t *,size_t,bool,unsigned);
-static bool nova_decrire(const void *p, struct nova_liste *l, bool racine) {
+static bool nova_decrire(const void *p, struct nova_liste *l, bool racine, bool *bar_nulle) {
     struct nova_carte actuelle={0};
     l->cause=7;
     bool ok=false;
     if (nova_carte_efi(&actuelle)) {
         size_t n=nova_disponible(&actuelle,p,false);
         if (n>NOVA_BUDGET_REMIS) n=NOVA_BUDGET_REMIS;
-        if (n) ok=nova_fenetres(p,n,l,racine);
+        const uint8_t *octets=p;
+        if (!racine && bar_nulle && n>=2 && octets[0]==0x79 &&
+            (octets[1]==0 || octets[1]==0x87)) {
+            // End Tag en première position, checksum omis ou correct.
+            *bar_nulle=true;
+            l->cause=0;
+            ok=true;
+        } else if (n) ok=nova_fenetres(p,n,l,racine);
         if (!ok) nova_refus_brut(p,n,racine,l->cause);
     }
     if (actuelle.p) gBS->FreePool(actuelle.p);
@@ -368,9 +376,11 @@ static bool nova_barres(struct nova_a8_rapport *r, EFI_PCI_IO_PROTOCOL *io,
         if (r->statut || !p) return false;
         size_t avant=l->pci;
         r->etape=16;
-        bool ok=nova_decrire(p,l,false);
+        bool vide=false;
+        bool ok=nova_decrire(p,l,false,lo==0 && hi==0 ? &vide : NULL);
         gBS->FreePool(p);
         if (!ok) return false;
+        if (vide) continue;
         r->etape=17;
         struct nova_ressource bar=l->derniere;
         uint64_t hote=0,offset=0;
@@ -409,7 +419,7 @@ static void nova_ressources(struct nova_a8_rapport *r, EFI_HANDLE *enfants, stru
         r->statut=root->Configuration(root,&p);
         if (r->statut || !p) goto fin;
         r->etape=8;
-        if (!nova_decrire(p,l,true)) goto fin;
+        if (!nova_decrire(p,l,true,NULL)) goto fin;
     }
     l->racines_fin=l->nombre; l->fonctions=r->pci; l->n_fonctions=r->nombre;
     for (UINTN i=0;i<r->nombre;i++) {

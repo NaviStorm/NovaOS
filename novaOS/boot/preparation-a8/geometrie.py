@@ -36,6 +36,10 @@ REFERENCE_COLLECTE = "f5b28530dbb8ab17079810b8f537afee6433a1c14f838ef7887c742f12
 LIVRAISON_COLLECTE = NOVA / "docs/validation/vtd-collecte-descripteurs/collecte-pci-68mio.img.gz"
 
 
+REFERENCE_REELS = "94c9a6870e0514b037e9e34e050c1383ef602d8c727c831494c33fd1a639c0d2"
+LIVRAISON_REELS = NOVA / "docs/validation/vtd-correction-descripteurs-reels/passif-qr-68mio.img.gz"
+
+
 def adapter(archive, dest, taille, *, reference=REFERENCE):
     with gzip.open(archive, "rb") as f:
         raw = f.read((68 << 20) + 1)
@@ -69,8 +73,13 @@ if __name__ == "__main__":
     profil.add_argument("--vtd-console", action="store_true", help="Employer le diagnostic passif avec attribution PCI et console paginée")
     profil.add_argument("--vtd-normalisation", action="store_true", help="Employer le candidat à ressources PCI normalisées")
     profil.add_argument("--collecte-pci", action="store_true", help="Employer le candidat passif de collecte optique")
+    profil.add_argument("--descripteurs-reels", action="store_true", help="Diagnostic passif avec collecte QR facultative")
     a = p.parse_args()
-    if a.collecte_pci:
+    if a.descripteurs_reels:
+        if a.archive != LIVRAISON:
+            p.error("--archive et --descripteurs-reels sont exclusifs")
+        print(adapter(LIVRAISON_REELS, a.sortie, a.octets, reference=REFERENCE_REELS))
+    elif a.collecte_pci:
         if a.archive != LIVRAISON:
             p.error("--archive et --collecte-pci sont exclusifs")
         print(adapter(LIVRAISON_COLLECTE,a.sortie,a.octets,reference=REFERENCE_COLLECTE))

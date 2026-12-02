@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: MIT
 // Les intervalles sont demi-ouverts. Aucun descripteur PCI n'accorde de MMIO.
 enum nova_role { NOVA_ALLOCATION, NOVA_ATTRIBUEE, NOVA_RESERVEE, NOVA_CONSOMMEE,
-    NOVA_PRODUITE, NOVA_NON_ATTRIBUEE, NOVA_INDETERMINEE, NOVA_CONTRADICTOIRE };
+    NOVA_PRODUITE, NOVA_NON_ATTRIBUEE, NOVA_INDETERMINEE, NOVA_CONTRADICTOIRE,
+    NOVA_FENETRE_VIDE };
 enum nova_source { NOVA_CONFIGURATION, NOVA_BAR, NOVA_CRS, NOVA_PRS, NOVA_PONT };
 struct nova_ressource {
     enum nova_role role;
@@ -81,6 +82,14 @@ static unsigned nova_normaliser(const uint8_t *p,size_t n,enum nova_source sourc
     if (!uefi && (g==UINT64_MAX || (g&(g+1)))) return 6;
     if (uefi && r->espace==0 && g && g!=32 && g!=64) return 6;
     r->hote=min; r->pci=min;
+    // Configuration() peut énumérer une classe de fenêtre sans aucun espace.
+    // Aucun octet, aucune traduction et aucun propriétaire ne sont publiés.
+    if (source==NOVA_CONFIGURATION && p[0]==0x8a && !r->espace && !r->flags &&
+        (r->attributs==0 || r->attributs==6) && (g==32 || g==64) &&
+        !min && !max && !tr && !len) {
+        r->role=NOVA_FENETRE_VIDE;
+        return 0;
+    }
     if (tr) {
         if (r->espace!=0) return 4;
         if (uefi) {

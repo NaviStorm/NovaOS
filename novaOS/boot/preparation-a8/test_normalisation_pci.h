@@ -1,7 +1,35 @@
 // SPDX-License-Identifier: MIT
 // Descripteurs construits pour ces tests. Aucun octet issu des deux firmwares.
 static void qword(uint8_t *d,unsigned pos,uint64_t v) { memcpy(d+pos,&v,8); }
+static void fenetre_sans_allocation(void) {
+    uint8_t d[48]={0x8a,43,0,0,0,0};
+    struct nova_ressource r;
+    size_t pas=0;
+    struct nova_liste l={.limite=16};
+    d[46]=0x79;
+    for (unsigned w=32;w<=64;w+=32) {
+        qword(d,6,w);
+        for (unsigned a=0;a<=6;a+=6) {
+            d[5]=a;
+            assert(!nova_normaliser(d,46,NOVA_CONFIGURATION,&r,&pas) && pas==46);
+            assert(r.role==NOVA_FENETRE_VIDE && nova_inscrire(&l,r) && !l.nombre && !l.pci);
+            assert(!nova_fenetres(d,sizeof d,&l,true) && l.cause==8);
+            for (size_t n=0;n<46;n++) assert(nova_normaliser(d,n,NOVA_CONFIGURATION,&r,&pas));
+            assert(nova_normaliser(d,46,NOVA_BAR,&r,&pas));
+            assert(nova_normaliser(d,46,NOVA_PRS,&r,&pas));
+            assert(nova_normaliser(d,46,NOVA_CRS,&r,&pas));
+        }
+    }
+    for (unsigned off=14;off<=30;off+=8) {
+        qword(d,off,1); assert(nova_normaliser(d,46,NOVA_CONFIGURATION,&r,&pas));
+        qword(d,off,0);
+    }
+    d[5]=1;assert(nova_normaliser(d,46,NOVA_CONFIGURATION,&r,&pas));
+    d[5]=0;d[4]=1;assert(nova_normaliser(d,46,NOVA_CONFIGURATION,&r,&pas));
+    d[4]=0;d[3]=1;assert(nova_normaliser(d,46,NOVA_CONFIGURATION,&r,&pas));
+}
 static void cas_normalisation(void) {
+    fenetre_sans_allocation();
     uint8_t d[58]={0x8a,43,0,0,0,6};
     struct nova_ressource r;
     size_t pas;

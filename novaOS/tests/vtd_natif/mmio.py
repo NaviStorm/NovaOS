@@ -67,7 +67,7 @@ def accord(root, profil, **entrees):
         json.dump(dict(demande,expire_unix=int(time.time())+600),f)
 
 
-def campagne(root, operation, cas, serie, video=False, mode_video=None, controleur_video="VGA", collecte_qr=False, deux_racines=False, fixtures_collecte=False, supports=()):
+def campagne(root, operation, cas, serie, video=False, mode_video=None, controleur_video="VGA", collecte_qr=False, deux_racines=False, fixtures_collecte=False, supports=(), collecte_longue=False):
     bank=root/"inactif/admission.fd"
     if operation=="flatview":
         return mesurer_plateforme(root)
@@ -191,7 +191,7 @@ def campagne(root, operation, cas, serie, video=False, mode_video=None, controle
         resultat["lectures_independantes"]=regs
         return resultat
     regression.mesurer(root,cas,essai,image_inactive=digest,observation=verifier,temoin_mmio=temoin,prevol=prevol,
-                       video=video,mode_video=mode_video,controleur_video=controleur_video,collecte_qr=collecte_qr,deux_racines=deux_racines,fixtures_collecte=fixtures_collecte,supports=supports)
+                       video=video,mode_video=mode_video,controleur_video=controleur_video,collecte_qr=collecte_qr,deux_racines=deux_racines,fixtures_collecte=fixtures_collecte,supports=supports,collecte_longue=collecte_longue)
 
 
 if __name__=="__main__":
@@ -207,7 +207,10 @@ if __name__=="__main__":
     cli.add_argument("--collecte-qr",action="store_true")
     cli.add_argument("--deux-racines",action="store_true")
     cli.add_argument("--fixtures-collecte",action="store_true")
+    cli.add_argument("--collecte-longue",action="store_true",help="Peupler la deuxième racine pour dépasser trente QR")
     a=cli.parse_args()
+    if a.collecte_longue and not a.deux_racines:
+        cli.error("--collecte-longue exige --deux-racines")
     if a.fixtures_collecte and not (a.collecte_qr and a.video and a.operation=="candidat"):
         cli.error("Témoin artificiel réservé au banc de collecte")
     if a.deux_racines and not (a.collecte_qr and a.video and a.operation=="candidat"):
@@ -215,4 +218,4 @@ if __name__=="__main__":
     root=a.racine.resolve(strict=True)
     require(root==NOVA.parent.parent/"OS-build/vtd-mmio-physique" and root.stat().st_mode & 0o077==0,
             "Répertoire privé de campagne")
-    campagne(root,a.operation,a.cas,a.serie,a.video,tuple(a.mode_video) if a.mode_video else None,a.carte_video,a.collecte_qr,a.deux_racines,a.fixtures_collecte)
+    campagne(root,a.operation,a.cas,a.serie,a.video,tuple(a.mode_video) if a.mode_video else None,a.carte_video,a.collecte_qr,a.deux_racines,a.fixtures_collecte,collecte_longue=a.collecte_longue)

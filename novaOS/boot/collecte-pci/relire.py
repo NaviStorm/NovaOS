@@ -127,6 +127,13 @@ def decoder(brut):
     exiger(16 <= len(brut) <= MAXIMUM and brut[:8] == b"NVPCID01", "En-tête de collecte")
     taille, perte = struct.unpack_from("<II", brut, 8)
     exiger(taille == len(brut) and perte in (0, 1), "Longueur de collecte")
+    sortie = decoder_enregistrements(brut, taille)
+    return dict(schema="NovaOS/PCI/1", sha256=hashlib.sha256(brut).hexdigest(), topologie=topologie(sortie),
+                octets=taille, budget_epuise=bool(perte), entete=brut[:16].hex(), enregistrements=sortie)
+
+
+def decoder_enregistrements(brut, taille):
+    """Décode les TLV jusqu'à une frontière vérifiée par l'appelant."""
     sortie = []
     contexte = {}
     pos = 16
@@ -159,8 +166,7 @@ def decoder(brut):
             r["valeur"] = int.from_bytes(data,"little")
         if contexte: r["contexte"]=contexte.copy()
         sortie.append(r)
-    return dict(schema="NovaOS/PCI/1", sha256=hashlib.sha256(brut).hexdigest(), topologie=topologie(sortie),
-                octets=taille, budget_epuise=bool(perte), entete=brut[:16].hex(), enregistrements=sortie)
+    return sortie
 
 
 def main():

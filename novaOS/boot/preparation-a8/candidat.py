@@ -18,7 +18,7 @@ def run(argv, env):
     subprocess.run(argv, env=env, cwd=NOVA, check=True)
 
 
-def assembler(out, source, temoin=None, collecte=False):
+def assembler(out, source, temoin=None, collecte=False, choix_collecte=False):
     out = out.resolve()
     root = (NOVA.parent.parent / "OS-build").resolve(strict=True)
     if root not in out.parents or shutil.disk_usage(root).free < 32 << 30:
@@ -27,10 +27,10 @@ def assembler(out, source, temoin=None, collecte=False):
     construire_paquets(
         out / "paquets", 68 << 20, identification=True, paquets_seuls=True
     )
-    return compiler_systeme(out, source, temoin, collecte)
+    return compiler_systeme(out, source, temoin, collecte, choix_collecte)
 
 
-def compiler_systeme(out, source, temoin=None, collecte=False):
+def compiler_systeme(out, source, temoin=None, collecte=False, choix_collecte=False):
     cfg = {
         **os.environ,
         "PATH": "/opt/homebrew/opt/llvm/bin:" + os.environ["PATH"],
@@ -92,8 +92,8 @@ def compiler_systeme(out, source, temoin=None, collecte=False):
     release = out / "cargo/x86_64-unknown-none/release"
     cfg["NOVA_A8_GESTIONNAIRE"] = str(release / "inventaire")
     cfg["CARGO_ENCODED_RUSTFLAGS"] = "\x1f".join(opts)
-    feature = "collecte-pci" if collecte else "live-admission-a8"
-    if collecte and temoin is not None:
+    feature = "collecte-pci" if collecte or choix_collecte else "live-admission-a8"
+    if (collecte or choix_collecte) and temoin is not None:
         raise ValueError("Collecte et témoin de laboratoire incompatibles")
     if temoin is not None:
         if out.name != "temoin" or temoin.resolve(strict=True) != out.parent / "aperture-q35.bin":
@@ -123,12 +123,14 @@ def compiler_systeme(out, source, temoin=None, collecte=False):
     ):
         if path.read_bytes() not in kernel:
             raise ValueError(f"Image utilisateur absente : {path.name}")
-    conf = (
-        "timeout: 0\neditor_enabled: no\nremember_last_entry: no\nserial: yes\nhash_mismatch_panic: yes\n"
-        "\n/NovaOS diagnostic passif\n    protocol: limine\n    path: boot():/NOVAOS.ELF#"
-        + hashlib.blake2b(kernel).hexdigest()
-        + "\n    cmdline: smp-test\n"
-    ).encode("ascii")
+    duree = 8 if choix_collecte else 0
+    chemin = "    protocol: limine\n    path: boot():/NOVAOS.ELF#" + hashlib.blake2b(kernel).hexdigest()
+    cmdline = "smp-test sans-qr" if choix_collecte else "smp-test"
+    menu = (f"timeout: {duree}\neditor_enabled: no\nremember_last_entry: no\nserial: yes\nhash_mismatch_panic: yes\n"
+            f"\n/NovaOS diagnostic passif\n{chemin}\n    cmdline: {cmdline}\n")
+    if choix_collecte:
+        menu += f"\n/NovaOS diagnostic passif + collecte QR\n{chemin}\n    cmdline: smp-test\n"
+    conf = menu.encode("ascii")
     (stage / "limine.conf").write_bytes(conf)
     shutil.copyfile(source / "bin/BOOTX64.EFI", stage / "BOOTX64.EFI")
     run(
@@ -182,6 +184,8 @@ if __name__ == "__main__":
     p.add_argument("sortie", type=Path)
     p.add_argument("source_limine", type=Path)
     p.add_argument("--temoin-q35", type=Path)
-    p.add_argument("--collecte-pci", action="store_true")
+    mode = p.add_mutually_exclusive_group()
+    mode.add_argument("--collecte-pci", action="store_true")
+    mode.add_argument("--choix-collecte", action="store_true", help="Diagnostic par défaut, collecte optique sur sélection")
     a = p.parse_args()
-    assembler(a.sortie, a.source_limine.resolve(strict=True), a.temoin_q35, a.collecte_pci)
+    assembler(a.sortie, a.source_limine.resolve(strict=True), a.temoin_q35, a.collecte_pci, a.choix_collecte)

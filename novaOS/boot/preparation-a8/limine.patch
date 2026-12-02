@@ -13,7 +13,7 @@
 +    if (!nova_req || nova_req->revision != 0) break;
 +    struct limine_bootloader_info_request *collecte = _get_request((uint64_t[4]){
 +        LIMINE_COMMON_MAGIC, 0x06cdd9c3d026ab7a, 0x9ab44f4174a8f930});
-+    nova_trace_active = collecte && collecte->revision == 0;
++    nova_trace_active = collecte && collecte->revision == 0 && strcmp(cmdline, "smp-test sans-qr") != 0;
 +    struct nova_a8_rapport *rapport = nova_inventaire();
 +    nova_req->response = reported_addr(rapport);
 +    if (nova_trace_active)

@@ -38,7 +38,7 @@ def enregistrer(nom, contenu):
 
 
 @contextmanager
-def machine(dossier, image, fw, magasin, ram, cpus, video=True, *, cpu_model="max", tcg_threads="multi", supports=(), iommu=False, reserve=None, profil_a8=False, magasin_lecture_seule=False, banque_a8=None, dimensions=None, controleur_video="VGA", deux_racines=False):
+def machine(dossier, image, fw, magasin, ram, cpus, video=True, *, cpu_model="max", tcg_threads="multi", supports=(), iommu=False, reserve=None, profil_a8=False, magasin_lecture_seule=False, banque_a8=None, dimensions=None, controleur_video="VGA", deux_racines=False, collecte_longue=False):
     dossier.mkdir()
     avant = Path.cwd()
     os.chdir(dossier)
@@ -86,6 +86,11 @@ def machine(dossier, image, fw, magasin, ram, cpus, video=True, *, cpu_model="ma
                 raise ValueError("Seconde racine réservée au banc de collecte")
             args += ["-device","pxb-pcie,id=pci2,bus=pcie.0,bus_nr=64,addr=1b.0",
                      "-device","pcie-root-port,id=port2,bus=pci2,chassis=8,slot=1"]
+        if collecte_longue:
+            if not deux_racines:
+                raise ValueError("Topologie longue réservée au banc de collecte")
+            for slot in range(2, 18):
+                args += ["-device", f"pcie-root-port,id=long{slot},bus=pci2,chassis={slot+8},slot={slot}"]
         if banque_a8 is not None:
             for descripteur in banque_a8:
                 args.extend(["-add-fd", f"fd={descripteur.fileno()},set=101,opaque=banque-a8"])

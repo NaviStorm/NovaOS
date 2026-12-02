@@ -28,6 +28,20 @@ def pages(raw):
 
 
 class Retour(unittest.TestCase):
+    def test_prefixe_sans_inventer_de_fin(self):
+        from prefixes import analyser
+        raw=enveloppe(record(11,8,0)*90)
+        p=pages(raw)
+        meta, prefixe, doc=analyser([p[2],p[0],p[0]])
+        self.assertEqual(prefixe,raw[:480])
+        self.assertFalse(meta["sha256_integral_verifie"])
+        self.assertEqual(meta["pages_manquantes_base_1"],[2,4])
+        self.assertEqual(len(doc["enregistrements"]),29)
+        self.assertEqual(analyser(p[::-1])[1],raw)
+        self.assertTrue(analyser(p)[0]["sha256_integral_verifie"])
+        for bad in ([p[0],p[0][:-2]+"AA"],[p[1]],p[:-1]+[p[-1][:-2]], [p[0][:-2]]):
+            with self.assertRaises(ValueError): analyser(bad)
+
     def test_bar64_et_pont(self):
         def reg(offset, v):
             return record(8, 0, offset, struct.pack("<I", v))

@@ -66,7 +66,8 @@ static void tables(void) {
 }
 static uint8_t *descripteur;
 static unsigned appels;
-static bool incoherent, uefi;
+static bool incoherent, uefi, liste_vide, forcer_vide;
+static uint8_t somme_fin;
 static EFI_STATUS EFIAPI carte_bar(UINTN *n, EFI_MEMORY_DESCRIPTOR *m, UINTN *cle,
                                    UINTN *pas, UINT32 *rev) {
     (void)cle;(void)rev;
@@ -84,6 +85,12 @@ static EFI_STATUS EFIAPI config_bar(EFI_PCI_IO_PROTOCOL *p, EFI_PCI_IO_PROTOCOL_
 }
 static EFI_STATUS EFIAPI attributs(EFI_PCI_IO_PROTOCOL *p,UINT8 index,UINT64 *caps,void **rep) {
     assert(p==&io && !caps && rep);
+    if ((index>1 && liste_vide) || forcer_vide) {
+        descripteur=calloc(1,2);
+        descripteur[0]=0x79; descripteur[1]=somme_fin;
+        *rep=descripteur;
+        return EFI_SUCCESS;
+    }
     if (index>1) return EFI_UNSUPPORTED;
     uint64_t base=index ? 0x90000000u : 0x180000000ull, len=4096,align=len-1;
     if (incoherent && index) base+=4096;
@@ -101,6 +108,18 @@ static void barres_mixtes(struct nova_a8_rapport *r) {
     assert(nova_u64(l.sortie)==0x180000000ull && nova_u64(l.sortie+16)==0x90000000u);
     uefi=true;appels=0;l.pci=0;
     assert(nova_barres(r,&io,0,&l) && l.pci==2 && appels==2);
+    liste_vide=true;
+    for (unsigned i=0;i<2;i++) {
+        somme_fin=i ? 0x87 : 0;
+        appels=0;l.pci=0;
+        assert(nova_barres(r,&io,0,&l) && l.pci==2);
+        assert(nova_u64(l.sortie)==0x180000000ull && nova_u64(l.sortie+16)==0x90000000u);
+    }
+    somme_fin=1;appels=0;l.pci=0;
+    assert(!nova_barres(r,&io,0,&l) && r->etape==16 && l.cause==9);
+    somme_fin=0;forcer_vide=true;l.pci=0;
+    assert(!nova_barres(r,&io,0,&l) && r->etape==16 && l.cause==8 && !l.pci);
+    forcer_vide=false;liste_vide=false;
     incoherent=true;appels=0;l.pci=0;
     assert(!nova_barres(r,&io,0,&l) && r->etape==17 && r->detail==0x118);
     free(l.entrees); free(l.sortie);
