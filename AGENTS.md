@@ -26,13 +26,13 @@ Vérifier l’identité et le montage du support de sauvegarde avant écriture. 
 
 Pour un essai passif autorisé, vérifier le SHA-256 de l’image source, identifier le support USB et photographier le diagnostic. La relecture SHA-256 intégrale du support après écriture et la vérification du retour sous Windows sont facultatives. Inscrire dans le relevé chaque contrôle effectué, omis ou non communiqué. Les essais matériels actifs et les installations natives conservent leurs propres critères et nécessitent leur autorisation.
 
-### Autorisation permanente du magasin OVMF 5M inactif
+### Autorisation permanente des magasins inactifs Q35 et ArmVirt/GICv2
 
-Jusqu’à révocation explicite, la MOA et la MOE autorisent, pour tous les mandats NovaOS en laboratoire QEMU, la création et l’utilisation d’une seule copie temporaire du magasin OVMF 5M **inactif** par campagne, sans nouvelle demande d’approbation. Réutiliser cette même copie pour les démarrages de la campagne et appliquer les contrôles du banc.
+Jusqu’à révocation explicite, la MOA et la MOE autorisent, pour tous les mandats NovaOS en laboratoire QEMU, la création et l’utilisation d’une seule copie temporaire du magasin OVMF 5M **inactif** par campagne, sans nouvelle demande d’approbation. Pour les non-régressions AArch64 sur ArmVirt/GICv2, la même autorisation permanente couvre une seule copie temporaire distincte du magasin EDK II ArmVirt inactif par campagne. Vérifier la concordance du GIC du noyau et de la VM. Réutiliser la même copie par profil pour tous ses démarrages.
 
 - Garder les magasins originaux strictement en lecture seule et relever leurs empreintes avant la campagne.
 - Utiliser le verrou QEMU partagé pour la création, chaque utilisation et le retrait de la copie. Contrôler l’intégrité de `PK`, `KEK`, `db` et `dbx` avant et après **chaque démarrage**, y compris en cas d’échec.
-- Limiter les écritures sur la copie aux variables ordinaires déjà qualifiées et aux deux initialisations OVMF admises, `certdb=04000000` et `VendorKeysNv=01`. Arrêter les essais en cas d’écart et en conserver la preuve.
+- Limiter les écritures sur la copie aux variables ordinaires déjà qualifiées et, sur Q35 uniquement, aux deux initialisations OVMF admises, `certdb=04000000` et `VendorKeysNv=01`. Arrêter les essais en cas d’écart et en conserver la preuve.
 - En fin de campagne, y compris après un échec, supprimer la copie temporaire et vérifier les empreintes finales des originaux. Consigner les contrôles, le retrait et la libération du verrou.
 
 Toute opération hors de ce périmètre exige une autorisation distincte, notamment l’utilisation d’un magasin Secure Boot actif ou une intervention sur un firmware UEFI physique.

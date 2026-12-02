@@ -215,35 +215,27 @@ if __name__ == "__main__":
             "variables": sorted(n for n, g in etat),
         }
 
-    verifier_accord(
-        "copie-execution-a8",
-        banque,
-        magasin=origines[1],
-        firmware=origines[0],
-        image=origines[2],
-    )
-    with banque.open("xb") as f:
-        f.write(original)
-    banque.chmod(0o400)
-    try:
-        require(live.digest(banque) == origines[1], "Copie ArmVirt")
-        with live.qualification(
-            NOVA.parent.parent / "OS-worktrees", {}, action="Non-régression SMP ArmVirt"
-        ):
+    # La décision permanente ne couvre que le profil ArmVirt/GICv2.
+    if a.gic != 2:
+        verifier_accord("copie-execution-a8", banque, magasin=origines[1],
+                        firmware=origines[0], image=origines[2])
+    with live.qualification(
+        NOVA.parent.parent / "OS-worktrees", {}, action="Non-régression SMP ArmVirt"
+    ):
+        with banque.open("xb") as f:
+            f.write(original)
+        try:
+            banque.chmod(0o400)
+            require(live.digest(banque) == origines[1], "Copie ArmVirt")
             echecs = []
             dernier = origines[1]
             for n in (1, 2, 4, 8):
                 suivi = {}
                 try:
-                    verifier_accord(
-                        "variables-ordinaires-a8",
-                        banque,
-                        magasin=origines[1],
-                        firmware=origines[0],
-                        image=origines[2],
-                        vcpu=n,
-                        essai=str(root / f"arm-smp-{n}"),
-                    )
+                    if a.gic != 2:
+                        verifier_accord("variables-ordinaires-a8", banque, magasin=origines[1],
+                                        firmware=origines[0], image=origines[2], vcpu=n,
+                                        essai=str(root / f"arm-smp-{n}"))
                     with utilisation(
                         banque,
                         suivi,
@@ -267,9 +259,10 @@ if __name__ == "__main__":
                         "Originaux après démarrage",
                     )
             require(not echecs, str(echecs))
-    finally:
-        banque.unlink()
-        sauver(
-            root / "arm-retrait.json",
-            {"copie_supprimee": not banque.exists(), "originaux": origines},
-        )
+        finally:
+            banque.unlink()
+            require(origines == [live.digest(p) for p in sources], "Originaux après retrait")
+            sauver(
+                root / "arm-retrait.json",
+                {"copie_supprimee": not banque.exists(), "originaux": origines},
+            )
