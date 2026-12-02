@@ -22,6 +22,17 @@ Placer les nouvelles compilations hors du dépôt dans le répertoire frère `OS
 
 Vérifier l’identité et le montage du support de sauvegarde avant écriture. Sur le SSD autorisé, organiser `NovaOS/archives/` par qualification, `NovaOS/suspended/` par chantier suspendu et `NovaOS/backups/` par opération de reprise. Préserver la confidentialité des secrets et des travaux privés. Avant suppression de leur emplacement d’origine, vérifier une copie indépendante, ses empreintes, les métadonnées nécessaires et une restauration effective.
 
+### Autorisation permanente du magasin OVMF 5M inactif
+
+Jusqu’à révocation explicite, la MOA et la MOE autorisent, pour tous les mandats NovaOS en laboratoire QEMU, la création et l’utilisation d’une seule copie temporaire du magasin OVMF 5M **inactif** par campagne, sans nouvelle demande d’approbation. Réutiliser cette même copie pour les démarrages de la campagne et appliquer les contrôles du banc.
+
+- Garder les magasins originaux strictement en lecture seule et relever leurs empreintes avant la campagne.
+- Utiliser le verrou QEMU partagé pour la création, chaque utilisation et le retrait de la copie. Contrôler l’intégrité de `PK`, `KEK`, `db` et `dbx` avant et après **chaque démarrage**, y compris en cas d’échec.
+- Limiter les écritures sur la copie aux variables ordinaires déjà qualifiées et aux deux initialisations OVMF admises, `certdb=04000000` et `VendorKeysNv=01`. Arrêter les essais en cas d’écart et en conserver la preuve.
+- En fin de campagne, y compris après un échec, supprimer la copie temporaire et vérifier les empreintes finales des originaux. Consigner les contrôles, le retrait et la libération du verrou.
+
+Toute opération hors de ce périmètre exige une autorisation distincte, notamment l’utilisation d’un magasin Secure Boot actif ou une intervention sur un firmware UEFI physique.
+
 ### Images de campagne
 
 Après chaque campagne, y compris après un échec, supprimer les images temporaires dès que leurs dépendances ont été vérifiées. Contrôler les lecteurs de chaque VM à conserver, les supports externes, les chaînes QCOW2 dans les deux sens (images de base et dépendants), les fichiers de données externes et les chemins utilisés par les chantiers suspendus. Consigner les chemins dont la propriété reste incertaine et poursuivre les retraits indépendants.
