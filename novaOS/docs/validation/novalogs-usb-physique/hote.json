@@ -1,0 +1,24 @@
+{
+  "image": "d62a4f3a63687d196addbd89def422618df3661027880600395bdf455aa61848",
+  "milieu": "Darwin, fichier régulier reconstruit, secteur 512, exécutable de test debug",
+  "resultats": {
+    "arm64": {
+      "tests_origine_disposition": 4,
+      "test_fichier_ordinaire": 1,
+      "tests_publication_historiques": 3,
+      "cas_lecteur_registres": 10,
+      "boot": 1,
+      "lectures": 3366,
+      "microsecondes_sur_image_reconstruite": 25817
+    },
+    "x86_64": {
+      "tests_origine_disposition": 4,
+      "test_fichier_ordinaire": 1,
+      "tests_publication_historiques": 3,
+      "cas_lecteur_registres": 10,
+      "boot": 1,
+      "lectures": 3366,
+      "microsecondes_sur_image_reconstruite": 38206
+    }
+  }
+}

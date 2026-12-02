@@ -38,7 +38,7 @@ def enregistrer(nom, contenu):
 
 
 @contextmanager
-def machine(dossier, image, fw, magasin, ram, cpus, video=True, *, cpu_model="max", tcg_threads="multi", supports=(), iommu=False, reserve=None, profil_a8=False, magasin_lecture_seule=False, banque_a8=None, dimensions=None, controleur_video="VGA", deux_racines=False, collecte_longue=False):
+def machine(dossier, image, fw, magasin, ram, cpus, video=True, *, cpu_model="max", tcg_threads="multi", supports=(), iommu=False, reserve=None, profil_a8=False, magasin_lecture_seule=False, banque_a8=None, dimensions=None, controleur_video="VGA", deux_racines=False, collecte_longue=False, lectures_novalogs=()):
     dossier.mkdir()
     avant = Path.cwd()
     os.chdir(dossier)
@@ -96,20 +96,39 @@ def machine(dossier, image, fw, magasin, ram, cpus, video=True, *, cpu_model="ma
                 args.extend(["-add-fd", f"fd={descripteur.fileno()},set=101,opaque=banque-a8"])
         if iommu:
             args += ["-device", "intel-iommu,intremap=off,caching-mode=on"]
+        if lectures_novalogs:
+            import stat
+            racine = (NOVA.parent.parent/"OS-build/novalogs-usb-physique").resolve(strict=True)
+            if not (profil_a8 and banque_a8 and len(lectures_novalogs) == len(supports) and racine in dossier.resolve().parents):
+                raise ValueError("Supports jetables hors du profil USB")
+            for lecteur, lecture in zip(supports, lectures_novalogs):
+                chemin = Path(lecteur.name)
+                st = os.fstat(lecteur.fileno())
+                if (not stat.S_ISREG(st.st_mode) or st.st_nlink != 1 or chemin.resolve() != chemin
+                        or chemin.parent != dossier.parent or racine not in chemin.parents
+                        or not os.path.samestat(chemin.lstat(), st) or not lecteur.writable()
+                        or lecture.writable() or not os.path.samestat(os.fstat(lecture.fileno()), st)):
+                    raise ValueError("Le témoin doit être un fichier privé de la campagne")
+            with open("nvme.raw", "xb") as nvme:
+                nvme.truncate(4 << 20)
+            args += ["-drive", "if=none,id=temoin_nvme,format=raw,file=nvme.raw",
+                     "-device", "nvme,id=nvme,drive=temoin_nvme,serial=NovaOS-Lab"]
         if supports:
             # Le banc conserve le descripteur du même fichier privé pendant les deux VM.
             i = args.index("qemu-xhci,id=usb") + 1
             del args[i:i + 4]
             for numero, lecteur in enumerate(supports, 1):
                 nom = f"media{numero}"
-                args[i:i] = ["-add-fd", f"fd={lecteur.fileno()},set={numero},opaque={nom}",
-                             "-drive", f"if=none,id={nom},format=raw,readonly=on,file.driver=file,file.filename=/dev/fdset/{numero},file.locking=off",
+                supplement = (["-add-fd", f"fd={lectures_novalogs[numero-1].fileno()},set={numero},opaque={nom}-ro"]
+                              if lectures_novalogs else [])
+                args[i:i] = [*supplement, "-add-fd", f"fd={lecteur.fileno()},set={numero},opaque={nom}",
+                             "-drive", f"if=none,id={nom},format=raw,readonly={'off' if lectures_novalogs else 'on'},file.driver=file,file.filename=/dev/fdset/{numero},file.locking=off",
                              "-device", f"usb-storage,id=cle{numero},port={numero},bus=usb.0,drive={nom}" + (",bootindex=1" if numero == 1 else "")]
         if reserve:
             args += ["-add-fd", f"fd={reserve.fileno()},set=99,opaque=remplacement",
                      "-drive","if=none,id=remplacement,format=raw,readonly=on,file.driver=file,file.filename=/dev/fdset/99,file.locking=off"]
         with open("qemu.log", "xb") as log, subprocess.Popen(args, stdin=subprocess.PIPE,
-                stdout=subprocess.PIPE, stderr=log, bufsize=0, pass_fds=tuple(f.fileno() for f in supports) + ((reserve.fileno(),) if reserve else ()) + tuple(d.fileno() for d in (banque_a8 or ()))) as proc:
+                stdout=subprocess.PIPE, stderr=log, bufsize=0, pass_fds=tuple(f.fileno() for f in (*supports, *lectures_novalogs)) + ((reserve.fileno(),) if reserve else ()) + tuple(d.fileno() for d in (banque_a8 or ()))) as proc:
             try:
                 yield Qmp(proc)
             finally:

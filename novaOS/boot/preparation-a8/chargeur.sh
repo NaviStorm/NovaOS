@@ -15,6 +15,9 @@ cp "$d/ressources_mmio.h" common/protos/nova_ressources_mmio.h
 cp "$d/collecte_pci.h" common/protos/nova_collecte_pci.h
 case "${3:-}" in
     "") ;;
+    --novalogs-usb)
+        cp "$d/../novalogs/usb/origine.h" common/drivers/nova_origine_usb.h
+        cp "$d/../novalogs/usb/observation.h" common/drivers/nova_observation_usb.h ;;
     --temoin-collecte)
         cp "$d/../collecte-pci/cas-limites.h" common/protos/nova_tests_collecte.h
         { echo '#define NOVA_COLLECTE_FIXTURES 1'; cat "$d/collecte_pci.h"; } > common/protos/nova_collecte_pci.h ;;
@@ -22,6 +25,9 @@ case "${3:-}" in
 esac
 patch -p1 < "$d/limine.patch"
 patch -p1 < "$d/console-gop.patch"
+if [ "${3:-}" = --novalogs-usb ]; then
+    patch -p1 < "$d/../novalogs/usb/limine.patch"
+fi
 export PATH="/opt/homebrew/opt/llvm/bin:$PATH"
 rustc=$(rustup which --toolchain stable rustc)
 host=$("$rustc" -vV | sed -n 's/^host: //p')
