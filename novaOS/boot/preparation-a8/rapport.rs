@@ -32,7 +32,10 @@ impl Fonction {
         self.classe_pci() >> 16 == 0x01
     }
 }
+#[path = "apertures.rs"]
+pub mod apertures;
 pub struct Rapport<'a> {
+    pub ressources: Option<apertures::Ressources<'a>>,
     pub secure: bool,
     pub modele: Option<&'a str>,
     pub fonctions: alloc::vec::Vec<Fonction>,
@@ -92,9 +95,10 @@ pub fn lire(page: &[u8]) -> Result<Rapport<'_>, &'static str> {
         fonctions.push(f);
     }
     let version = u32::from_le_bytes(page[76..80].try_into().unwrap());
+    let mut ressources = None;
     if version != 0 {
         let revision = version & !255;
-        if !matches!(revision, 0x4d440100 | 0x4d440200) {
+        if !matches!(revision, 0x4d440100 | 0x4d440200 | 0x4d440300) {
             return Err("version inventaire PCIe");
         }
         let count = (version & 255) as usize;
@@ -102,6 +106,9 @@ pub fn lire(page: &[u8]) -> Result<Rapport<'_>, &'static str> {
         let annexe = page
             .get(start..start + 16 * count)
             .ok_or("taille annexe PCIe")?;
+        if revision == 0x4d440300 {
+            ressources = apertures::Ressources::lire(&page[start+annexe.len()..]);
+        }
         for r in annexe.chunks_exact(16) {
             let mot = |off| u16::from_le_bytes([r[off], r[off + 1]]);
             let f = fonctions.get_mut(usize::from(mot(0))).ok_or("index PCIe")?;
@@ -110,7 +117,7 @@ pub fn lire(page: &[u8]) -> Result<Rapport<'_>, &'static str> {
                 || !(f.pont.is_some()
                     || matches!(f.classe_pci() >> 16, 1 | 2)
                     || f.classe_pci() >> 8 == 0x0c03)
-                || r[6] > if revision == 0x4d440100 { 2 } else { 5 }
+                || r[6] > match revision { 0x4d440100 => 2, 0x4d440200 => 5, _ => 6 }
                 || r[6] > 2 && r[9..].iter().any(|b| *b != 0)
                 || r[7] > 7
                 || r[8] > 15
@@ -142,6 +149,7 @@ pub fn lire(page: &[u8]) -> Result<Rapport<'_>, &'static str> {
         }
     }
     Ok(Rapport {
+        ressources,
         secure: page[8] == 1,
         modele,
         fonctions,

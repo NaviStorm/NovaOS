@@ -23,6 +23,8 @@ REFERENCE_MULTI = "9a832f46b727dfae73931aa21533433585a5eb3579720980e5150b9647cd3
 LIVRAISON_MULTI = NOVA / "docs/validation/vtd-multidomaines-physiques/novaos-passif-68mio.img.gz"
 REFERENCE_REMISE = "de07cca0fa64e9c280825916820cfe6d03d2f8f89a50e5b0c65c6e98395fa467"
 LIVRAISON_REMISE = NOVA / "docs/validation/vtd-remise-materielle/novaos-passif-68mio.img.gz"
+REFERENCE_MMIO = "69fd1de6aed6b2877bdbf402b911a017b55d66f7329e5f3fde33708301f7575d"
+LIVRAISON_MMIO = NOVA / "docs/validation/vtd-mmio-physique/novaos-passif-6bdb117dafd0-68mio.img.gz"
 
 
 def adapter(archive, dest, taille, *, reference=REFERENCE):
@@ -54,8 +56,13 @@ if __name__ == "__main__":
     profil.add_argument("--vtd-physique", action="store_true", help="Employer le candidat vérifié sur les collectes DMAR")
     profil.add_argument("--vtd-multidomaines", action="store_true", help="Employer le diagnostic passif des ressources héritées")
     profil.add_argument("--vtd-remise", action="store_true", help="Employer le diagnostic passif avec attribution des refus DRHD")
+    profil.add_argument("--vtd-mmio", action="store_true", help="Employer le diagnostic passif ECAM et MMIO")
     a = p.parse_args()
-    if a.vtd_remise:
+    if a.vtd_mmio:
+        if a.archive != LIVRAISON:
+            p.error("--archive et --vtd-mmio sont exclusifs")
+        print(adapter(LIVRAISON_MMIO, a.sortie, a.octets, reference=REFERENCE_MMIO))
+    elif a.vtd_remise:
         if a.archive != LIVRAISON:
             p.error("--archive et --vtd-remise sont exclusifs")
         print(adapter(LIVRAISON_REMISE, a.sortie, a.octets, reference=REFERENCE_REMISE))

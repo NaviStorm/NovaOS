@@ -19,6 +19,27 @@ struct nova_a8_rapport {
 _Static_assert(sizeof(struct nova_a8_rapport) == 4096, "page de transfert");
 
 #include "nova_observations_pcie.h"
+#include "nova_ressources_mmio.h"
+
+static struct nova_cfg nova_configurer_lecture(EFI_HANDLE enfant, EFI_PCI_IO_PROTOCOL *io,
+                                               const struct nova_a8_pci *f) {
+    struct nova_cfg c = {.io=io};
+    EFI_GUID chemin = EFI_DEVICE_PATH_PROTOCOL_GUID, pont = EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL_GUID;
+    EFI_DEVICE_PATH_PROTOCOL *reste = NULL;
+    EFI_HANDLE parent = NULL;
+    EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL *root = NULL;
+    if (gBS->HandleProtocol(enfant, &chemin, (void **)&reste) || !reste ||
+        gBS->LocateDevicePath(&pont, &reste, &parent) || !parent || parent == enfant ||
+        gBS->HandleProtocol(parent, &pont, (void **)&root) || !root ||
+        root->SegmentNumber != f->segment || !root->Pci.Read) return c;
+    c.adresse = ((uint64_t)f->bus << 24) | ((uint64_t)(f->devfn >> 3) << 16) |
+                ((uint64_t)(f->devfn & 7) << 8);
+    UINT32 id, classe;
+    if (!root->Pci.Read(root, EfiPciIoWidthUint32, c.adresse, 1, &id) && id == f->ident &&
+        !root->Pci.Read(root, EfiPciIoWidthUint32, c.adresse | 8, 1, &classe) && classe == f->classe)
+        c.racine = root;
+    return c;
+}
 
 static bool nova_flag(CHAR16 *nom, uint8_t attendu, bool optionnel) {
     EFI_GUID global = EFI_GLOBAL_VARIABLE;
@@ -160,14 +181,17 @@ static void nova_inventaire(struct nova_a8_rapport *r) {
             unsigned base = classe >> 24;
             if (kind == 1 || base == 1 || base == 2 || (classe >> 16) == 0x0c03) {
                 if (count + observations < sizeof(r->pci)/sizeof(r->pci[0])) {
-                    nova_notation_pcie(io, &r->pci[i], i, &r->pci[count + observations]);
+                    nova_notation_pcie(nova_configurer_lecture(handles[i], io, &r->pci[i]), &r->pci[i], i, &r->pci[count + observations]);
                     observations++;
                 } else place = false;
             }
             r->nombre++;
         }
         r->complet = r->nombre == count;
-        if (r->complet && place) r->reserve = 0x4d440200u | (uint32_t)observations;
+        if (r->complet && place) {
+            r->reserve = 0x4d440300u | (uint32_t)observations;
+            nova_ressources(r, observations, handles);
+        }
     }
     if (handles) gBS->FreePool(handles);
 }

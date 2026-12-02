@@ -1,0 +1,163 @@
+"""Lecture Q35 et contrôle de la copie inactive 5M suivant AGENTS.md."""
+import argparse
+from hashlib import sha256
+import json
+import os
+import re
+from pathlib import Path
+import struct
+import subprocess
+import sys
+import time
+
+from passif import observer, regression
+from port_qemu import qualification
+from banc_a8 import NOVA
+from regression import live
+from sonde import cpu_flatview, hmp, windows, _register
+from developpement import OFF, FW_SHA, originaux, h
+from politique_ovmf import PROFILS
+from support_a8 import require
+
+
+def aperture(q):
+    tree=cpu_flatview(hmp(q, "info mtree -f"))
+    ((first,last),)=windows(tree,"intel_iommu")
+    require(first>0 and first%4096==0 and 0xc0<=last-first+1<=4096, "Géométrie Q35")
+    # Vérifier la page CPU complète, y compris les octets non décodés en fin de page.
+    occupants=[]
+    for line in tree.splitlines():
+        m=re.match(r"^\s*([0-9a-f]+)-([0-9a-f]+) \(prio ",line)
+        if m and int(m[1],16)<first+4096 and first<=int(m[2],16):
+            occupants.append(line.strip())
+    require(len(occupants)==1 and occupants[0].endswith(": intel_iommu"),"Autre décodeur dans la page")
+    return struct.pack("<QQ", first, last-first+1)
+
+
+def mesurer_plateforme(root):
+    verrou = {}
+    cmd = ["qemu-system-x86_64", "-machine", "q35,accel=tcg,kernel-irqchip=split",
+           "-nodefaults", "-nic", "none", "-display", "none", "-S", "-qmp", "stdio",
+           "-device", "intel-iommu,intremap=on"]
+    with qualification(root.parent.parent/"OS-worktrees", verrou, action="Mesure de provenance MMIO Q35"):
+        with subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=subprocess.PIPE, bufsize=0) as p:
+            try:
+                q=live.Qmp(p)
+                require(not q.call("query-status")["running"], "CPU en marche")
+                data=aperture(q)
+            finally:
+                p.terminate()
+                p.wait(timeout=10)
+    with (root/"aperture-q35.bin").open("xb") as f:
+        f.write(data)
+    regression.sauver(root/"flatview.json", dict(commande=cmd, fenetre=struct.unpack("<QQ",data),
+                      cpu_demarre=False, verrou_libere="liberation" in verrou))
+
+
+def accord(root, profil, **entrees):
+    # Application de la décision permanente uniquement à l'inactif et à cette campagne.
+    dossier=root/"accords"
+    dossier.mkdir(mode=0o700,exist_ok=True)
+    os.environ["NOVAOS_ACCORD_OVMF"]=str(dossier)
+    demande=dict(version=1, profil=profil, destination=str(root/"inactif/admission.fd"),
+                 entrees=entrees, variables=list(PROFILS[profil]))
+    ident=sha256(json.dumps(demande,sort_keys=True,separators=(",",":")).encode()).hexdigest()
+    with (dossier/(ident+".json")).open("x") as f:
+        os.chmod(f.name,0o600)
+        json.dump(dict(demande,expire_unix=int(time.time())+600),f)
+
+
+def campagne(root, operation, cas, serie):
+    bank=root/"inactif/admission.fd"
+    if operation=="flatview":
+        return mesurer_plateforme(root)
+    if operation=="retirer":
+        return subprocess.run([sys.executable,"-B",Path(__file__).with_name("banc.py"),root,"cloture","retirer"], check=True)
+    if operation in ("port", "nsh"):
+        run=root/(operation+(serie or ""))
+        # Le banc historique charge plusieurs modules également nommés banc.
+        commande=[sys.executable,"-B",Path(__file__).with_name("banc.py"),root,run.name]
+        subprocess.run(commande+["image","--profil","icmp"],check=True)
+        ident=json.loads((run/"entrees.json").read_bytes())
+        accord(root,"initialisation-ovmf-a8",fichier=live.digest(bank),firmware=FW_SHA,
+               image=ident["image"],essai=str(run))
+        options=["--terminal"] if operation=="nsh" else []
+        subprocess.run(commande+["vm","--profil","icmp"]+options,check=True)
+        o=json.loads((run/"controle.json").read_bytes())["ovmf"]
+        mac=o["mac_status_qmp"]
+        require(mac&2 and ((mac>>6)&3)<3, "Lien 82574L non résolu")
+        mbps=(10,100,1000)[(mac>>6)&3]
+        duplex="full-duplex" if mac&1 else "half-duplex"
+        serie=(run/"serie.log").read_text(errors="replace")
+        sorties=[bytes.fromhex(m).decode() for m in re.findall(r"^DEBUG pid=\d+ ([0-9a-f]+)$",serie,re.M)]
+        attendus=[f"net1 {s} {mbps} Mb/s {duplex} | RX 1 TX 1\n" for s in ("lien à l’ouverture","link at open")]
+        require(sorties==attendus and len(o["pair"])==2,"Sorties netctl, état MAC ou trames divergents")
+        regression.sauver(run/"netctl.json",dict(sorties=sorties,mac_status_qmp=mac,
+                           rx=len(o["pair"])//2,tx=len(o["pair"])//2))
+        return
+    temoin=operation=="temoin"
+    nom="temoin" if temoin else "final"
+    image=root/(nom+".img")
+    digest=regression.verifier(image,root/nom/"stage")
+    if operation=="copie":
+        verrou={}
+        with qualification(root.parent.parent/"OS-worktrees",verrou,action="Création unique du magasin 5M"):
+            require(not (root/"retrait.json").exists(), "Campagne déjà retirée")
+            accord(root,"copie-execution-a8",magasin=OFF,firmware=FW_SHA,image=digest)
+            regression.preparer(root,"inactif",image_inactive=digest)
+        return
+    essai="mmio-"+nom+"-"+cas+("-"+serie if serie else "")
+    accord(root,"initialisation-ovmf-a8",fichier=live.digest(bank),firmware=FW_SHA,
+           image=digest,essai=str(bank.parent/essai))
+    def prevol(q):
+        require(not q.call("query-status")["running"] and
+                aperture(q)==(root/"aperture-q35.bin").read_bytes(),"Identité de la FlatView avant CPU")
+    def verifier(q,debut,lignes):
+        resultat=observer(q,debut,lignes,remise=True)
+        # Le témoin passif lit indépendamment la configuration par QMP. Comparer
+        # ses résultats complets aux lignes du second lecteur natif après EBS.
+        ecam=[]
+        for ligne in resultat["observations_pcie"]:
+            f=re.fullmatch(r"A8 Heritage \S+ 0000:([0-9a-f]{4}) BME [01] PCIe [0-9a-f]+ ACS (\S+)",ligne)
+            if not f:
+                continue
+            compte=re.compile(rf"A8 RID {f[1]} ATS PRI PASID cap/actif (\w+/\w+) ")
+            flags=next((m[1] for l in lignes if (m:=compte.match(l))),"0/0")
+            prefixe=f"A8 ECAM {f[1]} ACS {f[2]} ATS/PRI/PASID {flags}"
+            require(any(l==prefixe or l==prefixe+" | taille inconnue ailleurs" for l in lignes),
+                    "ECAM natif divergent de QMP")
+            ecam.append(prefixe)
+        require(ecam and "A8 PCIEXBAR et MCFG concordants | ECAM CPU RO UC NX" in lignes,
+                "Accès ECAM générique absent")
+        resultat["ecam_natif_verifie"]=ecam
+        b,n=struct.unpack("<QQ",aperture(q))
+        window=(b,b+n-1)
+        regs={k:_register(q,window,o,w) for k,o,w in
+              (("VER",0,4),("CAP",8,8),("ECAP",16,8),("GSTS",28,4),("FSTS",52,4),("RTADDR",32,8))}
+        for name,bit,off in (("IQA",2,0x90),("IRTA",8,0xb8)):
+            if regs["ECAP"] & bit:
+                regs[name]=_register(q,window,off,8)
+        if temoin or "non etablis" not in resultat["observation_noyau"]:
+            src=[l for l in lignes if l.startswith(f"A8 Reservation MMIO {b:x} ")]
+            require(len(src)==1 and (not temoin or "FlatView Q35 labo" in src[0] or "PI GCD" in src[0]),
+                    "Provenance du mapping invité")
+            pres=lambda k: str(int(bool(regs[k] & ~4095))) if k in regs else "n/a"
+            require(f"A8 Ressources programmees RT {pres('RTADDR')} IQ {pres('IQA')} IR {pres('IRTA')} | propriete inconnue" in lignes,
+                    "Interprétation des pointeurs opaques")
+        resultat["lectures_independantes"]=regs
+        return resultat
+    regression.mesurer(root,cas,essai,image_inactive=digest,observation=verifier,temoin_mmio=temoin,prevol=prevol)
+
+
+if __name__=="__main__":
+    cli=argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("racine",type=Path)
+    cli.add_argument("operation",choices=["flatview","copie","candidat","temoin","port","nsh","retirer"])
+    cli.add_argument("cas",nargs="?",default="quad",choices=["mono","duo","quad","discontinu","nouveau-irq0","efi-inactif"])
+    cli.add_argument("--serie",type=lambda s: s if re.fullmatch(r"[a-z0-9]+",s) else
+                     cli.error("Nom de série alphanumérique requis"))
+    a=cli.parse_args()
+    root=a.racine.resolve(strict=True)
+    require(root==NOVA.parent.parent/"OS-build/vtd-mmio-physique" and root.stat().st_mode & 0o077==0,
+            "Répertoire privé de campagne")
+    campagne(root,a.operation,a.cas,a.serie)

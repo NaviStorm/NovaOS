@@ -121,7 +121,7 @@ def attendre(marque, delai=65):
     raise ValueError(f"Jalon {marque!r} absent : {serie[-500:]!r}")
 
 
-def inspecter(out, image, media, banque, fd, cas, controles, observation=None):
+def inspecter(out, image, media, banque, fd, cas, controles, observation=None, prevol=None):
     n, sockets, cores, smt, x2, resolution, couper = CAS[cas]
     topo = f"{n},sockets={sockets},cores={cores},threads={smt}"
     noms = ("NOVA6B_PROGRES", "NOVA6B1_CAL", "NOVA6B1_IRQ", "nova_a8_terminal")
@@ -147,6 +147,8 @@ def inspecter(out, image, media, banque, fd, cas, controles, observation=None):
         ) as q,
         debugger() as d,
     ):
+        if prevol:
+            prevol(q)
         d.sock.settimeout(100)
         live.atteindre(d, syms["novaos::main_thread"])
         sata = q.stats()
@@ -326,19 +328,28 @@ def points_efi(root):
     return tuple(sorted(points))
 
 
-def mesurer(root, cas, essai, *, image_inactive=CANDIDAT, observation=None):
+def mesurer(root, cas, essai, *, image_inactive=CANDIDAT, observation=None, temoin_mmio=False, prevol=None):
     require(re.fullmatch(r"[a-z0-9-]+", essai) is not None, "Nom essai")
     mode = "actif" if cas in ("actif", "efi-actif") else "inactif"
     banque = verifier_chemins(root, mode)
     ref = originaux()
     initial = records(ref[mode])
     historique = cas == "ancien-irq0"
-    media = root / ("ancien" if historique else "final")
+    if temoin_mmio:
+        require(
+            root.name == "vtd-mmio-physique"
+            and mode == "inactif"
+            and not historique
+            and not cas.startswith("efi-")
+            and callable(prevol),
+            "Le témoin MMIO exige le prévol du banc noyau inactif",
+        )
+    media = root / ("ancien" if historique else "temoin" if temoin_mmio else "final")
     img = (
         root.parent.parent
         / "OS-archives/a8-developpement-physique/novaos-a8-developpement-4005560320.img"
         if historique
-        else root / "final.img"
+        else root / (media.name+".img")
     )
     attendu = IMAGE if historique else (image_inactive if mode == "inactif" else CANDIDAT)
     require(
@@ -436,7 +447,7 @@ def mesurer(root, cas, essai, *, image_inactive=CANDIDAT, observation=None):
                         "Écriture NVRAM après entrée",
                     )
                 else:
-                    preuve = inspecter(run, img, media, banque, fd, cas, controle, observation)
+                    preuve = inspecter(run, img, media, banque, fd, cas, controle, observation, prevol)
         sauver(run / "resultat.json", dict(image=attendu, cas=cas, **preuve))
     finally:
         require(ref == originaux(), "Magasin original différent")

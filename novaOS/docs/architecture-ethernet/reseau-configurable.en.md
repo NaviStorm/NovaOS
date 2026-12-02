@@ -64,3 +64,9 @@ Rust `Frame` methods encode, decode and validate control messages locally. The C
 | REFUSED (12) | Incompatible state, occupied resource or missing draft. |
 
 This profile qualifies one NIC, two principals and, per principal, one UDP socket and one TCP lane supporting a listener and an accepted connection. The lab provisions eight static routes and 32 tuple reservations. These budgets and implementation limits are distinct from the protocol port space. Supporting additional callers and concurrent connections requires tables sized for delegated resources. Qualification covers static configuration under QEMU. Physical admission A8 remains closed.
+
+### Observing the Q35 hardware port
+
+On the qualified 82574L service, `netctl port` queries the session's port. The Rust SDK exposes `Session::port_status(generation)`. The call requires delegated channels and OBSERVE. The command discovers the generation before reading. Speed and duplex were sampled when the link opened. RX counts frames received by the port and TX counts completed transmissions in this incarnation. Reading preserves both counters. A stale generation returns REVOKED. An observer attempting configuration receives DENIED. Other service implementations may reject the operation.
+
+NCFG v1 retains its 64-byte header. A successful operation 13 appends 24 little-endian bytes. Bytes 0–1 contain speed in Mbit/s, byte 2 contains duplex (0 or 1), bytes 3–7 are zero, and bytes 8–15 and 16–23 contain RX and TX respectively. The service enforces capabilities and the SDK validates length and generation. Errors use the existing header. Qualification covers Rust, the bilingual command and its use from nsh. [Evidence and limitations](../validation/vtd-mmio-physique/README.en.md)

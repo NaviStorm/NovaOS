@@ -103,7 +103,12 @@ fn annexe_pcie_liee_a_la_fonction_et_versions_anterieures() {
     p[108..112].copy_from_slice(&[31,0,29,0]);
     let o = rapport::lire(&p).unwrap().fonctions[0].pcie.unwrap();
     assert_eq!((o.acs,o.commande,o.disponibles,o.actifs), (Some((31,29)),4,7,3));
-    for (offset, val) in [(96,1),(98,1),(100,1),(102,0),(103,8),(105,2),(107,8),(76,0),(77,3)] {
+    let mut v3=p;
+    v3[77]=3;
+    assert!(rapport::lire(&v3).unwrap().ressources.is_none());
+    v3[112..120].copy_from_slice(b"NVMMIO01");
+    assert!(rapport::lire(&v3).unwrap().ressources.is_some());
+    for (offset, val) in [(96,1),(98,1),(100,1),(102,0),(103,8),(105,2),(107,8),(76,0),(77,4)] {
         let mut c = p; c[offset]=val;
         assert!(rapport::lire(&c).is_err());
     }

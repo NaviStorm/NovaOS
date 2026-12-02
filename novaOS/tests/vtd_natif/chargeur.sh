@@ -5,7 +5,7 @@ racine=$(cd "$(dirname "$0")/../.." && pwd -P)
 build=$(cd "$racine/../../OS-build" && pwd -P)
 parent=$(cd "$(dirname "$2")" && pwd -P)
 case "$parent" in
-    "$build/vtd-backend-production"|"$build/vtd-multidomaines-physiques"|"$build/vtd-remise-materielle") ;;
+    "$build/vtd-backend-production"|"$build/vtd-multidomaines-physiques"|"$build/vtd-remise-materielle"|"$build/vtd-mmio-physique") ;;
     *) exit 2 ;;
 esac
 [ "$(basename "$2")" = limine ] || exit 2

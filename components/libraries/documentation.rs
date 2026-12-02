@@ -44,12 +44,12 @@ pub static PAGES: &[Page] = &[
     Page {
         name:"netctl",provider:"shell",
         description:Text("Inspect or configure the delegated IP interface.","Consulter ou configurer l’interface IP déléguée."),
-        syntax:Text::same("netctl show | route show | address set ADDRESS/PREFIX | route add NETWORK/PREFIX via GATEWAY | route del NETWORK/PREFIX | lease|renew|release 4|6 | prefix 6 | dns show|auto|set ADDRESS... | resolve NAME A|AAAA"),
+        syntax:Text::same("netctl show | port | route show | address set ADDRESS/PREFIX | route add NETWORK/PREFIX via GATEWAY | route del NETWORK/PREFIX | lease|renew|release 4|6 | prefix 6 | dns show|auto|set ADDRESS... | resolve NAME A|AAAA"),
         arguments:Text("Use 4/6 for the lease family. dns set accepts a list of admitted addresses. dns auto restores DHCP DNS.","4/6 choisit la famille du bail. dns set accepte une liste d’adresses admises. dns auto rétablit les DNS de DHCP."),
         examples:Text::same("netctl show ; netctl lease 4 ; netctl dns show ; netctl resolve node.test AAAA"),
         rights:Text("OBSERVE reads interface state. CONFIGURE changes leases and DNS servers. RESOLVE submits DNS questions.","OBSERVE lit l’état de l’interface. CONFIGURE modifie les baux et les serveurs DNS. RESOLVE interroge le DNS."),
         effects:Text("A successful update publishes one generation.","Une modification réussie publie une génération."),
-        limits:Text("Requires delegated network service channels. Live sockets can delay configuration.","Nécessite les canaux délégués du service réseau. Des sockets ouvertes peuvent différer une modification."),
+        limits:Text("port reports the link at open and current session RX/TX counts on the Q35 82574L service. Requires delegated network channels. Live sockets can delay configuration.","port indique le lien à l’ouverture et les compteurs RX/TX de la session sur le service 82574L Q35. Nécessite les canaux réseau délégués. Des sockets ouvertes peuvent différer une modification."),
         topics:&[],
     },
     Page {

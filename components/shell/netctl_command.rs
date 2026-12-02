@@ -170,6 +170,13 @@ pub fn run(s: &mut Session, args: &[&str], w: &mut impl Write, fr: bool) -> Resu
         return Ok(());
     }
     match args {
+        ["port"] => {
+            let p=s.port_status(info.generation)?;
+            let label=if fr {"lien à l’ouverture"} else {"link at open"};
+            let duplex=if p.full_duplex {"full-duplex"} else {"half-duplex"};
+            output(w,format_args!("net{} {label} {} Mb/s {duplex} | RX {} TX {}\n",
+                info.interface,p.mbps,p.received,p.completed_tx))
+        }
         [] | ["show"] => {
             let rows = [
                 s.request(Frame::new(Op::Interface4))?,

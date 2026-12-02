@@ -19,8 +19,12 @@ subprocess.run([*flags,'--crate-name','e1000e','--cfg','famille_e1000e','--cfg',
                 f'-Clink-arg=-T{n}/user/gestionnaire-4d/acteur.ld','-L',out,*externes,
                 n/'user/ethernet-pci/acteur.rs','-o',out/'82574-natif.elf'],check=True)
 
+sdk = out / "libnova_system_82574.rlib"
+subprocess.run([*flags, "--crate-name", "nova_system", "--crate-type=rlib",
+                "--cfg", 'feature="network-v1"', n/"libs/nova-system/src/lib.rs", "-o", sdk], check=True)
 for role in ("service", "client"):
     subprocess.run([*flags, "--crate-name", "ethernet_" + role, "--cfg", "ethernet_ipv4",
                     "--cfg", "ethernet_82574", "-Cstrip=symbols", "-Clink-arg=-zmax-page-size=4096",
                     f"-Clink-arg=-T{n}/user/novafs/service.ld",
+                    *(["--extern", f"nova_system={sdk}"] if role=="client" else []),
                     n / f"user/ethernet/{role}.rs", "-o", out / f"82574-{role}.elf"], check=True)

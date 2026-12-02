@@ -37,6 +37,9 @@ mod tests {
         desc[32] = 1;
         let p = 0xfed90000;
         assert_eq!(page_mmio_efi(&desc, 40, p, &[p]), Ok(()));
+        desc[39] = 0x80;
+        assert_eq!(page_mmio_efi(&desc, 40, p, &[p]), Err("ressource runtime EFI"));
+        desc[39] = 0;
         desc[24] = 2;
         assert_eq!(page_mmio_efi(&desc, 40, p, &[p]), Err("aperture EFI non attribuee"));
         assert_eq!(page_mmio_efi(&desc, 40, p, &[p, p]), Err("aperture EFI non attribuee"));

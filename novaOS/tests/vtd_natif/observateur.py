@@ -204,6 +204,7 @@ def suivre(q,debug,elf,run,pair,journal,mode):
                     journal["tables_avant"]=niv(q,run)
                     if mode == "icmp":
                         journal["propres"] = etat_drhd(q)
+                        journal["mac_status_qmp"]=lecture(q,journal["bars"]["38/0"][1]+8,4)
                 elif nom=="nova_vtd_reemploi_observable":
                     etat=journal["tables_avant"]
                     exiger(niv(q,run,feuilles=(),route=False)["fsts"]==0,"Réemploi avant retrait")

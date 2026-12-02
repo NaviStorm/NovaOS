@@ -64,3 +64,9 @@ Les méthodes Rust de `Frame` encodent, décodent et valident les messages local
 | REFUSED (12) | État incompatible, ressource occupée ou opération sans brouillon. |
 
 Le profil qualifie un NIC, deux titulaires et, par titulaire, une socket UDP et une voie TCP avec écoute et connexion acceptée. Le banc provisionne huit routes statiques et 32 réservations de tuples. Ces budgets et ces limites d’implémentation sont distincts du nombre de ports du protocole. Le passage à davantage de titulaires et de connexions demandera des tables dimensionnées d’après les ressources déléguées. La qualification couvre le laboratoire QEMU en configuration statique. Les conditions du profil matériel A8 restent fermées.
+
+### Observation du port matériel Q35
+
+Sur le service 82574L qualifié, `netctl port` interroge le port de la session. Le SDK Rust expose `Session::port_status(generation)`. L'appel requiert les canaux délégués et le droit OBSERVE. La commande découvre la génération avant lecture. La vitesse et le duplex proviennent de l'ouverture du lien. RX compte les trames reçues par le port et TX les émissions terminées dans cette incarnation. Une lecture successive garde ces compteurs. Une génération périmée renvoie REVOKED, une configuration par l'observateur renvoie DENIED. Une autre implémentation du service peut refuser l'opération.
+
+NCFG v1 conserve son en-tête de 64 octets. L'opération 13 réussie ajoute 24 octets en ordre little-endian. La vitesse en Mbit/s occupe les octets 0–1, le duplex l'octet 2 (0 ou 1), les octets 3–7 valent zéro, RX et TX occupent respectivement les octets 8–15 et 16–23. Le service gère les capacités, le SDK valide longueur et génération. Le gestionnaire d'erreur utilise l'en-tête habituel. La qualification porte sur Rust, la commande bilingue et son utilisation dans nsh. [Preuves et limites](../validation/vtd-mmio-physique/README.md)

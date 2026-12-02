@@ -144,6 +144,22 @@ impl Session {
 
     /// Une seule opération en vol sur le couple de capacités.
     pub fn request(&mut self, m: Frame) -> Result<Frame, u64> {
+        self.request_with(m, |r, tail| {
+            if tail.is_empty() {Ok(r)} else {Err(abi::BAD_ARGUMENT)}
+        })
+    }
+
+    /// Échantillon du lien à l’ouverture et compteurs du port pour cette incarnation.
+    pub fn port_status(&mut self, generation:u64) -> Result<wire::PortStatus,u64> {
+        let mut q=Frame::new(Op::PortStatus);
+        q.generation=generation;
+        self.request_with(q, |r,tail| {
+            if r.generation!=generation {return Err(abi::REVOKED);}
+            wire::PortStatus::decode(tail).ok_or(abi::BAD_ARGUMENT)
+        })
+    }
+
+    fn request_with<T>(&mut self, m:Frame, lire:impl FnOnce(Frame,&[u8])->Result<T,u64>)->Result<T,u64> {
         if !m.valid_request() {
             return Err(abi::BAD_ARGUMENT);
         }
@@ -163,14 +179,16 @@ impl Session {
             if r.tag != tag {
                 return Err(abi::BAD_ARGUMENT);
             }
-            let reply = Frame::decode(&r.payload[..r.len as usize]).ok_or(abi::BAD_ARGUMENT)?;
+            let bytes=r.payload.get(..r.len as usize).ok_or(abi::BAD_ARGUMENT)?;
+            let (head,tail)=bytes.split_at_checked(wire::SIZE).ok_or(abi::BAD_ARGUMENT)?;
+            let reply = Frame::decode(head).ok_or(abi::BAD_ARGUMENT)?;
             if reply.op != m.op || reply.interface != m.interface {
                 return Err(abi::BAD_ARGUMENT);
             }
             if reply.status != 0 {
                 return Err(reply.status.into());
             }
-            return Ok(reply);
+            return lire(reply,tail);
         }
     }
 }

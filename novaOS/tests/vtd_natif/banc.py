@@ -1,5 +1,6 @@
 """Banc Q35 isolé. Le noyau est seul à pouvoir écrire les registres VT-d."""
 import argparse
+from contextlib import nullcontext
 from hashlib import blake2b
 import json
 import os
@@ -98,7 +99,7 @@ def medium(root, run, mode):
     (run / "entrees.json").write_text(json.dumps(dict(image=digest, noyau=h(data), profil=mode))+"\n")
 
 
-def executer(root, run, mode, topo="1"):
+def executer(root, run, mode, topo="1", *, terminal=False):
     multi = mode in MULTI
     image = run / "demarrage.img"
     ident = json.loads((run / "entrees.json").read_bytes())
@@ -168,6 +169,11 @@ def executer(root, run, mode, topo="1"):
                         args+=["-trace","enable="+evenement]
                     if mode == "icmp":
                         args += ["-trace", "enable=e1000e_tx_descr", "-trace", "enable=e1000e_rx_descr"]
+                    if terminal:
+                        require(mode == "icmp" and root == NOVA.parent.parent/"OS-build/vtd-mmio-physique", "Profil console")
+                        indice = args.index("-serial")
+                        args[indice:indice+2] = ["-chardev", "socket,id=nsh,path=terminal.sock,server=on,wait=off,logfile=serie.log",
+                                                  "-serial", "chardev:nsh"]
                     with subprocess.Popen(args,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=log,
                                           pass_fds=(lecture.fileno(),fd.fileno(),nic.fileno()),bufsize=0,cwd=run) as vm:
                         try:
@@ -177,7 +183,11 @@ def executer(root, run, mode, topo="1"):
                                 from multidomaines import suivre as observer
                             else:
                                 observer=suivre
-                            observer(q,regression.live.Debug,root/"cargo/x86_64-unknown-none/release/novaos",run,temoin,journal,mode)
+                            from nsh_q35 import saisie
+                            with (saisie(run) if terminal else nullcontext()) as dialogue:
+                                observer(q,regression.live.Debug,root/"cargo/x86_64-unknown-none/release/novaos",run,temoin,journal,mode)
+                            if terminal:
+                                journal["nsh"] = dialogue
                             raw=(run/"serie.log").read_text(errors="replace")
                             lines=[x for x in raw.splitlines() if x.startswith(("VTDM","PROC pid="))]
                             require(lines and lines[-1].startswith("VTDM terminal"), "Verdict noyau absent")
@@ -221,6 +231,8 @@ def retirer(root):
         avant_ouverture = []
         actifs=list(root.glob("*/controle.json"))
         passifs=list(banque.parent.glob("passif-*-controle.json"))
+        if root == NOVA.parent.parent/"OS-build/vtd-mmio-physique":
+            passifs.extend(banque.parent.glob("mmio-*-controle.json"))
         for path in sorted(actifs+passifs, key=lambda p:p.stat().st_mtime_ns):
             d=json.loads(path.read_bytes())
             if path in passifs:
@@ -264,10 +276,12 @@ if __name__=="__main__":
     cli.add_argument("cas")
     cli.add_argument("action",choices=("image","copie","vm","retirer"))
     cli.add_argument("--profil",choices=PROFILS+MULTI,default="msi")
+    cli.add_argument("--terminal",action="store_true")
     cli.add_argument("--topologie",choices=("1","2","4","8","4,sockets=1,cores=2,threads=2","6,sockets=2,cores=3,threads=1"),default="1")
     a=cli.parse_args()
     root=a.racine.resolve(strict=True)
-    require(root in (NOVA.parent.parent/"OS-build/vtd-backend-production",NOVA.parent.parent/"OS-build/vtd-multidomaines-physiques",NOVA.parent.parent/"OS-build/vtd-remise-materielle") and
+    require((root in (NOVA.parent.parent/"OS-build/vtd-backend-production",NOVA.parent.parent/"OS-build/vtd-multidomaines-physiques",NOVA.parent.parent/"OS-build/vtd-remise-materielle") or
+             root == NOVA.parent.parent/"OS-build/vtd-mmio-physique" and a.action in ("image","vm","retirer")) and
             (a.cas.isalnum() or a.cas=="sans-unite"),"Chemin privé")
     run=root/a.cas
     if a.action=="image":
@@ -276,4 +290,4 @@ if __name__=="__main__":
     elif a.action=="copie":
         regression.preparer(root,"inactif",image_inactive=json.loads((run/"entrees.json").read_bytes())["image"])
     elif a.action=="retirer": retirer(root)
-    else: executer(root,run,a.profil,a.topologie)
+    else: executer(root,run,a.profil,a.topologie,terminal=a.terminal)

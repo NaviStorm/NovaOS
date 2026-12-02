@@ -19,6 +19,33 @@ pub const COMMIT: u8 = 9;
 pub const ABORT: u8 = 10;
 pub const BOUND_PORT: u8 = 11;
 pub const CLOSE: u8 = 12;
+pub const PORT_STATUS: u8 = 13;
+
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub struct PortStatus {
+    pub mbps:u16,
+    pub full_duplex:bool,
+    pub received:u64,
+    pub completed_tx:u64,
+}
+impl PortStatus {
+    pub const SIZE:usize=24;
+    pub fn encode(self)->[u8;Self::SIZE] {
+        let mut b=[0;Self::SIZE];
+        b[..2].copy_from_slice(&self.mbps.to_le_bytes());
+        b[2]=u8::from(self.full_duplex);
+        b[8..16].copy_from_slice(&self.received.to_le_bytes());
+        b[16..24].copy_from_slice(&self.completed_tx.to_le_bytes());
+        b
+    }
+    pub fn decode(b:&[u8])->Option<Self>{
+        if b.len()!=Self::SIZE || b[2]>1 || b[3..8]!=[0;5] {return None;}
+        let mbps=u16::from_le_bytes(b[..2].try_into().ok()?);
+        Some(Self{mbps:core::num::NonZeroU16::new(mbps)?.get(), full_duplex:b[2]!=0,
+            received:u64::from_le_bytes(b[8..16].try_into().ok()?),
+            completed_tx:u64::from_le_bytes(b[16..24].try_into().ok()?)})
+    }
+}
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 #[repr(u8)]
@@ -35,6 +62,7 @@ pub enum Op {
     Abort = ABORT,
     BoundPort = BOUND_PORT,
     Close = CLOSE,
+    PortStatus = PORT_STATUS,
 }
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub struct Frame {
@@ -121,6 +149,7 @@ impl Frame {
             ABORT => Op::Abort,
             BOUND_PORT => Op::BoundPort,
             CLOSE => Op::Close,
+            PORT_STATUS => Op::PortStatus,
             _ => return None,
         };
         Some(Self {
@@ -142,6 +171,7 @@ impl Frame {
             return false;
         }
         match self.op {
+            Op::PortStatus => self.generation!=0 && self.prefix==0 && self.address.is_none() && self.gateway.is_none(),
             Op::BoundPort => {
                 matches!(self.value, 6 | 17)
                     && self.address.is_none()

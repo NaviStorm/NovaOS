@@ -18,7 +18,7 @@ def run(argv, env):
     subprocess.run(argv, env=env, cwd=NOVA, check=True)
 
 
-def assembler(out, source):
+def assembler(out, source, temoin=None):
     out = out.resolve()
     root = (NOVA.parent.parent / "OS-build").resolve(strict=True)
     if root not in out.parents or shutil.disk_usage(root).free < 32 << 30:
@@ -27,10 +27,10 @@ def assembler(out, source):
     construire_paquets(
         out / "paquets", 68 << 20, identification=True, paquets_seuls=True
     )
-    return compiler_systeme(out, source)
+    return compiler_systeme(out, source, temoin)
 
 
-def compiler_systeme(out, source):
+def compiler_systeme(out, source, temoin=None):
     cfg = {
         **os.environ,
         "PATH": "/opt/homebrew/opt/llvm/bin:" + os.environ["PATH"],
@@ -92,7 +92,13 @@ def compiler_systeme(out, source):
     release = out / "cargo/x86_64-unknown-none/release"
     cfg["NOVA_A8_GESTIONNAIRE"] = str(release / "inventaire")
     cfg["CARGO_ENCODED_RUSTFLAGS"] = "\x1f".join(opts)
-    run([*cargo, "-p", "novaos", "--features", "live-admission-a8"], cfg)
+    feature = "live-admission-a8"
+    if temoin is not None:
+        if out.name != "temoin" or temoin.resolve(strict=True) != out.parent / "aperture-q35.bin":
+            raise ValueError("Le témoin est réservé au binaire de laboratoire distinct")
+        cfg["NOVA_Q35_MMIO_RESOURCE"] = str(temoin.resolve())
+        feature = "mmio-temoin-q35"
+    run([*cargo, "-p", "novaos", "--features", feature], cfg)
     stage = out / "stage"
     stage.mkdir()
     run(
@@ -173,5 +179,6 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("sortie", type=Path)
     p.add_argument("source_limine", type=Path)
+    p.add_argument("--temoin-q35", type=Path)
     a = p.parse_args()
-    assembler(a.sortie, a.source_limine.resolve(strict=True))
+    assembler(a.sortie, a.source_limine.resolve(strict=True), a.temoin_q35)
