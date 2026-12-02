@@ -1,0 +1,62 @@
+{
+  "image": "a4fac80fe582fa03aca297258e08340f3ee31c232d87878dca4802ca73686964",
+  "constat": {
+    "remise_post_ebs": true,
+    "termine_firmware": 2393,
+    "pages_qr": 11,
+    "compteurs_avant": {
+      "interne": {
+        "rd_bytes": 0,
+        "wr_bytes": 0,
+        "rd_operations": 0,
+        "wr_operations": 0,
+        "flush_operations": 0,
+        "unmap_operations": 0
+      },
+      "usb5n": {
+        "rd_bytes": 0,
+        "wr_bytes": 0,
+        "rd_operations": 0,
+        "wr_operations": 0,
+        "flush_operations": 0,
+        "unmap_operations": 0
+      },
+      "sata6c": {
+        "rd_bytes": 0,
+        "wr_bytes": 0,
+        "rd_operations": 0,
+        "wr_operations": 0,
+        "flush_operations": 0,
+        "unmap_operations": 0
+      }
+    },
+    "compteurs_fin": {
+      "interne": {
+        "rd_bytes": 0,
+        "wr_bytes": 0,
+        "rd_operations": 0,
+        "wr_operations": 0,
+        "flush_operations": 0,
+        "unmap_operations": 0
+      },
+      "usb5n": {
+        "rd_bytes": 42419200,
+        "wr_bytes": 0,
+        "rd_operations": 790,
+        "wr_operations": 0,
+        "flush_operations": 0,
+        "unmap_operations": 0
+      },
+      "sata6c": {
+        "rd_bytes": 0,
+        "wr_bytes": 0,
+        "rd_operations": 0,
+        "wr_operations": 0,
+        "flush_operations": 0,
+        "unmap_operations": 0
+      }
+    },
+    "tables": "c9a58837ce66bfee5dc912b345bdd920b7f74f301da88b02d0d0430903ac6eaf",
+    "archive_6c_compatible": true
+  }
+}

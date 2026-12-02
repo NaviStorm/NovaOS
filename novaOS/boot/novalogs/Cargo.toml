@@ -1,0 +1,15 @@
+[package]
+name = "novalogs-qualification"
+version = "0.1.0"
+edition = "2024"
+publish = false
+license = "MIT"
+
+[workspace]
+
+[dev-dependencies]
+sha2 = { version = "=0.10.9", default-features = false, features = ["force-soft"] }
+
+[[test]]
+name = "publication"
+path = "qualification.rs"

@@ -1,0 +1,177 @@
+[sans-bail]
+NovaOS v0.20.0
+SMP LAPIC xAPIC
+A8 Console paginee 8x8 | journal RAM
+A8 Surface 2048x2048 | 256 colonnes 256 lignes dont 1 de statut
+A8 CPU en ligne 0001 / 1 | xAPIC etape 5 erreur 0 IRQ 2
+A8 Avant APIC : ticks 2 | capture 1 ticks en 7822 us
+A8 Secure Boot inactif | origine USB UEFI | confiance reduite
+A8 Ressources EFI complet (0) 0000:00:00.0 detail 0002 EFI 0000000000000000
+A8 Plages PCI exclues | incertaines false | imbriquees true | recouvrements non attribues false
+A8 Pont EFI stable | PCIEXBAR 00000000e0000001 | MCHBAR 0000000000000000
+A8 Decodeur EFI actif e0000000 256 Mio | lecture native separee
+A8 Modele SMBIOS : Q35 temoin passif
+A8 CPU QEMU TCG CPU version 2.5+ [00000663]
+A8 RAM utilisable (carte Limine) : 251 Mio
+A8 VT-d : 1 DRHD declares | droits effectifs inconnus
+A8 DMAR declarations : DRHD 1 | RMRR 0 | autres 0
+A8 PCIEXBAR et MCFG concordants | ECAM CPU RO UC NX
+A8 Decodeurs VT-d du chipset indisponibles : MCHBAR indisponible
+A8 ECAM 0010 ACS absent ATS/PRI/PASID 0/0
+A8 ECAM 0018 ACS absent ATS/PRI/PASID 0/0 | taille inconnue ailleurs
+A8 DRHD fed90000 | registres non etablis : aucune aperture PI attribuable
+A8 PCI 0000:00:00.0 8086:29c0 aucun
+A8 PCI 0000:00:01.0 1234:1111 aucun
+A8 PCI 0000:00:02.0 1b36:000d aucun
+A8 PCI 0000:00:03.0 8086:10d3 e1000e 82574L
+A8 PCI BME 1 BAR0 attr 80 | MSI 1/0 MSI-X 1/0
+A8 VT-d : unite candidate partagee avec le stockage
+A8 RID 0018 DRHD fed90000 RMRR 0 USB partage 1
+A8 PCI 0000:00:04.0 8086:100e aucun
+A8 PCI 0000:00:1f.0 8086:2918 aucun
+A8 PCI 0000:00:1f.2 8086:2922 aucun
+A8 PCI 0000:00:1f.3 8086:2930 aucun
+A8 Heritage USB 0000:0010 BME 1 PCIe 9 ACS absent
+A8 Heritage reseau 0000:0018 BME 1 PCIe 9 ACS absent
+A8 RID 0018 ATS PRI PASID cap/actif 0/0 (bits 1/2/4)
+A8 Heritage reseau 0000:0020 BME 1 PCIe non declare
+A8 Heritage stockage 0000:00fa BME 1 PCIe non declare
+A8 Remise absente : alias, PHY et DMA en vol non prouves
+A8 ACPI IOAPIC : selectionne
+A8 ACPI HPET : conflit
+A8 Pilotes Ethernet identifies en Ring 3 : 1 | actifs : 0
+A8 Q35 temoin passif | CPU 00000663 | 251 Mio | Secure Boot inactif
+A8 Activation refusee : domaine, IRQ, PHY et drainage non prouves
+A8 Developpement | confiance reduite | composants verifies
+A8 NOVALOGS REFUS | bail post-EBS absent, expire ou retire | secours QR
+NVQR 1/12
+NVQR 2/12
+NVQR 3/12
+NVQR 4/12
+NVQR 5/12
+NVQR 6/12
+NVQR 7/12
+NVQR 8/12
+NVQR 9/12
+NVQR 10/12
+NVQR 11/12
+NVQR 12/12
+A8 Collecte PCI QR terminee
+A8 VERDICT PASSIF OK | arret local | A8 ferme
+Console RAM UTF-8 2185/4096 octets
+
+[clone]
+NovaOS v0.20.0
+SMP LAPIC xAPIC
+A8 Console paginee 8x8 | journal RAM
+A8 Surface 2048x2048 | 256 colonnes 256 lignes dont 1 de statut
+A8 CPU en ligne 0001 / 1 | xAPIC etape 5 erreur 0 IRQ 2
+A8 Avant APIC : ticks 3 | capture 2 ticks en 7980 us
+A8 Secure Boot inactif | origine USB UEFI | confiance reduite
+A8 Ressources EFI complet (0) 0000:00:00.0 detail 0002 EFI 0000000000000000
+A8 Plages PCI exclues | incertaines false | imbriquees true | recouvrements non attribues false
+A8 Pont EFI stable | PCIEXBAR 00000000e0000001 | MCHBAR 0000000000000000
+A8 Decodeur EFI actif e0000000 256 Mio | lecture native separee
+A8 Modele SMBIOS : Q35 temoin passif
+A8 CPU QEMU TCG CPU version 2.5+ [00000663]
+A8 RAM utilisable (carte Limine) : 251 Mio
+A8 VT-d : 1 DRHD declares | droits effectifs inconnus
+A8 DMAR declarations : DRHD 1 | RMRR 0 | autres 0
+A8 PCIEXBAR et MCFG concordants | ECAM CPU RO UC NX
+A8 Decodeurs VT-d du chipset indisponibles : MCHBAR indisponible
+A8 ECAM 0010 ACS absent ATS/PRI/PASID 0/0
+A8 ECAM 0018 ACS absent ATS/PRI/PASID 0/0 | taille inconnue ailleurs
+A8 DRHD fed90000 | registres non etablis : aucune aperture PI attribuable
+A8 PCI 0000:00:00.0 8086:29c0 aucun
+A8 PCI 0000:00:01.0 1234:1111 aucun
+A8 PCI 0000:00:02.0 1b36:000d aucun
+A8 PCI 0000:00:03.0 8086:10d3 e1000e 82574L
+A8 PCI BME 1 BAR0 attr 80 | MSI 1/0 MSI-X 1/0
+A8 VT-d : unite candidate partagee avec le stockage
+A8 RID 0018 DRHD fed90000 RMRR 0 USB partage 1
+A8 PCI 0000:00:04.0 8086:100e aucun
+A8 PCI 0000:00:1f.0 8086:2918 aucun
+A8 PCI 0000:00:1f.2 8086:2922 aucun
+A8 PCI 0000:00:1f.3 8086:2930 aucun
+A8 Heritage USB 0000:0010 BME 1 PCIe 9 ACS absent
+A8 Heritage reseau 0000:0018 BME 1 PCIe 9 ACS absent
+A8 RID 0018 ATS PRI PASID cap/actif 0/0 (bits 1/2/4)
+A8 Heritage reseau 0000:0020 BME 1 PCIe non declare
+A8 Heritage stockage 0000:00fa BME 1 PCIe non declare
+A8 Remise absente : alias, PHY et DMA en vol non prouves
+A8 ACPI IOAPIC : selectionne
+A8 ACPI HPET : conflit
+A8 Pilotes Ethernet identifies en Ring 3 : 1 | actifs : 0
+A8 Q35 temoin passif | CPU 00000663 | 251 Mio | Secure Boot inactif
+A8 Activation refusee : domaine, IRQ, PHY et drainage non prouves
+A8 Developpement | confiance reduite | composants verifies
+A8 NOVALOGS REFUS | bail post-EBS absent, expire ou retire | secours QR
+NVQR 1/12
+NVQR 2/12
+NVQR 3/12
+NVQR 4/12
+NVQR 5/12
+NVQR 6/12
+NVQR 7/12
+NVQR 8/12
+NVQR 9/12
+NVQR 10/12
+NVQR 11/12
+NVQR 12/12
+A8 Collecte PCI QR terminee
+A8 VERDICT PASSIF OK | arret local | A8 ferme
+Console RAM UTF-8 2185/4096 octets
+
+[remise]
+MMU : sections et alias verifies, 24187 pages libres.
+NovaOS v0.20.0
+SMP LAPIC x2APIC
+A8 Console paginee 8x8 | journal RAM
+A8 Surface 1024x768 | 128 colonnes 96 lignes dont 1 de statut
+A8 CPU en ligne 0001 / 1 | x2APIC etape 5 erreur 0 IRQ 2
+A8 Avant APIC : ticks 2 | capture 1 ticks en 6489 us
+A8 Secure Boot inactif | origine USB UEFI | confiance reduite
+A8 Ressources EFI complet (0) 0000:00:00.0 detail 0002 EFI 0000000000000000
+A8 Plages PCI exclues | incertaines false | imbriquees true | recouvrements non attribues false
+A8 Pont EFI stable | PCIEXBAR 00000000e0000001 | MCHBAR 0000000000000000
+A8 Decodeur EFI actif e0000000 256 Mio | lecture native separee
+A8 Modele SMBIOS : Standard PC (Q35 + ICH9, 2009)
+A8 CPU QEMU TCG CPU version 2.5+ [00000663]
+A8 RAM utilisable (carte Limine) : 94 Mio
+A8 VT-d : 1 DRHD declares | droits effectifs inconnus
+A8 DMAR declarations : DRHD 1 | RMRR 0 | autres 0
+A8 ECAM natif indisponible : bus zero PCIEXBAR absent de MCFG
+A8 DRHD fed90000 | registres non etablis : aucune aperture PI attribuable
+A8 PCI 0000:00:00.0 8086:29c0 aucun
+A8 PCI 0000:00:01.0 1234:11e8 aucun
+A8 PCI 0000:00:02.0 1af4:1041 aucun
+A8 PCI 0000:00:03.0 1b36:0010 aucun
+A8 PCI 0000:00:04.0 1b36:000d aucun
+A8 PCI 0000:00:1f.0 8086:2918 aucun
+A8 PCI 0000:00:1f.2 8086:2922 aucun
+A8 PCI 0000:00:1f.3 8086:2930 aucun
+A8 Heritage reseau 0000:0010 BME 0 PCIe non declare
+A8 Heritage stockage 0000:0018 BME 0 PCIe 9 ACS absent
+A8 Heritage USB 0000:0020 BME 1 PCIe 9 ACS absent
+A8 Heritage stockage 0000:00fa BME 0 PCIe non declare
+A8 Remise absente : alias, PHY et DMA en vol non prouves
+A8 ACPI IOAPIC : selectionne
+A8 ACPI HPET : conflit
+A8 Pilotes Ethernet identifies en Ring 3 : 0 | actifs : 0
+A8 Standard PC (Q35 + ICH9, 2009) | CPU 00000663 | 94 Mio | Secure Boot inactif
+A8 Activation refusee : domaine, IRQ, PHY et drainage non prouves
+A8 NOVALOGS REFUS | bail post-EBS absent, expire ou retire | secours QR
+NVQR 1/11
+NVQR 2/11
+NVQR 3/11
+NVQR 4/11
+NVQR 5/11
+NVQR 6/11
+NVQR 7/11
+NVQR 8/11
+NVQR 9/11
+NVQR 10/11
+NVQR 11/11
+A8 Collecte PCI QR terminee
+A8 REFUS aucun pilote Ethernet compatible identifie en Ring 3 | arret local
+Console RAM UTF-8 1833/2048 octets

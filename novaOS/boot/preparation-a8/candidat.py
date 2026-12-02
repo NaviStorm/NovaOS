@@ -18,7 +18,7 @@ def run(argv, env):
     subprocess.run(argv, env=env, cwd=NOVA, check=True)
 
 
-def assembler(out, source, temoin=None, collecte=False, choix_collecte=False):
+def assembler(out, source, temoin=None, collecte=False, choix_collecte=False, novalogs=False):
     out = out.resolve()
     root = (NOVA.parent.parent / "OS-build").resolve(strict=True)
     if root not in out.parents or shutil.disk_usage(root).free < 32 << 30:
@@ -27,10 +27,10 @@ def assembler(out, source, temoin=None, collecte=False, choix_collecte=False):
     construire_paquets(
         out / "paquets", 68 << 20, identification=True, paquets_seuls=True
     )
-    return compiler_systeme(out, source, temoin, collecte, choix_collecte)
+    return compiler_systeme(out, source, temoin, collecte, choix_collecte, novalogs)
 
 
-def compiler_systeme(out, source, temoin=None, collecte=False, choix_collecte=False):
+def compiler_systeme(out, source, temoin=None, collecte=False, choix_collecte=False, novalogs=False):
     cfg = {
         **os.environ,
         "PATH": "/opt/homebrew/opt/llvm/bin:" + os.environ["PATH"],
@@ -93,7 +93,10 @@ def compiler_systeme(out, source, temoin=None, collecte=False, choix_collecte=Fa
     cfg["NOVA_A8_GESTIONNAIRE"] = str(release / "inventaire")
     cfg["CARGO_ENCODED_RUSTFLAGS"] = "\x1f".join(opts)
     feature = "collecte-pci" if collecte or choix_collecte else "live-admission-a8"
-    if (collecte or choix_collecte) and temoin is not None:
+    if novalogs:
+        cfg["CARGO_ENCODED_RUSTFLAGS"] += '\x1f--cfg\x1fcurve25519_dalek_backend="serial"'
+        feature = "novalogs-diagnostic-q35"
+    if (collecte or choix_collecte or novalogs) and temoin is not None:
         raise ValueError("Collecte et témoin de laboratoire incompatibles")
     if temoin is not None:
         if out.name != "temoin" or temoin.resolve(strict=True) != out.parent / "aperture-q35.bin":
@@ -187,5 +190,6 @@ if __name__ == "__main__":
     mode = p.add_mutually_exclusive_group()
     mode.add_argument("--collecte-pci", action="store_true")
     mode.add_argument("--choix-collecte", action="store_true", help="Diagnostic par défaut, collecte optique sur sélection")
+    mode.add_argument("--novalogs-q35", action="store_true", help="Export post-EBS si bail Q35, sinon collecte QR")
     a = p.parse_args()
-    assembler(a.sortie, a.source_limine.resolve(strict=True), a.temoin_q35, a.collecte_pci, a.choix_collecte)
+    assembler(a.sortie, a.source_limine.resolve(strict=True), a.temoin_q35, a.collecte_pci, a.choix_collecte, a.novalogs_q35)

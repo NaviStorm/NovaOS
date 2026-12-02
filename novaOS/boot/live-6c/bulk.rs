@@ -28,6 +28,11 @@ impl<P: Pipes> BulkOnly<P> {
         })
     }
 
+    #[cfg(feature = "novalogs-diagnostic-q35")]
+    pub(super) fn achever(self) -> P {
+        self.pipes
+    }
+
     #[cfg(test)]
     pub(super) fn terminer_test(self) -> P {
         self.pipes

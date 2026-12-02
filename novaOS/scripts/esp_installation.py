@@ -27,7 +27,11 @@ def nom_long(nom, court):
         checksum = (((checksum >> 1) | (checksum << 7)) + octet) & 255
     entree = bytearray(32)
     entree[0], entree[11], entree[13] = 0x41, 15, checksum
-    data = (nom + "\0").encode("utf-16-le").ljust(26, b"\xff")
+    unites = nom.encode("utf-16-le")
+    if len(unites) > 26 or not unites or "\0" in nom:
+        raise ValueError("Nom VFAT hors entrée unique")
+    # Une entrée pleine contient treize unités UTF-16, sans terminateur.
+    data = (unites + b"\0\0")[:26].ljust(26, b"\xff")
     entree[1:11], entree[14:26], entree[28:32] = data[:10], data[10:22], data[22:]
     return entree
 

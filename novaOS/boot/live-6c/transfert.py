@@ -68,7 +68,7 @@ def signer(q, hw, mots, boite, bail, cle, prets, ancien, empreintes, pe, esp, po
     return entree
 
 
-def executer(args, support_suite=None):
+def executer(args, support_suite=None, *, diagnostic=None):
     racine=Path.cwd()
     out, media, fw, plugin, j, build = [v.resolve() for v in (args.sortie,args.media,args.fw,args.plugin,args.base5j,args.build)]
     natif=args.natif is not None
@@ -88,7 +88,8 @@ def executer(args, support_suite=None):
     nm=subprocess.check_output(["llvm-nm","--defined-only",build/"stage/NOVAOS.ELF"],text=True)
     nova,=[int(x.split()[0],16) for x in nm.splitlines() if x.endswith(" nova_start")]
     out.mkdir(mode=0o700)
-    with qualification(racine.parent,{}), usb.directory(out), ExitStack() as stack:
+    worktrees = racine.parent if racine.parent.name == "OS-worktrees" else BOOT.parents[2]/"OS-worktrees"
+    with qualification(worktrees,{}), usb.directory(out), ExitStack() as stack:
         f=stack.enter_context(usb.lecteur(media))
         taille=os.fstat(f.fileno()).st_size
         usb.exiger(taille>=68*usb.MIO and taille%512==0 and taille//512<=0xffffffff,"Géométrie BOT/WRITE(10)")
@@ -105,11 +106,14 @@ def executer(args, support_suite=None):
         boite=reserve+24*4096
         Path("locator.bin").write_bytes(struct.pack("<Q",boite))
         Path("ramfb.cfg").write_bytes(bytes(28))
-        Path("variables.fd").write_bytes(usb.public_member("inactif.fd",usb.STORES["inactif"]))
+        if diagnostic is None:
+            Path("variables.fd").write_bytes(usb.public_member("inactif.fd",usb.STORES["inactif"]))
         for n in ("interne.raw","sata.raw"):
             Path(n).write_bytes(bytes(range(256))*16384)
         fds=[f.fileno()]
         cmd=usb.arguments_usb(exe,fw,f,media,"nominal",plugin,stack,fds)
+        if diagnostic is not None:
+            diagnostic.flash(cmd, fds, stack)
         if clone_requis:
             with Path("clone.img").open("xb") as nouveau:
                 nouveau.write(disk)
@@ -121,7 +125,7 @@ def executer(args, support_suite=None):
                   "-drive","if=none,id=clone6c,format=raw,readonly=on,file.driver=file,file.filename=/dev/fdset/2,file.locking=off"]
         if natif:
             from media_borne import Fichier,MediaBorne
-            support=support_suite or Fichier(Path("support-natif.img"),disk,stack)
+            support=support_suite or (diagnostic.media if diagnostic is not None else Fichier)(Path("support-natif.img"),disk,stack)
             defaut=args.natif in ("partition-absente","fat-corrompue")
             if defaut:
                 from defaut_media import Invalide
@@ -133,7 +137,8 @@ def executer(args, support_suite=None):
                 else:
                     usb.exiger(support.hors_zones(present)==support.hors_zones(disk),"Historique étranger au média")
                 h=usb.empreinte(present)
-            serveur=stack.enter_context(MediaBorne(support,Path("."),args.natif=="coupure"))
+            serveur=stack.enter_context(diagnostic.serveur(support,Path(".")) if diagnostic is not None
+                                       else MediaBorne(support,Path("."),args.natif=="coupure"))
             drive,=[a for a in cmd if isinstance(a,str) and a.startswith("if=none,id=usb5n,")]
             cmd[cmd.index(drive)]="if=none,id=usb5n,format=raw,cache=writeback,file.driver=nbd,file.server.type=unix,file.server.path=novalogs.sock"
             if args.natif=="lecture-seule":
@@ -322,7 +327,7 @@ def executer(args, support_suite=None):
                                         port_clone="1"
                                     q.call("device_add",driver="usb-storage",id="clone",bus="xhci.0",port=port_clone,drive="clone6c")
                                     resultat["identites_usb_apres"]=usb.media_path(q)
-                                emission.emettre(q,dbg,boite_noyau,signe,vm_id,bail,resultat,instant,libere,prets,support,serveur,args.natif,usb,elf,precedent)
+                                (diagnostic.remettre if diagnostic is not None else emission.emettre)(q,dbg,boite_noyau,signe,vm_id,bail,resultat,instant,libere,prets,support,serveur,args.natif,usb,elf,precedent)
                                 if args.natif=="retrait-apres-bail":
                                     serveur.revoquer()
                                     resultat["compteurs_avant_retrait"]=compteurs(q)
@@ -345,6 +350,9 @@ def executer(args, support_suite=None):
                                 usb.exiger(len(apres)==len(avant)==1 and "ID: cle" in avant[0] and "ID: clone" in apres[0],"Reconnexion non confirmée")
                                 resultat["reconnexion"]=dict(meme_image=h,port=1,incarnation_origine=1,incarnation_apres=2)
                             if args.terminal:
+                                if diagnostic is not None:
+                                    diagnostic.terminal(q,dbg,ELF_SYM,resultat)
+                                    break
                                 if not natif:
                                     dbg.remove(nova)
                                 q.call("cont")
@@ -450,7 +458,7 @@ def executer(args, support_suite=None):
                 usb.exiger(all(a==serveur.avant[i] for i,a in enumerate(hist) if i!=serveur.slot),"Historique modifié")
             if serveur.ecritures:
                 idx=serveur.slot
-                for nom,(p,n) in zip(("rapport.json","JOURNAL.TXT","VALIDES.SHA"),support.slots[idx]):
+                for nom,(p,n) in zip(diagnostic.noms if diagnostic else ("rapport.json","JOURNAL.TXT","VALIDES.SHA"),support.slots[idx]):
                     Path(nom).write_bytes(os.pread(support.f.fileno(),n,p))
             usb.exiger(usb_orig["wr_bytes"]==sum(n*512 for _,n in serveur.ecritures),"Ecritures USB non rapprochées")
         else:
@@ -485,7 +493,9 @@ def executer(args, support_suite=None):
             observes={int(l.split("=")[1]) for l in temoins_cpu if l.startswith("vcpu observe=")}
             usb.exiger(observes==set(range(args.cpus)) and resultat["vcpu_qmp"]==args.cpus,"Observation TCG des vCPU")
         usb.save_tables("tables.bin",resultant)
-        if natif:
+        if diagnostic is not None:
+            diagnostic.verifier(resultat,serveur)
+        elif natif:
             cas=args.natif
             complet=(cas=="nominal")
             interrompu=(cas=="coupure")

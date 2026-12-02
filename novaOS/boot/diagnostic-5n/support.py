@@ -117,7 +117,14 @@ def gpt(total):
     return blocks
 
 
-def volume(start, name, pe=None, *, fichiers_racine=()):
+JOURNAUX_5N = (
+    (b"RAPPOR~1JSN", "rapport.json", 4),
+    (b"JOURNAL TXT", None, 2),
+    (b"VALIDES SHA", None, 1),
+)
+
+
+def volume(start, name, pe=None, *, fichiers_racine=(), journaux=JOURNAUX_5N):
     blocks = {}
     table = [0x0FFFFFF8, 0x0FFFFFFF]
 
@@ -171,16 +178,16 @@ def volume(start, name, pe=None, *, fichiers_racine=()):
             root += directory(f"BOOT{slot:04d}   ".encode(), sub)
             entries = links(sub, 0)
             parts = []
-            for filename, count in (
-                (b"RAPPOR~1JSN", 4),
-                (b"JOURNAL TXT", 2),
-                (b"VALIDES SHA", 1),
-            ):
-                if filename == b"RAPPOR~1JSN":
-                    entries += nom_long("rapport.json", filename)
+            for filename, long, count in journaux:
+                require(len(filename) == 11 and 0 < count <= CLUSTERS + 2 - len(table),
+                        "Préallocation NOVALOGS hors partition")
+                if long:
+                    require(len(long.encode("utf-16-le")) <= 26, "Nom long hors profil")
+                    entries += nom_long(long, filename)
                 first = allocate(count)
                 entries += secteur_entree(filename, first, count * S)
                 parts.append((address(first) * S, count * S))
+            require(len(entries) <= S, "Répertoire BOOT plein")
             areas.append(parts)
             blocks[address(sub)] = entries
     blocks[address(2)] = root
