@@ -111,8 +111,9 @@ def main():
                    help="Campagne distincte de refus xHCI après EBS sur la même image de laboratoire")
     p.add_argument("--optique", action="store_true", help="Contrelecture indépendante des pixels du secours QR")
     p.add_argument("--refus-recus", action="store_true", help="Ancien reçu 6C et signature v2 invalide")
+    p.add_argument("--native-v2", action="store_true", help="Signature post-EBS sous Q35 instrumenté")
     a = p.parse_args()
-    if sum([a.remise, a.refus_materiels, a.optique, a.refus_recus]) > 1:
+    if sum([a.remise, a.refus_materiels, a.optique, a.refus_recus, a.native_v2]) > 1:
         p.error("Choisir une campagne")
     root = a.racine.resolve(strict=True)
     espace = NOVA.parent.parent / "OS-build/novalogs-export-natif"
@@ -144,12 +145,14 @@ def main():
             campagne = ["optique"]
         if a.refus_recus:
             campagne = ["recu-6c", "signature-v2-invalide"]
+        if a.native_v2:
+            campagne = ["v2-nominal","v2-rejeu","v2-expire","v2-signature","v2-incarnation","v2-occupe","v2-remplacement","v2-flush"]
         for cas in campagne:
             controle_politique = lambda path: etat_banque(path,initial,db)
             suivi = mesures["banques"][cas] = {}
             with utilisation(bank, suivi, attendu=precedent, inscriptible=True,
                              verifier_politique=controle_politique) as fd:
-                if cas == "remise" or a.refus_materiels or a.refus_recus:
+                if a.native_v2 or cas == "remise" or a.refus_materiels or a.refus_recus:
                     # Le banc instrumenté prend lui-même le verrou commun avant sa VM.
                     descriptors = tuple(f.fileno() for f in fd)
                     subprocess.run([sys.executable, "-B", Path(__file__).with_name("observateur.py"),
@@ -168,6 +171,8 @@ def main():
                 nom = "resultats-optique.json"
             if a.refus_recus:
                 nom = "banques-recus.json"
+            if a.native_v2:
+                nom = "banques-v2.json"
             (root/nom).write_text(json.dumps(mesures, indent=2)+"\n")
     print(json.dumps(mesures["cas"]))
 

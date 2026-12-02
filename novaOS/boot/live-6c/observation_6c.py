@@ -44,6 +44,7 @@ def observer(q, hw, prets, pci_usb, etat, registre):
     runtime = mot(0x18) & ~31
     dcbaa = paire(op + 0x30) & ~63
     sortie.update(actif=bool(mot(op) & 1), arrete=bool(mot(op + 4) & 1), nb_slots=slots,
+                  interruptions_controleur=bool(mot(op) & 4), interrupteur=mot(runtime+0x20),
                   ports=[i+1 for i in range(ports) if mot(op+0x400+16*i) & 1])
     if slots == 0:
         return sortie

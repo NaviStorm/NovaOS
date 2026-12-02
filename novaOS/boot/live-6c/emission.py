@@ -34,7 +34,7 @@ def symboles(path,elf):
     return un("nova6c_attendre_recu",1,1),un("NOVA6C_BOITE",2,40+TAILLE)
 
 
-def emettre(q, dbg, adresse, key, vm_id, bail5q, j, etape, libere, prets, support, serveur, cas, usb, elf, precedent):
+def emettre(q, dbg, adresse, key, vm_id, bail5q, j, etape, libere, prets, support, serveur, cas, usb, elf, precedent, *, profil=None):
     trace=Path("trace.log").read_text()
     activite=usb.activite(trace.splitlines())
     presents=usb.media_path(q)
@@ -67,7 +67,20 @@ def emettre(q, dbg, adresse, key, vm_id, bail5q, j, etape, libere, prets, suppor
         j["autorite_6c"]=dict(admis=False,cas=cas,zones=[],liberation=libere)
         return
     exiger(periph[0]["inserted"]["ro"] is False,"Média en lecture seule")
-    index,(rapport,texte,sceau)=serveur.reserver()
+    if cas == "occupe" and profil is not None:
+        try:
+            profil.reserver(serveur)
+        except FileExistsError:
+            serveur.revoquer()
+            j["autorite_6c"]=dict(admis=False,cas=cas,zones=[],liberation=libere)
+            return
+        raise AssertionError("Emplacement occupé réservé")
+    if profil is None:
+        index,(rapport,texte,sceau)=serveur.reserver()
+        session_type = Session
+    else:
+        index, (rapport,texte,sceau) = profil.reserver(serveur)
+        session_type = profil.session_type
     h=hashlib.sha256
     boite=bytes.fromhex(dbg.command(f"m{adresse:x},28"))
     exiger(len(boite)==40,"Boîte du noyau")
@@ -103,7 +116,7 @@ def emettre(q, dbg, adresse, key, vm_id, bail5q, j, etape, libere, prets, suppor
         p=min(l["iova"] for l in prets.loans if l["role"]==role)
         droits[nom]=p; droits["gpa_"+nom]=traduire(prets.loans,p,2048,16,role,perms)
     now=time.monotonic()
-    session=Session(faits["vm"],faits["boot"],instance,defi,now+45)
+    session=session_type(faits["vm"],faits["boot"],instance,defi,now+45)
     if cas=="expire": droits["expiration_tsc"]=debut+1
     reference=session.signer(key,faits,droits)
     blob=reference

@@ -15,8 +15,8 @@ TAILLE = 32 + 32*len(DIGESTS) + 8*len(CHAMPS) + 64
 def exiger(ok, raison):
     if not ok: raise ValueError(raison)
 
-def decoder(blob, publique):
-    exiger(len(blob)==TAILLE and blob[:32]==DOMAINE,"Type ou taille de reçu")
+def decoder(blob, publique, *, domaine=DOMAINE):
+    exiger(len(blob)==TAILLE and blob[:32]==domaine,"Type ou taille de reçu")
     publique.verify(blob[-64:],blob[:-64])
     pos=32
     ident={}
@@ -28,6 +28,7 @@ def decoder(blob, publique):
 
 @dataclass
 class Session:
+    domaine = DOMAINE
     vm: bytes
     boot: bytes
     media: bytes
@@ -49,12 +50,12 @@ class Session:
         exiger(not self.delivre and set(faits)==set(DIGESTS) and set(droits)==set(CHAMPS) and
                all(len(x)==32 and any(x) for x in faits.values()),"Identité, portée ou seconde émission")
         self.verifier(faits,droits,droits["defi_tsc"],maintenant)
-        corps=DOMAINE+b"".join(faits[k] for k in DIGESTS)+struct.pack("<"+"Q"*len(CHAMPS),*(droits[k] for k in CHAMPS))
+        corps=self.domaine+b"".join(faits[k] for k in DIGESTS)+struct.pack("<"+"Q"*len(CHAMPS),*(droits[k] for k in CHAMPS))
         self.delivre=True
         return corps+cle.sign(corps)
 
     def prendre(self, blob, publique, faits, droits, tick, maintenant=None):
-        ident,vals=decoder(blob,publique)
+        ident,vals=decoder(blob,publique,domaine=self.domaine)
         self.verifier(ident,vals,tick,time.monotonic() if maintenant is None else maintenant)
         exiger(self.delivre and ident==faits and vals==droits,"Périmètre du reçu divergent")
         self.consomme=True

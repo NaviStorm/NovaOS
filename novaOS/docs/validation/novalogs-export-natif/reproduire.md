@@ -74,3 +74,24 @@ env PATH=/opt/homebrew/opt/openssl@3/bin:/usr/bin:/bin /usr/bin/python3 -B novaO
 Les tranches compressées contiennent uniquement des octets de Q35. Le rejeu utilise une vue mémoire privée et vérifie l'empreinte finale des 68 Mio sans modifier le fichier source. Les durées et les époques d'un nouvel essai seront différentes. Après vérification, conserver les résultats minimaux et nettoyer uniquement le répertoire privé de reproduction selon AGENTS.md.
 
 The compressed chunks contain only Q35 data. Replay applies them to a private memory view and checks the final 68 MiB digest without changing the input. Timings and boot epochs vary between runs. Retain the minimum verified evidence and clean only the private reproduction directory as specified in AGENTS.md.
+
+## Rejouer la qualification native v2 · reproduce native v2
+
+Avec les outils et le signataire historique du banc isolé, utiliser un nouveau répertoire privé pour la campagne. Reprendre les variables et l’étape de construction de Limine décrites plus haut. Une seule banque inactive temporaire sert à la séquence complète. Chaque VM s’arrête avant la suivante. La qualification refuse un répertoire de résultats déjà rempli. Pour une contrelecture seule, la clé publique du dépôt et l’image initiale ordinaire suffisent avec l’interpréteur du banc.
+
+With the isolated lab tools and historical signer, start a fresh private campaign directory. Use the variables and Limine build step above. All cells share one temporary inactive store. Each VM stops before the next starts. Existing measurements are preserved. Offline verification requires the public key in the repository, the lab Python environment and the initial regular-file image.
+
+```sh
+umask 077
+Q="$B/qualification-v2"
+mkdir -m 700 "$Q"
+python3 -B "$A/candidat.py" "$Q/diagnostic" "$B/limine" --novalogs-q35
+"$LAB" -B "$P/q35.py" "$Q" --native-v2
+"$LAB" -B "$P/verifier_natif.py" archiver "$Q" "$Q/preuves-natives-v2.zip"
+"$LAB" -B "$P/verifier_natif.py" verifier "$Q/diagnostic.img" "$Q/preuves-natives-v2.zip"
+"$LAB" -B "$P/verifier_natif.py" verifier "$Q/diagnostic.img" "$D/preuves-natives-v2.zip"
+```
+
+Le rejeu applique les écritures à une vue mémoire privée et compare le SHA-256 des 68 Mio. Les défis, époques, reçus, données de calibrage et durées changent à chaque campagne. Le SHA initial reste vérifiable. L’archive ne contient que les secteurs nécessaires à la reconstitution, les relevés signés et les observations synthétiques.
+
+Replay applies writes to a private memory view and checks the full 68 MiB digest. Challenges, epochs, receipts, calibration data and timings change on each run. The initial digest can be checked independently. The archive contains only the sectors needed for replay, signed records and synthetic observations.

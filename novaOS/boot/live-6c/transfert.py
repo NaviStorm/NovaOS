@@ -255,7 +255,11 @@ def executer(args, support_suite=None, *, diagnostic=None):
                 regs=bytes.fromhex(dbg.command("g"))
                 st=int.from_bytes(regs[24:32],"little")
                 usb.exiger(lire_gdb(st,8)==b"IBI SYST","Table EFI")
-                ebs=pointeur(pointeur(st+96)+24+26*8)
+                bs=pointeur(st+96)
+                ebs=pointeur(bs+24+26*8)
+                surveiller_bs = getattr(diagnostic, "surveiller_bs", False)
+                fonctions_bs = {pointeur(bs+24+i*8) for i in range(44) if i!=17} if surveiller_bs else set()
+                fonctions_bs.discard(0)
                 dbg.remove(entree)
                 dbg.watch(ebs)
                 dbg.watch(nova)
@@ -280,6 +284,10 @@ def executer(args, support_suite=None, *, diagnostic=None):
                             dbg.remove(retour)
                             if statut:
                                 break
+                            for fonction in fonctions_bs:
+                                dbg.watch(fonction)
+                            if surveiller_bs:
+                                resultat["entrees_bs_surveillees"]=len(fonctions_bs)
                             q.call("cont")
                             continue
                         resultat["nova_start"]=pc==nova
@@ -336,6 +344,7 @@ def executer(args, support_suite=None, *, diagnostic=None):
                                     q.call("device_add",driver="usb-storage",id="clone",bus="xhci.0",port="1",drive="clone6c")
                                     presents=usb.media_path(q)
                                     usb.exiger(len(presents)==1 and "ID: clone" in presents[0],"Incarnation après émission")
+                                    resultat["incarnation_apres_retrait"]=presents
                                     resultat["revoque_avant_utilisation"]=True
                                 dbg.remove(hook)
                             if args.reconnexion:
@@ -352,6 +361,7 @@ def executer(args, support_suite=None, *, diagnostic=None):
                             if args.terminal:
                                 if diagnostic is not None:
                                     diagnostic.terminal(q,dbg,ELF_SYM,resultat)
+                                    resultat["etapes"]["apres_noyau"]=etape()
                                     break
                                 if not natif:
                                     dbg.remove(nova)

@@ -47,6 +47,9 @@ class Serveur(MediaBorne):
         super().__init__(media, dossier)
         self.attente = None
 
+    def synchroniser(self, fd):
+        os.fsync(fd)
+
     def reserver(self):
         with self.verrou:
             exiger(self.etat == "ferme", "Bail déjà utilisé")
@@ -88,7 +91,7 @@ class Serveur(MediaBorne):
                         return self.refuser(pos,n)
                     self.etat = "incertain"
                     try:
-                        os.fsync(fd)
+                        self.synchroniser(fd)
                     except OSError:
                         return self.refuser(pos, n)
                     self.fsync += 1
