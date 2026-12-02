@@ -97,7 +97,7 @@ def compiler_systeme(out, source, temoin=None, collecte=False, choix_collecte=Fa
         cfg["CARGO_ENCODED_RUSTFLAGS"] += '\x1f--cfg\x1fcurve25519_dalek_backend="serial"'
         feature = "novalogs-diagnostic-q35"
     if usb_natif:
-        feature = "novalogs-usb-natif"
+        feature = "photo-decodeurs" if choix_collecte else "novalogs-usb-natif"
     if (collecte or choix_collecte or novalogs or usb_natif) and temoin is not None:
         raise ValueError("Collecte et témoin de laboratoire incompatibles")
     if temoin is not None:
@@ -194,5 +194,6 @@ if __name__ == "__main__":
     mode.add_argument("--choix-collecte", action="store_true", help="Diagnostic par défaut, collecte optique sur sélection")
     mode.add_argument("--novalogs-q35", action="store_true", help="Export post-EBS si bail Q35, sinon collecte QR")
     mode.add_argument("--novalogs-usb", action="store_true", help="Observer la provenance USB sans signataire du banc")
+    mode.add_argument("--photo-decodeurs", action="store_true", help="Photo par défaut, secours QR facultatif")
     a = p.parse_args()
-    assembler(a.sortie, a.source_limine.resolve(strict=True), a.temoin_q35, a.collecte_pci, a.choix_collecte, a.novalogs_q35, a.novalogs_usb)
+    assembler(a.sortie, a.source_limine.resolve(strict=True), a.temoin_q35, a.collecte_pci, a.choix_collecte or a.photo_decodeurs, a.novalogs_q35, a.novalogs_usb or a.photo_decodeurs)

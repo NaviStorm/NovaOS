@@ -47,8 +47,12 @@ def comparer(ppm, journal, police, *, lignes_qmp_alignees=False):
               ([line[j:j+cols] for j in range(0,len(line),cols)] or [""])]
         pages=max(1,(len(rows)+corps-1)//corps)
         verdict="OK" if lignes[-1].startswith("VERDICT PASSIF OK") else "REFUS"
-        vue=list(enumerate(rows[(pages-1)*corps:]))
-        vue.append((corps,f"{verdict} | {pages}/{pages}"))
+        premier=(pages-1)*corps
+        titre="NovaOS | Diagnostic passif des decodeurs VT-d"
+        if titre in rows:
+            premier=max(rows.index(titre),len(rows)-corps)
+        vue=list(enumerate(rows[premier:]))
+        vue.append((corps,f"{verdict} | {premier//corps+1}/{pages}"))
         oracle=bytearray(papier*(w*h))
         for row,line in vue:
             for col,ch in enumerate(line[:cols]):

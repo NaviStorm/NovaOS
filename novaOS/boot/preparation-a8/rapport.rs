@@ -236,3 +236,6 @@ pub fn lire(page: &[u8]) -> Result<Rapport<'_>, &'static str> {
         fonctions,
     })
 }
+
+#[path = "photo_decodeurs.rs"]
+pub mod photo_decodeurs;

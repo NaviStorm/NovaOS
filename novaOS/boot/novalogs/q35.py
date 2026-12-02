@@ -22,8 +22,9 @@ from regression import LIMINE, debugger
 from support_a8 import ROLES
 
 
-def construire(path, stage):
-    taille = 68 << 20
+def construire(path, stage, taille=68 << 20):
+    if taille % S:
+        raise ValueError("Capacité non alignée")
     blocs = gpt(taille // S)
     fichiers = [(court, long, (stage/nom).read_bytes()) for nom, court, long in ROLES]
     pe = (stage/"BOOTX64.EFI").read_bytes()
