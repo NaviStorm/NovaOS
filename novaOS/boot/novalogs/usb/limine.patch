@@ -2,21 +2,17 @@
 +++ b/common/drivers/disk.s2.c
 @@ -530,0 +531 @@
 +#include "nova_origine_usb.h"
---- a/common/protos/nova_ressources_mmio.h
-+++ b/common/protos/nova_ressources_mmio.h
-@@ -395,0 +396,2 @@
-+        extern void nova_usb_bar_validee(EFI_PCI_IO_PROTOCOL *, uint64_t);
-+        if (!index && !entete) nova_usb_bar_validee(io,len);
 --- a/common/protos/limine.c
 +++ b/common/protos/limine.c
 @@ -1476,0 +1477,5 @@
-+    extern void *nova_origine_usb(void);
++    extern void *nova_origine_usb(uint64_t);
 +    extern void nova_usb_etat(bool);
 +    struct limine_bootloader_info_request *usb = _get_request((uint64_t[4]){
 +        LIMINE_COMMON_MAGIC, 0x9b54b760e71fa025, 0xb473d20fc5378e69});
-+    void *origine = usb && !usb->revision ? nova_origine_usb() : NULL;
-@@ -1477,0 +1483,4 @@
++    void *origine = usb && usb->revision <= 1 ? nova_origine_usb(usb->revision) : NULL;
+@@ -1477,0 +1483,5 @@
 +    if (origine) {
 +        nova_usb_etat(rapport->complet && !rapport->etape && !(rapport->detail & 4));
-+        usb->response = reported_addr(origine);
++        extern void *nova_usb_final(void);
++        usb->response = reported_addr(nova_usb_final());
 +    }

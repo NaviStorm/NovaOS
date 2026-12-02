@@ -38,7 +38,7 @@ def enregistrer(nom, contenu):
 
 
 @contextmanager
-def machine(dossier, image, fw, magasin, ram, cpus, video=True, *, cpu_model="max", tcg_threads="multi", supports=(), iommu=False, reserve=None, profil_a8=False, magasin_lecture_seule=False, banque_a8=None, dimensions=None, controleur_video="VGA", deux_racines=False, collecte_longue=False, lectures_novalogs=()):
+def machine(dossier, image, fw, magasin, ram, cpus, video=True, *, cpu_model="max", tcg_threads="multi", supports=(), iommu=False, reserve=None, profil_a8=False, magasin_lecture_seule=False, banque_a8=None, dimensions=None, controleur_video="VGA", deux_racines=False, collecte_longue=False, lectures_novalogs=(), remap_irq=False, pont_nvme=False):
     dossier.mkdir()
     avant = Path.cwd()
     os.chdir(dossier)
@@ -94,8 +94,11 @@ def machine(dossier, image, fw, magasin, ram, cpus, video=True, *, cpu_model="ma
         if banque_a8 is not None:
             for descripteur in banque_a8:
                 args.extend(["-add-fd", f"fd={descripteur.fileno()},set=101,opaque=banque-a8"])
+        if remap_irq and not (iommu and profil_a8 and lectures_novalogs and banque_a8):
+            raise ValueError("Remappage IRQ réservé à l'observation USB isolée")
         if iommu:
-            args += ["-device", "intel-iommu,intremap=off,caching-mode=on"]
+            mode_irq = "on" if remap_irq else "off"
+            args += ["-device", f"intel-iommu,intremap={mode_irq},caching-mode=on"]
         if lectures_novalogs:
             import stat
             racine = (NOVA.parent.parent/"OS-build/novalogs-usb-physique").resolve(strict=True)
@@ -111,8 +114,12 @@ def machine(dossier, image, fw, magasin, ram, cpus, video=True, *, cpu_model="ma
                     raise ValueError("Le témoin doit être un fichier privé de la campagne")
             with open("nvme.raw", "xb") as nvme:
                 nvme.truncate(4 << 20)
+            bus_nvme = ""
+            if pont_nvme:
+                args += ["-device", "pcie-root-port,id=port-nvme,bus=pcie.0,chassis=1,slot=1"]
+                bus_nvme = ",bus=port-nvme"
             args += ["-drive", "if=none,id=temoin_nvme,format=raw,file=nvme.raw",
-                     "-device", "nvme,id=nvme,drive=temoin_nvme,serial=NovaOS-Lab"]
+                     "-device", "nvme,id=nvme,drive=temoin_nvme,serial=NovaOS-Lab" + bus_nvme]
         if supports:
             # Le banc conserve le descripteur du même fichier privé pendant les deux VM.
             i = args.index("qemu-xhci,id=usb") + 1

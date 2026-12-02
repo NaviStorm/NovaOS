@@ -1,0 +1,468 @@
+{
+  "bibliotheque_portable": [
+    "x86_64-unknown-none",
+    "aarch64-unknown-none-softfloat"
+  ],
+  "candidats": {
+    "composants": {
+      "BOOTX64.EFI": {
+        "octets": 331776,
+        "sha256": "18e275a896715b2da8eaede362dd65a0cf74520e597a27069dd45476b51942ce"
+      },
+      "NOVAOS.ELF": {
+        "octets": 6317864,
+        "sha256": "c80a804b594768b74973fe3d094aa888d0744107b81643368652c1fef761a130"
+      },
+      "TIERS.TXT": {
+        "octets": 142672,
+        "sha256": "761c68d05daaeb98fa8eda7cb8f77f19a62210eeee63238fc008a2d29702a822"
+      },
+      "limine.conf": {
+        "octets": 319,
+        "sha256": "6858840c68a563a240e22519c97ff4b2f47c0f36099bfe112a03b26c986cb3ab"
+      }
+    },
+    "image_q35_sha256": "b0fc94b6848693d1e4ad5778a1a4520e75c4a7e2868370560f952c36f6e7bad7",
+    "octets": 71303168
+  },
+  "contre_epreuves_du_verificateur": {
+    "PAT WB": "refus",
+    "bit RW ajouté": "refus",
+    "bit US ajouté": "refus",
+    "interruption en attente retiree du rapport": "État IR0 du noyau",
+    "lecture PORTSC supprimee de la trace": "Décompte MMIO indépendant",
+    "mapping résiduel au verdict": "refus",
+    "port connecte ajoute au rapport": "État xHCI du noyau"
+  },
+  "controle_archives_historiques": {
+    "correction-regression-dynabook": {
+      "fichiers_verifies": 7,
+      "profil": "Q35 xAPIC/x2APIC, SMP/SMT, ArmVirt GICv2",
+      "sha256_manifeste": "22089869743b43665d5848bb51747514ae2f96c024c92bd23022f292e993a4a2"
+    },
+    "live-noyau-6c": {
+      "fichiers_verifies": 32,
+      "profil": "NOVALOGS sous autorité du banc 6C",
+      "sha256_manifeste": "1243781ff987c5299967956e0ba67b58c7431ecd2095914e8ef135b96db1944e"
+    },
+    "novalogs-export-natif": {
+      "fichiers_verifies": 18,
+      "profil": "NOVALOGS v2 signé sous Q35 instrumenté",
+      "sha256_manifeste": "421e0923f6eaa025c033577d01148bd119b21c8d20985ba9c0a8da9110e54079"
+    },
+    "novalogs-usb-physique": {
+      "fichiers_verifies": 6,
+      "profil": "Origine USB du précédent diagnostic",
+      "sha256_manifeste": "9ddc213897aeaccaf04da7cb797dc9ef41f1c1e304791959c7c8b6c072e8f77e"
+    },
+    "nsh-6e": {
+      "fichiers_verifies": 11,
+      "profil": "nsh interactif sur Q35 et ArmVirt",
+      "sha256_manifeste": "638ac1093923bb681e8b8c7979e1135fe81d9856190b66bbc0f5c373cb57df00"
+    },
+    "reseau-configurable": {
+      "fichiers_verifies": 3,
+      "profil": "netctl en espace utilisateur",
+      "sha256_manifeste": "05f9f427fa8bcfe6c5562b05870a30dced7844743f84ef253e2afcdd3e647c6a"
+    },
+    "vtd-backend-production": {
+      "fichiers_verifies": 1,
+      "profil": "Domaine et anneaux 82574L sous Q35",
+      "sha256_manifeste": "4decb44c84848226bd6c36c14e81b026fba536266fc2d8ae424832aebeb61326"
+    },
+    "vtd-multidomaines-physiques": {
+      "fichiers_verifies": 2,
+      "profil": "Domaines et retrait indépendant",
+      "sha256_manifeste": "10dda59cdcb5e10d422a7f740d98860ec73c82cf0e40431da88d07651e2cf1ba"
+    },
+    "vtd-ressources-console": {
+      "fichiers_verifies": 9,
+      "profil": "Console dynamique, sélection Ring 3, 82574L et commandes",
+      "sha256_manifeste": "99a0ac092fe3897d4ec214de9552170b7f1633ee77d634366d925d3593ee48e9"
+    }
+  },
+  "lecture_hote_du_fichier_final": {
+    "aarch64": {
+      "mesure_processus_time_l": {
+        "inspection": {
+          "pic_resident_processus_octets": 25903104,
+          "secondes_systeme": 0.01,
+          "secondes_utilisateur": 0.06
+        },
+        "liste": {
+          "pic_resident_processus_octets": 2523136,
+          "secondes_systeme": 0.0,
+          "secondes_utilisateur": 0.0
+        }
+      },
+      "microsecondes": 25677,
+      "secteurs": 3366
+    },
+    "x86_64": {
+      "mesure_processus_time_l": {
+        "inspection": {
+          "pic_resident_processus_octets": 25903104,
+          "secondes_systeme": 0.01,
+          "secondes_utilisateur": 0.07
+        },
+        "liste": {
+          "pic_resident_processus_octets": 3936256,
+          "secondes_systeme": 0.0,
+          "secondes_utilisateur": 0.0
+        }
+      },
+      "microsecondes": 37865,
+      "secteurs": 3366
+    }
+  },
+  "lecture_pages_qmp": {
+    "bar0": "0x800004000",
+    "cadre_minimum_des_tables": "0x1000",
+    "pat": "0x10500070406",
+    "pte_capacites": "0x8000000800004019",
+    "pte_final": "0x0",
+    "pte_runtime": "0x8000000800005019",
+    "reservation_virtuelle": "0xffffc90002000000"
+  },
+  "pic_memoire_prive_non_mesure": true,
+  "profil": {
+    "controleur": "qemu-xhci",
+    "debut": "nova_start",
+    "fin": "point terminal après collecte QR",
+    "firmware_sha256": "32807682a9e5c0e2d192ecb6077941d4be8bcfa6b9cd6e60830c3a9f48c0555a",
+    "machine": "q35",
+    "ram_Mio": 384,
+    "vcpu": 1
+  },
+  "q35": {
+    "clone": {
+      "NVMe_octets_deja_lus_entree": 0,
+      "SATA_octets_deja_lus_entree": 4608,
+      "capture_avant_apic_us": 175735,
+      "console_utilisee_octets": 2890,
+      "duree_noyau_point_terminal_s": 26.911,
+      "ecritures_xhci_apres_entree": {
+        "usb_xhci_oper_write": 0,
+        "usb_xhci_port_write": 0,
+        "usb_xhci_runtime_write": 0
+      },
+      "fonctions_bus_racine_remises": 9,
+      "lectures_mmio_trace": {
+        "usb_xhci_cap_read": 10,
+        "usb_xhci_oper_read": 6,
+        "usb_xhci_port_read": 8,
+        "usb_xhci_runtime_read": 8,
+        "vtd_reg_read": 0
+      },
+      "remise_NVUSB002_octets": 744,
+      "temoins_ecritures_firmware": {
+        "usb_xhci_oper_write": 9,
+        "usb_xhci_port_write": 12,
+        "usb_xhci_runtime_write": 1790
+      }
+    },
+    "deconnexion": {
+      "NVMe_octets_deja_lus_entree": 0,
+      "SATA_octets_deja_lus_entree": 4608,
+      "capture_avant_apic_us": 182724,
+      "console_utilisee_octets": 2890,
+      "duree_noyau_point_terminal_s": 26.921,
+      "ecritures_xhci_apres_entree": {
+        "usb_xhci_oper_write": 0,
+        "usb_xhci_port_write": 0,
+        "usb_xhci_runtime_write": 0
+      },
+      "fonctions_bus_racine_remises": 9,
+      "lectures_mmio_trace": {
+        "usb_xhci_cap_read": 10,
+        "usb_xhci_oper_read": 6,
+        "usb_xhci_port_read": 8,
+        "usb_xhci_runtime_read": 8,
+        "vtd_reg_read": 0
+      },
+      "remise_NVUSB002_octets": 744,
+      "temoins_ecritures_firmware": {
+        "usb_xhci_oper_write": 9,
+        "usb_xhci_port_write": 10,
+        "usb_xhci_runtime_write": 1768
+      }
+    },
+    "irq-remappee": {
+      "NVMe_octets_deja_lus_entree": 0,
+      "SATA_octets_deja_lus_entree": 4608,
+      "capture_avant_apic_us": 176541,
+      "console_utilisee_octets": 2890,
+      "duree_noyau_point_terminal_s": 26.886,
+      "ecritures_xhci_apres_entree": {
+        "usb_xhci_oper_write": 0,
+        "usb_xhci_port_write": 0,
+        "usb_xhci_runtime_write": 0
+      },
+      "fonctions_bus_racine_remises": 9,
+      "lectures_mmio_trace": {
+        "usb_xhci_cap_read": 10,
+        "usb_xhci_oper_read": 6,
+        "usb_xhci_port_read": 8,
+        "usb_xhci_runtime_read": 8,
+        "vtd_reg_read": 0
+      },
+      "remise_NVUSB002_octets": 744,
+      "temoins_ecritures_firmware": {
+        "usb_xhci_oper_write": 9,
+        "usb_xhci_port_write": 10,
+        "usb_xhci_runtime_write": 1768
+      }
+    },
+    "lun-change": {
+      "NVMe_octets_deja_lus_entree": 0,
+      "SATA_octets_deja_lus_entree": 4608,
+      "capture_avant_apic_us": 174908,
+      "console_utilisee_octets": 2890,
+      "duree_noyau_point_terminal_s": 26.872,
+      "ecritures_xhci_apres_entree": {
+        "usb_xhci_oper_write": 0,
+        "usb_xhci_port_write": 0,
+        "usb_xhci_runtime_write": 0
+      },
+      "fonctions_bus_racine_remises": 9,
+      "lectures_mmio_trace": {
+        "usb_xhci_cap_read": 10,
+        "usb_xhci_oper_read": 6,
+        "usb_xhci_port_read": 8,
+        "usb_xhci_runtime_read": 8,
+        "vtd_reg_read": 0
+      },
+      "remise_NVUSB002_octets": 744,
+      "temoins_ecritures_firmware": {
+        "usb_xhci_oper_write": 9,
+        "usb_xhci_port_write": 10,
+        "usb_xhci_runtime_write": 1768
+      }
+    },
+    "origine": {
+      "NVMe_octets_deja_lus_entree": 0,
+      "SATA_octets_deja_lus_entree": 4608,
+      "capture_avant_apic_us": 176983,
+      "console_utilisee_octets": 2890,
+      "duree_noyau_point_terminal_s": 26.984,
+      "ecritures_xhci_apres_entree": {
+        "usb_xhci_oper_write": 0,
+        "usb_xhci_port_write": 0,
+        "usb_xhci_runtime_write": 0
+      },
+      "fonctions_bus_racine_remises": 9,
+      "lectures_mmio_trace": {
+        "usb_xhci_cap_read": 10,
+        "usb_xhci_oper_read": 6,
+        "usb_xhci_port_read": 8,
+        "usb_xhci_runtime_read": 8,
+        "vtd_reg_read": 0
+      },
+      "remise_NVUSB002_octets": 744,
+      "temoins_ecritures_firmware": {
+        "usb_xhci_oper_write": 9,
+        "usb_xhci_port_write": 10,
+        "usb_xhci_runtime_write": 1768
+      }
+    },
+    "pont-nvme": {
+      "NVMe_octets_deja_lus_entree": 0,
+      "SATA_octets_deja_lus_entree": 4608,
+      "capture_avant_apic_us": 182400,
+      "console_utilisee_octets": 3093,
+      "duree_noyau_point_terminal_s": 28.959,
+      "ecritures_xhci_apres_entree": {
+        "usb_xhci_oper_write": 0,
+        "usb_xhci_port_write": 0,
+        "usb_xhci_runtime_write": 0
+      },
+      "fonctions_bus_racine_remises": 9,
+      "lectures_mmio_trace": {
+        "usb_xhci_cap_read": 10,
+        "usb_xhci_oper_read": 6,
+        "usb_xhci_port_read": 8,
+        "usb_xhci_runtime_read": 8,
+        "vtd_reg_read": 0
+      },
+      "remise_NVUSB002_octets": 744,
+      "temoins_ecritures_firmware": {
+        "usb_xhci_oper_write": 9,
+        "usb_xhci_port_write": 10,
+        "usb_xhci_runtime_write": 1768
+      }
+    },
+    "reconnexion": {
+      "NVMe_octets_deja_lus_entree": 0,
+      "SATA_octets_deja_lus_entree": 4608,
+      "capture_avant_apic_us": 176675,
+      "console_utilisee_octets": 2890,
+      "duree_noyau_point_terminal_s": 26.881,
+      "ecritures_xhci_apres_entree": {
+        "usb_xhci_oper_write": 0,
+        "usb_xhci_port_write": 0,
+        "usb_xhci_runtime_write": 0
+      },
+      "fonctions_bus_racine_remises": 9,
+      "lectures_mmio_trace": {
+        "usb_xhci_cap_read": 10,
+        "usb_xhci_oper_read": 6,
+        "usb_xhci_port_read": 8,
+        "usb_xhci_runtime_read": 8,
+        "vtd_reg_read": 0
+      },
+      "remise_NVUSB002_octets": 744,
+      "temoins_ecritures_firmware": {
+        "usb_xhci_oper_write": 9,
+        "usb_xhci_port_write": 10,
+        "usb_xhci_runtime_write": 1768
+      }
+    },
+    "sans-dmar": {
+      "NVMe_octets_deja_lus_entree": 0,
+      "SATA_octets_deja_lus_entree": 4608,
+      "capture_avant_apic_us": 4012,
+      "console_utilisee_octets": 2211,
+      "duree_noyau_point_terminal_s": 26.753,
+      "ecritures_xhci_apres_entree": {
+        "usb_xhci_oper_write": 0,
+        "usb_xhci_port_write": 0,
+        "usb_xhci_runtime_write": 0
+      },
+      "fonctions_bus_racine_remises": 9,
+      "lectures_mmio_trace": {
+        "usb_xhci_cap_read": 0,
+        "usb_xhci_oper_read": 0,
+        "usb_xhci_port_read": 0,
+        "usb_xhci_runtime_read": 0,
+        "vtd_reg_read": 0
+      },
+      "remise_NVUSB002_octets": 744,
+      "temoins_ecritures_firmware": {
+        "usb_xhci_oper_write": 9,
+        "usb_xhci_port_write": 10,
+        "usb_xhci_runtime_write": 1768
+      }
+    }
+  },
+  "tests_hotes": {
+    "aarch64": {
+      "courtier_et_capture": [
+        "annexe_pcie_liee_a_la_fonction_et_versions_anterieures",
+        "annexe_v2_partielle_ne_transmet_aucun_attribut_etendu",
+        "comptage_excessif_identite_invalide_et_modele_hors_bornes",
+        "fonctions_dupliquees_pont_ambigu_ou_inventaire_tronque",
+        "lecture_du_pont_survit_au_refus_sans_accorder_le_mmio",
+        "registre_pci_08_separe_classe_sous_classe_interface_et_revision",
+        "releve_optionnel_uniquement_sur_fonction_ethernet",
+        "remise_bornee_sans_serie_et_confiance_explicite",
+        "fermeture::tests::aucun_autre_bit_et_aucune_ecriture_en_cas_de_doute",
+        "tests::deux_contextes_legacy_avec_largeurs_distinctes",
+        "tests::dma_physique_ferme_et_aucun_effet_sans_isolation",
+        "tests::drhd_exige_une_page_mmio_uc_unique_et_lisible",
+        "tests::droits_sens_quotas_et_proprietaire",
+        "tests::faute_partagee_ou_non_observable_interdit_une_nouvelle_publication",
+        "tests::mapping_et_publication_partiels_conservent_les_cadres",
+        "tests::pages_retenues_apres_retrait_non_confirme_et_capacite_perimee",
+        "tests::plan_prive_39_bits_cadres_discontinus_et_reserve_insuffisante",
+        "tests::purge_iec_refuse_les_changements_et_attend_la_completion_effective",
+        "tests::recus_hors_instance_ou_hors_etape_conservent_tous_les_cadres",
+        "tests::routes_exigent_mode_source_vecteur_et_destination_exacts"
+      ],
+      "integrite": 17,
+      "mmio": [
+        "acs_capable_et_inactif_puis_actif_sur_modele",
+        "decodeurs_actifs_alignes",
+        "capacitese_absentes_opaques_inaccessibles_et_instables",
+        "aperture_independante_necessaire",
+        "remise_tronquee_ou_incoherente",
+        "reserve_efi_strictement_limitee_a_ecam",
+        "mcfg_partielle_et_alias",
+        "raw_vt_bars_must_agree_before_decoding",
+        "geometrie_exclusive_et_conflits"
+      ],
+      "origine_et_publication": [
+        "remise_v2_population_dynamique_et_frontiere_de_version",
+        "remises_contradictoires",
+        "route_lun_et_fonction",
+        "geometries_et_controle_integral",
+        "interruption_occupation_et_refus_de_reemploi",
+        "refus_avant_premier_secteur",
+        "secteur_final_et_comparaison_integrale",
+        "arret_apres_panne_et_marqueur_dernier"
+      ],
+      "registres": [
+        "bar0_provenance_geometrie_perte_de_decodage",
+        "arret_et_connexion_ne_donnent_aucune_autorite",
+        "capacites_protocole_avant_caplength_et_recouvrement_operationnel",
+        "fenetre_bornee_capacites_instables_ou_dupliquees",
+        "interrupteur_lecture_bornee_sans_suivre_les_pointeurs",
+        "proprietaire_smi_anneaux_contextes_interruptions_et_perte_de_presence",
+        "pont_positif_et_fenetre_aval_sans_alias_avec_le_bar_racine",
+        "pairs_absents_sriov_bar_reconfigure_ou_rom_active"
+      ],
+      "scenarios_fenetre_pref64": 6,
+      "scenarios_observation_EFI": 10,
+      "scenarios_producteur_PI": 12
+    },
+    "x86_64": {
+      "courtier_et_capture": [
+        "annexe_pcie_liee_a_la_fonction_et_versions_anterieures",
+        "annexe_v2_partielle_ne_transmet_aucun_attribut_etendu",
+        "comptage_excessif_identite_invalide_et_modele_hors_bornes",
+        "fonctions_dupliquees_pont_ambigu_ou_inventaire_tronque",
+        "lecture_du_pont_survit_au_refus_sans_accorder_le_mmio",
+        "registre_pci_08_separe_classe_sous_classe_interface_et_revision",
+        "releve_optionnel_uniquement_sur_fonction_ethernet",
+        "remise_bornee_sans_serie_et_confiance_explicite",
+        "fermeture::tests::aucun_autre_bit_et_aucune_ecriture_en_cas_de_doute",
+        "tests::deux_contextes_legacy_avec_largeurs_distinctes",
+        "tests::dma_physique_ferme_et_aucun_effet_sans_isolation",
+        "tests::drhd_exige_une_page_mmio_uc_unique_et_lisible",
+        "tests::droits_sens_quotas_et_proprietaire",
+        "tests::faute_partagee_ou_non_observable_interdit_une_nouvelle_publication",
+        "tests::mapping_et_publication_partiels_conservent_les_cadres",
+        "tests::pages_retenues_apres_retrait_non_confirme_et_capacite_perimee",
+        "tests::plan_prive_39_bits_cadres_discontinus_et_reserve_insuffisante",
+        "tests::purge_iec_refuse_les_changements_et_attend_la_completion_effective",
+        "tests::recus_hors_instance_ou_hors_etape_conservent_tous_les_cadres",
+        "tests::routes_exigent_mode_source_vecteur_et_destination_exacts"
+      ],
+      "integrite": 17,
+      "mmio": [
+        "acs_capable_et_inactif_puis_actif_sur_modele",
+        "aperture_independante_necessaire",
+        "capacitese_absentes_opaques_inaccessibles_et_instables",
+        "decodeurs_actifs_alignes",
+        "raw_vt_bars_must_agree_before_decoding",
+        "mcfg_partielle_et_alias",
+        "reserve_efi_strictement_limitee_a_ecam",
+        "remise_tronquee_ou_incoherente",
+        "geometrie_exclusive_et_conflits"
+      ],
+      "origine_et_publication": [
+        "remise_v2_population_dynamique_et_frontiere_de_version",
+        "route_lun_et_fonction",
+        "remises_contradictoires",
+        "geometries_et_controle_integral",
+        "interruption_occupation_et_refus_de_reemploi",
+        "secteur_final_et_comparaison_integrale",
+        "refus_avant_premier_secteur",
+        "arret_apres_panne_et_marqueur_dernier"
+      ],
+      "registres": [
+        "bar0_provenance_geometrie_perte_de_decodage",
+        "arret_et_connexion_ne_donnent_aucune_autorite",
+        "capacites_protocole_avant_caplength_et_recouvrement_operationnel",
+        "fenetre_bornee_capacites_instables_ou_dupliquees",
+        "interrupteur_lecture_bornee_sans_suivre_les_pointeurs",
+        "pont_positif_et_fenetre_aval_sans_alias_avec_le_bar_racine",
+        "pairs_absents_sriov_bar_reconfigure_ou_rom_active",
+        "proprietaire_smi_anneaux_contextes_interruptions_et_perte_de_presence"
+      ],
+      "scenarios_fenetre_pref64": 6,
+      "scenarios_observation_EFI": 10,
+      "scenarios_producteur_PI": 12
+    }
+  },
+  "unite_duree": "Horloge hôte entre les deux arrêts du débogueur, collecte QR incluse. Capture avant APIC mesurée séparément par le noyau."
+}

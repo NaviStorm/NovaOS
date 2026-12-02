@@ -146,3 +146,16 @@ pub fn vtd_decode(reg: u64) -> Option<u64> {
     (reg & 1 != 0 && base != 0 && base % 4096 == 0 && base.checked_add(4096)? <= 1u64 << 39)
         .then_some(base)
 }
+
+/// Two raw reads precede decoding. A disabled BAR carries no attribution.
+pub fn decodeurs_stables(a: [u64; 2], b: [u64; 2]) -> Result<[Option<u64>; 2], &'static str> {
+    if a != b { return Err("decodeurs VT-d instables"); }
+    let mut pages = [None; 2];
+    for (page, valeur) in pages.iter_mut().zip(a) {
+        if valeur & 1 != 0 {
+            *page = Some(vtd_decode(valeur).ok_or("geometrie VT BAR active invalide")?);
+        }
+    }
+    if pages[0].is_some() && pages[0] == pages[1] { return Err("decodeurs VT-d dupliques"); }
+    Ok(pages)
+}

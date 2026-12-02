@@ -148,3 +148,28 @@ fn image_de_la_campagne() {
     assert_eq!(libre.numero,1);
     println!("profil FAT/GPT BOOT{:04} secteurs_lus={} microsecondes={}",libre.numero,lectures,debut.elapsed().as_micros());
 }
+
+#[test]
+fn remise_v2_population_dynamique_et_frontiere_de_version() {
+    use novalogs_qualification::origine::{OCTETS_BAR,taille_remise};
+    let ancienne = remise(modele_min(),NB,&PORT);
+    let mut p = ancienne.to_vec();
+    p.resize(OCTETS_BAR+4*novalogs_qualification::origine::MOTS_PAIR,0);
+    p[..8].copy_from_slice(b"NVUSB002");
+    p[232..236].copy_from_slice(&1u32.to_le_bytes());
+    p[240..244].copy_from_slice(&16u32.to_le_bytes());
+    p[244..248].copy_from_slice(&0x12348086u32.to_le_bytes());
+    let o=Origine::lire(&p).unwrap();
+    assert_eq!(o.pairs[0][0],16);
+    assert_eq!(taille_remise(&p[..OCTETS_BAR]),Ok(p.len()));
+    assert!(o.producteur.is_none());
+    assert!(Origine::lire(&p[..p.len()-1]).is_err());
+    let ligne=p[240..].to_vec();
+    p.extend_from_slice(&ligne);
+    p[232..236].copy_from_slice(&2u32.to_le_bytes());
+    assert!(Origine::lire(&p).is_err());
+    p[232..236].copy_from_slice(&257u32.to_le_bytes());
+    assert!(taille_remise(&p).is_err());
+    assert!(taille_remise(&ancienne).is_err());
+    assert!(Origine::lire(&ancienne).is_ok());
+}

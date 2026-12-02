@@ -11,14 +11,46 @@ struct nova_origine_usb {
     uint16_t longueur;
     uint8_t lecture_seule, reserve[5], chemin[96];
     uint32_t etat[8];
+    uint64_t pci_bar, cpu_bar, taille_bar, gcd, producteur_base, producteur_taille;
+    uint32_t nombre_pairs, etape_racine;
 };
-_Static_assert(sizeof(struct nova_origine_usb) == 184, "format NVUSB001");
+_Static_assert(sizeof(struct nova_origine_usb) == 240, "format NVUSB002");
 _Static_assert(__builtin_offsetof(struct nova_origine_usb, chemin) == 56, "offset USB");
 
+static EFI_HANDLE nova_usb_pont;
+static struct nova_origine_usb nova_usb_initiale;
+static uint32_t *nova_usb_pairs;
 #include "nova_observation_usb.h"
 
-void *nova_origine_usb(void);
-void *nova_origine_usb(void) {
+EFI_HANDLE nova_usb_parent(uint64_t base,uint64_t taille);
+EFI_HANDLE nova_usb_parent(uint64_t base,uint64_t taille) {
+    if (!nova_usb_obs || !nova_usb_obs->taille_bar || taille>UINT64_MAX-base) return NULL;
+    uint64_t bar=nova_usb_obs->cpu_bar, n=nova_usb_obs->taille_bar;
+    return base<=bar && n<=UINT64_MAX-bar && bar+n<=base+taille ? nova_usb_pont : NULL;
+}
+void nova_usb_etape(unsigned etape);
+void nova_usb_etape(unsigned etape) { nova_usb_obs->etape_racine=etape; }
+void nova_usb_producteur(uint64_t base, uint64_t taille);
+void nova_usb_producteur(uint64_t base, uint64_t taille) {
+    nova_usb_obs->producteur_base=base; nova_usb_obs->producteur_taille=taille;
+}
+bool nova_usb_attend_pairs(void);
+bool nova_usb_attend_pairs(void) { return nova_usb_obs && nova_usb_obs->taille_bar; }
+void nova_usb_garder_pairs(uint32_t *data, size_t n);
+void nova_usb_garder_pairs(uint32_t *data, size_t n) {
+    nova_usb_pairs=data; nova_usb_obs->nombre_pairs=n;
+}
+void *nova_usb_final(void);
+void *nova_usb_final(void) {
+    size_t n=nova_usb_obs->nombre_pairs*14*sizeof(uint32_t);
+    uint8_t *p=ext_mem_alloc(sizeof(*nova_usb_obs)+n);
+    memcpy(p,nova_usb_obs,sizeof(*nova_usb_obs));
+    if (nova_usb_pairs) { memcpy(p+sizeof(*nova_usb_obs),nova_usb_pairs,n); gBS->FreePool(nova_usb_pairs); }
+    return p;
+}
+
+void *nova_origine_usb(uint64_t revision);
+void *nova_origine_usb(uint64_t revision) {
     EFI_GUID pci_guid = EFI_PCI_IO_PROTOCOL_GUID, bloc_guid = BLOCK_IO_PROTOCOL;
     EFI_DEVICE_PATH_PROTOCOL *path = get_device_path(usb_partition), *reste = path;
     EFI_HANDLE controleur = NULL;
@@ -71,14 +103,15 @@ void *nova_origine_usb(void) {
         if (path->Type == END_DEVICE_PATH_TYPE) break;
         path = (void *)((uint8_t *)path + n);
     }
-    memcpy(o.magic,"NVUSB001",8);
+    memcpy(o.magic,revision == 1 ? "NVUSB002" : "NVUSB001",8);
     o.segment = seg; o.bus = bus; o.devfn = (dev << 3) | fn;
     o.secteur = parent->Media->BlockSize;
     o.dernier = parent->Media->LastBlock; o.dernier_esp = esp->Media->LastBlock;
     o.media = parent->Media->MediaId; o.media_esp = esp->Media->MediaId;
     o.lecture_seule = parent->Media->ReadOnly;
-    void *resultat = ext_mem_alloc(sizeof(o));
+    void *resultat = &nova_usb_initiale;
     memcpy(resultat,&o,sizeof(o));
+    nova_usb_controleur = controleur;
     nova_usb_io = pci;
     nova_usb_obs = resultat;
     return resultat;

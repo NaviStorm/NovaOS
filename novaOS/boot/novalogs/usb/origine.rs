@@ -1,9 +1,26 @@
 // SPDX-License-Identifier: MIT
 //! Observation de l'origine du chargeur. Aucune opération matérielle ni capacité.
 pub const OCTETS: usize = 184;
+pub const OCTETS_BAR: usize = OCTETS + 56;
 
+extern crate alloc;
+use alloc::vec::Vec;
+pub const MOTS_PAIR: usize = 14;
+
+/// Le bus PCI zéro possède exactement 256 valeurs possibles de devfn.
+pub fn taille_remise(p: &[u8]) -> Result<usize, &'static str> {
+    if p.get(..8) != Some(b"NVUSB002") || p.len() < OCTETS_BAR { return Err("entete USB v2"); }
+    let n = u32::from_le_bytes(p[232..236].try_into().unwrap());
+    if n > 256 { return Err("population PCI du bus zero"); }
+    Ok(OCTETS_BAR + n as usize * MOTS_PAIR * 4)
+}
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Origine {
+    pub gcd: u8,
+    pub etape_racine: u32,
+    pub producteur: Option<(u64,u64)>,
+    pub pairs: Vec<[u32; MOTS_PAIR]>,
+    pub bar: Option<(u64, u64, u64)>,
     pub segment: u16,
     pub bus: u8,
     pub devfn: u8,
@@ -21,10 +38,48 @@ pub struct Origine {
 
 impl Origine {
     pub fn lire(p: &[u8]) -> Result<Self, &'static str> {
-        if p.len() != OCTETS || &p[..8] != b"NVUSB001" || p[50] > 1 || p[51..56] != [0; 5] {
+        let u32le = |b: &[u8]| u32::from_le_bytes(b.try_into().unwrap());
+        let bar = match (p.len(), p.get(..8)) {
+            (OCTETS, Some(b"NVUSB001")) => None,
+            (n, Some(b"NVUSB002")) if taille_remise(p)? == n => {
+                let w = |i| u64::from_le_bytes(p[i..i+8].try_into().unwrap());
+                Some((w(184), w(192), w(200)))
+            }
+            _ => return Err("format remise USB"),
+        };
+        let gcd = if bar.is_some() {
+            u8::try_from(u64::from_le_bytes(p[208..216].try_into().unwrap())).map_err(|_| "format GCD USB")?
+        } else { 0 };
+        let etape_racine = if bar.is_some() { u32le(&p[236..240]) } else { 0 };
+        if etape_racine > 7 { return Err("temoin producteur inconnu"); }
+        let mut pairs = Vec::new();
+        let mut producteur = None;
+        if bar.is_some() {
+            let w = |i| u64::from_le_bytes(p[i..i+8].try_into().unwrap());
+            let (base,n) = (w(216),w(224));
+            if n != 0 {
+                if etape_racine!=7 || base == 0 || (base | n) % 4096 != 0 || base.checked_add(n).is_none() {
+                    return Err("geometrie du producteur PCI");
+                }
+                producteur = Some((base,n));
+            } else if base != 0 { return Err("producteur PCI incomplet"); }
+            pairs.try_reserve_exact((p.len()-OCTETS_BAR)/(MOTS_PAIR*4)).map_err(|_| "memoire pairs PCI")?;
+            for ligne in p[OCTETS_BAR..].chunks_exact(MOTS_PAIR*4) {
+                let v: [u32; MOTS_PAIR] = core::array::from_fn(|i| u32le(&ligne[i*4..i*4+4]));
+                if v[0]>255 || matches!(v[1] as u16,0|0xffff) ||
+                    (v[3]&1 == 0 && v[12..] != [0,0]) || v[3]&!129!=0 || v[4]&!2!=0 || v[11]&1 !=0 ||
+                    (v[3]&1 != 0 && (v[2]>>8 != 0x060400 || v[10] > u16::MAX as u32)) {
+                    return Err("pair PCI invalide");
+                }
+                pairs.push(v);
+            }
+            pairs.sort_unstable_by_key(|v| v[0]);
+            if pairs.windows(2).any(|x| x[0][0]==x[1][0]) { return Err("pair PCI duplique"); }
+        }
+        let p = &p[..OCTETS];
+        if p[50] > 1 || p[51..56] != [0; 5] {
             return Err("format remise USB");
         }
-        let u32le = |b: &[u8]| u32::from_le_bytes(b.try_into().unwrap());
         let u64le = |b: &[u8]| u64::from_le_bytes(b.try_into().unwrap());
         let n = usize::from(u16::from_le_bytes([p[48], p[49]]));
         let (mut dp, reste) = p[56..152].split_at_checked(n).ok_or("taille chemin USB")?;
@@ -76,7 +131,7 @@ impl Origine {
             }
             _ => return Err("format observation xHCI"),
         };
-        Ok(Self { segment: u16::from_le_bytes([p[8], p[9]]), bus: p[10], devfn: p[11],
+        Ok(Self { bar, gcd, etape_racine, producteur, pairs, segment: u16::from_le_bytes([p[8], p[9]]), bus: p[10], devfn: p[11],
             ident, classe_revision, route, profondeur, lun, secteur, blocs, esp: (debut, longueur),
             etat_xhci, lecture_seule: p[50] != 0 })
     }

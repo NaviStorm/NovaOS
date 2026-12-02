@@ -223,6 +223,9 @@ static bool nova_entete_pi(const struct nova_dxe *dxe, size_t disponible) {
     return ~crc==dxe->hdr.CRC32;
 }
 enum nova_pi { NOVA_PI_ABSENT, NOVA_PI_INVALIDE, NOVA_PI_COMPLET };
+#ifdef NOVA_OBSERVER_XHCI
+#include "nova_gcd_usb.h"
+#endif
 static bool nova_mmio_pi_libre(const struct nova_gcd *e) {
     const uint64_t incompatibles = EFI_MEMORY_RUNTIME | EFI_MEMORY_RP | 0x1e;
     return e->type == 3 && !e->appareil && !e->image && (e->capacites & 1) &&
@@ -257,6 +260,10 @@ static enum nova_pi nova_ressources_pi(struct nova_carte *m,struct nova_liste *l
         struct nova_gcd *e=&g[i];
         if (e->type>6 || !e->taille || e->base<fin || e->taille>UINT64_MAX-e->base) { ok=false; break; }
         fin=e->base+e->taille;
+#ifdef NOVA_OBSERVER_XHCI
+        nova_usb_identifier_producteur(&actuelle,l,e);
+        nova_usb_gcd(e->base,e->taille,e->capacites,e->attributs,e->type,e->image,e->appareil);
+#endif
         // PI Reserved, UC et géométrie exacte du décodeur PCIEXBAR activé.
         // La plage reste interdite à toute autre lecture, notamment DRHD.
         unsigned taille=(pcie>>1)&7;
@@ -284,6 +291,21 @@ static enum nova_pi nova_ressources_pi(struct nova_carte *m,struct nova_liste *l
     return ok ? NOVA_PI_COMPLET : NOVA_PI_INVALIDE;
 }
 // Fenêtres de transfert d'un pont PCI type 1, lecture de configuration seule.
+static bool nova_fenetre_pref64(EFI_PCI_IO_PROTOCOL *io, uint32_t val, uint32_t *bas, uint32_t *haut) {
+    uint32_t id, id2, val2, bas2, haut2;
+    if (!nova_cfg32(io,0,&id) || !(id&0xffff) || (id&0xffff)==0xffff ||
+        io->Pci.Read(io,EfiPciIoWidthUint32,0x28,1,bas) ||
+        io->Pci.Read(io,EfiPciIoWidthUint32,0x2c,1,haut) ||
+        !nova_cfg32(io,0x24,&val2) || val!=val2 ||
+        io->Pci.Read(io,EfiPciIoWidthUint32,0x28,1,&bas2) ||
+        io->Pci.Read(io,EfiPciIoWidthUint32,0x2c,1,&haut2) ||
+        *bas!=bas2 || *haut!=haut2 || !nova_cfg32(io,0,&id2) || id!=id2) return false;
+    // Fenêtre PCI préchargeable vide : base fff...fff00000, limite 000...000fffff.
+    // La valeur tous-bits-à-un est ici une donnée du champ haut. Conserver
+    // le refus général de cette valeur pour tout autre encodage ou statut EFI.
+    return (*bas!=UINT32_MAX && *haut!=UINT32_MAX) ||
+           (val==0x0001fff1 && *bas==UINT32_MAX && !*haut);
+}
 static bool nova_fenetres_pont(EFI_PCI_IO_PROTOCOL *io, struct nova_liste *l) {
     for (unsigned pref=0;pref<2;pref++) {
         uint32_t val;
@@ -294,7 +316,7 @@ static bool nova_fenetres_pont(EFI_PCI_IO_PROTOCOL *io, struct nova_liste *l) {
         uint64_t haut=(val&0xfff00000u)|0xfffffu;
         if (tb==1) {
             uint32_t b,h;
-            if (!nova_cfg32(io,0x28,&b) || !nova_cfg32(io,0x2c,&h)) return false;
+            if (!nova_fenetre_pref64(io,val,&b,&h)) return false;
             base|=(uint64_t)b<<32;
             haut|=(uint64_t)h<<32;
         }
@@ -393,6 +415,9 @@ static bool nova_barres(struct nova_a8_rapport *r, EFI_PCI_IO_PROTOCOL *io,
         uint64_t limite=type==1 ? (1ull<<20) : (1ull<<32);
         if ((len&(len-1)) || (base&(len-1)) ||
             (type!=2 && (base>=limite || len>limite-base))) return false;
+#ifdef NOVA_OBSERVER_XHCI
+        if (!index && !entete) nova_usb_bar_validee(io,base,hote,len,l->titulaire.racine);
+#endif
     }
     return true;
 }
@@ -458,6 +483,9 @@ static void nova_ressources(struct nova_a8_rapport *r, EFI_HANDLE *enfants, stru
     r->pi=pi==NOVA_PI_COMPLET;
     r->etape=0; r->detail=l->constats; r->segment=0; r->bus=0; r->devfn=0; r->statut=0;
     r->n_pci=l->pci; r->n_mmio=l->mmio; r->n_exclus=l->interdits;
+#ifdef NOVA_OBSERVER_XHCI
+    nova_usb_photographier_bus(r,enfants);
+#endif
 fin:
     r->cause=l->cause;
     if (l->plein) r->etape=19;

@@ -13,7 +13,8 @@ struct pci {
     uint32_t commande, registres[256];
     bool instable;
 };
-struct nova_origine_usb { uint32_t etat[8]; };
+struct nova_origine_usb { uint32_t etat[8]; uint64_t pci_bar, cpu_bar, taille_bar, gcd; };
+static void *nova_usb_pont;
 #include "observation.h"
 
 static int config(struct pci *p, unsigned w, unsigned off, unsigned n, void *v) {
@@ -34,7 +35,7 @@ int main(void) {
         struct pci p = {.Pci={config},.Mem={mmio},.commande=6}, autre = {0};
         struct nova_origine_usb o = {0};
         nova_usb_obs=&o; nova_usb_io=&p; nova_usb_taille_bar=0;
-        nova_usb_bar_validee(cas==1 ? &autre : &p, sizeof(p.registres));
+        nova_usb_bar_validee(cas==1 ? &autre : &p, 0x1000, 0x1000, sizeof(p.registres), &p);
         p.registres[0]=0x01100040; p.registres[1]=0x04000010;
         p.registres[4]=0x00200000;
         p.registres[16]=1; p.registres[17]=0;
@@ -55,5 +56,12 @@ int main(void) {
         if (cas==9) assert(o.etat[3]==1 && o.etat[4]==0 && o.etat[5]==0x10001 && o.etat[6]==1 && o.etat[7]==2);
         if (cas==7) assert(o.etat[5]==0 && o.etat[7]==0);
     }
+    struct nova_origine_usb g = {.cpu_bar=8192};
+    nova_usb_obs=&g; nova_usb_taille_bar=4096; nova_usb_controleur=&g;
+    nova_usb_gcd(0,4096,1,1,3,&g,&g); assert(g.gcd==0);
+    nova_usb_gcd(8192,4096,1,1,3,&g,&g); assert(g.gcd==127);
+    nova_usb_gcd(8192,4096,1,1,3,NULL,&g); assert(g.gcd==255);
+    g.gcd=0; nova_usb_gcd(8192,8192,1,1,3,&g,NULL); assert(g.gcd==29);
+    g.gcd=0; nova_usb_gcd(8192,4096,1,0x8000000000000000ull,3,&g,&g); assert(g.gcd==119);
     return 0;
 }

@@ -1,0 +1,80 @@
+{
+  "controles": {
+    "elf_cli_modifies_apres_deplacement": [
+      "head.elf",
+      "ls.elf",
+      "mkdir.elf",
+      "more.elf",
+      "mv.elf",
+      "nsh.elf",
+      "pwd.elf",
+      "rm.elf",
+      "shell.elf",
+      "tail.elf",
+      "touch.elf",
+      "vi.elf",
+      "wc.elf"
+    ],
+    "elf_cli_modifies_par_sous_arbres_lies": [
+      "cp.elf",
+      "more.elf",
+      "mv.elf",
+      "pwd.elf",
+      "rmdir.elf",
+      "tail.elf",
+      "vi.elf",
+      "wc.elf"
+    ],
+    "gestionnaires_arbres_complets": [
+      "9cb54c56465021f972f4ff2028b4dc96cab64873a4ca9ba94e356b88221bd745",
+      "9cb54c56465021f972f4ff2028b4dc96cab64873a4ca9ba94e356b88221bd745"
+    ],
+    "images_arbres_complets": [
+      "495c17ca634c8712312b491fa2f91bf89559e298edbb7e3652912f7e10730e9d",
+      "6717945b79287859e948a1ccf25e32aefe36ab76e2e284d8f841530f27d09485"
+    ]
+  },
+  "esp_lba": [
+    2048,
+    69631
+  ],
+  "fichiers": {
+    "BOOTX64.EFI": [
+      "2e5d08066aa860568424d265ee6432ead2cbf8572169e534e7cd6b8c3cd20dc5",
+      "96e82b5b6b870ee200031add6661e117103d5582cd714527057e9a7bc51b285c"
+    ],
+    "NOVAOS.ELF": [
+      "6a16f0523da77da258dd194e5c6996c3aa095d7709744999aa61eae538ae1c20",
+      "db9876639da65c3ad8718b6dc7b6e412aa043b78dfc0cba6d97f40bd22ecc29f"
+    ],
+    "TIERS.TXT": [
+      "761c68d05daaeb98fa8eda7cb8f77f19a62210eeee63238fc008a2d29702a822",
+      "761c68d05daaeb98fa8eda7cb8f77f19a62210eeee63238fc008a2d29702a822"
+    ],
+    "limine.conf": [
+      "61cd62d68ebbc620bafc2a3d04d892efccd43cb8ea2798b447a07fd7662acd47",
+      "63335743fd3429831831065b2f6d413e458c02999d73c264b32a6e847dbd4851"
+    ]
+  },
+  "gestionnaires": [
+    "68ba34a4a240e4f723de746945ad15dcf006ba77a62e4ce781767ead3a08235e",
+    "9cb54c56465021f972f4ff2028b4dc96cab64873a4ca9ba94e356b88221bd745"
+  ],
+  "hors_esp_identique": true,
+  "images": [
+    "a4fac80fe582fa03aca297258e08340f3ee31c232d87878dca4802ca73686964",
+    "df63314a8af86fcc38f43c5208cbff88835e7e99c7b6676962a33be42a6e9257"
+  ],
+  "octets": 71303168,
+  "octets_differents": {
+    "BOOTX64.EFI": 116,
+    "NOVAOS.ELF": 415543,
+    "TIERS.TXT": 0,
+    "limine.conf": 121
+  },
+  "pilotes": {
+    "alx.elf": "ff18c4b7f48caed99f5159f61309a2c5f2908d90800912b37eeadd7e87449ef5",
+    "e1000e.elf": "0a266d1157ee0499307c0ffd43ff3579c8de833d5f75bb08b3dd983e417eacaa"
+  },
+  "seules_differences_PE_et_configuration": "empreintes BLAKE2b-512 des composants lies"
+}

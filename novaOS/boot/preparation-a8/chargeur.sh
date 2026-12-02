@@ -16,6 +16,8 @@ cp "$d/collecte_pci.h" common/protos/nova_collecte_pci.h
 case "${3:-}" in
     "") ;;
     --novalogs-usb)
+        { echo '#define NOVA_OBSERVER_XHCI 1'; cat "$d/ressources_mmio.h"; } > common/protos/nova_ressources_mmio.h
+        cp "$d/../novalogs/usb/racine.h" common/protos/nova_gcd_usb.h
         cp "$d/../novalogs/usb/origine.h" common/drivers/nova_origine_usb.h
         cp "$d/../novalogs/usb/observation.h" common/drivers/nova_observation_usb.h ;;
     --temoin-collecte)

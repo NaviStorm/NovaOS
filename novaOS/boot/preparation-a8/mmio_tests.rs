@@ -167,3 +167,13 @@ fn mcfg_partielle_et_alias() {
     }
     assert!(bus_annonces(b,256<<20,[(b+0x100000,0,0,88)].into_iter()).is_err());
 }
+
+#[test]
+fn raw_vt_bars_must_agree_before_decoding() {
+    let v = 0xfed91001;
+    assert_eq!(decodeurs_stables([0, v], [0, v]), Ok([None, Some(v-1)]));
+    for (a, b) in [([2, v], [4, v]), ([3, v], [3, v]), ([v, v], [v, v]),
+                    ([1, v], [1, v]), ([v, 0], [0, v])] {
+        assert!(decodeurs_stables(a,b).is_err());
+    }
+}
