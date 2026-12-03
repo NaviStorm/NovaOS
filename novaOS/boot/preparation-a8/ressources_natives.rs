@@ -282,11 +282,29 @@ pub struct Vue {
     pub msix: Option<u16>,
     pub pcie: bool,
     pub isolation: Option<capacites::Inventaire>,
+    pub retour: Option<(u16, u16)>,
+    irq_ambigu: bool,
 }
 #[path = "ecam_passif.rs"]
 pub mod capacites;
 
-fn lire_une(l: &impl Fn(usize) -> u32) -> R<Option<Vue>> {
+// Une page de configuration par fonction. Marquer aussi les corps dont
+// nous utilisons la géométrie, indépendamment de l'ordre des liens.
+fn marquer(bits: &mut [u64; 16], p: usize, mots: usize) -> R<()> {
+    if !(256..=4092).contains(&p) || p % 4 != 0 || mots > (4096 - p) / 4 {
+        return Err("offset ou longueur PCIe");
+    }
+    for i in p / 4..p / 4 + mots {
+        let b = 1u64 << (i % 64);
+        if bits[i / 64] & b != 0 {
+            return Err("cycle ou chevauchement PCIe");
+        }
+        bits[i / 64] |= b;
+    }
+    Ok(())
+}
+
+fn lire_une(l: &impl Fn(usize) -> u32, noter: &impl Fn(usize, u32)) -> R<Option<Vue>> {
     let id = l(0);
     if id == u32::MAX {
         return Ok(None);
@@ -377,10 +395,11 @@ fn lire_une(l: &impl Fn(usize) -> u32) -> R<Option<Vue>> {
         }
         vus |= 1 << (pos / 4);
         let c = l(pos);
+        noter(pos, c);
         let ctrl = (c >> 16) as u16;
         match c & 255 {
-            0x05 if v.msi.replace(ctrl).is_some() => return Err("MSI duplique"),
-            0x11 if v.msix.replace(ctrl).is_some() => return Err("MSI-X duplique"),
+            0x05 => v.irq_ambigu |= v.msi.replace(ctrl).is_some(),
+            0x11 => v.irq_ambigu |= v.msix.replace(ctrl).is_some(),
             0x10 => {
                 v.pcie = true;
                 etendu = true
@@ -393,27 +412,52 @@ fn lire_une(l: &impl Fn(usize) -> u32) -> R<Option<Vue>> {
     }
     if etendu {
         let mut pos = 256;
+        let mut occupes = [0; 16];
         while pos != 0 {
+            marquer(&mut occupes, pos, 1)?;
             let c = l(pos);
-            if c == u32::MAX || matches!(c & 65535, 0x10 | 0x24 | 0x2b) {
+            noter(pos, c);
+            let id = c & 65535;
+            if id == 65535 || (id != 0 && (c >> 16) & 15 == 0) || matches!(id, 0x10 | 0x24 | 0x2b) {
                 return Err("decodeur PCIe non borne");
             }
             let suivant = (c >> 20) as usize;
-            if suivant != 0 && (suivant <= pos || suivant % 4 != 0) {
-                return Err("chaine PCIe ambigue");
+            if suivant != 0 && suivant < pos {
+                v.retour.get_or_insert((pos as u16, suivant as u16));
+            }
+            // Ne jamais lire le numéro de série. ACS, ATS, PRI et PASID
+            // ne donnent aucun droit ici. Une collision structurelle peut
+            // cependant masquer un décodeur.
+            match id {
+                3 => marquer(&mut occupes, pos + 4, 2)?,
+                13 => {
+                    marquer(&mut occupes, pos + 4, 1)?;
+                    let x = l(pos + 4) & 0xffff;
+                    if x == 0xffff {
+                        return Err("geometrie ACS inconnue");
+                    }
+                    noter(pos + 4, x);
+                    if x & 32 != 0 {
+                        let n = if x >> 8 == 0 { 256 } else { x >> 8 };
+                        marquer(&mut occupes, pos + 8, (n as usize).div_ceil(32))?;
+                    }
+                }
+                15 | 27 => marquer(&mut occupes, pos + 4, 1)?,
+                19 => marquer(&mut occupes, pos + 4, 3)?,
+                _ => {}
             }
             if c & 65535 == 0x15 {
                 // ReBAR v1. Lire la taille courante sans écrire le contrôle.
-                let fin = if suivant == 0 { 4096 } else { suivant };
-                if (c >> 16) & 15 != 1
-                    || pos + 12 > fin
-                    || v.redimension.iter().any(Option::is_some)
-                {
+                marquer(&mut occupes, pos + 4, 2)?;
+                if (c >> 16) & 15 != 1 || v.redimension.iter().any(Option::is_some) {
                     return Err("ReBAR ambigu");
                 }
                 let n = ((l(pos + 8) >> 5) & 7) as usize;
-                if n == 0 || n > nb || pos + 4 + 8 * n > fin {
+                if n == 0 || n > nb {
                     return Err("taille ReBAR");
+                }
+                if n > 1 {
+                    marquer(&mut occupes, pos + 12, 2 * (n - 1))?;
                 }
                 for i in 0..n {
                     let cap = l(pos + 4 + i * 8);
@@ -436,14 +480,39 @@ fn lire_une(l: &impl Fn(usize) -> u32) -> R<Option<Vue>> {
             }
             pos = suivant;
         }
-        v.isolation = Some(capacites::lire(&|p| Some(l(p)))?);
+        v.isolation = capacites::lire(&|p| Some(l(p))).ok();
     }
     Ok(Some(v))
 }
 
 pub fn observer(l: impl Fn(usize) -> u32) -> R<Option<Vue>> {
-    let a = lire_une(&l)?;
-    if lire_une(&l)? != a {
+    observer_liens(l, |_, _| {})
+}
+
+pub fn observer_liens(l: impl Fn(usize) -> u32, trace: impl Fn(usize, u32)) -> R<Option<Vue>> {
+    // Comparer également tous les liens, même lorsque les deux listes
+    // projetteraient les mêmes BAR. Aucun balayage des données opaques.
+    use core::cell::Cell;
+    let liens = [const { Cell::new(u32::MAX) }; 1024];
+    let change = Cell::new(false);
+    let vue = || {
+        lire_une(&l, &|p, x| {
+            trace(p, x);
+            let ancien = liens[p / 4].replace(x);
+            if ancien != u32::MAX && ancien != x {
+                change.set(true)
+            }
+        })
+    };
+    let mut a = vue()?;
+    let mut b = vue()?;
+    if let (Some(x), Some(y)) = (&mut a, &mut b) {
+        if x.isolation != y.isolation {
+            x.isolation = None;
+            y.isolation = None;
+        }
+    }
+    if a != b || change.get() {
         return Err("configuration ECAM instable");
     }
     Ok(a)
@@ -455,6 +524,9 @@ pub struct Bilan {
     pub ponts: usize,
     pub msi: usize,
     pub msix: usize,
+    /// Indices descriptifs seulement. Ne pas utiliser pour armer une route.
+    pub incertitudes: usize,
+    pub retour: Option<(Adresse, u16, u16)>,
 }
 
 // Une racine par route ECAM prouvée. Aucune liste de handles EFI dans
@@ -500,6 +572,11 @@ pub fn decouvrir(
                 bilan.ponts += 1;
             }
             visiter(a, &v)?;
+            if let Some((p, q)) = v.retour {
+                bilan.retour.get_or_insert((a, p, q));
+            }
+            bilan.incertitudes +=
+                usize::from(v.irq_ambigu || v.pcie && v.isolation.is_none_or(|i| i.opaque));
             bilan.fonctions += 1;
             bilan.msi += usize::from(v.msi.is_some());
             bilan.msix += usize::from(v.msix.is_some());
@@ -515,7 +592,8 @@ pub fn explorer(
     fs: &[Fonction],
     lire: impl FnMut(Adresse) -> R<Option<Vue>>,
 ) -> R<Bilan> {
-    let bilan = decouvrir(&[(segment, 0, dernier)], lire, |a, v| {
+    let mut divergences = 0;
+    let mut bilan = decouvrir(&[(segment, 0, dernier)], lire, |a, v| {
         let f = fs
             .iter()
             .find(|f| (f.segment, f.bus, f.devfn) == a)
@@ -524,13 +602,16 @@ pub fn explorer(
             return Err("identite ou pont ECAM modifie");
         }
         if let Some(o) = f.pcie.filter(|o| o.etat == 2) {
-            let c = v.isolation.ok_or("capacites PCIe disparues")?;
-            if (c.acs, c.supports, c.actifs) != (o.acs, o.disponibles, o.actifs) {
-                return Err("isolation PCIe modifiee");
+            if !v
+                .isolation
+                .is_some_and(|c| (c.acs, c.supports, c.actifs) == (o.acs, o.disponibles, o.actifs))
+            {
+                divergences += 1;
             }
         }
         registre.rapprocher(a, v)
     })?;
+    bilan.incertitudes += divergences;
     if bilan.fonctions != fs.iter().filter(|f| f.segment == segment).count() {
         return Err("population ECAM incomplete");
     }

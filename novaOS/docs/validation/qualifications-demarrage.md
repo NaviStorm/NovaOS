@@ -1,5 +1,20 @@
 # Registre des qualifications de démarrage UEFI x86_64
 
+### MSI et Dynabook · image passive aca72410
+
+La MOA confirme les quatre démarrages STANDARD et QR de [ce candidat](v025-r02-mmio/README.md), SHA-256 `aca72410eadc9d827501e45e4919b7733045b702acdb20ceddf7a3b7e4188764`. Aucun R02 observé, zéro pilote actif, aucune DRHD admise. La MOE valide visuellement la console Spleen. Les valeurs hexadécimales ci-dessous sont les observations communiquées pour chaque PC. Le détail par entrée, la vérification du support et le retour à Windows ne sont pas renseignés pour cette série.
+
+| Relevé physique | MSI GE62 6QC | Dynabook TECRA A50-J |
+|---|---|---|
+| Pont et révision | 8086:1910, 07 | 8086:9A14, 01 |
+| PCIEXBAR / MCHBAR | E0000001 / FED10001 | C0000001 / FEDC0001 |
+| ECAM, longueur | E0000000, 10000000 | C0000000, 10000000 |
+| Carte | EFI type 11, attributs 8000000000000001 | PI type 3, attributs 8000000000000001, capacités C300000000026001 |
+| PCI, exclusions PCI, ressources attribuées | 16/16, 23, 17 | 21/21, 28, 18 |
+| Obstacle, DRHD | Chaîne PCIe ambiguë après le contrôle EFI Runtime, 0/2 | Image PI inconnue, 0/4 |
+
+Sur MSI, CAPID0_A 62012671 (VTDD à zéro), EPBAR FED19001 et DMIBAR FED18001 sont stables. Le lien PCIe fautif reste inconnu. Sur Dynabook, PI est complet, avec 42 exclusions PI, trois ressources plateforme et une enveloppe indéterminée. La protection du SPI interne DMI reste en place. Ces démarrages ne démontrent aucune isolation DMA. A8 réseau physique reste fermé.
+
 ### MSI et Dynabook · image passive 9a0de66a
 
 La MOA confirme quatre démarrages physiques, STANDARD et QR sur chaque PC. Les quatre atteignent **PASSIF OK**, avec zéro pilote actif. L’image de référence porte le SHA-256 `9a0de66a574393e0ab60bd0c5c2f5e04cfb46266cdf7def6026156b4598373fa`. Les valeurs ci-dessous proviennent des relevés transmis par la MOA. [Candidat précédent](v025-ethernet-physique-integre/README.md)

@@ -371,7 +371,35 @@ static void allocation_sans_routage(void) {
 }
 #include "test_normalisation_pci.h"
 #include "../collecte-pci/cas-limites.h"
+static EFI_STATUS EFIAPI racine_ecam(EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL *p,
+    EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL_WIDTH w,UINT64 off,UINTN n,void *out) {
+    assert(p && !p->SegmentNumber && w==EfiPciIoWidthUint32 && n==1);
+    uint32_t x=0;
+    switch(off) {
+    case 0:x=0x9a148086;break;
+    case 8:x=0x06000001;break;
+    case 0x60:x=0xc0000001;break;
+    case 0x48:x=0xfedc0001;break;
+    case 0xbc:x=(instable && lectures++ ? 0xd0000000 : 0x80000000);break;
+    default:break;
+    }
+    memcpy(out,&x,4);return EFI_SUCCESS;
+}
+static void preuve_ecam(void) {
+    struct nova_a8_pci h={.ident=0x9a148086,.classe=0x06000001};
+    struct nova_liste l={.fonctions=&h,.n_fonctions=1,.pont_efi={.magic=0x31304f524248564eull}};
+    EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL root={0};
+    root.Pci.Read=racine_ecam;
+    assert(nova_route_ecam(&root,&l,0xc0000001,0xfedc0001,0x10000000));
+    assert(!nova_route_ecam(&root,&l,0xe0000001,0xfedc0001,0x10000000));
+    instable=true;lectures=0;
+    assert(!nova_route_ecam(&root,&l,0xc0000001,0xfedc0001,0x10000000));
+    instable=false;lectures=0;
+    root.SegmentNumber=1;
+    assert(!nova_route_ecam(&root,&l,0xc0000001,0xfedc0001,0x10000000));
+}
 int main(void) {
+    preuve_ecam();
     gBS->AllocatePool=allouer;gBS->FreePool=liberer;gBS->GetMemoryMap=sans_carte;
     assert(nova_fixtures_collecte());
     gBS->HandleProtocol=ouvrir;io.Pci.Read=pci;

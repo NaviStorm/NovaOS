@@ -139,6 +139,12 @@ def verifier(dossier):
             exiger(len(dd)*2==len(capture) and all(int(a)==len(capture[2*i]) and
                 int(b)==len(capture[2*i+1]) and int(n)>0 and int(k)==i%8
                 for i,(a,b,n,k) in enumerate(dd)), "Retour des descripteurs par échange")
+            if "VTDM serveur SDK TCP pid=" in serie:
+                from suite_ip import ETAPES
+                serveur=re.search(r"serveur SDK TCP pid=(\d+)",serie)
+                exiger(len(capture)==2*len(ETAPES) and serveur and serveur[1] not in e.groups()
+                    and "VTDM serveur SDK TCP Exit(0)" in serie and
+                    f"application SDK UDP pid={serveur[1]}\n" not in serie,"Deux applications TCP")
             app=re.search(r"application SDK UDP pid=(\d+)",serie)
             exiger(app and app[1] not in e.groups() and "VTDM application SDK UDP Exit(0)" in serie,
                    "Processus applicatif indépendant")

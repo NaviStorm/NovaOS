@@ -425,10 +425,47 @@ static unsigned nova_allocation_spi(uint64_t base,EFI_HANDLE enfant) {
     if (m.p) gBS->FreePool(m.p);
     return etat;
 }
+// La racine unique doit décrire le même chemin que le handle du System
+// Agent. Ces lectures PCI conventionnelles ne consultent aucune table DMA.
+// Le bit 16 décrit la route. Le bit 0 reste une image non identifiée.
+static bool nova_route_ecam(EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL *root,
+        const struct nova_liste *l, uint64_t pci, uint64_t mch, uint64_t longueur) {
+    if (!root || root->SegmentNumber || !root->Pci.Read ||
+        l->pont_efi.magic!=0x31304f524248564eull || !(mch&1)) return false;
+    const struct nova_a8_pci *h=NULL;
+    for (size_t i=0;i<l->n_fonctions;i++) {
+        const struct nova_a8_pci *f=l->fonctions+i;
+        if (f->segment) return false;
+        if (!f->bus && !f->devfn) { if (h) return false; h=f; }
+    }
+    if (!h || (h->classe>>8)!=0x060000) return false;
+    const uint8_t reg[]={0,8,0x60,0x64,0x48,0x4c,0x40,0x44,0x68,0x6c,0xe4,0xbc};
+    const uint32_t attendu[]={h->ident,h->classe,(uint32_t)pci,pci>>32,(uint32_t)mch,mch>>32,
+        (uint32_t)l->pont_efi.ep,l->pont_efi.ep>>32,(uint32_t)l->pont_efi.dmi,l->pont_efi.dmi>>32,
+        (uint32_t)l->pont_efi.cap};
+    uint32_t tolud=0;
+    for (unsigned tour=0;tour<2;tour++) for (size_t i=0;i<sizeof reg;i++) {
+        uint32_t v=0;
+        if (root->Pci.Read(root,EfiPciIoWidthUint32,reg[i],1,&v)) return false;
+        if (reg[i]!=0xbc) { if (v!=attendu[i]) return false; }
+        else if (!tour) tolud=v;
+        else if (v!=tolud) return false;
+    }
+    uint64_t base=pci&~7ull;
+    if (!(tolud&0xfff00000u) || (tolud&0xffffe) || base<(tolud&0xfff00000u) ||
+        base>=0x100000000ull || longueur>0x100000000ull-base || (base&(longueur-1))) return false;
+    uint64_t voisins[]={l->pont_efi.ep,l->pont_efi.dmi};
+    for (unsigned i=0;i<2;i++) {
+        uint64_t b=voisins[i]&~1ull;
+        if ((voisins[i]&1) && ((b&4095) || (b>=base && b<base+longueur))) return false;
+    }
+    return true;
+}
+
 // Un ImageHandle seul ne désigne pas le propriétaire du décodeur.
 // Exiger le producteur du pont unique et le code de ses deux protocoles.
 static uint32_t nova_titulaire_pi(const struct nova_carte *m, const struct nova_liste *l,
-                                const struct nova_gcd *e, const struct nova_dxe *dxe, uint64_t pcie) {
+                                const struct nova_gcd *e, const struct nova_dxe *dxe, uint64_t pcie, uint64_t mch) {
     uint32_t droits=(e->image ? 1u : 0u) | (e->appareil ? 2u : 0u);
     unsigned taille=(pcie>>1)&7;
     if (!(pcie&1) || taille>2 || (pcie&~7ull)!=e->base ||
@@ -439,9 +476,17 @@ static uint32_t nova_titulaire_pi(const struct nova_carte *m, const struct nova_
     EFI_LOADED_IMAGE_PROTOCOL *img=NULL;
     EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL *root=NULL;
     void **ops=NULL;
-    if (gBS->HandleProtocol(e->image,&charge,(void **)&img) ||
-        !img || nova_disponible(m,img,false)<sizeof(*img) || img->Revision!=EFI_LOADED_IMAGE_PROTOCOL_REVISION ||
-        img->ImageCodeType!=EfiBootServicesCode) return droits;
+    if (e->type==3 && !e->appareil &&
+        !gBS->HandleProtocol(l->racine_unique,&pont,(void **)&root) &&
+        root && nova_disponible(m,root,false)>=sizeof(*root) &&
+        nova_route_ecam(root,l,pcie,mch,e->taille)) droits|=16;
+    EFI_STATUS chargee=gBS->HandleProtocol(e->image,&charge,(void **)&img);
+    // Un producteur non identifié reste tel. Un propriétaire Runtime
+    // explicite, un protocole illisible ou une erreur inattendue font veto.
+    if (chargee==EFI_UNSUPPORTED || chargee==EFI_NOT_FOUND) return droits;
+    if (chargee || !img || nova_disponible(m,img,false)<sizeof(*img) ||
+        img->Revision!=EFI_LOADED_IMAGE_PROTOCOL_REVISION ||
+        img->ImageCodeType!=EfiBootServicesCode) return droits&3;
     // Une réservation de plateforme peut avoir été enregistrée par le
     // coeur DXE à partir de la remise initiale. Vérifier les deux services.
     if (e->type==1 && !e->appareil &&
@@ -454,7 +499,7 @@ static uint32_t nova_titulaire_pi(const struct nova_carte *m, const struct nova_
     for (unsigned i=0;i<4;i++) if (!nova_code_image(m,img,ops[i])) return droits;
     if (nova_code_image(m,img,(void *)root->Configuration) &&
         nova_code_image(m,img,(void *)root->Pci.Read) &&
-        nova_code_image(m,img,(void *)root->Mem.Read)) droits|=4;
+        nova_code_image(m,img,(void *)root->Mem.Read)) droits=(droits&3)|4;
     return droits;
 }
 static enum nova_pi nova_ressources_pi(struct nova_carte *m,struct nova_liste *l,
@@ -548,7 +593,7 @@ static enum nova_pi nova_ressources_pi(struct nova_carte *m,struct nova_liste *l
             struct nova_extent plage={e->base,e->taille};
             memcpy(l->sortie+16*k,&plage,16);
             l->faits_pi[l->interdits++]=(struct nova_fait_pi){
-                e->base,e->taille,e->capacites,e->attributs,e->type,nova_titulaire_pi(&actuelle,l,e,dxe,pcie)};
+                e->base,e->taille,e->capacites,e->attributs,e->type,nova_titulaire_pi(&actuelle,l,e,dxe,pcie,r->mch)};
         }
     }
     if (actuelle.p) gBS->FreePool(actuelle.p);

@@ -174,7 +174,7 @@ impl FaitPi {
             titulaire: (mot(32) >> 32) as u32,
         };
         (matches!(f.genre, 1..=6)
-            && matches!(f.titulaire, 0..=3 | 5 | 7 | 9)
+            && matches!(f.titulaire, 0..=3 | 5 | 7 | 9 | 17)
             && f.taille != 0
             && f.base.checked_add(f.taille).is_some())
         .then_some(f)

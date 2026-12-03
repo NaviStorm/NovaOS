@@ -53,3 +53,18 @@ Pour `ps` et `top`, conserver le droit dédié du lanceur et les deux indices de
 ### Pilotes par famille de contrôleurs
 
 Développer un pilote utilisateur par famille de contrôleurs compatibles. Mutualiser le transport et les mécanismes communs. Sélectionner la variante selon les identifiants de bus, la révision, les capacités et les errata documentés. Les particularités de carte exigent une preuve propre. Conserver un inventaire versionné des identifiants de référence et distinguer reconnaissance, profil implémenté, qualification sur modèle et qualification physique. Refuser toute activation dont le profil ou le confinement reste incertain. Documenter les sources primaires, leur version et leur licence pour chaque famille.
+
+
+### Niveaux d’admission des pilotes
+
+Pour chaque famille, consigner séparément les preuves et les refus des sept étapes suivantes.
+
+1. Découvrir les identités, révisions et chemins sans activer les fonctions.
+2. Attribuer la plage CPU/MMIO par le décodeur, les traductions et les exclusions indépendantes.
+3. Lire les seuls registres passifs documentés sans effet de bord. Vérifier les permissions, la stabilité et le retrait des mappings.
+4. Prouver la propriété DMA, tous les identifiants et alias, l’isolation des domaines, les permissions, le drainage et la révocation.
+5. Prouver séparément les sources IRQ, leur routage, leur masquage et leur purge.
+6. Exiger une remise exclusive liée au démarrage, au périphérique et à ses ressources, y compris le PHY et les transactions héritées.
+7. Activer uniquement sur délégation explicite après vérification de toutes les dépendances applicables.
+
+Un doute bloque les opérations qui en dépendent. Maintenir une observation inférieure seulement si son indépendance est démontrée. Aucun niveau ne délègue implicitement le suivant. En cas de retrait incertain, arrêter et conserver la quarantaine. Distinguer les preuves de modèle des mesures matérielles.

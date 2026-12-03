@@ -1,0 +1,65 @@
+# SPDX-License-Identifier: MIT
+"""Relire le lot ECAM et PCIe sans VM. Exclure le court scénario historique."""
+import argparse
+import json
+from pathlib import Path
+import re
+import struct
+from zipfile import ZipFile
+
+from qualifier import exiger
+from suite_ip import ETAPES
+from verifier_attribution import verifier
+
+
+def horodatages(pcap):
+    exiger(pcap[:4] == bytes.fromhex("d4c3b2a1") and
+           struct.unpack_from("<I", pcap, 20)[0] == 1, "PCAP Ethernet microsecondes")
+    pos = 24
+    dates = []
+    while pos < len(pcap):
+        s, us, n, total = struct.unpack_from("<IIII", pcap, pos)
+        pos += 16 + n
+        exiger(pos <= len(pcap) and 0 < n == total and us < 1_000_000, "Trame tronquée")
+        dates.append(s * 1_000_000 + us)
+    exiger(len(dates) == 178 == 2 * len(ETAPES) and dates == sorted(dates), "Chronologie")
+    return dates
+
+
+def relire(dossier):
+    verifier(dossier)
+    q = json.loads((dossier / "qualification.json").read_bytes())
+    attendus = {"standard", "mono", "six", "huit", "qr", "standard_fragment",
+                "qr_fragment", "standard_haut", "qr_haut"}
+    exiger(set(q["cas"]) == attendus | {"ancien_fragment"}, "Matrice passive")
+    for nom in sorted(attendus):
+        serie = q["cas"][nom]["serie"]
+        comptes = [m[1] for ligne in serie if (m := re.fullmatch(
+            r"A8 Retraits verifies RO/NX/UC ([1-9][0-9]*) \| retrait incertain 0", ligne))]
+        exiger(len(comptes) == 1 and "A8 Pilotes actifs 0 | DMA non attribue" in serie
+               and serie[-1] == "A8 VERDICT PASSIF OK | arret local | A8 ferme", nom)
+        print(nom, comptes[0], "retraits")
+    with ZipFile(dossier / "ethernet.zip") as z:
+        t = horodatages(z.read("suite/ethernet.pcap"))
+        journal = json.loads(z.read("suite/controle.json"))["ovmf"]["noyau"]
+    ids = set()
+    for role in ("application SDK UDP", "serveur SDK TCP"):
+        pid, = [m[1] for ligne in journal if (m := re.fullmatch(
+            rf"VTDM {role} pid=([1-9][0-9]*)", ligne))]
+        exiger(f"VTDM {role} Exit(0)" in journal and any(re.fullmatch(
+            rf"PROC pid={pid} niveau=Ring3 pc=0x[0-9a-f]+ sortie=0", s) for s in journal), role)
+        ids.add(pid)
+    exiger(len(ids) == 2 and "VTDM terminal Ok(())" in journal, "Deux processus Ring 3")
+    for v in "46":
+        debut = 2 * ETAPES.index("bail" + v) + 1
+        fin = 2 * ETAPES.index("renouveler" + v)
+        print("Attribution vers renouvellement IPv" + v, t[fin] - t[debut], "µs")
+    perte = 2 * ETAPES.index("perte4")
+    print("Retransmission TCP", t[perte + 2] - t[perte], "µs")
+    print("Première à dernière trame", t[-1] - t[0], "µs")
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("dossier", type=Path)
+    relire(p.parse_args().dossier)

@@ -201,6 +201,11 @@ def executer(root, run, mode, topo="1", *, terminal=False):
                             lines=[x for x in raw.splitlines() if x.startswith(("VTDM","PROC pid="))]
                             require(lines and lines[-1].startswith("VTDM terminal"), "Verdict noyau absent")
                             journal["noyau"]=lines
+                            if mode=="suite":
+                                from suite_ip import ETAPES
+                                require(len(temoin.echanges)==2*len(ETAPES) and
+                                        "VTDM serveur SDK TCP Exit(0)" in lines,
+                                        "Campagne TCP simultanée incomplète")
                             journal["pair"]=temoin.echanges
 
                         finally:

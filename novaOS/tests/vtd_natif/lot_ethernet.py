@@ -9,13 +9,14 @@ import sys
 from mmio import FW_SHA, NOVA, OFF, accord, live, qualification, regression, require
 
 
-def qualifier(root):
+def qualifier(root, cible=False):
     root=root.resolve(strict=True)
     require(root==NOVA.parent.parent/"OS-build/vtd-remise-materielle" and
             not root.stat().st_mode & 0o077 and shutil.disk_usage(root).free>32<<30,
             "Répertoire du banc ou réserve disque")
     profils=("suite","icmp","udp4","msix","multi-icmp","multi-faute","dmafaute","irqinattendue",
              "piloteperdu","sata","nvme","xhci")
+    if cible: profils=("suite",)
     images={}
     commande=[sys.executable,"-B",Path(__file__).with_name("banc.py"),root]
     for profil in profils:
@@ -23,8 +24,8 @@ def qualifier(root):
         subprocess.run(commande+[cas,"image","--profil",profil],check=True)
         images[cas]=json.loads((root/cas/"entrees.json").read_bytes())["image"]
     with qualification(root.parent.parent/"OS-worktrees",{},action="Création unique du magasin de la campagne Ethernet"):
-        accord(root,"copie-execution-a8",magasin=OFF,firmware=FW_SHA,image=images["icmp"])
-        regression.preparer(root,"inactif",image_inactive=images["icmp"])
+        accord(root,"copie-execution-a8",magasin=OFF,firmware=FW_SHA,image=images[profils[0]])
+        regression.preparer(root,"inactif",image_inactive=images[profils[0]])
     try:
         for profil in profils:
             cas=profil.replace("-","")
@@ -36,4 +37,5 @@ def qualifier(root):
 
 
 if __name__=="__main__":
-    qualifier(Path(sys.argv[1]))
+    require(sys.argv[2:] in ([],["--suite"]), "Profil de campagne")
+    qualifier(Path(sys.argv[1]),len(sys.argv)>2)

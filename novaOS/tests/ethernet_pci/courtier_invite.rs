@@ -37,6 +37,59 @@ struct Modele {
     trames: [[u8; FRAME]; 8],
     longueurs: [usize; 8],
 }
+#[path = "../../user/ethernet-pci/producteur.rs"]
+mod production;
+use production::{Bail, Preuve, Source, Variante};
+
+// Source synthétique confinée au banc sans matériel. Le gestionnaire
+// conserve séparément son veto si des descripteurs restent prêtés.
+impl Source for Modele {
+    fn courant(&self) -> Option<Bail> {
+        let profil = match self.id {
+            0xe0a11969 => Variante::Alx,
+            0x15fc8086 => Variante::Tgp,
+            _ => return None,
+        };
+        Some(Bail {
+            boot: [config(7), config(8)],
+            ids: [1, config(5), config(9), config(18), config(6)],
+            profil,
+            phy: 0x12345001,
+            taille: 0x20000,
+        })
+    }
+    fn constate(&self, b: Bail, p: Preuve) -> bool {
+        self.courant() == Some(b)
+            && match p {
+                Preuve::Invalidations => self.actif && self.arret == if self.intel { 3 } else { 4 },
+                Preuve::Pages => !self.actif && self.base == 0,
+                Preuve::Drainage => self.tx == self.termine && self.tx == self.rx,
+                _ => true, // Autorité et interruptions fictives du seul modèle.
+            }
+    }
+    fn commande(&self) -> Option<u16> {
+        Some(2)
+    }
+    fn registre(&self, o: u32) -> Option<u32> {
+        match (self.intel, o) {
+            (true, 0xf00) => Some(32),
+            (true, 0x5f04) => Some(4096),
+            (true, 0xd0 | 0x100 | 0x400 | 8)
+            | (false, 0x1604 | 0x15a0 | 0x1590 | 0x1480 | 0x1410) => Some(0),
+            _ => None,
+        }
+    }
+    fn identite_phy(&self) -> Option<u32> {
+        Some(0x12345001)
+    }
+    fn anneaux_pch(&self) -> Option<u16> {
+        self.intel.then_some(0)
+    }
+    fn transition(&self, _: Bail) -> Option<[u32; 2]> {
+        Some(if self.intel { [0, 32] } else { [0x402, 2] })
+    }
+}
+
 impl Modele {
     fn phy(&self) -> (u16, u32) {
         match self.id {
@@ -107,6 +160,7 @@ impl Modele {
         Ok(index)
     }
     fn servir(&mut self, c: Canal) -> Result<()> {
+        let mut seconde = None;
         loop {
             let msg = c.recevoir(NIC)?;
             let b = &msg.payload[..msg.len as usize];
@@ -174,26 +228,17 @@ impl Modele {
                                 && self.tx == self.termine
                                 && self.tx == self.rx),
                     )?;
-                    let mut r = [0u8; 100];
-                    r[..4].copy_from_slice(&[1, *retrait, *tour, if self.intel { 2 } else { 1 }]);
-                    for (dst, id) in r[4..60].chunks_exact_mut(8).zip([
-                        config(7),
-                        config(8),
-                        1,
-                        config(5),
-                        config(9),
-                        config(18),
-                        config(6),
-                    ]) {
-                        dst.copy_from_slice(&id.to_le_bytes());
-                    }
-                    r[60] = 2;
-                    r[62] = if *retrait == 1 { 127 } else { 191 };
-                    r[64..68].copy_from_slice(&0x12345001u32.to_le_bytes());
-                    if self.intel {
-                        r[92] = 32;
-                        r[97] = 16;
-                    }
+                    let bail = self.courant().ok_or(REFUSED)?;
+                    let r = if *tour == 0 {
+                        require(seconde.is_none())?;
+                        let [a, b] = production::repos(self, bail, *retrait == 1).ok_or(REFUSED)?;
+                        seconde = Some((*retrait, bail, b));
+                        a
+                    } else {
+                        let (phase, initial, b) = seconde.take().ok_or(REFUSED)?;
+                        require(phase == *retrait && initial == bail)?;
+                        b
+                    };
                     c.envoyer(NIC, &r)?;
                     continue;
                 }
@@ -208,15 +253,8 @@ impl Modele {
                     for i in [9, 13, 17] {
                         r[i..i + 4].copy_from_slice(&0x12345001u32.to_le_bytes());
                     }
-                    if self.id == 0x15fc8086 {
-                        r[0] = 2;
-                        r[33] = 0x20;
-                        r[21] = 0x20;
-                        r[26] = 0x10;
-                    } else if self.id == 0xe0a11969 {
-                        r[0] = 2;
-                        r[29..33].copy_from_slice(&0x402u32.to_le_bytes());
-                        r[33] = 2;
+                    if let Some(b) = self.courant() {
+                        r = production::entree_msi(self, b).ok_or(REFUSED)?;
                     }
                     match self.faute {
                         2 => {

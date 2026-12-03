@@ -192,6 +192,16 @@ fn decodeurs_jusqu_aux_registres_sans_gcd() {
         ] {
             b.mot(ecam + off, v);
         }
+        if !tiger {
+            // Chaîne synthétique de la famille de refus MSI, sans attribuer
+            // un offset observé à un BDF physique.
+            b.mot(ecam,u64::from(h.ident)|(1<<52));
+            b.mot(ecam+0x30,0x80<<32);
+            b.mot(ecam+0x80,16);
+            b.mot(ecam+0x100,0x28010001);
+            b.mot(ecam+0x280,0x1801000d);
+            b.mot(ecam+0x180,0x1000f);
+        }
         let mut fs = vec![h];
         let mut origines = Vec::new();
         let mut pci_cpu = Vec::new();
@@ -287,6 +297,13 @@ fn decodeurs_jusqu_aux_registres_sans_gcd() {
         runtime[39]=128;
         let msi=mmio::Observation{carte:&runtime,..obs};
         assert!(msi.pont(&fs).is_ok());
+        if !tiger {
+            let h=msi.pont(&fs).unwrap();
+            assert_eq!(msi.recenser(&h).unwrap().retour,Some(((0,0,0),0x280,0x180)));
+            let d=msi.decodeurs_vtd(&h).unwrap();
+            for (&p,role) in unites.unites.iter().zip(roles){msi.drhd(p,Some(&h),d,role).unwrap();}
+            assert!(msi.traces.retraits.get()>0 && !msi.traces.doute.get());
+        }
         let trace=msi.traces.efi.get().unwrap();
         assert_eq!((trace.base,trace.taille,trace.genre,trace.refus),(ecam,longueur,11,false));
         for (i,valeur) in [(0,5),(0,6),(0,0),(16,1),(24,1),(32,9),(33,32)] {
@@ -316,6 +333,32 @@ fn decodeurs_jusqu_aux_registres_sans_gcd() {
             fait[0]=1;
             assert!(Ressources{faits_pi:Some(&fait),interdits:&plage,pi_complet:true,..ressources}
                 .verifier_faits().is_err());
+        }
+        // Le titulaire 1 du relevé reste insuffisant. Le bit 16 est
+        // synthétique, comme la carte EFI complète et les réponses VT-d.
+        let mut fait=[0u8;40];
+        fait[..16].copy_from_slice(&plage);
+        fait[16..24].copy_from_slice(&0xc300000000026001u64.to_le_bytes());
+        fait[24..32].copy_from_slice(&0x8000000000000001u64.to_le_bytes());
+        fait[32]=3;
+        for titulaire in [1,3,17] {
+            fait[36]=titulaire;
+            let pi=Ressources{interdits:&plage,faits_pi:Some(&fait),pi_complet:true,..ressources};
+            pi.verifier_faits().unwrap();
+            let test=mmio::Observation{ressources:Some(pi),carte:&runtime,..obs};
+            if titulaire!=17 {assert!(test.pont(&fs).is_err());continue}
+            let h=test.pont(&fs).unwrap();
+            let titres=test.decodeurs_vtd(&h).unwrap();
+            for (&p,role) in unites.unites.iter().zip(roles) {
+                let (_,v)=test.drhd(p,Some(&h),titres,role).unwrap();
+                assert_eq!((v.version,v.cap,v.ecap,v.gsts,v.fsts),(16,0x1234,10,0,0));
+            }
+            let conflit=[ecam+longueur-4096..ecam+longueur];
+            assert!(mmio::Observation{exclusions:&conflit,..test}.pont(&fs).is_err());
+            assert!(mmio::Observation{carte:&carte,..test}.pont(&fs).is_err());
+            let court=[hardware::acpi::Ecam{base:ecam,segment:0,first_bus:0,last_bus:127}];
+            assert!(mmio::Observation{ecam:&court,..test}.pont(&fs).is_err());
+            heap::M.with_borrow(|m|assert!(m.space.presente.is_none()));
         }
         let pont = obs.pont(&fs).unwrap();
         let titres = obs.decodeurs_vtd(&pont).unwrap();
