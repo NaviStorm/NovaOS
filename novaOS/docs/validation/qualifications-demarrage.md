@@ -89,3 +89,7 @@ Les préfixes PCI et les DMAR déjà collectées identifient les deux registres 
 La MOA a confirmé le verdict terminal pour les deux entrées, standard et collecte QR, sur le MSI GE62 6QC et le Dynabook TECRA A50-J avec la révision `8d458527f49c3046f8933f15323eef894ac65daa`. Les quatre démarrages ont terminé avec zéro pilote actif. Le scénario physique est validé. La cause exacte du R02 initial du MSI reste indéterminée.
 
 Le MSI a refusé la carte GCD au contrôle 3 avec 33 descripteurs EFI et deux DRHD refusées. Sur le Dynabook, le descripteur du BAR0 SPI contenait seulement `79 00` et les quatre DRHD ont été refusées. Le candidat suivant relève les preuves manquantes au démarrage. [Diagnostic PCI et GCD et critères de relecture](pci-gcd-ressources-fixes/README.md)
+
+### MSI et Dynabook · image passive 7f6044f8
+
+La MOA confirme quatre photographies, STANDARD et QR sur chaque PC, avec verdict PASSIF OK et zéro pilote actif. Sur le MSI, inventaire 16/16, 23 exclusions bornées, 17 ressources attribuées, table DXE `75563cb0`, entrées `75567858` et `75567764`, type 04, attributs F, refus local 21. Sur le Dynabook, inventaire 19/21, 26 exclusions bornées, 17 ressources attribuées, SPI BAR0 `fe010000`, commande `0402`, MSE 1, descripteur `79 00`, route CPU non prouvée. Les séquences QR intégrales et les fenêtres détaillées de traduction restent indisponibles. Les mesures DMA, IRQ, E/S et trames de laboratoire ont une portée distincte. [Candidat suivant et preuves](v025-ethernet-physique-integre/README.md)
