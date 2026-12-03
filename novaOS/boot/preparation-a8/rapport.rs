@@ -38,7 +38,9 @@ pub mod apertures;
 pub mod decodeurs;
 #[derive(Clone, Copy, Debug)]
 pub struct Diagnostic {
+    pub statistiques: Option<[u32;4]>,
     pub etape: u16, pub detail: u16, pub segment: u16, pub bus: u8, pub devfn: u8,
+    pub dxe: Option<[u64;3]>,
     pub brut: Option<[u64;3]>, pub cause: u8, pub statut: u64, pub hote: u8, pub pcie: u64, pub mch: u64,
 }
 impl Diagnostic {
@@ -46,7 +48,9 @@ impl Diagnostic {
         match self.cause {
             0=>"ok",1=>"fin absente/tronquee",2=>"type non pris en charge",3=>"taille/type invalide",
             4=>"traduction/decode non admis",5=>"intervalle contradictoire",6=>"BAR non alignee/type",
-            7=>"RAM firmware illisible",8=>"ressource attendue absente",9=>"checksum invalide",_=>"inconnu",
+            7=>"RAM firmware illisible",8=>"ressource attendue absente",9=>"checksum invalide",
+            10=>"PCI SPI instable",12=>"route CPU SPI non prouvee",
+            13=>"BAR SPI non programmee ou reservee",14=>"geometrie SPI contradictoire",15=>"revision SPI inconnue",_=>"inconnu",
         }
     }
     pub fn operation(self) -> &'static str {
@@ -72,6 +76,7 @@ fn large(p: &[u8], i: usize) -> u64 {
 pub struct Rapport<'a> {
     pub diagnostic: Option<Diagnostic>,
     pub ressources: Option<apertures::Ressources<'a>>,
+    pub fixes_observees: &'a [u8],
     pub secure: bool,
     pub modele: Option<&'a str>,
     pub fonctions: alloc::vec::Vec<Fonction>,
@@ -144,6 +149,7 @@ pub fn lire(page: &[u8]) -> Result<Rapport<'_>, &'static str> {
     let version = u32::from_le_bytes(page[76..80].try_into().unwrap());
     let mut ressources = None;
     let mut diagnostic=None;
+    let mut fixes_observees: &[u8]=&[];
     if v2 || version != 0 {
         let revision = if v2 {0x4d440300} else {version & !255};
         if !matches!(revision, 0x4d440100 | 0x4d440200 | 0x4d440300) {
@@ -157,15 +163,42 @@ pub fn lire(page: &[u8]) -> Result<Rapport<'_>, &'static str> {
             .ok_or("taille annexe PCIe")?;
         if v2 {
             let mut d=Diagnostic {
-                brut:None,
+                brut:None, dxe:None, statistiques:None,
                 etape:u16::from_le_bytes([page[88],page[89]]),
                 detail:u16::from_le_bytes([page[90],page[91]]),
                 segment:u16::from_le_bytes([page[92],page[93]]),
                 bus:page[94], devfn:page[95], statut:large(page,96),
                 pcie:large(page,104), mch:large(page,112), hote:page[120], cause:page[123],
             };
-            let rest=&page[start+annexe.len()..];
-            if version!=0 || d.hote>5 || page[121]>1 || page[122]>1 || (d.etape==0 && page[123]!=0) ||
+            let mut rest=&page[start+annexe.len()..];
+            let mut fixes=0;
+            if version==0x46590001 {
+                let fin=rest.len().checked_sub(32).ok_or("statistiques PCI absentes")?;
+                let stats=&rest[fin..];
+                if &stats[..8]!=b"NVSTAT01" || mot(stats,28)!=0 {return Err("statistiques PCI inconnues");}
+                fixes=mot(stats,8) as usize;
+                let taille=fixes.checked_mul(24).ok_or("taille des faits PCI")?;
+                let debut=fin.checked_sub(taille).ok_or("faits PCI tronques")?;
+                fixes_observees=&rest[debut..fin];
+                rest=&rest[..debut];
+                let comptes=[mot(stats,12),mot(stats,16),mot(stats,20),mot(stats,24)];
+                if comptes[0] as usize>n || comptes[2] as u64+comptes[3] as u64>u64::from(comptes[1]) ||
+                    fixes>comptes[2] as usize || (d.etape==0 && (comptes[0] as usize!=n ||
+                    comptes[1]!=mot(page,124))) {return Err("comptage PCI contradictoire");}
+                d.statistiques=Some(comptes);
+                for e in fixes_observees.chunks_exact(24) {
+                    let seg=u16::from_le_bytes([e[14],e[15]]);
+                    let bar=mot(e,8);
+                    if large(e,0)&4095!=0 || large(e,0).checked_add(4096).is_none() ||
+                        bar&0xff7!=0 || bar&!4095==0 || e[16..18]!=[0,0xfd] ||
+                        e[18..].iter().any(|&v|v!=0) ||
+                        !fonctions.iter().any(|f| f.segment==seg && f.bus==0 && f.devfn==0xfd &&
+                            f.ident==0xa0a48086 && f.classe_pci()==0x0c8000 && matches!(f.classe as u8,0|0x10|0x20) && f.pont.is_none()) {
+                        return Err("identite ou geometrie SPI");
+                    }
+                }
+            }
+            if !matches!(version,0|0x46590001) || d.hote>5 || page[121]>1 || page[122]>1 || (d.etape==0 && page[123]!=0) ||
                 (d.hote<4 && d.pcie!=0) || (d.hote!=4 && d.mch!=0) {
                 return Err("entete ressources incoherente");
             }
@@ -173,22 +206,28 @@ pub fn lire(page: &[u8]) -> Result<Rapport<'_>, &'static str> {
                 let pci=mot(page,124) as usize;
                 let mmio=mot(page,128) as usize;
                 let autre=mot(page,132) as usize;
-                if pci+mmio+autre!=rest.len()/16 || rest.len()%16!=0 ||
+                if fixes>pci || pci+mmio+autre!=rest.len()/16 || rest.len()%16!=0 ||
                     (page[121]==0 && (mmio!=0 || autre!=0 || page[122]!=0)) ||
                     apertures::plages(rest).any(|(b,n)| n==0 || b.checked_add(n).is_none()) {
                     return Err("taille ou geometrie ressources PCI");
                 }
                 let (p,r)=rest.split_at(16*pci);
                 let (m,x)=r.split_at(16*mmio);
-                ressources=Some(apertures::Ressources {pci:p,plateforme:m,interdits:x,
+                let f=&p[..16*fixes];
+                if apertures::plages(f).zip(fixes_observees.chunks_exact(24)).any(|((b,n),e)| n!=4096 || b!=large(e,0)) {
+                    return Err("geometrie exclusion fixe");
+                }
+                ressources=Some(apertures::Ressources {pci:p,fixes:f,plateforme:m,interdits:x,
                     pi_complet:page[121]==1,ecam_reserve:page[122]==1,
                     pont:(d.hote>=4).then_some((d.pcie,d.mch))});
             } else {
                 if page[124..136].iter().any(|b|*b!=0) { return Err("annexe partielle"); }
                 if !rest.is_empty() {
-                    if !matches!(d.etape,16|18) || rest.len()!=32 || &rest[..8]!=b"NVDERR01" {
+                    let provenance=d.etape==18 && d.detail==3 && rest.len()==56;
+                    if !matches!(d.etape,16|18) || (!provenance && rest.len()!=32) || &rest[..8]!=b"NVDERR01" {
                         return Err("annexe partielle");
                     }
+                    if provenance { d.dxe=Some([large(rest,32),large(rest,40),large(rest,48)]); }
                     d.brut=Some([large(rest,8),large(rest,16),large(rest,24)]);
                 }
             }
@@ -236,7 +275,7 @@ pub fn lire(page: &[u8]) -> Result<Rapport<'_>, &'static str> {
         }
     }
     Ok(Rapport {
-        diagnostic,
+        fixes_observees, diagnostic,
         ressources,
         secure: page[8] == 1,
         modele,

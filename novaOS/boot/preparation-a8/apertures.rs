@@ -3,6 +3,7 @@
 #[derive(Clone, Copy)]
 pub struct Ressources<'a> {
     pub pci: &'a [u8],
+    pub fixes: &'a [u8],
     pub plateforme: &'a [u8],
     pub interdits: &'a [u8],
     pub pi_complet: bool,
@@ -10,6 +11,14 @@ pub struct Ressources<'a> {
     pub pont: Option<(u64, u64)>,
 }
 impl<'a> Ressources<'a> {
+    pub fn conflit_fixe(&self, debut:u64, fin:u64) -> bool {
+        // Intel 631120-002 §7.1.7. Enveloppes CPU de tous les bits BIOS
+        // Decode Enable, y compris les miroirs. Aucune lecture de BDE ou flash.
+        let bios = !self.fixes.is_empty() && ((debut < 0x10_0000 && 0xe_0000 < fin) ||
+            (debut < 0x1_0000_0000 && 0xff00_0000 < fin));
+        bios || plages(self.fixes).any(|(b,n)| b<fin && debut<b+n)
+    }
+
     pub fn lire(p: &'a [u8]) -> Option<Self> {
         let d = p.get(..16)?;
         if &d[..8] != b"NVMMIO01"
@@ -25,6 +34,7 @@ impl<'a> Ressources<'a> {
         let fin = milieu + 16 * usize::from(d[9]);
         let suite = fin + 16 * usize::from(d[12]);
         let s = Self {
+            fixes: &[],
             pci: p.get(16..milieu)?,
             plateforme: p.get(milieu..fin)?,
             interdits: p.get(fin..suite)?,
@@ -68,6 +78,7 @@ pub fn attribuer_temoin(
     if page == 0 || page % 4096 != 0 || unites.iter().filter(|p| **p == page).count() != 1 {
         return Err("unite absente ou dupliquee");
     }
+    if r.conflit_fixe(page,fin) { return Err("exclusion fixe PCI"); }
     if plages(r.pci).any(|(b, n)| b < fin && b + n > page) {
         return Err("conflit BAR/fenetre PCI");
     }

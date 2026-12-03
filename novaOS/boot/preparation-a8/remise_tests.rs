@@ -174,3 +174,45 @@ fn lecture_du_pont_survit_au_refus_sans_accorder_le_mmio() {
     assert_eq!(rapport::lire(&r).unwrap().ressources.unwrap().pci.len(),4800);
     r.pop();assert!(rapport::lire(&r).is_err());
 }
+
+#[test]
+fn exclusion_fixe_prime_sur_les_fenetres_et_ne_deborde_pas() {
+    let mut r=vec![0u8;224];
+    r[..8].copy_from_slice(b"NVPCIR02");
+    r[8..12].copy_from_slice(&[2,1,1,0]);
+    r[76..80].copy_from_slice(&0x46590001u32.to_le_bytes());
+    r[80..84].copy_from_slice(&224u32.to_le_bytes());
+    r[124]=1;
+    r[139]=0xfd;
+    r[140..144].copy_from_slice(&0xa0a48086u32.to_le_bytes());
+    r[144..148].copy_from_slice(&0x0c800020u32.to_le_bytes());
+    r[152..160].copy_from_slice(&0xfe010000u64.to_le_bytes());
+    r[160..168].copy_from_slice(&4096u64.to_le_bytes());
+    r[168..176].copy_from_slice(&0xfe010000u64.to_le_bytes());
+    r[176..180].copy_from_slice(&0xfe010000u32.to_le_bytes());
+    r[180]=2; r[185]=0xfd;
+    r[192..200].copy_from_slice(b"NVSTAT01");
+    for i in [200,204,208,212] { r[i]=1; }
+    let res=rapport::lire(&r).unwrap().ressources.unwrap();
+    assert!(res.conflit_fixe(0xfe010100,0xfe010110));
+    assert!(res.conflit_fixe(0xfe00ffff,0xfe010001));
+    assert!(!res.conflit_fixe(0xfe011000,0xfe012000));
+    for page in [0xe0000,0xff000,0xff000000,0xffb80000,0xfffff000] {
+        assert!(res.conflit_fixe(page,page+4096));
+    }
+    for page in [0xdf000,0x100000,0xfefff000,0x100000000] {
+        assert!(!res.conflit_fixe(page,page+4096));
+    }
+    for (i,v) in [(200,2),(152,1),(188,1),(185,0xfc),(139,0xfb),(212,0)] {
+        let mut faux=r.clone(); faux[i]=v;
+        assert!(rapport::lire(&faux).is_err());
+    }
+    r[180]=0; // MSE inactif : conserver exactement la même exclusion.
+    assert!(rapport::lire(&r).unwrap().ressources.unwrap().conflit_fixe(0xfe010000,0xfe011000));
+    // Une erreur GCD survenue après le SPI conserve les faits pour la photo.
+    r[88]=18; r[90]=3; r[124]=0; r.drain(152..168);
+    r[80..84].copy_from_slice(&208u32.to_le_bytes());
+    let partiel=rapport::lire(&r).unwrap();
+    assert!(partiel.ressources.is_none());
+    assert_eq!(partiel.fixes_observees.len(),24);
+}

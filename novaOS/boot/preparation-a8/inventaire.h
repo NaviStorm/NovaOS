@@ -156,6 +156,21 @@ static void nova_modele(char sortie[64]) {
     gBS->FreePool(carte);
 }
 
+// Annexe descriptive dans la remise privée. En cas d'échec aucun intervalle
+// utilisable par le mappeur n'est sérialisé, même si plusieurs BAR ont été lus.
+#define NOVA_FAITS_V1 0x46590001u
+struct nova_statistiques {
+    uint64_t magic;
+    uint32_t fixes, fonctions_finies, exclusions_pci, attribuees, incertaines, reserve;
+};
+struct nova_fixe {
+    uint64_t hote;
+    uint32_t bar;
+    uint16_t commande,segment;
+    uint8_t bus,devfn;
+    uint8_t reserve[6];
+};
+_Static_assert(sizeof(struct nova_fixe)==24 && sizeof(struct nova_statistiques)==32,"faits PCI");
 static struct nova_a8_rapport *nova_inventaire(void) {
     struct nova_a8_rapport initial={0}, *r=&initial;
     struct nova_liste l={0};
@@ -219,11 +234,49 @@ fin:;
     size_t longueur=r->etape==0 ? 16*(l.pci+l.mmio+l.interdits) : 0;
     bool brut=(r->etape==16 || r->etape==18) && l.erreur.magic==NOVA_ERREUR_BRUTE &&
         entete<=NOVA_BUDGET_REMIS-sizeof(l.erreur);
-    r->octets=entete+longueur+(brut ? sizeof(l.erreur) : 0);
+    bool provenance=brut && r->etape==18 && r->detail==3 && l.table_dxe &&
+        entete<=NOVA_BUDGET_REMIS-sizeof(l.erreur)-24;
+    struct nova_statistiques stats={.magic=0x313054415453564eull, /* NVSTAT01 */
+        .fonctions_finies=l.fonctions_finies,.exclusions_pci=l.pci};
+    for (size_t i=0;i<l.nombre;i++) {
+        const struct nova_ressource *e=&l.entrees[i].r;
+        if (e->espace) continue;
+        stats.fixes+=e->source==NOVA_SPI_FIXE;
+        stats.attribuees+=e->role==NOVA_ATTRIBUEE || e->role==NOVA_CONSOMMEE;
+        stats.incertaines+=e->role==NOVA_ALLOCATION || e->role==NOVA_INDETERMINEE ||
+            e->role==NOVA_NON_ATTRIBUEE;
+    }
+    size_t corps=entete+longueur+(brut ? sizeof(l.erreur) : 0)+(provenance ? 24 : 0);
+    size_t annexe=sizeof(stats)+stats.fixes*sizeof(struct nova_fixe);
+    if (r->complet && annexe<=NOVA_BUDGET_REMIS && corps<=NOVA_BUDGET_REMIS-annexe) {
+        r->reserve=NOVA_FAITS_V1;
+        r->octets=corps+annexe;
+    } else if (r->complet) {
+        // Aucun repli vers une ancienne remise qui perdrait les exclusions fixes.
+        r->etape=19; r->n_pci=r->n_mmio=r->n_exclus=0; r->pi=r->ecam_reserve=0;
+        brut=provenance=false; longueur=0; r->octets=entete;
+    } else r->octets=corps;
     struct nova_a8_rapport *final=ext_mem_alloc(r->octets);
     memcpy(final,r,entete);
     if (brut) memcpy((uint8_t *)final+entete,&l.erreur,sizeof(l.erreur));
+    if (provenance) {
+        uint64_t etat[]={l.table_dxe,l.entree_locale,l.motif_local};
+        memcpy((uint8_t *)final+entete+sizeof(l.erreur),etat,sizeof etat);
+    }
     if (longueur) memcpy((uint8_t *)final+entete,l.sortie,longueur);
+    if (r->reserve==NOVA_FAITS_V1) {
+        uint8_t *p=(uint8_t *)final+corps;
+        for (size_t i=0;i<l.nombre;i++) {
+            const struct nova_entree *e=&l.entrees[i];
+            if (e->r.source!=NOVA_SPI_FIXE) continue;
+            struct nova_fixe fixe={.hote=e->r.hote,.bar=(uint32_t)e->r.pci|e->r.attributs,
+                .commande=e->commande,.segment=e->titulaire.segment,
+                .bus=e->titulaire.bus,.devfn=e->titulaire.devfn};
+            memcpy(p,&fixe,sizeof fixe); p+=sizeof fixe;
+        }
+        memcpy(p,&stats,sizeof stats);
+    }
+    if (l.entrees) gBS->FreePool(l.entrees);
     if (l.sortie) gBS->FreePool(l.sortie);
     if (r!=&initial) gBS->FreePool(r);
     if (handles) gBS->FreePool(handles);

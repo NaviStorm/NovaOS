@@ -8,19 +8,20 @@ struct nova_proprietaire {
     uint16_t segment;
     uint8_t bus, devfn, secondaire, dernier;
 };
-struct nova_entree { struct nova_ressource r; struct nova_proprietaire titulaire; };
+struct nova_entree { struct nova_ressource r; struct nova_proprietaire titulaire; uint16_t commande; };
 struct nova_extent { uint64_t base, longueur; };
 // Annexe de diagnostic en échec seulement. Aucun handle, aucune autorité.
 struct nova_erreur_brute { uint64_t magic, a, b, c; };
 #define NOVA_ERREUR_BRUTE 0x313052524544564eull /* NVDERR01 */
 struct nova_liste {
     struct nova_erreur_brute erreur;
+    uint64_t table_dxe, entree_locale, motif_local;
     uint8_t *sortie;
     size_t capacite, limite, pci, mmio, interdits;
     bool plein;
     uint8_t cause;
     struct nova_entree *entrees;
-    size_t nombre, places, racines_fin;
+    size_t nombre, places, racines_fin, fonctions_finies;
     struct nova_proprietaire titulaire;
     const struct nova_a8_pci *fonctions;
     size_t n_fonctions;
@@ -112,7 +113,7 @@ static bool nova_parent(const struct nova_liste *l,const struct nova_entree *p,c
 static bool nova_inscrire(struct nova_liste *l,struct nova_ressource r) {
     if (r.role==NOVA_FENETRE_VIDE) return true;
     l->derniere=r;
-    struct nova_entree e={r,l->titulaire};
+    struct nova_entree e={.r=r,.titulaire=l->titulaire};
     if (r.role==NOVA_INDETERMINEE || r.role==NOVA_ALLOCATION) l->constats|=1;
     if (r.espace==1) return true;
     if (l->nombre==l->places) {
@@ -232,6 +233,57 @@ static bool nova_entete_pi(const struct nova_dxe *dxe, size_t disponible) {
     }
     return ~crc==dxe->hdr.CRC32;
 }
+typedef EFI_STATUS (EFIAPI *nova_get_descriptor)(uint64_t,struct nova_gcd *);
+// La largeur du processeur est une borne supérieure. Un firmware décrivant
+// moins d'espace ne fournit pas la preuve de couverture de ce repli.
+static uint64_t nova_limite_physique(void) {
+#if defined(__x86_64__)
+    unsigned a,b,c,d;
+    __asm__ volatile ("cpuid" : "=a"(a),"=b"(b),"=c"(c),"=d"(d) : "0"(0x80000000u),"2"(0));
+    if (a<0x80000008u) return 0;
+    __asm__ volatile ("cpuid" : "=a"(a),"=b"(b),"=c"(c),"=d"(d) : "0"(0x80000008u),"2"(0));
+    unsigned bits=a&255;
+    return bits>=32 && bits<=63 ? 1ull<<bits : 0;
+#else
+    return 0;
+#endif
+}
+// Deux parcours complets, monotones et identiques, sans suivre les handles.
+// Un trou ou un statut d'échec conserve le refus global.
+static bool nova_carte_par_adresse(nova_get_descriptor get,uint64_t fin,
+                                   struct nova_gcd **sortie,UINTN *nombre) {
+    if (!fin) return false;
+    UINTN n=0,cap=0;
+    struct nova_gcd *table=NULL;
+    for (unsigned tour=0;tour<2;tour++) {
+        UINTN i=0;
+        for (uint64_t base=0;base<fin;i++) {
+            struct nova_gcd e={0};
+            if (get(base,&e) || e.base!=base || !e.taille || e.taille>fin-base || e.type>6) goto echec;
+            e.pad=0;
+            if (tour==0) {
+                if (i==cap) {
+                    UINTN max=NOVA_BUDGET_REMIS/sizeof(e);
+                    UINTN suivant=cap ? cap*2 : 16;
+                    if (suivant>max) suivant=max;
+                    struct nova_gcd *p=NULL;
+                    if (suivant<=cap || gBS->AllocatePool(EfiLoaderData,suivant*sizeof(e),(void **)&p)) goto echec;
+                    if (table) {memcpy(p,table,i*sizeof(e)); gBS->FreePool(table);}
+                    table=p; cap=suivant;
+                }
+                table[i]=e;
+            } else if (i>=n || memcmp(&table[i],&e,sizeof e)) goto echec;
+            base+=e.taille;
+        }
+        if (tour && i!=n) goto echec;
+        n=i;
+    }
+    *sortie=table; *nombre=n;
+    return true;
+echec:
+    if (table) gBS->FreePool(table);
+    return false;
+}
 enum nova_pi { NOVA_PI_ABSENT, NOVA_PI_INVALIDE, NOVA_PI_COMPLET };
 #ifdef NOVA_OBSERVER_XHCI
 #include "nova_gcd_usb.h"
@@ -240,6 +292,34 @@ static bool nova_mmio_pi_libre(const struct nova_gcd *e) {
     const uint64_t incompatibles = EFI_MEMORY_RUNTIME | EFI_MEMORY_RP | 0x1e;
     return e->type == 3 && !e->appareil && !e->image && (e->capacites & 1) &&
         !(e->attributs & incompatibles) && !(e->base & 4095) && !(e->taille & 4095);
+}
+// Diagnostic du contrôle 3. Ne déréférence jamais la cible. Un motif est
+// publié même lorsque le descripteur fautif ne contient pas la cible.
+static bool nova_code_dxe(const struct nova_carte *m,uint64_t cible,
+                          struct nova_liste *l,struct nova_a8_rapport *r) {
+    unsigned motif=cible ? 2 : 1, couvert=0;
+    uint32_t type=UINT32_MAX;
+    uint64_t attributs=0;
+    for (UINTN i=0;cible && i<m->n;i+=m->pas) {
+        EFI_MEMORY_DESCRIPTOR d;
+        memcpy(&d,m->p+i,sizeof d);
+        if (!d.NumberOfPages || (d.PhysicalStart&4095) ||
+            d.NumberOfPages>(UINT64_MAX-d.PhysicalStart)/4096) {
+            type=d.Type; attributs=d.Attribute; motif=3; break;
+        }
+        if (cible<d.PhysicalStart || (cible-d.PhysicalStart)/4096>=d.NumberOfPages) continue;
+        type=d.Type; attributs=d.Attribute;
+        if (++couvert>1) {motif=4; break;}
+        if (type!=EfiBootServicesCode && type!=EfiRuntimeServicesCode) motif=5;
+        else if (attributs&EFI_MEMORY_RP) motif=6;
+        else if (attributs&EFI_MEMORY_XP) motif=7;
+        else motif=0;
+    }
+    if (!motif) return true;
+    l->erreur=(struct nova_erreur_brute){NOVA_ERREUR_BRUTE,cible,type,attributs};
+    l->cause=16+motif;
+    r->statut=0; // Aucun appel GetMemorySpaceMap.
+    return false;
 }
 static enum nova_pi nova_ressources_pi(struct nova_carte *m,struct nova_liste *l,
                                       struct nova_a8_rapport *r) {
@@ -268,11 +348,31 @@ static enum nova_pi nova_ressources_pi(struct nova_carte *m,struct nova_liste *l
         return NOVA_PI_INVALIDE;
     }
     r->detail=3;
-    if (!nova_disponible(m,(void *)dxe->get_map,true)) return NOVA_PI_INVALIDE;
+    nova_get_map getter=dxe->get_map;
     struct nova_gcd *g=NULL; UINTN n=0;
-    r->detail=4;
-    r->statut=dxe->get_map(&n,&g);
-    if (r->statut || !g) return NOVA_PI_INVALIDE;
+    if (nova_code_dxe(m,(uintptr_t)getter,l,r)) {
+        r->detail=4;
+        r->statut=getter(&n,&g);
+        if (r->statut || !g) return NOVA_PI_INVALIDE;
+    } else {
+        // PI 1.8, EFI_DXE_SERVICES + 56 (x64), GetMemorySpaceDescriptor.
+        nova_get_descriptor local=(nova_get_descriptor)dxe->avant[4];
+        l->table_dxe=(uintptr_t)dxe;
+        l->entree_locale=(uintptr_t)local;
+        struct nova_liste controle={0};
+        if (!nova_code_dxe(m,(uintptr_t)local,&controle,r)) {
+            l->motif_local=controle.cause;
+            return NOVA_PI_INVALIDE;
+        }
+        if ((uintptr_t)local==(uintptr_t)getter ||
+            !nova_carte_par_adresse(local,nova_limite_physique(),&g,&n)) {
+            l->motif_local=24;
+            return NOVA_PI_INVALIDE;
+        }
+        l->constats|=8;
+        l->cause=0;
+        l->erreur=(struct nova_erreur_brute){0};
+    }
     // Le service retourne un tableau alloué. Une nouvelle allocation peut
     // modifier la carte EFI; le pointeur et la longueur sont le contrat PI.
     struct nova_carte actuelle={0};
@@ -399,6 +499,55 @@ static void nova_hote(struct nova_a8_rapport *r, EFI_HANDLE *enfants, EFI_GUID *
     }
 }
 
+// Intel 631120-002 §7.1.2/5, SPI du PCH 500 on-package. Le BAR fixe
+// est une exclusion CPU, y compris si une autre ressource revendique sa page.
+static const struct nova_a8_pci *nova_profil_spi(const struct nova_liste *l) {
+    if (!l->titulaire.racine || l->titulaire.bus || l->titulaire.devfn!=0xfd) return NULL;
+    const struct nova_a8_pci *f=NULL;
+    for (size_t i=0;i<l->n_fonctions;i++) {
+        const struct nova_a8_pci *p=&l->fonctions[i];
+        if (p->segment!=l->titulaire.segment || p->bus || p->devfn!=0xfd) continue;
+        if (f || p->ident!=0xa0a48086 || p->header || p->classe>>8!=0x0c8000) return NULL;
+        f=p;
+    }
+    return f;
+}
+static bool nova_spi_fixe(struct nova_liste *l, EFI_PCI_IO_PROTOCOL *io,uint32_t bar,
+                          const struct nova_a8_pci *f,bool decrit) {
+    if (!f || !(bar&~4095u) || (bar&0xff7)) return false;
+    uint32_t commande=0;
+    for (unsigned tour=0;tour<2;tour++) {
+        uint32_t id,cc,cmd,lu;
+        if (!nova_cfg32(io,0,&id) || id!=f->ident || !nova_cfg32(io,8,&cc) ||
+            cc!=f->classe || !nova_cfg32(io,4,&cmd) || !nova_cfg32(io,16,&lu) ||
+            lu!=bar || (tour && commande!=(cmd&0xffff))) {l->cause=10; return false;}
+        commande=cmd&0xffff;
+    }
+    l->erreur.c|=(1ull<<48)|((uint64_t)commande<<24);
+    // BAR programmé, MSE actif ou inactif : exclure toute la page dans les deux cas.
+    uint64_t base=bar&~4095u, hote=0, offset=0;
+    if (!nova_route_hote(l,base,4096,&hote,&offset) || (hote&4095)) {l->cause=12; return false;}
+    bool couverte=false;
+    for (size_t i=0;i<l->racines_fin;i++) {
+        const struct nova_entree *e=&l->entrees[i];
+        if (e->titulaire.racine==l->titulaire.racine && !e->r.espace &&
+            e->r.role==NOVA_PRODUITE && e->r.pci<=base && base+4096<=e->r.pci+e->r.longueur)
+            couverte=true;
+    }
+    if (!couverte) {l->cause=12; return false;}
+    struct nova_ressource fixe={.source=NOVA_SPI_FIXE,.role=NOVA_CONSOMMEE,
+        .hote=hote,.pci=base,.longueur=4096,.translation=offset,.granularite=32,.attributs=bar&15};
+    if (decrit) {
+        struct nova_ressource *ancienne=&l->entrees[l->nombre-1].r;
+        if (ancienne->source!=NOVA_BAR || ancienne->hote!=hote || ancienne->longueur!=4096 ||
+            ancienne->pci!=base || ancienne->translation!=offset) {l->cause=14; return false;}
+        *ancienne=fixe;
+    } else if (!nova_inscrire(l,fixe)) return false;
+    l->entrees[l->nombre-1].commande=commande;
+    l->cause=0;
+    return true;
+}
+
 // j parcourt les DWORD de configuration. L'index de GetBarAttributes
 // avance une fois par BAR, même lorsque son adresse occupe deux DWORD.
 static bool nova_barres(struct nova_a8_rapport *r, EFI_PCI_IO_PROTOCOL *io,
@@ -409,6 +558,21 @@ static bool nova_barres(struct nova_a8_rapport *r, EFI_PCI_IO_PROTOCOL *io,
         r->etape=13; r->detail=(index<<8) | (16+4*j);
         r->statut=io->Pci.Read(io,EfiPciIoWidthUint32,16+4*j,1,&lo);
         if (r->statut || lo==UINT32_MAX) return false;
+        const struct nova_a8_pci *spi=!index && !entete ? nova_profil_spi(l) : NULL;
+        // Intel 631119, table D31:F5 UP3/UP4, steppings publiés.
+        if (spi) {
+            uint8_t rev=(uint8_t)spi->classe;
+            if (rev!=0 && rev!=0x10 && rev!=0x20) {
+                r->etape=16; l->cause=15;
+                l->erreur=(struct nova_erreur_brute){NOVA_ERREUR_BRUTE,lo,0,(uint64_t)rev<<32};
+                return false;
+            }
+        }
+        if (spi && (!(lo&~4095u) || (lo&0xff7))) {
+            r->etape=16; l->cause=13;
+            l->erreur=(struct nova_erreur_brute){NOVA_ERREUR_BRUTE,lo,0,0};
+            return false;
+        }
         if (lo&1) continue;
         unsigned type=(lo>>1)&3;
         if (type==3) return false;
@@ -432,7 +596,12 @@ static bool nova_barres(struct nova_a8_rapport *r, EFI_PCI_IO_PROTOCOL *io,
         l->erreur=(struct nova_erreur_brute){NOVA_ERREUR_BRUTE,lo,hi,0};
         bool ok=nova_decrire(p,l,false,lo==0 && hi==0 ? &vide : NULL);
         gBS->FreePool(p);
-        if (!ok) return false;
+        if (!ok) {
+            if (!index && !entete && !j && avant==l->pci && l->cause==8 &&
+                (l->erreur.c==0x10079 || l->erreur.c==0x18779) && nova_spi_fixe(l,io,lo,spi,false))
+                continue;
+            return false;
+        }
         if (vide) continue;
         r->etape=17;
         struct nova_ressource bar=l->derniere;
@@ -446,6 +615,10 @@ static bool nova_barres(struct nova_a8_rapport *r, EFI_PCI_IO_PROTOCOL *io,
         uint64_t limite=type==1 ? (1ull<<20) : (1ull<<32);
         if ((len&(len-1)) || (base&(len-1)) ||
             (type!=2 && (base>=limite || len>limite-base))) return false;
+        if (spi && !nova_spi_fixe(l,io,lo,spi,true)) {
+            r->etape=16;
+            return false;
+        }
 #ifdef NOVA_OBSERVER_XHCI
         if (!index && !entete) nova_usb_bar_validee(io,base,hote,len,l->titulaire.racine);
 #endif
@@ -507,6 +680,7 @@ static void nova_ressources(struct nova_a8_rapport *r, EFI_HANDLE *enfants, stru
         r->etape=12; r->detail=0x20;
         if (f->header && ((f->classe>>8)==0x060401 || !nova_fenetres_pont(io,l))) goto fin;
         if (!nova_barres(r,io,f->header,l)) goto fin;
+        l->fonctions_finies++;
     }
     r->etape=18; r->detail=0; r->segment=0; r->bus=0; r->devfn=0; r->statut=0;
     l->erreur=(struct nova_erreur_brute){0};
@@ -517,6 +691,22 @@ static void nova_ressources(struct nova_a8_rapport *r, EFI_HANDLE *enfants, stru
     if (!nova_carte_efi(&carte)) {r->detail=10; goto fin;}
     enum nova_pi pi=nova_ressources_pi(&carte,l,r);
     if (pi==NOVA_PI_INVALIDE) goto fin;
+    // Les exclusions fixes occupent le préfixe PCI du format privé. Nombre
+    // borné par le budget de remise. Les fenêtres PI qui suivent restent intactes.
+    size_t fixes=0;
+    for (size_t i=0;i<l->nombre;i++) if (l->entrees[i].r.source==NOVA_SPI_FIXE) fixes++;
+    if (fixes) {
+        size_t k=0;
+        for (unsigned passe=0;passe<2;passe++) {
+            for (size_t i=0;i<l->nombre;i++) {
+                const struct nova_ressource *e=&l->entrees[i].r;
+                if (e->espace || (e->source==NOVA_SPI_FIXE)!=(passe==0)) continue;
+                struct nova_extent ex={e->hote,e->longueur};
+                memcpy(l->sortie+16*k++,&ex,16);
+            }
+        }
+
+    }
     r->pi=pi==NOVA_PI_COMPLET;
     r->etape=0; r->detail=l->constats; r->segment=0; r->bus=0; r->devfn=0; r->statut=0;
     r->n_pci=l->pci; r->n_mmio=l->mmio; r->n_exclus=l->interdits;
@@ -526,7 +716,6 @@ static void nova_ressources(struct nova_a8_rapport *r, EFI_HANDLE *enfants, stru
 fin:
     r->cause=l->cause;
     if (l->plein) r->etape=19;
-    if (l->entrees) gBS->FreePool(l->entrees);
     if (racines) gBS->FreePool(racines);
     if (carte.p) gBS->FreePool(carte.p);
 }

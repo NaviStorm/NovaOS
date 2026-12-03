@@ -68,7 +68,7 @@ static void cas_normalisation(void) {
     assert(nova_parent(&l,&l.entrees[1],&l.entrees[2]));
     l.n_fonctions=3;assert(!nova_parent(&l,&l.entrees[1],&l.entrees[2]));
     l.titulaire.racine=NULL;
-    assert(!nova_parent(&l,&l.entrees[1],&(struct nova_entree){r,l.titulaire}));
+    assert(!nova_parent(&l,&l.entrees[1],&(struct nova_entree){.r=r,.titulaire=l.titulaire}));
     qword(d,30,0); qword(d,38,4096); d[4]=12;
     assert(nova_normaliser(d,46,NOVA_CONFIGURATION,&r,&pas)==5 && r.role==NOVA_CONTRADICTOIRE);
     d[4]=0; assert(!nova_normaliser(d,46,NOVA_CONFIGURATION,&r,&pas) && r.role==NOVA_INDETERMINEE);

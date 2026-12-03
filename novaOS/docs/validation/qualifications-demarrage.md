@@ -83,3 +83,9 @@ Les deux démarrages du diagnostic PCI ont été filmés avec l’image `8f4cdc1
 ### Attribution des six unités VT-d · relecture du 2 décembre 2026
 
 Les préfixes PCI et les DMAR déjà collectées identifient les deux registres à observer sur le MSI et les quatre sur le Dynabook, dont ceux des ports Thunderbolt 00:07.0 et 00:07.1. La valeur des décodeurs manque pour les six unités. Quatre nouveaux démarrages Q35 ont exercé le refus et un binaire distinct a qualifié le lecteur passif et le retrait de sa page en laboratoire. Aucun nouveau démarrage physique. [Rapport, sources et preuves](vtd-decodeurs-natifs/README.md)
+
+### Validation physique de la correction R02 · décision du 3 décembre 2026
+
+La MOA a confirmé le verdict terminal pour les deux entrées, standard et collecte QR, sur le MSI GE62 6QC et le Dynabook TECRA A50-J avec la révision `8d458527f49c3046f8933f15323eef894ac65daa`. Les quatre démarrages ont terminé avec zéro pilote actif. Le scénario physique est validé. La cause exacte du R02 initial du MSI reste indéterminée.
+
+Le MSI a refusé la carte GCD au contrôle 3 avec 33 descripteurs EFI et deux DRHD refusées. Sur le Dynabook, le descripteur du BAR0 SPI contenait seulement `79 00` et les quatre DRHD ont été refusées. Le candidat suivant relève les preuves manquantes au démarrage. [Diagnostic PCI et GCD et critères de relecture](pci-gcd-ressources-fixes/README.md)

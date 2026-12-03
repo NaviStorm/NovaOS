@@ -41,7 +41,19 @@ def points(elf):
         lecteur, = [a for a, _, s in symboles if s.startswith(prefixe) and s.endswith(">")]
         candidats = [(b, t) for b, t, s in symboles if s.startswith("<novaos::heap::global::KernelAllocator>::with::")
                      and "registres_usb::" + type_etat + "," in s and "Observation>::xhci::" in s]
-        resultat[nom] = (retour_pat(elf, candidats), lecteur)
+        exiger(len(candidats)==1,"Lecteur MMIO absent ou ambigu")
+        base, taille=candidats[0]
+        code=subprocess.check_output(["llvm-objdump","-d","--no-show-raw-insn",
+            "--start-address="+hex(base),"--stop-address="+hex(base+taille),elf],text=True)
+        helper=[(a,n) for a,n,s in symboles if s=="novaos::arch::x86_64::paging::device_cache"]
+        appels=[] if len(helper)!=1 else re.findall(
+            rf"(?m)^\s*([0-9a-f]+):\s+callq?\s+{helper[0][0]:#x}\b",code)
+        if appels:
+            exiger(len(appels)==1,"Appel PAT ambigu dans le lecteur")
+            chemin=[int(appels[0],16),retour_pat(elf,helper)]
+        else:
+            chemin=[retour_pat(elf,candidats)]
+        resultat[nom]=(chemin,lecteur)
     return resultat
 
 
@@ -81,8 +93,10 @@ def observer(q, d, elf, atteindre, ram):
                for r in dev["regions"] if r["bar"] == 0 and r["type"] == "memory"]
     exiger(len(regions) == 1, "BAR du contrôleur QMP")
     s = {"bar0":regions[0]["address"], "taille":regions[0]["size"], "ram_mio":ram, "va":VA}
-    for nom, (retour_pat, lecteur) in points(elf).items():
-        atteindre(d, retour_pat)
+    for nom, (chemin, lecteur) in points(elf).items():
+        for adresse in chemin:
+            atteindre(d, adresse)
+        retour_pat=chemin[-1]
         r = registres(q)
         exiger(r["RCX"] == 0x277, "MSR différent de IA32_PAT")
         pat = ((r["RDX"] & 0xffffffff) << 32) | (r["RAX"] & 0xffffffff)

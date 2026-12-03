@@ -19,7 +19,7 @@ from regression import attendre, lire_serie
 TAILLE = 4_005_560_320
 
 
-def demarrer(dossier, image, digest, banque, fd, elf, qr, *, n=None, topo=None, ram=384, x2=False, fragment=False, ancien=False, pairs=False):
+def demarrer(dossier, image, digest, banque, fd, elf, qr, *, n=None, topo=None, ram=384, x2=False, fragment=False, ancien=False, pairs=False, pages=False):
     n = n or (2 if qr else 4)
     from fragmentation_r02 import observer, partage, symboles_image
     sym = symboles_image(image) if ancien else live.symboles(elf, ['nova_a8_terminal'])
@@ -30,6 +30,9 @@ def demarrer(dossier, image, digest, banque, fd, elf, qr, *, n=None, topo=None, 
         evenements = tuple(dict.fromkeys(EVENEMENTS + ECRITURES_XHCI + live.TRACE + ('vtd_reg_read',)))
         for e in evenements:
             q.call('trace-event-set-state', name=e, enable=True)
+        if pages:
+            import pages_cpu
+            q.call('trace-event-set-state', name='usb_xhci_cap_read', enable=True)
         d.sock.settimeout(100)
         if pairs:
             slots=q.call('query-hotpluggable-cpus')
@@ -67,6 +70,7 @@ def demarrer(dossier, image, digest, banque, fd, elf, qr, *, n=None, topo=None, 
             q.call('screendump',filename='refus.png',format='png')
             return dict(carte=carte,fixture=fixture,image=digest,avant=avant,terminal=fin,
                         panique=lire_serie().decode(errors='replace').splitlines()[-4:])
+        ptes=pages_cpu.observer(q,d,elf,live.atteindre,ram) if pages else None
         if qr:
             def photographier():
                 def attendre_page(marque):
@@ -87,6 +91,8 @@ def demarrer(dossier, image, digest, banque, fd, elf, qr, *, n=None, topo=None, 
                 photos.result()
         else:
             live.atteindre(d,sym['nova_a8_terminal'])
+        if pages:
+            ptes["terminal"]={"page":pages_cpu.photographie(q,ram)}
         fin=statistiques(q)
         hw=q.call('query-hotpluggable-cpus')
         apics=sorted(q.call('qom-get',path=c['qom-path'],property='apic-id') for c in hw if 'qom-path' in c)
@@ -103,6 +109,13 @@ def demarrer(dossier, image, digest, banque, fd, elf, qr, *, n=None, topo=None, 
             require(any(s in l for l in selection),s)
         require(avant==fin and all(v['wr_bytes']==0 for v in fin.values()),'E/S des supports')
         brut=trace.read_bytes()
+        if pages:
+            offsets={int(v,16) for off,v in re.findall(
+                rb"(?m)^usb_xhci_cap_read off (0x[0-9a-f]+), ret (0x[0-9a-f]+)$",brut[debut:])
+                if int(off,16)==0x18}
+            require(len(offsets)==1,"RTSOFF absent ou instable")
+            ptes["rtsoff"]=offsets.pop()
+            pages_cpu.verifier(ptes,ptes["rtsoff"])
         for e in evenements:
             require(not any(l.startswith(e.encode()+b' ') for l in brut[debut:].splitlines()),e)
         police,=Path.home().glob('.cargo/registry/src/*/font8x8-0.3.1/src/legacy.rs')
@@ -111,7 +124,7 @@ def demarrer(dossier, image, digest, banque, fd, elf, qr, *, n=None, topo=None, 
         require(all(Path(p).stat().st_size==24 for p in ('intel.pcap','inconnu.pcap')),'Trames Ethernet')
     empreintes={p:live.digest(dossier/p) for p in ('interne.raw','nvme.raw')}
     require(set(empreintes.values())=={h(bytes(4<<20))} and live.digest(image)==digest,'Empreintes des supports')
-    return dict(cpu=n,ram=ram,topologie=topo or str(n),carte=carte,fixture=fixture,
+    return dict(cpu=n,ram=ram,pages_cpu=ptes,topologie=topo or str(n),carte=carte,fixture=fixture,
                 apics=apics,lapic=[l for l in lignes if 'SMP LAPIC' in l],identifiants=[l for l in lignes if 'materiel=' in l],avant=avant,terminal=fin,empreintes=empreintes,image=digest,pixels=pixels,
                 serie=selection,debut_trace=debut,trace_sha256=h(brut))
 
@@ -136,7 +149,7 @@ def campagne(root, r02=False, cas_demandes=None):
             f.write(original)
         try:
             precedent=OFF
-            profils={'standard':{},'qr':{}}
+            profils={'standard':{'pages':True},'qr':{}}
             if r02:
                 historique=NOVA.parent.parent/'OS-archives/vtd-collecte-decodeurs-physiques/novaos-vtd-passif-4005560320.img'
                 old=d/'ancien.img'

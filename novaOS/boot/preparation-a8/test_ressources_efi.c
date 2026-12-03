@@ -126,6 +126,123 @@ static void barres_mixtes(struct nova_a8_rapport *r) {
     assert(!nova_barres(r,&io,0,&l) && r->etape==17 && r->detail==0x118);
     free(l.entrees); free(l.sortie);
 }
+// Double du firmware : lectures PCI de configuration uniquement, BAR0 non nul
+// et premier End Tag vide comme sur le Dynabook. Aucune opération MMIO fournie.
+static unsigned mode_spi, tours_spi;
+static EFI_STATUS EFIAPI config_spi(EFI_PCI_IO_PROTOCOL *p, EFI_PCI_IO_PROTOCOL_WIDTH w,
+                                    UINT32 off,UINTN n,void *v) {
+    assert(p==&io && w==EfiPciIoWidthUint32 && n==1);
+    uint32_t valeur=0;
+    switch (off) {
+        case 0: valeur=0xa0a48086; break;
+        case 4: valeur=mode_spi==1 ? 0 : 2; break;
+        case 8: valeur=0x0c800020; break;
+        case 16: valeur=0xfe010000;
+            if (mode_spi==2 && tours_spi>=2) valeur^=4096;
+            tours_spi++; break;
+        default: assert(off>=20 && off<=36);
+    }
+    memcpy(v,&valeur,4); return EFI_SUCCESS;
+}
+static void spi_exclu(void) {
+    struct nova_a8_pci f={.devfn=0xfd,.ident=0xa0a48086,.classe=0x0c800020};
+    struct nova_a8_rapport r={0};
+    gBS->GetMemoryMap=carte_bar;
+    io.Pci.Read=config_spi; io.GetBarAttributes=attributs;
+    forcer_vide=true; somme_fin=0;
+    for (mode_spi=0;mode_spi<6;mode_spi++) {
+        struct nova_liste l={.limite=100,.titulaire={.racine=&io,.devfn=0xfd},
+            .fonctions=&f,.n_fonctions=1};
+        struct nova_ressource fenetre={.source=NOVA_CONFIGURATION,.role=NOVA_PRODUITE,
+            .hote=0xfd000000,.pci=0xfd000000,.longueur=0x2000000};
+        if (mode_spi==3) fenetre.longueur=4096;
+        f.classe=mode_spi==5 ? 0x0c800021 : 0x0c800020;
+        f.ident=mode_spi==4 ? 0xa0a58086 : 0xa0a48086;
+        assert(nova_inscrire(&l,fenetre)); l.racines_fin=l.nombre;
+        tours_spi=0;
+        bool ok=nova_barres(&r,&io,0,&l);
+        assert(ok==(mode_spi<=1));
+        if (ok) assert(l.pci==2 && l.derniere.source==NOVA_SPI_FIXE &&
+            l.derniere.hote==0xfe010000 && l.derniere.longueur==4096 &&
+            (l.entrees[l.nombre-1].commande&2)==(mode_spi==0 ? 2 : 0));
+        else {
+            const unsigned causes[]={0,0,10,12,8,15};
+            assert(l.pci==1 && r.etape==16 && r.detail==0x10 && l.cause==causes[mode_spi]);
+        }
+        free(l.entrees); free(l.sortie);
+    }
+}
+static unsigned variant_gcd, appels_gcd;
+static EFI_STATUS EFIAPI descriptor_test(uint64_t adresse,struct nova_gcd *e) {
+    appels_gcd++;
+    *e=(struct nova_gcd){.base=adresse,.taille=4096,.type=1};
+    if (variant_gcd==1 && adresse==4096) return EFI_NOT_FOUND;
+    if (variant_gcd==2 && appels_gcd>2) e->attributs=EFI_MEMORY_XP;
+    if (variant_gcd==3) e->taille=0;
+    if (variant_gcd==4) e->base+=4096;
+    if (variant_gcd==5) e->taille=UINT64_MAX;
+    return EFI_SUCCESS;
+}
+static void dxe_controle_3(void) {
+    EFI_MEMORY_DESCRIPTOR desc[2]={{.PhysicalStart=4096,.NumberOfPages=1,.Type=EfiBootServicesCode}};
+    struct nova_carte m={.p=(uint8_t *)desc,.n=sizeof(desc[0]),.pas=sizeof(desc[0])};
+    struct nova_liste l={0}; struct nova_a8_rapport r={.etape=18,.detail=3};
+    assert(nova_code_dxe(&m,4100,&l,&r));
+    assert(!nova_code_dxe(&m,0,&l,&r) && l.cause==17);
+    assert(!nova_code_dxe(&m,8192,&l,&r) && l.cause==18);
+    desc[0].Attribute=EFI_MEMORY_XP;
+    assert(!nova_code_dxe(&m,4100,&l,&r) && l.cause==23 && l.erreur.c==EFI_MEMORY_XP);
+    desc[0].Attribute=EFI_MEMORY_RP;
+    assert(!nova_code_dxe(&m,4100,&l,&r) && l.cause==22);
+    desc[0].Type=EfiBootServicesData; desc[0].Attribute=0;
+    assert(!nova_code_dxe(&m,4100,&l,&r) && l.cause==21 && l.erreur.a==4100 &&
+           l.erreur.b==EfiBootServicesData && r.statut==0);
+    desc[0].Type=EfiRuntimeServicesCode; desc[1]=desc[0]; m.n=sizeof(desc);
+    assert(!nova_code_dxe(&m,4100,&l,&r) && l.cause==20);
+    desc[1].NumberOfPages=0;
+    assert(!nova_code_dxe(&m,4100,&l,&r) && l.cause==19);
+    for (variant_gcd=0;variant_gcd<6;variant_gcd++) {
+        struct nova_gcd *g=NULL; UINTN n=0; appels_gcd=0;
+        bool ok=nova_carte_par_adresse(descriptor_test,8192,&g,&n);
+        assert(ok==(variant_gcd==0));
+        if (ok) assert(n==2 && g[1].base==4096 && appels_gcd==4);
+        else assert(!g && !n);
+        free(g);
+    }
+}
+// Le chemin de production doit s'arrêter AVANT l'appel même si la table a
+// une signature et un CRC valides. Une tentative de saut vers 0x9123 ferait
+// échouer le test hôte au lieu de produire la photographie attendue.
+static void table_dxe_msi(void) {
+    EFI_GUID guid={0x05ad34ba,0x6f02,0x4214,{0x95,0x2e,0x4d,0xa0,0x39,0x8e,0x2b,0xb9}};
+    void *page=NULL;
+    assert(!posix_memalign(&page,4096,4096));
+    memset(page,0,4096);
+    EFI_CONFIGURATION_TABLE *config=page;
+    struct nova_dxe *table=(void *)((uint8_t *)page+256);
+    config->VendorGuid=guid; config->VendorTable=table;
+    table->hdr.Signature=0x565245535f455844ull;
+    table->hdr.HeaderSize=sizeof(*table);
+    table->get_map=(nova_get_map)(uintptr_t)0x9123;
+    uint32_t crc=UINT32_MAX;
+    for (size_t i=0;i<sizeof(*table);i++) {
+        crc^=((const uint8_t *)table)[i];
+        for (unsigned j=0;j<8;j++) crc=(crc&1 ? 0xedb88320u : 0)^(crc>>1);
+    }
+    table->hdr.CRC32=~crc;
+    EFI_MEMORY_DESCRIPTOR desc[]={
+        {.Type=EfiBootServicesData,.PhysicalStart=(uintptr_t)page,.NumberOfPages=1},
+        {.Type=EfiBootServicesCode,.PhysicalStart=0x9000,.NumberOfPages=1,.Attribute=EFI_MEMORY_XP}};
+    struct nova_carte m={.p=(uint8_t *)desc,.n=sizeof(desc),.pas=sizeof(desc[0])};
+    EFI_SYSTEM_TABLE st={.ConfigurationTable=config,.NumberOfTableEntries=1};
+    gST=&st;
+    struct nova_a8_rapport r={.etape=18};
+    struct nova_liste l={0};
+    assert(nova_ressources_pi(&m,&l,&r)==NOVA_PI_INVALIDE);
+    assert(r.detail==3 && !r.statut && !r.pi && l.cause==23 && l.erreur.a==0x9123 &&
+           l.erreur.c==EFI_MEMORY_XP && l.table_dxe==(uintptr_t)table && l.motif_local==17);
+    gST=NULL; free(page);
+}
 #include "test_normalisation_pci.h"
 #include "../collecte-pci/cas-limites.h"
 int main(void) {
@@ -151,5 +268,8 @@ int main(void) {
     refuse=0;instable=true;nova_hote(r,&enfant,&guid);assert(r->hote==3);
     r->pci[0].ident=0x12345678;nova_hote(r,&enfant,&guid);assert(r->hote==1);
     barres_mixtes(r);
+    spi_exclu();
+    dxe_controle_3();
+    table_dxe_msi();
     free(r);
 }

@@ -3,6 +3,7 @@
 import argparse
 import hashlib
 import json
+import re
 from pathlib import Path
 import subprocess
 import sys
@@ -30,8 +31,21 @@ def verifier(dossier, police):
                     or v['image']!=q['image'] or set(v['empreintes'].values())!={hashlib.sha256(bytes(4<<20)).hexdigest()}):
                 raise ValueError('Témoins périphériques')
             trace=archive.read(cas+'.log')
-            if hashlib.sha256(trace).hexdigest()!=v['trace_sha256'] or not 0<v['debut_trace']<=len(trace) or trace[v['debut_trace']:].strip():
-                raise ValueError('Trace après entrée ou SHA-256')
+            if hashlib.sha256(trace).hexdigest()!=v['trace_sha256'] or not 0<v['debut_trace']<=len(trace):
+                raise ValueError('Trace ou SHA-256')
+            apres=trace[v['debut_trace']:].splitlines()
+            if v.get('pages_cpu'):
+                sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'novalogs/usb'))
+                from pages_cpu import verifier as verifier_pages
+                valeurs=set()
+                for ligne in apres:
+                    m=re.fullmatch(rb'usb_xhci_cap_read off (0x[0-9a-f]+), ret (0x[0-9a-f]+)',ligne)
+                    if not m: raise ValueError('Opération inattendue après entrée noyau')
+                    if int(m[1],16)==0x18: valeurs.add(int(m[2],16))
+                if valeurs!={v['pages_cpu']['rtsoff']}: raise ValueError('RTSOFF')
+                verifier_pages(v['pages_cpu'],valeurs.pop())
+            elif any(ligne.strip() for ligne in apres):
+                raise ValueError('Activité périphérique après entrée noyau')
             path=dossier/(cas+'.png')
             w,h=map(int,subprocess.check_output(['magick','identify','-format','%w %h',str(path)]).split())
             rgb=subprocess.check_output(['magick',str(path),'-depth','8','rgb:-'])

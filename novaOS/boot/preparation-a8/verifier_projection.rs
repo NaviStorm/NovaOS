@@ -17,7 +17,7 @@ fn main() {
     }
     let r = Ressources {
         pci: &pci, plateforme: &pi, interdits: &[], pi_complet: true,
-        ecam_reserve: false, pont: None,
+        fixes: &[], ecam_reserve: false, pont: None,
     };
     assert_eq!(attribuer(page, &unites, r, None), Err("conflit BAR/fenetre PCI"));
     assert_eq!(attribuer(page + 4096, &unites, r, None), Ok("PI GCD"));
