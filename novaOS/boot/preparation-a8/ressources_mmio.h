@@ -13,7 +13,11 @@ struct nova_extent { uint64_t base, longueur; };
 // Annexe de diagnostic en échec seulement. Aucun handle, aucune autorité.
 struct nova_erreur_brute { uint64_t magic, a, b, c; };
 #define NOVA_ERREUR_BRUTE 0x313052524544564eull /* NVDERR01 */
+// Diagnostic de la fenêtre mémoire de la racine la plus proche du BAR, avec
+// le nombre de fenêtres examinées et de couvertures productrices complètes.
+struct nova_route_photo { uint64_t pci,hote,longueur,fenetres,productrices; };
 struct nova_liste {
+    struct nova_route_photo route;
     struct nova_erreur_brute erreur;
     uint64_t table_dxe, entree_locale, motif_local;
     uint8_t *sortie;
@@ -173,11 +177,13 @@ static bool nova_fenetres(const uint8_t *p,size_t n,struct nova_liste *l,bool ra
 // traduite exige une correspondance unique pour toute la plage du périphérique.
 static bool nova_route_hote(const struct nova_liste *l,uint64_t pci,uint64_t len,
                             uint64_t *hote,uint64_t *offset) {
+    if (!nova_intervalle(pci,len)) return false;
     bool vu=false, traduite=false;
     for (size_t i=0;i<l->racines_fin;i++) {
         const struct nova_entree *e=&l->entrees[i];
         const struct nova_ressource *r=&e->r;
         if (e->titulaire.racine!=l->titulaire.racine || r->espace) continue;
+        if (!nova_intervalle(r->pci,r->longueur) || !nova_intervalle(r->hote,r->longueur)) return false;
         traduite|=r->translation!=0;
         if (r->pci>=pci+len || pci>=r->pci+r->longueur) continue;
         if (pci<r->pci || pci+len>r->pci+r->longueur ||
@@ -321,6 +327,36 @@ static bool nova_code_dxe(const struct nova_carte *m,uint64_t cible,
     r->statut=0; // Aucun appel GetMemorySpaceMap.
     return false;
 }
+// UEFI 2.10 §37.7.1. Seule la première méthode du protocole est consultée.
+// Aucun saut vers les adresses DXE rejetées. Les permissions relevées ne
+// changent jamais la décision d'admission du code.
+struct nova_attr;
+typedef EFI_STATUS (EFIAPI *nova_get_attr)(struct nova_attr *,uint64_t,uint64_t,uint64_t *);
+struct nova_attr { nova_get_attr lire; };
+static unsigned nova_protection_page(struct nova_attr *p,nova_get_attr lire,uint64_t adresse) {
+    const uint64_t ro=1ull<<17, masque=ro|EFI_MEMORY_RP|EFI_MEMORY_XP;
+    uint64_t a=0,b=0,base=adresse&~4095ull;
+    if (!adresse || !nova_intervalle(base,4096) ||
+        lire(p,base,4096,&a) || lire(p,base,4096,&b) || a!=b || (a&~masque)) return 0;
+    return 8u | ((a & EFI_MEMORY_RP) ? 4u : 0u) | ((a & EFI_MEMORY_XP) ? 2u : 0u) | !!(a&ro);
+}
+static uint64_t nova_protections_dxe(uint64_t globale,uint64_t locale) {
+    EFI_GUID guid={0xf4560cf6,0x40ec,0x4b4a,{0xa1,0x92,0xbf,0x1d,0x57,0xd0,0xb1,0x89}};
+    struct nova_attr *p=NULL;
+    if (!gBS->LocateProtocol || gBS->LocateProtocol(&guid,NULL,(void **)&p) || !p) return 0;
+    struct nova_carte carte={0};
+    uint64_t resultat=0;
+    if (nova_carte_efi(&carte) && nova_disponible(&carte,p,false)>=sizeof(*p)) {
+        nova_get_attr lire=p->lire;
+        if ((uintptr_t)lire!=globale && (uintptr_t)lire!=locale && nova_disponible(&carte,(const void *)lire,true)) {
+            unsigned g=nova_protection_page(p,lire,globale);
+            unsigned l=(globale>>12)==(locale>>12) && locale ? g : nova_protection_page(p,lire,locale);
+            resultat=((uint64_t)g<<8)|((uint64_t)l<<16);
+        }
+    }
+    if (carte.p) gBS->FreePool(carte.p);
+    return resultat;
+}
 static enum nova_pi nova_ressources_pi(struct nova_carte *m,struct nova_liste *l,
                                       struct nova_a8_rapport *r) {
     uint64_t pcie=r->pcie;
@@ -361,7 +397,8 @@ static enum nova_pi nova_ressources_pi(struct nova_carte *m,struct nova_liste *l
         l->entree_locale=(uintptr_t)local;
         struct nova_liste controle={0};
         if (!nova_code_dxe(m,(uintptr_t)local,&controle,r)) {
-            l->motif_local=controle.cause;
+            l->motif_local=controle.cause |
+                nova_protections_dxe((uintptr_t)getter,(uintptr_t)local);
             return NOVA_PI_INVALIDE;
         }
         if ((uintptr_t)local==(uintptr_t)getter ||
@@ -526,15 +563,26 @@ static bool nova_spi_fixe(struct nova_liste *l, EFI_PCI_IO_PROTOCOL *io,uint32_t
     l->erreur.c|=(1ull<<48)|((uint64_t)commande<<24);
     // BAR programmé, MSE actif ou inactif : exclure toute la page dans les deux cas.
     uint64_t base=bar&~4095u, hote=0, offset=0;
-    if (!nova_route_hote(l,base,4096,&hote,&offset) || (hote&4095)) {l->cause=12; return false;}
-    bool couverte=false;
+    struct nova_route_photo photo={0};
+    uint64_t distance=UINT64_MAX;
     for (size_t i=0;i<l->racines_fin;i++) {
         const struct nova_entree *e=&l->entrees[i];
-        if (e->titulaire.racine==l->titulaire.racine && !e->r.espace &&
-            e->r.role==NOVA_PRODUITE && e->r.pci<=base && base+4096<=e->r.pci+e->r.longueur)
-            couverte=true;
+        const struct nova_ressource *w=&e->r;
+        if (e->titulaire.racine!=l->titulaire.racine || w->espace) continue;
+        if (!nova_intervalle(w->pci,w->longueur) || !nova_intervalle(w->hote,w->longueur)) {
+            l->cause=12; return false;
+        }
+        photo.fenetres++;
+        uint64_t fin=w->pci+w->longueur;
+        if (w->role==NOVA_PRODUITE && w->pci<=base && base+4096<=fin) photo.productrices++;
+        uint64_t ecart=base>=fin ? base-(fin-1) : w->pci>base ? w->pci-base : 0;
+        if (ecart<distance || (ecart==distance && w->pci<photo.pci)) {
+            distance=ecart; photo.pci=w->pci; photo.hote=w->hote; photo.longueur=w->longueur;
+        }
     }
-    if (!couverte) {l->cause=12; return false;}
+    if (!photo.productrices || !nova_route_hote(l,base,4096,&hote,&offset) || (hote&4095)) {
+        l->route=photo; l->cause=12; return false;
+    }
     struct nova_ressource fixe={.source=NOVA_SPI_FIXE,.role=NOVA_CONSOMMEE,
         .hote=hote,.pci=base,.longueur=4096,.translation=offset,.granularite=32,.attributs=bar&15};
     if (decrit) {

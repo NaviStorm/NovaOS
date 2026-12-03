@@ -155,6 +155,18 @@ fn lecture_du_pont_survit_au_refus_sans_accorder_le_mmio() {
         let lu=rapport::lire(&erreur).unwrap();
         assert_eq!(lu.diagnostic.unwrap().brut,Some([4,0,0x10079]));
         assert!(lu.ressources.is_none());
+        if phase==16 {
+            let mut spi=erreur.clone();
+            spi[123]=12;
+            for x in [0xf0000000u64,0xd0000000,4096,2,0] { spi.extend_from_slice(&x.to_le_bytes()); }
+            let n=spi.len() as u32;
+            spi[80..84].copy_from_slice(&n.to_le_bytes());
+            let lu=rapport::lire(&spi).unwrap();
+            assert!(lu.ressources.is_none());
+            assert_eq!(lu.diagnostic.unwrap().route_spi.unwrap()[1],0xd0000000);
+            *spi.last_mut().unwrap()=1;
+            assert!(rapport::lire(&spi).is_err());
+        }
         erreur[88]=17;
         assert!(rapport::lire(&erreur).is_err());
         erreur[88]=phase; erreur[124]=1;

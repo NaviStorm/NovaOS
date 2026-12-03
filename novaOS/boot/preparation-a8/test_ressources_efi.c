@@ -166,6 +166,10 @@ static void spi_exclu(void) {
             l.derniere.hote==0xfe010000 && l.derniere.longueur==4096 &&
             (l.entrees[l.nombre-1].commande&2)==(mode_spi==0 ? 2 : 0));
         else {
+            if (mode_spi==3) {
+                assert(l.route.fenetres==1 && !l.route.productrices && l.route.longueur==4096);
+                assert(l.route.hote==fenetre.hote && l.route.pci==fenetre.pci);
+            }
             const unsigned causes[]={0,0,10,12,8,15};
             assert(l.pci==1 && r.etape==16 && r.detail==0x10 && l.cause==causes[mode_spi]);
         }
@@ -182,6 +186,23 @@ static EFI_STATUS EFIAPI descriptor_test(uint64_t adresse,struct nova_gcd *e) {
     if (variant_gcd==4) e->base+=4096;
     if (variant_gcd==5) e->taille=UINT64_MAX;
     return EFI_SUCCESS;
+}
+static unsigned mode_attr, appels_attr;
+static EFI_STATUS EFIAPI permissions(struct nova_attr *p,uint64_t base,uint64_t n,uint64_t *val) {
+    assert(p && base==0x75567000 && n==4096);
+    appels_attr++;
+    *val=mode_attr==1 && appels_attr==2 ? 0 : EFI_MEMORY_XP;
+    if (mode_attr==2) *val|=0x40;
+    return mode_attr==3 ? EFI_UNSUPPORTED : EFI_SUCCESS;
+}
+static void permissions_dxe(void) {
+    struct nova_attr p={.lire=permissions};
+    for (mode_attr=0;mode_attr<4;mode_attr++) {
+        appels_attr=0;
+        assert(nova_protection_page(&p,p.lire,0x75567858)==(mode_attr==0 ? 10u : 0u));
+        assert(appels_attr==(mode_attr==3 ? 1u : 2u));
+    }
+    assert(!nova_protection_page(&p,p.lire,UINT64_MAX));
 }
 static void dxe_controle_3(void) {
     EFI_MEMORY_DESCRIPTOR desc[2]={{.PhysicalStart=4096,.NumberOfPages=1,.Type=EfiBootServicesCode}};
@@ -269,6 +290,7 @@ int main(void) {
     r->pci[0].ident=0x12345678;nova_hote(r,&enfant,&guid);assert(r->hote==1);
     barres_mixtes(r);
     spi_exclu();
+    permissions_dxe();
     dxe_controle_3();
     table_dxe_msi();
     free(r);

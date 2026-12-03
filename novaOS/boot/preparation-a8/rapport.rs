@@ -41,6 +41,7 @@ pub struct Diagnostic {
     pub statistiques: Option<[u32;4]>,
     pub etape: u16, pub detail: u16, pub segment: u16, pub bus: u8, pub devfn: u8,
     pub dxe: Option<[u64;3]>,
+    pub route_spi: Option<[u64;5]>,
     pub brut: Option<[u64;3]>, pub cause: u8, pub statut: u64, pub hote: u8, pub pcie: u64, pub mch: u64,
 }
 impl Diagnostic {
@@ -163,7 +164,7 @@ pub fn lire(page: &[u8]) -> Result<Rapport<'_>, &'static str> {
             .ok_or("taille annexe PCIe")?;
         if v2 {
             let mut d=Diagnostic {
-                brut:None, dxe:None, statistiques:None,
+                brut:None, dxe:None, route_spi:None, statistiques:None,
                 etape:u16::from_le_bytes([page[88],page[89]]),
                 detail:u16::from_le_bytes([page[90],page[91]]),
                 segment:u16::from_le_bytes([page[92],page[93]]),
@@ -224,7 +225,16 @@ pub fn lire(page: &[u8]) -> Result<Rapport<'_>, &'static str> {
                 if page[124..136].iter().any(|b|*b!=0) { return Err("annexe partielle"); }
                 if !rest.is_empty() {
                     let provenance=d.etape==18 && d.detail==3 && rest.len()==56;
-                    if !matches!(d.etape,16|18) || (!provenance && rest.len()!=32) || &rest[..8]!=b"NVDERR01" {
+                    let route=d.etape==16 && d.cause==12 && rest.len()==72;
+                    if route {
+                        let w=[large(rest,32),large(rest,40),large(rest,48),large(rest,56),large(rest,64)];
+                        if w[4]>w[3] || (w[3]==0 && w[..3]!=[0;3]) ||
+                            (w[3]!=0 && (w[2]==0 || w[0].checked_add(w[2]).is_none() || w[1].checked_add(w[2]).is_none())) {
+                            return Err("geometrie diagnostic SPI");
+                        }
+                        d.route_spi=Some(w);
+                    }
+                    if !matches!(d.etape,16|18) || (!provenance && !route && rest.len()!=32) || &rest[..8]!=b"NVDERR01" {
                         return Err("annexe partielle");
                     }
                     if provenance { d.dxe=Some([large(rest,32),large(rest,40),large(rest,48)]); }
