@@ -1,5 +1,22 @@
 # Registre des qualifications de démarrage UEFI x86_64
 
+### MSI et Dynabook · image passive 9a0de66a
+
+La MOA confirme quatre démarrages physiques, STANDARD et QR sur chaque PC. Les quatre atteignent **PASSIF OK**, avec zéro pilote actif. L’image de référence porte le SHA-256 `9a0de66a574393e0ab60bd0c5c2f5e04cfb46266cdf7def6026156b4598373fa`. Les valeurs ci-dessous proviennent des relevés transmis par la MOA. [Candidat précédent](v025-ethernet-physique-integre/README.md)
+
+| Observation | MSI GE62 6QC | Dynabook TECRA A50-J |
+|---|---|---|
+| Pont hôte et révision | 8086:1910, 07 | 8086:9A14, 01 |
+| PCIEXBAR / MCHBAR | E0000001 / FED10001 | C0000001 / FEDC0001 |
+| CAPID0_A / VTDD | 62012671 / 0 | F2006410 / 0 |
+| EPBAR / DMIBAR | FED19001 / FED18001 | FEDA1001 / FEDA0001 |
+| PCI, exclusions bornées, ressources attribuées | 16/16, 23, 17 | 20/21, 27, 18 |
+| DRHD admises en lecture | 0/2 | 0/4 |
+
+Sur le MSI, les deux services DXE/GCD sont déclarés en EfiBootServicesData. Les permissions effectives restent inconnues. Sur le Dynabook, SPI BAR0 vaut FE010000, Command vaut 0402, MSE vaut 1 et le descripteur EFI contient `79 00`. Aucune des trois fenêtres mémoire racine ne couvre ce BAR. La plus proche commence à 6A000000 en PCI et CPU, sur 1A420000 octets. Le type ou la géométrie GCD diverge.
+
+La validation concerne le diagnostic passif. Le nouveau [parcours d’attribution native](v025-attribution-native/README.md) attend ses propres mesures physiques.
+
 La MOA a précisé le modèle du Dynabook après les relevés historiques : **TECRA A50-J, Intel Core i7-1165G7, Intel I219-V13**. Le GE62 6QC utilise le Killer E2400. La nouvelle image commune à Secure Boot actif a été exercée exclusivement sous QEMU. [Rapport et décisions A8](preparation-a8/README.md)
 
 
