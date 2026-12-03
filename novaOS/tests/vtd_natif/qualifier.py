@@ -8,7 +8,7 @@ import struct
 
 
 NOMINAUX_HISTORIQUES = ("msi", "msix", "x2msi", "x2msix")
-NOMINAUX = (*NOMINAUX_HISTORIQUES, "icmp")
+NOMINAUX = (*NOMINAUX_HISTORIQUES, "icmp", "udp4")
 REFUS = {
     "sata": ("AHCI herite actif",),
     "xhci": ("propriete xHCI non remise",),
@@ -58,8 +58,11 @@ def verifier(dossier):
     exiger(o["compteurs_entree"] == o["compteurs_fin"], "Accès au disque protégé")
     capture = trames((dossier / "ethernet.pcap").read_bytes())
     exiger([p.hex() for p in capture] == o["pair"], "Désaccord pair/PCAP")
-    if mode == "icmp":
-        from icmp import verifier_echange
+    if mode in ("icmp","udp4"):
+        if mode=="udp4":
+            from udp4 import verifier_echange
+        else:
+            from icmp import verifier_echange
         verifier_echange(capture)
         avant, apres = (o[k] for k in ("avant_fermeture", "apres_fermeture"))
         commandes = dict(avant["commandes"])
