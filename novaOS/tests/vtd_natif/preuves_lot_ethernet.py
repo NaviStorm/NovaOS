@@ -14,10 +14,12 @@ PROFILS = ("icmp", "udp4", "msix", "multi-icmp", "multi-faute", "dmafaute",
            "irqinattendue", "piloteperdu", "sata", "nvme", "xhci")
 
 
+ACTUELS = ("suite", *PROFILS)
+
 def creer(sortie, racine):
     with ZipFile(sortie, "x") as archive:
         membre(archive, "ovmf.json", (racine / "retrait.json").read_bytes())
-        for profil in PROFILS:
+        for profil in ACTUELS:
             dossier = racine / profil.replace("-", "")
             for nom in FICHIERS:
                 data = (dossier / nom).read_bytes()
@@ -39,9 +41,10 @@ def relire(sortie):
         exiger(archive.testzip() is None, "CRC des preuves")
         recu = json.loads(archive.read("ovmf.json"))
         ouvertures = chaine(recu)
-        exiger(set(ouvertures) == {s.replace("-", "") for s in PROFILS}, "Campagne OVMF")
+        profils = ACTUELS if "suite/controle.json" in archive.namelist() else PROFILS
+        exiger(set(ouvertures) == {s.replace("-", "") for s in profils}, "Campagne OVMF")
         noyaux = set()
-        for profil in PROFILS:
+        for profil in profils:
             base = ZipPath(archive, profil + "/")
             d = json.loads((base / "controle.json").read_bytes())
             exiger(d["profil"] == profil, "Substitution de scénario")

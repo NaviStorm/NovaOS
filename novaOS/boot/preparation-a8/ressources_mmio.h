@@ -8,7 +8,15 @@ struct nova_proprietaire {
     uint16_t segment;
     uint8_t bus, devfn, secondaire, dernier;
 };
-struct nova_entree { struct nova_ressource r; struct nova_proprietaire titulaire; uint16_t commande; };
+struct nova_entree { struct nova_ressource r; struct nova_proprietaire titulaire; uint16_t commande; uint8_t registre; };
+// Provenance des exclusions, sans pointeur firmware. Aucune entrée ne donne
+// le droit de lire le périphérique. L'identité et les bases seront relues.
+struct nova_origine_pci {
+    uint64_t cpu, bus, longueur;
+    uint16_t segment;
+    uint8_t numero, devfn, source, role, registre, reserve;
+};
+_Static_assert(sizeof(struct nova_origine_pci)==32,"origine PCI");
 struct nova_extent { uint64_t base, longueur; };
 // Annexe de diagnostic en échec seulement. Aucun handle, aucune autorité.
 struct nova_erreur_brute { uint64_t magic, a, b, c; };
@@ -23,6 +31,7 @@ struct nova_liste {
     unsigned allocation_spi;
     struct nova_erreur_brute erreur;
     uint64_t table_dxe, entree_locale, motif_local;
+    bool deux_codes_donnees;
     uint8_t *sortie;
     size_t capacite, limite, pci, mmio, interdits;
     bool plein;
@@ -432,6 +441,8 @@ static enum nova_pi nova_ressources_pi(struct nova_carte *m,struct nova_liste *l
         l->entree_locale=(uintptr_t)local;
         struct nova_liste controle={0};
         if (!nova_code_dxe(m,(uintptr_t)local,&controle,r)) {
+            l->deux_codes_donnees=l->cause==21 && controle.cause==21 &&
+                l->erreur.b==EfiBootServicesData && controle.erreur.b==EfiBootServicesData;
             l->motif_local=controle.cause |
                 nova_protections_dxe((uintptr_t)getter,(uintptr_t)local);
             return NOVA_PI_INVALIDE;
@@ -528,6 +539,7 @@ static bool nova_fenetres_pont(EFI_PCI_IO_PROTOCOL *io, struct nova_liste *l) {
             if (!nova_etendue(base,haut,&r.longueur) ||
                 !nova_route_hote(l,base,r.longueur,&r.hote,&r.translation) ||
                 !nova_inscrire(l,r)) return false;
+            l->entrees[l->nombre-1].registre=pref ? 0x24 : 0x20;
         }
     }
     return true;
@@ -602,6 +614,28 @@ static const struct nova_a8_pci *nova_profil_spi(const struct nova_liste *l) {
     }
     return f;
 }
+// Intel 631119, Memory Map, et 631120 §7.1 : cible interne DMI,
+// hors des fenêtres productrices des ports PCIe. Ne jamais inférer une
+// traduction de la fenêtre la plus proche. On borne le conflit uniquement.
+static bool nova_spi_interne(const struct nova_liste *l,uint64_t base) {
+    if (l->titulaire.segment || !l->racines_fin) return false;
+    bool tgl=false, memoire=false;
+    for (size_t i=0;i<l->n_fonctions;i++) {
+        const struct nova_a8_pci *f=&l->fonctions[i];
+        if (f->segment) return false;
+        if (!f->bus && !f->devfn && f->ident==0x9a148086 && f->classe==0x06000001) tgl=true;
+    }
+    for (size_t i=0;i<l->racines_fin;i++) {
+        const struct nova_entree *e=&l->entrees[i];
+        const struct nova_ressource *r=&e->r;
+        if (e->titulaire.racine!=l->titulaire.racine) return false;
+        if (r->espace) continue;
+        if (r->translation || r->pci!=r->hote || !nova_intervalle(r->pci,r->longueur) ||
+            (r->pci<base+4096 && base<r->pci+r->longueur)) return false;
+        memoire=true;
+    }
+    return tgl && memoire;
+}
 static bool nova_spi_fixe(struct nova_liste *l, EFI_PCI_IO_PROTOCOL *io,uint32_t bar,
                           const struct nova_a8_pci *f,bool decrit) {
     if (!f || !(bar&~4095u) || (bar&0xff7)) return false;
@@ -633,11 +667,16 @@ static bool nova_spi_fixe(struct nova_liste *l, EFI_PCI_IO_PROTOCOL *io,uint32_t
             distance=ecart; photo.pci=w->pci; photo.hote=w->hote; photo.longueur=w->longueur;
         }
     }
-    if (!photo.productrices || !nova_route_hote(l,base,4096,&hote,&offset) || (hote&4095)) {
+    bool interne=!decrit && !photo.productrices && nova_spi_interne(l,base);
+    if (interne) {
+        hote=base;
+        l->constats|=16;
+    } else if (!photo.productrices || !nova_route_hote(l,base,4096,&hote,&offset) || (hote&4095)) {
         l->route=photo; l->allocation_spi=nova_allocation_spi(base,l->appareil); l->cause=12; return false;
     }
     struct nova_ressource fixe={.source=NOVA_SPI_FIXE,.role=NOVA_CONSOMMEE,
         .hote=hote,.pci=base,.longueur=4096,.translation=offset,.granularite=32,.attributs=bar&15};
+    if (interne) fixe.role=NOVA_INDETERMINEE;
     if (decrit) {
         struct nova_ressource *ancienne=&l->entrees[l->nombre-1].r;
         if (ancienne->source!=NOVA_BAR || ancienne->hote!=hote || ancienne->longueur!=4096 ||
@@ -645,6 +684,7 @@ static bool nova_spi_fixe(struct nova_liste *l, EFI_PCI_IO_PROTOCOL *io,uint32_t
         *ancienne=fixe;
     } else if (!nova_inscrire(l,fixe)) return false;
     l->entrees[l->nombre-1].commande=commande;
+    l->entrees[l->nombre-1].registre=16;
     l->cause=0;
     return true;
 }
@@ -716,6 +756,7 @@ static bool nova_barres(struct nova_a8_rapport *r, EFI_PCI_IO_PROTOCOL *io,
         uint64_t limite=type==1 ? (1ull<<20) : (1ull<<32);
         if ((len&(len-1)) || (base&(len-1)) ||
             (type!=2 && (base>=limite || len>limite-base))) return false;
+        l->entrees[l->nombre-1].registre=r->detail&255;
         if (spi && !nova_spi_fixe(l,io,lo,spi,true)) {
             r->etape=16;
             return false;
@@ -804,7 +845,16 @@ static void nova_ressources(struct nova_a8_rapport *r, EFI_HANDLE *enfants, stru
     carte=(struct nova_carte){0};
     if (!nova_carte_efi(&carte)) {r->detail=10; goto fin;}
     enum nova_pi pi=nova_ressources_pi(&carte,l,r);
-    if (pi==NOVA_PI_INVALIDE) goto fin;
+    // Les deux pointeurs DXE sont dans des pages de données. Aucun appel
+    // effectué, aucune carte PI partielle à interpréter. Garder uniquement
+    // les exclusions PCI complètes. Une erreur de carte reste bloquante.
+    if (pi==NOVA_PI_INVALIDE) {
+        if (r->detail!=3 || !l->deux_codes_donnees ||
+            l->mmio || l->interdits || r->ecam_reserve) goto fin;
+        l->constats|=32;
+        l->cause=0;
+        l->erreur=(struct nova_erreur_brute){0};
+    }
     // Les exclusions fixes occupent le préfixe PCI du format privé. Nombre
     // borné par le budget de remise. Les fenêtres PI qui suivent restent intactes.
     size_t fixes=0;
@@ -825,7 +875,7 @@ static void nova_ressources(struct nova_a8_rapport *r, EFI_HANDLE *enfants, stru
     r->etape=0; r->detail=l->constats; r->segment=0; r->bus=0; r->devfn=0; r->statut=0;
     r->n_pci=l->pci; r->n_mmio=l->mmio; r->n_exclus=l->interdits;
 #ifdef NOVA_OBSERVER_XHCI
-    nova_usb_photographier_bus(r,enfants);
+    if (!(l->constats&48)) nova_usb_photographier_bus(r,enfants);
 #endif
 fin:
     if (refus_spi.magic) {

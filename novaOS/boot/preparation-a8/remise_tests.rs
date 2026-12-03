@@ -3,6 +3,7 @@
 extern crate alloc;
 #[path = "rapport.rs"]
 mod rapport;
+mod origines_tests;
 
 fn page() -> [u8; 4096] {
     let mut p = [0; 4096];

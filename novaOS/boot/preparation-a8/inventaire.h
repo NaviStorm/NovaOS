@@ -159,6 +159,7 @@ static void nova_modele(char sortie[64]) {
 // Annexe descriptive dans la remise privée. En cas d'échec aucun intervalle
 // utilisable par le mappeur n'est sérialisé, même si plusieurs BAR ont été lus.
 #define NOVA_FAITS_V1 0x46590001u
+#define NOVA_FAITS_V2 0x46590002u
 struct nova_statistiques {
     uint64_t magic;
     uint32_t fixes, fonctions_finies, exclusions_pci, attribuees, incertaines, reserve;
@@ -251,9 +252,11 @@ fin:;
             e->role==NOVA_NON_ATTRIBUEE;
     }
     size_t corps=entete+longueur+(brut ? sizeof(l.erreur) : 0)+(provenance ? 24 : 0)+(route ? sizeof(l.route) : 0)+(pont ? sizeof(l.pont_efi) : 0);
-    size_t annexe=sizeof(stats)+stats.fixes*sizeof(struct nova_fixe);
+    bool natif=r->complet && !r->etape && l.pci && l.fonctions_finies==r->nombre;
+    size_t annexe=sizeof(stats)+stats.fixes*sizeof(struct nova_fixe)
+        +(natif ? l.pci*sizeof(struct nova_origine_pci) : 0);
     if (r->complet && annexe<=NOVA_BUDGET_REMIS && corps<=NOVA_BUDGET_REMIS-annexe) {
-        r->reserve=NOVA_FAITS_V1;
+        r->reserve=natif ? NOVA_FAITS_V2 : NOVA_FAITS_V1;
         r->octets=corps+annexe;
     } else if (r->complet) {
         // Aucun repli vers une ancienne remise qui perdrait les exclusions fixes.
@@ -270,8 +273,22 @@ fin:;
     }
     if (pont) memcpy((uint8_t *)final+corps-sizeof(l.pont_efi),&l.pont_efi,sizeof(l.pont_efi));
     if (longueur) memcpy((uint8_t *)final+entete,l.sortie,longueur);
-    if (r->reserve==NOVA_FAITS_V1) {
+    if (r->reserve==NOVA_FAITS_V1 || r->reserve==NOVA_FAITS_V2) {
         uint8_t *p=(uint8_t *)final+corps;
+        if (natif) {
+            // Même ordre que les exclusions CPU, SPI en tête.
+            size_t k=0;
+            for (unsigned passe=0;passe<2;passe++) for (size_t i=0;i<l.nombre;i++) {
+                const struct nova_entree *e=&l.entrees[i];
+                if (e->r.espace || (e->r.source==NOVA_SPI_FIXE)!=(passe==0)) continue;
+                struct nova_origine_pci t={e->r.hote,e->r.pci,e->r.longueur,
+                    e->titulaire.segment,e->titulaire.bus,e->titulaire.devfn,
+                    e->r.source,e->r.role,e->registre,0};
+                if (k++>=l.pci) break;
+                memcpy(p,&t,sizeof t); p+=sizeof t;
+            }
+            if (k!=l.pci) final->complet=0;
+        }
         for (size_t i=0;i<l.nombre;i++) {
             const struct nova_entree *e=&l.entrees[i];
             if (e->r.source!=NOVA_SPI_FIXE) continue;

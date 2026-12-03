@@ -135,7 +135,7 @@ static EFI_STATUS EFIAPI config_spi(EFI_PCI_IO_PROTOCOL *p, EFI_PCI_IO_PROTOCOL_
     uint32_t valeur=0;
     switch (off) {
         case 0: valeur=0xa0a48086; break;
-        case 4: valeur=mode_spi==1 ? 0 : 2; break;
+        case 4: valeur=mode_spi==1 ? 0 : mode_spi==6 ? 0x402 : 2; break;
         case 8: valeur=0x0c800020; break;
         case 16: valeur=0xfe010000;
             if (mode_spi==2 && tours_spi>=2) valeur^=4096;
@@ -202,6 +202,24 @@ static void spi_exclu(void) {
             const unsigned causes[]={0,0,10,12,8,15};
             assert(l.pci==1 && r.etape==16 && r.detail==0x10 && l.cause==causes[mode_spi]);
         }
+        free(l.entrees); free(l.sortie);
+    }
+    // Photo TECRA : première fenêtre mesurée, deux autres synthétiques.
+    struct nova_a8_pci fs[]={{.ident=0x9a148086,.classe=0x06000001},f};
+    fs[1].classe=0x0c800020;
+    for (unsigned traduction=0;traduction<2;traduction++) {
+        struct nova_liste l={.limite=100,.titulaire={.racine=&io},.fonctions=fs,.n_fonctions=2};
+        for (unsigned i=0;i<3;i++) {
+            uint64_t b=i ? 0x10000000ull*i : 0x6a000000;
+            uint64_t delta=i==2 ? traduction*4096 : 0;
+            assert(nova_inscrire(&l,(struct nova_ressource){.source=NOVA_CONFIGURATION,
+                .role=NOVA_PRODUITE,.pci=b+delta,.hote=b,.translation=delta,
+                .longueur=i ? 4096 : 0x1a420000}));
+        }
+        l.racines_fin=l.nombre; l.titulaire.devfn=0xfd;
+        assert(nova_barres(&r,&io,0,&l)==!traduction);
+        if (!traduction) assert(l.nombre==4 && l.derniere.role==NOVA_INDETERMINEE &&
+            l.entrees[3].commande==0x402 && l.entrees[3].registre==16 && (l.constats&16));
         free(l.entrees); free(l.sortie);
     }
 }
@@ -291,6 +309,18 @@ static void table_dxe_msi(void) {
     assert(nova_ressources_pi(&m,&l,&r)==NOVA_PI_INVALIDE);
     assert(r.detail==3 && !r.statut && !r.pi && l.cause==23 && l.erreur.a==0x9123 &&
            l.erreur.c==EFI_MEMORY_XP && l.table_dxe==(uintptr_t)table && l.motif_local==17);
+    assert(!l.deux_codes_donnees);
+    // MSI : aucun saut dans les pages de données, même pour le service local.
+    table->avant[4]=(void *)(uintptr_t)0x9234;
+    table->hdr.CRC32=0; crc=UINT32_MAX;
+    for (size_t i=0;i<sizeof(*table);i++) {
+        crc^=((const uint8_t *)table)[i];
+        for (unsigned j=0;j<8;j++) crc=(crc&1 ? 0xedb88320u : 0)^(crc>>1);
+    }
+    table->hdr.CRC32=~crc;
+    desc[1].Type=EfiBootServicesData; desc[1].Attribute=15;
+    assert(nova_ressources_pi(&m,&l,&r)==NOVA_PI_INVALIDE && l.deux_codes_donnees &&
+        l.cause==21 && (l.motif_local&255)==21 && !r.pi);
     gST=NULL; free(page);
 }
 // La base testée est synthétique. Un handle concordant conserve lui aussi

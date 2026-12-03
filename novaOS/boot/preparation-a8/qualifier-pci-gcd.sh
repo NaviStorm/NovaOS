@@ -32,7 +32,7 @@ for arch in arm64 x86_64; do
         -I"$q/hotes" -I"$q/limine/picoefi/inc" "$a/test_ressources_efi.c" -o "$q/hotes/efi-$arch"
     "$q/hotes/efi-$arch"
     echo "EFI $arch OK" >"$q/hotes/efi-$arch.log"
-    for suite in remise photo mmio registres; do
+    for suite in remise photo mmio registres parcours_natif; do
         rustup run stable rustc --edition 2024 --target "$target" --test "$a/${suite}_tests.rs" \
             -o "$q/hotes/$suite-$arch" 2>"$q/hotes/$suite-$arch-build.log"
         "$q/hotes/$suite-$arch" >"$q/hotes/$suite-$arch.log"

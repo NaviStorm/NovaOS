@@ -11,6 +11,25 @@ mod registres;
 use apertures::*;
 const PAGE: u64 = 0x218000;
 
+#[test]
+fn reserve_chipset_necessite_un_titre_et_une_fenetre_hors_dram() {
+    let mut d=[0u8;40];
+    d[8..16].copy_from_slice(&PAGE.to_le_bytes());
+    d[24]=2;
+    assert!(registres::description_chipset(&d,40,PAGE).is_ok());
+    assert!(registres::description_efi(&d,40,PAGE).is_err());
+    for attribut in [2u64,4,8,16,0x2000,1<<63] {
+        d[32..40].copy_from_slice(&attribut.to_le_bytes());
+        assert!(registres::description_chipset(&d,40,PAGE).is_err());
+    }
+    for (t,b,n,ok) in [(0x80000001,0x80000000,4096,true),
+        (0x80000000,0xfffff000,4096,true),(0x80000000,0xfffff000,4097,false),
+        (0x80000000,0x7ffff000,4096,false),(0,0x80000000,4096,false),
+        (0x80000002,0x80000000,4096,false),(0x80000000,u64::MAX,1,false)] {
+        assert_eq!(decodeurs::hors_dram_basse(t,b,n).is_ok(),ok);
+    }
+}
+
 fn annexe(pci: &[(u64, u64)], pi: &[(u64, u64)], exclus: &[(u64, u64)]) -> Vec<u8> {
     let mut v = vec![0; 16];
     v[..8].copy_from_slice(b"NVMMIO01");

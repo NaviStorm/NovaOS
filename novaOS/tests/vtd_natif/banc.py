@@ -26,7 +26,8 @@ from candidat import notices
 
 
 class Pair:
-    def __init__(self, lien, repondre=True, tours=1, icmp=False, udp=False):
+    def __init__(self, lien, repondre=True, tours=1, icmp=False, udp=False, suite=False):
+        self.suite=suite
         self.icmp = icmp
         self.udp = udp
         self.tours = tours
@@ -49,7 +50,11 @@ class Pair:
                 return
             data = bytes(self.tampon[4:4+n])
             del self.tampon[:4+n]
-            if self.icmp or self.udp:
+            if self.suite:
+                from suite_ip import ETAPES, repondre
+                require(len(self.echanges)<2*len(ETAPES),"Trame supplémentaire")
+                retour=repondre(data,[bytes.fromhex(x) for x in self.echanges[::2]])
+            elif self.icmp or self.udp:
                 if data[:14] != bytes.fromhex("024e560000015254001234560800"):
                     continue
                 if self.udp:
@@ -61,14 +66,14 @@ class Pair:
                 if data[:18] != bytes.fromhex("024e5600000152540012345688b5") + b"NVT1":
                     continue
                 retour=data[6:12]+data[:6]+data[12:14]+b"NVR1"+data[18:]
-            require(len(data)==60 and len(self.echanges) < 2*self.tours, "Trame inattendue du pilote")
+            require(self.suite or (len(data)==60 and len(self.echanges) < 2*self.tours), "Trame inattendue du pilote")
             self.echanges.append(data.hex())
             if self.repondre:
                 self.lien.sendall(struct.pack(">I",len(retour))+retour)
                 self.echanges.append(retour.hex())
 
 
-PROFILS=("icmp","udp4","msi","msix","x2msi","x2msix","sata","xhci","nvme","sans-unite","piloteperdu","delai","irqinattendue","initpartielle","dmafaute")
+PROFILS=("icmp","udp4","suite","msi","msix","x2msi","x2msix","sata","xhci","nvme","sans-unite","piloteperdu","delai","irqinattendue","initpartielle","dmafaute")
 
 MULTI=("multi-icmp","multi-contention","multi-faute","multi-piloteperdu","multi-msi","multi-msix","x2multi-msi","x2multi-msix")
 
@@ -171,7 +176,7 @@ def executer(root, run, mode, topo="1", *, terminal=False):
                         args+=["-device","usb-storage,bus=protege.0,drive=interne"]
                     for evenement in ("vtd_ir_remap_msi","vtd_dmar_fault","e1000e_irq_msi_notify","e1000e_irq_msix_notify_vec"):
                         args+=["-trace","enable="+evenement]
-                    if mode in ("icmp","udp4"):
+                    if mode in ("icmp","udp4","suite"):
                         args += ["-trace", "enable=e1000e_tx_descr", "-trace", "enable=e1000e_rx_descr"]
                     if terminal:
                         require(mode == "icmp" and root == NOVA.parent.parent/"OS-build/vtd-mmio-physique", "Profil console")
@@ -182,7 +187,7 @@ def executer(root, run, mode, topo="1", *, terminal=False):
                                           pass_fds=(lecture.fileno(),fd.fileno(),nic.fileno()),bufsize=0,cwd=run) as vm:
                         try:
                             q=regression.live.Qmp(vm)
-                            temoin=Pair(pair,mode!="delai",2 if multi else 1,icmp=mode in ("icmp","multi-icmp"),udp=mode=="udp4")
+                            temoin=Pair(pair,mode!="delai",2 if multi else 1,icmp=mode in ("icmp","multi-icmp"),udp=mode=="udp4",suite=mode=="suite")
                             if multi:
                                 from multidomaines import suivre as observer
                             else:

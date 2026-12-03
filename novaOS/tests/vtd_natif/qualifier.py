@@ -8,7 +8,7 @@ import struct
 
 
 NOMINAUX_HISTORIQUES = ("msi", "msix", "x2msi", "x2msix")
-NOMINAUX = (*NOMINAUX_HISTORIQUES, "icmp", "udp4")
+NOMINAUX = (*NOMINAUX_HISTORIQUES, "icmp", "udp4","suite")
 REFUS = {
     "sata": ("AHCI herite actif",),
     "xhci": ("propriete xHCI non remise",),
@@ -35,7 +35,7 @@ def trames(brut):
     while off < len(brut):
         _, _, lus, total = struct.unpack_from("<IIII", brut, off)
         off += 16
-        exiger(lus == total == 60 and off + lus <= len(brut), "Longueur de capture")
+        exiger(lus == total and 60 <= lus <= 1514 and off + lus <= len(brut), "Longueur de capture")
         resultat.append(brut[off:off+lus])
         off += lus
     return resultat
@@ -57,9 +57,12 @@ def verifier(dossier):
                    for k,v in o[instant]["exceptions"].items()), "Variable de confiance")
     exiger(o["compteurs_entree"] == o["compteurs_fin"], "Accès au disque protégé")
     capture = trames((dossier / "ethernet.pcap").read_bytes())
+    exiger(mode=="suite" or all(len(f)==60 for f in capture), "Taille du profil historique")
     exiger([p.hex() for p in capture] == o["pair"], "Désaccord pair/PCAP")
-    if mode in ("icmp","udp4"):
-        if mode=="udp4":
+    if mode in ("icmp","udp4","suite"):
+        if mode=="suite":
+            from suite_ip import verifier_echange
+        elif mode=="udp4":
             from udp4 import verifier_echange
         else:
             from icmp import verifier_echange
@@ -117,7 +120,7 @@ def verifier(dossier):
                    "Ordre des invalidations avant exposition")
     if mode in NOMINAUX:
         avant = o["tables_avant"]
-        exiger(dernier == "VTDM terminal Ok(())" and len(capture) == 2, "Aller-retour nominal")
+        exiger(dernier == "VTDM terminal Ok(())" and (mode=="suite" or len(capture)==2), "Aller-retour nominal")
         exiger("op=2 resultat=Err(Denied)" in serie and "retrait=true cadres=5" in serie
                and "sortie=0" in serie and o["reemploi_cpu"] == 8, "Admis, retrait et réemploi")
         exiger(avant["feuilles"] == [3,3,1,2] and avant["racine"] == apres["racine"] and
@@ -130,7 +133,18 @@ def verifier(dossier):
                and len(set(cadres)) == 8 and avant["racine"] not in cadres
                and all(0 < pa < 384 << 20 and pa % 4096 == 0 for pa in cadres),
                "Cadres du domaine non distincts ou hors RAM")
-        irq = re.search(r"DD TX/RX=1/1 octets=60/60 IRQ=(\d+)", serie)
+        irq = re.search(r"DD TX/RX=1/1 octets=\d+/\d+ IRQ=(\d+)", serie)
+        if mode=="suite":
+            dd=re.findall(r"DD TX/RX=1/1 octets=(\d+)/(\d+) IRQ=(\d+) ICR=\w+ index=(\d+)",serie)
+            exiger(len(dd)*2==len(capture) and all(int(a)==len(capture[2*i]) and
+                int(b)==len(capture[2*i+1]) and int(n)>0 and int(k)==i%8
+                for i,(a,b,n,k) in enumerate(dd)), "Retour des descripteurs par échange")
+            app=re.search(r"application SDK UDP pid=(\d+)",serie)
+            exiger(app and app[1] not in e.groups() and "VTDM application SDK UDP Exit(0)" in serie,
+                   "Processus applicatif indépendant")
+            exiger(sum(int(t[2]) for t in dd)<=routes and
+                   serie.count(f"port pid={e[1]} op=4 resultat=Ok(())")==1,
+                   "IRQ ou clôture de l'incarnation")
         evenement = "e1000e_irq_msix_notify_vec" if mode.endswith("msix") else "e1000e_irq_msi_notify"
         exiger(irq and 0 < int(irq[1]) <= routes and any(s.startswith(evenement+" ") for s in trace),
                "Interruption Ethernet non remappée")

@@ -97,13 +97,31 @@ pub fn voisin(reg: u64) -> Result<Option<u64>, &'static str> {
     vtd_decode(reg).map(Some).ok_or("geometrie EPBAR/DMIBAR")
 }
 
+/// Sur les deux System Agents documentés, TOLUD[31:20] sépare
+/// la DRAM basse de la fenêtre système. Cette borne ne donne aucun titre.
+pub fn hors_dram_basse(tolud:u32,b:u64,n:u64)->Result<(),&'static str> {
+    let plancher=u64::from(tolud&0xfff00000);
+    if plancher==0 || tolud&0xffffe!=0 || b<plancher || n==0 ||
+        !b.checked_add(n).is_some_and(|fin|fin<=1u64<<32) {
+        return Err("hors fenetre systeme TOLUD..4G");
+    }
+    Ok(())
+}
+
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
 pub struct Decodeurs {
     pages: [Option<u64>; 7],
+    conflits: [bool; 7],
 }
 
 impl Decodeurs {
     pub fn lire(famille: Famille, a: &[u64], b: &[u64]) -> Result<Self, &'static str> {
+        let d=Self::par_unite(famille,a,b)?;
+        if d.conflits.contains(&true) {return Err("alias de deux decodeurs VT-d")}
+        Ok(d)
+    }
+
+    pub fn par_unite(famille: Famille, a: &[u64], b: &[u64]) -> Result<Self, &'static str> {
         if a.len() != famille.offsets().len() || a != b {
             return Err("decodeurs VT-d incomplets ou instables");
         }
@@ -113,8 +131,11 @@ impl Decodeurs {
                 continue;
             }
             let p = vtd_decode(reg).ok_or("geometrie VT BAR active invalide")?;
-            if d.pages[..i].contains(&Some(p)) {
-                return Err("alias de deux decodeurs VT-d");
+            for j in 0..i {
+                if d.pages[j]==Some(p) {
+                    d.conflits[i]=true;
+                    d.conflits[j]=true;
+                }
             }
             d.pages[i] = Some(p);
         }
@@ -129,6 +150,13 @@ impl Decodeurs {
         taille: u64,
         mch: (u64, u64),
     ) -> Result<(), &'static str> {
+        let mut d=*self;
+        d.borner_voisin(reg,taille,mch)?;
+        if d.conflits.contains(&true) {return Err("alias du decodeur voisin")}
+        Ok(())
+    }
+
+    pub fn borner_voisin(&mut self,reg:u64,taille:u64,mch:(u64,u64))->Result<(),&'static str> {
         if reg == 0 {
             return Ok(());
         }
@@ -138,10 +166,11 @@ impl Decodeurs {
             return Err("geometrie du decodeur voisin inconnue");
         }
         let fin_mch = mch.0.checked_add(mch.1).ok_or("fin du MCHBAR")?;
-        if base < fin_mch && mch.0 < fin
-            || self.pages.iter().flatten().any(|p| (base..fin).contains(p))
-        {
+        if base < fin_mch && mch.0 < fin {
             return Err("alias du decodeur voisin");
+        }
+        for (i,p) in self.pages.iter().enumerate() {
+            self.conflits[i]|=p.is_some_and(|p|(base..fin).contains(&p));
         }
         Ok(())
     }
@@ -160,6 +189,7 @@ impl Decodeurs {
             .iter()
             .position(|p| *p == Some(page))
             .ok_or("decodeur VT-d independant absent")?;
+        if self.conflits[i] {return Err("alias de decodeurs sur cette DRHD")}
         match (i, portee) {
             (0, Portee::Graphique) => Ok("GFXVTBAR Intel"),
             (1, Portee::Defaut) => Ok("VTVC0BAR Intel"),

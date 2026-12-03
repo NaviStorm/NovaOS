@@ -14,7 +14,7 @@ def qualifier(root):
     require(root==NOVA.parent.parent/"OS-build/vtd-remise-materielle" and
             not root.stat().st_mode & 0o077 and shutil.disk_usage(root).free>32<<30,
             "Répertoire du banc ou réserve disque")
-    profils=("icmp","udp4","msix","multi-icmp","multi-faute","dmafaute","irqinattendue",
+    profils=("suite","icmp","udp4","msix","multi-icmp","multi-faute","dmafaute","irqinattendue",
              "piloteperdu","sata","nvme","xhci")
     images={}
     commande=[sys.executable,"-B",Path(__file__).with_name("banc.py"),root]

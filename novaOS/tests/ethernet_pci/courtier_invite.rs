@@ -163,6 +163,40 @@ impl Modele {
                     )?;
                     self.base += 1;
                 }
+                [18, 1, retrait, tour] if self.id != 0x10d38086 && *tour < 2 => {
+                    // Modèle de canal sans périphérique. Les RX toujours prêtés
+                    // imposent la quarantaine même avec ces observations favorables.
+                    require(
+                        (*retrait == 0 && !self.actif && self.base == 0)
+                            || (*retrait == 1
+                                && self.actif
+                                && self.arret == if self.intel { 3 } else { 4 }
+                                && self.tx == self.termine
+                                && self.tx == self.rx),
+                    )?;
+                    let mut r = [0u8; 100];
+                    r[..4].copy_from_slice(&[1, *retrait, *tour, if self.intel { 2 } else { 1 }]);
+                    for (dst, id) in r[4..60].chunks_exact_mut(8).zip([
+                        config(7),
+                        config(8),
+                        1,
+                        config(5),
+                        config(9),
+                        config(18),
+                        config(6),
+                    ]) {
+                        dst.copy_from_slice(&id.to_le_bytes());
+                    }
+                    r[60] = 2;
+                    r[62] = if *retrait == 1 { 127 } else { 191 };
+                    r[64..68].copy_from_slice(&0x12345001u32.to_le_bytes());
+                    if self.intel {
+                        r[92] = 32;
+                        r[97] = 16;
+                    }
+                    c.envoyer(NIC, &r)?;
+                    continue;
+                }
                 [14] if !self.actif && self.base == 0 => {
                     let mut r = [0; 37];
                     r[0] = 1;

@@ -128,6 +128,11 @@ pub(crate) fn run_example() {
                     ],
                 );
                 set(h.0, &[(0, profil), (1, hw[0]), (2, hw[1]), (3, faute)]);
+                // Identité de comparaison dans le modèle CPU. Aucune nouvelle racine IPC.
+                if !emulation && matches!(profil,1|2) {
+                    set(h.0,&ident);
+                    set(h.0,&[(6,epoch)]);
+                }
                 if emulation {
                     let page = heap::with_pages(|m| {
                         Ok(k.processes

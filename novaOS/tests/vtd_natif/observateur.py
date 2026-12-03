@@ -163,7 +163,7 @@ def pci_ethernet(q):
 def suivre(q,debug,elf,run,pair,journal,mode):
     nm=subprocess.check_output(["/opt/homebrew/opt/llvm/bin/llvm-nm","--defined-only",elf],text=True)
     noms=["nova_start","nova_vtd_racine_observable","nova_vtd_reemploi_observable","nova_vtd_arret_observable"]
-    if mode in ("icmp","udp4"):
+    if mode in ("icmp","udp4","suite"):
         noms.append("nova_vtd_bme_ferme_observable")
     def symbole(nom):
         ligne,=[l for l in nm.splitlines() if l.endswith(" "+nom)]
@@ -192,7 +192,7 @@ def suivre(q,debug,elf,run,pair,journal,mode):
                 if nom=="nova_start":
                     journal["compteurs_entree"]=stats(q)
                     journal["bars"]=pci_ethernet(q)
-                    if mode in ("icmp","udp4"):
+                    if mode in ("icmp","udp4","suite"):
                         journal["avant_fermeture"] = remise_nic(q, run)
                     if mode in ("xhci","nvme","sata"):
                         journal["controleur_entree"]=controleur_protege(q,mode,journal["bars"])
@@ -202,7 +202,7 @@ def suivre(q,debug,elf,run,pair,journal,mode):
                     journal["froids"] = etat_drhd(q)
                 elif nom=="nova_vtd_racine_observable":
                     journal["tables_avant"]=niv(q,run)
-                    if mode in ("icmp","udp4"):
+                    if mode in ("icmp","udp4","suite"):
                         journal["propres"] = etat_drhd(q)
                         journal["mac_status_qmp"]=lecture(q,journal["bars"]["38/0"][1]+8,4)
                 elif nom=="nova_vtd_reemploi_observable":

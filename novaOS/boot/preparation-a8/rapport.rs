@@ -36,6 +36,8 @@ impl Fonction {
 pub mod apertures;
 #[path = "decodeurs.rs"]
 pub mod decodeurs;
+#[path = "ressources_natives.rs"]
+pub mod natives;
 #[derive(Clone, Copy, Debug)]
 pub struct Diagnostic {
     pub statistiques: Option<[u32;4]>,
@@ -76,6 +78,7 @@ fn large(p: &[u8], i: usize) -> u64 {
     u64::from_le_bytes(p[i..i+8].try_into().unwrap())
 }
 pub struct Rapport<'a> {
+    pub origines: Option<natives::Registre<'a>>,
     pub diagnostic: Option<Diagnostic>,
     pub ressources: Option<apertures::Ressources<'a>>,
     pub fixes_observees: &'a [u8],
@@ -150,6 +153,7 @@ pub fn lire(page: &[u8]) -> Result<Rapport<'_>, &'static str> {
     }
     let version = u32::from_le_bytes(page[76..80].try_into().unwrap());
     let mut ressources = None;
+    let mut origines = None;
     let mut diagnostic=None;
     let mut fixes_observees: &[u8]=&[];
     if v2 || version != 0 {
@@ -174,7 +178,7 @@ pub fn lire(page: &[u8]) -> Result<Rapport<'_>, &'static str> {
             };
             let mut rest=&page[start+annexe.len()..];
             let mut fixes=0;
-            if version==0x46590001 {
+            if matches!(version,0x46590001|0x46590002) {
                 let fin=rest.len().checked_sub(32).ok_or("statistiques PCI absentes")?;
                 let stats=&rest[fin..];
                 if &stats[..8]!=b"NVSTAT01" || mot(stats,28)!=0 {return Err("statistiques PCI inconnues");}
@@ -183,9 +187,19 @@ pub fn lire(page: &[u8]) -> Result<Rapport<'_>, &'static str> {
                 let debut=fin.checked_sub(taille).ok_or("faits PCI tronques")?;
                 fixes_observees=&rest[debut..fin];
                 rest=&rest[..debut];
+                if version==0x46590002 {
+                    if d.etape!=0 || d.detail & !63!=0 || (d.detail&32!=0 && page[121]!=0) {
+                        return Err("provenance native partielle");
+                    }
+                    let taille=(mot(page,124) as usize).checked_mul(32).ok_or("taille origines")?;
+                    let borne=rest.len().checked_sub(taille).ok_or("origines tronquees")?;
+                    let (plages,annexe)=rest.split_at(borne);
+                    origines=Some(natives::Registre::lire(annexe,plages,fixes_observees,&fonctions)?);
+                    rest=plages;
+                }
                 let comptes=[mot(stats,12),mot(stats,16),mot(stats,20),mot(stats,24)];
                 if comptes[0] as usize>n || comptes[2] as u64+comptes[3] as u64>u64::from(comptes[1]) ||
-                    fixes>comptes[2] as usize || (d.etape==0 && (comptes[0] as usize!=n ||
+                    fixes>comptes[2] as usize+comptes[3] as usize || (d.etape==0 && (comptes[0] as usize!=n ||
                     comptes[1]!=mot(page,124))) {return Err("comptage PCI contradictoire");}
                 d.statistiques=Some(comptes);
                 for e in fixes_observees.chunks_exact(24) {
@@ -200,7 +214,7 @@ pub fn lire(page: &[u8]) -> Result<Rapport<'_>, &'static str> {
                     }
                 }
             }
-            if !matches!(version,0|0x46590001) || d.hote>5 || page[121]>1 || page[122]>1 || (d.etape==0 && page[123]!=0) ||
+            if !matches!(version,0|0x46590001|0x46590002) || d.hote>5 || page[121]>1 || page[122]>1 || (d.etape==0 && page[123]!=0) ||
                 (d.hote<4 && d.pcie!=0) || (d.hote!=4 && d.mch!=0) {
                 return Err("entete ressources incoherente");
             }
@@ -295,6 +309,7 @@ pub fn lire(page: &[u8]) -> Result<Rapport<'_>, &'static str> {
         }
     }
     Ok(Rapport {
+        origines,
         fixes_observees, diagnostic,
         ressources,
         secure: page[8] == 1,
