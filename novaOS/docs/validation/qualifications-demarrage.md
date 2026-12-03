@@ -110,3 +110,10 @@ Le MSI a refusé la carte GCD au contrôle 3 avec 33 descripteurs EFI et deux DR
 ### MSI et Dynabook · image passive 7f6044f8
 
 La MOA confirme quatre photographies, STANDARD et QR sur chaque PC, avec verdict PASSIF OK et zéro pilote actif. Sur le MSI, inventaire 16/16, 23 exclusions bornées, 17 ressources attribuées, table DXE `75563cb0`, entrées `75567858` et `75567764`, type 04, attributs F, refus local 21. Sur le Dynabook, inventaire 19/21, 26 exclusions bornées, 17 ressources attribuées, SPI BAR0 `fe010000`, commande `0402`, MSE 1, descripteur `79 00`, route CPU non prouvée. Les séquences QR intégrales et les fenêtres détaillées de traduction restent indisponibles. Les mesures DMA, IRQ, E/S et trames de laboratoire ont une portée distincte. [Candidat suivant et preuves](v025-ethernet-physique-integre/README.md)
+
+
+### Retour MOA sur l’image 20a5d513 et candidature suivante
+
+Sur les quatre écrans finaux signalés par la MOA, le MSI GE62 6QC atteint une fois PASSIF OK et une fois R02, étape Topologie Limine, `HHDM herite / Missing ffff800100000000`, APIC 0, 2, 4, 6. L’entrée du menu en échec demeure inconnue. Le succès MSI donne PCI 16/16, 23 exclusions, 17 ressources, PI incomplet, DXE non appelé, veto EFI Runtime, 0/2 DRHD, zéro pilote. Les deux essais Dynabook TECRA A50-J aboutissent à PASSIF OK, PCI 21/21, 28 exclusions, 18 ressources, une enveloppe indéterminée, PI complet, 42 exclusions PI, trois ressources plateforme, veto PI, 0/4 DRHD et zéro pilote. La page SPI reste exclue.
+
+La MOA a communiqué cette transcription. La vérification de l’empreinte source, la relecture du support, les détails de l’arrêt et le retour Windows pour ces essais restent non communiqués. Les préfixes PCI plus anciens sont partiels. Le [nouveau candidat](v025-r02-mmio/README.md) attend quatre résultats distincts, avec identification de chaque entrée. Intégration bloquée et A8 réseau physique fermé.
