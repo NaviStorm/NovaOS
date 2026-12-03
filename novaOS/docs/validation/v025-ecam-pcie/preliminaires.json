@@ -1,0 +1,97 @@
+[
+  {
+    "sha256": {
+      "suite/serie.log": "1692dd14045e81db129601dfbe4a01c835de1d967368572fb36194976b0e9521",
+      "suite/ethernet.pcap": "99c8d0352bbccab04184c769cd6928c1471c9d9480a6d4722d19a070e6d2da62",
+      "retrait.json": "8e562858ee37894979b6d40f3f56569c24c44f191653efa6e4bd3399aac31798"
+    },
+    "descripteurs_tx_rx": 25,
+    "sorties": [
+      [
+        "4",
+        "8"
+      ],
+      [
+        "5",
+        "8"
+      ],
+      [
+        "3",
+        "5"
+      ],
+      [
+        "1",
+        "8"
+      ]
+    ],
+    "terminal_ok": false,
+    "copie_supprimee": true,
+    "verrou_libere": true
+  },
+  {
+    "sha256": {
+      "suite/serie.log": "28911136c154f0baa762169057498b41675c74ac130a9aeceb3dadbb1628a75d",
+      "suite/ethernet.pcap": "3323a23904ee18f4b6050b5bde99439ec9bbc88f8558f2d201895fb05a12f9e5",
+      "retrait.json": "8e562858ee37894979b6d40f3f56569c24c44f191653efa6e4bd3399aac31798"
+    },
+    "descripteurs_tx_rx": 89,
+    "sorties": [
+      [
+        "4",
+        "0"
+      ],
+      [
+        "5",
+        "0"
+      ],
+      [
+        "1",
+        "0"
+      ],
+      [
+        "2",
+        "0"
+      ],
+      [
+        "3",
+        "0"
+      ]
+    ],
+    "terminal_ok": true,
+    "copie_supprimee": true,
+    "verrou_libere": true
+  },
+  {
+    "sha256": {
+      "suite/serie.log": "3470801407f774dd6495cd6861c9af8ef72c3262966d80a1e106a4ed4d49d2b3",
+      "suite/ethernet.pcap": "03736c95eb169a6aebfcfea009eb01d1b18545ebdedb86a50e13865788045dce",
+      "retrait.json": "8e562858ee37894979b6d40f3f56569c24c44f191653efa6e4bd3399aac31798"
+    },
+    "descripteurs_tx_rx": 89,
+    "sorties": [
+      [
+        "5",
+        "0"
+      ],
+      [
+        "4",
+        "0"
+      ],
+      [
+        "1",
+        "0"
+      ],
+      [
+        "2",
+        "0"
+      ],
+      [
+        "3",
+        "0"
+      ]
+    ],
+    "terminal_ok": true,
+    "copie_supprimee": true,
+    "verrou_libere": true
+  }
+]
