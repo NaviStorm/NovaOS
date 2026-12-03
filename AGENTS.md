@@ -22,6 +22,14 @@ Lorsque ces contrôles sont satisfaits, supprimer la branche devenue inutile loc
 
 Dans chaque rapport de clôture, indiquer le nombre de branches locales et GitHub, le nombre de chantiers actifs et les motifs de tout dépassement de l’objectif. La conservation de l’historique, des travaux et des preuves prime sur la cible numérique.
 
+### Cycle de vie des worktrees et des compilations
+
+Avant de créer un worktree, chercher à réutiliser le dépôt principal ou un worktree existant. Consigner le besoin de parallélisme ou de suspension qui justifie toute création. Après validation, retirer les worktrees terminés par `git worktree remove`, après les contrôles de dépendances et de restauration décrits ci-dessous.
+
+Pour mettre un chantier suspendu en archive, restaurer sur un emplacement privé distinct le commit, l’index, les changements locaux, les fichiers hors Git indispensables et la configuration de reprise. Vérifier les SHA-256, les liens, les métadonnées nécessaires et les consommateurs des chemins avant tout retrait. Conserver en place le chantier si un contrôle échoue. La branche suspendue relève d’une décision de retrait distincte.
+
+Compiler exclusivement dans `OS-build/`, sauf exception documentée indiquant le banc, son besoin et la condition de retrait. Nettoyer les intermédiaires après chaque campagne. Mesurer l’occupation et l’espace disponible avant et après chaque mandat. Dans le bilan, inventorier les branches et les worktrees, distinguer les actifs, les suspendus et les archives, et justifier chaque dépassement des objectifs. Viser moins de 30 Gio de données de travail courantes, hors archives et chantiers suspendus justifiés.
+
 ### Ressources de développement
 
 Viser 1 à 3 branches de développement actives, 0 à 3 worktrees actifs et 20 Gio de compilations et caches courants. Le budget initial d’archivage externe est de 100 Gio. Ces objectifs de gestion admettent des dépassements justifiés. Consigner le motif, le volume et la prochaine revue. Maintenir au moins 30 Gio disponibles sur le disque interne.
