@@ -1,0 +1,138 @@
+branche_github	sha_avant_mandat	sha_apres_retraits	classement	décision	commits_hors_main_au_contrôle	référence_durable_du_retrait	motif
+codex/a8-developpement-physique	39f84c67b71ebf97aa6d1193f16c5a55e6a0716b	—	intégralement fusionnée	retirée	0	main	pointe et historique accessibles dans main
+codex/a8-diagnostic-final	26dce06898e697553daa74c69b79a9e0995ac92b	—	intégralement fusionnée	retirée	0	main	pointe et historique accessibles dans main
+codex/arc-027-arbitrages	89d5924f97b2dfc35806c697f439f6503c301118	89d5924f97b2dfc35806c697f439f6503c301118	suspendue	conservée	2	—	chantier suspendu ou branche de reprise de ses bancs · commits hors de main
+codex/arc-027-utilitaires	09643693e250795ef6b17238710a29c8ba297a34	09643693e250795ef6b17238710a29c8ba297a34	suspendue	conservée	1	—	chantier suspendu ou branche de reprise de ses bancs · commits hors de main
+codex/architecture-ethernet	908976948ba58fc85e7fe38bfc315f689ed1c44e	—	intégralement fusionnée	retirée	0	main	pointe et historique accessibles dans main
+codex/assainissement-git	—	commit portant ce registre	active	conservée	—	—	rapport documentaire soumis à validation MOE
+codex/audit-api-sdk-prestable	cc4f80099881c580d7c8d3632b55a0ee641fa7be	—	redondante	retirée	2	codex/catalogue-api-integral	historique intégré au catalogue intégral et à la publication Pages
+codex/audit-v0300	a602051c9f3f1119552dd51a6b58ffc64285c556	a602051c9f3f1119552dd51a6b58ffc64285c556	non intégrée	conservée	1	—	référence nommée dans un script, une configuration ou un lien · commits hors de main
+codex/awk-natif-0240	b151a390920d0d5979ce850ff32fd80ad4b18891	b151a390920d0d5979ce850ff32fd80ad4b18891	suspendue	conservée	3	—	worktree attaché avec changements locaux · pointes locale et distante différentes · chantier suspendu ou branche de reprise de ses bancs · commits hors de main
+codex/basename-natif-0240	84d848cac440dd3d350145d3df8e5f9f234e9c49	84d848cac440dd3d350145d3df8e5f9f234e9c49	suspendue	conservée	3	—	worktree attaché · référence nommée dans un script, une configuration ou un lien · chantier suspendu ou branche de reprise de ses bancs · commits hors de main
+codex/cache-0210-phase4	4a3d3079bad8a8ef074601df5afdf9c6d5faacfb	—	intégralement fusionnée	retirée	0	main	pointe et historique accessibles dans main
+codex/capacites-services-0220-phase3	dec941d25302ffcd4619aa563ecabb3894257e74	—	intégralement fusionnée	retirée	0	main	pointe et historique accessibles dans main
+codex/catalogue-api-externes	8692d831c578fd2678ff945166eecee065e5027a	—	redondante	retirée	13	codex/catalogue-api-integral	historique intégré au catalogue intégral et à la publication Pages
+codex/catalogue-api-integral	e64ab1282ad2d4ba2f9cc7bc56794dd290f93ae1	e64ab1282ad2d4ba2f9cc7bc56794dd290f93ae1	non intégrée	conservée	17	—	commits hors de main
+codex/cloture-0220	470f87ce383df8cdc470c59402ed3c31d5029f44	—	intégralement fusionnée	retirée	0	main	pointe et historique accessibles dans main
+codex/cmp-natif-0240	cf259fbd53cdc8f60ae96cdd1d9c255862c2aa81	cf259fbd53cdc8f60ae96cdd1d9c255862c2aa81	suspendue	conservée	5	—	worktree attaché avec changements locaux · chantier suspendu ou branche de reprise de ses bancs · commits hors de main
+codex/cmp-verification-seuil	328ac2aefc6051c94c76345299f1b6b652b8a5f9	328ac2aefc6051c94c76345299f1b6b652b8a5f9	suspendue	conservée	8	—	chantier suspendu ou branche de reprise de ses bancs · commits hors de main
+codex/conception-lancement-generique-utilitaires	87ad783a7014de42b654dfacb74c94d7c72b6c69	—	intégralement fusionnée	retirée	0	main	pointe et historique accessibles dans main
+codex/contrat-flux-023x	402d3e1c46d2d5e2770ea4dd23828778b38993b9	—	intégralement fusionnée	retirée	0	main	pointe et historique accessibles dans main
+codex/correction-r02-inventaire-pci	8d458527f49c3046f8933f15323eef894ac65daa	—	intégralement fusionnée	retirée	0	main	pointe et historique accessibles dans main
+codex/correction-regression-dynabook	75cc2affab051b9571fdf198ea7219a0fe4214c4	—	intégralement fusionnée	retirée	0	main	pointe et historique accessibles dans main
+codex/cut-bancs-v0300	472c2f2f5e48c27f4c503f9014bcefe7c11d7ca1	472c2f2f5e48c27f4c503f9014bcefe7c11d7ca1	suspendue	conservée	8	—	worktree attaché · chantier suspendu ou branche de reprise de ses bancs · commits hors de main
+codex/cut-natif-0240	008d62b82d5d7c7ffb601bb15a0bdee09af1b6c1	008d62b82d5d7c7ffb601bb15a0bdee09af1b6c1	suspendue	conservée	3	—	worktree attaché · chantier suspendu ou branche de reprise de ses bancs · commits hors de main
+codex/date-natif-0240	5674fd894e12e2e8392a4a9cb0a218841f9c18ea	5674fd894e12e2e8392a4a9cb0a218841f9c18ea	suspendue	conservée	9	—	worktree attaché · chantier suspendu ou branche de reprise de ses bancs · commits hors de main
+codex/dd-natif-0240	4afc0229f3eaeec8fac4a8bde44cc1f5972c2b5b	4afc0229f3eaeec8fac4a8bde44cc1f5972c2b5b	suspendue	conservée	12	—	worktree attaché avec changements locaux · chantier suspendu ou branche de reprise de ses bancs · commits hors de main
+codex/dhcp-dns	48f4367cefcf1d483a1f46a85c1c5d679702f85c	—	intégralement fusionnée	retirée	0	main	pointe et historique accessibles dans main
+codex/diagnostic-uefi-phase5e	c8a792f2d9e1cce2f315261fdda88778897f46b9	c8a792f2d9e1cce2f315261fdda88778897f46b9	intégralement fusionnée	conservée	0	—	worktree attaché
+codex/diagnostic-uefi-phase5f	022677d9865cfd8c384b880aeb9acdc4b7f37a9e	—	intégralement fusionnée	retirée	0	main	pointe et historique accessibles dans main
+codex/diagnostic-uefi-phase5g	c47a3d872f8d5fbea895b28feaf1ab031c76aee2	—	intégralement fusionnée	retirée	0	main	pointe et historique accessibles dans main
+codex/diagnostic-uefi-phase5h	4489fce73d8fe66b3406679dbb6d564d05a6c54d	—	intégralement fusionnée	retirée	0	main	pointe et historique accessibles dans main
+codex/diagnostic-uefi-phase5i	cf09152060cec1ff114915e287303a3955e06dc3	—	intégralement fusionnée	retirée	0	main	pointe et historique accessibles dans main
+codex/diagnostic-uefi-phase5j	5890a1194cb758ffbe345023af86a90b7db62c3f	5890a1194cb758ffbe345023af86a90b7db62c3f	intégralement fusionnée	conservée	0	—	worktree attaché
+codex/diagnostic-uefi-phase5k	405d83338ac510e385eb5573458a8192d1080db7	—	intégralement fusionnée	retirée	0	main	pointe et historique accessibles dans main
+codex/diagnostic-uefi-phase5l	c072eeda7e8ce750aecdebeb417c33137ef66771	—	intégralement fusionnée	retirée	0	main	pointe et historique accessibles dans main
+codex/diagnostic-uefi-phase5m	d3d5bd1066c72001c4d11f4c4721569b4c218232	d3d5bd1066c72001c4d11f4c4721569b4c218232	intégralement fusionnée	conservée	0	—	worktree attaché
+codex/diagnostic-uefi-phase5n	13496decdcd0461616e859b34b85f89eff964a69	13496decdcd0461616e859b34b85f89eff964a69	intégralement fusionnée	conservée	0	—	worktree attaché
+codex/diagnostic-uefi-phase5o	a69f2a781a411fe8309a62591bf3a249a3c20f06	a69f2a781a411fe8309a62591bf3a249a3c20f06	intégralement fusionnée	conservée	0	—	worktree attaché
+codex/diagnostic-uefi-phase5p	12411d98d8c309c2331d6df1301bbd10ccaead95	12411d98d8c309c2331d6df1301bbd10ccaead95	intégralement fusionnée	conservée	0	—	worktree attaché
+codex/diagnostic-uefi-phase5q	22ea086542421a24b78557270e985d33fa032b62	22ea086542421a24b78557270e985d33fa032b62	intégralement fusionnée	conservée	0	—	worktree attaché
+codex/diagnostic-uefi-phase5r	27e5a9fcf8ee6906e604d9314c562d4d7f053903	27e5a9fcf8ee6906e604d9314c562d4d7f053903	intégralement fusionnée	conservée	0	—	worktree attaché
+codex/diagnostic-uefi-phase5s	684b446a24d68448721122e22b090876208f15ea	—	intégralement fusionnée	retirée	0	main	pointe et historique accessibles dans main
+codex/diagnostic-uefi-phase5t	188535dcf92bac7eb4dfae01b6b2de1e43606ceb	—	intégralement fusionnée	retirée	0	main	pointe et historique accessibles dans main
+codex/diagnostic-uefi-phase5u	b081cfeebd27dd9aa6f015ab245b6725785e4e66	—	intégralement fusionnée	retirée	0	main	pointe et historique accessibles dans main
+codex/diagnostic-uefi-phase5v	ab23fed06d8f7fe6ae28d587755efff948f8161a	—	intégralement fusionnée	retirée	0	main	pointe et historique accessibles dans main
+codex/diagnostic-uefi-phase5w	c2270ee89ee3b36e25255aeaf456647fcf47cbe2	—	intégralement fusionnée	retirée	0	main	pointe et historique accessibles dans main
+codex/diagnostic-uefi-phase5x	c25b6db8b2cb40c93542319bbeee8b667e9304aa	—	intégralement fusionnée	retirée	0	main	pointe et historique accessibles dans main
+codex/diagnostic-uefi-phase5y	e522f6f3fcba8d502bae215045443c1db6c8d916	—	intégralement fusionnée	retirée	0	main	pointe et historique accessibles dans main
+codex/diagnostic-uefi-phase5z	76cc5888cfdaec2b33e950a6d4047610294f1ac5	—	intégralement fusionnée	retirée	0	main	pointe et historique accessibles dans main
+codex/diff-natif-0240	52097614320e34e633ab0e6b9c3d6c0e8ba12b5e	52097614320e34e633ab0e6b9c3d6c0e8ba12b5e	suspendue	conservée	11	—	chantier suspendu ou branche de reprise de ses bancs · commits hors de main
+codex/dirname-natif-0240	8b35a611377a8007f7414fd80199ff7895cac7d3	8b35a611377a8007f7414fd80199ff7895cac7d3	suspendue	conservée	3	—	chantier suspendu ou branche de reprise de ses bancs · commits hors de main
+codex/documentation-0230-phase1	c748b436659366e7c18bda0d44c17f3a320e8dc5	—	intégralement fusionnée	retirée	0	main	pointe et historique accessibles dans main
+codex/documentation-0230-phase2	09b2d96faeb4eb3c98881be99c245975c358abb6	—	intégralement fusionnée	retirée	0	main	pointe et historique accessibles dans main
+codex/env-natif-0240	376a550fb9d39499fa8c8f4485c0ffe7292933dd	376a550fb9d39499fa8c8f4485c0ffe7292933dd	suspendue	conservée	7	—	worktree attaché · chantier suspendu ou branche de reprise de ses bancs · commits hors de main
+codex/ethernet-confinement-natif	8c4cb62d4e597729f15fef285959936bd48ca76a	—	intégralement fusionnée	retirée	0	main	pointe et historique accessibles dans main
+codex/ethernet-physique	709f7d4296121ccd8becf2e845f4d9012ea7d7a9	—	intégralement fusionnée	retirée	0	main	pointe et historique accessibles dans main
+codex/ethernet-vtd-physique	6b9137432d2ba43148b45e1258833d9cb6aaba37	—	intégralement fusionnée	retirée	0	main	pointe et historique accessibles dans main
+codex/grep-natif-0240	5856c0cb515cacb4604fa89175b999d520a60dbd	5856c0cb515cacb4604fa89175b999d520a60dbd	suspendue	conservée	17	—	worktree attaché avec changements locaux · chantier suspendu ou branche de reprise de ses bancs · commits hors de main
+codex/instances-0210	6b75a2bd0a449d2cb3e36c1db9b50292b811280e	—	intégralement fusionnée	retirée	0	main	pointe et historique accessibles dans main
+codex/integration-abi-tmp-0210	3839f1a2525e7ad977b16b4a6b4aeacf4880bc63	—	intégralement fusionnée	retirée	0	main	pointe et historique accessibles dans main
+codex/integration-t6	b9ed8b2a646170c4ba0fe87ce963ebf12e2d37b4	—	intégralement fusionnée	retirée	0	main	pointe et historique accessibles dans main
+codex/inventaire-materiel-windows	9cb727e8446fa74363c8f0e2fcda9a70604378fa	—	intégralement fusionnée	retirée	0	main	pointe et historique accessibles dans main
+codex/ipv4-icmp	d50d39a1b998e41a5b8ee3397b9aee6e68d446e9	—	intégralement fusionnée	retirée	0	main	pointe et historique accessibles dans main
+codex/journalisation-0220-phase2	8b0131918c28bfdac536489b03c4dfab9c667a0f	—	intégralement fusionnée	retirée	0	main	pointe et historique accessibles dans main
+codex/killer-e2400-phase5a	7c3bb99a2f63326818024ac8e498ec329c6ad345	—	intégralement fusionnée	retirée	0	main	pointe et historique accessibles dans main
+codex/killer-e2400-phase5b	43bf652cd46a16f3b79505fc752286fbdd0f658e	—	intégralement fusionnée	retirée	0	main	pointe et historique accessibles dans main
+codex/lancement-generique-elf	f96d1c2985f214b89740841e9fa27ed54abbdd1c	—	intégralement fusionnée	retirée	0	main	pointe et historique accessibles dans main
+codex/live-noyau-phase6a	9445077fe45a4f7534eec34f72352740e8ae0aed	—	intégralement fusionnée	retirée	0	main	pointe et historique accessibles dans main
+codex/live-noyau-phase6b	a7d72ffc7c3946b9ee9988a356b514dbc044dcd8	—	intégralement fusionnée	retirée	0	main	pointe et historique accessibles dans main
+codex/live-noyau-phase6b1	27533ff3025890d2605d3f63cb6ccaa90a890cee	—	intégralement fusionnée	retirée	0	main	pointe et historique accessibles dans main
+codex/live-noyau-phase6c	e1b799332863f0d058bebcebbe6aa5203e82b86d	—	intégralement fusionnée	retirée	0	main	pointe et historique accessibles dans main
+codex/live-noyau-phase6d	27e7d821e580714f7bd503ef215e880979664fe5	—	intégralement fusionnée	retirée	0	main	pointe et historique accessibles dans main
+codex/materiel-0180	65037718d8f8c20fcaa256d06df4774e8bf7709a	—	intégralement fusionnée	retirée	0	main	pointe locale en avance de trois commits, deux pointes intégrées dans main
+codex/methode-developpement	6c866309c05368a0ee593fa439397a9d61c699a0	—	intégralement fusionnée	retirée	0	main	pointe et historique accessibles dans main
+codex/mktemp-natif-0240	d96c1d91790c886cbf8f0d282fda9c1c59f2c106	d96c1d91790c886cbf8f0d282fda9c1c59f2c106	suspendue	conservée	3	—	chantier suspendu ou branche de reprise de ses bancs · commits hors de main
+codex/mmio-vtd-remise-usb	61e356bc7a2f5488effbc90734304197e008b7e9	—	intégralement fusionnée	retirée	0	main	pointe et historique accessibles dans main
+codex/novaauth-0240-phase1	39d96dd72fed057d1ddec086bb3d2aec0254c3fe	39d96dd72fed057d1ddec086bb3d2aec0254c3fe	suspendue	conservée	0	—	chantier suspendu ou branche de reprise de ses bancs
+codex/novaauth-0240-phase2	2d1a8d61dc036f6c71cc3994c247545dc548951c	2d1a8d61dc036f6c71cc3994c247545dc548951c	suspendue	conservée	0	—	worktree attaché · chantier suspendu ou branche de reprise de ses bancs
+codex/novaauth-0240-phase3	d86b3637253ab022398b7331fc75362bde4981b0	d86b3637253ab022398b7331fc75362bde4981b0	suspendue	conservée	0	—	worktree attaché · chantier suspendu ou branche de reprise de ses bancs
+codex/novaauth-administration-0240-conception	2a406d0e7b41ff67ee6f50b84b4e8d9515b321b3	2a406d0e7b41ff67ee6f50b84b4e8d9515b321b3	suspendue	conservée	2	—	worktree attaché · chantier suspendu ou branche de reprise de ses bancs · commits hors de main
+codex/novaauth-administration-0240-phase1	1e560898ce42aa758f79bc4251b485b86c202c79	1e560898ce42aa758f79bc4251b485b86c202c79	suspendue	conservée	165	—	worktree attaché avec changements locaux · référence nommée dans un script, une configuration ou un lien · chantier suspendu ou branche de reprise de ses bancs · commits hors de main
+codex/novaauth-autorite-0240	6469b03a403b06fbe0db35e6256d8a21d46766b7	6469b03a403b06fbe0db35e6256d8a21d46766b7	suspendue	conservée	0	—	worktree attaché avec changements locaux · chantier suspendu ou branche de reprise de ses bancs
+codex/novafs-audit-transactions-p9	12385ec5d730ac3edb6fe2096d95f8b12d693df9	—	intégralement fusionnée	retirée	0	main	pointe et historique accessibles dans main
+codex/novafs-transactions-t1	898ca9a7001d01b699c9e45a355e49267a0ccb06	—	intégralement fusionnée	retirée	0	main	pointe et historique accessibles dans main
+codex/novafs-transactions-t2	15dd44e8f610abcdd018f5f92cf1fbd9d05e01fd	—	intégralement fusionnée	retirée	0	main	pointe et historique accessibles dans main
+codex/novafs-transactions-t3	26414c40dcd3ed919e6f183dbe1d2228fc64f3fd	—	intégralement fusionnée	retirée	0	main	pointe et historique accessibles dans main
+codex/novafs-transactions-t4	8ae6dd5918aa382e5c5a70bb2b3f3cecc9c9ca92	—	intégralement fusionnée	retirée	0	main	pointe et historique accessibles dans main
+codex/novafs-transactions-t5	7677bdf0090d9f559d508e4930253a11d8cc14dd	—	intégralement fusionnée	retirée	0	main	pointe et historique accessibles dans main
+codex/novafs-transactions-t6	bc7afe362ea629653492ac761b36243d0a91b3f5	—	intégralement fusionnée	retirée	0	main	pointe et historique accessibles dans main
+codex/novalogs-export-natif	1589ea903fdec7956c46e34623ef1ab607980abc	—	intégralement fusionnée	retirée	0	main	pointe et historique accessibles dans main
+codex/novalogs-usb-physique	a3924f42e7b96dbfaebd5cdc64dfb7b6bd86afa0	—	intégralement fusionnée	retirée	0	main	pointe et historique accessibles dans main
+codex/nsh-interactif-phase6e	bcc84c7ea1916a2e56d7a6428666500e7f458b2b	—	intégralement fusionnée	retirée	0	main	pointe et historique accessibles dans main
+codex/nsh-novafs-phase6f	34c0e63661c83bbdb5be5d5acb13910f095b7dc0	—	intégralement fusionnée	retirée	0	main	pointe et historique accessibles dans main
+codex/nsh-novafs-phase6f1	d999e63539c8d154bcf01072074977fe3ab69900	—	intégralement fusionnée	retirée	0	main	pointe et historique accessibles dans main
+codex/pci-gcd-ressources-fixes	eb85b050060467b31ac708fdd08e54f142679a7b	—	intégralement fusionnée	retirée	0	main	pointe et historique accessibles dans main
+codex/pilote-killer-e2400	00335af793e456b6fa6546514f65305f9c114165	00335af793e456b6fa6546514f65305f9c114165	non intégrée	conservée	1	—	commits hors de main
+codex/pilote-virtio-net	56db7d5c0d04490cd284b91567cbbd4736534266	56db7d5c0d04490cd284b91567cbbd4736534266	non intégrée	conservée	32	—	worktree attaché · référence nommée dans un script, une configuration ou un lien · commits hors de main
+codex/pipe-head-023x	37f91b7593fb110c6b326f0ee500cd9d73909330	—	intégralement fusionnée	retirée	0	main	pointe et historique accessibles dans main
+codex/pipe-natif-023x	e907bb2acbf10114be3edde3070aa324e7a96f6f	—	intégralement fusionnée	retirée	0	main	pointe et historique accessibles dans main
+codex/preparation-0210	622d8d97e547434d62b65da00827324cf9405507	622d8d97e547434d62b65da00827324cf9405507	non intégrée	conservée	1	—	commits hors de main
+codex/preparation-a8	5879dc09b7844eecaacf4886bc1d34745e4e9045	—	intégralement fusionnée	retirée	0	main	pointe et historique accessibles dans main
+codex/printf-natif-0240	ec54a8c6464c8248dca5256a2ae653f6d1709e93	ec54a8c6464c8248dca5256a2ae653f6d1709e93	suspendue	conservée	5	—	worktree attaché · chantier suspendu ou branche de reprise de ses bancs · commits hors de main
+codex/readlink-natif-0240	bf23c03b7449fb5728e5d7bb5b58007282df4a9e	bf23c03b7449fb5728e5d7bb5b58007282df4a9e	suspendue	conservée	6	—	worktree attaché · chantier suspendu ou branche de reprise de ses bancs · commits hors de main
+codex/realpath-natif-0240	7f07fbb2cdfec82ed9be0668b9d4b76ebf7b7ca7	7f07fbb2cdfec82ed9be0668b9d4b76ebf7b7ca7	suspendue	conservée	7	—	worktree attaché · chantier suspendu ou branche de reprise de ses bancs · commits hors de main
+codex/reconciliation-documentaire-v0300	995aad4dbec8d722f276ac0f9134917738189e86	—	intégralement fusionnée	retirée	0	main	pointe et historique accessibles dans main
+codex/reseau-configurable	2fa57e6163e54c33b7d4ce8cd44f68442841ae60	—	intégralement fusionnée	retirée	0	main	pointe et historique accessibles dans main
+codex/roadmap-v0300-reseau	39b4fd1a99b8591b317ac09a5633cd63ba524c6b	39b4fd1a99b8591b317ac09a5633cd63ba524c6b	non intégrée	conservée	2	—	commits hors de main
+codex/secure-boot-oem	84feac31549f91199d1f801005693821b340252a	—	intégralement fusionnée	retirée	0	main	pointe et historique accessibles dans main
+codex/sed-natif-0240	ab0090f9c702c2e88b6c0b0287ddb745bdaed315	ab0090f9c702c2e88b6c0b0287ddb745bdaed315	suspendue	conservée	6	—	worktree attaché · pointes locale et distante différentes · chantier suspendu ou branche de reprise de ses bancs · commits hors de main
+codex/seq-natif-0240	aaabed435bf76dcbe70c138561833a06aab5f0fd	aaabed435bf76dcbe70c138561833a06aab5f0fd	suspendue	conservée	2	—	worktree attaché avec changements locaux · chantier suspendu ou branche de reprise de ses bancs · commits hors de main
+codex/services-0210-phase3	aa2c44a81e3ce444a75db40efa91f91f68b093a4	—	intégralement fusionnée	retirée	0	main	pointe et historique accessibles dans main
+codex/services-config-0220-phase1	7b9a4b56eed67889c862928bc5a1e63b13a45657	—	intégralement fusionnée	retirée	0	main	pointe et historique accessibles dans main
+codex/sha256sum-natif-0240	1fdce0e4d684ed26e91a43d0d180045388dddcf2	1fdce0e4d684ed26e91a43d0d180045388dddcf2	suspendue	conservée	5	—	worktree attaché · chantier suspendu ou branche de reprise de ses bancs · commits hors de main
+codex/sleep-natif-0240	7c173186da04b86c7575a91778f827a391a85547	7c173186da04b86c7575a91778f827a391a85547	suspendue	conservée	9	—	worktree attaché · chantier suspendu ou branche de reprise de ses bancs · commits hors de main
+codex/socle-reseau	25eddc751fc739cfa10af8eae7c479dbc21d9dfe	—	intégralement fusionnée	retirée	0	main	pointe et historique accessibles dans main
+codex/sort-natif-0240	59f79edbf30140173aa8fee9f4bfbdb1d1a51ae0	59f79edbf30140173aa8fee9f4bfbdb1d1a51ae0	suspendue	conservée	5	—	worktree attaché avec changements locaux · chantier suspendu ou branche de reprise de ses bancs · commits hors de main
+codex/stabilisation-023x	d21852c0349e9d70bf2211259df40077c73a53bf	—	intégralement fusionnée	retirée	0	main	pointe et historique accessibles dans main
+codex/stat-natif-0240	26cd74b80c089cd61068e0f88b1d5d4b0749cdb0	26cd74b80c089cd61068e0f88b1d5d4b0749cdb0	suspendue	conservée	8	—	worktree attaché avec changements locaux · chantier suspendu ou branche de reprise de ses bancs · commits hors de main
+codex/tcp-natif	396b6ae51be8f6557d9b080a284404fd081cbac6	—	intégralement fusionnée	retirée	0	main	pointe et historique accessibles dans main
+codex/tee-natif-0240	603220cb82c15924c6fad097212b95c5eece30bc	603220cb82c15924c6fad097212b95c5eece30bc	suspendue	conservée	3	—	worktree attaché · chantier suspendu ou branche de reprise de ses bancs · commits hors de main
+codex/tmp-prive-0210	35f7d9619f116f42491f001af4b1cf5bdc84b395	—	intégralement fusionnée	retirée	0	main	pointe et historique accessibles dans main
+codex/tr-bancs-0300	758a6a871b9d53ddba6abab4f793471904b8b712	758a6a871b9d53ddba6abab4f793471904b8b712	suspendue	conservée	8	—	chantier suspendu ou branche de reprise de ses bancs · commits hors de main
+codex/tr-natif-0240	61c8211ac31ee77638a8e864e793b9729d8472f4	61c8211ac31ee77638a8e864e793b9729d8472f4	suspendue	conservée	4	—	worktree attaché · chantier suspendu ou branche de reprise de ses bancs · commits hors de main
+codex/udp-natif	8e9377945125e0718e36e6c7e00efd135fb5b013	—	intégralement fusionnée	retirée	0	main	pointe et historique accessibles dans main
+codex/uname-natif-0240	5fde8819911b3f294eda89702bfc09be1c1381e5	5fde8819911b3f294eda89702bfc09be1c1381e5	suspendue	conservée	4	—	worktree attaché · référence nommée dans un script, une configuration ou un lien · chantier suspendu ou branche de reprise de ses bancs · commits hors de main
+codex/uniq-natif-0240	0539455d3d32c865d5b3deafc943fffe4bf13402	0539455d3d32c865d5b3deafc943fffe4bf13402	suspendue	conservée	2	—	worktree attaché avec changements locaux · chantier suspendu ou branche de reprise de ses bancs · commits hors de main
+codex/vtd-backend-production	5a4de24dd634a7e47a978326b56dcf638f96635f	—	intégralement fusionnée	retirée	0	main	pointe et historique accessibles dans main
+codex/vtd-collecte-decodeurs-physiques	d668cb727ac98b6ce7a206372007510cee0bb70f	—	intégralement fusionnée	retirée	0	main	pointe et historique accessibles dans main
+codex/vtd-collecte-descripteurs	e7d50e75d5a0434773f6924a81a7537a8bdfcfad	—	intégralement fusionnée	retirée	0	main	pointe et historique accessibles dans main
+codex/vtd-correction-descripteurs-reels	1a5f279402eecd5bef75171027ee084dcdff9e17	—	intégralement fusionnée	retirée	0	main	pointe et historique accessibles dans main
+codex/vtd-decodeurs-natifs	f3669d42280613e19b313b598a8e494b43b144fc	—	intégralement fusionnée	retirée	0	main	pointe et historique accessibles dans main
+codex/vtd-mmio-physique	54de8e43ee099cc20fdbe6fc5f7854439fec94b6	—	intégralement fusionnée	retirée	0	main	pointe et historique accessibles dans main
+codex/vtd-multidomaines-physiques	5ecefeef436e5707c9932669e4572a0b4961fb77	—	intégralement fusionnée	retirée	0	main	pointe et historique accessibles dans main
+codex/vtd-normalisation-ressources	63207e4d799f6cc6a3586400af3e771948689194	—	intégralement fusionnée	retirée	0	main	pointe et historique accessibles dans main
+codex/vtd-remise-materielle	6d34ab3d503bcdbc36e95d3980ed0b46dc72e5a5	—	intégralement fusionnée	retirée	0	main	pointe et historique accessibles dans main
+codex/vtd-ressources-console	6c0fbaf5793ee3d49555a602ca771949bd02d868	—	intégralement fusionnée	retirée	0	main	pointe et historique accessibles dans main
+gh-pages	ee439a1d6dbed559e008f2da25af791e10b684cf	ee439a1d6dbed559e008f2da25af791e10b684cf	non intégrée	conservée	16	—	source de GitHub Pages · commits hors de main
+main	8d458527f49c3046f8933f15323eef894ac65daa	eb85b050060467b31ac708fdd08e54f142679a7b	intégralement fusionnée	conservée	0	—	branche par défaut · suivi Git par une autre branche locale

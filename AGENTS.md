@@ -12,6 +12,16 @@ Développer dans le dépôt principal `OS/`, sur une branche dédiée au chantie
 
 Après validation MOE, intégrer la lignée qualifiée dans `main` selon l’autorisation de publication applicable. Vérifier le SHA distant sur GitHub. Avant de retirer une branche locale intermédiaire, vérifier que sa pointe est intégrée et que les commits locaux, HEAD détachés et modifications de tous ses worktrees restent récupérables. Retirer les worktrees terminés après contrôle des fichiers suivis, non suivis, ignorés, des processus, des consommateurs et des preuves restaurables.
 
+### Cycle de vie des branches du monorepo
+
+Pour NovaOS, NovaFS et tout futur composant, viser **une à trois branches de développement actives hors `main`**. Réutiliser la branche du chantier d’une phase à l’autre. Recenser chaque branche suspendue avec son motif, son état de reprise et ses dépendances.
+
+Après chaque intégration validée, actualiser les références GitHub et comparer les SHA locaux et distants. Vérifier par ascendance que chaque pointe à retirer est accessible depuis une référence durable conservée. Contrôler les protections, les pull requests, les publications, les worktrees, leurs changements locaux, les branches dépendantes et les preuves de qualification. Une identité de contenu après squash ou cherry-pick laisse l’ascendance à démontrer.
+
+Lorsque ces contrôles sont satisfaits, supprimer la branche devenue inutile localement et sur GitHub. Utiliser une suppression locale sans forçage et conditionner la suppression distante au SHA vérifié. Actualiser ensuite les références de suivi et contrôler les pointes conservées. Garder toute branche suspendue sans décision spécifique de retrait, ainsi que toute branche protégée ou dont une dépendance reste incertaine.
+
+Dans chaque rapport de clôture, indiquer le nombre de branches locales et GitHub, le nombre de chantiers actifs et les motifs de tout dépassement de l’objectif. La conservation de l’historique, des travaux et des preuves prime sur la cible numérique.
+
 ### Ressources de développement
 
 Viser 1 à 3 branches de développement actives, 0 à 3 worktrees actifs et 20 Gio de compilations et caches courants. Le budget initial d’archivage externe est de 100 Gio. Ces objectifs de gestion admettent des dépassements justifiés. Consigner le motif, le volume et la prochaine revue. Maintenir au moins 30 Gio disponibles sur le disque interne.
