@@ -18,6 +18,9 @@ struct nova_erreur_brute { uint64_t magic, a, b, c; };
 struct nova_route_photo { uint64_t pci,hote,longueur,fenetres,productrices; };
 struct nova_liste {
     struct nova_route_photo route;
+    struct {uint64_t magic,cap,ep,dmi;} pont_efi;
+    EFI_HANDLE appareil;
+    unsigned allocation_spi;
     struct nova_erreur_brute erreur;
     uint64_t table_dxe, entree_locale, motif_local;
     uint8_t *sortie;
@@ -75,7 +78,7 @@ static size_t nova_disponible(const struct nova_carte *m, const void *ptr, bool 
     for (UINTN i=0;i<m->n;i+=m->pas) {
         EFI_MEMORY_DESCRIPTOR d;
         memcpy(&d,m->p+i,sizeof d);
-        if (!d.NumberOfPages || d.NumberOfPages>(UINT64_MAX-d.PhysicalStart)/4096) return 0;
+        if (!d.NumberOfPages || (d.PhysicalStart&4095) || d.NumberOfPages>(UINT64_MAX-d.PhysicalStart)/4096) return 0;
         uint64_t fin=d.PhysicalStart+4096*d.NumberOfPages;
         if (p<d.PhysicalStart || p>=fin) continue;
         bool type=code ? (d.Type==EfiBootServicesCode || d.Type==EfiRuntimeServicesCode) :
@@ -357,22 +360,54 @@ static uint64_t nova_protections_dxe(uint64_t globale,uint64_t locale) {
     if (carte.p) gBS->FreePool(carte.p);
     return resultat;
 }
-static enum nova_pi nova_ressources_pi(struct nova_carte *m,struct nova_liste *l,
-                                      struct nova_a8_rapport *r) {
-    uint64_t pcie=r->pcie;
+static enum nova_pi nova_table_dxe(const struct nova_carte *m,struct nova_dxe **resultat) {
     EFI_GUID guid={0x05ad34ba,0x6f02,0x4214,{0x95,0x2e,0x4d,0xa0,0x39,0x8e,0x2b,0xb9}};
-    struct nova_dxe *dxe=NULL;
+    *resultat=NULL;
     if (gST->NumberOfTableEntries>SIZE_MAX/sizeof(EFI_CONFIGURATION_TABLE) ||
         nova_disponible(m,gST->ConfigurationTable,false)<gST->NumberOfTableEntries*sizeof(EFI_CONFIGURATION_TABLE))
         return NOVA_PI_ABSENT;
     for (UINTN i=0;i<gST->NumberOfTableEntries;i++) {
         EFI_CONFIGURATION_TABLE *t=&gST->ConfigurationTable[i];
         if (!memcmp(&guid,&t->VendorGuid,sizeof guid)) {
-            if (dxe || !t->VendorTable) {r->detail=1; return NOVA_PI_INVALIDE;}
-            dxe=t->VendorTable;
+            if (*resultat || !t->VendorTable) return NOVA_PI_INVALIDE;
+            *resultat=t->VendorTable;
         }
     }
-    if (!dxe) return NOVA_PI_ABSENT;
+    return *resultat ? NOVA_PI_COMPLET : NOVA_PI_ABSENT;
+}
+// Un descripteur GCD nomme une allocation CPU. Il ne prouve pas le routage
+// du BAR PCI ni l'absence d'alias. Ce constat est uniquement photographique.
+static unsigned nova_allocation_spi(uint64_t base,EFI_HANDLE enfant) {
+    if (!enfant) return 0;
+    struct nova_carte m={0};
+    struct nova_dxe *table=NULL;
+    unsigned etat=0;
+    if (nova_carte_efi(&m) && nova_table_dxe(&m,&table)==NOVA_PI_COMPLET &&
+        nova_entete_pi(table,nova_disponible(&m,table,false))) {
+        nova_get_descriptor local=(nova_get_descriptor)table->avant[4];
+        if (nova_disponible(&m,(const void *)local,true)) {
+            struct nova_gcd a={0},b={0};
+            EFI_STATUS premiere=local(base,&a),seconde=local(base,&b);
+            a.pad=b.pad=0;
+            if (premiere!=seconde) etat=1;
+            else if (premiere==EFI_NOT_FOUND) etat=2;
+            else if (!premiere) {
+                if (memcmp(&a,&b,sizeof a)) etat=1;
+                else if (a.type!=3 || a.base!=base || a.taille!=4096) etat=3;
+                else etat=(a.image && a.appareil==enfant) ? 4 : 5;
+            }
+        }
+    }
+    if (m.p) gBS->FreePool(m.p);
+    return etat;
+}
+static enum nova_pi nova_ressources_pi(struct nova_carte *m,struct nova_liste *l,
+                                      struct nova_a8_rapport *r) {
+    uint64_t pcie=r->pcie;
+    struct nova_dxe *dxe=NULL;
+    r->detail=1;
+    enum nova_pi presence=nova_table_dxe(m,&dxe);
+    if (presence!=NOVA_PI_COMPLET) return presence;
     size_t dispo=nova_disponible(m,dxe,false);
     r->detail=2;
     if (!nova_entete_pi(dxe,dispo)) {
@@ -509,7 +544,24 @@ static bool nova_paire(EFI_PCI_IO_PROTOCOL *io, unsigned off, uint64_t *val) {
     *val=(uint64_t)hi<<32 | lo;
     return true;
 }
-static void nova_hote(struct nova_a8_rapport *r, EFI_HANDLE *enfants, EFI_GUID *pci) {
+// Lecture conventionnelle de l'espace de configuration du System Agent par
+// son propre handle EFI, même si aucune page MMIO ne peut être attribuée.
+static void nova_pont_efi(struct nova_liste *l,EFI_PCI_IO_PROTOCOL *io,const struct nova_a8_pci *f) {
+    if (!((f->ident==0x19108086 && (f->classe&255)==7) ||
+          (f->ident==0x9a148086 && (f->classe&255)==1))) return;
+    uint64_t ep[2],dmi[2]; uint32_t cap[2];
+    for (unsigned i=0;i<2;i++) {
+        uint32_t ident,classe;
+        if (!nova_cfg32(io,0,&ident) || ident!=f->ident || !nova_cfg32(io,8,&classe) ||
+            classe!=f->classe || !nova_cfg32(io,0xe4,&cap[i]) || !nova_paire(io,0x40,&ep[i]) ||
+            !nova_paire(io,0x68,&dmi[i])) return;
+    }
+    if (ep[0]==ep[1] && dmi[0]==dmi[1] && cap[0]==cap[1]) {
+        l->pont_efi.magic=0x31304f524248564eull; /* NVHBRO01 */
+        l->pont_efi.cap=cap[0]; l->pont_efi.ep=ep[0]; l->pont_efi.dmi=dmi[0];
+    }
+}
+static void nova_hote(struct nova_a8_rapport *r, EFI_HANDLE *enfants, EFI_GUID *pci, struct nova_liste *l) {
     for (UINTN i=0;i<r->nombre;i++) {
         const struct nova_a8_pci *f=&r->pci[i];
         if (f->segment || f->bus || f->devfn || (f->classe>>8)!=0x060000) continue;
@@ -531,6 +583,7 @@ static void nova_hote(struct nova_a8_rapport *r, EFI_HANDLE *enfants, EFI_GUID *
                 return;
             }
             r->mch=a;
+            nova_pont_efi(l,io,f);
             return;
         }
     }
@@ -581,7 +634,7 @@ static bool nova_spi_fixe(struct nova_liste *l, EFI_PCI_IO_PROTOCOL *io,uint32_t
         }
     }
     if (!photo.productrices || !nova_route_hote(l,base,4096,&hote,&offset) || (hote&4095)) {
-        l->route=photo; l->cause=12; return false;
+        l->route=photo; l->allocation_spi=nova_allocation_spi(base,l->appareil); l->cause=12; return false;
     }
     struct nova_ressource fixe={.source=NOVA_SPI_FIXE,.role=NOVA_CONSOMMEE,
         .hote=hote,.pci=base,.longueur=4096,.translation=offset,.granularite=32,.attributs=bar&15};
@@ -678,7 +731,11 @@ static void nova_ressources(struct nova_a8_rapport *r, EFI_HANDLE *enfants, stru
     struct nova_carte carte={0};
     EFI_GUID guid=EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL_GUID, pci=EFI_PCI_IO_PROTOCOL_GUID;
     EFI_HANDLE *racines=NULL; UINTN n=0;
-    nova_hote(r,enfants,&pci);
+    struct nova_erreur_brute refus_spi={0};
+    struct nova_route_photo route_spi={0};
+    uint16_t segment_spi=0;
+    unsigned allocation_spi=0;
+    nova_hote(r,enfants,&pci,l);
     r->etape=4;
     if (!nova_carte_efi(&carte)) goto fin;
     r->etape=5;
@@ -727,9 +784,18 @@ static void nova_ressources(struct nova_a8_rapport *r, EFI_HANDLE *enfants, stru
         if (rom&1) {r->etape=11; goto fin;}
         r->etape=12; r->detail=0x20;
         if (f->header && ((f->classe>>8)==0x060401 || !nova_fenetres_pont(io,l))) goto fin;
-        if (!nova_barres(r,io,f->header,l)) goto fin;
+        l->appareil=enfants[i];
+        if (!nova_barres(r,io,f->header,l)) {
+            if (refus_spi.magic || r->etape!=16 || r->detail!=0x10 || l->cause!=12 || !nova_profil_spi(l)) goto fin;
+            // Poursuivre les fonctions suivantes, dont la NIC intégrée. Une
+            // route SPI indéterminée interdit toujours la remise de tous les mappings.
+            refus_spi=l->erreur; route_spi=l->route; segment_spi=f->segment;
+            allocation_spi=l->allocation_spi;
+            continue;
+        }
         l->fonctions_finies++;
     }
+    if (refus_spi.magic) goto fin;
     r->etape=18; r->detail=0; r->segment=0; r->bus=0; r->devfn=0; r->statut=0;
     l->erreur=(struct nova_erreur_brute){0};
     // Les appels PCI/FreePool peuvent changer les descripteurs du firmware.
@@ -762,6 +828,10 @@ static void nova_ressources(struct nova_a8_rapport *r, EFI_HANDLE *enfants, stru
     nova_usb_photographier_bus(r,enfants);
 #endif
 fin:
+    if (refus_spi.magic) {
+        r->etape=16; r->detail=0x10; r->segment=segment_spi; r->bus=0; r->devfn=0xfd;
+        r->statut=0; l->cause=12; l->erreur=refus_spi; l->route=route_spi; l->allocation_spi=allocation_spi;
+    }
     r->cause=l->cause;
     if (l->plein) r->etape=19;
     if (racines) gBS->FreePool(racines);

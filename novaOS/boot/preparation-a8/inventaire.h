@@ -238,6 +238,8 @@ fin:;
         entete<=NOVA_BUDGET_REMIS-sizeof(l.erreur)-24;
     bool route=brut && r->etape==16 && r->cause==12 &&
         entete<=NOVA_BUDGET_REMIS-sizeof(l.erreur)-sizeof(l.route);
+    bool pont=(route || provenance) && l.pont_efi.magic;
+    if (route) l.erreur.c|=(uint64_t)l.allocation_spi<<56;
     struct nova_statistiques stats={.magic=0x313054415453564eull, /* NVSTAT01 */
         .fonctions_finies=l.fonctions_finies,.exclusions_pci=l.pci};
     for (size_t i=0;i<l.nombre;i++) {
@@ -248,7 +250,7 @@ fin:;
         stats.incertaines+=e->role==NOVA_ALLOCATION || e->role==NOVA_INDETERMINEE ||
             e->role==NOVA_NON_ATTRIBUEE;
     }
-    size_t corps=entete+longueur+(brut ? sizeof(l.erreur) : 0)+(provenance ? 24 : 0)+(route ? sizeof(l.route) : 0);
+    size_t corps=entete+longueur+(brut ? sizeof(l.erreur) : 0)+(provenance ? 24 : 0)+(route ? sizeof(l.route) : 0)+(pont ? sizeof(l.pont_efi) : 0);
     size_t annexe=sizeof(stats)+stats.fixes*sizeof(struct nova_fixe);
     if (r->complet && annexe<=NOVA_BUDGET_REMIS && corps<=NOVA_BUDGET_REMIS-annexe) {
         r->reserve=NOVA_FAITS_V1;
@@ -256,7 +258,7 @@ fin:;
     } else if (r->complet) {
         // Aucun repli vers une ancienne remise qui perdrait les exclusions fixes.
         r->etape=19; r->n_pci=r->n_mmio=r->n_exclus=0; r->pi=r->ecam_reserve=0;
-        brut=provenance=route=false; longueur=0; r->octets=entete;
+        brut=provenance=route=pont=false; longueur=0; r->octets=entete;
     } else r->octets=corps;
     struct nova_a8_rapport *final=ext_mem_alloc(r->octets);
     memcpy(final,r,entete);
@@ -266,6 +268,7 @@ fin:;
         uint64_t etat[]={l.table_dxe,l.entree_locale,l.motif_local};
         memcpy((uint8_t *)final+entete+sizeof(l.erreur),etat,sizeof etat);
     }
+    if (pont) memcpy((uint8_t *)final+corps-sizeof(l.pont_efi),&l.pont_efi,sizeof(l.pont_efi));
     if (longueur) memcpy((uint8_t *)final+entete,l.sortie,longueur);
     if (r->reserve==NOVA_FAITS_V1) {
         uint8_t *p=(uint8_t *)final+corps;

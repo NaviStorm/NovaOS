@@ -164,6 +164,17 @@ fn lecture_du_pont_survit_au_refus_sans_accorder_le_mmio() {
             let lu=rapport::lire(&spi).unwrap();
             assert!(lu.ressources.is_none());
             assert_eq!(lu.diagnostic.unwrap().route_spi.unwrap()[1],0xd0000000);
+            let mut pont=spi.clone();
+            pont.extend_from_slice(b"NVHBRO01");
+            for v in [0x800000u64,0x12001,0x34001] { pont.extend_from_slice(&v.to_le_bytes()); }
+            let n=pont.len() as u32;
+            pont[80..84].copy_from_slice(&n.to_le_bytes());
+            let recu=rapport::lire(&pont).unwrap();
+            assert!(recu.ressources.is_none());
+            assert_eq!(recu.diagnostic.unwrap().pont_efi,Some([0x800000,0x12001,0x34001]));
+            let fin=pont.len();
+            pont[fin-32]^=1;
+            assert!(rapport::lire(&pont).is_err());
             *spi.last_mut().unwrap()=1;
             assert!(rapport::lire(&spi).is_err());
         }

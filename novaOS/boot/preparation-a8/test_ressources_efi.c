@@ -144,6 +144,35 @@ static EFI_STATUS EFIAPI config_spi(EFI_PCI_IO_PROTOCOL *p, EFI_PCI_IO_PROTOCOL_
     }
     memcpy(v,&valeur,4); return EFI_SUCCESS;
 }
+static unsigned modifier_cap;
+static EFI_STATUS EFIAPI config_pont(EFI_PCI_IO_PROTOCOL *p, EFI_PCI_IO_PROTOCOL_WIDTH w,
+                                     UINT32 off,UINTN n,void *v) {
+    assert(p==&io && w==EfiPciIoWidthUint32 && n==1);
+    uint32_t mot;
+    switch(off) {
+        case 0: mot=0x19108086; break;
+        case 8: mot=0x06000007; break;
+        case 0xe4: mot=modifier_cap ? modifier_cap++ : (1u<<23); break;
+        case 0x40: mot=0x12001; break;
+        case 0x68: mot=0x34001; break;
+        case 0x44: case 0x6c: mot=0; break;
+        default: abort();
+    }
+    memcpy(v,&mot,4); return 0;
+}
+static void pont_sans_gcd(void) {
+    struct nova_a8_pci f={.ident=0x19108086,.classe=0x06000007};
+    struct nova_liste l={0};
+    io.Pci.Read=config_pont;
+    nova_pont_efi(&l,&io,&f);
+    assert(l.pont_efi.magic && l.pont_efi.cap==(1u<<23) && l.pont_efi.ep==0x12001 && l.pont_efi.dmi==0x34001);
+    l=(struct nova_liste){0}; modifier_cap=1;
+    nova_pont_efi(&l,&io,&f);
+    assert(!l.pont_efi.magic && !l.mmio);
+    f.classe++; modifier_cap=0;
+    nova_pont_efi(&l,&io,&f);
+    assert(!l.pont_efi.magic);
+}
 static void spi_exclu(void) {
     struct nova_a8_pci f={.devfn=0xfd,.ident=0xa0a48086,.classe=0x0c800020};
     struct nova_a8_rapport r={0};
@@ -264,6 +293,52 @@ static void table_dxe_msi(void) {
            l.erreur.c==EFI_MEMORY_XP && l.table_dxe==(uintptr_t)table && l.motif_local==17);
     gST=NULL; free(page);
 }
+// La base testée est synthétique. Un handle concordant conserve lui aussi
+// le refus de route; aucune lecture du BAR ne figure dans cette interface.
+static struct nova_dxe *table_spi;
+static EFI_MEMORY_DESCRIPTOR desc_spi[2];
+static unsigned gcd_mode, gcd_appels;
+static EFI_STATUS EFIAPI gcd_allocation(uint64_t base,struct nova_gcd *e) {
+    assert(base==0x22000); gcd_appels++;
+    *e=(struct nova_gcd){.base=base,.taille=4096,.type=3,.image=table_spi,.appareil=&io};
+    if (gcd_mode==1 && gcd_appels==2) e->taille=8192;
+    if (gcd_mode==2) return EFI_NOT_FOUND;
+    if (gcd_mode==3) e->taille=8192;
+    if (gcd_mode==5) e->appareil=NULL;
+    return EFI_SUCCESS;
+}
+static EFI_STATUS EFIAPI carte_spi(UINTN *n,EFI_MEMORY_DESCRIPTOR *m,UINTN *cle,UINTN *pas,UINT32 *rev) {
+    (void)cle; (void)rev;
+    *pas=sizeof(*m); *n=sizeof(desc_spi);
+    if (!m) return EFI_BUFFER_TOO_SMALL;
+    memcpy(m,desc_spi,sizeof desc_spi); return EFI_SUCCESS;
+}
+static void allocation_sans_routage(void) {
+    void *page=NULL;
+    assert(!posix_memalign(&page,4096,4096)); memset(page,0,4096);
+    EFI_CONFIGURATION_TABLE *config=page;
+    table_spi=(void *)((uint8_t *)page+256);
+    config->VendorGuid=(EFI_GUID){0x05ad34ba,0x6f02,0x4214,{0x95,0x2e,0x4d,0xa0,0x39,0x8e,0x2b,0xb9}};
+    config->VendorTable=table_spi; table_spi->hdr.Signature=0x565245535f455844ull;
+    table_spi->hdr.HeaderSize=sizeof(*table_spi); table_spi->avant[4]=(void *)gcd_allocation;
+    uint32_t crc=UINT32_MAX;
+    for (size_t i=0;i<sizeof(*table_spi);i++) {
+        crc^=((const uint8_t *)table_spi)[i];
+        for (unsigned j=0;j<8;j++) crc=(crc&1 ? 0xedb88320u : 0)^(crc>>1);
+    }
+    table_spi->hdr.CRC32=~crc;
+    EFI_SYSTEM_TABLE st={.ConfigurationTable=config,.NumberOfTableEntries=1};
+    gST=&st; gBS->GetMemoryMap=carte_spi;
+    desc_spi[0]=(EFI_MEMORY_DESCRIPTOR){.Type=EfiBootServicesData,.PhysicalStart=(uintptr_t)page,.NumberOfPages=1};
+    desc_spi[1]=(EFI_MEMORY_DESCRIPTOR){.Type=EfiBootServicesCode,
+        .PhysicalStart=(uintptr_t)gcd_allocation & ~4095ull,.NumberOfPages=1};
+    for (gcd_mode=1;gcd_mode<=5;gcd_mode++) {
+        gcd_appels=0; assert(nova_allocation_spi(0x22000,&io)==gcd_mode && gcd_appels==2);
+    }
+    desc_spi[1].Type=EfiBootServicesData; gcd_appels=0;
+    assert(!nova_allocation_spi(0x22000,&io) && !gcd_appels);
+    free(page); gST=NULL;
+}
 #include "test_normalisation_pci.h"
 #include "../collecte-pci/cas-limites.h"
 int main(void) {
@@ -284,14 +359,17 @@ int main(void) {
         assert(r->mch==(i ? 0xfed10001u : 0));
     }
     EFI_GUID guid=EFI_PCI_IO_PROTOCOL_GUID;
-    refuse=0x48;nova_hote(r,&enfant,&guid);assert(r->hote==5 && r->pcie==0xe0000001);
-    refuse=0x64;nova_hote(r,&enfant,&guid);assert(r->hote==2);
-    refuse=0;instable=true;nova_hote(r,&enfant,&guid);assert(r->hote==3);
-    r->pci[0].ident=0x12345678;nova_hote(r,&enfant,&guid);assert(r->hote==1);
+    struct nova_liste observations={0};
+    refuse=0x48;nova_hote(r,&enfant,&guid,&observations);assert(r->hote==5 && r->pcie==0xe0000001);
+    refuse=0x64;nova_hote(r,&enfant,&guid,&observations);assert(r->hote==2);
+    refuse=0;instable=true;nova_hote(r,&enfant,&guid,&observations);assert(r->hote==3);
+    r->pci[0].ident=0x12345678;nova_hote(r,&enfant,&guid,&observations);assert(r->hote==1);
     barres_mixtes(r);
+    pont_sans_gcd();
     spi_exclu();
     permissions_dxe();
     dxe_controle_3();
     table_dxe_msi();
+    allocation_sans_routage();
     free(r);
 }
