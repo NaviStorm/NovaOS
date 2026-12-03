@@ -15,7 +15,7 @@ fn main() {
         pi.extend_from_slice(&u64::to_le_bytes(adresse));
         pi.extend_from_slice(&4096u64.to_le_bytes());
     }
-    let r = Ressources {
+    let r = Ressources { faits_pi:None,
         pci: &pci, plateforme: &pi, interdits: &[], pi_complet: true,
         fixes: &[], ecam_reserve: false, pont: None,
     };

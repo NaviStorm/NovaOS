@@ -6,6 +6,7 @@ pub struct Ressources<'a> {
     pub fixes: &'a [u8],
     pub plateforme: &'a [u8],
     pub interdits: &'a [u8],
+    pub faits_pi: Option<&'a [u8]>,
     pub pi_complet: bool,
     pub ecam_reserve: bool,
     pub pont: Option<(u64, u64)>,
@@ -35,6 +36,7 @@ impl<'a> Ressources<'a> {
         let suite = fin + 16 * usize::from(d[12]);
         let s = Self {
             fixes: &[],
+            faits_pi: None,
             pci: p.get(16..milieu)?,
             plateforme: p.get(milieu..fin)?,
             interdits: p.get(fin..suite)?,
@@ -145,4 +147,68 @@ pub fn vtd_decode(reg: u64) -> Option<u64> {
     let base = reg & !1;
     (reg & 1 != 0 && base != 0 && base % 4096 == 0 && base.checked_add(4096)? <= 1u64 << 39)
         .then_some(base)
+}
+
+/// V3 conserve une description pour chaque veto PI, dans le même ordre.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct FaitPi {
+    pub base: u64,
+    pub taille: u64,
+    pub capacites: u64,
+    pub attributs: u64,
+    pub genre: u32,
+    pub titulaire: u32,
+}
+impl FaitPi {
+    pub fn lire(e: &[u8]) -> Option<Self> {
+        if e.len() != 40 {
+            return None;
+        }
+        let mot = |i: usize| u64::from_le_bytes(e[i..i + 8].try_into().unwrap());
+        let f = Self {
+            base: mot(0),
+            taille: mot(8),
+            capacites: mot(16),
+            attributs: mot(24),
+            genre: mot(32) as u32,
+            titulaire: (mot(32) >> 32) as u32,
+        };
+        (matches!(f.genre, 1..=6)
+            && matches!(f.titulaire, 0..=3 | 5 | 7 | 9)
+            && f.taille != 0
+            && f.base.checked_add(f.taille).is_some())
+        .then_some(f)
+    }
+
+    // Une réservation exacte sans titulaire concurrent ne fournit aucun
+    // titre à elle seule. Le pont producteur ne peut couvrir que son ECAM.
+    pub fn compatible(self, decodeur: (u64, u64), ecam: bool) -> bool {
+        (self.base, self.taille) == decodeur
+            && matches!(self.genre, 1 | 3)
+            && (self.titulaire == 0
+                || (ecam
+                    && (matches!(self.titulaire, 5 | 7)
+                        || (self.genre == 1 && self.titulaire == 9))))
+            && self.capacites & 31 == 1
+            && self.attributs & !0x8000_0000_0002_5001 == 0
+    }
+}
+
+impl Ressources<'_> {
+    pub fn verifier_faits(self)->Result<(), &'static str> {
+        let Some(faits)=self.faits_pi else {return Ok(())};
+        if faits.len()!=self.interdits.len()/16*40 || (!self.pi_complet && !faits.is_empty()) {
+            return Err("taille faits PI");
+        }
+        let mut fin=0;
+        for (plage,e) in plages(self.interdits).zip(faits.chunks_exact(40)) {
+            let f=FaitPi::lire(e).ok_or("type ou titulaire PI")?;
+            if plage!=(f.base,f.taille) || f.base<fin {return Err("geometrie faits PI")}
+            fin=f.base+f.taille;
+        }
+        Ok(())
+    }
+    pub fn fait(self,i:usize)->Option<FaitPi> {
+        FaitPi::lire(self.faits_pi?.chunks_exact(40).nth(i)?)
+    }
 }

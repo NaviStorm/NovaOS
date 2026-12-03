@@ -31,8 +31,12 @@ for arch in arm64 x86_64; do
     /usr/bin/clang -arch "$arch" -O2 -Wall -Wextra -Werror -Wno-unused-function -fshort-wchar \
         -I"$q/hotes" -I"$q/limine/picoefi/inc" "$a/test_ressources_efi.c" -o "$q/hotes/efi-$arch"
     "$q/hotes/efi-$arch"
+    CARGO_TARGET_DIR="$q/console-cargo" RUSTDOC="$(rustup which --toolchain stable rustdoc)" \
+        rustup run stable cargo test --offline --locked --target "$target" \
+        --manifest-path "$nova/tests/console_rapport/Cargo.toml" -- --nocapture \
+        >"$q/hotes/console-$target.log" 2>"$q/hotes/console-$target-build.log"
     echo "EFI $arch OK" >"$q/hotes/efi-$arch.log"
-    for suite in remise photo mmio registres parcours_natif; do
+    for suite in remise photo mmio registres parcours_natif heritage; do
         rustup run stable rustc --edition 2024 --target "$target" --test "$a/${suite}_tests.rs" \
             -o "$q/hotes/$suite-$arch" 2>"$q/hotes/$suite-$arch-build.log"
         "$q/hotes/$suite-$arch" >"$q/hotes/$suite-$arch.log"
@@ -47,13 +51,13 @@ export RUSTC="$(rustup which --toolchain stable rustc)" CARGO_TARGET_DIR="$q/arm
 rustup run stable cargo build --offline --locked --release --target aarch64-unknown-none-softfloat \
     -p novaos >"$q/arm-build.log" 2>&1
 elf="$q/arm-cargo/aarch64-unknown-none-softfloat/release/novaos"
-sh "$a/armvirt-smp.sh" "$q/arm" "$archive" "$lab" "$elf" >"$q/arm-preparation.log" 2>&1
+sh "$a/armvirt-smp.sh" "$q/arm" "$archive" "${ARM_FAT_PYTHON:-$lab}" "$elf" >"$q/arm-preparation.log" 2>&1
 "$lab" -B "$a/regression_arm.py" "$q/arm" "$q/arm/arm-smp.iso" --elf "$elf" --gic 2 >"$q/arm-test.log" 2>&1
 "$lab" -B "$nova/boot/novalogs/usb/qualifier_photo.py" "$q" --r02 \
-    --cas standard qr mono six huit ancien_fragment standard_fragment qr_fragment >"$q/q35.log" 2>&1
+    --haute --cas standard qr mono six huit ancien_fragment standard_fragment qr_fragment standard_haut qr_haut >"$q/q35.log" 2>"$q/q35-erreurs.log"
 run=$(cat "$q/q35.log")
 xcrun swiftc -module-cache-path "$q/swift-cache" "$nova/boot/collecte-pci/lire-qr.swift" -o "$q/lire-qr"
-for cas in qr qr_fragment; do
+for cas in qr qr_fragment qr_haut; do
     "$q/lire-qr" "$run/$cas"/qr-*.png >"$q/pages-$cas.txt"
     python3 -B "$nova/boot/collecte-pci/relire.py" "$q/$cas.json" <"$q/pages-$cas.txt"
     python3 -B "$nova/boot/collecte-pci/relire.py" "$q/$cas.bin" --depuis-json "$q/$cas.json"

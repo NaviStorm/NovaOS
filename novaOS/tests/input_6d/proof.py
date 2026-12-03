@@ -13,6 +13,16 @@ from types import SimpleNamespace
 from observer import validate
 from iommu import require
 
+def valid_cell(record):
+    if "font" not in record:
+        return record["verified_pixels"] == 256  # Historical 16x16 captures.
+    from trame import raster
+    font = raster(record["width"], record["height"])
+    expected = font.glyph(record["glyph"])
+    return (record["font"] == "Spleen" and record["verified_pixels"] == len(expected)//3
+            and record["cell_sha256"] == hashlib.sha256(expected).hexdigest())
+
+
 BASE="e1b799332863f0d058bebcebbe6aa5203e82b86d"
 FILES=("native","arm-smmu","guests","smp","controllers","regressions","wrap",
        "interactive","window-test","series")
@@ -87,13 +97,13 @@ def verify(data, folder):
         for r in data[name]:
             require(len(r["internal_before"])==4 and r["internal_before"]==r["internal_after"],"storage delta")
     require(data["wrap"][0]["submissions"]>=521,"ring wraps")
-    require(data["interactive"][0]["transitions"]==10 and data["window-test"][0]["pixels"]["verified_pixels"]==256,"interactive witnesses")
+    require(data["interactive"][0]["transitions"]==10 and valid_cell(data["window-test"][0]["pixels"]),"interactive witnesses")
     video=data["native_video"][0]["pixels"]
-    require(video["limine_surface"] and video["verified_pixels"]==256,"Q35 native framebuffer")
+    require(video["limine_surface"] and valid_cell(video),"Q35 native framebuffer")
     require(len(data["guests"])==14 and len(data["smp"])==4,"guest matrix")
     for r in data["guests"]+data["smp"]:
         if not r["scenario"].startswith(("malformed","stale")):
-            require(r["pixels"]["verified_pixels"]==256,"visual proof")
+            require(valid_cell(r["pixels"]),"visual proof")
         require(r["iso_sha256"] in data["artifacts"]["media"].values(),"unidentified guest image")
     require(len(data["controllers"])==2 and all(len(r["refus"])==7 and all(r["refus"].values()) for r in data["controllers"]),"controller refusals")
     require([r["terminal"] for r in data["regressions"]]==["R00","R00"] and data["regressions"][1]["novalogs_refusal"]==["SansBail"],"regression")

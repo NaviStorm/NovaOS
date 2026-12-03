@@ -38,9 +38,19 @@ def comparer(ppm, journal, police, *, lignes_qmp_alignees=False):
         raise ValueError("Police de référence")
     lignes = [s[3:] for s in journal if s.startswith("A8 ")]
     papier, encre = bytes((16, 24, 39)), bytes((232, 241, 251))
-    if "Console paginee 8x8 | journal RAM" in lignes:
+    moderne="Console paginee Spleen | journal RAM" in lignes
+    if moderne or "Console paginee 8x8 | journal RAM" in lignes:
         scale=1
         cols,corps=w//8,h//8-1
+        if moderne:
+            papier,encre=bytes((5,12,22)),bytes((255,255,255))
+            largeur,scale=max(((8,max(1,min(w//960,h//680))),(12,min(w//1440,h//960))),
+                              key=lambda v:(v[0]*v[1],v[0]))
+            hauteur=2*largeur
+            dx,dy=(largeur+1)*scale,(hauteur+2)*scale
+            cols,corps=w//dx,h//dy-1
+            police_binaire=Path(__file__).resolve().parents[2]/"kernel/src/hardware/framebuffer"/f"spleen-{largeur}x{hauteur}.bin"
+            trame=police_binaire.read_bytes()
         if cols<20 or corps<2:
             raise ValueError("Surface incompatible")
         rows=[part for line in lignes for part in
@@ -56,6 +66,18 @@ def comparer(ppm, journal, police, *, lignes_qmp_alignees=False):
         oracle=bytearray(papier*(w*h))
         for row,line in vue:
             for col,ch in enumerate(line[:cols]):
+                if moderne:
+                    if not " " <= ch <= "~":
+                        raise ValueError("Caractère inattendu dans le diagnostic ASCII")
+                    pas=(largeur+7)//8
+                    debut=(ord(ch)-32)*hauteur*pas
+                    for j in range(hauteur):
+                        for i in range(largeur):
+                            if trame[debut+j*pas+i//8] & (128>>(i%8)):
+                                for y in range(row*dy+j*scale,row*dy+(j+1)*scale):
+                                    pos=3*(y*w+col*dx+i*scale)
+                                    oracle[pos:pos+3*scale]=encre*scale
+                    continue
                 for j,bits in enumerate(glyphes[ord(ch)]):
                     for i in range(8):
                         if bits & 1<<i:

@@ -246,7 +246,7 @@ fn decodeurs_jusqu_aux_registres_sans_gcd() {
         }
         heap::M.with_borrow_mut(|m| m.space = b);
         let r = Registre::lire(&origines, &pci_cpu, &fixes, &fs).unwrap();
-        let ressources = Ressources {
+        let ressources = Ressources { faits_pi:Some(&[]),
             pci: &pci_cpu,
             fixes: &pci_cpu[..if tiger { 16 } else { 0 }],
             plateforme: &[],
@@ -265,6 +265,7 @@ fn decodeurs_jusqu_aux_registres_sans_gcd() {
             last_bus: 255,
         }];
         let obs = mmio::Observation {
+            traces:&mmio::Traces::default(),
             carte: &carte,
             pas: 40,
             unites: &unites,
@@ -275,6 +276,47 @@ fn decodeurs_jusqu_aux_registres_sans_gcd() {
             natif: Some(r),
             fonctions: &fs,
         };
+        // Le même chemin que la machine, avec des descripteurs explicitement synthétiques.
+        let longueur=0x1000_0000u64;
+        let plage=[ecam.to_le_bytes(),longueur.to_le_bytes()].concat();
+        let mut runtime=[0u8;40];
+        runtime[0]=11;
+        runtime[8..16].copy_from_slice(&ecam.to_le_bytes());
+        runtime[24..32].copy_from_slice(&(longueur/4096).to_le_bytes());
+        runtime[32]=1;
+        runtime[39]=128;
+        let msi=mmio::Observation{carte:&runtime,..obs};
+        assert!(msi.pont(&fs).is_ok());
+        let trace=msi.traces.efi.get().unwrap();
+        assert_eq!((trace.base,trace.taille,trace.genre,trace.refus),(ecam,longueur,11,false));
+        for (i,valeur) in [(0,5),(0,6),(0,0),(16,1),(24,1),(32,9),(33,32)] {
+            let mut mauvais=runtime;
+            mauvais[i]=valeur;
+            assert!(mmio::Observation{carte:&mauvais,..obs}.pont(&fs).is_err());
+        }
+        for titulaire in [0u32,1,2,3,5,7,9] {
+            let mut fait=[0u8;40];
+            fait[..16].copy_from_slice(&plage);
+            fait[16]=1;
+            fait[32]=1;
+            fait[36..].copy_from_slice(&titulaire.to_le_bytes());
+            let pi=Ressources{interdits:&plage,faits_pi:Some(&fait),pi_complet:true,
+                ecam_reserve:true,..ressources};
+            pi.verifier_faits().unwrap();
+            let test=mmio::Observation{ressources:Some(pi),..obs};
+            assert_eq!(test.pont(&fs).is_ok(),matches!(titulaire,0|5|7|9));
+            let f=pi.fait(0).unwrap();
+            assert!(!f.compatible((ecam,4096),true));
+            assert_eq!(f.compatible((ecam,longueur),false),titulaire==0);
+            assert!(!(rapport::apertures::FaitPi {attributs:0x2001,..f}).compatible((ecam,longueur),true));
+            assert!(!(rapport::apertures::FaitPi {capacites:9,..f}).compatible((ecam,longueur),true));
+            if titulaire==9 {
+                assert!(!(rapport::apertures::FaitPi {genre:3,..f}).compatible((ecam,longueur),true));
+            }
+            fait[0]=1;
+            assert!(Ressources{faits_pi:Some(&fait),interdits:&plage,pi_complet:true,..ressources}
+                .verifier_faits().is_err());
+        }
         let pont = obs.pont(&fs).unwrap();
         let titres = obs.decodeurs_vtd(&pont).unwrap();
         for (&p, role) in unites.unites.iter().zip(roles) {

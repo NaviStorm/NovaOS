@@ -9,13 +9,6 @@ extern void nova_usb_garder_pairs(uint32_t *, size_t);
 extern void nova_usb_gcd(uint64_t,uint64_t,uint64_t,uint64_t,uint32_t,void *,void *);
 extern void nova_usb_bar_validee(EFI_PCI_IO_PROTOCOL *,uint64_t,uint64_t,uint64_t,void *);
 
-static bool nova_usb_code_image(const struct nova_carte *carte, const EFI_LOADED_IMAGE_PROTOCOL *img,
-                                const void *fonction) {
-    uintptr_t base=(uintptr_t)img->ImageBase, p=(uintptr_t)fonction;
-    return base && img->ImageSize && img->ImageSize<=UINT64_MAX-base &&
-        p>=base && p-base<img->ImageSize && nova_disponible(carte,fonction,true);
-}
-
 static void nova_usb_identifier_producteur(const struct nova_carte *carte, const struct nova_liste *l,
                                           const struct nova_gcd *e) {
     EFI_HANDLE parent=nova_usb_parent(e->base,e->taille);
@@ -51,11 +44,11 @@ static void nova_usb_identifier_producteur(const struct nova_carte *carte, const
         nova_disponible(carte,allocateur,false)<4*sizeof(void *)) return;
     nova_usb_etape(5);
     // GetNextRootBridge/GetAllocAttributes/StartBusEnumeration et NotifyPhase sont de la même image.
-    for (unsigned i=0;i<4;i++) if (!nova_usb_code_image(carte,img,allocateur[i])) return;
+    for (unsigned i=0;i<4;i++) if (!nova_code_image(carte,img,allocateur[i])) return;
     nova_usb_etape(6);
-    if (!nova_usb_code_image(carte,img,(void *)root->Configuration) ||
-        !nova_usb_code_image(carte,img,(void *)root->Pci.Read) ||
-        !nova_usb_code_image(carte,img,(void *)root->Mem.Read)) return;
+    if (!nova_code_image(carte,img,(void *)root->Configuration) ||
+        !nova_code_image(carte,img,(void *)root->Pci.Read) ||
+        !nova_code_image(carte,img,(void *)root->Mem.Read)) return;
     nova_usb_etape(7);
     nova_usb_producteur(e->base,e->taille);
 }

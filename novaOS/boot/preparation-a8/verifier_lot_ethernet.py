@@ -21,6 +21,18 @@ def relire(dossier, police):
     # Ordre des démarrages, y compris le contrôle historique intercalé.
     cpu = {"standard": 4, "qr": 2, "mono": 1, "six": 6, "huit": 8,
            "ancien_fragment": 4, "standard_fragment": 4, "qr_fragment": 4}
+    if "standard_haut" in q["cas"]:
+        cpu.update(standard_haut=4,qr_haut=2)
+        for nom, cas in q["cas"].items():
+            if nom == "ancien_fragment":
+                continue
+            exiger(any("titulaire reservation coeur DXE" in ligne for ligne in cas["serie"])
+                   and any("PI ECAM compatible" in ligne for ligne in cas["serie"]),
+                   "Réservation ECAM du coeur DXE non identifiée")
+        for nom in ("standard_haut","qr_haut"):
+            f=q["cas"][nom]["frontiere"]
+            exiger(f["physique"]==1<<32 and f["va"]-f["offset"]==1<<32 and f["ram"][2]==0,
+                   "HHDM haut absent")
     exiger(set(q["cas"]) == set(q["banques"]) == set(cpu), "Inventaire des démarrages")
     precedent = q["original"]
     bases = q["banques"]["standard"]["avant"]["bases"]
@@ -61,10 +73,11 @@ def relire(dossier, police):
             exiger(pixels == r["pixels"] and not pixels["divergents"] and
                    "A8 Pilotes actifs 0 | DMA non attribue" in r["serie"] and
                    "A8 VERDICT PASSIF OK | arret local | A8 ferme" in r["serie"], f"{cas} : verdict")
-        lignes = archive.read("pages-qr_fragment.txt").decode().splitlines()
-        raw = assembler(lignes)
-        exiger(q["optique_fragment"] == dict(pages=len(lignes), octets=len(raw),
-               sha256=hashlib.sha256(raw).hexdigest()) and not decoder(raw)["budget_epuise"], "QR fragmenté")
+        for suffixe in (["_fragment", "_haut"] if "qr_haut" in cpu else ["_fragment"]):
+            lignes = archive.read("pages-qr"+suffixe+".txt").decode().splitlines()
+            raw = assembler(lignes)
+            exiger(q["optique"+suffixe] == dict(pages=len(lignes), octets=len(raw),
+                   sha256=hashlib.sha256(raw).hexdigest()) and not decoder(raw)["budget_epuise"], "QR "+suffixe)
     arm = q["arm"]
     originaux = arm["retrait"]["originaux"]
     exiger(arm["retrait"]["copie_supprimee"] and arm["prevol"]["gic"] == 2 and
@@ -76,7 +89,7 @@ def relire(dossier, police):
                and s["code_lecture_seule"] and s["sha256"] == originaux and b["avant"]["fichier"] == precedent
                and b["avant"]["bases"] == b["apres"]["bases"], f"ArmVirt {n} CPU")
         precedent = b["apres"]["fichier"]
-    print("Sept terminaux passifs, témoin R02 et quatre rendez-vous ArmVirt vérifiés.")
+    print(f"{len(cpu)-1} terminaux passifs, témoin R02 et quatre rendez-vous ArmVirt vérifiés.")
 
 
 if __name__ == "__main__":

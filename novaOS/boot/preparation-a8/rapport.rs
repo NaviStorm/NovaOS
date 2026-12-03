@@ -178,7 +178,7 @@ pub fn lire(page: &[u8]) -> Result<Rapport<'_>, &'static str> {
             };
             let mut rest=&page[start+annexe.len()..];
             let mut fixes=0;
-            if matches!(version,0x46590001|0x46590002) {
+            if matches!(version,0x46590001|0x46590002|0x46590003) {
                 let fin=rest.len().checked_sub(32).ok_or("statistiques PCI absentes")?;
                 let stats=&rest[fin..];
                 if &stats[..8]!=b"NVSTAT01" || mot(stats,28)!=0 {return Err("statistiques PCI inconnues");}
@@ -187,7 +187,7 @@ pub fn lire(page: &[u8]) -> Result<Rapport<'_>, &'static str> {
                 let debut=fin.checked_sub(taille).ok_or("faits PCI tronques")?;
                 fixes_observees=&rest[debut..fin];
                 rest=&rest[..debut];
-                if version==0x46590002 {
+                if matches!(version,0x46590002|0x46590003) {
                     if d.etape!=0 || d.detail & !63!=0 || (d.detail&32!=0 && page[121]!=0) {
                         return Err("provenance native partielle");
                     }
@@ -214,7 +214,7 @@ pub fn lire(page: &[u8]) -> Result<Rapport<'_>, &'static str> {
                     }
                 }
             }
-            if !matches!(version,0|0x46590001|0x46590002) || d.hote>5 || page[121]>1 || page[122]>1 || (d.etape==0 && page[123]!=0) ||
+            if !matches!(version,0|0x46590001|0x46590002|0x46590003) || d.hote>5 || page[121]>1 || page[122]>1 || (d.etape==0 && page[123]!=0) ||
                 (d.hote<4 && d.pcie!=0) || (d.hote!=4 && d.mch!=0) {
                 return Err("entete ressources incoherente");
             }
@@ -222,6 +222,13 @@ pub fn lire(page: &[u8]) -> Result<Rapport<'_>, &'static str> {
                 let pci=mot(page,124) as usize;
                 let mmio=mot(page,128) as usize;
                 let autre=mot(page,132) as usize;
+                let faits_pi=if version==0x46590003 {
+                    let taille=autre.checked_mul(40).ok_or("taille faits PI")?;
+                    let borne=rest.len().checked_sub(taille).ok_or("faits PI tronques")?;
+                    let (plages,faits)=rest.split_at(borne);
+                    rest=plages;
+                    Some(faits)
+                } else {None};
                 if fixes>pci || pci+mmio+autre!=rest.len()/16 || rest.len()%16!=0 ||
                     (page[121]==0 && (mmio!=0 || autre!=0 || page[122]!=0)) ||
                     apertures::plages(rest).any(|(b,n)| n==0 || b.checked_add(n).is_none()) {
@@ -233,9 +240,10 @@ pub fn lire(page: &[u8]) -> Result<Rapport<'_>, &'static str> {
                 if apertures::plages(f).zip(fixes_observees.chunks_exact(24)).any(|((b,n),e)| n!=4096 || b!=large(e,0)) {
                     return Err("geometrie exclusion fixe");
                 }
-                ressources=Some(apertures::Ressources {pci:p,fixes:f,plateforme:m,interdits:x,
+                ressources=Some(apertures::Ressources {pci:p,fixes:f,plateforme:m,interdits:x,faits_pi,
                     pi_complet:page[121]==1,ecam_reserve:page[122]==1,
                     pont:(d.hote>=4).then_some((d.pcie,d.mch))});
+                ressources.unwrap().verifier_faits()?;
             } else {
                 if page[124..136].iter().any(|b|*b!=0) { return Err("annexe partielle"); }
                 if !rest.is_empty() {

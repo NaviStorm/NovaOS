@@ -69,6 +69,28 @@ fn msi_sans_dxe_remise_complete_et_non_interchangeable() {
     r[200..208].copy_from_slice(b"NVSTAT01");
     r[212] = 1;
     r[216] = 1;
+    let mut v3=r.clone();
+    v3[76]=3;
+    v3[90]=0;
+    v3[121]=1;
+    v3[132]=1;
+    let mut pi=[0u8;56];
+    pi[3]=0xe0;
+    pi[11]=0x10;
+    pi.copy_within(0..16,16);
+    pi[32]=1;
+    pi[48]=1;
+    pi[52]=5;
+    v3.splice(168..168,pi);
+    let n=v3.len() as u32;
+    v3[80..84].copy_from_slice(&n.to_le_bytes());
+    let preuve=rapport::lire(&v3).unwrap().ressources.unwrap().fait(0).unwrap();
+    assert!(preuve.compatible((0xe0000000,0x10000000),true));
+    for i in [132,184,192,223] {
+        let mut faux=v3.clone();
+        faux[i]^=1;
+        assert!(rapport::lire(&faux).is_err());
+    }
     let inv = rapport::lire(&r).unwrap();
     assert!(!inv.ressources.unwrap().pi_complet);
     disponible(0x62012671, 0x62012671).unwrap();

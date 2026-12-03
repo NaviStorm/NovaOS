@@ -130,8 +130,14 @@ def verify(folder):
                 require({"private multiline input","private option redacted","Ctrl+C running interpreter","ELF documentation",
                          "Ctrl+D on empty prompt","unknown=127","ambiguous double Tab across physical releases"}.issubset(r["checks"]),"missing functional observation")
             if case=="pixels":
+                caret, candidates = 32, 2048  # Historical 16x16 captures.
+                if "surface_size" in r:
+                    from trame import raster
+                    font = raster(*r["surface_size"])
+                    caret, candidates = 2*font.dx, 8*font.dx*(font.dy-2)
+                    require(r["glyph_sha256"]==hashlib.sha256(font.glyph("q")).hexdigest(),"glyph")
                 require(len(r["pixel_samples_us"])==len(r["capture_samples_us"])==96 and
-                        {"32 caret pixels/move/erase","2048 independent pixels for both double-Tab candidates"}.issubset(r["checks"]),"pixel run")
+                        {f"{caret} caret pixels/move/erase",f"{candidates} independent pixels for both double-Tab candidates"}.issubset(r["checks"]),"pixel run")
                 timings["pixels"].extend(r["pixel_samples_us"])
                 timings["capture"].extend(r["capture_samples_us"])
             if case=="endurance":

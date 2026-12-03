@@ -24,7 +24,15 @@ struct nova_erreur_brute { uint64_t magic, a, b, c; };
 // Diagnostic de la fenêtre mémoire de la racine la plus proche du BAR, avec
 // le nombre de fenêtres examinées et de couvertures productrices complètes.
 struct nova_route_photo { uint64_t pci,hote,longueur,fenetres,productrices; };
+// Faits PI sérialisables, sans exposer les handles du firmware.
+struct nova_fait_pi {
+    uint64_t base, taille, capacites, attributs;
+    uint32_t type, titulaire;
+};
+_Static_assert(sizeof(struct nova_fait_pi)==40,"fait PI");
 struct nova_liste {
+    struct nova_fait_pi *faits_pi;
+    EFI_HANDLE racine_unique;
     struct nova_route_photo route;
     struct {uint64_t magic,cap,ep,dmi;} pont_efi;
     EFI_HANDLE appareil;
@@ -303,6 +311,13 @@ echec:
     return false;
 }
 enum nova_pi { NOVA_PI_ABSENT, NOVA_PI_INVALIDE, NOVA_PI_COMPLET };
+static bool nova_code_image(const struct nova_carte *carte, const EFI_LOADED_IMAGE_PROTOCOL *img,
+                                const void *fonction) {
+    uintptr_t base=(uintptr_t)img->ImageBase, p=(uintptr_t)fonction;
+    return base && img->ImageSize && img->ImageSize<=UINT64_MAX-base &&
+        p>=base && p-base<img->ImageSize && nova_disponible(carte,fonction,true);
+}
+
 #ifdef NOVA_OBSERVER_XHCI
 #include "nova_gcd_usb.h"
 #endif
@@ -410,6 +425,38 @@ static unsigned nova_allocation_spi(uint64_t base,EFI_HANDLE enfant) {
     if (m.p) gBS->FreePool(m.p);
     return etat;
 }
+// Un ImageHandle seul ne désigne pas le propriétaire du décodeur.
+// Exiger le producteur du pont unique et le code de ses deux protocoles.
+static uint32_t nova_titulaire_pi(const struct nova_carte *m, const struct nova_liste *l,
+                                const struct nova_gcd *e, const struct nova_dxe *dxe, uint64_t pcie) {
+    uint32_t droits=(e->image ? 1u : 0u) | (e->appareil ? 2u : 0u);
+    unsigned taille=(pcie>>1)&7;
+    if (!(pcie&1) || taille>2 || (pcie&~7ull)!=e->base ||
+        e->taille!=(0x10000000ull>>taille) || !l->racine_unique || !e->image ||
+        (e->appareil && e->appareil!=l->racine_unique)) return droits;
+    EFI_GUID charge=EFI_LOADED_IMAGE_PROTOCOL_GUID, pont=EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL_GUID;
+    EFI_GUID allocation={0xcf8034be,0x6768,0x4d8b,{0xb7,0x39,0x7c,0xce,0x68,0x3a,0x9f,0xbe}};
+    EFI_LOADED_IMAGE_PROTOCOL *img=NULL;
+    EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL *root=NULL;
+    void **ops=NULL;
+    if (gBS->HandleProtocol(e->image,&charge,(void **)&img) ||
+        !img || nova_disponible(m,img,false)<sizeof(*img) || img->Revision!=EFI_LOADED_IMAGE_PROTOCOL_REVISION ||
+        img->ImageCodeType!=EfiBootServicesCode) return droits;
+    // Une réservation de plateforme peut avoir été enregistrée par le
+    // coeur DXE à partir de la remise initiale. Vérifier les deux services.
+    if (e->type==1 && !e->appareil &&
+        nova_code_image(m,img,(void *)dxe->get_map) &&
+        nova_code_image(m,img,dxe->avant[4])) return droits|8;
+    if (gBS->HandleProtocol(l->racine_unique,&pont,(void **)&root) ||
+        !root || nova_disponible(m,root,false)<sizeof(*root) || root->SegmentNumber || !root->ParentHandle ||
+        gBS->HandleProtocol(root->ParentHandle,&allocation,(void **)&ops) ||
+        !ops || nova_disponible(m,ops,false)<4*sizeof(*ops)) return droits;
+    for (unsigned i=0;i<4;i++) if (!nova_code_image(m,img,ops[i])) return droits;
+    if (nova_code_image(m,img,(void *)root->Configuration) &&
+        nova_code_image(m,img,(void *)root->Pci.Read) &&
+        nova_code_image(m,img,(void *)root->Mem.Read)) droits|=4;
+    return droits;
+}
 static enum nova_pi nova_ressources_pi(struct nova_carte *m,struct nova_liste *l,
                                       struct nova_a8_rapport *r) {
     uint64_t pcie=r->pcie;
@@ -487,6 +534,10 @@ static enum nova_pi nova_ressources_pi(struct nova_carte *m,struct nova_liste *l
         if (nova_mmio_pi_libre(e))
             ok=nova_extent_add(l,e->base,e->taille,false);
     }
+    size_t exclus=0;
+    for (UINTN i=0;ok && i<n;i++) if (g[i].type && !nova_mmio_pi_libre(&g[i])) exclus++;
+    if (exclus && (exclus>NOVA_BUDGET_REMIS/sizeof(*l->faits_pi) ||
+        gBS->AllocatePool(EfiLoaderData,exclus*sizeof(*l->faits_pi),(void **)&l->faits_pi))) ok=false;
     // Garder les exclusions séparément pour les opposer aussi aux décodeurs
     // chipset. Même une description affirmative de DMAR ne lève pas un conflit.
     for (UINTN i=0;ok && i<n;i++) {
@@ -494,9 +545,10 @@ static enum nova_pi nova_ressources_pi(struct nova_carte *m,struct nova_liste *l
         if (e->type!=0 && !nova_mmio_pi_libre(e)) {
             size_t k=l->pci+l->mmio+l->interdits;
             if (!nova_place(l)) {ok=false; break;}
-            struct nova_extent r={e->base,e->taille};
-            memcpy(l->sortie+16*k,&r,16);
-            l->interdits++;
+            struct nova_extent plage={e->base,e->taille};
+            memcpy(l->sortie+16*k,&plage,16);
+            l->faits_pi[l->interdits++]=(struct nova_fait_pi){
+                e->base,e->taille,e->capacites,e->attributs,e->type,nova_titulaire_pi(&actuelle,l,e,dxe,pcie)};
         }
     }
     if (actuelle.p) gBS->FreePool(actuelle.p);
@@ -796,6 +848,7 @@ static void nova_ressources(struct nova_a8_rapport *r, EFI_HANDLE *enfants, stru
         r->etape=8;
         if (!nova_decrire(p,l,true,NULL)) goto fin;
     }
+    if (n==1) l->racine_unique=racines[0];
     l->racines_fin=l->nombre; l->fonctions=r->pci; l->n_fonctions=r->nombre;
     for (UINTN i=0;i<r->nombre;i++) {
         EFI_PCI_IO_PROTOCOL *io=NULL;

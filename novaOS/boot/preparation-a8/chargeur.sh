@@ -30,6 +30,15 @@ patch -p1 < "$d/console-gop.patch"
 if [ "${3:-}" = --novalogs-usb ]; then
     patch -p1 < "$d/../novalogs/usb/limine.patch"
 fi
+test "$#" -le 4
+case "${4:-}" in
+    --test-carte-ancienne|--test-carte-corrigee)
+        # Contre-épreuve réservée aux deux PE jetables du banc Q35.
+        python3 -B "$d/placement_hhdm.py" common/protos/limine.c
+        if [ "$4" = --test-carte-corrigee ]; then patch -p1 < "$d/carte-hhdm.patch"; fi ;;
+    "") patch -p1 < "$d/carte-hhdm.patch" ;;
+    *) exit 2 ;;
+esac
 export PATH="/opt/homebrew/opt/llvm/bin:$PATH"
 rustc=$(rustup which --toolchain stable rustc)
 host=$("$rustc" -vV | sed -n 's/^host: //p')

@@ -58,3 +58,64 @@ def partage(d,read,req):
     put(pointers+8*(i+1),struct.pack('<Q',extra))
     put(resp+8,struct.pack('<Q',count+1))
     return dict(base=base,longueur=size,coupure=cut,type=kind,entrees_avant=count)
+
+
+def frontiere(q, d, lire, symboles, carte):
+    """Constat indépendant avant la première instruction du noyau."""
+    import re
+    from pages_cpu import registres, MASQUE
+
+    def mot(adresse):
+        return int.from_bytes(lire(d,adresse,8),"little")
+
+    offset=mot(mot(symboles["novaos::boot::HHDM"]+40)+8)
+    p=1<<32
+    va=offset+p
+    regions=[e for e in carte["descripteurs"] if e[0]<=p<e[0]+e[1]]
+    if len(regions)!=1 or regions[0][2]!=0:
+        raise ValueError("La frontière doit être de la RAM utilisable")
+    table=registres(q)["CR3"] & MASQUE
+    chemin=[]
+    resolution=None
+    for shift in (39,30,21,12):
+        if not any(b<=table and table+4096<=b+n and t==5 for b,n,t in carte["descripteurs"]):
+            raise ValueError("Table hors des cadres du chargeur")
+        adresse=table+8*((va>>shift)&511)
+        brut=q.call("human-monitor-command",**{"command-line":f"xp /1gx {adresse:#x}"})
+        entree=int(re.search(r":\s*(0x[0-9a-fA-F]+)",brut)[1],16)
+        chemin.append([shift,adresse,entree])
+        if not entree&1:
+            break
+        if shift==12 or (shift in (21,30) and entree&128):
+            masque=(1<<shift)-1
+            resolution=(entree&MASQUE&~masque)|(va&masque)
+            break
+        table=entree&MASQUE
+    efi=mot(symboles["novaos::boot::EFI_MAP"]+40)
+    base,n,pas=(mot(efi+i) for i in (8,16,24))
+    if not 40<=pas<=256 or n%pas or n>16<<20:
+        raise ValueError("Carte EFI")
+    voisins=[]
+    for i in range(0,n,pas):
+        genre,_,debut,_,pages,attr=struct.unpack("<II4Q",lire(d,base+i,40))
+        if debut<=p+4096 and debut+4096*pages>=p-4096:
+            voisins.append([genre,debut,pages,attr])
+    return dict(offset=offset,va=va,ram=regions[0],efi=voisins,chemin=chemin,physique=resolution)
+
+
+def instantane_test(q, carte):
+    """Relire uniquement les sept mots du témoin dans la RAM noyau/modules."""
+    import re
+
+    def mot(p):
+        texte = q.call("human-monitor-command", **{"command-line": f"xp /1gx {p:#x}"})
+        return int(re.search(r":\s*(0x[0-9a-fA-F]+)", texte)[1], 16)
+
+    for base, taille, genre in carte["descripteurs"]:
+        if genre != 6 or base % 4096 or taille % 4096 or not taille:
+            continue
+        for p in (base, base+taille-4096):
+            if mot(p) == 0x5445535448444d32:
+                noms = ("avant", "dernier_avant", "apres", "dernier_apres", "copies", "dernier_copie")
+                return {nom: mot(p+8*i) for i, nom in enumerate(noms, 1)}
+    raise ValueError("Témoin descripteurs absent des bords des modules")

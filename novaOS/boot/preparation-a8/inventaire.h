@@ -159,7 +159,7 @@ static void nova_modele(char sortie[64]) {
 // Annexe descriptive dans la remise privée. En cas d'échec aucun intervalle
 // utilisable par le mappeur n'est sérialisé, même si plusieurs BAR ont été lus.
 #define NOVA_FAITS_V1 0x46590001u
-#define NOVA_FAITS_V2 0x46590002u
+#define NOVA_FAITS_V3 0x46590003u
 struct nova_statistiques {
     uint64_t magic;
     uint32_t fixes, fonctions_finies, exclusions_pci, attribuees, incertaines, reserve;
@@ -254,9 +254,9 @@ fin:;
     size_t corps=entete+longueur+(brut ? sizeof(l.erreur) : 0)+(provenance ? 24 : 0)+(route ? sizeof(l.route) : 0)+(pont ? sizeof(l.pont_efi) : 0);
     bool natif=r->complet && !r->etape && l.pci && l.fonctions_finies==r->nombre;
     size_t annexe=sizeof(stats)+stats.fixes*sizeof(struct nova_fixe)
-        +(natif ? l.pci*sizeof(struct nova_origine_pci) : 0);
+        +(natif ? l.pci*sizeof(struct nova_origine_pci)+l.interdits*sizeof(struct nova_fait_pi) : 0);
     if (r->complet && annexe<=NOVA_BUDGET_REMIS && corps<=NOVA_BUDGET_REMIS-annexe) {
-        r->reserve=natif ? NOVA_FAITS_V2 : NOVA_FAITS_V1;
+        r->reserve=natif ? NOVA_FAITS_V3 : NOVA_FAITS_V1;
         r->octets=corps+annexe;
     } else if (r->complet) {
         // Aucun repli vers une ancienne remise qui perdrait les exclusions fixes.
@@ -273,9 +273,14 @@ fin:;
     }
     if (pont) memcpy((uint8_t *)final+corps-sizeof(l.pont_efi),&l.pont_efi,sizeof(l.pont_efi));
     if (longueur) memcpy((uint8_t *)final+entete,l.sortie,longueur);
-    if (r->reserve==NOVA_FAITS_V1 || r->reserve==NOVA_FAITS_V2) {
+    if (r->reserve==NOVA_FAITS_V1 || r->reserve==NOVA_FAITS_V3) {
         uint8_t *p=(uint8_t *)final+corps;
         if (natif) {
+            if (l.interdits) {
+                size_t octets=l.interdits*sizeof(*l.faits_pi);
+                memcpy(p,l.faits_pi,octets);
+                p+=octets;
+            }
             // Même ordre que les exclusions CPU, SPI en tête.
             size_t k=0;
             for (unsigned passe=0;passe<2;passe++) for (size_t i=0;i<l.nombre;i++) {
@@ -299,6 +304,7 @@ fin:;
         }
         memcpy(p,&stats,sizeof stats);
     }
+    if (l.faits_pi) gBS->FreePool(l.faits_pi);
     if (l.entrees) gBS->FreePool(l.entrees);
     if (l.sortie) gBS->FreePool(l.sortie);
     if (r!=&initial) gBS->FreePool(r);

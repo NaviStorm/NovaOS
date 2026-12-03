@@ -19,13 +19,13 @@ from regression import attendre, lire_serie
 TAILLE = 4_005_560_320
 
 
-def demarrer(dossier, image, digest, banque, fd, elf, qr, *, n=None, topo=None, ram=384, x2=False, fragment=False, ancien=False, pairs=False, pages=False):
+def demarrer(dossier, image, digest, banque, fd, elf, qr, *, n=None, topo=None, ram=384, x2=False, fragment=False, ancien=False, pairs=False, pages=False, haute=False, manque=False, placement_test=False, dimensions=(1024,768)):
     n = n or (2 if qr else 4)
     from fragmentation_r02 import observer, partage, symboles_image
-    sym = symboles_image(image) if ancien else live.symboles(elf, ['nova_a8_terminal'])
+    sym = symboles_image(image) if ancien else live.symboles(elf, ['nova_a8_terminal']+(['novaos::boot::HHDM','novaos::boot::EFI_MAP'] if haute else []))
     with image.open('r+b') as media, image.open('rb') as ro, live.machine(
             dossier, image, FW, banque, ram, topo or n, iommu=True, profil_a8=True, banque_a8=fd,
-            cpu_model='max,vendor=GenuineIntel,'+('+' if x2 else '-')+'x2apic', dimensions=(1024,768),
+            cpu_model='max,vendor=GenuineIntel,'+('+' if x2 else '-')+'x2apic', dimensions=dimensions, ram_haute=haute,
             supports=[media], lectures_novalogs=[ro]) as q, debugger() as d:
         evenements = tuple(dict.fromkeys(EVENEMENTS + ECRITURES_XHCI + live.TRACE + ('vtd_reg_read',)))
         for e in evenements:
@@ -56,7 +56,32 @@ def demarrer(dossier, image, digest, banque, fd, elf, qr, *, n=None, topo=None, 
         trace=Path('transactions.log')
         debut=trace.stat().st_size
         carte=observer(d,live.gmem,sym['novaos::boot::MAP'])
+        frontiere=None
+        if haute:
+            from fragmentation_r02 import frontiere as relever
+            frontiere=relever(q,d,live.gmem,sym,carte)
+            if placement_test:
+                from fragmentation_r02 import instantane_test
+                frontiere["instantane"] = instantane_test(q,carte)
+            require(frontiere["va"]==0xffff800100000000 and
+                    frontiere["physique"]==(None if manque else 1<<32),"Traduction haute à nova_start")
         fixture=partage(d,live.gmem,sym['novaos::boot::MAP']) if fragment else None
+        if manque:
+            q.call("cont")
+            limite=time.monotonic()+75
+            while not all(x in lire_serie() for x in (b"Missing",b"refus=R02")):
+                if time.monotonic()>limite:
+                    raise ValueError("Témoin Missing absent "+repr(lire_serie()[-350:]))
+                time.sleep(.05)
+            q.call("stop")
+            fin=statistiques(q)
+            journal=lire_serie().decode(errors="replace")
+            require("HHDM herite" in journal and (str(frontiere["va"]) in journal or
+                    "ffff800100000000" in journal.lower()),"Adresse R02 Missing")
+            require(avant==fin and all(v["wr_bytes"]==0 for v in fin.values()),"Supports Missing")
+            q.call("screendump",filename="refus.png",format="png")
+            return dict(carte=carte,frontiere=frontiere,image=digest,avant=avant,terminal=fin,
+                        panique=journal.splitlines()[-6:])
         if ancien and fragment:
             q.call('cont')
             fin_attente=time.monotonic()+40
@@ -124,12 +149,12 @@ def demarrer(dossier, image, digest, banque, fd, elf, qr, *, n=None, topo=None, 
         require(all(Path(p).stat().st_size==24 for p in ('intel.pcap','inconnu.pcap')),'Trames Ethernet')
     empreintes={p:live.digest(dossier/p) for p in ('interne.raw','nvme.raw')}
     require(set(empreintes.values())=={h(bytes(4<<20))} and live.digest(image)==digest,'Empreintes des supports')
-    return dict(cpu=n,ram=ram,pages_cpu=ptes,topologie=topo or str(n),carte=carte,fixture=fixture,
+    return dict(cpu=n,ram=ram,frontiere=frontiere,pages_cpu=ptes,topologie=topo or str(n),carte=carte,fixture=fixture,
                 apics=apics,lapic=[l for l in lignes if 'SMP LAPIC' in l],identifiants=[l for l in lignes if 'materiel=' in l],avant=avant,terminal=fin,empreintes=empreintes,image=digest,pixels=pixels,
                 serie=selection,debut_trace=debut,trace_sha256=h(brut))
 
 
-def campagne(root, r02=False, cas_demandes=None):
+def campagne(root, r02=False, cas_demandes=None, haute=False):
     root=root.resolve(strict=True)
     require((NOVA.parent.parent/'OS-build/novalogs-usb-physique').resolve() in root.parents
             and not root.stat().st_mode & 0o077 and shutil.disk_usage(root).free>32<<30,'Répertoire privé')
@@ -162,6 +187,9 @@ def campagne(root, r02=False, cas_demandes=None):
                                ancien_fragment=dict(ancien=True,fragment=True,**pairs),
                                standard_fragment=dict(fragment=True,**pairs),
                                qr_fragment=dict(fragment=True,**pairs))
+            if haute:
+                profils.update(standard_haut=dict(n=4,ram=1536,haute=True,dimensions=(1920,1080)),
+                               qr_haut=dict(n=2,ram=768,haute=True,dimensions=(1280,720)))
             if cas_demandes:
                 profils={cas:profils[cas] for cas in cas_demandes}
             for cas,params in profils.items():
@@ -191,5 +219,6 @@ if __name__=='__main__':
     p.add_argument('racine',type=Path)
     p.add_argument('--r02',action='store_true')
     p.add_argument('--cas',nargs='+',help='Sélection pour la reprise ciblée d’une campagne')
+    p.add_argument("--haute",action="store_true")
     args=p.parse_args()
-    campagne(args.racine,args.r02,args.cas)
+    campagne(args.racine,args.r02,args.cas,args.haute)

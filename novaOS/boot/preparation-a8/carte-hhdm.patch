@@ -1,0 +1,24 @@
+--- a/common/protos/limine.c
++++ b/common/protos/limine.c
+@@ -195,9 +195,19 @@
+         map_pages(pagemap, direct_map_offset, 0, VMM_FLAG_WRITE, 0x100000000);
+     }
+
+-    size_t _memmap_entries = memmap_entries;
+-    struct memmap_entry *_memmap =
+-        ext_mem_alloc(_memmap_entries * sizeof(struct memmap_entry));
++    // The allocation itself can split one usable interval into three.
++    // Count the sorted descriptors *after* it, before allocating any tables.
++    // Keep the exact same snapshot for both RAM and framebuffer passes.
++    size_t capacity, bytes;
++    if (__builtin_add_overflow(memmap_entries, (size_t)2, &capacity) ||
++        __builtin_mul_overflow(capacity, sizeof(struct memmap_entry), &bytes) ||
++        bytes > SIZE_MAX - 4095)
++        panic(false, "limine: HHDM snapshot size overflow");
++    struct memmap_entry *_memmap = ext_mem_alloc(bytes);
++    const size_t _memmap_entries = memmap_entries;
++    if (_memmap_entries > capacity)
++        panic(false, "limine: HHDM snapshot grew beyond allocation");
++
+     for (size_t i = 0; i < _memmap_entries; i++)
+         _memmap[i] = memmap[i];

@@ -88,17 +88,15 @@ def verify_ppm(path,char):
         if f.readline().strip()!=b"255" or width<32 or height<52:raise ValueError("display geometry")
         data=f.read()
     if len(data)!=width*height*3:raise ValueError("short display")
-    patterns={"a":bytes.fromhex("00001e303e336e00"),"q":bytes.fromhex("00006e33333e3078")}
-    cell=bytearray()
-    for y in range(16):
-        for x in range(16):
-            off=3*((36+y)*width+16+x)
-            rgb=data[off:off+3]
-            expected=(232,241,251) if patterns[char][y//2]&(1<<(x//2)) else (16,24,39)
-            if rgb!=bytes(expected):raise ValueError(("display glyph",char,x,y,rgb.hex(),width,height))
-            cell+=rgb
-    return {"glyph":char,"width":width,"height":height,"verified_pixels":256,
-            "cell_sha256":hashlib.sha256(cell).hexdigest()}
+    from trame import raster
+    font = raster(width, height)
+    x, y = font.dx, font.dx + font.dy
+    cell = b"".join(data[3*(line*width+x):3*(line*width+x+font.dx)]
+                    for line in range(y, y+font.dy-2))
+    if cell != font.glyph(char):
+        raise ValueError(("display glyph", char, width, height))
+    return {"glyph":char, "width":width, "height":height, "font":"Spleen",
+            "verified_pixels":len(cell)//3, "cell_sha256":hashlib.sha256(cell).hexdigest()}
 
 def cell(args, arch, case, output):
     ps2 = case.startswith("ps2")

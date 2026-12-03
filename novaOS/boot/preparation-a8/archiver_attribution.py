@@ -47,7 +47,10 @@ def archiver(q, banc, dossier, police):
         json.dump(acteurs, f, indent=2, sort_keys=True)
         f.write("\n")
     with ZipFile(dossier / "traces.zip", "x") as z:
-        for cas, cle in (("qr", "optique"), ("qr_fragment", "optique_fragment")):
+        optiques = [("qr", "optique"), ("qr_fragment", "optique_fragment")]
+        if "qr_haut" in resultat["cas"]:
+            optiques.append(("qr_haut", "optique_haut"))
+        for cas, cle in optiques:
             brut = (q / (cas + ".bin")).read_bytes()
             pages = q / f"pages-{cas}.txt"
             membre(z, pages.name, pages.read_bytes())

@@ -38,7 +38,7 @@ def enregistrer(nom, contenu):
 
 
 @contextmanager
-def machine(dossier, image, fw, magasin, ram, cpus, video=True, *, cpu_model="max", tcg_threads="multi", supports=(), iommu=False, reserve=None, profil_a8=False, magasin_lecture_seule=False, banque_a8=None, dimensions=None, controleur_video="VGA", deux_racines=False, collecte_longue=False, lectures_novalogs=(), remap_irq=False, pont_nvme=False):
+def machine(dossier, image, fw, magasin, ram, cpus, video=True, *, cpu_model="max", tcg_threads="multi", supports=(), iommu=False, reserve=None, profil_a8=False, magasin_lecture_seule=False, banque_a8=None, dimensions=None, controleur_video="VGA", deux_racines=False, collecte_longue=False, lectures_novalogs=(), remap_irq=False, pont_nvme=False, ram_haute=False):
     dossier.mkdir()
     avant = Path.cwd()
     os.chdir(dossier)
@@ -62,7 +62,8 @@ def machine(dossier, image, fw, magasin, ram, cpus, video=True, *, cpu_model="ma
         if controleur_video != "VGA" and not (controleur_video=="bochs-display" and profil_a8 and banque_a8):
             raise ValueError("Contrôleur vidéo hors banc passif")
         vga = controleur_video if dimensions is None else controleur_video+",xres=%d,yres=%d" % dimensions
-        args = ["qemu-system-x86_64", "-machine", "q35,smm=on", "-accel", f"tcg,thread={tcg_threads}",
+        machine_q35 = "q35,smm=on" + (",max-ram-below-4g=512M" if ram_haute else "")
+        args = ["qemu-system-x86_64", "-machine", machine_q35, "-accel", f"tcg,thread={tcg_threads}",
                 "-cpu", cpu_model, "-m", str(ram), "-smp", str(cpus), "-nodefaults",
                 *(["-device", vga] if video else []), "-display", "none", "-serial", "file:serie.log",
                 "-qmp", "stdio", "-monitor", "none", "-S", "-no-reboot", "-no-shutdown",
