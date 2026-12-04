@@ -18,7 +18,7 @@ La MOA confirme deux démarrages réussis de [cette image](v025-ecam-pcie/README
 | Retraits RO/NX/UC | 0 vérifié, 0 incertain |
 | Admission | DRHD 0/4, pilotes actifs 0 |
 
-Le MSI reste indisponible pour cette série. La dérogation MOE couvre la poursuite du travail. La fusion attend les deux machines sur le nouveau candidat. Ces observations ne mesurent ni les E/S internes ni l’isolation DMA. A8 réseau physique reste fermé.
+Le MSI reste indisponible pour cette série. La dérogation MOE couvre la poursuite du travail. La fusion attend les deux machines sur le [nouveau candidat](v025-geometrie-ecam/README.md). Ces observations ne mesurent ni les E/S internes ni l’isolation DMA. A8 réseau physique reste fermé.
 
 ### MSI et Dynabook · image passive aca72410
 

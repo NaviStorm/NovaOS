@@ -1,0 +1,33 @@
+{
+  "essais": [
+    {
+      "bases_identiques": true,
+      "copie_retiree": true,
+      "essai": "delai-invalide",
+      "noyau": "25cda87f5ec7891bd87a914972219b35afb663c0deaa1375770d96e44e69405f",
+      "sha256_prives": {
+        "essai.log": "027c954f86e67991b690c74f25901231b2ac29cbd59b786df931aff4b5adc76f",
+        "retrait.json": "8e562858ee37894979b6d40f3f56569c24c44f191653efa6e4bd3399aac31798",
+        "suite/controle.json": "9d4b18e7df2e49117c75ab0acdfdb11b0f1c79fa6a57795669a7d8e38c1b441e",
+        "suite/ethernet.pcap": "6721be11987e3920e0154f69e7667954aafc96a85a63dc491f8609d69d91c921",
+        "suite/serie.log": "e80da7187b805222b394962d3a3e751669d22c78c6c8003f98c4842a8fc564d9"
+      },
+      "verrou_libere": true
+    },
+    {
+      "bases_identiques": true,
+      "copie_retiree": true,
+      "essai": "avant-seconde-capture",
+      "noyau": "91613150effbb7d757c95710e0f35c3c5fb98c13931baa32099021ee504d995f",
+      "sha256_prives": {
+        "essai.log": "fa4ca63a7954b52c508744d7ea53aac64af713b9833252e83c982fe958d44c17",
+        "retrait.json": "8e562858ee37894979b6d40f3f56569c24c44f191653efa6e4bd3399aac31798",
+        "suite/controle.json": "e7273f7cbac32886360b901188a6bb214113c4023349acf1ffab6b2fbd3fab95",
+        "suite/ethernet.pcap": "02b20e9110ecd65b47962fc2bd7e536298dfd09044e3c407c780cd63ac70d074",
+        "suite/serie.log": "0f26ea2a68fd9e7bf479b4a27b1202b320d793317d90cd3443724b9813a9525f"
+      },
+      "verrou_libere": true
+    }
+  ],
+  "route_invalide_sha256": "d77b43c90d454f6af4fa31afda5adac28e7697ce4afbb0b9171dacccbfe25d9c"
+}

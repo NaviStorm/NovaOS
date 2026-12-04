@@ -26,9 +26,33 @@ def horodatages(pcap):
     return dates
 
 
-def relire(dossier):
+def verifier_geometrie(dossier, q):
+    # Le profil long historique reste relisible séparément. Il ne doit
+    # jamais valider une livraison qui revendique une perte sur la liaison.
+    exiger(q["taille"] == 4_005_560_320 and q["copie_supprimee"], "Image ou retrait")
+    for nom, cas in q["cas"].items():
+        if nom != "ancien_fragment":
+            exiger("A8 PCIEXBAR 256 Mio | MCFG seg0 1 plages 256 bus | dernier 255 decimal"
+                   in cas["serie"], f"Géométrie Q35 {nom}")
+    with ZipFile(dossier / "traces.zip") as z:
+        for arch in ("arm64", "x86_64"):
+            texte = z.read(f"hotes/releve-{arch}.log").decode().splitlines()
+            for attendu in ("simulation PCIEXBAR=e0000000 MCFG=0..255 DRHD=2 retraits=1337",
+                            "simulation PCIEXBAR=c0000000 MCFG=0..88 DRHD=4 retraits=2425"):
+                exiger(texte.count(attendu) == 1, f"Parcours simulé {arch}")
+    with ZipFile(dossier / "ethernet.zip") as z:
+        o = json.loads(z.read("suite/controle.json"))["ovmf"]
+        l = o.get("liaison", {})
+        exiger(l.get("pendant_perte") and l.get("tours") == [96]*3 and
+               len(set(l["pertes_tx_base_un"])) == 3 and "suite/livraison.pcap" in z.namelist(),
+               "Deux captures, pertes et progression simultanée obligatoires")
+
+
+def relire(dossier, geometrie=False):
     verifier(dossier)
     q = json.loads((dossier / "qualification.json").read_bytes())
+    if geometrie:
+        verifier_geometrie(dossier, q)
     attendus = {"standard", "mono", "six", "huit", "qr", "standard_fragment",
                 "qr_fragment", "standard_haut", "qr_haut"}
     exiger(set(q["cas"]) == attendus | {"ancien_fragment"}, "Matrice passive")
@@ -75,4 +99,6 @@ def relire(dossier):
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("dossier", type=Path)
-    relire(p.parse_args().dossier)
+    p.add_argument("--geometrie", action="store_true", help="Exiger aussi les deux simulations et le profil à pertes réelles")
+    args = p.parse_args()
+    relire(args.dossier, args.geometrie)

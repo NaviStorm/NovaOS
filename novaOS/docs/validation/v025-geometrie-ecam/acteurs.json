@@ -1,0 +1,119 @@
+{
+  "apres": {
+    "bases": {
+      "CustomMode": {
+        "donnees": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+        "metadonnees": "7efde6b4c79948d341109d1e0eda4fdd813511e0efa0b5cbcf9ccc561994294c"
+      },
+      "KEK": {
+        "donnees": "f7b69ebd6b7ea5e08747a80187e97bebc6a6aceb5e82999b637fd6b8b707d5b3",
+        "metadonnees": "a072fdf2f1d48279c96f55ec17ee76135a4677ea7f64605de4c12dd1ec3677b2"
+      },
+      "PK": {
+        "donnees": "469735e2a7d596eef588ccf67214e12fe606d2691571d3e525d77cbe1db056dd",
+        "metadonnees": "9a660fcdcd7bff84c8a9296a978fbc0c289b65d4c20479bb2a43f3704a2b3aeb"
+      },
+      "SecureBootEnable": {
+        "donnees": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+        "metadonnees": "4dea9df1030cf9e3c5458ae7231ccdb363758a08bbd1b4af6521a3e1cd3f773d"
+      },
+      "db": {
+        "donnees": "aae9caa1cc6862699cd06fae9bcd11d8e987e86dd190888bf9eca9b72c1460cb",
+        "metadonnees": "958ff5f12017c30f0c52aac9bd6961444f1d8da0ebd7026e4c1310240a799b3e"
+      },
+      "dbx": {
+        "donnees": "857a88a42c81314554bbc397ec3ce5f6249db5e27c887d3d476635e12443260f",
+        "metadonnees": "92856a78a514cfd1c485a8025951f3736bd47fd67ed866d21f445c0eb27dae9f"
+      }
+    },
+    "exceptions": {
+      "VendorKeysNv": "01",
+      "certdb": "04000000"
+    },
+    "fichier": "09b918b3de3a276cff84ff5284a39a588c190ac1d563f5dd915a013a302c81c9"
+  },
+  "avant": {
+    "bases": {
+      "CustomMode": {
+        "donnees": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+        "metadonnees": "7efde6b4c79948d341109d1e0eda4fdd813511e0efa0b5cbcf9ccc561994294c"
+      },
+      "KEK": {
+        "donnees": "f7b69ebd6b7ea5e08747a80187e97bebc6a6aceb5e82999b637fd6b8b707d5b3",
+        "metadonnees": "a072fdf2f1d48279c96f55ec17ee76135a4677ea7f64605de4c12dd1ec3677b2"
+      },
+      "PK": {
+        "donnees": "469735e2a7d596eef588ccf67214e12fe606d2691571d3e525d77cbe1db056dd",
+        "metadonnees": "9a660fcdcd7bff84c8a9296a978fbc0c289b65d4c20479bb2a43f3704a2b3aeb"
+      },
+      "SecureBootEnable": {
+        "donnees": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+        "metadonnees": "4dea9df1030cf9e3c5458ae7231ccdb363758a08bbd1b4af6521a3e1cd3f773d"
+      },
+      "db": {
+        "donnees": "aae9caa1cc6862699cd06fae9bcd11d8e987e86dd190888bf9eca9b72c1460cb",
+        "metadonnees": "958ff5f12017c30f0c52aac9bd6961444f1d8da0ebd7026e4c1310240a799b3e"
+      },
+      "dbx": {
+        "donnees": "857a88a42c81314554bbc397ec3ce5f6249db5e27c887d3d476635e12443260f",
+        "metadonnees": "92856a78a514cfd1c485a8025951f3736bd47fd67ed866d21f445c0eb27dae9f"
+      }
+    },
+    "exceptions": {},
+    "fichier": "8c09b326b45951f539619b4d0f33e5e8fdbafa1cca9b173468f9df7e4a7725e0"
+  },
+  "base_sonde": "48f4367cefcf1d483a1f46a85c1c5d679702f85c",
+  "image": "ee64bac3a4c8b649d5f15b6d0d258c33acdcec2a10ea0e48987b6e0723deab7d",
+  "journal": [
+    "Ethernet PCI montage profil=1 boite=true racines=[0, 4, 0, 2] pages_IPC=11",
+    "Ethernet PCI issues modele/pilote/port/client=[Exit(0), Exit(0), Exit(0), Exit(0)]",
+    "Ethernet PCI valide profil=1 boite=true trames=288 restitution_CPU=OK",
+    "Ethernet PCI montage profil=1 boite=false racines=[0, 4, 0, 2] pages_IPC=8",
+    "Ethernet PCI issues modele/pilote/port/client=[Exit(0), Exit(0), Exit(0), Exit(0)]",
+    "Ethernet PCI valide profil=1 boite=false trames=288 restitution_CPU=OK",
+    "Ethernet PCI montage profil=2 boite=true racines=[0, 4, 0, 2] pages_IPC=11",
+    "Ethernet PCI issues modele/pilote/port/client=[Exit(0), Exit(0), Exit(0), Exit(0)]",
+    "Ethernet PCI valide profil=2 boite=true trames=288 restitution_CPU=OK",
+    "Ethernet PCI montage profil=2 boite=false racines=[0, 4, 0, 2] pages_IPC=8",
+    "Ethernet PCI issues modele/pilote/port/client=[Exit(0), Exit(0), Exit(0), Exit(0)]",
+    "Ethernet PCI valide profil=2 boite=false trames=288 restitution_CPU=OK",
+    "Ethernet PCI montage profil=3 boite=true racines=[0, 4, 0, 2] pages_IPC=11",
+    "Ethernet PCI issues modele/pilote/port/client=[Exit(0), Exit(0), Exit(0), Exit(0)]",
+    "Ethernet PCI valide profil=3 boite=true trames=288 restitution_CPU=OK",
+    "Ethernet PCI montage profil=3 boite=false racines=[0, 4, 0, 2] pages_IPC=8",
+    "Ethernet PCI issues modele/pilote/port/client=[Exit(0), Exit(0), Exit(0), Exit(0)]",
+    "Ethernet PCI valide profil=3 boite=false trames=288 restitution_CPU=OK",
+    "Ethernet PCI montage profil=1 boite=true racines=[0, 4, 0, 2] pages_IPC=11",
+    "Ethernet PCI issues modele/pilote/port/client=[Exit(0), Exit(5), Exit(11), Exit(11)]",
+    "Ethernet PCI refus profil=1 faute=1 racines_fermees=6 derives_inutilisables=6 restitution_CPU=OK",
+    "Ethernet PCI montage profil=2 boite=true racines=[0, 4, 0, 2] pages_IPC=11",
+    "Ethernet PCI issues modele/pilote/port/client=[Exit(0), Exit(12), Exit(11), Exit(11)]",
+    "Ethernet PCI refus profil=2 faute=2 racines_fermees=6 derives_inutilisables=6 restitution_CPU=OK",
+    "Ethernet PCI montage profil=3 boite=true racines=[0, 4, 0, 2] pages_IPC=11",
+    "Ethernet PCI issues modele/pilote/port/client=[Exit(0), Exit(5), Exit(11), Exit(11)]",
+    "Ethernet PCI refus profil=3 faute=3 racines_fermees=6 derives_inutilisables=6 restitution_CPU=OK",
+    "Ethernet PCI montage profil=1 boite=true racines=[0, 4, 0, 2] pages_IPC=11",
+    "Ethernet PCI issues modele/pilote/port/client=[Exit(0), Exit(12), Exit(5), Exit(11)]",
+    "Ethernet PCI refus profil=1 faute=4 racines_fermees=6 derives_inutilisables=6 restitution_CPU=OK",
+    "Ethernet PCI montage profil=2 boite=true racines=[0, 4, 0, 2] pages_IPC=11",
+    "Ethernet PCI issues modele/pilote/port/client=[Exit(0), Exit(12), Exit(5), Exit(11)]",
+    "Ethernet PCI refus profil=2 faute=5 racines_fermees=6 derives_inutilisables=6 restitution_CPU=OK",
+    "Ethernet PCI montage profil=2 boite=true racines=[0, 4, 0, 2] pages_IPC=11",
+    "Ethernet PCI issues modele/pilote/port/client=[Exit(0), Exit(12), Exit(11), Exit(11)]",
+    "Ethernet PCI refus profil=2 faute=6 racines_fermees=6 derives_inutilisables=6 restitution_CPU=OK",
+    "Ethernet PCI montage profil=3 boite=true racines=[0, 4, 0, 2] pages_IPC=11",
+    "Ethernet PCI issues modele/pilote/port/client=[Exit(0), Exit(5), Exit(5), Exit(11)]",
+    "Ethernet PCI refus profil=3 faute=7 racines_fermees=6 derives_inutilisables=6 restitution_CPU=OK",
+    "Ethernet PCI montage profil=1 boite=true racines=[0, 4, 0, 2] pages_IPC=11",
+    "Ethernet PCI issues modele/pilote/port/client=[Exit(0), Exit(8), Exit(11), Exit(11)]",
+    "Ethernet PCI refus profil=1 faute=8 racines_fermees=6 derives_inutilisables=6 restitution_CPU=OK",
+    "Ethernet PCI qualification Ring3 terminee"
+  ],
+  "modele": "4edacad131c6b24566f761949f96f35f18b141feeecddfb93a08093fe2058773",
+  "noyau": "b9112fc78ded82a7c645d8973a093b5b2465c61666fdf211549e2342b51c4bfe",
+  "pilotes": {
+    "alx": "fc88f33f1c7d3985f023cc0b32aba3f26ae671ca4cf9b866b51b1ffc40daa9a7",
+    "e1000e": "359b7bcd5be785ab6b6eef04cde8b7b1601662858c29b6bc9a2033947b7695da"
+  },
+  "retrait": true
+}
