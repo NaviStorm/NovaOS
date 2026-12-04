@@ -142,12 +142,12 @@ fn tgl_spi_exclu_uniquement_et_lecture_double() {
         })
     };
     assert_eq!(
-        explorer(0, 255, registre, &fs, |a| lire(a, 0xfe010000))
+        explorer(&[(0,0,255)], registre, &fs, |a| lire(a, 0xfe010000))
             .unwrap()
             .fonctions,
         2
     );
-    assert!(explorer(0, 255, registre, &fs, |a| lire(a, 0xfe020000)).is_err());
+    assert!(explorer(&[(0,0,255)], registre, &fs, |a| lire(a, 0xfe020000)).is_err());
     let mut x = t.clone();
     x[40] ^= 1;
     assert!(Registre::lire(&x, &exclusions(&x), &fixe, &fs).is_err());
@@ -166,7 +166,7 @@ fn pci_discontinu_pont_bar64_capacites_et_disparition() {
     .concat();
     let reg = Registre::lire(&t, &exclusions(&t), &[], &fs).unwrap();
     let scan = |dernier, haut| {
-        explorer(0, dernier, reg, &fs, |(_, b, d)| {
+        explorer(&[(0,0,dernier)], reg, &fs, |(_, b, d)| {
             observer(|o| match (b, d, o) {
                 (0, 24, 0) => fs[0].ident,
                 (0, 24, 8) => fs[0].classe,
@@ -195,7 +195,7 @@ fn pci_discontinu_pont_bar64_capacites_et_disparition() {
     assert_eq!((b.fonctions, b.ponts, b.msi, b.msix), (2, 1, 1, 1));
     assert!(scan(6, 1).is_err());
     assert!(scan(7, 2).is_err());
-    assert!(explorer(0, 7, reg, &fs, |_| Ok(None)).is_err());
+    assert!(explorer(&[(0,0,7)], reg, &fs, |_| Ok(None)).is_err());
     let appel = core::cell::Cell::new(0);
     assert!(
         observer(|o| if o == 0 {
@@ -243,7 +243,7 @@ fn taille_rebar_courante_et_borne_efi_doivent_concorder() {
     let t = plage(0x80000000, 1 << 20, [0, 0, 0, 0, 1, 1, 16, 0]);
     let r = Registre::lire(&t, &exclusions(&t), &[], &fs).unwrap();
     let essai = |ctrl| {
-        explorer(0, 0, r, &fs, |(_, _, d)| {
+        explorer(&[(0,0,0)], r, &fs, |(_, _, d)| {
             observer(|o| match (d, o) {
                 (0, 0) => fs[0].ident,
                 (0, 8) => fs[0].classe,
@@ -333,4 +333,56 @@ fn liens_pcie_non_monotones_et_collisions() {
         })
         .is_err()
     );
+}
+
+#[test]
+fn parcours_deux_racines_avec_origine_non_nulle_et_trou() {
+    let mut fs = [
+        fonction(0, 0, 0x12348086, 0x06000001),
+        fonction(37, 0, 0x56788086, 0x06000001),
+    ];
+    fs[1].segment = 9;
+    let racine = plage(0x80000000, 4096, [0; 8]);
+    let reg = Registre::lire(&racine, &exclusions(&racine), &[], &fs).unwrap();
+    let plages = [
+        (0xc0000000, 0, 0, 0),
+        (0xd0000000, 9, 37, 38),
+        (0xd0000000, 9, 41, 41),
+    ];
+    let plan = rapport::apertures::geometrie::Plan::nouveau(
+        &[(9, 0xd0000001), (0, 0xc0000001)],
+        plages.into_iter(),
+    )
+    .unwrap();
+    let mut pages = 0;
+    let bilan = explorer_plan(
+        &[(0, 0, 0), (9, 37, 41)],
+        &plan,
+        reg,
+        &fs,
+        |(s, b, d), p| {
+            assert_eq!(
+                p,
+                if s == 0 { 0xc0000000 } else { 0xd2500000 } + u64::from(d) * 4096
+            );
+            pages += 1;
+            let f = fs.iter().find(|x| (x.segment, x.bus, x.devfn) == (s, b, d));
+            observer(|o| match (f, o) {
+                (None, _) => u32::MAX,
+                (Some(x), 0) => x.ident,
+                (Some(x), 8) => x.classe,
+                _ => 0,
+            })
+        },
+    )
+    .unwrap();
+    assert_eq!((pages, bilan.fonctions), (512, 2));
+    for mauvaises in [[(0, 0, 0), (9, 39, 41)], [(0, 0, 0), (9, 37, 42)]] {
+        assert!(
+            explorer_plan(&mauvaises, &plan, reg, &fs, |_, _| panic!(
+                "lecture sans preuve"
+            ))
+            .is_err()
+        );
+    }
 }

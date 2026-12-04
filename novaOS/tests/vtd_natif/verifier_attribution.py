@@ -34,6 +34,29 @@ def verifier(dossier):
     relire(chemin)
     with ZipFile(chemin) as z:
         frames = trames(z.read("suite/ethernet.pcap"))
+        o=json.loads(z.read("suite/controle.json"))["ovmf"]
+    if "liaison" in o:
+        from liaison_pci import PEER, verifier_echange as relire_asynchrone
+        # Vérifier chaque altération contre le journal de liaison. Vérifier
+        # aussi une substitution cohérente sur les deux témoins par le codec.
+        reponses=[i for i,f in enumerate(frames) if f[6:12]==PEER]
+        for i in reponses:
+            faux=frames.copy()
+            faux[i]=faux[i][:-1]+bytes([faux[i][-1]^1])
+            try:
+                relire_asynchrone(faux,o)
+            except ValueError:
+                continue
+            raise ValueError(f"Réponse altérée acceptée {i}")
+        faux=o["pair"].copy()
+        j=next(i for i,h in enumerate(faux) if bytes.fromhex(h)[6:12]==PEER)
+        faux[j]=faux[j][:-2]+f"{int(faux[j][-2:],16)^1:02x}"
+        try:
+            relire_asynchrone(list(map(bytes.fromhex,faux)),dict(o,pair=faux))
+        except ValueError:
+            print(len(reponses),"réponses altérées refusées et substitution croisée refusée")
+            return
+        raise ValueError("Substitution sur les deux témoins acceptée")
     # Corrompre séparément chaque réponse, en conservant longueur et ordre.
     for i in range(1,len(frames),2):
         faux = frames.copy()

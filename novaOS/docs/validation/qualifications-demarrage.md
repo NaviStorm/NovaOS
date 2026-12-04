@@ -1,5 +1,25 @@
 # Registre des qualifications de démarrage UEFI x86_64
 
+### Dynabook TECRA A50-J · image passive f84e5830
+
+La MOA confirme deux démarrages réussis de [cette image](v025-ecam-pcie/README.md), SHA-256 annoncé `f84e58302cce82ca904c395e2759bca4f9875d179020735b2a21cfd9a388d127`. Les résultats suivants sont identiques en STANDARD et QR. Aucun R02 observé. Vérification de la source, relecture du support, arrêt et retour Windows non communiqués.
+
+| Mesure | STANDARD et QR |
+|---|---|
+| Pont et révision | `8086:9A14`, `01` |
+| PCIEXBAR et MCHBAR | `0xC0000001`, `0xFEDC0001` |
+| Inventaire | PI complet 1, PCI 21/21, exclusions PCI 28 et PI 42 |
+| Ressources | plateforme 3, attribuées 18, enveloppes indéterminées 1 |
+| Carte EFI et RMRR | 92 descripteurs, 1 RMRR |
+| Réservation ECAM | `0xC0000000 + 0x10000000`, PI type 3 |
+| Attributs et capacités | `0x8000000000000001`, `0xC300000000026001` |
+| Titulaire | image inconnue, route racine recoupée |
+| Premier obstacle | `MCFG ne couvre pas PCIEXBAR` |
+| Retraits RO/NX/UC | 0 vérifié, 0 incertain |
+| Admission | DRHD 0/4, pilotes actifs 0 |
+
+Le MSI reste indisponible pour cette série. La dérogation MOE couvre la poursuite du travail. La fusion attend les deux machines sur le nouveau candidat. Ces observations ne mesurent ni les E/S internes ni l’isolation DMA. A8 réseau physique reste fermé.
+
 ### MSI et Dynabook · image passive aca72410
 
 La MOA confirme les quatre démarrages STANDARD et QR de [ce candidat](v025-r02-mmio/README.md), SHA-256 `aca72410eadc9d827501e45e4919b7733045b702acdb20ceddf7a3b7e4188764`. Aucun R02 observé, zéro pilote actif, aucune DRHD admise. La MOE valide visuellement la console Spleen. Les valeurs hexadécimales ci-dessous sont les observations communiquées pour chaque PC. Le détail par entrée, la vérification du support et le retour à Windows ne sont pas renseignés pour cette série.

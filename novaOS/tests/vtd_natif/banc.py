@@ -26,8 +26,12 @@ from candidat import notices
 
 
 class Pair:
-    def __init__(self, lien, repondre=True, tours=1, icmp=False, udp=False, suite=False):
+    def __init__(self, lien, repondre=True, tours=1, icmp=False, udp=False, suite=False, capture=None):
         self.suite=suite
+        if suite:
+            from liaison_pci import Liaison, CaptureLivraison
+            self.fil=Liaison(CaptureLivraison(capture))
+            self.dates=[]
         self.icmp = icmp
         self.udp = udp
         self.tours = tours
@@ -37,6 +41,14 @@ class Pair:
         self.echanges = []
 
     def avancer(self):
+        if self.suite:
+            import time
+            instant=time.monotonic_ns()
+            retour=self.fil.sortir(instant/1e9)
+            if retour:
+                self.lien.sendall(struct.pack(">I",len(retour))+retour)
+                self.echanges.append(retour.hex())
+                self.dates.append(instant)
         if not select.select([self.lien], [], [], 0)[0]:
             return
         bloc = self.lien.recv(65536)
@@ -51,9 +63,10 @@ class Pair:
             data = bytes(self.tampon[4:4+n])
             del self.tampon[:4+n]
             if self.suite:
-                from suite_ip import ETAPES, repondre
-                require(len(self.echanges)<2*len(ETAPES),"Trame supplémentaire")
-                retour=repondre(data,[bytes.fromhex(x) for x in self.echanges[::2]])
+                self.echanges.append(data.hex())
+                self.dates.append(time.monotonic_ns())
+                self.fil.entrer(data)
+                continue
             elif self.icmp or self.udp:
                 if data[:14] != bytes.fromhex("024e560000015254001234560800"):
                     continue
@@ -187,7 +200,7 @@ def executer(root, run, mode, topo="1", *, terminal=False):
                                           pass_fds=(lecture.fileno(),fd.fileno(),nic.fileno()),bufsize=0,cwd=run) as vm:
                         try:
                             q=regression.live.Qmp(vm)
-                            temoin=Pair(pair,mode!="delai",2 if multi else 1,icmp=mode in ("icmp","multi-icmp"),udp=mode=="udp4",suite=mode=="suite")
+                            temoin=Pair(pair,mode!="delai",2 if multi else 1,icmp=mode in ("icmp","multi-icmp"),udp=mode=="udp4",suite=mode=="suite",capture=run/"livraison.pcap")
                             if multi:
                                 from multidomaines import suivre as observer
                             else:
@@ -202,8 +215,9 @@ def executer(root, run, mode, topo="1", *, terminal=False):
                             require(lines and lines[-1].startswith("VTDM terminal"), "Verdict noyau absent")
                             journal["noyau"]=lines
                             if mode=="suite":
-                                from suite_ip import ETAPES
-                                require(len(temoin.echanges)==2*len(ETAPES) and
+                                journal["liaison"]=temoin.fil.bilan()
+                                journal["instants_ns"]=temoin.dates
+                                require(
                                         "VTDM serveur SDK TCP Exit(0)" in lines,
                                         "Campagne TCP simultanée incomplète")
                             journal["pair"]=temoin.echanges

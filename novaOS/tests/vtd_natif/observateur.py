@@ -171,18 +171,36 @@ def suivre(q,debug,elf,run,pair,journal,mode):
     adrs={symbole(n):n for n in noms}
     arret=Event()
     erreurs=[]
+    debug_actif=[]
+    position=0
     def ecouter():
+        nonlocal position
         try:
             while not arret.wait(.001):
                 pair.avancer()
+                if mode=="suite" and debug_actif:
+                    with (run/"serie.log").open("rb") as f:
+                        f.seek(position)
+                        lignes=f.readlines()
+                        for ligne in lignes:
+                            if not ligne.endswith(b"\n"): break
+                            position+=len(ligne)
+                            if ligne.startswith(b"PROC pid=") and b"sortie=" in ligne and not ligne.rstrip().endswith(b"sortie=0"):
+                                raise ValueError("Processus du banc en échec " + ligne.decode().strip())
         except Exception as e:
             erreurs.append(e)
+            if debug_actif:
+                import socket
+                debug_actif[0].shutdown(socket.SHUT_RDWR)
     t=Thread(target=ecouter)
     t.start()
     try:
         with chdir(run):
             d=debug()
         try:
+            if mode=="suite":
+                d.sock.settimeout(290)
+                debug_actif.append(d.sock)
             for a in adrs:d.watch(a)
             for _ in adrs:
                 d.resume()
@@ -241,8 +259,9 @@ def suivre(q,debug,elf,run,pair,journal,mode):
                     break
             exiger("compteurs_entree" in journal and journal.get("compteurs_fin")==journal["compteurs_entree"],"E/S sur le support protégé")
         finally:
+            debug_actif.clear()
             d.sock.close()
     finally:
         arret.set()
         t.join()
-    if erreurs:raise erreurs[0]
+        if erreurs:raise erreurs[0]

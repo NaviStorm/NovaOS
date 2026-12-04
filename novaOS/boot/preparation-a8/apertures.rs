@@ -124,25 +124,8 @@ pub fn ecam_decode(reg: u64) -> Option<(u64, u64)> {
     (reg & 1 != 0 && base != 0 && base % (n) == 0 && base.checked_add(n)? <= 1u64 << 39)
         .then_some((base, n))
 }
-/// MCFG donne la base du bus zéro et la plage de bus exposée. Le firmware
-/// peut n'exposer qu'une partie du décodeur. Aucune adresse hors MCFG n'est admise.
-pub fn bus_annonces(base:u64, octets:u64, entrees:impl Iterator<Item=(u64,u16,u8,u8)>)
-    -> Result<u8,&'static str>
-{
-    let fin=base.checked_add(octets).ok_or("fin PCIEXBAR")?;
-    let mut dernier=None;
-    for (adresse,segment,first,last) in entrees {
-        if first>last {return Err("bus MCFG inverses");}
-        let debut=adresse.checked_add(u64::from(first)<<20).ok_or("debut MCFG")?;
-        let limite=adresse.checked_add((u64::from(last)+1)<<20).ok_or("fin MCFG")?;
-        if segment==0 && first==0 && adresse==base && limite<=fin {
-            if dernier.replace(last).is_some() {return Err("MCFG dupliquee");}
-        } else if (segment==0 && first==0) || (debut<fin && base<limite) {
-            return Err("PCIEXBAR et MCFG discordants ou partages");
-        }
-    }
-    dernier.ok_or("bus zero PCIEXBAR absent de MCFG")
-}
+#[path = "geometrie_ecam.rs"]
+pub mod geometrie;
 pub fn vtd_decode(reg: u64) -> Option<u64> {
     let base = reg & !1;
     (reg & 1 != 0 && base != 0 && base % 4096 == 0 && base.checked_add(4096)? <= 1u64 << 39)

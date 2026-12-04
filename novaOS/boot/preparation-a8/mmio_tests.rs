@@ -177,16 +177,52 @@ fn capacitese_absentes_opaques_inaccessibles_et_instables() {
 
 #[test]
 fn mcfg_partielle_et_alias() {
+    use geometrie::Plan;
     let b=0xc0000000;
-    for mib in [128,256] {
-        assert_eq!(bus_annonces(b,mib<<20,[(b,0,0,88)].into_iter()),Ok(88));
+    let dynabook=(b,0,0,88);
+    for brut in [b|1,b|3] {
+        let plan=Plan::nouveau(&[(0,brut)],[dynabook].into_iter()).unwrap();
+        assert_eq!(plan.couverture(0),(1,89,88));
+        assert_eq!(plan.page(0,88,255),Ok(0xc58ff000));
+        assert!(plan.page(0,89,0).is_err());
     }
-    assert!(bus_annonces(b,64<<20,[(b,0,0,88)].into_iter()).is_err());
-    assert_eq!(bus_annonces(0xe0000000,256<<20,[(0xe0000000,0,0,255)].into_iter()),Ok(255));
-    for e in [(b,1,16,63),(b,0,0,88),(b,1,100,120),(b,0,88,87)] {
-        assert!(bus_annonces(b,256<<20,[(b,0,0,88),e].into_iter()).is_err());
+    for brut in [b,b|5,b|7,0,0xffff_ffff_fff0_0001] {
+        assert!(Plan::nouveau(&[(0,brut)],[dynabook].into_iter()).is_err());
     }
-    assert!(bus_annonces(b,256<<20,[(b+0x100000,0,0,88)].into_iter()).is_err());
+    for e in [(b,1,16,63),(b,0,0,88),(b,1,100,120),(b,0,88,87),
+              (0xe0000000,0,88,99),(b+0x100000,0,99,108),
+              (u64::MAX-0xfffff,2,0,0),(u64::MAX-0xfffff,2,1,1),(b+1,1,2,3)] {
+        assert!(Plan::nouveau(&[(0,b|1)],[dynabook,e].into_iter()).is_err());
+    }
+}
+
+#[test]
+fn mcfg_discontinue_et_multisegment() {
+    use geometrie::Plan;
+    let m=[(0xc0000000,0,32,88),(0xe0000000,7,32,255),
+           (0xc0000000,0,0,15),(0x80000000,0,160,180)];
+    let d=[(0,0xc0000001),(7,0xe0000001),(0,0x80000001)];
+    let p=Plan::nouveau(&d,m.into_iter()).unwrap();
+    assert!(p.complet());
+    assert_eq!(p.couverture(0),(3,94,180));
+    // Vérifier chaque bus et les deux pages extrêmes de chaque bus.
+    for s in [0,1,7] {
+        for b in 0..=255u8 {
+            let base=match (s,b) {
+                (0,0..=15|32..=88)=>Some(0xc0000000u64),
+                (0,160..=180)=>Some(0x80000000),
+                (7,32..=255)=>Some(0xe0000000),
+                _=>None,
+            };
+            for df in [0,255u8] {
+                assert_eq!(p.page(s,b,df).ok(),base.map(|a|a+(u64::from(b)<<20)+(u64::from(df)<<12)));
+            }
+        }
+    }
+    let partiel=Plan::nouveau(&d[..1],m.into_iter()).unwrap();
+    assert!(!partiel.complet());
+    assert!(partiel.page(7,32,0).is_err() && partiel.page(0,160,0).is_err());
+    assert!(Plan::nouveau(&[(0,d[0].1),(7,d[0].1)],m.into_iter()).is_err());
 }
 
 #[test]

@@ -21,6 +21,8 @@ def creer(sortie, racine):
         membre(archive, "ovmf.json", (racine / "retrait.json").read_bytes())
         for profil in ACTUELS:
             dossier = racine / profil.replace("-", "")
+            if profil=="suite" and (dossier/"livraison.pcap").exists():
+                membre(archive,"suite/livraison.pcap",(dossier/"livraison.pcap").read_bytes())
             for nom in FICHIERS:
                 data = (dossier / nom).read_bytes()
                 if nom == "qemu.log":

@@ -96,6 +96,7 @@ struct Bus {
     pages: BTreeMap<u64, Box<Page>>,
     presente: Option<u64>,
     lectures: Vec<u64>,
+    retrait_perdu: bool,
     ecam: u64,
 }
 impl Bus {
@@ -124,6 +125,7 @@ impl Bus {
         self.presente.ok_or(Error::Missing)
     }
     fn remove(&mut self, _: &mut Frames, _: *mut Page) -> Result<u64, Error> {
+        if self.retrait_perdu {return Err(Error::Verification)}
         self.presente.take().ok_or(Error::Missing)
     }
 }
@@ -246,7 +248,9 @@ fn decodeurs_jusqu_aux_registres_sans_gcd() {
             .take(if tiger { 4 } else { 2 })
             .enumerate()
         {
-            let p = 0xf1000000 + i as u64 * 4096;
+            // Bases DRHD déclarées du Dynabook. Activation et registres simulés.
+            let p = if tiger {[0xfed90000,0xfed91000,0xfed84000,0xfed85000][i]}
+                else {0xf1000000 + i as u64 * 4096};
             unites.unites.push(p);
             b.mot(mch - 1 + off, p | 1);
             b.mot(p, 0x10);
@@ -272,7 +276,7 @@ fn decodeurs_jusqu_aux_registres_sans_gcd() {
             base: ecam,
             segment: 0,
             first_bus: 0,
-            last_bus: 255,
+            last_bus: if tiger {88} else {255},
         }];
         let obs = mmio::Observation {
             traces:&mmio::Traces::default(),
@@ -334,8 +338,8 @@ fn decodeurs_jusqu_aux_registres_sans_gcd() {
             assert!(Ressources{faits_pi:Some(&fait),interdits:&plage,pi_complet:true,..ressources}
                 .verifier_faits().is_err());
         }
-        // Le titulaire 1 du relevé reste insuffisant. Le bit 16 est
-        // synthétique, comme la carte EFI complète et les réponses VT-d.
+        // L'image inconnue seule reste insuffisante. Le Dynabook rapporte
+        // aussi la route recoupée (17). Carte EFI et réponses VT-d simulées.
         let mut fait=[0u8;40];
         fait[..16].copy_from_slice(&plage);
         fait[16..24].copy_from_slice(&0xc300000000026001u64.to_le_bytes());
@@ -347,17 +351,55 @@ fn decodeurs_jusqu_aux_registres_sans_gcd() {
             pi.verifier_faits().unwrap();
             let test=mmio::Observation{ressources:Some(pi),carte:&runtime,..obs};
             if titulaire!=17 {assert!(test.pont(&fs).is_err());continue}
+            heap::M.with_borrow_mut(|m|m.space.lectures.clear());
+            let avant=test.traces.retraits.get();
             let h=test.pont(&fs).unwrap();
             let titres=test.decodeurs_vtd(&h).unwrap();
-            for (&p,role) in unites.unites.iter().zip(roles) {
-                let (_,v)=test.drhd(p,Some(&h),titres,role).unwrap();
+            // Même ordre que le diagnostic, unité par défaut d'abord.
+            for i in [1,0,2,3].into_iter().take(unites.unites.len()) {
+                let p=unites.unites[i];
+                let (_,v)=test.drhd(p,Some(&h),titres,roles[i]).unwrap();
                 assert_eq!((v.version,v.cap,v.ecap,v.gsts,v.fsts),(16,0x1234,10,0,0));
+                assert_eq!((v.racine,v.file,v.interruptions),(true,Some(false),Some(false)));
             }
+            heap::M.with_borrow(|m|{
+                let pages=&m.space.lectures;
+                assert_eq!(pages.len(),test.traces.retraits.get()-avant);
+                assert!(m.space.presente.is_none() && !test.traces.doute.get());
+                assert!(!pages.contains(&0xfe010000) && !pages.contains(&0xdead0000));
+                assert!(pages.iter().all(|&p|!(ecam..ecam+longueur).contains(&p) ||
+                    p<ecam+((u64::from(mcfg[0].last_bus)+1)<<20)));
+                assert_eq!(pages.iter().find(|p|unites.unites.contains(p)),Some(&unites.unites[1]));
+                println!("simulation PCIEXBAR={ecam:x} MCFG=0..{} DRHD={} retraits={}",
+                    mcfg[0].last_bus,unites.unites.len(),pages.len());
+            });
             let conflit=[ecam+longueur-4096..ecam+longueur];
             assert!(mmio::Observation{exclusions:&conflit,..test}.pont(&fs).is_err());
             assert!(mmio::Observation{carte:&carte,..test}.pont(&fs).is_err());
             let court=[hardware::acpi::Ecam{base:ecam,segment:0,first_bus:0,last_bus:127}];
-            assert!(mmio::Observation{ecam:&court,..test}.pont(&fs).is_err());
+            assert!(mmio::Observation{ecam:&court,..test}.pont(&fs).is_ok());
+            let trou=[hardware::acpi::Ecam{base:ecam,segment:0,first_bus:0,last_bus:0},
+                hardware::acpi::Ecam{base:ecam,segment:0,first_bus:32,last_bus:88}];
+            let sparse=mmio::Observation{ecam:&trou,..test};
+            let sp=sparse.pont(&fs).unwrap();
+            assert_eq!(sparse.recenser(&sp).unwrap().fonctions,fs.len());
+            heap::M.with_borrow_mut(|m|m.space.lectures.clear());
+            for bus in [1,31,89,255] {
+                let mut f=fs[0]; f.bus=bus;
+                assert!(sparse.config(&sp,&f,|_|Ok(())).is_err());
+            }
+            let fin=ecam+longueur-4096;
+            let rm=CouvertureDeclaree{unites:unites.unites.clone(),
+                reservations:vec![(0,Reservation{debut:fin,octets:4096})]};
+            assert!(mmio::Observation{unites:&rm,..test}.pont(&fs).is_err());
+            let bloc=[fin.to_le_bytes(),4096u64.to_le_bytes()].concat();
+            assert!(mmio::Observation{ressources:Some(Ressources{plateforme:&bloc,..pi}),..test}.pont(&fs).is_err());
+            for t in [7,9,10,11] {
+                let mut autre=carte; autre[0]=t; autre[8..16].copy_from_slice(&fin.to_le_bytes());
+                let collision=[runtime,autre].concat();
+                assert!(mmio::Observation{carte:&collision,..test}.pont(&fs).is_err());
+            }
+            heap::M.with_borrow(|m|assert!(m.space.lectures.is_empty()));
             heap::M.with_borrow(|m|assert!(m.space.presente.is_none()));
         }
         let pont = obs.pont(&fs).unwrap();
@@ -385,5 +427,11 @@ fn decodeurs_jusqu_aux_registres_sans_gcd() {
             assert!(m.space.presente.is_none());
             assert!(!m.space.lectures.contains(&p));
         });
+        // Un retrait non démontré interdit toute nouvelle insertion.
+        heap::M.with_borrow_mut(|m|{m.space.lectures.clear();m.space.retrait_perdu=true;});
+        assert!(obs.pont(&fs).is_err());
+        assert!(obs.traces.doute.get());
+        assert!(obs.pont(&fs).is_err());
+        heap::M.with_borrow(|m|assert_eq!(m.space.lectures,[ecam]));
     }
 }

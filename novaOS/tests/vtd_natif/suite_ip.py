@@ -38,8 +38,9 @@ def datagramme(f, v):
     return src,dst,a,b,u[8:]
 
 
-def bail(v, b, offre, ancien=False, renouveler=False):
+def bail(v, b, offre, ancien=False, renouveler=False, *, durees=None, rebind=False):
     t1,t2,vie=(60,100,120) if ancien else ((5,8,10) if renouveler else (2,9,12))
+    if durees is not None: t1,t2,vie=durees
     local, distant = addresses(v)
     if v == 4:
         o = parse4(b)
@@ -58,7 +59,7 @@ def bail(v, b, offre, ancien=False, renouveler=False):
         return udp(PEER,LOCAL,distant,local,67,68,bytes(r))
     o=parse6(b[4:])
     serveur=bytes.fromhex("000200000009")+b"NovaOS-lab"
-    verifier(b[0]==(1 if offre else 5 if renouveler else 3) and (offre or (o[2]==serveur and
+    verifier(b[0]==(1 if offre else 6 if rebind else 5 if renouveler else 3) and (offre or ((2 not in o if rebind else o[2]==serveur) and
              parse6(o[3][12:])[5][:16]==local)), "choix DHCP6")
     timers=seconds(t1)+seconds(t2)
     durees=seconds(vie)*2

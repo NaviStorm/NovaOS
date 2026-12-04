@@ -58,7 +58,9 @@ def verifier(dossier):
     exiger(o["compteurs_entree"] == o["compteurs_fin"], "Accès au disque protégé")
     capture = trames((dossier / "ethernet.pcap").read_bytes())
     exiger(mode=="suite" or all(len(f)==60 for f in capture), "Taille du profil historique")
-    exiger([p.hex() for p in capture] == o["pair"], "Désaccord pair/PCAP")
+    asynchrone=mode=="suite" and "liaison" in o
+    if not asynchrone:
+        exiger([p.hex() for p in capture] == o["pair"], "Désaccord pair/PCAP")
     if mode in ("icmp","udp4","suite"):
         if mode=="suite":
             from suite_ip import verifier_echange
@@ -66,7 +68,16 @@ def verifier(dossier):
             from udp4 import verifier_echange
         else:
             from icmp import verifier_echange
-        verifier_echange(capture)
+        if asynchrone:
+            from liaison_pci import verifier_echange as relire
+            from liaison_pci import LOCAL
+            print(relire(capture,o))
+            emis=[p for p in capture if p[6:12]==LOCAL]
+            recus=trames((dossier/"livraison.pcap").read_bytes())
+            exiger(recus==[p for i,p in enumerate(emis,1) if i not in o["liaison"]["pertes_tx_base_un"]],
+                   "Désaccord avec la seconde capture après suppression sur la liaison")
+        else:
+            verifier_echange(capture)
         avant, apres = (o[k] for k in ("avant_fermeture", "apres_fermeture"))
         commandes = dict(avant["commandes"])
         exiger(commandes["0038"] & 4 and len(commandes) > 1, "BME hérité absent")
@@ -134,7 +145,25 @@ def verifier(dossier):
                and all(0 < pa < 384 << 20 and pa % 4096 == 0 for pa in cadres),
                "Cadres du domaine non distincts ou hors RAM")
         irq = re.search(r"DD TX/RX=1/1 octets=\d+/\d+ IRQ=(\d+)", serie)
-        if mode=="suite":
+        if asynchrone:
+            from liaison_pci import LOCAL, PEER
+            irq = re.search(r"DD TX octets=\d+ IRQ=(\d+)",serie)
+            dd = re.findall(r"DD (TX|RX) octets=(\d+) IRQ=(\d+) cause=(\w+) index=(\d+)",serie)
+            numeros=[int(d[2]) for d in dd]
+            exiger(len(dd)==len(capture) and numeros==sorted(numeros) and
+                   0<min(numeros)<=max(numeros)<=routes, "Interruptions des deux anneaux")
+            for sens,mac,cause in [("TX",LOCAL,"1"),("RX",PEER,"80")]:
+                exiger([(int(n),c,int(k)) for d,n,_,c,k in dd if d==sens]==
+                       [(len(f),cause,i%8) for i,f in enumerate(f for f in capture if f[6:12]==mac)],
+                       "Retour indépendant du crédit "+sens)
+            ids=[]
+            for role in ("application SDK UDP","serveur SDK TCP"):
+                pid,=re.findall(r"VTDM "+role+r" pid=(\d+)",serie)
+                exiger(pid not in e.groups() and "VTDM "+role+" Exit(0)" in serie,role)
+                ids.append(pid)
+            exiger(len(set(ids))==2 and serie.count(f"port pid={e[1]} op=4 resultat=Ok(())")==1,
+                   "Processus distincts et clôture")
+        elif mode=="suite":
             dd=re.findall(r"DD TX/RX=1/1 octets=(\d+)/(\d+) IRQ=(\d+) ICR=\w+ index=(\d+)",serie)
             exiger(len(dd)*2==len(capture) and all(int(a)==len(capture[2*i]) and
                 int(b)==len(capture[2*i+1]) and int(n)>0 and int(k)==i%8

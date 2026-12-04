@@ -1,0 +1,69 @@
+# SPDX-License-Identifier: MIT
+"""Contre-épreuve CPU. Compiler les deux lecteurs sur la même fixture réduite.
+Aucun checkout, aucune écriture dans les sources, aucun accès matériel.
+"""
+import hashlib
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+
+BASE = "35f5155e67b4aaf8cafcc6b280d8259fbd6787c6"
+A = Path(__file__).resolve().parent
+OS = A.parents[2]
+
+
+def comparer(parent):
+    parent = parent.resolve(strict=True)
+    if not parent.is_relative_to((OS.parent/"OS-build").resolve(strict=True)):
+        raise ValueError("Utiliser OS-build")
+    source = (A/"parcours_natif_tests.rs").read_text()
+    # Deux bornes sur le même System Agent. Conserver tous les autres mots,
+    # y compris l'enveloppe PI, la route racine et les quatre VT BAR simulés.
+    source = source.replace("for tiger in [false, true] {",
+        "for dernier in [255u8,88] { let tiger=true;")
+    source = source.replace("last_bus: if tiger {88} else {255}", "last_bus: dernier")
+    debut = source.index("            let h=test.pont(&fs).unwrap();")
+    fin = source.index("            let conflit=[ecam+longueur-4096", debut)
+    source = (source[:debut] + '''
+            match test.pont(&fs) {
+                Err(e)=>{
+                    assert_eq!(avant,test.traces.retraits.get());
+                    println!("dernier={dernier} refus={e} retraits=0");
+                    continue;
+                }
+                Ok(_)=>println!("dernier={dernier} pont admis"),
+            }
+''' + source[debut:fin] + "        }\n    }\n}\n")
+    print("Fixture commune SHA-256", hashlib.sha256(source.encode()).hexdigest())
+    noms = ["apertures", "decodeurs", "ecam_passif", "photo_decodeurs", "rapport", "ressources_natives"]
+    for ancien in (True,False):
+        print(BASE if ancien else "candidat")
+        with tempfile.TemporaryDirectory(dir=parent) as temp:
+            root = Path(temp)
+            fichiers = [A/(n+".rs") for n in noms]
+            fichiers.extend(OS/"novaOS/kernel/src"/n for n in
+                            ("memory/mmio_passif.rs", "hardware/physical_dma/lecture.rs"))
+            if not ancien:
+                fichiers.append(A/"geometrie_ecam.rs")
+            for p in fichiers:
+                rel = p.relative_to(OS)
+                dest = root/rel
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                dest.write_bytes(subprocess.check_output(["git","show",BASE+":"+str(rel)],cwd=OS)
+                                 if ancien else p.read_bytes())
+            test = root/A.relative_to(OS)/"temoin.rs"
+            test.write_text(source)
+            subprocess.run(["rustup","run","stable","rustc","--edition","2024","-Awarnings",
+                            "--test",test,"-o",root/"temoin"],check=True)
+            out = subprocess.check_output([root/"temoin","--nocapture"],text=True)
+            lignes = [x for x in out.splitlines() if x.startswith(("dernier=","simulation "))]
+            print(*lignes,sep="\n")
+            attendu = ["dernier=255 pont admis","dernier=88 "+(
+                "refus=MCFG ne couvre pas PCIEXBAR retraits=0" if ancien else "pont admis")]
+            if [x for x in lignes if x.startswith("dernier=")]!=attendu:
+                raise ValueError("Contre-épreuve ECAM non reproduite")
+
+
+if __name__ == "__main__":
+    comparer(Path(sys.argv[1]))

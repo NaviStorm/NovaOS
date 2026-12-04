@@ -22,7 +22,7 @@ def horodatages(pcap):
         pos += 16 + n
         exiger(pos <= len(pcap) and 0 < n == total and us < 1_000_000, "Trame tronquée")
         dates.append(s * 1_000_000 + us)
-    exiger(len(dates) == 178 == 2 * len(ETAPES) and dates == sorted(dates), "Chronologie")
+    exiger(dates and dates == sorted(dates), "Chronologie")
     return dates
 
 
@@ -41,7 +41,18 @@ def relire(dossier):
         print(nom, comptes[0], "retraits")
     with ZipFile(dossier / "ethernet.zip") as z:
         t = horodatages(z.read("suite/ethernet.pcap"))
-        journal = json.loads(z.read("suite/controle.json"))["ovmf"]["noyau"]
+        o = json.loads(z.read("suite/controle.json"))["ovmf"]
+        journal=o["noyau"]
+        if "liaison" in o:
+            from qualifier import trames
+            from liaison_pci import LOCAL, verifier_echange
+            frames=trames(z.read("suite/ethernet.pcap"))
+            print(verifier_echange(frames,o))
+            tx=[us for us,f in zip(t,frames) if f[6:12]==LOCAL]
+            for i,v in enumerate((4,6)):
+                delta=(tx[4+i]-tx[1+2*i],tx[6+i]-tx[4+i],tx[8+i]-tx[4+i])
+                print("DHCP",v,"T1, T1 suivant et T2 depuis renouvellement (µs PCAP)",delta)
+                exiger(delta[0]>0 and 0<delta[1]<delta[2],"ordre des transactions DHCP")
     ids = set()
     for role in ("application SDK UDP", "serveur SDK TCP"):
         pid, = [m[1] for ligne in journal if (m := re.fullmatch(
@@ -50,6 +61,8 @@ def relire(dossier):
             rf"PROC pid={pid} niveau=Ring3 pc=0x[0-9a-f]+ sortie=0", s) for s in journal), role)
         ids.add(pid)
     exiger(len(ids) == 2 and "VTDM terminal Ok(())" in journal, "Deux processus Ring 3")
+    if "liaison" in o: return
+    exiger(len(t)==178==2*len(ETAPES),"Chronologie historique")
     for v in "46":
         debut = 2 * ETAPES.index("bail" + v) + 1
         fin = 2 * ETAPES.index("renouveler" + v)

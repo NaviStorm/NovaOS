@@ -585,15 +585,46 @@ pub fn decouvrir(
     Ok(bilan)
 }
 
+/// Les racines sont des preuves de topologie distinctes des plages MCFG.
+/// Une plage ne crée jamais un bus racine, ni une autorisation de mapper.
+pub fn explorer_plan(
+    racines: &[(u16, u8, u8)],
+    plan: &apertures::geometrie::Plan,
+    registre: Registre<'_>,
+    fs: &[Fonction],
+    mut lire: impl FnMut(Adresse, u64) -> R<Option<Vue>>,
+) -> R<Bilan> {
+    if !plan.complet() {
+        return Err("autre domaine sans decodeur ECAM prouve");
+    }
+    for &(seg, b, h) in racines {
+        plan.page(seg, b, 0)?;
+        if h > plan.couverture(seg).2 {
+            return Err("borne de racine hors MCFG");
+        }
+    }
+    for (i, f) in fs.iter().enumerate() {
+        plan.page(f.segment, f.bus, f.devfn)?;
+        if fs[..i]
+            .iter()
+            .any(|a| (a.segment, a.bus, a.devfn) == (f.segment, f.bus, f.devfn))
+        {
+            return Err("fonction PCI dupliquee");
+        }
+    }
+    explorer(racines, registre, fs, |a| {
+        lire(a, plan.page(a.0, a.1, a.2)?)
+    })
+}
+
 pub fn explorer(
-    segment: u16,
-    dernier: u8,
+    racines: &[(u16, u8, u8)],
     registre: Registre<'_>,
     fs: &[Fonction],
     lire: impl FnMut(Adresse) -> R<Option<Vue>>,
 ) -> R<Bilan> {
     let mut divergences = 0;
-    let mut bilan = decouvrir(&[(segment, 0, dernier)], lire, |a, v| {
+    let mut bilan = decouvrir(racines, lire, |a, v| {
         let f = fs
             .iter()
             .find(|f| (f.segment, f.bus, f.devfn) == a)
@@ -612,7 +643,7 @@ pub fn explorer(
         registre.rapprocher(a, v)
     })?;
     bilan.incertitudes += divergences;
-    if bilan.fonctions != fs.iter().filter(|f| f.segment == segment).count() {
+    if bilan.fonctions != fs.len() {
         return Err("population ECAM incomplete");
     }
     Ok(bilan)
