@@ -1,0 +1,399 @@
+// SPDX-License-Identifier: MIT
+//! Rejouer les populations entières sur la même Observation que le noyau.
+//! Les fichiers .pci sont les observations. Toutes les complétions ci-dessous
+//! sont des stimuli de laboratoire, même si elles coïncident avec Windows.
+use super::*;
+type Id = (u8, u8);
+fn x(s: &str) -> u64 {
+    u64::from_str_radix(s, 16).unwrap()
+}
+fn id(s: &str) -> Id {
+    assert_eq!(&s[..5], "0000:");
+    (x(&s[5..7]) as u8, (8 * x(&s[8..10]) + x(&s[11..])) as u8)
+}
+#[derive(Default)]
+struct Entete {
+    mots: [u32; 16],
+    connus: usize,                        // longueur exacte du préfixe QR
+    tailles: BTreeMap<usize, (u64, u64)>, // ordinal EFI, et non numéro du DWORD
+}
+impl Entete {
+    fn simulation(&mut self, i: usize, v: u32) {
+        assert!(i >= self.connus, "écrasement d'un mot QR");
+        self.mots[i] = v;
+    }
+    fn ajouter(&mut self, ordinal: usize, slot: usize, base: u64, n: u64, large: bool) {
+        self.simulation(4 + slot, base as u32 | if large { 4 } else { 0 });
+        if large {
+            self.simulation(5 + slot, (base >> 32) as u32);
+        }
+        assert!(self.tailles.insert(ordinal, (base, n)).is_none());
+    }
+}
+fn completer(tiger: bool, f: &mut BTreeMap<Id, Entete>) {
+    // Pont, fonctions finales et tailles non photographiées. Aucun de ces
+    // choix n'est lié au pilote ni consulté dans le diagnostic livré.
+    if tiger {
+        let son = f.get_mut(&(0, 251)).unwrap();
+        son.ajouter(0, 0, 0x603d160000, 16384, true);
+        son.ajouter(3, 4, 0x603d000000, 1 << 20, true);
+        let sm = f.get_mut(&(0, 252)).unwrap();
+        sm.ajouter(0, 0, 0x603d16c000, 256, true);
+        sm.simulation(8, 0xefa1);
+        // Deux mots SPI issus du relevé physique antérieur, reste synthétique.
+        let spi = f.get_mut(&(0, 253)).unwrap();
+        spi.simulation(1, 0x402);
+        spi.ajouter(0, 0, 0xfe010000, 4096, false);
+        f.get_mut(&(0, 254))
+            .unwrap()
+            .ajouter(0, 0, 0x84400000, 0x20000, false);
+    } else {
+        let p = f.get_mut(&(0, 227)).unwrap();
+        p.simulation(6, 0x030300);
+        p.simulation(8, 0xdf10df10);
+        p.simulation(9, 0x1fff1);
+        p.simulation(13, 0x40);
+        f.get_mut(&(0, 248)).unwrap().simulation(3, 0x800000);
+        let son = f.get_mut(&(0, 251)).unwrap();
+        son.ajouter(0, 0, 0xdf324000, 16384, true);
+        son.ajouter(3, 4, 0xdf300000, 65536, true);
+        let sm = f.get_mut(&(0, 252)).unwrap();
+        sm.ajouter(0, 0, 0xdf32a000, 256, true);
+        sm.simulation(8, 0xf041);
+        let eth = f.get_mut(&(3, 0)).unwrap();
+        eth.ajouter(0, 0, 0xdf100000, 256 << 10, true);
+        eth.simulation(6, 0xd001);
+    }
+}
+
+#[test]
+fn populations_entieres() {
+    let _g = SERIE.lock().unwrap();
+    for (tiger, texte) in [
+        (false, include_str!("msi.pci")),
+        (true, include_str!("dynabook.pci")),
+    ] {
+        let mut f = BTreeMap::<Id, Entete>::new();
+        let mut routes = vec![];
+        let mut titres = vec![];
+        let mut roles = vec![];
+        let mut u = CouvertureDeclaree {
+            unites: vec![],
+            reservations: vec![],
+        };
+        let (mut ecam, mut dernier) = (0, 0);
+        let mut windows = 0;
+        for ligne in texte.lines() {
+            let v = ligne.split_whitespace().collect::<Vec<_>>();
+            match v[0] {
+                "#" => (),
+                "mcfg" => {
+                    ecam = x(v[1]);
+                    dernier = x(v[2]) as u8;
+                }
+                "rmrr" => u.reservations.push((
+                    0,
+                    Reservation {
+                        debut: x(v[1]),
+                        octets: x(v[2]),
+                    },
+                )),
+                "defaut" | "direct" => {
+                    u.unites.push(x(v[1]));
+                    let d =
+                        (v[0] == "direct").then(|| (x(v[2]) as u8, x(v[3]) as u8, x(v[4]) as u8));
+                    roles.push(rapport::decodeurs::portee(d.is_none(), d));
+                }
+                "pci" => {
+                    let mut e = Entete::default();
+                    e.mots[0] = x(v[2]) as u32;
+                    e.mots[2] = x(v[3]) as u32;
+                    assert!(f.insert(id(v[1]), e).is_none());
+                }
+                "qr" => {
+                    let e = f.get_mut(&id(v[1])).unwrap();
+                    assert_eq!(e.connus, 0);
+                    assert_eq!((e.mots[0], e.mots[2]), (x(v[2]) as u32, x(v[4]) as u32));
+                    for (i, m) in v[2..].iter().enumerate() {
+                        e.mots[i] = x(m) as u32;
+                        e.connus += 1;
+                    }
+                }
+                "racine" => routes.push((x(v[1]), x(v[2]))),
+                "efi" => assert!(
+                    f.get_mut(&id(v[1]))
+                        .unwrap()
+                        .tailles
+                        .insert(x(v[2]) as usize, (x(v[3]), x(v[4])))
+                        .is_none()
+                ),
+                "windows-Port" | "windows-Memoire" => {
+                    assert!(f.contains_key(&id(v[1])) && x(v[3]) > 0);
+                    windows += 1;
+                }
+                _ => panic!("ligne inconnue"),
+            }
+        }
+        let complets = f.values().filter(|e| e.connus == 16).count();
+        let bornes: usize = f.values().map(|e| e.tailles.len()).sum();
+        assert_eq!(
+            (f.len(), complets, bornes, dernier),
+            if tiger {
+                (21, 16, 14, 88)
+            } else {
+                (16, 10, 12, 255)
+            }
+        );
+        completer(tiger, &mut f);
+        let mut b = Bus {
+            ecam,
+            ..Default::default()
+        };
+        let mut fs = vec![];
+        let mut fixes = vec![];
+        for (a, e) in &f {
+            let (bus, d) = *a;
+            let p = ecam + (u64::from(bus) << 20) + (u64::from(d) << 12);
+            let m = e.mots;
+            for i in (0..16).step_by(2) {
+                b.mot(
+                    p + 4 * i as u64,
+                    u64::from(m[i]) | (u64::from(m[i + 1]) << 32),
+                );
+            }
+            let mut h = fonction(d, m[0], m[2]);
+            h.bus = bus;
+            let pont = (m[3] >> 16) & 127 == 1;
+            if pont {
+                let [parent, s, fin, _] = m[6].to_le_bytes();
+                assert_eq!(parent, bus);
+                h.pont = Some((s, fin));
+                b.secondaires.push(s);
+                for i in 8..10 {
+                    let mut lo = u64::from(m[i] & 0xfff0) << 16;
+                    let mut hi = u64::from(m[i] & 0xfff00000) | 0xfffff;
+                    if m[i] & 1 != 0 {
+                        lo |= u64::from(m[10]) << 32;
+                        hi |= u64::from(m[11]) << 32;
+                    }
+                    if lo <= hi {
+                        titres.push((lo, hi + 1 - lo, [0, 0, bus, d, 4, 4, (4 * i) as u8, 0]));
+                    }
+                }
+            }
+            if m[1] & (1 << 20) != 0 {
+                // Les corps des capacités manquent. Exercer une chaîne
+                // descendante synthétique sur les ponts et un lien terminal ailleurs.
+                let pos = p + u64::from(m[13] & 255);
+                assert!(pos >= p + 64 && pos % 8 == 0);
+                if pont {
+                    b.mot(pos, 0x420010);
+                    b.mot(p + 256, 0x28010001);
+                    b.mot(p + 0x280, 0x1801000d);
+                    b.mot(p + 0x180, 0x1000f);
+                } else {
+                    b.mot(pos, 1);
+                }
+            }
+            let mut slot = 0;
+            let mut k = 0;
+            let mut n = 0;
+            while slot < if pont { 2 } else { 6 } {
+                let lo = m[4 + slot];
+                let large = lo & 7 == 4;
+                if lo != 0 && lo & 1 == 0 {
+                    let base = u64::from(lo & !15)
+                        | if large {
+                            u64::from(m[5 + slot]) << 32
+                        } else {
+                            0
+                        };
+                    let (attendue, len) = e.tailles[&k];
+                    assert_eq!(base, attendue);
+                    if tiger && *a == (0, 253) {
+                        fixes.resize(24, 0);
+                        fixes[..8].copy_from_slice(&base.to_le_bytes());
+                        fixes[8..12].copy_from_slice(&lo.to_le_bytes());
+                        fixes[12..14].copy_from_slice(&(m[1] as u16).to_le_bytes());
+                        fixes[17] = d;
+                        titres.insert(0, (base, len, [0, 0, bus, d, 5, 6, 16, 0]));
+                    } else {
+                        assert_eq!(
+                            routes
+                                .iter()
+                                .filter(|&&(r, t)| r <= base && base + len <= r + t)
+                                .count(),
+                            1
+                        );
+                        titres.push((base, len, [0, 0, bus, d, 1, 1, 16 + 4 * slot as u8, 0]));
+                    }
+                    n += 1;
+                }
+                slot += if large { 2 } else { 1 };
+                k += 1;
+            }
+            assert_eq!(n, e.tailles.len());
+            fs.push(h);
+        }
+        for (r, n) in routes {
+            titres.push((r, n, [0; 8]));
+        }
+        // Relevés du pont. TOLUD, registres MCH, réponses VT-d et cartes
+        // mémoire sont des hypothèses positives explicites du banc.
+        let (mch, cap, ep, dmi) = if tiger {
+            (0xfedc0001, 0xf2006410u64, 0xfeda1001, 0xfeda0001)
+        } else {
+            (0xfed10001, 0x62012671, 0xfed19001, 0xfed18001)
+        };
+        for (o, v) in [
+            (0x40, ep),
+            (0x48, mch),
+            (0x60, ecam | 1),
+            (0x68, dmi),
+            (
+                0xb8,
+                if tiger {
+                    0x6900000100000000
+                } else {
+                    0x8000000100000000
+                },
+            ),
+        ] {
+            b.mot(ecam + o, v);
+        }
+        b.mot(ecam + 0xe0, (cap << 32) | 1);
+        for (&p, role) in u.unites.iter().zip(&roles) {
+            let o = match role {
+                Portee::Defaut => 0x5410,
+                Portee::Graphique => 0x5400,
+                Portee::Thunderbolt(i) => 0x7888 + 8 * u64::from(*i),
+                _ => panic!(),
+            };
+            b.mot(mch - 1 + o, p | 1);
+            b.mot(p, 0x10);
+            b.mot(p + 8, 0x1234);
+            b.mot(p + 16, 10);
+            b.mot(p + 32, 0xdead0000);
+        }
+        heap::M.with_borrow_mut(|m| m.space = b);
+        let mut origines = vec![];
+        let mut pci = vec![];
+        for (base, len, champ) in &titres {
+            origines.extend(base.to_le_bytes());
+            origines.extend(base.to_le_bytes());
+            origines.extend(len.to_le_bytes());
+            origines.extend(champ);
+            pci.extend(base.to_le_bytes());
+            pci.extend(len.to_le_bytes());
+        }
+        let registre = Registre::lire(&origines, &pci, &fixes, &fs).unwrap();
+        let mcfg = [hardware::acpi::Ecam {
+            base: ecam,
+            segment: 0,
+            first_bus: 0,
+            last_bus: dernier,
+        }];
+        let taille = 256u64 << 20;
+        let plage = [ecam.to_le_bytes(), taille.to_le_bytes()].concat();
+        let mut carte = [0u8; 40];
+        carte[0] = 11;
+        carte[8..16].copy_from_slice(&ecam.to_le_bytes());
+        carte[24..32].copy_from_slice(&(taille >> 12).to_le_bytes());
+        carte[32] = 1;
+        carte[39] = 128;
+        let mut pi = [0u8; 40];
+        pi[..16].copy_from_slice(&plage);
+        pi[16..24].copy_from_slice(&0xc300000000026001u64.to_le_bytes());
+        pi[24..32].copy_from_slice(&0x8000000000000001u64.to_le_bytes());
+        pi[32] = 3;
+        pi[36] = 17;
+        let ressources = Ressources {
+            pci: &pci,
+            fixes: &pci[..if tiger { 16 } else { 0 }],
+            plateforme: &[],
+            pont: Some((ecam | 1, mch)),
+            ecam_reserve: false,
+            pi_complet: tiger,
+            faits_pi: Some(if tiger { &pi } else { &[] }),
+            interdits: if tiger { &plage } else { &[] },
+        };
+        ressources.verifier_faits().unwrap();
+        let obs = mmio::Observation {
+            traces: &mmio::Traces::default(),
+            carte: &carte,
+            pas: 40,
+            unites: &u,
+            ecam: &mcfg,
+            ressources: Some(ressources),
+            exclusions: &[],
+            pairs: None,
+            natif: Some(registre),
+            fonctions: &fs,
+        };
+        let h = obs.pont(&fs).unwrap();
+        let bilan = obs.recenser(&h).unwrap_or_else(|e| {
+            panic!("{e} {:?} {:?}", obs.traces.pci.get(), obs.traces.bar.get())
+        });
+        assert_eq!(bilan.fonctions, f.len());
+        assert!(bilan.retour.is_some());
+        let d = obs.decodeurs_vtd(&h).unwrap();
+        for (&p, &role) in u
+            .unites
+            .iter()
+            .zip(&roles)
+            .filter(|(_, r)| **r == Portee::Defaut)
+            .chain(
+                u.unites
+                    .iter()
+                    .zip(&roles)
+                    .filter(|(_, r)| **r != Portee::Defaut),
+            )
+        {
+            let (_, v) = obs.drhd(p, Some(&h), d, role).unwrap();
+            assert_eq!(
+                (v.version, v.cap, v.ecap, v.gsts, v.fsts),
+                (16, 0x1234, 10, 0, 0)
+            );
+            assert_eq!(
+                (v.racine, v.file, v.interruptions),
+                (true, Some(false), Some(false))
+            );
+            println!("simulation DRHD {p:x} {role:?} VER=10 CAP=1234 ECAP=a GSTS=0 FSTS=0");
+        }
+        heap::M.with_borrow(|m|{
+            let pages=&m.space.lectures;
+            assert_eq!(pages.len(),obs.traces.retraits.get());
+            assert!(!obs.traces.doute.get() && m.space.presente.is_none());
+            for interdit in [ecam+4096,0xfe010000,0xdead0000]{assert!(!pages.contains(&interdit));}
+            assert!(pages.iter().all(|&p|!(ecam..ecam+taille).contains(&p) || p<ecam+((u64::from(dernier)+1)<<20)));
+            assert_eq!(pages.iter().find(|p|u.unites.contains(p)),Some(&0xfed91000));
+            println!("simulation fonctions={} QR_complets={complets} tailles_EFI={bornes} ressources_Windows_separees={windows} exclusions={} retraits={} SPI=0 pointeurs_suivis=0",f.len(),titres.len(),pages.len());
+        });
+        // Perdre chaque titre à tour de rôle. La correction de la preuve
+        // en cours de démarrage ne doit jamais blanchir le premier refus.
+        for (base, _, champ) in &titres {
+            if champ[4] == 0 {
+                continue;
+            }
+            let p = ecam + (u64::from(champ[2]) << 20) + (u64::from(champ[3]) << 12);
+            let pos = usize::from(champ[6]) / 8;
+            let shift = (champ[6] & 4) * 8;
+            let modifier = || {
+                heap::M.with_borrow_mut(|m| {
+                    m.space.pages.get_mut(&p).unwrap()[pos] ^= 0x100000u64 << shift
+                })
+            };
+            let r = mmio::Observation {
+                traces: &mmio::Traces::default(),
+                ..obs
+            };
+            modifier();
+            let err = r.recenser(&h).unwrap_err();
+            modifier();
+            assert_eq!(r.traces.bar.get().unwrap().efi.unwrap().0, *base);
+            assert_eq!(r.recenser(&h).unwrap_err(), err);
+            assert!(r.decodeurs_vtd(&h).is_err());
+            heap::M.with_borrow(|m| assert!(m.space.presente.is_none()));
+        }
+    }
+}

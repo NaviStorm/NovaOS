@@ -30,7 +30,11 @@ class Pair:
         self.suite=suite
         if suite:
             from liaison_pci import Liaison, CaptureLivraison
-            self.fil=Liaison(CaptureLivraison(capture))
+            if capture.parent.name=="prolonge":
+                from liaison_longue import Longue
+                self.fil=Longue(os.urandom(32),CaptureLivraison(capture))
+            else:
+                self.fil=Liaison(CaptureLivraison(capture))
             self.dates=[]
         self.icmp = icmp
         self.udp = udp
@@ -155,11 +159,17 @@ def executer(root, run, mode, topo="1", *, terminal=False):
     require(qemu, "QEMU")
     try:
         with qualification(NOVA.parent.parent/"OS-worktrees", verrou, action="VT-d natif NovaOS Q35"):
+            if os.environ.get("NOVA_CONFINER_BANC") == "1" or run.name == "prolonge":
+                from confinement_local import restreindre
+                restreindre()
+                journal["confinement_ip"] = True
             avant = inspect(bank)["fichier"]
             verifier_accord("initialisation-ovmf-a8", bank, fichier=avant, firmware=FW_SHA,
                             image=ident["image"], essai=str(run))
             with utilisation(bank, journal, attendu=avant, inscriptible=True, verifier_politique=inspect) as (lecture, fd):
-                pair, nic = socket.socketpair()
+                titulaire=json.loads((NOVA.parent.parent/"OS-worktrees/.qualification-utilitaires-exclusive.lock/owner.json").read_bytes())
+                require(titulaire["pid"]==os.getpid(),"Verrou partagé non détenu")
+                pair, nic = socket.socketpair(socket.AF_UNIX)
                 with pair, nic, (run/"qemu.log").open("xb") as log:
                     sata=mode=="sata"
                     support={"sata":"ide-hd,drive=interne,bus=ide.0",
@@ -196,6 +206,13 @@ def executer(root, run, mode, topo="1", *, terminal=False):
                         indice = args.index("-serial")
                         args[indice:indice+2] = ["-chardev", "socket,id=nsh,path=terminal.sock,server=on,wait=off,logfile=serie.log",
                                                   "-serial", "chardev:nsh"]
+                    require(args.count("-netdev")==1 and args[args.index("-netdev")+1]==f"socket,id=pair,fd={nic.fileno()}"
+                            and "-nodefaults" in args and pair.family==nic.family==socket.AF_UNIX,
+                            "Seule la paire Unix privée est admise")
+                    for disque in (image,canari,*([donnees] if multi else [])):
+                        require(disque.is_file() and not disque.is_symlink() and disque.resolve().parent==run,
+                                "Support virtuel privé obligatoire")
+                    journal["liaison_locale"]="AF_UNIX sous verrou NovaOS"
                     with subprocess.Popen(args,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=log,
                                           pass_fds=(lecture.fileno(),fd.fileno(),nic.fileno()),bufsize=0,cwd=run) as vm:
                         try:

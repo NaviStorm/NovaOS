@@ -3,6 +3,7 @@
 //! L'ECAM donne les occupants, les bases et la topologie après ExitBootServices.
 use super::{Fonction, apertures, large};
 use alloc::vec::Vec;
+use core::cell::Cell;
 type R<T> = Result<T, &'static str>;
 pub type Adresse = (u16, u8, u8);
 
@@ -230,15 +231,37 @@ impl<'a> Registre<'a> {
         Ok(())
     }
 
-    fn rapprocher(self, a: Adresse, v: &Vue) -> R<()> {
+    fn rapprocher(self, a: Adresse, v: &Vue, detail: &Cell<Option<Detail>>) -> R<()> {
         let mut vus = 0;
         for (reg, base, longueur) in v.spans.iter().flatten().copied() {
+            v.decrire(detail, reg as usize, None);
             let e = self
                 .plages()
                 .find(|e| e.source != 0 && e.titulaire == a && e.registre == reg)
                 .ok_or("decodeur vif sans borne")?;
+            v.decrire(detail, reg as usize, Some(e));
+            let i = (reg as usize - 16) / 4;
+            if longueur.is_none() {
+                let limite = match v.bruts[i] & 6 {
+                    0 => 1u64 << 32,
+                    2 => 1 << 20,
+                    _ => u64::MAX,
+                };
+                if e.n < 16 || e.bus + e.n > limite {
+                    return Err("taille EFI hors largeur BAR");
+                }
+                if v.redimension[i].is_some_and(|taille| taille != e.n) {
+                    return Err("taille EFI et ReBAR discordantes");
+                }
+                if self.plages().any(|autre| {
+                    matches!(autre.source, 1 | 5)
+                        && (autre.titulaire != a || autre.registre != reg)
+                        && autre.touche(e.cpu, e.cpu + e.n)
+                }) {
+                    return Err("chevauchement de deux BAR terminaux");
+                }
+            }
             if e.bus != base
-                || v.redimension[(reg as usize - 16) / 4].is_some_and(|taille| taille != e.n)
                 || longueur.is_some_and(|n| n != e.n)
                 || (longueur.is_none() && !matches!(e.source, 1 | 5))
                 || (longueur.is_some() && e.source != 4)
@@ -256,20 +279,41 @@ impl<'a> Registre<'a> {
             }
             vus += 1;
         }
-        if self
-            .plages()
-            .filter(|e| e.source != 0 && e.titulaire == a)
-            .count()
-            != vus
-        {
+        let attendues = || self.plages().filter(|e| e.source != 0 && e.titulaire == a);
+        if attendues().count() != vus {
+            if let Some(e) =
+                attendues().find(|e| !v.spans.iter().flatten().any(|x| x.0 == e.registre))
+            {
+                v.decrire(detail, usize::from(e.registre), Some(e));
+            }
             return Err("ressource PCI disparue");
         }
+        detail.set(None);
         Ok(())
     }
 }
 
+/// Instantané du seul registre en cours. Jamais de seconde lecture de
+/// diagnostic après une erreur ou après le retrait du mapping.
+#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+pub struct Detail {
+    pub ident: u32,
+    pub entete: u8,
+    pub commande: u16,
+    pub offset: usize,
+    pub bas: u32,
+    pub haut: Option<u32>,
+    pub efi: Option<(u64, u64)>,
+    pub rebar: Option<(usize, u32, u32)>,
+    pub limites: Option<(u32, u32)>,
+}
+
 #[derive(Clone, Copy, PartialEq, Eq, Debug, Default)]
 pub struct Vue {
+    entete: u8,
+    // Mots 10h..2ch. Les fenêtres des ponts ont un rôle distinct.
+    bruts: [u32; 8],
+    rebar: [Option<(usize, u32, u32)>; 6],
     ident: u32,
     classe: u32,
     commande: u16,
@@ -284,6 +328,26 @@ pub struct Vue {
     pub isolation: Option<capacites::Inventaire>,
     pub retour: Option<(u16, u16)>,
     irq_ambigu: bool,
+}
+impl Vue {
+    fn decrire(&self, d: &Cell<Option<Detail>>, o: usize, e: Option<Plage>) {
+        let i = (o - 16) / 4;
+        let nb = if self.entete & 127 == 1 { 2 } else { 6 };
+        let bas = self.bruts[i];
+        let haut = (i + 1 < nb && bas & 7 == 4).then(|| self.bruts[i + 1]);
+        d.set(Some(Detail {
+            ident: self.ident,
+            entete: self.entete,
+            commande: self.commande,
+            offset: o,
+            bas,
+            haut,
+            efi: e.map(|x| (x.bus, x.n)),
+            rebar: self.rebar[i],
+            limites: (nb == 2 && o == 36 && bas & 15 == 1 && (bas >> 16) & 15 == 1)
+                .then_some((self.bruts[6], self.bruts[7])),
+        }));
+    }
 }
 #[path = "ecam_passif.rs"]
 pub mod capacites;
@@ -304,27 +368,58 @@ fn marquer(bits: &mut [u64; 16], p: usize, mots: usize) -> R<()> {
     Ok(())
 }
 
-fn lire_une(l: &impl Fn(usize) -> u32, noter: &impl Fn(usize, u32)) -> R<Option<Vue>> {
+fn lire_une(
+    l: &impl Fn(usize) -> u32,
+    noter: &impl Fn(usize, u32),
+    attendu: Option<Option<&Fonction>>,
+    detail: &Cell<Option<Detail>>,
+) -> R<Option<Vue>> {
+    detail.set(None);
     let id = l(0);
+    noter(0, id);
     if id == u32::MAX {
         return Ok(None);
     }
     if matches!(id as u16, 0 | 0xffff | 1) {
         return Err("identite ECAM invalide");
     }
+    if let Some(f) = attendu {
+        if f.ok_or("fonction ECAM inattendue")?.ident != id {
+            return Err("identite avant BAR");
+        }
+    }
     let etat = l(4);
+    let entete_brute = l(12);
     let mut v = Vue {
         ident: id,
         classe: l(8),
         commande: etat as u16,
-        bar0: l(16),
+        entete: (entete_brute >> 16) as u8,
         ..Vue::default()
     };
-    let type_entete = (l(12) >> 16) & 127;
+    detail.set(Some(Detail {
+        ident: id,
+        entete: v.entete,
+        commande: v.commande,
+        offset: 12,
+        bas: entete_brute,
+        haut: None,
+        efi: None,
+        rebar: None,
+        limites: None,
+    }));
+    let type_entete = v.entete & 127;
     if type_entete > 1 || etat == u32::MAX || v.classe == u32::MAX {
         return Err("entete PCI opaque");
     }
     let pont = type_entete == 1;
+    if attendu
+        .flatten()
+        .is_some_and(|f| f.classe != v.classe || f.pont.is_some() != pont)
+    {
+        return Err("classe ou entete avant BAR");
+    }
+    detail.set(None);
     if l(if pont { 56 } else { 48 }) & 1 != 0 {
         return Err("ROM PCI active");
     }
@@ -333,27 +428,46 @@ fn lire_une(l: &impl Fn(usize) -> u32, noter: &impl Fn(usize, u32)) -> R<Option<
     while j < nb {
         let off = 16 + j * 4;
         let lo = l(off);
+        v.bruts[j] = lo;
+        if j == 0 {
+            v.bar0 = lo;
+        }
+        // Le haut n'est accessible que pour une paire dans cet en-tête.
+        if lo & 7 == 4 && j + 1 < nb {
+            v.bruts[j + 1] = l(off + 4);
+        }
+        v.decrire(detail, off, None);
         if lo == u32::MAX {
             return Err("BAR illisible");
         }
-        if lo & 1 == 0 && lo != 0 {
+        if lo & 1 != 0 {
+            // Espace de ports distinct. Aucun titre MMIO, aucune E/S.
+            if lo & 2 != 0 {
+                return Err("bit reserve BAR IO");
+            }
+        } else if lo != 0 {
             let mut b = u64::from(lo & !15);
             match lo & 6 {
                 0 => {}
-                4 if j + 1 < nb => {
-                    b |= u64::from(l(off + 4)) << 32;
-                    j += 1
-                }
+                4 if j + 1 < nb => b |= u64::from(v.bruts[j + 1]) << 32,
+                4 => return Err("BAR64 sans mot haut dans entete"),
                 2 if b < 1 << 20 => {}
-                _ => return Err("type BAR ambigu"),
+                2 => return Err("BAR sous 1 Mio hors plage"),
+                _ => return Err("type memoire BAR reserve 11"),
             }
             if b == 0 {
-                return Err("BAR sans base");
+                return Err("BAR memoire non assigne");
             }
             v.spans[j] = Some((off as u8, b, None));
+            if lo & 6 == 4 {
+                j += 1;
+            }
         }
+        // Zéro ne prouve ni présence ni taille. Un titre EFI restant
+        // sur ce registre sera refusé par rapprocher().
         j += 1;
     }
+    detail.set(None);
     if pont {
         if v.classe >> 8 != 0x060400 {
             return Err("pont non positif");
@@ -363,6 +477,8 @@ fn lire_une(l: &impl Fn(usize) -> u32, noter: &impl Fn(usize, u32)) -> R<Option<
         for i in 0..2 {
             let off = 32 + i * 4;
             let w = l(off);
+            v.bruts[4 + i] = w;
+            v.decrire(detail, off, None);
             let format = w & 15;
             if format != (w >> 16) & 15 || format > i as u32 {
                 return Err("format fenetre PCI");
@@ -370,8 +486,11 @@ fn lire_une(l: &impl Fn(usize) -> u32, noter: &impl Fn(usize, u32)) -> R<Option<
             let mut b = u64::from(w & 0xfff0) << 16;
             let mut haut = u64::from(w & 0xfff00000) | 0xfffff;
             if format == 1 {
-                b |= u64::from(l(40)) << 32;
-                haut |= u64::from(l(44)) << 32
+                v.bruts[6] = l(40);
+                v.bruts[7] = l(44);
+                b |= u64::from(v.bruts[6]) << 32;
+                haut |= u64::from(v.bruts[7]) << 32;
+                v.decrire(detail, off, None)
             }
             if b <= haut {
                 v.spans[2 + i] = Some((
@@ -382,6 +501,7 @@ fn lire_une(l: &impl Fn(usize) -> u32, noter: &impl Fn(usize, u32)) -> R<Option<
             }
         }
     }
+    detail.set(None);
     let mut pos = if etat & (1 << 20) != 0 {
         (l(52) & 255) as usize
     } else {
@@ -401,6 +521,18 @@ fn lire_une(l: &impl Fn(usize) -> u32, noter: &impl Fn(usize, u32)) -> R<Option<
             0x05 => v.irq_ambigu |= v.msi.replace(ctrl).is_some(),
             0x11 => v.irq_ambigu |= v.msix.replace(ctrl).is_some(),
             0x10 => {
+                // ARI change la signification des trois bits de fonction.
+                // Refuser une route aval ARI avant de parcourir ses enfants.
+                if pont && matches!((ctrl >> 4) & 15, 4 | 6) && ctrl & 15 >= 2 {
+                    if pos + 0x28 > 252 {
+                        return Err("controle ARI hors page");
+                    }
+                    let ctrl2 = l(pos + 0x28);
+                    noter(pos + 0x28, ctrl2);
+                    if ctrl2 & 32 != 0 {
+                        return Err("routage ARI non qualifie");
+                    }
+                }
                 v.pcie = true;
                 etendu = true
             }
@@ -462,7 +594,29 @@ fn lire_une(l: &impl Fn(usize) -> u32, noter: &impl Fn(usize, u32)) -> R<Option<
                 for i in 0..n {
                     let cap = l(pos + 4 + i * 8);
                     let ctrl = l(pos + 8 + i * 8);
+                    if i == 0 && ((ctrl >> 5) & 7) as usize != n {
+                        return Err("compte ReBAR instable");
+                    }
                     let bar = (ctrl & 7) as usize;
+                    if bar < nb {
+                        let precedent = v.rebar[bar].replace((pos + 8 + i * 8, cap, ctrl));
+                        v.decrire(detail, 16 + 4 * bar, None);
+                        if precedent.is_some() {
+                            return Err("ReBAR duplique");
+                        }
+                    } else {
+                        detail.set(Some(Detail {
+                            ident: v.ident,
+                            entete: v.entete,
+                            commande: v.commande,
+                            offset: pos + 8 + i * 8,
+                            bas: ctrl,
+                            haut: None,
+                            efi: None,
+                            limites: None,
+                            rebar: Some((pos + 8 + i * 8, cap, ctrl)),
+                        }));
+                    }
                     let taille = (ctrl >> 8) & 63;
                     if bar >= nb
                         || taille >= 28
@@ -476,6 +630,7 @@ fn lire_une(l: &impl Fn(usize) -> u32, noter: &impl Fn(usize, u32)) -> R<Option<
                     {
                         return Err("taille ou registre ReBAR non corrobore");
                     }
+                    detail.set(None);
                 }
             }
             pos = suivant;
@@ -490,19 +645,33 @@ pub fn observer(l: impl Fn(usize) -> u32) -> R<Option<Vue>> {
 }
 
 pub fn observer_liens(l: impl Fn(usize) -> u32, trace: impl Fn(usize, u32)) -> R<Option<Vue>> {
+    observer_detail(l, trace, None, &Cell::new(None))
+}
+
+pub fn observer_detail(
+    l: impl Fn(usize) -> u32,
+    trace: impl Fn(usize, u32),
+    attendu: Option<Option<&Fonction>>,
+    detail: &Cell<Option<Detail>>,
+) -> R<Option<Vue>> {
     // Comparer également tous les liens, même lorsque les deux listes
     // projetteraient les mêmes BAR. Aucun balayage des données opaques.
     use core::cell::Cell;
     let liens = [const { Cell::new(u32::MAX) }; 1024];
     let change = Cell::new(false);
     let vue = || {
-        lire_une(&l, &|p, x| {
-            trace(p, x);
-            let ancien = liens[p / 4].replace(x);
-            if ancien != u32::MAX && ancien != x {
-                change.set(true)
-            }
-        })
+        lire_une(
+            &l,
+            &|p, x| {
+                trace(p, x);
+                let ancien = liens[p / 4].replace(x);
+                if ancien != u32::MAX && ancien != x {
+                    change.set(true)
+                }
+            },
+            attendu,
+            detail,
+        )
     };
     let mut a = vue()?;
     let mut b = vue()?;
@@ -513,6 +682,20 @@ pub fn observer_liens(l: impl Fn(usize) -> u32, trace: impl Fn(usize, u32)) -> R
         }
     }
     if a != b || change.get() {
+        if let (Some(x), Some(y)) = (a, b) {
+            if let Some(i) =
+                (0..8).find(|&i| x.bruts[i] != y.bruts[i] || (i < 6 && x.rebar[i] != y.rebar[i]))
+            {
+                let debut = if i >= 6 {
+                    5
+                } else if i > 0 && x.bruts[i - 1] & 7 == 4 && x.spans[i - 1].is_some() {
+                    i - 1
+                } else {
+                    i
+                };
+                y.decrire(detail, 16 + 4 * debut, None);
+            }
+        }
         return Err("configuration ECAM instable");
     }
     Ok(a)
@@ -521,6 +704,7 @@ pub fn observer_liens(l: impl Fn(usize) -> u32, trace: impl Fn(usize, u32)) -> R
 #[derive(Default, Debug, PartialEq, Eq)]
 pub struct Bilan {
     pub fonctions: usize,
+    pub monofonctions: usize,
     pub ponts: usize,
     pub msi: usize,
     pub msix: usize,
@@ -553,9 +737,22 @@ pub fn decouvrir(
     while i < file.len() {
         let (segment, bus, max) = file[i];
         i += 1;
+        let mut unique = false;
         for devfn in 0..=255 {
+            if devfn & 7 == 0 {
+                unique = false;
+            }
+            if unique {
+                continue;
+            }
             let a = (segment, bus, devfn);
             let Some(v) = lire(a)? else { continue };
+            if devfn & 7 == 0 && v.entete & 0x80 == 0 {
+                // En adressage conventionnel la fonction zéro stable définit
+                // le format du slot. Une autre fonction annoncée est un conflit.
+                unique = true;
+                bilan.monofonctions += 1;
+            }
             if let Some((primaire, b, h)) = v.pont {
                 if primaire != bus
                     || b <= bus
@@ -592,7 +789,18 @@ pub fn explorer_plan(
     plan: &apertures::geometrie::Plan,
     registre: Registre<'_>,
     fs: &[Fonction],
+    lire: impl FnMut(Adresse, u64) -> R<Option<Vue>>,
+) -> R<Bilan> {
+    explorer_plan_detail(racines, plan, registre, fs, lire, &Cell::new(None))
+}
+
+pub fn explorer_plan_detail(
+    racines: &[(u16, u8, u8)],
+    plan: &apertures::geometrie::Plan,
+    registre: Registre<'_>,
+    fs: &[Fonction],
     mut lire: impl FnMut(Adresse, u64) -> R<Option<Vue>>,
+    detail: &Cell<Option<Detail>>,
 ) -> R<Bilan> {
     if !plan.complet() {
         return Err("autre domaine sans decodeur ECAM prouve");
@@ -612,9 +820,16 @@ pub fn explorer_plan(
             return Err("fonction PCI dupliquee");
         }
     }
-    explorer(racines, registre, fs, |a| {
-        lire(a, plan.page(a.0, a.1, a.2)?)
-    })
+    explorer_detail(
+        racines,
+        registre,
+        fs,
+        |a| {
+            detail.set(None);
+            lire(a, plan.page(a.0, a.1, a.2)?)
+        },
+        detail,
+    )
 }
 
 pub fn explorer(
@@ -622,6 +837,16 @@ pub fn explorer(
     registre: Registre<'_>,
     fs: &[Fonction],
     lire: impl FnMut(Adresse) -> R<Option<Vue>>,
+) -> R<Bilan> {
+    explorer_detail(racines, registre, fs, lire, &Cell::new(None))
+}
+
+fn explorer_detail(
+    racines: &[(u16, u8, u8)],
+    registre: Registre<'_>,
+    fs: &[Fonction],
+    lire: impl FnMut(Adresse) -> R<Option<Vue>>,
+    detail: &Cell<Option<Detail>>,
 ) -> R<Bilan> {
     let mut divergences = 0;
     let mut bilan = decouvrir(racines, lire, |a, v| {
@@ -632,6 +857,14 @@ pub fn explorer(
         if (v.ident, v.classe, v.pont) != (f.ident, f.classe, f.pont.map(|(b, h)| (a.1, b, h))) {
             return Err("identite ou pont ECAM modifie");
         }
+        if a.2 & 7 == 0
+            && v.entete & 128 == 0
+            && fs.iter().any(|x| {
+                x.segment == a.0 && x.bus == a.1 && x.devfn >> 3 == a.2 >> 3 && x.devfn & 7 != 0
+            })
+        {
+            return Err("EFI annonce un voisin sur slot monofonction");
+        }
         if let Some(o) = f.pcie.filter(|o| o.etat == 2) {
             if !v
                 .isolation
@@ -640,7 +873,7 @@ pub fn explorer(
                 divergences += 1;
             }
         }
-        registre.rapprocher(a, v)
+        registre.rapprocher(a, v, detail)
     })?;
     bilan.incertitudes += divergences;
     if bilan.fonctions != fs.len() {

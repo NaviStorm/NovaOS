@@ -22,9 +22,10 @@ def empreintes(stage):
     return {p.name: sha256(p.read_bytes()).hexdigest() for p in sorted(stage.iterdir()) if p.is_file()}
 
 
-def archiver(q, banc, dossier, police):
+def archiver(q, banc, dossier, police, *, passif_seul=False):
     run, = q.glob("photo-*")
     resultat = lire(run / "qualification.json")
+    resultat["campagne_ethernet"] = "non_executee" if passif_seul else "jointe"
     resultat["stage"] = empreintes(q / "diagnostic/stage")
     resultat["reconstruction"] = empreintes(q / "reproduction/stage")
     if len(resultat["stage"]) != 4 or resultat["stage"] != resultat["reconstruction"]:
@@ -80,6 +81,10 @@ def archiver(q, banc, dossier, police):
         f.write("\n")
     verifier_ecrans(dossier, police)
     sortie = dossier / "ethernet.zip"
+    if passif_seul:
+        if sortie.exists():
+            raise ValueError("Capture active résiduelle")
+        return
     creer(sortie, banc)
     relire(sortie)
 
@@ -88,5 +93,6 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     for nom in ("passif", "actif", "destination", "police"):
         p.add_argument(nom, type=Path)
+    p.add_argument("--passif-seul", action="store_true", help="Signaler explicitement la campagne active manquante")
     a = p.parse_args()
-    archiver(a.passif, a.actif, a.destination, a.police)
+    archiver(a.passif, a.actif, a.destination, a.police, passif_seul=a.passif_seul)

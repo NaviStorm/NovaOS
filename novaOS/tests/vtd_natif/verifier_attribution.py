@@ -11,11 +11,13 @@ from qualifier import exiger, trames
 from suite_ip import verifier_echange
 
 
-def verifier(dossier):
+def verifier_passif(dossier):
     q = json.loads((dossier / "qualification.json").read_bytes())
     for nom, cas in q["cas"].items():
         if nom != "ancien_fragment":
-            exiger("A8 ECAM natif 9 fonctions | ponts 0 MSI 2 MSI-X 3" in cas["serie"]
+            exiger(any(s in ("A8 ECAM natif 9 fonctions | ponts 0 MSI 2 MSI-X 3",
+                             "A8 ECAM natif 9 fonctions | ponts 0 MSI 2 MSI-X 3 | slots simples 6")
+                       for s in cas["serie"])
                    and "A8 Premier obstacle | decodeur VT-d independant absent" in cas["serie"],
                    "Inventaire ECAM ou refus Q35")
     a = json.loads((dossier / "acteurs.json").read_bytes())
@@ -30,6 +32,10 @@ def verifier(dossier):
     refus = re.findall(r"refus profil=\d faute=(\d+) racines_fermees=6 derives_inutilisables=6 restitution_CPU=OK", journal)
     exiger(sorted(succes)==[(p,b) for p in "123" for b in ("false","true")]
            and sorted(map(int, refus))==list(range(1,9)), "Résultats des acteurs")
+
+
+def verifier(dossier):
+    verifier_passif(dossier)
     chemin = dossier / "ethernet.zip"
     relire(chemin)
     with ZipFile(chemin) as z:

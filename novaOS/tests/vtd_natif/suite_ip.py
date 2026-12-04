@@ -38,11 +38,13 @@ def datagramme(f, v):
     return src,dst,a,b,u[8:]
 
 
-def bail(v, b, offre, ancien=False, renouveler=False, *, durees=None, rebind=False):
+def bail(v, b, offre, ancien=False, renouveler=False, *, durees=None, rebind=False, secours=False):
     t1,t2,vie=(60,100,120) if ancien else ((5,8,10) if renouveler else (2,9,12))
     if durees is not None: t1,t2,vie=durees
     local, distant = addresses(v)
+    verifier(not secours or rebind, "serveur de secours hors T2")
     if v == 4:
+        serveur=ip("192.0.2.5") if secours else distant
         o = parse4(b)
         verifier(b[:3] == bytes([1,1,6]) and b[10:12]==bytes(2) and b[28:34] == LOCAL and
                  b[236:240] == bytes.fromhex("63825363") and o[53] == bytes([1 if offre else 3])
@@ -53,12 +55,12 @@ def bail(v, b, offre, ancien=False, renouveler=False, *, durees=None, rebind=Fal
         r[16:20]=local
         r[28:34]=LOCAL
         r[236:240]=b[236:240]
-        r+=option4(53,bytes([2 if offre else 5]))+option4(54,distant)
+        r+=option4(53,bytes([2 if offre else 5]))+option4(54,serveur)
         r+=option4(1,ip("255.255.255.248"))+option4(51,seconds(vie))
         r+=option4(58,seconds(t1))+option4(59,seconds(t2))+option4(6,distant)+bytes([255])
-        return udp(PEER,LOCAL,distant,local,67,68,bytes(r))
+        return udp(PEER,LOCAL,serveur,local,67,68,bytes(r))
     o=parse6(b[4:])
-    serveur=bytes.fromhex("000200000009")+b"NovaOS-lab"
+    serveur=bytes.fromhex("000200000009")+b"NovaOS-lab"+(b"-B" if secours else b"")
     verifier(b[0]==(1 if offre else 6 if rebind else 5 if renouveler else 3) and (offre or ((2 not in o if rebind else o[2]==serveur) and
              parse6(o[3][12:])[5][:16]==local)), "choix DHCP6")
     timers=seconds(t1)+seconds(t2)
@@ -66,7 +68,7 @@ def bail(v, b, offre, ancien=False, renouveler=False, *, durees=None, rebind=Fal
     r=bytes([2 if offre else 7])+b[1:4]+option6(1,o[1])+option6(2,serveur)
     r+=option6(3,o[3][:4]+timers+option6(5,local+durees))+option6(23,distant)
     r+=option6(25,o[25][:4]+timers+option6(26,durees+bytes([56])+ip("2001:db8:100::")))
-    return udp(PEER,LOCAL,ip("fe80::2"),ip("fe80::5054:ff:fe12:3456"),547,546,r)
+    return udp(PEER,LOCAL,ip("fe80::5" if secours else "fe80::2"),ip("fe80::5054:ff:fe12:3456"),547,546,r)
 
 
 DEBUT=("offre4","bail4","offre6","bail6","renouveler4","renouveler6","arp","ndp","echo6",

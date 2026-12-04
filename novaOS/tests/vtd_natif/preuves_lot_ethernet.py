@@ -19,10 +19,10 @@ ACTUELS = ("suite", *PROFILS)
 def creer(sortie, racine):
     with ZipFile(sortie, "x") as archive:
         membre(archive, "ovmf.json", (racine / "retrait.json").read_bytes())
-        for profil in ACTUELS:
+        for profil in (("prolonge",) if (racine/"prolonge").is_dir() else ())+ACTUELS:
             dossier = racine / profil.replace("-", "")
-            if profil=="suite" and (dossier/"livraison.pcap").exists():
-                membre(archive,"suite/livraison.pcap",(dossier/"livraison.pcap").read_bytes())
+            if profil in ("suite","prolonge") and (dossier/"livraison.pcap").exists():
+                membre(archive,profil+"/livraison.pcap",(dossier/"livraison.pcap").read_bytes())
             for nom in FICHIERS:
                 data = (dossier / nom).read_bytes()
                 if nom == "qemu.log":
@@ -44,12 +44,15 @@ def relire(sortie):
         recu = json.loads(archive.read("ovmf.json"))
         ouvertures = chaine(recu)
         profils = ACTUELS if "suite/controle.json" in archive.namelist() else PROFILS
+        if "prolonge/controle.json" in archive.namelist(): profils=("prolonge",)+profils
         exiger(set(ouvertures) == {s.replace("-", "") for s in profils}, "Campagne OVMF")
         noyaux = set()
         for profil in profils:
             base = ZipPath(archive, profil + "/")
             d = json.loads((base / "controle.json").read_bytes())
-            exiger(d["profil"] == profil, "Substitution de scénario")
+            exiger(d["profil"] == ("suite" if profil=="prolonge" else profil), "Substitution de scénario")
+            if profil in ("suite","prolonge"):
+                exiger(("graine" in d["ovmf"].get("liaison",{}))==(profil=="prolonge"),"Profil de charge")
             noyaux.add(d["noyau"])
             verifier_banque(profil.replace("-", ""), d["ovmf"], recu, ouvertures)
             if profil.startswith("multi-"):

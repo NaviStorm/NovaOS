@@ -79,6 +79,7 @@ class CaptureLivraison:
 
 
 class Liaison:
+    secours=False
     def __init__(self, capture=None):
         self.capture=capture
         self.file = deque()
@@ -130,7 +131,8 @@ class Liaison:
             return None
         self.livrer(f)
         return bail(v, data, offre, renouveler=not initial, rebind=rebind,
-                    durees=BAUX[0 if initial else 2 if rebind else 1])
+                    secours=self.secours and rebind,
+                    durees=(195,210,220) if self.secours and rebind else BAUX[0 if initial else 2 if rebind else 1])
 
     def livrer(self, f):
         if self.capture:
@@ -211,6 +213,9 @@ def verifier_echange(frames, journal):
         verifier([f for f in frames if f[6:12] == mac] ==
                  [f for f in pair if f[6:12] == mac], "désaccord PCAP par sens")
     verifier(all(f[6:12] in (LOCAL, PEER) for f in frames+pair), "source inconnue")
+    if "graine" in journal["liaison"]:
+        from liaison_longue import relire
+        return relire(pair,dates,journal["liaison"])
     fil = Liaison()
     emissions = []
     fins = []

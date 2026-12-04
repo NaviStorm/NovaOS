@@ -376,7 +376,7 @@ fn parcours_deux_racines_avec_origine_non_nulle_et_trou() {
         },
     )
     .unwrap();
-    assert_eq!((pages, bilan.fonctions), (512, 2));
+    assert_eq!((pages, bilan.fonctions, bilan.monofonctions), (498, 2, 2));
     for mauvaises in [[(0, 0, 0), (9, 39, 41)], [(0, 0, 0), (9, 37, 42)]] {
         assert!(
             explorer_plan(&mauvaises, &plan, reg, &fs, |_, _| panic!(
@@ -386,3 +386,6 @@ fn parcours_deux_racines_avec_origine_non_nulle_et_trou() {
         );
     }
 }
+
+#[path="rejeu_bar/refus.rs"]
+mod refus;

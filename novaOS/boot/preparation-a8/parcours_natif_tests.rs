@@ -53,6 +53,7 @@ mod smp {
 const PAGE: u64 = 4096;
 const PHYS_MASK: u64 = 0x000f_ffff_ffff_f000;
 type Page = [u64; 512];
+static SERIE: std::sync::Mutex<()> = std::sync::Mutex::new(());
 static mut FENETRE: Page = [0; 512];
 const SCRATCH: *mut Page = &raw mut FENETRE;
 enum Error {
@@ -98,6 +99,7 @@ struct Bus {
     lectures: Vec<u64>,
     retrait_perdu: bool,
     ecam: u64,
+    secondaires:Vec<u8>,
 }
 impl Bus {
     fn mot(&mut self, p: u64, v: u64) {
@@ -113,7 +115,7 @@ impl Bus {
         self.lectures.push(p);
         let contenu = self.pages.get(&p).map(|v| **v).unwrap_or_else(|| {
             assert!(
-                (self.ecam..self.ecam + (1 << 20)).contains(&p),
+                (self.ecam..self.ecam + (1 << 20)).contains(&p) || self.secondaires.iter().any(|&b| p>>20 == (self.ecam>>20)+u64::from(b)),
                 "accès imprévu {p:x}"
             );
             [u64::MAX; 512]
@@ -154,6 +156,7 @@ fn fonction(devfn: u8, ident: u32, classe: u32) -> Fonction {
 }
 #[test]
 fn decodeurs_jusqu_aux_registres_sans_gcd() {
+    let _g=SERIE.lock().unwrap();
     for tiger in [false, true] {
         // Mots observés par la MOA sur le candidat 9a0de66a.
         let (h, pci, mch, cap, ep, dmi) = if tiger {
@@ -435,3 +438,6 @@ fn decodeurs_jusqu_aux_registres_sans_gcd() {
         heap::M.with_borrow(|m|assert_eq!(m.space.lectures,[ecam]));
     }
 }
+
+#[path="rejeu_bar/populations.rs"]
+mod populations;
