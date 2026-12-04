@@ -35,6 +35,11 @@ def creer(sortie, racine):
                 ("services", racine / "services" / (arch + ".log")),
             ):
                 membre(archive, f"hotes/{arch}-{nom}.txt", source.read_bytes())
+            if (racine / "prolonge").is_dir():
+                # Conserver uniquement les résultats portables de la suite TCP.
+                lignes = (racine / "tcp" / f"tests-{arch}.log").read_text().splitlines()
+                tests = [s for s in lignes if s.startswith(("test ", "running "))]
+                membre(archive, f"hotes/{arch}-tcp.txt", ("\n".join(tests) + "\n").encode())
         membre(archive, "hotes/oracles.txt", (racine / "oracles.log").read_bytes())
 
 
@@ -59,7 +64,8 @@ def relire(sortie):
                 verifier_domaines(base)
                 print(profil, len(d["ovmf"]["pair"]), "trames")
             else:
-                print(json.dumps(verifier(base), sort_keys=True))
+                # Les deux charges partagent le même argument noyau « suite ».
+                print(json.dumps(dict(verifier(base), profil=profil), sort_keys=True))
         exiger(len(noyaux) == 1, "Noyaux différents")
         print("SHA-256 ELF actif", noyaux.pop())
 

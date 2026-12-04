@@ -161,12 +161,11 @@ def verifier(d, police, image=None, exiger_reseau=False):
         print("Ethernet actif non exécuté sur ce candidat. Les 930 trames sont historiques.")
         return
     exiger(q["campagne_ethernet"]=="jointe" and actif.is_file(), "Statut actif incomplet")
-    with ZipFile(actif) as z:
-        for profil in ("suite","prolonge"):
-            o = json.loads(z.read(profil+"/controle.json"))["ovmf"]
-            exiger(o.get("confinement_ip") and o["liaison_locale"]=="AF_UNIX sous verrou NovaOS",
-                   "Confinement supplémentaire du laboratoire")
+    from verifier_double import verifier as verifier_double
     reseau(d)
+    bilan = verifier_double(actif, HISTORIQUE / "ethernet.zip", q)
+    print(json.dumps(bilan, sort_keys=True, indent=2))
+    print("Qualification Ethernet active Q35 vérifiée")
 
 
 if __name__=="__main__":

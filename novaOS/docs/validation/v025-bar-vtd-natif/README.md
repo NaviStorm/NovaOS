@@ -2,7 +2,7 @@
 
 [English](README.en.md) · [37 fonctions et provenance](population.md) · [Reproduction](reproduire.md) · [Empreintes](SHA256SUMS)
 
-**Décision proposée à la MOE le 4 décembre 2026.** Retenir le candidat pour validation passive. Garder la branche ouverte. Les registres positifs des six unités proviennent de simulations. Aucun des deux ordinateurs n’a encore validé ce binaire. Le réseau actif du nouveau code reste à qualifier en laboratoire. A8 réseau physique fermé.
+**Décision proposée à la MOE le 4 décembre 2026.** Retenir le candidat pour validation passive. Garder la branche ouverte. Les registres positifs des six unités proviennent de simulations. Aucun des deux ordinateurs n’a encore validé ce binaire. La [qualification Ethernet active](ethernet.fr.md) passe sur le 82574L émulé. A8 réseau physique fermé.
 
 | Livraison | Valeur |
 |---|---|
@@ -86,7 +86,7 @@ Le [producteur](../../../user/ethernet-pci/producteur.rs) rapproche deux paires 
 
 * **Nouveau sur hôte.** Trois graines par ISA, mêmes empreintes. Pour chaque graine, 723 trames sorties et 628 entrées représentées en mémoire, deux silences DHCP et deux pertes TCP simulées, 96 tours IPv4 et 504 IPv6 sur quatre connexions successives ou concurrentes, progression pendant les pertes, reprise et expiration. Horloge RA/TCP simulée de 159 650 ms. Un SYN-ACK répété avant départ de son ACK révélait une erreur du pair. Seule la répétition exacte avec réponse encore en file est comptée sans rejouer le contenu. Le [test permanent](../../../tests/vtd_natif/modele_flux.py) utilise des tubes et des horloges séparées. Il n’exerce ni temps mural, ni matériel, ni échanges IPC invités complets.
 * **Historique relu.** Les [930 trames](../v025-geometrie-ecam/ethernet.zip) restent intactes. Les deux captures, trois pertes sur la liaison, reprise à 2 439 ms, silence de 124 031 ms, durée de 142 270 ms, domaines DMA, IRQ, révocation et quarantaine ont été revérifiés sur ces preuves. La nouvelle garde accepte les 930 trames dans leur sens et les refuse en sens inverse sur les deux ISA.
-* **Manquant.** Le noyau du banc actif compile. La revue automatique a refusé deux fois le lancement Ethernet émulé, y compris la variante confinée, en considérant le mandat passif insuffisant pour ce lancement. Elle exige une confirmation explicite après refus. Aucune nouvelle capture active. La stabilité en temps réel, le chemin SDK/IPC invité prolongé, la régression des pertes et le confinement DMA/IRQ actif du nouveau code restent ouverts. `--exiger-reseau` échoue bien sur ce dossier. La suite historique reste obligatoire lors du prochain essai autorisé.
+* **Q35 actif, après autorisation MOE.** Les deux refus initiaux sont conservés dans l’historique. La nouvelle campagne confinée a satisfait les 13 scénarios. Les deux charges ont produit respectivement 930 et 2 158 trames, avec captures distinctes avant et après perte. Le contrôle `--exiger-reseau` est positif. [Mesures, refus et limites](ethernet.fr.md) · [Preuves brutes](ethernet.zip)
 
 ### Validation physique restante
 

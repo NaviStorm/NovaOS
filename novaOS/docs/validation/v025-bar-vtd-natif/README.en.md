@@ -2,7 +2,7 @@
 
 [Français](README.md) · [All 37 functions and provenance](population.md) · [Replay](reproduire.md) · [Digests](SHA256SUMS)
 
-**Recommendation, 4 December 2026.** Retain the candidate for passive validation. Keep the branch open. The six successful unit reads are simulations. Neither PC has validated this binary. The new active network path still needs laboratory qualification. Physical network gate A8 remains closed.
+**Recommendation, 4 December 2026.** Retain the candidate for passive validation. Keep the branch open. The six successful unit reads are simulations. Neither PC has validated this binary. The [active Ethernet qualification](ethernet.en.md) passed on the emulated 82574L. Physical network gate A8 remains closed.
 
 | Delivery | Value |
 |---|---|
@@ -84,7 +84,7 @@ The [producer](../../../user/ethernet-pci/producteur.rs) joins two idle sample p
 
 * **New host runs.** Three seeds per ISA, identical digests. Each seed exercised 723 outbound and 628 inbound in-memory frames, two simulated DHCP silences and two simulated TCP losses, 96 IPv4 and 504 IPv6 turns across four inbound connections including overlap, progress during losses, recovery and expiry. Simulated RA/TCP time was 159,650 ms. A repeated SYN-ACK while its ACK was still queued exposed a peer error. Only an exact duplicate with its response still pending is counted without replaying content. The [permanent test](../../../tests/vtd_natif/modele_flux.py) uses pipes and separate clocks. It excludes wall time, hardware and full guest IPC.
 * **Historical evidence replayed.** The [930 frames](../v025-geometrie-ecam/ethernet.zip) remain intact. Both captures, three actual link drops, a 2,439 ms retry, 124,031 ms quiet period, 142,270 ms run, DMA domains, IRQ, revocation and quarantine were checked against that archive. The new filter accepts all 930 frames in their direction and rejects the opposite direction on both ISAs.
-* **Outstanding.** The active bench kernel builds. Automatic review denied the emulated Ethernet campaign twice, including the confined variant, interpreting the passive mandate as insufficient for that run. It requires explicit confirmation after rejection. No new active capture. Wall-clock stability, extended guest SDK/IPC, actual loss regression and active DMA/IRQ confinement of this revision remain open. `--exiger-reseau` correctly fails here. The historical scenario remains mandatory in the next authorized run.
+* **Active Q35 after explicit MOE approval.** The historical record preserves the two earlier denials. All 13 scenarios met their criteria in the confined run. The two stream cases produced 930 and 2,158 frames respectively, with separate captures before and after loss. Mandatory `--exiger-reseau` replay passed. [Measurements, refusals and limits](ethernet.en.md) · [Evidence](ethernet.zip)
 
 ### Remaining physical validation
 
