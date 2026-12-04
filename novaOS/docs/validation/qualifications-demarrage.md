@@ -1,5 +1,16 @@
 # Registre des qualifications de démarrage UEFI x86_64
 
+### Dynabook TECRA A50-J · image passive 9ea4c34f
+
+La MOA rapporte deux démarrages réussis, STANDARD et QR, du [candidat précédent](v025-vsec-vtd/README.md), SHA-256 `9ea4c34f2e564f39e30d78a4737f0f8e04005f57d763f426290355ed8c197644`. SR-IOV et VSEC franchis, aucun R02 observé, 167 retraits RO/NX/UC vérifiés, aucun retrait incertain, zéro pilote actif et **0/4 DRHD admises**. La MOE accepte le rendu 9 × 18 de cette image. La grille suivante reste à évaluer.
+
+| Fonction | Relevé physique en hexadécimal |
+|---|---|
+| CNVi DevIdle `0000:00:14.3` | `+164=0001000B`, `+168=01400010`, `+16C=00000000`, `+170=31800001`, `+174=00000800`. BAR0 `603D164000`, longueur `4000`, déplacement annoncé `318`. Aucune lecture de la commande cible. |
+| Intel Serial IO I²C `0000:00:15.0` | `8086:A0E8`, en-tête `80`, commande `0004`, BAR0 `+10=00000004` et `+14=00000000`. Premier refus `BAR memoire non assigne`. MSE désactivé, BME actif. |
+
+Le titre EFI historique `603D16F000 + 1000` provient d'un autre relevé. Son état pendant ces deux démarrages et la cause de la désassignation restent inconnus. Date des essais, contrôle du support et retour Windows non communiqués. La dérogation MSI concerne le développement seul. [Analyse et candidat suivant](v025-bar-inactives/README.md). A8 réseau physique fermé.
+
 ### Dynabook TECRA A50-J · image passive 37432fca
 
 La MOA rapporte deux démarrages réussis, STANDARD et QR, du candidat SHA-256 `37432fca6e5c6adc9aabfd2258cf3588f6c5b0693b1549b5522ec335aa85800c`. Aucun R02, 162 retraits RO/NX/UC vérifiés, aucun retrait incertain, aucun pilote actif et **0/4 DRHD admises**.
