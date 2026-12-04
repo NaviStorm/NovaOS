@@ -1,4 +1,18 @@
 # Registre des qualifications de démarrage UEFI x86_64
+### Dynabook TECRA A50-J · image passive dce5dc0e
+
+La MOA confirme deux démarrages réussis, STANDARD et QR, avec la même synthèse pour [cette image](v025-bar-vtd-natif/README.md). SHA-256 de référence `dce5dc0ee6d942842de2b1609fdb1db7822fd22ac038eff879d1191deba56c17`. Date des essais, relecture du support et retour Windows non communiqués pour ce relevé.
+
+| Observation commune | Valeur |
+|---|---|
+| Pont | 8086:9A14 révision 01, PCIEXBAR `C0000001`, MCHBAR `FEDC0001` |
+| Registres stables | CAPID0_A `F2006410`, VTDD 0, EPBAR `FEDA1001`, DMIBAR `FEDA0001` |
+| Géométrie | MCFG 89 bus sur 256, EFI et PI compatibles pour ECAM, route racine recoupée |
+| Inventaire EFI PCI | 21/21 fonctions, 28 exclusions PCI, 42 exclusions PI, 3 ressources plateforme, 18 attribuées, 1 enveloppe indéterminée |
+| Mémoire | 92 descripteurs EFI, 1 RMRR, 22 retraits RO/NX/UC vérifiés, 0 incertain |
+| Résultat | Aucun R02 observé, 0/4 DRHD admises, 0 pilote actif |
+
+Le refus BAR à `0000:00:00.1` ne se reproduit plus. Le refus suivant, `decodeur PCIe non borne`, survient sur le graphique Intel Iris Xe `8086:9A49` à `0000:00:02.0`. Le seul mot étendu communiqué, `+320h = 00010010h`, indique SR-IOV v1 en fin de chaîne. L’activation des VF, les tailles et les titulaires restent inconnus. Aucune lecture physique des registres VT-d ne découle de ces essais. MSI indisponible. Le [nouveau candidat](v025-sriov-vtd/README.md) attend les deux machines. A8 réseau physique reste fermé.
 
 ### Dynabook TECRA A50-J · image passive 3a2e7e5e
 

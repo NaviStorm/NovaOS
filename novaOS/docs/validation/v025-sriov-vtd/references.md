@@ -1,0 +1,15 @@
+# Références de conception · Design references
+
+[Analyse](attribution.fr.md) · [Analysis](attribution.en.md)
+
+| Source | Utilisation | Use |
+|---|---|---|
+| PCI-SIG, [Code and ID Assignment 1.12, tableau des capacités étendues](https://pcisig.com/sites/default/files/files/PCI_Code-ID_r_1_12__v9_Jan_2020.pdf#page=26), [IOV](https://pcisig.com/specification-overview/pci-express-iov), [VF Resizable BAR ECN](https://pcisig.com/PCIExpress/ECN/Base/VFResizableBARs) | Identifiants normalisés et séparation PF/VF. En particulier 0023 DVSEC, 0024 VF ReBAR, 002B Alternate Protocol. | Assigned numbers and separate PF/VF controls. |
+| Intel, [volume 2, 767625 rév. 1.3, D2:F0](https://edc.intel.com/content/www/us/en/design/publications/12th-generation-core-processors-datasheet-volume-2-of-2/d2-f0-processor-graphics-registers/) et [917382, contrôle SR-IOV](https://edc.intel.com/content/www/us/en/design/publications/core-processors-series-3-cfg-and-mem-registers/001/sriov-control-register-sriov-ctrl-0-2-0-pci-offset-328/) | Exemples de disposition et de bits distincts Enable, MSE et ARI dans d'autres générations. Le lecteur suit le chaînage. Aucune valeur par défaut transposée au 9A49. | Other generations illustrate the layout and distinct controls. Follow links, infer no 9A49 offsets or defaults. |
+| Linux v7.4-rc2, révision locale `97d73c8251226cf27cc6656b4c542869bb8c69fa`, [pci_regs.h](https://github.com/torvalds/linux/blob/97d73c8251226cf27cc6656b4c542869bb8c69fa/include/uapi/linux/pci_regs.h#L977) lignes 726–766, 977–1006, 1038–1045, 1164–1169 et [iov.c](https://github.com/torvalds/linux/blob/97d73c8251226cf27cc6656b4c542869bb8c69fa/drivers/pci/iov.c#L771) lignes 24–41, 153–185, 624–739, 771–935 | Lecture seule. Champs, effet du nombre sur les RID, BAR agrégés, restauration active à exclure. GPL-2.0 WITH Linux-syscall-note pour l'en-tête, GPL-2.0 pour le pilote. | Read-only study of fields, count-dependent RIDs and aggregate apertures. No active sizing or restore sequence. |
+| FreeBSD releng/14.3, [pci_iov.c](https://github.com/freebsd/freebsd-src/blob/releng/14.3/sys/dev/pci/pci_iov.c#L575) lignes 369–386, 575–618, 722–753 et [pcireg.h](https://github.com/freebsd/freebsd-src/blob/releng/14.3/sys/dev/pci/pcireg.h#L203), BSD deux clauses | Comparaison de la répartition par VF, des paires 64 bits, d'Enhanced Allocation et du contrôle des RID. | Per-VF slicing, 64-bit pairs, Enhanced Allocation and RID checks. |
+| [Spleen 2.3.0](https://github.com/fcambus/spleen/tree/64aa9c9e106206d4b37d132d1dc6ee4336bf917e), [notice BSD-2-Clause](../../../licenses/Spleen.txt) | Matrices 8 et 12 d'origine, variante 10 locale, notice incluse dans TIERS.TXT. | Original 8 and 12 strikes, local 10 derivative, notice included in TIERS.TXT. |
+
+Les références techniques restent sous les droits de leurs auteurs. Le lecteur Rust MIT a été écrit dans NovaOS sans reprise de code de pilote tiers. Le sous-ensemble analysé n'emporte aucune certification PCI-SIG.
+
+Technical references retain their authors' rights. NovaOS implements the MIT Rust reader independently, without importing third-party driver code. This subset carries no PCI-SIG certification.
