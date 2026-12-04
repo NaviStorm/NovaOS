@@ -1,5 +1,23 @@
 # Registre des qualifications de démarrage UEFI x86_64
 
+### Dynabook TECRA A50-J · image passive 3a2e7e5e
+
+La MOA confirme deux démarrages réussis, STANDARD et QR, avec la même synthèse pour l’[image précédente](v025-geometrie-ecam/README.md), SHA-256 communiqué `3a2e7e5eb9ca0aa728c43f55965a0e8580a9d6885ea697a2e52f28b4d54ffa79`. Aucun R02 observé. Vérification de la source, identification et relecture du support, arrêt et retour Windows non communiqués.
+
+| Champ | Observation commune |
+|---|---|
+| Pont | 8086:9A14 révision 01 |
+| PCIEXBAR et MCHBAR | C0000001 et FEDC0001 |
+| CAPID0_A, EPBAR et DMIBAR stables | F2006410, FEDA1001 et FEDA0001, VTDD = 0 |
+| ECAM | 256 Mio, MCFG segment 0, une plage, 89 bus, dernier 88. EFI et PI compatibles, route racine recoupée |
+| Inventaire | PI complet 1, PCI 21/21, 28 exclusions PCI et 42 PI, 3 ressources plateforme, 18 attribuées, 1 enveloppe indéterminée |
+| Carte EFI et RMRR | 92 descripteurs, 1 RMRR |
+| Retraits RO/NX/UC | 17 vérifiés, 0 incertain |
+| Premier obstacle | `type BAR ambigu`, dernière page PCI affichée `0000:00:00.1` |
+| Admission | DRHD 0/4, pilotes actifs 0 |
+
+Le contrôle de géométrie est franchi. La [contre-épreuve BAR et le candidat suivant](v025-bar-vtd-natif/README.md) relèvent du laboratoire. La valeur brute à l’origine du refus manque. Le registre ne déduit aucune propriété DMA ni absence d’E/S physiques de ces photographies. Le MSI reste indisponible. Sa dérogation autorise le développement, la fusion attend la validation des deux ordinateurs.
+
 ### Dynabook TECRA A50-J · image passive f84e5830
 
 La MOA confirme deux démarrages réussis de [cette image](v025-ecam-pcie/README.md), SHA-256 annoncé `f84e58302cce82ca904c395e2759bca4f9875d179020735b2a21cfd9a388d127`. Les résultats suivants sont identiques en STANDARD et QR. Aucun R02 observé. Vérification de la source, relecture du support, arrêt et retour Windows non communiqués.
