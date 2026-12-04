@@ -44,6 +44,8 @@ use production::{Bail, Preuve, Source, Variante};
 // Source synthétique confinée au banc sans matériel. Le gestionnaire
 // conserve séparément son veto si des descripteurs restent prêtés.
 impl Source for Modele {
+    // Modèle mono-acteur sans mutation concurrente pendant l'emprunt.
+    fn sequence(&self,b:Bail)->Option<u64>{(self.courant()==Some(b)).then_some(2)}
     fn courant(&self) -> Option<Bail> {
         let profil = match self.id {
             0xe0a11969 => Variante::Alx,

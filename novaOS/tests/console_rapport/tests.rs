@@ -16,6 +16,8 @@ fn couleur(shifts:[u8;3], c:[u8;3])->u32 {
 fn verifier(p:&[u32],stride:usize,y:usize,ch:char,cell:usize,h:usize,shifts:[u8;3]) {
     let (w,z,data):(_,_,&[u8])=if cell%13==0 {
         (12,cell/13,include_bytes!("../../kernel/src/hardware/framebuffer/spleen-12x24.bin"))
+    } else if cell%11==0 {
+        (10,cell/11,include_bytes!("../../kernel/src/hardware/framebuffer/spleen-10x20.bin"))
     } else {(8,cell/9,include_bytes!("../../kernel/src/hardware/framebuffer/spleen-8x16.bin"))};
     let index=if ch=='é' {95+73} else {ch as usize-32};
     let pas=(w+7)/8;
@@ -39,7 +41,7 @@ fn matrice() {
             let mut r=Rapport::new(screen).unwrap();
             let (_,_,cols,total)=r.surface();
             let (cell,pas)=match (w,h) {
-                (1920,1080)=>(13,26),(2560,1440)=>(18,36),(3840,2160)=>(26,52),_=>(9,18)
+                (1920,1080)=>(11,22),(2560,1440)=>(13,26),(3840,2160)=>(22,44),_=>(9,18)
             };
             assert_eq!((cols,total),(w/cell,h/pas));
             let rows=total-1;
@@ -79,7 +81,7 @@ mod console;
 #[test]
 fn saisie_et_curseur() {
     let shifts = [16, 8, 0];
-    for (w, h, dx) in [(1024, 768, 9), (1920, 1080, 13), (3840, 2160, 26)] {
+    for (w, h, dx) in [(1024, 768, 9), (1920, 1080, 11), (3840, 2160, 22)] {
         let mut pixels = vec![0; w*h];
         let screen = Screen::tampon_test(&mut pixels, w, h, w, shifts);
         let mut saisie = console::InputEcho::new(screen).unwrap();
@@ -96,5 +98,35 @@ fn saisie_et_curseur() {
         }
         saisie.clear();
         assert!(pixels[dx*w..].iter().all(|&v| v==0x050c16));
+    }
+}
+
+// Toute la table doit conserver les pixels, y compris accents, jambages
+// et cases vides. La bande de curseur reste extérieure aux caractères.
+#[test]
+fn repertoire_complet() {
+    let alphabet=(32..127).chain(160..256).chain([338,339,376,8364]);
+    for (w,h,g,z,bits) in [
+        (1280,720,8,1,&include_bytes!("../../kernel/src/hardware/framebuffer/spleen-8x16.bin")[..]),
+        (1920,1080,10,1,&include_bytes!("../../kernel/src/hardware/framebuffer/spleen-10x20.bin")[..]),
+        (2560,1440,12,1,&include_bytes!("../../kernel/src/hardware/framebuffer/spleen-12x24.bin")[..]),
+        (3840,2160,10,2,&include_bytes!("../../kernel/src/hardware/framebuffer/spleen-10x20.bin")[..])
+    ] {
+        let police=Trame::automatique(w,h);
+        let (dx,dy)=((g+1)*z,(2*g+2)*z);
+        assert_eq!((police.colonne(),police.ligne()),(dx,dy));
+        let pas:usize=(g+7)/8;
+        assert_eq!(bits.len(),195*2*g*pas);
+        for (i,c) in alphabet.clone().enumerate() {
+            let mut mem=vec![0;dx*dy];
+            let mut e=Screen::tampon_test(&mut mem,dx,dy,dx,[16,8,0]);
+            police.tracer(&mut e,0,0,char::from_u32(c).unwrap(),1);
+            for (j,&v) in mem.iter().enumerate() {
+                let (x,y)=((j%dx)/z,(j/dx)/z);
+                let allume=x<g && y<2*g && bits[(i*2*g+y)*pas+x/8]&(128>>(x%8))!=0;
+                assert_eq!(v,u32::from(allume),"U+{c:04X} {x},{y}");
+            }
+        }
+        println!("Spleen {w}x{h} grille {}x{} | 195 glyphes conformes",w/dx,h/dy);
     }
 }

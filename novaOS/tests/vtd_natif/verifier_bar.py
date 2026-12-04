@@ -8,7 +8,8 @@ import re
 import sys
 from zipfile import ZipFile
 
-from qualifier import exiger
+from qualifier import exiger, trames
+from liaison_pci import LOCAL
 from verifier_attribution import verifier_passif
 from verifier_ecam import relire as reseau
 
@@ -26,10 +27,47 @@ def h(p):
         return file_digest(f, "sha256").hexdigest()
 
 
+def ventilation(brut):
+    # Profil fixe du pair, sans extension IPv6. Distinguer une mise à
+    # jour de fenêtre au même couple séquence/ACK d'un acquittement neuf.
+    precedent = {}
+    compte = {}
+    for f in trames(brut):
+        if f[6:12] != LOCAL:
+            classe = "rx"
+        elif f[12:14] != b"\x86\xdd" or f[20] != 6:
+            classe = "tx_hors_tcp6"
+        else:
+            t = f[54:]
+            exiger(len(t)>=20, "En-tête comparatif tronqué")
+            n = int.from_bytes(f[18:20], "big") - 4*(t[12] >> 4)
+            exiger(n>=0 and 20<=4*(t[12]>>4)<=len(t) and len(t)>=n+4*(t[12]>>4), 'Segment comparatif tronqué')
+            cle = f[22:54]+t[:4]
+            couple, fenetre = t[4:12], int.from_bytes(t[14:16],"big")
+            ancien = precedent.get(cle)
+            precedent[cle] = (couple, fenetre)
+            if n:
+                classe = "tx_tcp6_donnees"
+            elif t[13] != 16:
+                classe = "tx_tcp6_controle"
+            elif ancien and ancien[0] == couple and fenetre > ancien[1]:
+                classe = "tx_tcp6_fenetre"
+            else:
+                classe = "tx_tcp6_ack"
+        compte[classe] = compte.get(classe,0)+1
+    return compte
+
 def sources():
     return {str(p.relative_to(NOVA)): h(p) for p in (
         FIXTURES / "msi.pci", FIXTURES / "dynabook.pci", HISTORIQUE / "ethernet.zip",
         A / "comparer_bar.py", A / "ressources_natives.rs", FIXTURES / "populations.rs",
+        A / "comparer_sriov.py", A / "sriov_passif.rs", FIXTURES / "virtualisation.rs", A / "origines_tests.rs",
+        NOVA / "kernel/src/memory/mmio_passif.rs", NOVA / "kernel/src/admission_a8.rs",
+        NOVA / "kernel/src/hardware/framebuffer/font.rs",
+        NOVA / "kernel/src/hardware/framebuffer/compacte.py",
+        NOVA / "kernel/src/hardware/framebuffer/spleen-10x20.bin",
+        NOVA / "tests/console_rapport/tests.rs", NOVA / "user/ethernet-pci/producteur.rs",
+        NOVA / "tests/ethernet_pci/validation.rs", NOVA / "tests/ethernet_pci/courtier_invite.rs",
         FIXTURES / "refus.rs", Path(__file__).with_name("modele_flux.rs"),
         Path(__file__).with_name("modele_flux.py"), Path(__file__).with_name("liaison_longue.py"))}
 
@@ -68,7 +106,7 @@ def inventaire():
 
 def preparer(r, b, d):
     # Publier les résultats utiles. Aucun chemin local ou environnement de construction.
-    rapport = dict(sources=sources(), differentiel=(r/"bar.log").read_text().splitlines(),
+    rapport = dict(sources=sources(), sriov=(r/"sriov.log").read_text().splitlines(), differentiel=(r/"bar.log").read_text().splitlines(),
                    projections=(r/"projections.log").read_text().splitlines(),
                    oracles=(b/"oracles.log").read_text().splitlines(), hotes={})
     for arch in ("aarch64", "x86_64"):
@@ -86,9 +124,30 @@ def preparer(r, b, d):
         f.write("\n")
 
 
-def verifier_hotes(d):
+def verifier_hotes(d, ancien):
     j = json.loads((d/"hotes-bar.json").read_bytes())
-    exiger(j["sources"] == sources(), "Origine des deux projections, témoins et code de rejeu")
+    if ancien:
+        # Le manifeste antérieur lie les sources du commit 34797393.
+        exiger(h(d/"hotes-bar.json")=="0175c071c22af496b40f91a3827ae855f7e2e8ff42c37a63e698eb0645a3cfdd",
+               "Manifeste historique BAR")
+    else:
+        exiger(j["sources"] == sources(), "Origine des deux projections, témoins et code de rejeu")
+        police=NOVA/"kernel/src/hardware/framebuffer"
+        sys.path.insert(0,str(police))
+        from compacte import construire
+        exiger(construire()==(police/"spleen-10x20.bin").read_bytes(), "Matrice compacte non reproductible")
+        exiger(j["sriov"]==[
+            "347973937893df88aa15a07e3b4381e91451c3b0",
+            "simulation illisible corps=false decodeur PCIe non borne",
+            "simulation inactif corps=false decodeur PCIe non borne",
+            "simulation arme corps=false decodeur PCIe non borne",
+            "simulation inconnu corps=false lecture PCI seule",
+            "candidat",
+            "simulation illisible corps=true SR-IOV illisible ou entete changee",
+            "simulation inactif corps=true lecture PCI seule",
+            "simulation arme corps=true VF MSE arme sans VF Enable",
+            "simulation inconnu corps=false capacite ou version PCIe non attribuee",
+        ], "Différentiel du lecteur SR-IOV")
     exiger(j["projections"] == [f"{p}.pci {h(FIXTURES/(p+'.pci'))}" for p in ("msi","dynabook")],
            "Projection privée non concordante")
     v = j["differentiel"]
@@ -130,7 +189,8 @@ def verifier(d, police, image=None, exiger_reseau=False):
         exiger(image.is_file() and image.stat().st_size==q["taille"] and h(image)==q["image"],
                "Image privée")
     exiger((d/"population.md").read_text()==inventaire(), "Tableau de provenance PCI")
-    verifier_hotes(d)
+    ancien=q["image"]=="dce5dc0ee6d942842de2b1609fdb1db7822fd22ac038eff879d1191deba56c17"
+    verifier_hotes(d,ancien)
     verifier_passif(d)
     ecrans(d, police)
     hhdm(d, police)
@@ -145,6 +205,19 @@ def verifier(d, police, image=None, exiger_reseau=False):
         exiger(b"48 selecteurs" in z.read("hotes/abi.log"), "ABI")
         for arch in ("arm64","x86_64"):
             journal = z.read(f"hotes/releve-{arch}.log").decode()
+            if not ancien:
+                exiger("SR-IOV 0000:00:02.0 +320=00010010 observe | corps synthetique | inactif admis, changement et actif refuses" in journal
+                       and journal.count("SR-IOV negatif +")>=20, "Rejeu SR-IOV incomplet")
+                tests=z.read(f"hotes/parcours_natif-{arch}.log").decode().splitlines()
+                for test in ("instabilite_de_chaque_mot_vf","chaines_tronquees_et_decodeurs_opaques",
+                             "refus_vf_et_ressources_concurrentes","vf_inactives_avec_num_programme_et_bar64"):
+                    exiger("test virtualisation::"+test+" ... ok" in tests, test)
+                cible="aarch64" if arch=="arm64" else arch
+                rendu=z.read(f"hotes/console-{cible}-apple-darwin.log").decode()
+                for mode,grille in (("1280x720","142x40"),("1920x1080","174x49"),
+                                    ("2560x1440","196x55"),("3840x2160","174x49")):
+                    exiger(f"Spleen {mode} grille {grille} | 195 glyphes conformes" in rendu,"Matrice Spleen")
+                exiger("A8 Console paginee Spleen compacte | journal RAM" in q["cas"]["standard"]["serie"],"Grille du candidat")
             for ligne in ("PCIEXBAR=c0000000 MCFG=0..88 DRHD=4 retraits=2362",
                           "fonctions=16 QR_complets=10 tailles_EFI=12 ressources_Windows_separees=30 exclusions=22 retraits=5951",
                           "fonctions=21 QR_complets=16 tailles_EFI=14 ressources_Windows_separees=25 exclusions=28 retraits=12643"):
@@ -164,6 +237,15 @@ def verifier(d, police, image=None, exiger_reseau=False):
     from verifier_double import verifier as verifier_double
     reseau(d)
     bilan = verifier_double(actif, HISTORIQUE / "ethernet.zip", q)
+    if not ancien:
+        from verifier_double import flux
+        precedent=HISTORIQUE.parent/"v025-bar-vtd-natif/ethernet.zip"
+        for nom, archive in (("parent",precedent),("candidat",actif)):
+            with ZipFile(archive) as z:
+                preuve=flux(z,"prolonge",json.loads(z.read("prolonge/controle.json"))["ovmf"])
+                compte=ventilation(z.read("prolonge/ethernet.pcap"))
+                exiger(sum(compte.values())==preuve["trames"],"Comptage de la charge")
+                bilan["ventilation_"+nom]=compte
     print(json.dumps(bilan, sort_keys=True, indent=2))
     print("Qualification Ethernet active Q35 vérifiée")
 

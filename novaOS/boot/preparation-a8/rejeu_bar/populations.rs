@@ -191,6 +191,17 @@ fn populations_entieres() {
                     b.mot(p + 256, 0x28010001);
                     b.mot(p + 0x280, 0x1801000d);
                     b.mot(p + 0x180, 0x1000f);
+                } else if tiger && (bus,d)==(0,16) {
+                    assert_eq!(m[0],0x9a498086);
+                    // Seul le DWORD à +320 provient du relevé dce5dc0e.
+                    // Liens, population, identifiant VF et pages sont simulés.
+                    b.mot(pos,0x20010);
+                    b.mot(p+256,0x32010001);
+                    b.mot(p+0x320,0x00010010);
+                    b.mot(p+0x328,0x0004_0004_0000_0000);
+                    b.mot(p+0x330,0x0001_0020_0000_0000);
+                    b.mot(p+0x338,0x0000_0001_1234_0000);
+                    b.mot(p+0x340,1);
                 } else {
                     b.mot(pos, 1);
                 }
@@ -369,6 +380,26 @@ fn populations_entieres() {
             assert_eq!(pages.iter().find(|p|u.unites.contains(p)),Some(&0xfed91000));
             println!("simulation fonctions={} QR_complets={complets} tailles_EFI={bornes} ressources_Windows_separees={windows} exclusions={} retraits={} SPI=0 pointeurs_suivis=0",f.len(),titres.len(),pages.len());
         });
+        assert_eq!(obs.traces.vf.borrow().as_ref().unwrap().len(),usize::from(tiger));
+        if tiger {
+            let p=ecam+(16<<12);
+            let muter=|mot:u64|heap::M.with_borrow_mut(|m|m.space.mot(p+0x330,mot));
+            let activer=|ctrl:u64|heap::M.with_borrow_mut(|m|m.space.mot(p+0x328,0x0004_0004_0000_0000|ctrl));
+            let r=mmio::Observation{traces:&mmio::Traces::default(),..obs};
+            r.recenser(&h).unwrap();
+            muter(0x0001_0020_0000_0002);
+            assert_eq!(r.recenser(&h).unwrap_err(),"SR-IOV modifie entre inventaires");
+            activer(9);
+            let r=mmio::Observation{traces:&mmio::Traces::default(),..obs};
+            assert_eq!(r.recenser(&h).unwrap_err(),"VF actives | plage non bornee");
+            let (a,v)=r.traces.vf_refus.get().unwrap();
+            assert_eq!((a,v.pos,v.mots[0],v.rid),((0,0,16),0x320,0x10010,Some((48,49))));
+            activer(0);
+            muter(0x0001_0020_0000_0000);
+            assert!(r.decodeurs_vtd(&h).is_err());
+            heap::M.with_borrow(|m|assert!(m.space.presente.is_none()));
+            println!("SR-IOV 0000:00:02.0 +320=00010010 observe | corps synthetique | inactif admis, changement et actif refuses");
+        }
         // Perdre chaque titre à tour de rôle. La correction de la preuve
         // en cours de démarrage ne doit jamais blanchir le premier refus.
         for (base, _, champ) in &titres {

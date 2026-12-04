@@ -38,7 +38,8 @@ def comparer(ppm, journal, police, *, lignes_qmp_alignees=False):
         raise ValueError("Police de référence")
     lignes = [s[3:] for s in journal if s.startswith("A8 ")]
     papier, encre = bytes((16, 24, 39)), bytes((232, 241, 251))
-    moderne="Console paginee Spleen | journal RAM" in lignes
+    compacte="Console paginee Spleen compacte | journal RAM" in lignes
+    moderne=compacte or "Console paginee Spleen | journal RAM" in lignes
     if moderne or "Console paginee 8x8 | journal RAM" in lignes:
         scale=1
         cols,corps=w//8,h//8-1
@@ -46,6 +47,9 @@ def comparer(ppm, journal, police, *, lignes_qmp_alignees=False):
             papier,encre=bytes((5,12,22)),bytes((255,255,255))
             largeur,scale=max(((8,max(1,min(w//960,h//680))),(12,min(w//1440,h//960))),
                               key=lambda v:(v[0]*v[1],v[0]))
+            if compacte:
+                largeur,scale=max([(8,1)]+[(g,min(w//x,h//y)) for g,x,y in
+                    ((8,1200,828),(10,1500,1012),(12,1800,1196))],key=lambda t:(t[0]*t[1],t[0]))
             hauteur=2*largeur
             dx,dy=(largeur+1)*scale,(hauteur+2)*scale
             cols,corps=w//dx,h//dy-1

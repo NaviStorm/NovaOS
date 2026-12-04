@@ -351,6 +351,8 @@ impl Vue {
 }
 #[path = "ecam_passif.rs"]
 pub mod capacites;
+#[path = "sriov_passif.rs"]
+pub mod sriov;
 
 // Une page de configuration par fonction. Marquer aussi les corps dont
 // nous utilisons la géométrie, indépendamment de l'ordre des liens.
@@ -373,7 +375,9 @@ fn lire_une(
     noter: &impl Fn(usize, u32),
     attendu: Option<Option<&Fonction>>,
     detail: &Cell<Option<Detail>>,
+    vf: &Cell<Option<sriov::Releve>>,
 ) -> R<Option<Vue>> {
+    vf.set(None);
     detail.set(None);
     let id = l(0);
     noter(0, id);
@@ -537,7 +541,8 @@ fn lire_une(
                 etendu = true
             }
             7 => etendu = true,
-            0x14 | 255 => return Err("ressource PCI etendue inconnue"),
+            0x14 => return Err("Enhanced Allocation non attribuee"),
+            255 => return Err("ressource PCI etendue inconnue"),
             _ => {}
         }
         pos = ((c >> 8) & 255) as usize;
@@ -545,13 +550,59 @@ fn lire_une(
     if etendu {
         let mut pos = 256;
         let mut occupes = [0; 16];
+        let mut index = sriov::Index::default();
+        let lu = |p| {
+            let x = l(p);
+            noter(p, x);
+            x
+        };
         while pos != 0 {
             marquer(&mut occupes, pos, 1)?;
             let c = l(pos);
             noter(pos, c);
             let id = c & 65535;
-            if id == 65535 || (id != 0 && (c >> 16) & 15 == 0) || matches!(id, 0x10 | 0x24 | 0x2b) {
-                return Err("decodeur PCIe non borne");
+            let version = (c >> 16) & 15;
+            if id == 65535 || (id != 0 && version == 0) {
+                return Err("entete etendue PCIe illisible");
+            }
+            // Liste positive. Une version inconnue ne reçoit pas les
+            // propriétés de la version précédente. Les indices d'isolation
+            // ne valent ni preuve d'absence de DMA, ni titre pour une page.
+            match (id, version) {
+                (0, 0..=1)
+                | (1, 1..=2)
+                | (
+                    3..=5
+                    | 0xd..=0xf
+                    | 0x13
+                    | 0x15..=0x19
+                    | 0x1b
+                    | 0x1d..=0x1f
+                    | 0x25
+                    | 0x26
+                    | 0x2a,
+                    1,
+                ) => (),
+                (0x10 | 0x24, _) => index.ajouter(&mut occupes, pos, c, &lu)?,
+                (0xb | 0x23, 1) => {
+                    let n = if id == 0x23 { 3 } else { 2 };
+                    marquer(&mut occupes, pos + 4, n - 1)?;
+                    let h = lu(pos + 4);
+                    let len = (h >> 20) as usize;
+                    if len < n * 4 || len > 4096 - pos || len % 4 != 0 {
+                        return Err("longueur VSEC/DVSEC invalide");
+                    }
+                    if id == 0x23 {
+                        lu(pos + 8);
+                        return Err("DVSEC 0023 | decodeur constructeur inconnu");
+                    }
+                    return Err("VSEC 000b | decodeur constructeur inconnu");
+                }
+                (0x2b, _) => return Err("Alternate Protocol 002b | route non prouvee"),
+                (0x11, _) => return Err("MR-IOV | attribution multiple inconnue"),
+                (0x12, _) => return Err("Multicast | redirection non bornee"),
+                (0x1a, _) => return Err("multiplexage PCIe non attribue"),
+                _ => return Err("capacite ou version PCIe non attribuee"),
             }
             let suivant = (c >> 20) as usize;
             if suivant != 0 && suivant < pos {
@@ -561,6 +612,11 @@ fn lire_une(
             // ne donnent aucun droit ici. Une collision structurelle peut
             // cependant masquer un décodeur.
             match id {
+                // Réserver au minimum les mots fixes documentés, sans
+                // lire les journaux AER, la télémétrie ni les mots DSN.
+                1 => marquer(&mut occupes, pos + 4, 10)?,
+                4 | 0x1d | 0x1f => marquer(&mut occupes, pos + 4, 2)?,
+                0x1e => marquer(&mut occupes, pos + 4, 3)?,
                 3 => marquer(&mut occupes, pos + 4, 2)?,
                 13 => {
                     marquer(&mut occupes, pos + 4, 1)?;
@@ -574,7 +630,7 @@ fn lire_une(
                         marquer(&mut occupes, pos + 8, (n as usize).div_ceil(32))?;
                     }
                 }
-                15 | 27 => marquer(&mut occupes, pos + 4, 1)?,
+                14 | 15 | 24 | 27 => marquer(&mut occupes, pos + 4, 1)?,
                 19 => marquer(&mut occupes, pos + 4, 3)?,
                 _ => {}
             }
@@ -635,6 +691,7 @@ fn lire_une(
             }
             pos = suivant;
         }
+        vf.set(index.lire(&lu)?);
         v.isolation = capacites::lire(&|p| Some(l(p))).ok();
     }
     Ok(Some(v))
@@ -654,6 +711,17 @@ pub fn observer_detail(
     attendu: Option<Option<&Fonction>>,
     detail: &Cell<Option<Detail>>,
 ) -> R<Option<Vue>> {
+    observer_attribue(l, trace, attendu, detail, None, &Cell::new(None))
+}
+
+pub fn observer_attribue(
+    l: impl Fn(usize) -> u32,
+    trace: impl Fn(usize, u32),
+    attendu: Option<Option<&Fonction>>,
+    detail: &Cell<Option<Detail>>,
+    origine: Option<(Adresse, Registre<'_>)>,
+    vf: &Cell<Option<sriov::Releve>>,
+) -> R<Option<Vue>> {
     // Comparer également tous les liens, même lorsque les deux listes
     // projetteraient les mêmes BAR. Aucun balayage des données opaques.
     use core::cell::Cell;
@@ -671,9 +739,11 @@ pub fn observer_detail(
             },
             attendu,
             detail,
+            vf,
         )
     };
     let mut a = vue()?;
+    let va = vf.get();
     let mut b = vue()?;
     if let (Some(x), Some(y)) = (&mut a, &mut b) {
         if x.isolation != y.isolation {
@@ -681,7 +751,7 @@ pub fn observer_detail(
             y.isolation = None;
         }
     }
-    if a != b || change.get() {
+    if a != b || va != vf.get() || change.get() {
         if let (Some(x), Some(y)) = (a, b) {
             if let Some(i) =
                 (0..8).find(|&i| x.bruts[i] != y.bruts[i] || (i < 6 && x.rebar[i] != y.rebar[i]))
@@ -697,6 +767,11 @@ pub fn observer_detail(
             }
         }
         return Err("configuration ECAM instable");
+    }
+    if let (Some(pf), Some(mut r)) = (&a, vf.get()) {
+        let verdict = r.verifier(pf, origine.map(|x| x.0), origine.map(|x| x.1));
+        vf.set(Some(r));
+        verdict?;
     }
     Ok(a)
 }

@@ -17,7 +17,7 @@ def exiger(condition, motif):
         raise ValueError(motif)
 
 
-def refus(rgb):
+def refus(rgb, historique=False):
     lignes = {
         0: "NovaOS - Diagnostic noyau",
         1: "R02 HHDM herite",
@@ -29,7 +29,7 @@ def refus(rgb):
         9: "APIC 00: 00000000 00000002",
         10: "APIC 02: 00000004 00000006",
     }
-    police = raster(1920, 1080)
+    police = raster(1920, 1080, historique)
     attendu = bytearray(PAPER * (1920*1080))
     for rang, texte in lignes.items():
         for colonne, lettre in enumerate(texte, 1):
@@ -94,7 +94,7 @@ def verifier(dossier, police):
                    any("Missing" in s for s in r["panique"]) and
                    any("refus=R02" in s for s in r["panique"]), "Contre-exemple")
             exiger(ppm.startswith(b"P6\n1920 1080\n255\n"), "Dimensions R02")
-            refus(ppm.split(b"\n",3)[3])
+            refus(ppm.split(b"\n",3)[3], "A8 Console paginee Spleen compacte | journal RAM" not in q["cas"]["standard"]["serie"])
         else:
             exiger(m["copies"] == m["apres"] and m["dernier_copie"] == haut and
                    feuille & 129 == 129 and feuille & 0x000fffffffe00000 == haut == f["physique"],

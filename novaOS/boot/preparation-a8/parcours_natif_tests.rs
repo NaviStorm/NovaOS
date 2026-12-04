@@ -441,3 +441,6 @@ fn decodeurs_jusqu_aux_registres_sans_gcd() {
 
 #[path="rejeu_bar/populations.rs"]
 mod populations;
+
+#[path="rejeu_bar/virtualisation.rs"]
+mod virtualisation;

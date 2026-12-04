@@ -292,12 +292,13 @@ fn liens_pcie_non_monotones_et_collisions() {
         (0x18110001, 0),
         (0x04010001, 0),
         (b, 0x10010001),
-        (b, 0x10010),
+        (b, 0x20010), // version SR-IOV non prise en charge
         (b, 0x28410001),
     ] {
         assert!(scan(a, x, y).is_err());
     }
-    assert!(scan(a, 0xffc10001, 0).is_ok());
+    assert!(scan(a, 0xffc10001, 0).is_ok()); // dernier en-tête nul
+    assert!(scan(a, b, 0x1a010001).is_err()); // lien dans le corps AER
     assert!(scan(a, b, 0x28410015).is_err());
     // ReBAR se termine avant 4 Kio même si son successeur est en amont.
     let rebar = |p: u32| {
