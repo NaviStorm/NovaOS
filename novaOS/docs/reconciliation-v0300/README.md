@@ -1,5 +1,7 @@
 # NovaOS v0.30.0 — Première pré-stable autonome
 
+**Cryptographie obligatoire avant v0.30.0 · décision MOA du 4 décembre 2026.** Qualifier l'agilité cryptographique, ML-KEM-768 avec X25519, ML-DSA-65, les signatures hybrides ML-DSA-65 et Ed25519 des exécutables et mises à jour, SSH et TLS 1.3 hybrides, les certificats post-quantiques et le refus des rétrogradations. Intégrer NovaAuth et NovaKeyStore, préserver FIDO2, PIV et YubiKey. Respecter FIPS 203, 204 et 205 selon la primitive. Employer des bibliothèques éprouvées. Vérifier les normes et registres SSH et TLS avant de figer les identifiants. Préparer la migration Secure Boot. Le Secure Boot entièrement post-quantique est reporté après v0.30.0. La refonte attend la validation MOE de l'audit. Ethernet PCIe reste prioritaire pour v0.25.0. [Audit FR](cryptographie/README.md) · [EN](cryptographie/README.en.md)
+
 **Décision MOA du 4 décembre 2026.** Priorité Ethernet PCIe pour clore v0.25.0. Avant v0.30.0, qualifier aussi Ethernet USB-A/C, Wi-Fi PCIe et CNVi, partage USB iPhone et Android, sécurité et basculement multi-interface. Ce complément rend G10 et H13 obligatoires. [Protocoles, dépendances et critères](connectivite.md) · [English](connectivite.en.md)
 
 Le périmètre gelé comprend l’installation physique, le serveur quotidien, les outils natifs Rust/C/C++, le débogage, l’auto-compilation, les API et les SDK FR/EN. La compatibilité des binaires natifs commence dès v0.30.0. [Décision et risques](jalon-prestable.md) · [English](jalon-prestable.en.md)

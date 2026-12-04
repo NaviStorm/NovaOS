@@ -1,5 +1,7 @@
 # Registre des décisions d’architecture
 
+**Cryptographie obligatoire avant v0.30.0 · décision MOA du 4 décembre 2026.** Qualifier l'agilité cryptographique, ML-KEM-768 avec X25519, ML-DSA-65, les signatures hybrides ML-DSA-65 et Ed25519 des exécutables et mises à jour, SSH et TLS 1.3 hybrides, les certificats post-quantiques et le refus des rétrogradations. Intégrer NovaAuth et NovaKeyStore, préserver FIDO2, PIV et YubiKey. Respecter FIPS 203, 204 et 205 selon la primitive. Employer des bibliothèques éprouvées. Vérifier les normes et registres SSH et TLS avant de figer les identifiants. Préparer la migration Secure Boot. Le Secure Boot entièrement post-quantique est reporté après v0.30.0. La refonte attend la validation MOE de l'audit. Ethernet PCIe reste prioritaire pour v0.25.0. [Audit FR](cryptographie/README.md) · [EN](cryptographie/README.en.md)
+
 ## Rapprochement du 30 novembre 2026
 
 Le calendrier réseau approuvé le 27 novembre s’applique au périmètre pré-stable redéfini le 28. Les mentions de « première stable » dans les décisions antérieures conservent leur sens historique. La MOE a accepté l’intégration cumulative expérimentale de T6 dans `main`. La proposition du prochain lot réseau reste soumise à validation. [État et ordre de réalisation](priorites-apres-t6.md) · [Clôture T6](../../../novaFS/docs/transactions-natives/t6/README.md)

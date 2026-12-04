@@ -1,0 +1,22 @@
+ed25519-dalek v2.2.0
+curve25519-dalek v4.1.3
+cfg-if v1.0.5
+digest v0.10.7
+block-buffer v0.10.4
+generic-array v0.14.7
+typenum v1.20.1
+version_check v0.9.5
+crypto-common v0.1.7
+generic-array v0.14.7 (*)
+typenum v1.20.1
+subtle v2.6.1
+rustc_version v0.4.1
+semver v1.0.28
+ed25519 v2.2.3
+signature v2.2.0
+sha2 v0.10.9
+cfg-if v1.0.5
+cpufeatures v0.2.17
+libc v0.2.191
+digest v0.10.7 (*)
+subtle v2.6.1
