@@ -1,4 +1,13 @@
 # Registre des qualifications de démarrage UEFI x86_64
+
+### Dynabook TECRA A50-J · image passive 37432fca
+
+La MOA rapporte deux démarrages réussis, STANDARD et QR, du candidat SHA-256 `37432fca6e5c6adc9aabfd2258cf3588f6c5b0693b1549b5522ec335aa85800c`. Aucun R02, 162 retraits RO/NX/UC vérifiés, aucun retrait incertain, aucun pilote actif et **0/4 DRHD admises**.
+
+Le contrôle SR-IOV graphique Intel 8086:9A49 passe. Initial VFs et Total VFs valent 7, Num VFs, contrôle et état valent 0, VF Device ID vaut 9A49. Le prochain refus est `VSEC 000b | decodeur constructeur inconnu` sur le Wi-Fi Intel 8086:A0F0 à `0000:00:14.3`. Les mots observés sont `+164=0001000B` et `+168=01400010` en hexadécimal. Les trois mots suivants restent inconnus.
+
+Date des essais, contrôle du support et retour Windows non communiqués. Aucune mesure d'isolement actif. La dérogation MSI permet de poursuivre le développement. Les deux ordinateurs restent à valider avant fusion. [Analyse et candidat suivant](v025-vsec-vtd/README.md).
+
 ### Dynabook TECRA A50-J · image passive dce5dc0e
 
 La MOA confirme deux démarrages réussis, STANDARD et QR, avec la même synthèse pour [cette image](v025-bar-vtd-natif/README.md). SHA-256 de référence `dce5dc0ee6d942842de2b1609fdb1db7822fd22ac038eff879d1191deba56c17`. Date des essais, relecture du support et retour Windows non communiqués pour ce relevé.

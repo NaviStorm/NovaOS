@@ -52,6 +52,8 @@ Pour `ps` et `top`, conserver le droit dédié du lanceur et les deux indices de
 
 ### Pilotes par famille de contrôleurs
 
+**Connectivité obligatoire avant v0.30.0.** La qualification Ethernet PCIe native reste prioritaire pour clore v0.25.0. Qualifier aussi Ethernet USB-A et USB-C, Wi-Fi interne PCIe et Intel CNVi avec WPA2/WPA3, partage USB Android et iPhone avec appairage iPhone sécurisé. Mutualiser le gestionnaire USB natif et xHCI, la découverte dynamique et la sélection automatique de pilotes par famille en Ring 3 avec confinement DMA/IRQ. Utiliser une pile commune IPv4/IPv6, DHCP, DNS, TCP, UDP et pare-feu. Gérer plusieurs interfaces simultanées, leur sélection automatique ou manuelle et le basculement. Documenter dépendances, protocoles et licences des firmwares par variante. Toute activation physique reste soumise à une autorisation distincte. [Critères de qualification](docs/reconciliation-v0300/connectivite.md)
+
 Développer un pilote utilisateur par famille de contrôleurs compatibles. Mutualiser le transport et les mécanismes communs. Sélectionner la variante selon les identifiants de bus, la révision, les capacités et les errata documentés. Les particularités de carte exigent une preuve propre. Conserver un inventaire versionné des identifiants de référence et distinguer reconnaissance, profil implémenté, qualification sur modèle et qualification physique. Refuser toute activation dont le profil ou le confinement reste incertain. Documenter les sources primaires, leur version et leur licence pour chaque famille.
 
 

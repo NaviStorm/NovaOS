@@ -68,6 +68,8 @@ La phase 1 a associé bibliothèque Rust et fondations des threads applicatifs, 
 
 ## Jalons réseau validés
 
+**Décision MOA du 4 décembre 2026.** Priorité Ethernet PCIe pour clore v0.25.0. Avant v0.30.0, qualifier aussi Ethernet USB-A/C, Wi-Fi PCIe et CNVi, partage USB iPhone et Android, sécurité et basculement multi-interface. Ce complément rend G10 et H13 obligatoires. [Protocoles, dépendances et critères](connectivite.md) · [English](connectivite.en.md)
+
 Le 27 novembre 2026, la MOA a validé la répartition des lots réseau de v0.26.0 à v0.29.x. Chaque sortie reste à qualifier sur les deux invités QEMU. Des sous-versions supplémentaires peuvent être proposées en conservant intégralement le périmètre de la pré-stable v0.30.0. Les arbitrages techniques détaillés restent ouverts. [Validation MOA](decisions.md#validation-des-jalons-réseau) [Rôles et preuves détaillés](acceptation-serveur.md#matrice-réseau)
 
 | Jalon validé | Lot réseau | Prérequis et preuve de sortie |

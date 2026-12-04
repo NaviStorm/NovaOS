@@ -1,5 +1,7 @@
 # NovaOS v0.30.0 — Première pré-stable autonome
 
+**Décision MOA du 4 décembre 2026.** Priorité Ethernet PCIe pour clore v0.25.0. Avant v0.30.0, qualifier aussi Ethernet USB-A/C, Wi-Fi PCIe et CNVi, partage USB iPhone et Android, sécurité et basculement multi-interface. Ce complément rend G10 et H13 obligatoires. [Protocoles, dépendances et critères](connectivite.md) · [English](connectivite.en.md)
+
 Le périmètre gelé comprend l’installation physique, le serveur quotidien, les outils natifs Rust/C/C++, le débogage, l’auto-compilation, les API et les SDK FR/EN. La compatibilité des binaires natifs commence dès v0.30.0. [Décision et risques](jalon-prestable.md) · [English](jalon-prestable.en.md)
 
 **Décision approuvée par la MOA le 15 novembre 2026.** NovaOS v0.30.0 sera un serveur généraliste administrable et exploitable en mode texte. Une application serveur native devra pouvoir être installée, jointe depuis une autre machine, supervisée, sauvegardée et remise en service avec les droits attendus. La pile graphique complète est reportée après v0.30.0. QEMU x86_64 est la référence principale, QEMU AArch64 la seconde référence obligatoire. Le dossier de novembre identifiait le Tecra A50-J comme cible expérimentale. L’installation physique qualifiée rejoint les portes du candidat. [Registre de décision](decisions.md) · [Plateformes de qualification](contrat-plateforme.md)

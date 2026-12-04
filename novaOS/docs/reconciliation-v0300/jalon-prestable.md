@@ -1,5 +1,7 @@
 # v0.30.0 · première pré-stable autonome
 
+**Décision MOA du 4 décembre 2026.** Priorité Ethernet PCIe pour clore v0.25.0. Avant v0.30.0, qualifier aussi Ethernet USB-A/C, Wi-Fi PCIe et CNVi, partage USB iPhone et Android, sécurité et basculement multi-interface. Ce complément rend G10 et H13 obligatoires. [Protocoles, dépendances et critères](connectivite.md) · [English](connectivite.en.md)
+
 **Décision MOA, 28 novembre 2026. Périmètre fonctionnel gelé.** La version v0.30.0 doit s’installer sur matériel physique et permettre l’exploitation quotidienne d’un serveur complet, le développement natif et la reconstruction de NovaOS depuis NovaOS. Le numéro et la date de la première stable seront décidés après qualification et retour d’usage quotidien de la pré-stable. Les numéros publiés et les preuves antérieures gardent leur portée. [English](jalon-prestable.en.md) · [Feuille de route](proposition.md) · [Registre des décisions](decisions.md)
 
 Le [point après T6](priorites-apres-t6.md) précise ce qui est livré et propose le prochain travail sur Ethernet v1. Les critères de sortie ci-dessous restent applicables dans leur ensemble.

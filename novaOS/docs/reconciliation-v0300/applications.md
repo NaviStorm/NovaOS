@@ -47,7 +47,7 @@ L’arbre des pilotes et le catalogue des programmes ne contiennent pas de pile 
 | H10 Routage | Table et sélection d’interface pour l’hôte. Routage de transit à examiner séparément. | P1 pour joindre la passerelle du profil, P3 pour router entre réseaux. | Deux préfixes et retrait d’une route, refus du transit par défaut. Un seul sous-réseau de test. |
 | H11 Pare-feu | Politique attribuée au service réseau, refus par défaut, comptage et journal expurgé. | P0 avant exposition d’un service entrant. | Vérifier refus avant activation et après révocation, y compris au redémarrage. Rester hors ligne sinon. |
 | H12 Configuration et diagnostic | Autorité session/admin, configuration persistante, état d’interface et compteurs de pertes. | P1 pour exploiter un profil connecté. Une commande d’inspection ne doit pas changer les routes. | Lecture sans droit d’écriture, modification autorisée, persistance et diagnostic d’un échec DNS. Configuration fixe du banc en attendant. |
-| H13 Gestion Wi-Fi | Pilote admis, authentification, secrets du réseau, cycle association/perte et politique radio. | P2, P1 si portable sans autre réseau admis. Risque de divulguer une clé au journal. | Associer sur point d’accès de test, changer de réseau, révoquer et vérifier l’effacement des secrets. Ethernet sur profil nommé. |
+| H13 Gestion Wi-Fi | Pilote admis, authentification, secrets du réseau, cycle association/perte et politique radio. | WPA2 et WPA3 obligatoires avant v0.30.0 sur les deux familles, [décision MOA](connectivite.md). Risque de divulguer une clé au journal. | Associer sur point d’accès de test, changer de réseau, révoquer et vérifier l’effacement des secrets. Vérifier aussi le basculement. |
 
 ## J — CLI et TUI
 

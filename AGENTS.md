@@ -94,6 +94,8 @@ Avant toute publication, examiner **toutes** les URL de push et les réécriture
 
 ## Pilotes matériels par famille
 
+**Connectivité obligatoire avant v0.30.0.** La qualification Ethernet PCIe native reste prioritaire pour clore v0.25.0. Qualifier aussi Ethernet USB-A et USB-C, Wi-Fi interne PCIe et Intel CNVi avec WPA2/WPA3, partage USB Android et iPhone avec appairage iPhone sécurisé. Mutualiser le gestionnaire USB natif et xHCI, la découverte dynamique et la sélection automatique de pilotes par famille en Ring 3 avec confinement DMA/IRQ. Utiliser une pile commune IPv4/IPv6, DHCP, DNS, TCP, UDP et pare-feu. Gérer plusieurs interfaces simultanées, leur sélection automatique ou manuelle et le basculement. Documenter dépendances, protocoles et licences des firmwares par variante. Toute activation physique reste soumise à une autorisation distincte. [Critères de qualification](novaOS/docs/reconciliation-v0300/connectivite.md)
+
 Pour chaque nouveau pilote NovaOS, sélectionner dynamiquement une famille puis un profil de révision, de capacités et d’errata. Mutualiser le protocole et les mécanismes communs aux variantes. Conserver la provenance des tables de référence et distinguer dans les manifestes, les rapports et la documentation les identités recensées, les profils implémentés, les essais sur modèle et les qualifications physiques. Une correspondance incertaine laisse le périphérique inactif. [Règles des pilotes NovaOS](novaOS/AGENTS.md#pilotes-par-famille-de-contrôleurs)
 
 ## Composants et décisions
