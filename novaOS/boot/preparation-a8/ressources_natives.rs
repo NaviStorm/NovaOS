@@ -232,14 +232,24 @@ impl<'a> Registre<'a> {
     }
 
     fn rapprocher(self, a: Adresse, v: &Vue, detail: &Cell<Option<Detail>>) -> R<()> {
+        if v.i2c(a) && !v.spans[0].is_some_and(|(reg, _, n)| reg == 16 && n.is_none()) {
+            v.decrire(detail,16,self.plages().find(|p|p.titulaire==a && p.registre==16));
+            return Err("BAR0 Serial IO indetermine");
+        }
         let mut vus = 0;
         for (reg, base, longueur) in v.spans.iter().flatten().copied() {
             v.decrire(detail, reg as usize, None);
             let e = self
                 .plages()
                 .find(|e| e.source != 0 && e.titulaire == a && e.registre == reg)
-                .ok_or("decodeur vif sans borne")?;
+                .ok_or(if longueur.is_none() && base==0 {"BAR sans base | titre EFI absent"}
+                       else {"decodeur vif sans borne"})?;
             v.decrire(detail, reg as usize, Some(e));
+            if longueur.is_none() && base==0 {
+                self.exclure_inactif(a,v,e)?;
+                vus+=1;
+                continue;
+            }
             let i = (reg as usize - 16) / 4;
             if longueur.is_none() {
                 let limite = match v.bruts[i] & 6 {
@@ -328,6 +338,8 @@ pub struct Vue {
     pub isolation: Option<capacites::Inventaire>,
     pub retour: Option<(u16, u16)>,
     irq_ambigu: bool,
+    pm_i2c: Option<u32>,
+    veille: Option<[u32;2]>,
 }
 impl Vue {
     fn decrire(&self, d: &Cell<Option<Detail>>, o: usize, e: Option<Plage>) {
@@ -353,6 +365,8 @@ impl Vue {
 pub mod capacites;
 #[path = "sriov_passif.rs"]
 pub mod sriov;
+#[path = "bar_passif.rs"]
+pub mod bar;
 #[path = "constructeur.rs"]
 pub mod constructeur;
 
@@ -465,8 +479,13 @@ fn lire_une(
                 2 => return Err("BAR sous 1 Mio hors plage"),
                 _ => return Err("type memoire BAR reserve 11"),
             }
-            if b == 0 {
-                return Err("BAR memoire non assigne");
+            // Un BAR typé à base nulle reste visible dans la vue.
+            // Sa seule issue admissible passe par le titre de ce démarrage.
+            if b == 0 && v.commande & 2 != 0 {
+                return Err("BAR sans base | MSE actif");
+            }
+            if b == 0 && !adresse.is_some_and(|a| v.i2c(a) && off==16 && lo==4) {
+                return Err("BAR sans base | decodeurs non etablis");
             }
             v.spans[j] = Some((off as u8, b, None));
             if lo & 6 == 4 {
@@ -517,6 +536,10 @@ fn lire_une(
     } else {
         0
     };
+    if v.sans_base() {v.decrire(detail,16,None);}
+    if v.sans_base() && pos!=0x80 {
+        return Err("chaine PM Serial IO non etablie");
+    }
     let mut vus = 0u64;
     let mut etendu = false;
     while pos != 0 {
@@ -525,6 +548,12 @@ fn lire_une(
         }
         vus |= 1 << (pos / 4);
         let c = l(pos);
+        if v.sans_base() {
+            if copie(pos)!=u32::MAX && copie(pos)!=c {
+                return Err("chaine Serial IO instable");
+            }
+            v.veille_i2c(pos,c,|o|{let x=l(o);noter(o,x);x})?;
+        }
         noter(pos, c);
         let ctrl = (c >> 16) as u16;
         match c & 255 {
@@ -553,6 +582,7 @@ fn lire_une(
         }
         pos = ((c >> 8) & 255) as usize;
     }
+    if v.sans_base() {detail.set(None);}
     if etendu {
         let mut pos = 256;
         let mut occupes = [0; 16];
@@ -768,7 +798,16 @@ pub fn observer_profils(
             vf,
             origine.map(|x| x.0),
             fabricant,
-        )
+        ).map_err(|e| {
+            if let (Some((a,r)), Some(mut d))=(origine,detail.get()) {
+                if (16..40).contains(&d.offset) {
+                    d.efi=r.plages().find(|p|p.source!=0 && p.titulaire==a &&
+                        usize::from(p.registre)==d.offset).map(|p|(p.bus,p.n));
+                    detail.set(Some(d));
+                }
+            }
+            e
+        })
     };
     let mut a = vue()?;
     let va = vf.get();
@@ -799,6 +838,10 @@ pub fn observer_profils(
             }
         }
         return Err("configuration ECAM instable");
+    }
+    if let Some(pf)=a.as_ref().filter(|v|v.sans_base()) {
+        let (adresse,registre)=origine.ok_or("BAR sans base | registre absent")?;
+        registre.rapprocher(adresse,pf,detail)?;
     }
     if let (Some(pf), Some(mut r)) = (&a, fabricant.get()) {
         if let Some((a, registre)) = origine { registre.rapprocher(a, pf, detail)?; }
@@ -886,7 +929,7 @@ pub fn decouvrir(
                 bilan.retour.get_or_insert((a, p, q));
             }
             bilan.incertitudes +=
-                usize::from(v.irq_ambigu || v.pcie && v.isolation.is_none_or(|i| i.opaque));
+                usize::from(v.sans_base() || v.irq_ambigu || v.pcie && v.isolation.is_none_or(|i| i.opaque));
             bilan.fonctions += 1;
             bilan.msi += usize::from(v.msi.is_some());
             bilan.msix += usize::from(v.msix.is_some());

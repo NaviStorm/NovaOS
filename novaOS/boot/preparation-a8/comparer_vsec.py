@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-"""Même entrée sur le parent et le candidat. Seuls les deux en-têtes VSEC sont observés."""
+"""Même entrée sur le parent et le candidat. Cas DevIdle initial et variantes synthétiques."""
 import argparse
 from pathlib import Path
 import subprocess
@@ -51,7 +51,7 @@ fn main() {
 }
 """
 
-def comparer(parent):
+def comparer(parent, base=BASE, essai=ESSAI, modules_avant=()):
     parent=parent.resolve(strict=True)
     if not parent.is_relative_to((OS.parent/"OS-build").resolve(strict=True)):
         raise ValueError("Utiliser OS-build")
@@ -60,13 +60,13 @@ def comparer(parent):
     for ancien in (True,False):
         with tempfile.TemporaryDirectory(dir=parent) as temp:
             t=Path(temp)
-            for nom in modules+(() if ancien else ("constructeur",)):
+            for nom in modules+(modules_avant if ancien else ("constructeur","bar_passif")):
                 p=A/(nom+".rs")
                 (t/p.name).write_bytes(subprocess.check_output(
-                    ["git","show",BASE+":"+str(p.relative_to(OS))],cwd=OS) if ancien else p.read_bytes())
+                    ["git","show",base+":"+str(p.relative_to(OS))],cwd=OS) if ancien else p.read_bytes())
             (t/"dynabook.pci").write_bytes((A/"rejeu_bar/dynabook.pci").read_bytes())
-            (t/"main.rs").write_text(ESSAI)
-            print(BASE if ancien else "candidat",flush=True)
+            (t/"main.rs").write_text(essai)
+            print(base if ancien else "candidat",flush=True)
             subprocess.run(["rustup","run","stable","rustc","--edition","2024","-Awarnings",
                             *(["--cfg","ancien"] if ancien else []),"main.rs"],cwd=t,check=True)
             subprocess.run([t/"main"],check=True)

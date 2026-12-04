@@ -61,6 +61,12 @@ def sources():
     return {str(p.relative_to(NOVA)): h(p) for p in (
         FIXTURES / "msi.pci", FIXTURES / "dynabook.pci", HISTORIQUE / "ethernet.zip",
         A / "comparer_bar.py", A / "ressources_natives.rs", FIXTURES / "populations.rs",
+        NOVA / "kernel/src/hardware/physical_dma/port_82574.rs",
+        *(Path(__file__).with_name(n) for n in ("banc.py", "observateur.py", "lot_ethernet.py",
+          "archives.py", "drainage_msix.py", "test_drainage_msix.py")),
+        A / "comparer_inactif.py", A / "bar_passif.rs", FIXTURES / "inactives.rs",
+        A / "pixels_regression.py", A / "verifier_hhdm.py", NOVA / "tests/input_6d/trame.py",
+        NOVA / "kernel/src/hardware/framebuffer/spleen-8x16.bin",
         A / "comparer_vsec.py", A / "constructeur.rs", FIXTURES / "constructeurs.rs",
         NOVA / "kernel/src/hardware/framebuffer/fine.py",
         NOVA / "kernel/src/hardware/framebuffer/spleen-9x18.bin",
@@ -109,7 +115,7 @@ def inventaire():
 
 def preparer(r, b, d):
     # Publier les résultats utiles. Aucun chemin local ou environnement de construction.
-    rapport = dict(sources=sources(), vsec=(r/"vsec.log").read_text().splitlines(), sriov=(r/"sriov.log").read_text().splitlines(), differentiel=(r/"bar.log").read_text().splitlines(),
+    rapport = dict(sources=sources(), inactif=(r/"inactif.log").read_text().splitlines(), vsec=(r/"vsec.log").read_text().splitlines(), sriov=(r/"sriov.log").read_text().splitlines(), differentiel=(r/"bar.log").read_text().splitlines(),
                    projections=(r/"projections.log").read_text().splitlines(),
                    oracles=(b/"oracles.log").read_text().splitlines(), hotes={})
     for arch in ("aarch64", "x86_64"):
@@ -127,7 +133,7 @@ def preparer(r, b, d):
         f.write("\n")
 
 
-def verifier_hotes(d, ancien, compacte):
+def verifier_hotes(d, ancien, compacte, fine):
     j = json.loads((d/"hotes-bar.json").read_bytes())
     if ancien:
         # Le manifeste antérieur lie les sources du commit 34797393.
@@ -138,7 +144,16 @@ def verifier_hotes(d, ancien, compacte):
             exiger(h(d/"hotes-bar.json")=="209a49cc02570a53c56a0ca8542693a36192bec1dfac6cbde016767fd825917a",
                    "Manifeste de la génération SR-IOV")
         else:
-            exiger(j["sources"] == sources(), "Origine des deux projections, témoins et code de rejeu")
+            if fine:
+                exiger(h(d/"hotes-bar.json")=="264363f7dc984a9a6475d659a715a9d1ff1a012e7e6506af068874b3e5223aef",
+                       "Manifeste de la génération VSEC")
+            else:
+                exiger(j["sources"] == sources(), "Origine des deux projections, témoins et code de rejeu")
+                cas=["simulation CMD=0004 titre=true ","simulation CMD=0006 titre=true ","simulation CMD=0004 titre=false "]
+                exiger(j["inactif"]==["7519a84198d2c2dd4ed4d68bd4187e4afd8c27bc"]+
+                       [x+"BAR memoire non assigne" for x in cas]+["candidat",cas[0]+"CPU seul | exclusion conservee",
+                        cas[1]+"BAR sans base | MSE actif",cas[2]+"BAR sans base | titre EFI absent"],
+                       "Différentiel BAR inactif")
             exiger(j["vsec"]==["d99c9eab2f9b1c64e3fafce61d0261bf3ab8188a"]+[
                 f"simulation {cas} lectures_corps=0 VSEC 000b | decodeur constructeur inconnu"
                 for cas in ("absent","documente","autre_bar","inconnu")]+[
@@ -209,7 +224,8 @@ def verifier(d, police, image=None, exiger_reseau=False):
     exiger((d/"population.md").read_text()==inventaire(), "Tableau de provenance PCI")
     ancien=q["image"]=="dce5dc0ee6d942842de2b1609fdb1db7822fd22ac038eff879d1191deba56c17"
     compacte=q["image"]=="37432fca6e5c6adc9aabfd2258cf3588f6c5b0693b1549b5522ec335aa85800c"
-    verifier_hotes(d,ancien,compacte)
+    fine=q["image"]=="9ea4c34f2e564f39e30d78a4737f0f8e04005f57d763f426290355ed8c197644"
+    verifier_hotes(d,ancien,compacte,fine)
     verifier_passif(d)
     ecrans(d, police)
     hhdm(d, police)
@@ -236,18 +252,30 @@ def verifier(d, police, image=None, exiger_reseau=False):
                 cible="aarch64" if arch=="arm64" else arch
                 rendu=z.read(f"hotes/console-{cible}-apple-darwin.log").decode()
                 if not compacte:
-                    exiger("VSEC observee +164=0001000b +168=01400010 | corps simule | BAR0 exclu | mutation et disparition refusees" in journal
+                    corps="| corps simule" if fine else "+16c=0 +170=31800001 +174=800"
+                    exiger(f"VSEC observee +164=0001000b +168=01400010 {corps} | BAR0 exclu | mutation et disparition refusees" in journal
                            and journal.count("VSEC negatif +")>=26, "Rejeu constructeur incomplet")
                     for test in ("dev_idle_identite_et_exclusion","refus_profils_et_geometries",
                                  "dvsec_autorite_distincte_et_corps_opaque","changement_de_chaque_mot_constructeur",
                                  "lien_modifie_ne_conduit_pas_a_une_nouvelle_lecture"):
                         exiger("test constructeurs::"+test+" ... ok" in tests,test)
                     exiger("Spleen 1920x1200 grille 174x54 | 195 glyphes conformes" in rendu,"Matrice intermédiaire")
-                pleine="174x49" if compacte else "192x54"
+                pleine="174x49" if compacte else "192x54" if fine else "213x60"
+                if not (compacte or fine):
+                    exiger("I2C observe 00:15.0 CMD=0004 BAR0=4/0 | titre simule exclu | deux instances simulees | changements bloques" in journal,
+                           "Rejeu de la désassignation")
+                    for test in ("matrice_mse_bme_titre","assigne_secondaire_et_zero_nu","collisions_et_translations","stabilite_et_lectures_bornees"):
+                        exiger("test inactives::"+test+" ... ok" in tests,test)
+                    for cmd in (0,2,4,6):
+                        for titre in (True,False):
+                            admis=str(titre and not cmd&2).lower()
+                            exiger(f"matrice I2C CMD={cmd:04x} titre={str(titre).lower()} poursuite_CPU={admis} droit_ajoute=0" in journal,"MSE/BME/titre")
+                    for canaux in ("[0, 8, 16]","[16, 8, 0]"):
+                        exiger(f"1920x1080 {canaux} cols=213 rows=60 " in rendu,"Géométrie Full HD")
                 for mode,grille in (("1280x720","142x40"),("1920x1080",pleine),
-                                    ("2560x1440","196x55"),("3840x2160",pleine)):
+                                    ("2560x1440","196x55"),("3840x2160","174x49" if compacte else "192x54")):
                     exiger(f"Spleen {mode} grille {grille} | 195 glyphes conformes" in rendu,"Matrice Spleen")
-                taille="compacte" if compacte else "fine"
+                taille="compacte" if compacte else "fine" if fine else "native"
                 exiger(f"A8 Console paginee Spleen {taille} | journal RAM" in q["cas"]["standard"]["serie"],"Grille du candidat")
             for ligne in ("PCIEXBAR=c0000000 MCFG=0..88 DRHD=4 retraits=2362",
                           "fonctions=16 QR_complets=10 tailles_EFI=12 ressources_Windows_separees=30 exclusions=22 retraits=5951",
@@ -267,10 +295,14 @@ def verifier(d, police, image=None, exiger_reseau=False):
     exiger(q["campagne_ethernet"]=="jointe" and actif.is_file(), "Statut actif incomplet")
     from verifier_double import verifier as verifier_double
     reseau(d)
+    if not (ancien or compacte or fine):
+        from drainage_msix import relire
+        with ZipFile(actif) as z:
+            relire(z)
     bilan = verifier_double(actif, HISTORIQUE / "ethernet.zip", q)
     if not ancien:
         from verifier_double import flux
-        precedent=HISTORIQUE.parent/("v025-bar-vtd-natif" if compacte else "v025-sriov-vtd")/"ethernet.zip"
+        precedent=HISTORIQUE.parent/("v025-bar-vtd-natif" if compacte else "v025-sriov-vtd" if fine else "v025-vsec-vtd")/"ethernet.zip"
         for nom, archive in (("parent",precedent),("candidat",actif)):
             with ZipFile(archive) as z:
                 preuve=flux(z,"prolonge",json.loads(z.read("prolonge/controle.json"))["ovmf"])

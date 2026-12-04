@@ -40,7 +40,8 @@ def comparer(ppm, journal, police, *, lignes_qmp_alignees=False):
     papier, encre = bytes((16, 24, 39)), bytes((232, 241, 251))
     compacte="Console paginee Spleen compacte | journal RAM" in lignes
     fine="Console paginee Spleen fine | journal RAM" in lignes
-    moderne=fine or compacte or "Console paginee Spleen | journal RAM" in lignes
+    native="Console paginee Spleen native | journal RAM" in lignes
+    moderne=native or fine or compacte or "Console paginee Spleen | journal RAM" in lignes
     if moderne or "Console paginee 8x8 | journal RAM" in lignes:
         scale=1
         cols,corps=w//8,h//8-1
@@ -51,9 +52,11 @@ def comparer(ppm, journal, police, *, lignes_qmp_alignees=False):
             if compacte:
                 largeur,scale=max([(8,1)]+[(g,min(w//x,h//y)) for g,x,y in
                     ((8,1200,828),(10,1500,1012),(12,1800,1196))],key=lambda t:(t[0]*t[1],t[0]))
-            if fine:
+            if fine or native:
                 largeur,scale=max([(8,1)]+[(g,min(w//x,h//y)) for g,x,y in
                     ((8,1440,972),(9,1600,1080),(10,1760,1188),(12,2080,1404))],key=lambda t:(t[0]*t[1],t[0]))
+            if native and (largeur,scale)==(9,1) and h<1200:
+                largeur=8
             hauteur=2*largeur
             dx,dy=(largeur+1)*scale,(hauteur+2)*scale
             cols,corps=w//dx,h//dy-1

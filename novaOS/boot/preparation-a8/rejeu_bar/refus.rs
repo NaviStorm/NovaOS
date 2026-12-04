@@ -9,7 +9,7 @@ fn erreurs_distinguees_et_mots_bruts() {
         (16, 6, "type memoire BAR reserve 11"),
         (36, 4, "BAR64 sans mot haut dans entete"),
         (20, 0x100002, "BAR sous 1 Mio hors plage"),
-        (24, 8, "BAR memoire non assigne"),
+        (24, 8, "BAR sans base | MSE actif"),
         (28, u32::MAX, "BAR illisible"),
         (32, 3, "bit reserve BAR IO"),
     ] {

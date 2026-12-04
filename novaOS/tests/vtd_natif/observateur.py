@@ -160,6 +160,30 @@ def pci_ethernet(q):
             for d in bus["devices"] for r in d["regions"]
             if 0<=r["bar"]<6 and r["address"]>0}
 
+def etat_msix(q, bars):
+    # Le banc Q35 vérifie le RID 38h et les BAR avec query-pci.
+    # Relire la capacité dans son ECAM avant toute lecture du BAR MSI-X.
+    io, base, n = bars["38/3"]
+    cfg = 0xe0038000
+    exiger(not io and n == 0x4000 and lecture(q, cfg, 4) == 0x10d38086
+           and lecture(q, cfg+4, 4) & 6 == 2, "NIC MSI-X terminale")
+    pos = lecture(q, cfg+0x34, 4) & 255
+    vus = set()
+    while pos:
+        exiger(64 <= pos <= 252 and pos % 4 == 0 and pos not in vus, "Liste PCI MSI-X")
+        vus.add(pos)
+        cap = lecture(q, cfg+pos, 4)
+        if cap & 255 == 0x11:
+            exiger(pos <= 244 and (cap >> 16) & 2047 == 4, "Taille MSI-X 82574L")
+            table, pba = [lecture(q, cfg+pos+i, 4) for i in (4, 8)]
+            exiger((table & 7) == (pba & 7) == 3 and table-3+80 <= pba-3
+                   and pba-3+8 <= n, "Localisation table/PBA")
+            return dict(controle=cap >> 16, pba=lecture(q, base+pba-3, 8),
+                        masques=[lecture(q, base+table-3+16*i+12, 4) & 1 for i in range(5)])
+        pos = (cap >> 8) & 255
+    raise ValueError("Capacité MSI-X absente")
+
+
 def suivre(q,debug,elf,run,pair,journal,mode):
     nm=subprocess.check_output(["/opt/homebrew/opt/llvm/bin/llvm-nm","--defined-only",elf],text=True)
     noms=["nova_start","nova_vtd_racine_observable","nova_vtd_reemploi_observable","nova_vtd_arret_observable"]
@@ -236,6 +260,8 @@ def suivre(q,debug,elf,run,pair,journal,mode):
                     journal["reemploi_cpu"]=len(marques)
                 else:
                     journal["compteurs_fin"]=stats(q)
+                    if mode == "msix":
+                        journal["msix_fin"] = etat_msix(q, journal["bars"])
                     if mode not in ("sans-unite","sata","nvme","xhci"):
                         feuilles={"dmafaute":(1,2),"delai":(3,3,1,2),"piloteperdu":(3,3,1,2),
                                   "irqinattendue":(3,3,1,2)}.get(mode,())

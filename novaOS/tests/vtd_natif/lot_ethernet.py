@@ -10,7 +10,7 @@ import sys
 from mmio import FW_SHA, NOVA, OFF, accord, live, qualification, regression, require
 
 
-def qualifier(root, cible=False, double=False):
+def qualifier(root, cible=False, double=False, retrait=False):
     root=root.resolve(strict=True)
     require(root==NOVA.parent.parent/"OS-build/vtd-remise-materielle" and
             not root.stat().st_mode & 0o077 and shutil.disk_usage(root).free>32<<30,
@@ -20,6 +20,9 @@ def qualifier(root, cible=False, double=False):
     if cible: profils=("suite",)
     if double:
         profils=("prolonge",)+profils
+        os.environ["NOVA_CONFINER_BANC"]="1"
+    if retrait:
+        profils=("msix",)
         os.environ["NOVA_CONFINER_BANC"]="1"
     images={}
     commande=[sys.executable,"-B",Path(__file__).with_name("banc.py"),root]
@@ -41,5 +44,5 @@ def qualifier(root, cible=False, double=False):
 
 
 if __name__=="__main__":
-    require(sys.argv[2:] in ([],["--suite"],["--double"]), "Profil de campagne")
-    qualifier(Path(sys.argv[1]),"--suite" in sys.argv,"--double" in sys.argv)
+    require(sys.argv[2:] in ([],["--suite"],["--double"],["--retrait-msix"]), "Profil de campagne")
+    qualifier(Path(sys.argv[1]),"--suite" in sys.argv,"--double" in sys.argv,"--retrait-msix" in sys.argv)

@@ -199,6 +199,13 @@ def executer(root, run, mode, topo="1", *, terminal=False):
                         args+=["-device","usb-storage,bus=protege.0,drive=interne"]
                     for evenement in ("vtd_ir_remap_msi","vtd_dmar_fault","e1000e_irq_msi_notify","e1000e_irq_msix_notify_vec"):
                         args+=["-trace","enable="+evenement]
+                    if mode == "msix":
+                        # Distinguer une notification immédiate du rappel EITR
+                        # et situer la fermeture du vecteur dans la trace.
+                        for evenement in ("e1000e_irq_msix_notify_postponed_vec",
+                                          "e1000e_irq_rearm_timer", "e1000e_irq_postponed_by_xitr",
+                                          "e1000e_irq_ims_clear_set_imc", "msix_write_config"):
+                            args += ["-trace", "enable="+evenement]
                     if mode in ("icmp","udp4","suite"):
                         args += ["-trace", "enable=e1000e_tx_descr", "-trace", "enable=e1000e_rx_descr"]
                     if terminal:

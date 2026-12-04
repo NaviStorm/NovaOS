@@ -43,12 +43,13 @@ fn matrice() {
             let mut r=Rapport::new(screen).unwrap();
             let (_,_,cols,total)=r.surface();
             let (cell,pas)=match (w,h) {
-                (1920,1080)=>(10,20),(2560,1440)=>(13,26),(3840,2160)=>(20,40),_=>(9,18)
+                (1920,1080)=>(9,18),(2560,1440)=>(13,26),(3840,2160)=>(20,40),_=>(9,18)
             };
             assert_eq!((cols,total),(w/cell,h/pas));
             let rows=total-1;
             let texte="é".repeat(cols+1);
             r.line(&texte);
+            verifier(&p[1+(cols-1)*cell..],stride,0,'é',cell,pas,shifts);
             for y in [0,pas] {verifier(&p[1..],stride,y,'é',cell,pas,shifts);}
             for _ in 2..rows {r.line("A");}
             r.line("B");
@@ -83,7 +84,7 @@ mod console;
 #[test]
 fn saisie_et_curseur() {
     let shifts = [16, 8, 0];
-    for (w, h, dx) in [(1024, 768, 9), (1920, 1080, 10), (1920, 1200, 11), (3840, 2160, 20)] {
+    for (w, h, dx) in [(1024, 768, 9), (1920, 1080, 9), (1920, 1200, 11), (3840, 2160, 20)] {
         let mut pixels = vec![0; w*h];
         let screen = Screen::tampon_test(&mut pixels, w, h, w, shifts);
         let mut saisie = console::InputEcho::new(screen).unwrap();
@@ -110,7 +111,7 @@ fn repertoire_complet() {
     let alphabet=(32..127).chain(160..256).chain([338,339,376,8364]);
     for (w,h,g,z,bits) in [
         (1280,720,8,1,&include_bytes!("../../kernel/src/hardware/framebuffer/spleen-8x16.bin")[..]),
-        (1920,1080,9,1,&include_bytes!("../../kernel/src/hardware/framebuffer/spleen-9x18.bin")[..]),
+        (1920,1080,8,1,&include_bytes!("../../kernel/src/hardware/framebuffer/spleen-8x16.bin")[..]),
         (1920,1200,10,1,&include_bytes!("../../kernel/src/hardware/framebuffer/spleen-10x20.bin")[..]),
         (2560,1440,12,1,&include_bytes!("../../kernel/src/hardware/framebuffer/spleen-12x24.bin")[..]),
         (3840,2160,9,2,&include_bytes!("../../kernel/src/hardware/framebuffer/spleen-9x18.bin")[..])
@@ -120,6 +121,9 @@ fn repertoire_complet() {
         assert_eq!((police.colonne(),police.ligne()),(dx,dy));
         let pas:usize=(g+7)/8;
         assert_eq!(bits.len(),195*2*g*pas);
+        if (w,h)==(1920,1080) {
+            assert_eq!((w/dx,h/dy,w%dx,h%dy),(213,60,3,0));
+        }
         if g==9 {
             assert_eq!((w/dx,h/dy),(192,54));
             let mut vus=std::collections::BTreeSet::new();

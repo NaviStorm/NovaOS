@@ -33,7 +33,9 @@ def empreinte(data):
 
 
 def trace_publique(data):
-    motifs = (b"vtd_ir_remap_msi ", b"vtd_dmar_fault ", b"e1000e_irq_msi_notify ",
+    motifs = (b"e1000e_irq_msix_notify_postponed_vec ", b"e1000e_irq_rearm_timer ",
+              b"e1000e_irq_postponed_by_xitr ", b"e1000e_irq_ims_clear_set_imc ",
+              b"msix_write_config dev e1000e enabled ", b"vtd_ir_remap_msi ", b"vtd_dmar_fault ", b"e1000e_irq_msi_notify ",
               b"e1000e_irq_msix_notify_vec ", b"e1000e_tx_descr ", b"e1000e_rx_descr ",
               b"qemu-system-x86_64: Interrupt Mask set, ",
               b"qemu-system-x86_64: New fault is not recorded due to compression of faults",

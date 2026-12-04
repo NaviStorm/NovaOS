@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 //! Rejouer les populations entières sur la même Observation que le noyau.
-//! Les fichiers .pci sont les observations. Toutes les complétions ci-dessous
+//! Les fichiers .pci et les champs explicitement marqués 9ea4 sont observés. Les autres complétions
 //! sont des stimuli de laboratoire, même si elles coïncident avec Windows.
 use super::*;
 type Id = (u8, u8);
@@ -205,9 +205,8 @@ fn populations_entieres() {
                     b.mot(p+0x340,1);
                 } else if tiger && (bus,d)==(0,20*8+3) {
                     assert_eq!(m[0],0xa0f08086);
-                    // Seuls +164 et +168 sont relevés sur 37432fca.
-                    // Chaîne synthétique, trois mots de corps simulés
-                    // d'après Intel 631120, §§21.1.44–46.
+                    // Chaîne synthétique. Les cinq mots +164..174 et
+                    // BAR0 sont maintenant observés sur 9ea4c34f.
                     b.mot(pos,0x20010);
                     b.mot(p+0x100,0x14010001);
                     b.mot(p+0x140,0x14c10003);
@@ -260,8 +259,23 @@ fn populations_entieres() {
             assert_eq!(n, e.tailles.len());
             fs.push(h);
         }
+        if tiger {
+            // Simulation de la succession EFI → natif. L’ancien QR ne
+            // prouve pas le titre du nouveau démarrage. Sur 9ea4 seuls
+            // l’identité, l’en-tête, CMD et la paire +10/+14 sont relevés ici.
+            let p=ecam+(168<<12);
+            assert_eq!(f[&(0,168)].mots[3]>>16&255,0x80);
+            b.mot(p,0x0010_0004_a0e88086);
+            b.mot(p+16,4);
+            for d in [168,170] {
+                let p=ecam+(d<<12);
+                b.mot(p+0x80,0x39001);
+                b.mot(p+0x90,0xf0140009);
+                b.mot(p+0x98,0x24c1_00002101);
+            }
+        }
         for (r, n) in routes {
-            titres.push((r, n, [0; 8]));
+            titres.push((r, n, [0,0,0,0,0,4,0,0]));
         }
         // Relevés du pont. TOLUD, registres MCH, réponses VT-d et cartes
         // mémoire sont des hypothèses positives explicites du banc.
@@ -437,7 +451,37 @@ fn populations_entieres() {
                 assert!(m.space.presente.is_none());
                 assert!(m.space.lectures.iter().all(|x|!(0x603d164000..0x603d168000).contains(x)));
             });
-            println!("VSEC observee +164=0001000b +168=01400010 | corps simule | BAR0 exclu | mutation et disparition refusees");
+            println!("VSEC observee +164=0001000b +168=01400010 +16c=0 +170=31800001 +174=800 | BAR0 exclu | mutation et disparition refusees");
+            let vues=obs.traces.barres.borrow();
+            let vue=|d|vues.as_ref().unwrap().iter().find(|v|v.adresse==(0,0,d)).copied().unwrap();
+            assert_eq!(vue(253).etats[0],rapport::natives::bar::Etat::Fixe);
+            assert_eq!(vue(168).exclusion,Some((0x603d16f000,4096)));
+            assert_eq!(vue(168).commande,4);
+            assert_eq!(vue(170).exclusion,None);
+            assert!(registre.exclure(0x603d16f000,4096).is_err());
+            heap::M.with_borrow(|m|assert!(m.space.lectures.iter().all(|&p|
+                p!=0 && !(0x603d16e000..0x603d170000).contains(&p))));
+            let m=|d:u64,o:u64,x:u64|heap::M.with_borrow_mut(|m|m.space.mot(ecam+(d<<12)+o,x));
+            for (o,x,initial) in [(0,0x00100000_a0e88086,0x00100004_a0e88086),
+                                    (16,0x603d16f004,4),(0x98,0x24c0_00002101,0x24c1_00002101)] {
+                let r=mmio::Observation{traces:&mmio::Traces::default(),..obs};
+                r.recenser(&h).unwrap();
+                m(168,o,x);
+                assert_eq!(r.recenser(&h).unwrap_err(),"BAR ou commande modifies entre inventaires");
+                m(168,o,initial);
+                assert!(r.decodeurs_vtd(&h).is_err());
+            }
+            // Deuxième instance synthétique également désassignée.
+            m(170,0,0x00100000_a0ea8086);
+            m(170,16,4);
+            let r=mmio::Observation{traces:&mmio::Traces::default(),..obs};
+            r.recenser(&h).unwrap();
+            assert_eq!(r.traces.barres.borrow().as_ref().unwrap().iter()
+                .filter(|v|v.exclusion.is_some()).count(),2);
+            r.decodeurs_vtd(&h).unwrap();
+            m(170,0,0x00100006_a0ea8086);
+            m(170,16,0x603d16e004);
+            println!("I2C observe 00:15.0 CMD=0004 BAR0=4/0 | titre simule exclu | deux instances simulees | changements bloques");
         }
         // Perdre chaque titre à tour de rôle. La correction de la preuve
         // en cours de démarrage ne doit jamais blanchir le premier refus.

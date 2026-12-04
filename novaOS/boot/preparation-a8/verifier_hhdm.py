@@ -95,7 +95,8 @@ def verifier(dossier, police):
                    any("refus=R02" in s for s in r["panique"]), "Contre-exemple")
             exiger(ppm.startswith(b"P6\n1920 1080\n255\n"), "Dimensions R02")
             serie=q["cas"]["standard"]["serie"]
-            ancienne=(False if "A8 Console paginee Spleen fine | journal RAM" in serie else
+            ancienne=(False if "A8 Console paginee Spleen native | journal RAM" in serie else
+                      "fine" if "A8 Console paginee Spleen fine | journal RAM" in serie else
                       "compacte" if "A8 Console paginee Spleen compacte | journal RAM" in serie else True)
             refus(ppm.split(b"\n",3)[3], ancienne)
         else:
