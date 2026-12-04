@@ -193,15 +193,29 @@ fn populations_entieres() {
                     b.mot(p + 0x180, 0x1000f);
                 } else if tiger && (bus,d)==(0,16) {
                     assert_eq!(m[0],0x9a498086);
-                    // Seul le DWORD à +320 provient du relevé dce5dc0e.
-                    // Liens, population, identifiant VF et pages sont simulés.
+                    // +320 relevé sur dce5dc0e. Le relevé 37432fca ajoute
+                    // contrôle, état, effectifs et Device ID VF. Le lien de
+                    // dépendance, offset, pas, pages et VF BAR restent simulés.
                     b.mot(pos,0x20010);
                     b.mot(p+256,0x32010001);
                     b.mot(p+0x320,0x00010010);
-                    b.mot(p+0x328,0x0004_0004_0000_0000);
+                    b.mot(p+0x328,0x0007_0007_0000_0000);
                     b.mot(p+0x330,0x0001_0020_0000_0000);
-                    b.mot(p+0x338,0x0000_0001_1234_0000);
+                    b.mot(p+0x338,0x0000_0001_9a49_0000);
                     b.mot(p+0x340,1);
+                } else if tiger && (bus,d)==(0,20*8+3) {
+                    assert_eq!(m[0],0xa0f08086);
+                    // Seuls +164 et +168 sont relevés sur 37432fca.
+                    // Chaîne synthétique, trois mots de corps simulés
+                    // d'après Intel 631120, §§21.1.44–46.
+                    b.mot(pos,0x20010);
+                    b.mot(p+0x100,0x14010001);
+                    b.mot(p+0x140,0x14c10003);
+                    b.mot(p+0x148,0x15410018_00000000);
+                    b.mot(p+0x150,0x1641001e_00000000);
+                    b.mot(p+0x160,0x0001000b_00000000);
+                    b.mot(p+0x168,0x00000000_01400010);
+                    b.mot(p+0x170,0x00000800_31800001);
                 } else {
                     b.mot(pos, 1);
                 }
@@ -384,7 +398,7 @@ fn populations_entieres() {
         if tiger {
             let p=ecam+(16<<12);
             let muter=|mot:u64|heap::M.with_borrow_mut(|m|m.space.mot(p+0x330,mot));
-            let activer=|ctrl:u64|heap::M.with_borrow_mut(|m|m.space.mot(p+0x328,0x0004_0004_0000_0000|ctrl));
+            let activer=|ctrl:u64|heap::M.with_borrow_mut(|m|m.space.mot(p+0x328,0x0007_0007_0000_0000|ctrl));
             let r=mmio::Observation{traces:&mmio::Traces::default(),..obs};
             r.recenser(&h).unwrap();
             muter(0x0001_0020_0000_0002);
@@ -398,7 +412,32 @@ fn populations_entieres() {
             muter(0x0001_0020_0000_0000);
             assert!(r.decodeurs_vtd(&h).is_err());
             heap::M.with_borrow(|m|assert!(m.space.presente.is_none()));
-            println!("SR-IOV 0000:00:02.0 +320=00010010 observe | corps synthetique | inactif admis, changement et actif refuses");
+            let vf=obs.traces.vf.borrow().as_ref().unwrap()[0].1;
+            assert_eq!((vf.mots[2],vf.mots[3],vf.mots[4] as u16,vf.mots[6]>>16),(0,0x70007,0,0x9a49));
+            println!("SR-IOV observe +320=00010010 controle=0 etat=0 7/7/0 DID=9a49 | complement simule");
+            let (a,v)=obs.traces.profils.borrow().as_ref().unwrap()[0];
+            assert_eq!(a,(0,0,163));
+            assert_eq!((v.pos,v.entete,v.definition),(0x164,0x1000b,Some(0x01400010)));
+            assert_eq!(v.dev_idle,Some([0,0x31800001,0x800]));
+            assert_eq!(v.bar,Some((0x603d164000,0x603d164000,0x4000)));
+            let wifi=ecam+(163<<12);
+            let changer=|pos:u64,x:u64|heap::M.with_borrow_mut(|m|m.space.mot(wifi+pos,x));
+            // Deux observations individuellement admissibles, mais
+            // incohérentes entre inventaires. Même une disparition bloque.
+            for (pos,avant,apres) in [(0x170,0x800_31800001,0x801_31800001),
+                                      (0x150,0x1641001e_00000000,0x0001001e_00000000)] {
+                let r=mmio::Observation{traces:&mmio::Traces::default(),..obs};
+                r.recenser(&h).unwrap();
+                changer(pos,apres);
+                assert_eq!(r.recenser(&h).unwrap_err(),"VSEC modifiee entre inventaires");
+                changer(pos,avant);
+                assert!(r.decodeurs_vtd(&h).is_err());
+            }
+            heap::M.with_borrow(|m| {
+                assert!(m.space.presente.is_none());
+                assert!(m.space.lectures.iter().all(|x|!(0x603d164000..0x603d168000).contains(x)));
+            });
+            println!("VSEC observee +164=0001000b +168=01400010 | corps simule | BAR0 exclu | mutation et disparition refusees");
         }
         // Perdre chaque titre à tour de rôle. La correction de la preuve
         // en cours de démarrage ne doit jamais blanchir le premier refus.

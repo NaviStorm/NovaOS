@@ -444,3 +444,5 @@ mod populations;
 
 #[path="rejeu_bar/virtualisation.rs"]
 mod virtualisation;
+#[path="rejeu_bar/constructeurs.rs"]
+mod constructeurs;

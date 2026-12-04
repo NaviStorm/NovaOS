@@ -94,7 +94,10 @@ def verifier(dossier, police):
                    any("Missing" in s for s in r["panique"]) and
                    any("refus=R02" in s for s in r["panique"]), "Contre-exemple")
             exiger(ppm.startswith(b"P6\n1920 1080\n255\n"), "Dimensions R02")
-            refus(ppm.split(b"\n",3)[3], "A8 Console paginee Spleen compacte | journal RAM" not in q["cas"]["standard"]["serie"])
+            serie=q["cas"]["standard"]["serie"]
+            ancienne=(False if "A8 Console paginee Spleen fine | journal RAM" in serie else
+                      "compacte" if "A8 Console paginee Spleen compacte | journal RAM" in serie else True)
+            refus(ppm.split(b"\n",3)[3], ancienne)
         else:
             exiger(m["copies"] == m["apres"] and m["dernier_copie"] == haut and
                    feuille & 129 == 129 and feuille & 0x000fffffffe00000 == haut == f["physique"],

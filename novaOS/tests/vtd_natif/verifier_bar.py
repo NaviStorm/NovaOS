@@ -61,6 +61,9 @@ def sources():
     return {str(p.relative_to(NOVA)): h(p) for p in (
         FIXTURES / "msi.pci", FIXTURES / "dynabook.pci", HISTORIQUE / "ethernet.zip",
         A / "comparer_bar.py", A / "ressources_natives.rs", FIXTURES / "populations.rs",
+        A / "comparer_vsec.py", A / "constructeur.rs", FIXTURES / "constructeurs.rs",
+        NOVA / "kernel/src/hardware/framebuffer/fine.py",
+        NOVA / "kernel/src/hardware/framebuffer/spleen-9x18.bin",
         A / "comparer_sriov.py", A / "sriov_passif.rs", FIXTURES / "virtualisation.rs", A / "origines_tests.rs",
         NOVA / "kernel/src/memory/mmio_passif.rs", NOVA / "kernel/src/admission_a8.rs",
         NOVA / "kernel/src/hardware/framebuffer/font.rs",
@@ -106,7 +109,7 @@ def inventaire():
 
 def preparer(r, b, d):
     # Publier les résultats utiles. Aucun chemin local ou environnement de construction.
-    rapport = dict(sources=sources(), sriov=(r/"sriov.log").read_text().splitlines(), differentiel=(r/"bar.log").read_text().splitlines(),
+    rapport = dict(sources=sources(), vsec=(r/"vsec.log").read_text().splitlines(), sriov=(r/"sriov.log").read_text().splitlines(), differentiel=(r/"bar.log").read_text().splitlines(),
                    projections=(r/"projections.log").read_text().splitlines(),
                    oracles=(b/"oracles.log").read_text().splitlines(), hotes={})
     for arch in ("aarch64", "x86_64"):
@@ -124,16 +127,31 @@ def preparer(r, b, d):
         f.write("\n")
 
 
-def verifier_hotes(d, ancien):
+def verifier_hotes(d, ancien, compacte):
     j = json.loads((d/"hotes-bar.json").read_bytes())
     if ancien:
         # Le manifeste antérieur lie les sources du commit 34797393.
         exiger(h(d/"hotes-bar.json")=="0175c071c22af496b40f91a3827ae855f7e2e8ff42c37a63e698eb0645a3cfdd",
                "Manifeste historique BAR")
     else:
-        exiger(j["sources"] == sources(), "Origine des deux projections, témoins et code de rejeu")
+        if compacte:
+            exiger(h(d/"hotes-bar.json")=="209a49cc02570a53c56a0ca8542693a36192bec1dfac6cbde016767fd825917a",
+                   "Manifeste de la génération SR-IOV")
+        else:
+            exiger(j["sources"] == sources(), "Origine des deux projections, témoins et code de rejeu")
+            exiger(j["vsec"]==["d99c9eab2f9b1c64e3fafce61d0261bf3ab8188a"]+[
+                f"simulation {cas} lectures_corps=0 VSEC 000b | decodeur constructeur inconnu"
+                for cas in ("absent","documente","autre_bar","inconnu")]+[
+                "candidat","simulation absent lectures_corps=3 DevIdle illisible",
+                "simulation documente lectures_corps=6 inventaire seulement",
+                "simulation autre_bar lectures_corps=3 DevIdle hors BAR0",
+                "simulation inconnu lectures_corps=0 VSEC 000b | profil constructeur inconnu"
+            ],"Différentiel DevIdle")
         police=NOVA/"kernel/src/hardware/framebuffer"
         sys.path.insert(0,str(police))
+        if not compacte:
+            from fine import construire as fine
+            exiger(fine()==(police/"spleen-9x18.bin").read_bytes(),"Matrice fine non reproductible")
         from compacte import construire
         exiger(construire()==(police/"spleen-10x20.bin").read_bytes(), "Matrice compacte non reproductible")
         exiger(j["sriov"]==[
@@ -190,7 +208,8 @@ def verifier(d, police, image=None, exiger_reseau=False):
                "Image privée")
     exiger((d/"population.md").read_text()==inventaire(), "Tableau de provenance PCI")
     ancien=q["image"]=="dce5dc0ee6d942842de2b1609fdb1db7822fd22ac038eff879d1191deba56c17"
-    verifier_hotes(d,ancien)
+    compacte=q["image"]=="37432fca6e5c6adc9aabfd2258cf3588f6c5b0693b1549b5522ec335aa85800c"
+    verifier_hotes(d,ancien,compacte)
     verifier_passif(d)
     ecrans(d, police)
     hhdm(d, police)
@@ -206,7 +225,9 @@ def verifier(d, police, image=None, exiger_reseau=False):
         for arch in ("arm64","x86_64"):
             journal = z.read(f"hotes/releve-{arch}.log").decode()
             if not ancien:
-                exiger("SR-IOV 0000:00:02.0 +320=00010010 observe | corps synthetique | inactif admis, changement et actif refuses" in journal
+                vf=("SR-IOV 0000:00:02.0 +320=00010010 observe | corps synthetique | inactif admis, changement et actif refuses" if compacte
+                    else "SR-IOV observe +320=00010010 controle=0 etat=0 7/7/0 DID=9a49 | complement simule")
+                exiger(vf in journal
                        and journal.count("SR-IOV negatif +")>=20, "Rejeu SR-IOV incomplet")
                 tests=z.read(f"hotes/parcours_natif-{arch}.log").decode().splitlines()
                 for test in ("instabilite_de_chaque_mot_vf","chaines_tronquees_et_decodeurs_opaques",
@@ -214,10 +235,20 @@ def verifier(d, police, image=None, exiger_reseau=False):
                     exiger("test virtualisation::"+test+" ... ok" in tests, test)
                 cible="aarch64" if arch=="arm64" else arch
                 rendu=z.read(f"hotes/console-{cible}-apple-darwin.log").decode()
-                for mode,grille in (("1280x720","142x40"),("1920x1080","174x49"),
-                                    ("2560x1440","196x55"),("3840x2160","174x49")):
+                if not compacte:
+                    exiger("VSEC observee +164=0001000b +168=01400010 | corps simule | BAR0 exclu | mutation et disparition refusees" in journal
+                           and journal.count("VSEC negatif +")>=26, "Rejeu constructeur incomplet")
+                    for test in ("dev_idle_identite_et_exclusion","refus_profils_et_geometries",
+                                 "dvsec_autorite_distincte_et_corps_opaque","changement_de_chaque_mot_constructeur",
+                                 "lien_modifie_ne_conduit_pas_a_une_nouvelle_lecture"):
+                        exiger("test constructeurs::"+test+" ... ok" in tests,test)
+                    exiger("Spleen 1920x1200 grille 174x54 | 195 glyphes conformes" in rendu,"Matrice intermédiaire")
+                pleine="174x49" if compacte else "192x54"
+                for mode,grille in (("1280x720","142x40"),("1920x1080",pleine),
+                                    ("2560x1440","196x55"),("3840x2160",pleine)):
                     exiger(f"Spleen {mode} grille {grille} | 195 glyphes conformes" in rendu,"Matrice Spleen")
-                exiger("A8 Console paginee Spleen compacte | journal RAM" in q["cas"]["standard"]["serie"],"Grille du candidat")
+                taille="compacte" if compacte else "fine"
+                exiger(f"A8 Console paginee Spleen {taille} | journal RAM" in q["cas"]["standard"]["serie"],"Grille du candidat")
             for ligne in ("PCIEXBAR=c0000000 MCFG=0..88 DRHD=4 retraits=2362",
                           "fonctions=16 QR_complets=10 tailles_EFI=12 ressources_Windows_separees=30 exclusions=22 retraits=5951",
                           "fonctions=21 QR_complets=16 tailles_EFI=14 ressources_Windows_separees=25 exclusions=28 retraits=12643"):
@@ -239,7 +270,7 @@ def verifier(d, police, image=None, exiger_reseau=False):
     bilan = verifier_double(actif, HISTORIQUE / "ethernet.zip", q)
     if not ancien:
         from verifier_double import flux
-        precedent=HISTORIQUE.parent/"v025-bar-vtd-natif/ethernet.zip"
+        precedent=HISTORIQUE.parent/("v025-bar-vtd-natif" if compacte else "v025-sriov-vtd")/"ethernet.zip"
         for nom, archive in (("parent",precedent),("candidat",actif)):
             with ZipFile(archive) as z:
                 preuve=flux(z,"prolonge",json.loads(z.read("prolonge/controle.json"))["ovmf"])

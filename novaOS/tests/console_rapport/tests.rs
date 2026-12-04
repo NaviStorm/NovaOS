@@ -16,6 +16,8 @@ fn couleur(shifts:[u8;3], c:[u8;3])->u32 {
 fn verifier(p:&[u32],stride:usize,y:usize,ch:char,cell:usize,h:usize,shifts:[u8;3]) {
     let (w,z,data):(_,_,&[u8])=if cell%13==0 {
         (12,cell/13,include_bytes!("../../kernel/src/hardware/framebuffer/spleen-12x24.bin"))
+    } else if cell%10==0 {
+        (9,cell/10,include_bytes!("../../kernel/src/hardware/framebuffer/spleen-9x18.bin"))
     } else if cell%11==0 {
         (10,cell/11,include_bytes!("../../kernel/src/hardware/framebuffer/spleen-10x20.bin"))
     } else {(8,cell/9,include_bytes!("../../kernel/src/hardware/framebuffer/spleen-8x16.bin"))};
@@ -41,7 +43,7 @@ fn matrice() {
             let mut r=Rapport::new(screen).unwrap();
             let (_,_,cols,total)=r.surface();
             let (cell,pas)=match (w,h) {
-                (1920,1080)=>(11,22),(2560,1440)=>(13,26),(3840,2160)=>(22,44),_=>(9,18)
+                (1920,1080)=>(10,20),(2560,1440)=>(13,26),(3840,2160)=>(20,40),_=>(9,18)
             };
             assert_eq!((cols,total),(w/cell,h/pas));
             let rows=total-1;
@@ -81,7 +83,7 @@ mod console;
 #[test]
 fn saisie_et_curseur() {
     let shifts = [16, 8, 0];
-    for (w, h, dx) in [(1024, 768, 9), (1920, 1080, 11), (3840, 2160, 22)] {
+    for (w, h, dx) in [(1024, 768, 9), (1920, 1080, 10), (1920, 1200, 11), (3840, 2160, 20)] {
         let mut pixels = vec![0; w*h];
         let screen = Screen::tampon_test(&mut pixels, w, h, w, shifts);
         let mut saisie = console::InputEcho::new(screen).unwrap();
@@ -108,15 +110,25 @@ fn repertoire_complet() {
     let alphabet=(32..127).chain(160..256).chain([338,339,376,8364]);
     for (w,h,g,z,bits) in [
         (1280,720,8,1,&include_bytes!("../../kernel/src/hardware/framebuffer/spleen-8x16.bin")[..]),
-        (1920,1080,10,1,&include_bytes!("../../kernel/src/hardware/framebuffer/spleen-10x20.bin")[..]),
+        (1920,1080,9,1,&include_bytes!("../../kernel/src/hardware/framebuffer/spleen-9x18.bin")[..]),
+        (1920,1200,10,1,&include_bytes!("../../kernel/src/hardware/framebuffer/spleen-10x20.bin")[..]),
         (2560,1440,12,1,&include_bytes!("../../kernel/src/hardware/framebuffer/spleen-12x24.bin")[..]),
-        (3840,2160,10,2,&include_bytes!("../../kernel/src/hardware/framebuffer/spleen-10x20.bin")[..])
+        (3840,2160,9,2,&include_bytes!("../../kernel/src/hardware/framebuffer/spleen-9x18.bin")[..])
     ] {
         let police=Trame::automatique(w,h);
         let (dx,dy)=((g+1)*z,(2*g+2)*z);
         assert_eq!((police.colonne(),police.ligne()),(dx,dy));
         let pas:usize=(g+7)/8;
         assert_eq!(bits.len(),195*2*g*pas);
+        if g==9 {
+            assert_eq!((w/dx,h/dy),(192,54));
+            let mut vus=std::collections::BTreeSet::new();
+            for (i,glyphe) in bits.chunks_exact(36).enumerate() {
+                assert!(glyphe.chunks_exact(2).all(|x| x[1]&127==0));
+                assert_eq!(glyphe.iter().all(|&x|x==0),matches!(i,0|95));
+                assert_eq!(vus.insert(glyphe),i!=95,"doublon {i}");
+            }
+        }
         for (i,c) in alphabet.clone().enumerate() {
             let mut mem=vec![0;dx*dy];
             let mut e=Screen::tampon_test(&mut mem,dx,dy,dx,[16,8,0]);

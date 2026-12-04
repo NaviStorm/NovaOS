@@ -353,6 +353,8 @@ impl Vue {
 pub mod capacites;
 #[path = "sriov_passif.rs"]
 pub mod sriov;
+#[path = "constructeur.rs"]
+pub mod constructeur;
 
 // Une page de configuration par fonction. Marquer aussi les corps dont
 // nous utilisons la géométrie, indépendamment de l'ordre des liens.
@@ -373,11 +375,15 @@ fn marquer(bits: &mut [u64; 16], p: usize, mots: usize) -> R<()> {
 fn lire_une(
     l: &impl Fn(usize) -> u32,
     noter: &impl Fn(usize, u32),
+    copie: &impl Fn(usize) -> u32,
     attendu: Option<Option<&Fonction>>,
     detail: &Cell<Option<Detail>>,
     vf: &Cell<Option<sriov::Releve>>,
+    adresse: Option<Adresse>,
+    fabricant: &Cell<Option<constructeur::Releve>>,
 ) -> R<Option<Vue>> {
     vf.set(None);
+    fabricant.set(None);
     detail.set(None);
     let id = l(0);
     noter(0, id);
@@ -550,6 +556,7 @@ fn lire_une(
     if etendu {
         let mut pos = 256;
         let mut occupes = [0; 16];
+        let mut entetes = [0u64; 16];
         let mut index = sriov::Index::default();
         let lu = |p| {
             let x = l(p);
@@ -558,8 +565,14 @@ fn lire_une(
         };
         while pos != 0 {
             marquer(&mut occupes, pos, 1)?;
+            entetes[pos / 256] |= 1u64 << (pos / 4 % 64);
+            let precedent = copie(pos);
             let c = l(pos);
             noter(pos, c);
+            // Ne pas suivre le nouveau lien avant de détecter le changement.
+            if precedent != u32::MAX && precedent != c {
+                return Err("configuration ECAM instable");
+            }
             let id = c & 65535;
             let version = (c >> 16) & 15;
             if id == 65535 || (id != 0 && version == 0) {
@@ -584,20 +597,9 @@ fn lire_une(
                     1,
                 ) => (),
                 (0x10 | 0x24, _) => index.ajouter(&mut occupes, pos, c, &lu)?,
-                (0xb | 0x23, 1) => {
-                    let n = if id == 0x23 { 3 } else { 2 };
-                    marquer(&mut occupes, pos + 4, n - 1)?;
-                    let h = lu(pos + 4);
-                    let len = (h >> 20) as usize;
-                    if len < n * 4 || len > 4096 - pos || len % 4 != 0 {
-                        return Err("longueur VSEC/DVSEC invalide");
-                    }
-                    if id == 0x23 {
-                        lu(pos + 8);
-                        return Err("DVSEC 0023 | decodeur constructeur inconnu");
-                    }
-                    return Err("VSEC 000b | decodeur constructeur inconnu");
-                }
+                (0xb | 0x23, _) => constructeur::Releve::indexer(
+                    &v, adresse, &mut occupes, pos, c, &lu, fabricant,
+                )?,
                 (0x2b, _) => return Err("Alternate Protocol 002b | route non prouvee"),
                 (0x11, _) => return Err("MR-IOV | attribution multiple inconnue"),
                 (0x12, _) => return Err("Multicast | redirection non bornee"),
@@ -691,8 +693,19 @@ fn lire_une(
             }
             pos = suivant;
         }
+        constructeur::Releve::completer(&lu, fabricant)?;
         vf.set(index.lire(&lu)?);
-        v.isolation = capacites::lire(&|p| Some(l(p))).ok();
+        // Le lecteur descriptif ACS/ATS/PRI/PASID ne doit pas repartir
+        // d'un chaînage matériel différent vers un corps opaque. Rejouer
+        // les seuls en-têtes vérifiés de ce passage. Seuls les contrôles
+        // déjà délimités restent à échantillonner pour l'isolation.
+        let tete = |p:usize| p<4096 && p%4==0 && entetes[p/256] & (1u64<<(p/4%64))!=0;
+        v.isolation = capacites::lire(&|p| {
+            if tete(p) { Some(copie(p)) }
+            else if p>=260 && tete(p-4) && matches!(copie(p-4) as u16,13|15|19|27) {
+                Some(l(p))
+            } else { None }
+        }).ok();
     }
     Ok(Some(v))
 }
@@ -722,6 +735,18 @@ pub fn observer_attribue(
     origine: Option<(Adresse, Registre<'_>)>,
     vf: &Cell<Option<sriov::Releve>>,
 ) -> R<Option<Vue>> {
+    observer_profils(l, trace, attendu, detail, origine, vf, &Cell::new(None))
+}
+
+pub fn observer_profils(
+    l: impl Fn(usize) -> u32,
+    trace: impl Fn(usize, u32),
+    attendu: Option<Option<&Fonction>>,
+    detail: &Cell<Option<Detail>>,
+    origine: Option<(Adresse, Registre<'_>)>,
+    vf: &Cell<Option<sriov::Releve>>,
+    fabricant: &Cell<Option<constructeur::Releve>>,
+) -> R<Option<Vue>> {
     // Comparer également tous les liens, même lorsque les deux listes
     // projetteraient les mêmes BAR. Aucun balayage des données opaques.
     use core::cell::Cell;
@@ -737,14 +762,21 @@ pub fn observer_attribue(
                     change.set(true)
                 }
             },
+            &|p| liens[p / 4].get(),
             attendu,
             detail,
             vf,
+            origine.map(|x| x.0),
+            fabricant,
         )
     };
     let mut a = vue()?;
     let va = vf.get();
+    let fournisseur = fabricant.get();
     let mut b = vue()?;
+    if fournisseur != fabricant.get() {
+        return Err("VSEC/DVSEC instable");
+    }
     if let (Some(x), Some(y)) = (&mut a, &mut b) {
         if x.isolation != y.isolation {
             x.isolation = None;
@@ -767,6 +799,12 @@ pub fn observer_attribue(
             }
         }
         return Err("configuration ECAM instable");
+    }
+    if let (Some(pf), Some(mut r)) = (&a, fabricant.get()) {
+        if let Some((a, registre)) = origine { registre.rapprocher(a, pf, detail)?; }
+        let verdict = r.verifier(pf, origine);
+        fabricant.set(Some(r));
+        verdict?;
     }
     if let (Some(pf), Some(mut r)) = (&a, vf.get()) {
         let verdict = r.verifier(pf, origine.map(|x| x.0), origine.map(|x| x.1));

@@ -14,9 +14,12 @@ class Raster:
             ((8, max(1, min(width // 960, height // 680))),
              (12, min(width // 1440, height // 960))),
             key=lambda pair: (pair[0] * pair[1], pair[0]))
-        if not historique:
+        if historique=="compacte":
             self.w,self.zoom=max([(8,1)]+[(w,min(width//x,height//y)) for w,x,y in
                 ((8,1200,828),(10,1500,1012),(12,1800,1196))],key=lambda t:(t[0]*t[1],t[0]))
+        elif not historique:
+            self.w,self.zoom=max([(8,1)]+[(w,min(width//x,height//y)) for w,x,y in
+                ((8,1440,972),(9,1600,1080),(10,1760,1188),(12,2080,1404))],key=lambda t:(t[0]*t[1],t[0]))
         self.dx = (self.w + 1) * self.zoom
         self.dy = 2 * self.dx
         self.stride = (self.w + 7) // 8
