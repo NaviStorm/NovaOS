@@ -41,7 +41,7 @@ def comparer(parent):
     for ancien in (True,False):
         with tempfile.TemporaryDirectory(dir=parent) as temp:
             t=Path(temp)
-            for nom in (() if ancien else ("sriov_passif","constructeur","bar_passif")) + ("apertures","decodeurs","ecam_passif","geometrie_ecam","photo_decodeurs","rapport","ressources_natives"):
+            for nom in (() if ancien else ("sriov_passif","constructeur","bar_passif","canaux","extensions")) + ("apertures","decodeurs","ecam_passif","geometrie_ecam","photo_decodeurs","rapport","ressources_natives"):
                 p=A/(nom+".rs")
                 (t/p.name).write_bytes(subprocess.check_output(
                     ["git","show",BASE+":"+str(p.relative_to(OS))],cwd=OS) if ancien else p.read_bytes())

@@ -60,7 +60,7 @@ def comparer(parent, base=BASE, essai=ESSAI, modules_avant=()):
     for ancien in (True,False):
         with tempfile.TemporaryDirectory(dir=parent) as temp:
             t=Path(temp)
-            for nom in modules+(modules_avant if ancien else ("constructeur","bar_passif")):
+            for nom in modules+(modules_avant if ancien else ("constructeur","bar_passif","canaux","extensions")):
                 p=A/(nom+".rs")
                 (t/p.name).write_bytes(subprocess.check_output(
                     ["git","show",base+":"+str(p.relative_to(OS))],cwd=OS) if ancien else p.read_bytes())

@@ -45,7 +45,14 @@ use production::{Bail, Preuve, Source, Variante};
 // conserve séparément son veto si des descripteurs restent prêtés.
 impl Source for Modele {
     // Modèle mono-acteur sans mutation concurrente pendant l'emprunt.
-    fn sequence(&self,b:Bail)->Option<u64>{(self.courant()==Some(b)).then_some(2)}
+    fn sequence(&self,b:Bail)->Option<u64>{
+        // Deux intervalles immuables du modèle, avant programmation et
+        // après arrêt. Aucune séquence utilisable durant les transferts.
+        if self.courant()!=Some(b) {return None}
+        if !self.actif && self.base==0 {Some(2)}
+        else if self.actif && self.arret==if self.intel {3} else {4} {Some(4)}
+        else {None}
+    }
     fn courant(&self) -> Option<Bail> {
         let profil = match self.id {
             0xe0a11969 => Variante::Alx,
@@ -162,7 +169,7 @@ impl Modele {
         Ok(index)
     }
     fn servir(&mut self, c: Canal) -> Result<()> {
-        let mut seconde = None;
+        let mut suivi: Option<production::Suivi> = None;
         loop {
             let msg = c.recevoir(NIC)?;
             let b = &msg.payload[..msg.len as usize];
@@ -217,6 +224,9 @@ impl Modele {
                             u32::from_le_bytes(val.try_into().unwrap()),
                         ) == expected[self.base],
                     )?;
+                    if self.base==0 && self.id!=0x10d38086 {
+                        suivi=Some(suivi.take().ok_or(REFUSED)?.engager(self).ok_or(REFUSED)?);
+                    }
                     self.base += 1;
                 }
                 [18, 1, retrait, tour] if self.id != 0x10d38086 && *tour < 2 => {
@@ -230,17 +240,9 @@ impl Modele {
                                 && self.tx == self.termine
                                 && self.tx == self.rx),
                     )?;
-                    let bail = self.courant().ok_or(REFUSED)?;
-                    let r = if *tour == 0 {
-                        require(seconde.is_none())?;
-                        let [a, b] = production::repos(self, bail, *retrait == 1).ok_or(REFUSED)?;
-                        seconde = Some((*retrait, bail, b));
-                        a
-                    } else {
-                        let (phase, initial, b) = seconde.take().ok_or(REFUSED)?;
-                        require(phase == *retrait && initial == bail)?;
-                        b
-                    };
+                    let (prochain,r)=suivi.take().ok_or(REFUSED)?
+                        .passage(self,*retrait==1,*tour).ok_or(REFUSED)?;
+                    suivi=Some(prochain);
                     c.envoyer(NIC, &r)?;
                     continue;
                 }
@@ -256,7 +258,10 @@ impl Modele {
                         r[i..i + 4].copy_from_slice(&0x12345001u32.to_le_bytes());
                     }
                     if let Some(b) = self.courant() {
-                        r = production::entree_msi(self, b).ok_or(REFUSED)?;
+                        require(suivi.is_none())?;
+                        let (g,route)=production::Suivi::ouvrir(self,b).ok_or(REFUSED)?;
+                        suivi=Some(g);
+                        r=route;
                     }
                     match self.faute {
                         2 => {
@@ -476,6 +481,11 @@ impl Modele {
                 }
                 [9, 1] if self.actif && self.arret == if self.intel { 3 } else { 4 } => {
                     require(self.tx == self.rx && self.tx == self.termine && self.tx > 0)?;
+                    if self.id!=0x10d38086 {
+                        let bilan=suivi.take().ok_or(REFUSED)?.terminer(
+                            self,self.pretes.checked_sub(self.rx),false,true);
+                        require(bilan==production::Bilan::Quarantaine)?;
+                    }
                     self.actif = false;
                     return c.envoyer(NIC, &[0, 1]);
                 }

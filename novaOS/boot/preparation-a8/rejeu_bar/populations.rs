@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 //! Rejouer les populations entières sur la même Observation que le noyau.
-//! Les fichiers .pci et les champs explicitement marqués 9ea4 sont observés. Les autres complétions
+//! Les fichiers .pci, bbc3949a.txt et les champs explicitement marqués sont observés. Les autres complétions
 //! sont des stimuli de laboratoire, même si elles coïncident avec Windows.
 use super::*;
 type Id = (u8, u8);
@@ -259,21 +259,48 @@ fn populations_entieres() {
             assert_eq!(n, e.tailles.len());
             fs.push(h);
         }
-        if tiger {
-            // Simulation de la succession EFI → natif. L’ancien QR ne
-            // prouve pas le titre du nouveau démarrage. Sur 9ea4 seuls
-            // l’identité, l’en-tête, CMD et la paire +10/+14 sont relevés ici.
-            let p=ecam+(168<<12);
-            assert_eq!(f[&(0,168)].mots[3]>>16&255,0x80);
-            b.mot(p,0x0010_0004_a0e88086);
-            b.mot(p+16,4);
-            for d in [168,170] {
-                let p=ecam+(d<<12);
+        // Superposer le dernier relevé sans altérer les projections Windows/QR.
+        // Le corps VC, les autres liens et les valeurs PM restent synthétiques.
+        let precedent=include_str!("bbc3949a.txt");
+        let mut ajouts=0;
+        for ligne in precedent.lines().filter(|l|!l.starts_with('#')) {
+            let mots:Vec<_>=ligne.split_whitespace().collect();
+            let a=id(mots[1]);
+            if (mots[1]=="0000:00:01.0")==tiger {continue}
+            let m=f[&a].mots;
+            let p=ecam+(u64::from(a.0)<<20)+(u64::from(a.1)<<12);
+            ajouts+=1;
+            if mots[0]=="exclusion" {
+                assert!(tiger && x(mots[2])==u64::from(m[0]));
+                assert_eq!(f[&a].tailles[&0],(x(mots[6]),x(mots[7])));
+                b.mot(p,(u64::from(m[1]&0xffff0000)|x(mots[3]))<<32|x(mots[2]));
+                b.mot(p+16,x(mots[4])|(x(mots[5])<<32));
                 b.mot(p+0x80,0x39001);
                 b.mot(p+0x90,0xf0140009);
                 b.mot(p+0x98,0x24c1_00002101);
+            } else {
+                assert_eq!(mots[0],"vc");
+                let o=x(mots[2]);
+                let h=x(mots[3]);
+                if tiger {
+                    assert_eq!(m[2]>>8,0x010802);
+                    b.mot(p+u64::from(m[13]&255),0x20010);
+                    b.mot(p+0x100,0x15020001);
+                    b.mot(p+0x260,0x1001e);
+                } else {
+                    assert_eq!(m[0],0x19018086);
+                    // Lien mémoire négatif simulé vers le voisin DMI.
+                    b.mot(p+0x140,0x100_28010005);
+                    b.mot(p+0x150,1);
+                    b.mot(p+0x158,0xfed18000);
+                }
+                b.mot(p+o,h);
+                b.mot(p+o+8,0);
+                b.mot(p+o+16,0x800000ff_00000000);
+                b.mot(p+o+24,0);
             }
         }
+        assert_eq!(ajouts,if tiger {3} else {1});
         for (r, n) in routes {
             titres.push((r, n, [0,0,0,0,0,4,0,0]));
         }
@@ -457,7 +484,9 @@ fn populations_entieres() {
             assert_eq!(vue(253).etats[0],rapport::natives::bar::Etat::Fixe);
             assert_eq!(vue(168).exclusion,Some((0x603d16f000,4096)));
             assert_eq!(vue(168).commande,4);
-            assert_eq!(vue(170).exclusion,None);
+            assert_eq!(vue(170).exclusion,Some((0x603d16e000,4096)));
+            assert_eq!(vue(170).commande,4);
+            assert!(registre.exclure(0x603d16e000,4096).is_err());
             assert!(registre.exclure(0x603d16f000,4096).is_err());
             heap::M.with_borrow(|m|assert!(m.space.lectures.iter().all(|&p|
                 p!=0 && !(0x603d16e000..0x603d170000).contains(&p))));
@@ -471,17 +500,38 @@ fn populations_entieres() {
                 m(168,o,initial);
                 assert!(r.decodeurs_vtd(&h).is_err());
             }
-            // Deuxième instance synthétique également désassignée.
-            m(170,0,0x00100000_a0ea8086);
-            m(170,16,4);
-            let r=mmio::Observation{traces:&mmio::Traces::default(),..obs};
-            r.recenser(&h).unwrap();
-            assert_eq!(r.traces.barres.borrow().as_ref().unwrap().iter()
-                .filter(|v|v.exclusion.is_some()).count(),2);
-            r.decodeurs_vtd(&h).unwrap();
-            m(170,0,0x00100006_a0ea8086);
-            m(170,16,0x603d16e004);
-            println!("I2C observe 00:15.0 CMD=0004 BAR0=4/0 | titre simule exclu | deux instances simulees | changements bloques");
+            println!("I2C observes 00:15.0 et 00:15.2 CMD=0004 BAR0=4/0 | exclusions EFI 603d16f000 et 603d16e000 | changements bloques");
+        }
+        let (a,p,o,entete)=if tiger {((0,88,0),ecam+(88<<20),0x150,0x26010002)}
+            else {((0,0,8),ecam+(8<<12),0x100,0x14010002)};
+        {
+            let e=obs.traces.etendues.borrow();
+            let t=e.as_ref().unwrap().iter().find(|t|t.adresse==a).unwrap();
+            let vc=t.canaux[0].unwrap();
+            assert_eq!((vc.pos as u64,vc.entete,vc.actifs),(o,entete,1));
+            println!("VC observe +{o:03x}={entete:08x} | corps et suite simules | inventaire complet");
+        }
+        let modifier=|o:u64,x:u64|heap::M.with_borrow_mut(|m|m.space.mot(p+o,x));
+        // Un autre état admissible en soi invalide l'incarnation initiale.
+        let r=mmio::Observation{traces:&mmio::Traces::default(),..obs};
+        r.recenser(&h).unwrap();
+        modifier(o+16,0x80000001_00000000);
+        assert_eq!(r.decodeurs_vtd(&h).err().unwrap(),"chaine, registres ou table PCIe modifies entre inventaires");
+        modifier(o+16,0x800000ff_00000000);
+        assert!(r.recenser(&h).is_err());
+        if !tiger {
+            for cible in [mch&!1,0xfed91000,ecam] {
+                let r=mmio::Observation{traces:&mmio::Traces::default(),..obs};
+                modifier(0x158,cible);
+                let debut=heap::M.with_borrow(|m|m.space.lectures.len());
+                if cible==0xfed91000 {
+                    let decodeurs=r.decodeurs_vtd(&h).unwrap();
+                    assert!(matches!(r.drhd(cible,Some(&h),decodeurs,Portee::Defaut),
+                                     Err("collision avec une page RCRB declaree")));
+                } else {assert!(r.decodeurs_vtd(&h).is_err());}
+                if cible!=ecam {heap::M.with_borrow(|m|assert!(!m.space.lectures[debut..].contains(&cible)));}
+            }
+            modifier(0x158,0xfed18000);
         }
         // Perdre chaque titre à tour de rôle. La correction de la preuve
         // en cours de démarrage ne doit jamais blanchir le premier refus.

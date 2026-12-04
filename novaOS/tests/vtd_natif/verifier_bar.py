@@ -64,6 +64,9 @@ def sources():
         NOVA / "kernel/src/hardware/physical_dma/port_82574.rs",
         *(Path(__file__).with_name(n) for n in ("banc.py", "observateur.py", "lot_ethernet.py",
           "archives.py", "drainage_msix.py", "test_drainage_msix.py")),
+        Path(__file__).resolve(), A / "comparer_vc.py", A / "canaux.rs", A / "extensions.rs",
+        A / "parcours_natif_tests.rs", FIXTURES / "canaux.rs", FIXTURES / "bbc3949a.txt",
+        FIXTURES / "capacites.tsv", A / "comparer_ecam.py",
         A / "comparer_inactif.py", A / "bar_passif.rs", FIXTURES / "inactives.rs",
         A / "pixels_regression.py", A / "verifier_hhdm.py", NOVA / "tests/input_6d/trame.py",
         NOVA / "kernel/src/hardware/framebuffer/spleen-8x16.bin",
@@ -81,7 +84,7 @@ def sources():
         Path(__file__).with_name("modele_flux.py"), Path(__file__).with_name("liaison_longue.py"))}
 
 
-def inventaire():
+def inventaire(vc=True):
     lignes = ["# Observations par fonction · Observations by function", "",
               "Mots de 32 bits disponibles depuis +00 dans le QR antérieur, sur les 16 premiers. "
               "Les titres mémoire EFI donnent l’indice de requête, la base et la longueur en hexadécimal. "
@@ -110,12 +113,41 @@ def inventaire():
             titres = ", ".join(efi) or "–"
             lignes.append(f"| {bdf} | {ident} | {classe} | {qr} | {titres} | {mem} / {io} |")
         lignes.append("")
+    if vc:
+        lignes.extend(["## Complément physique / Physical supplement · bbc3949a", "",
+            "Seuls ces champs proviennent des quatre derniers démarrages. "
+            "Les corps VC et leurs successeurs restent simulés dans le rejeu.", "",
+            "Only these fields come from the latest four boots. "
+            "VC bodies and their successors are simulated during replay.", "",
+            "```text", (FIXTURES/"bbc3949a.txt").read_text().rstrip(), "```", ""])
     return "\n".join(lignes)
+
+
+def catalogue():
+    """Même source pour les masques du test Rust et la table lisible."""
+    lignes = ["# Identifiants étendus PCIe · PCIe extended IDs", "",
+              "[Lecture et limites / Key and scope](catalogue.md) · "
+              "[TSV](../../../boot/preparation-a8/rejeu_bar/capacites.tsv) · "
+              "[Sources](references.md)", "",
+              "| ID | Nom / Name | Fam. | Doc. | Analyse / Parser | Décision / Policy | FR | EN |",
+              "|---|---|---|---|---|---|---|---|"]
+    for i, s in enumerate((FIXTURES/"capacites.tsv").read_text().splitlines()[1:]):
+        c = s.split("\t")
+        exiger(len(c)==8 and c[0]==f"{i:04x}" and set(c[2])<=set("ITPSDQRO")
+               and c[5] in ("H","B","V","X","F") and "|" not in s, "Ligne PCIe")
+        connus = set(range(16)) if c[3]=="0..15" else (
+            set() if c[3] in ("?","n/a") else {int(x) for x in c[3].split(",")})
+        analyses = set() if c[4]=="-" else {int(x) for x in c[4].split(",")}
+        exiger(analyses<=connus and all(0<=x<16 for x in connus)
+               and (analyses or c[5]=="F"), "Version sans justification")
+        lignes.append("| "+" | ".join(c)+" |")
+    return "\n".join(lignes)+"\n"
 
 
 def preparer(r, b, d):
     # Publier les résultats utiles. Aucun chemin local ou environnement de construction.
-    rapport = dict(sources=sources(), inactif=(r/"inactif.log").read_text().splitlines(), vsec=(r/"vsec.log").read_text().splitlines(), sriov=(r/"sriov.log").read_text().splitlines(), differentiel=(r/"bar.log").read_text().splitlines(),
+    rapport = dict(sources=sources(), vc=(r/"vc.log").read_text().splitlines(),
+                   inactif=(r/"inactif.log").read_text().splitlines(), vsec=(r/"vsec.log").read_text().splitlines(), sriov=(r/"sriov.log").read_text().splitlines(), differentiel=(r/"bar.log").read_text().splitlines(),
                    projections=(r/"projections.log").read_text().splitlines(),
                    oracles=(b/"oracles.log").read_text().splitlines(), hotes={})
     for arch in ("aarch64", "x86_64"):
@@ -126,6 +158,8 @@ def preparer(r, b, d):
             a[cle] = [s for s in p.read_text().splitlines() if s.startswith(("test ", "running "))]
         a["dmar"] = (b/"collectes"/arch/"resultat.txt").read_text().splitlines()
         a["modele"] = [json.loads(s) for s in (r/f"flux-{arch}.jsonl").read_text().splitlines()]
+    with (d/"capacites.md").open("x") as f:
+        f.write(catalogue())
     with (d/"population.md").open("x") as f:
         f.write(inventaire())
     with (d/"hotes-bar.json").open("x") as f:
@@ -133,7 +167,23 @@ def preparer(r, b, d):
         f.write("\n")
 
 
-def verifier_hotes(d, ancien, compacte, fine):
+def verifier_vc(j):
+    inconnu = "capacite ou version PCIe non attribuee"
+    lignes = []
+    for ancien in (True, False):
+        lignes.append("7d7e9ea8f082063edc24b8f81582d37e91229f7a" if ancien else "candidat")
+        for ident in ("19018086 +100=14010002", "00011e0f +150=26010002"):
+            for cas, attendu in (("borne", "inventaire CPU seul"),
+                                 ("illisible", "VC | mot de structure illisible"),
+                                 ("suite_inconnue", inconnu),
+                                 ("collision", "cycle ou chevauchement PCIe")):
+                lignes.append(f"simulation {ident} {cas} {inconnu if ancien else attendu}")
+    exiger(j["vc"] == lignes, "Différentiel VC incomplet ou refus incorrect")
+    for a in j["hotes"].values():
+        exiger("test remise_et_retrait_lies_au_bail ... ok" in a["pilotes"], "Cycle du bail privé")
+
+
+def verifier_hotes(d, ancien, compacte, fine, inactives):
     j = json.loads((d/"hotes-bar.json").read_bytes())
     if ancien:
         # Le manifeste antérieur lie les sources du commit 34797393.
@@ -148,7 +198,12 @@ def verifier_hotes(d, ancien, compacte, fine):
                 exiger(h(d/"hotes-bar.json")=="264363f7dc984a9a6475d659a715a9d1ff1a012e7e6506af068874b3e5223aef",
                        "Manifeste de la génération VSEC")
             else:
-                exiger(j["sources"] == sources(), "Origine des deux projections, témoins et code de rejeu")
+                if inactives:
+                    exiger(h(d/"hotes-bar.json")=="4a89cdac2b283f269234fb0d40e2f24c3c28b0e4956cac011282afa9f37a1110",
+                           "Manifeste de la génération BAR inactifs")
+                else:
+                    exiger(j["sources"] == sources(), "Origine des deux projections, témoins et code de rejeu")
+                    verifier_vc(j)
                 cas=["simulation CMD=0004 titre=true ","simulation CMD=0006 titre=true ","simulation CMD=0004 titre=false "]
                 exiger(j["inactif"]==["7519a84198d2c2dd4ed4d68bd4187e4afd8c27bc"]+
                        [x+"BAR memoire non assigne" for x in cas]+["candidat",cas[0]+"CPU seul | exclusion conservee",
@@ -221,11 +276,15 @@ def verifier(d, police, image=None, exiger_reseau=False):
     if image is not None:
         exiger(image.is_file() and image.stat().st_size==q["taille"] and h(image)==q["image"],
                "Image privée")
-    exiger((d/"population.md").read_text()==inventaire(), "Tableau de provenance PCI")
     ancien=q["image"]=="dce5dc0ee6d942842de2b1609fdb1db7822fd22ac038eff879d1191deba56c17"
     compacte=q["image"]=="37432fca6e5c6adc9aabfd2258cf3588f6c5b0693b1549b5522ec335aa85800c"
     fine=q["image"]=="9ea4c34f2e564f39e30d78a4737f0f8e04005f57d763f426290355ed8c197644"
-    verifier_hotes(d,ancien,compacte,fine)
+    inactives=q["image"]=="bbc3949a1d737a494e2404e037a4f2a96656c1c4b0f7627ff274ecb54e1969e7"
+    vc=not (ancien or compacte or fine or inactives)
+    exiger((d/"population.md").read_text()==inventaire(vc), "Tableau de provenance PCI")
+    if vc:
+        exiger((d/"capacites.md").read_text()==catalogue(), "Catalogue PCIe divergent")
+    verifier_hotes(d,ancien,compacte,fine,inactives)
     verifier_passif(d)
     ecrans(d, police)
     hhdm(d, police)
@@ -262,8 +321,21 @@ def verifier(d, police, image=None, exiger_reseau=False):
                     exiger("Spleen 1920x1200 grille 174x54 | 195 glyphes conformes" in rendu,"Matrice intermédiaire")
                 pleine="174x49" if compacte else "192x54" if fine else "213x60"
                 if not (compacte or fine):
-                    exiger("I2C observe 00:15.0 CMD=0004 BAR0=4/0 | titre simule exclu | deux instances simulees | changements bloques" in journal,
-                           "Rejeu de la désassignation")
+                    if vc:
+                        exiger("I2C observes 00:15.0 et 00:15.2 CMD=0004 BAR0=4/0 | exclusions EFI 603d16f000 et 603d16e000 | changements bloques" in journal,
+                               "Deux exclusions physiques")
+                        for entete in ("+100=14010002", "+150=26010002"):
+                            exiger(journal.count(f"VC observe {entete} | corps et suite simules | inventaire complet")==1,
+                                   "Provenance VC "+entete)
+                        for test in ("declaration_sans_suivi","voisins_bornes_et_versions","ressources_et_negociation",
+                                     "refus_vc_sans_lecture_de_cible","variantes_mfvc_et_fonction_zero",
+                                     "tables_et_deplacements","registre_des_versions","stabilite_geometrie_et_contenu"):
+                            exiger("test canaux_tests::"+test+" ... ok" in tests, test)
+                        exiger("Catalogue PCIe 59 positions | 65536 masques de 16 bits | 35 couples diriges vers analyse | 1048541 refus sans lecture de corps" in journal
+                               and journal.count("VC negatif +")>=22, "Catalogue ou refus VC incomplets")
+                    else:
+                        exiger("I2C observe 00:15.0 CMD=0004 BAR0=4/0 | titre simule exclu | deux instances simulees | changements bloques" in journal,
+                               "Rejeu de la désassignation")
                     for test in ("matrice_mse_bme_titre","assigne_secondaire_et_zero_nu","collisions_et_translations","stabilite_et_lectures_bornees"):
                         exiger("test inactives::"+test+" ... ok" in tests,test)
                     for cmd in (0,2,4,6):
@@ -302,7 +374,7 @@ def verifier(d, police, image=None, exiger_reseau=False):
     bilan = verifier_double(actif, HISTORIQUE / "ethernet.zip", q)
     if not ancien:
         from verifier_double import flux
-        precedent=HISTORIQUE.parent/("v025-bar-vtd-natif" if compacte else "v025-sriov-vtd" if fine else "v025-vsec-vtd")/"ethernet.zip"
+        precedent=HISTORIQUE.parent/("v025-bar-vtd-natif" if compacte else "v025-sriov-vtd" if fine else "v025-vsec-vtd" if inactives else "v025-bar-inactives")/"ethernet.zip"
         for nom, archive in (("parent",precedent),("candidat",actif)):
             with ZipFile(archive) as z:
                 preuve=flux(z,"prolonge",json.loads(z.read("prolonge/controle.json"))["ovmf"])

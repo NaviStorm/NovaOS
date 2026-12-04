@@ -335,6 +335,8 @@ pub struct Vue {
     pub msi: Option<u16>,
     pub msix: Option<u16>,
     pub pcie: bool,
+    pub canaux: [Option<canaux::Resume>;2],
+    pub declaration: Option<(u16,u8)> ,
     pub isolation: Option<capacites::Inventaire>,
     pub retour: Option<(u16, u16)>,
     irq_ambigu: bool,
@@ -369,6 +371,10 @@ pub mod sriov;
 pub mod bar;
 #[path = "constructeur.rs"]
 pub mod constructeur;
+#[path = "canaux.rs"]
+pub mod canaux;
+#[path = "extensions.rs"]
+pub mod extensions;
 
 // Une page de configuration par fonction. Marquer aussi les corps dont
 // nous utilisons la géométrie, indépendamment de l'ordre des liens.
@@ -542,6 +548,7 @@ fn lire_une(
     }
     let mut vus = 0u64;
     let mut etendu = false;
+    let mut express = None;
     while pos != 0 {
         if !(64..=252).contains(&pos) || pos % 4 != 0 || vus & (1 << (pos / 4)) != 0 {
             return Err("chaine PCI invalide");
@@ -572,6 +579,7 @@ fn lire_une(
                         return Err("routage ARI non qualifie");
                     }
                 }
+                if express.replace((pos,ctrl)).is_some() { return Err("PCI Express duplique"); }
                 v.pcie = true;
                 etendu = true
             }
@@ -588,6 +596,7 @@ fn lire_une(
         let mut occupes = [0; 16];
         let mut entetes = [0u64; 16];
         let mut index = sriov::Index::default();
+        let mut trafic = canaux::Index::default();
         let lu = |p| {
             let x = l(p);
             noter(p, x);
@@ -603,40 +612,37 @@ fn lire_une(
             if precedent != u32::MAX && precedent != c {
                 return Err("configuration ECAM instable");
             }
+            let structure = |p| {
+                let ancien = copie(p);
+                let x = lu(p);
+                // Une nouvelle géométrie ne doit jamais conduire la
+                // seconde passe vers des mots non observés à la première.
+                if precedent != u32::MAX && ancien != x {u32::MAX} else {x}
+            };
             let id = c & 65535;
             let version = (c >> 16) & 15;
             if id == 65535 || (id != 0 && version == 0) {
                 return Err("entete etendue PCIe illisible");
             }
+            // Réserver aussi le lien immédiat avant toute lecture de corps,
+            // même dans une chaîne non monotone. Le libérer pour sa visite.
+            let suivant = (c >> 20) as usize;
+            if suivant != 0 {marquer(&mut occupes,suivant,1)?;}
             // Liste positive. Une version inconnue ne reçoit pas les
             // propriétés de la version précédente. Les indices d'isolation
             // ne valent ni preuve d'absence de DMA, ni titre pour une page.
-            match (id, version) {
-                (0, 0..=1)
-                | (1, 1..=2)
-                | (
-                    3..=5
-                    | 0xd..=0xf
-                    | 0x13
-                    | 0x15..=0x19
-                    | 0x1b
-                    | 0x1d..=0x1f
-                    | 0x25
-                    | 0x26
-                    | 0x2a,
-                    1,
-                ) => (),
-                (0x10 | 0x24, _) => index.ajouter(&mut occupes, pos, c, &lu)?,
-                (0xb | 0x23, _) => constructeur::Releve::indexer(
-                    &v, adresse, &mut occupes, pos, c, &lu, fabricant,
-                )?,
-                (0x2b, _) => return Err("Alternate Protocol 002b | route non prouvee"),
-                (0x11, _) => return Err("MR-IOV | attribution multiple inconnue"),
-                (0x12, _) => return Err("Multicast | redirection non bornee"),
-                (0x1a, _) => return Err("multiplexage PCIe non attribue"),
-                _ => return Err("capacite ou version PCIe non attribuee"),
+            if extensions::versions(id as u16) & (1u16<<version)==0 {
+                return Err(match id {
+                    0x35 => "Streamlined VC | format distinct non qualifie",
+                    0x10 | 0x24 => "version SR-IOV ou VF ReBAR inconnue",
+                    0xb | 0x23 => "version etendue VSEC/DVSEC inconnue",
+                    0x2b => "Alternate Protocol 002b | route non prouvee",
+                    0x11 => "MR-IOV | attribution multiple inconnue",
+                    0x12 => "Multicast | redirection non bornee",
+                    0x1a => "multiplexage PCIe non attribue",
+                    _ => "capacite ou version PCIe non attribuee",
+                });
             }
-            let suivant = (c >> 20) as usize;
             if suivant != 0 && suivant < pos {
                 v.retour.get_or_insert((pos as u16, suivant as u16));
             }
@@ -644,12 +650,21 @@ fn lire_une(
             // ne donnent aucun droit ici. Une collision structurelle peut
             // cependant masquer un décodeur.
             match id {
-                // Réserver au minimum les mots fixes documentés, sans
-                // lire les journaux AER, la télémétrie ni les mots DSN.
-                1 => marquer(&mut occupes, pos + 4, 10)?,
-                4 | 0x1d | 0x1f => marquer(&mut occupes, pos + 4, 2)?,
-                0x1e => marquer(&mut occupes, pos + 4, 3)?,
-                3 => marquer(&mut occupes, pos + 4, 2)?,
+                2 | 8 | 9 => {
+                    if express.is_none() {return Err("VC | port PCIe absent")}
+                    trafic.ajouter(&mut occupes,pos,c,&structure,&mut v.canaux)?;
+                }
+                0x10 | 0x24 => index.ajouter(&mut occupes, pos, c, &lu)?,
+                0xb | 0x23 => constructeur::Releve::indexer(
+                    &v, adresse, &mut occupes, pos, c, &lu, fabricant,
+                )?,
+                1|3|4|6|7|0x16|0x17|0x19|0x1d..=0x1f|0x22|0x25..=0x27|0x2a =>
+                    extensions::borner(&mut occupes,pos,id,version,express,&structure)?,
+                5 => {
+                    if v.declaration.is_some() {return Err("RCLD | doublon")}
+                    let n=extensions::liens(&mut occupes,pos,&structure)?;
+                    v.declaration=Some((pos as u16,n));
+                }
                 13 => {
                     marquer(&mut occupes, pos + 4, 1)?;
                     let x = l(pos + 4) & 0xffff;
@@ -664,7 +679,8 @@ fn lire_une(
                 }
                 14 | 15 | 24 | 27 => marquer(&mut occupes, pos + 4, 1)?,
                 19 => marquer(&mut occupes, pos + 4, 3)?,
-                _ => {}
+                0 | 0x15 => (),
+                _ => return Err("analyse PCIe absente"),
             }
             if c & 65535 == 0x15 {
                 // ReBAR v1. Lire la taille courante sans écrire le contrôle.
@@ -721,8 +737,23 @@ fn lire_une(
                     detail.set(None);
                 }
             }
+            if suivant!=0 {occupes[suivant/256]&=!(1u64<<(suivant/4%64));}
             pos = suivant;
         }
+        if v.canaux[1].is_some() && (v.entete & 128 == 0 || adresse.is_some_and(|a|a.2&7!=0)
+            || v.canaux[0].is_some_and(|r|r.entete as u16==2)) {
+            return Err("MFVC | fonction ou variante incompatible");
+        }
+        // Avant de lire les phases, vérifier de nouveau la description
+        // complète. La seconde passe compare aussi les contenus des tables.
+        for r in v.canaux.iter().flatten() {
+            let p=r.pos as usize;
+            let fin=p+16+12*(1+(r.port[0]&7) as usize);
+            if (p..fin).step_by(4).any(|o|l(o)!=copie(o)) {
+                return Err("VC | description instable avant table");
+            }
+        }
+        trafic.terminer(&lu,&mut v.canaux)?;
         constructeur::Releve::completer(&lu, fabricant)?;
         vf.set(index.lire(&lu)?);
         // Le lecteur descriptif ACS/ATS/PRI/PASID ne doit pas repartir
@@ -894,9 +925,11 @@ pub fn decouvrir(
         let (segment, bus, max) = file[i];
         i += 1;
         let mut unique = false;
+        let mut mf = false;
         for devfn in 0..=255 {
             if devfn & 7 == 0 {
                 unique = false;
+                mf = false;
             }
             if unique {
                 continue;
@@ -924,6 +957,14 @@ pub fn decouvrir(
                 file.push((segment, b, h));
                 bilan.ponts += 1;
             }
+            // L'adressage ARI aval est déjà refusé. Le choix de la
+            // variante VC dépend de la fonction zéro du même périphérique.
+            if devfn&7==0 {mf=v.canaux[1].is_some();}
+            else if v.canaux[1].is_some() {return Err("MFVC | hors fonction zero");}
+            if let Some(r)=v.canaux[0] {
+                if (r.entete as u16==9)!=mf {return Err("VC | variante incompatible avec MFVC");}
+            }
+            if v.canaux.iter().flatten().any(|r|r.incertains!=0) {bilan.incertitudes+=1;}
             visiter(a, &v)?;
             if let Some((p, q)) = v.retour {
                 bilan.retour.get_or_insert((a, p, q));

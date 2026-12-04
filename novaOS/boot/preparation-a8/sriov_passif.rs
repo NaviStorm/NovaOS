@@ -52,7 +52,10 @@ impl Index {
             if self.pf.replace(p).is_some() {
                 return Err("SR-IOV duplique");
             }
-            return marquer(occ, p + 4, 15).map_err(|_| "SR-IOV tronque ou superpose");
+            return marquer(occ, p + 4, 15).map_err(|e| match e {
+                "cycle ou chevauchement PCIe" => "SR-IOV | chevauchement PCIe",
+                _ => "SR-IOV tronque ou superpose",
+            });
         }
         marquer(occ, p + 4, 2)?;
         let n = ((lire(p + 8) >> 5) & 7) as usize;

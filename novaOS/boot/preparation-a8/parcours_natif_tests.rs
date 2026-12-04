@@ -448,3 +448,6 @@ mod virtualisation;
 mod constructeurs;
 #[path="rejeu_bar/inactives.rs"]
 mod inactives;
+
+#[path="rejeu_bar/canaux.rs"]
+mod canaux_tests;

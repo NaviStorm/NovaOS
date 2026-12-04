@@ -1,5 +1,18 @@
 # Registre des qualifications de démarrage UEFI x86_64
 
+### MSI GE62 6QC et Dynabook TECRA A50-J · image passive bbc3949a
+
+La MOA confirme les quatre démarrages du [candidat passif](v025-bar-inactives/README.md), SHA-256 `bbc3949a1d737a494e2404e037a4f2a96656c1c4b0f7627ff274ecb54e1969e7`. Les entrées STANDARD et QR ont abouti sur chaque ordinateur, sans R02 observé, avec Spleen 8 × 16, zéro pilote actif et zéro retrait MMIO incertain. La dérogation liée à l'indisponibilité du MSI est levée. Date des essais, vérification du support, extinction et retour Windows non communiqués.
+
+| Machine | Retraits vérifiés par démarrage | DRHD admises | Premier refus PCIe |
+|---|---:|---:|---|
+| MSI | 13 | 0/2 | Pont 8086:1901 à 0000:00:01.0, +100h = 14010002h, suivant +140h |
+| Dynabook | 1 016 | 0/4 | NVMe à 0000:58:00.0, +150h = 26010002h, suivant +260h |
+
+Les deux refus `capacite ou version PCIe non attribuee` portent sur VC 0002h v1. Les corps et la suite de ces chaînes restent inconnus. Sur le Dynabook, le correctif précédent est confirmé sur **deux** fonctions Intel Serial IO. Commande 0004h (MSE=0, BME=1), BAR0 bas/haut 00000004h/00000000h, exclusions EFI de 1000h octets conservées à 603D16F000h pour 00:15.0 (8086:A0E8) et 603D16E000h pour 00:15.2 (8086:A0EA). Aucune cible Serial IO lue, aucun droit DMA ou IRQ accordé. [Champs rapportés](../../boot/preparation-a8/rejeu_bar/bbc3949a.txt).
+
+Le diagnostic a réussi avec un refus d'attribution sur les deux machines. Aucune mesure physique de confinement DMA ni des E/S internes n'est déduite. A8 réseau physique fermé.
+
 ### Dynabook TECRA A50-J · image passive 9ea4c34f
 
 La MOA rapporte deux démarrages réussis, STANDARD et QR, du [candidat précédent](v025-vsec-vtd/README.md), SHA-256 `9ea4c34f2e564f39e30d78a4737f0f8e04005f57d763f426290355ed8c197644`. SR-IOV et VSEC franchis, aucun R02 observé, 167 retraits RO/NX/UC vérifiés, aucun retrait incertain, zéro pilote actif et **0/4 DRHD admises**. La MOE accepte le rendu 9 × 18 de cette image. La grille suivante reste à évaluer.

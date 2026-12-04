@@ -1,0 +1,8 @@
+# SHA-256 bbc3949a1d737a494e2404e037a4f2a96656c1c4b0f7627ff274ecb54e1969e7
+# MOA · STANDARD + QR · hex. Seuls ces champs sont observés sur ce candidat.
+# vc BDF déplacement en-tête
+vc 0000:00:01.0 100 14010002
+vc 0000:58:00.0 150 26010002
+# exclusion BDF identité commande bas haut base_EFI octets
+exclusion 0000:00:15.0 a0e88086 0004 00000004 00000000 603d16f000 1000
+exclusion 0000:00:15.2 a0ea8086 0004 00000004 00000000 603d16e000 1000
