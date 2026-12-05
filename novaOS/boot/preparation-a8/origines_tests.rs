@@ -390,3 +390,20 @@ fn parcours_deux_racines_avec_origine_non_nulle_et_trou() {
 
 #[path="rejeu_bar/refus.rs"]
 mod refus;
+
+#[test]
+fn prevol_usb_exige_un_producteur_unique_et_un_bar_sans_alias(){
+    let f=fonction(0,8,0x12348086,0x0c033000);
+    let a=(0,0,8);
+    let bar=plage(0x20000,0x10000,[0,0,0,8,1,1,16,0]);
+    let root=plage(0x10000,0x40000,[0,0,0,0,0,4,0,0]);
+    let ok=|t:Vec<u8>|Registre::lire(&t,&exclusions(&t),&[],&[f]).unwrap().bar_usb(a,0x20000,0x10000);
+    assert!(ok([bar.clone(),root.clone()].concat()).is_ok());
+    assert!(ok(bar.clone()).is_err());
+    assert!(ok([bar.clone(),root.clone(),root.clone()].concat()).is_err());
+    let mut tiers=bar.clone();tiers[30]=20;
+    assert!(ok([bar.clone(),root.clone(),tiers].concat()).is_err());
+    let mut traduit=root;
+    traduit[9]=1;
+    assert!(ok([bar,traduit].concat()).is_err());
+}

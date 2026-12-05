@@ -36,6 +36,8 @@ static int lire(struct pci *p, unsigned width, unsigned pos, unsigned n, void *o
     return 0;
 }
 int main(void) {
+    assert(nova_acs_separe(0xa1138086) && !nova_acs_separe(0xa1131234));
+
     struct nova_a8_pci f={.segment=1,.bus=3,.devfn=8};
     struct pci p={.Pci.Read=lire};
     p.mots[4/4]=0x100004;
@@ -54,6 +56,10 @@ int main(void) {
     assert(o.index==5 && o.segment==1 && o.bus==3 && o.devfn==8 && o.etat==2 &&
            o.commande==4 && o.type_port==4 && o.acs==1 && o.acs_cap==31 && o.acs_ctl==29 &&
            o.disponibles==7 && o.actifs==3);
+    f.ident=0xa1138086;
+    nova_notation_pcie((struct nova_cfg){.io=&p},&f,5,&o);
+    assert(o.etat==6 && !o.acs);
+    f.ident=0;
     const unsigned erreurs[][2]={{0x100,0x1001000d},{0x108,0x1101000d},{0x100,0xffffffff},
                                   {0x100,0xffe1000d},{0x34,0x42},{0x40,0x424010}};
     for(unsigned i=0;i<sizeof erreurs/sizeof erreurs[0];i++){

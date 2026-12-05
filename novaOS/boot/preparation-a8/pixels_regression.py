@@ -70,6 +70,15 @@ def comparer(ppm, journal, police, *, lignes_qmp_alignees=False):
                 plan,=plans
                 _,codec,avant,apres,n,pas=plan.split()
                 titre=f"NovaOS QR fixes | {codec} {avant} -> {apres} octets | {n} codes a photographier"
+                chronos=[s.removeprefix("NVCHRONO ") for s in journal if s.startswith("NVCHRONO ")]
+                if chronos:
+                    import re
+                    t,=chronos
+                    if not re.fullmatch(r"Zstd [0-9]+ us [|] rendu [0-9]+ us",t):
+                        raise ValueError("mesure QR")
+                    long=titre+" | "+t
+                    court=f"NovaOS {codec} {n} QR | {t}"
+                    titre=next(x for x in (long,court,titre) if len(x)<=cols)
                 attendu=bytearray([255])*(w*2*dy*3)
                 for r,ligne in enumerate((titre,lignes[-1])):
                     if len(ligne)>cols:

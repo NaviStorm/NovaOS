@@ -77,6 +77,16 @@ static bool nova_opaque(UINT32 ident, unsigned pos) {
     return ident==0x139b10de && pos>=0x608 && pos<0x624;
 }
 
+// Le contrôle ACS de ces ports Intel est un DWORD distinct.
+// Attendre le parcours ECAM borné, sans avancer la lecture EFI à +8.
+static bool nova_acs_separe(UINT32 id) {
+    unsigned d=id>>16;
+    return (uint16_t)id==0x8086 &&
+        ((d>=0xa110 && d<=0xa11f) || (d>=0xa167 && d<=0xa16a) ||
+         (d>=0xa290 && d<=0xa29f) || (d>=0xa2e7 && d<=0xa2ee) ||
+         (d>=0x9d10 && d<=0x9d1b));
+}
+
 static unsigned nova_relever_etendu(struct nova_cfg *cfg, struct nova_obs_pcie *o, UINT32 ident) {
     unsigned pos = 0x100;
     uint64_t occupes[16] = {0}; // Un bit par DWORD de l'espace de configuration PCIe.
@@ -96,6 +106,7 @@ static unsigned nova_relever_etendu(struct nova_cfg *cfg, struct nova_obs_pcie *
         // Le numéro de série (DSN) occupe trois mots. Sa valeur reste privée.
         unsigned mots = id==3 && version==1 ? 3 : 1;
         if (id == 0x0d || id == 0x0f || id == 0x13 || id == 0x1b) {
+            if (id == 0x0d && nova_acs_separe(ident)) return 6;
             mots = id == 0x13 ? 4 : 2;
             if (version != 1) return 6; // Format connu dans une révision non prise en charge.
             if (mots > 1024 - mot) return 4;

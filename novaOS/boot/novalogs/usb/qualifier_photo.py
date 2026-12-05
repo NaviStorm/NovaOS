@@ -110,7 +110,7 @@ def demarrer(dossier, image, digest, banque, fd, elf, qr, *, brut=False, n=None,
         require(len(q.call('query-cpus-fast'))==n,'Topologie CPU QMP')
         q.call('screendump',filename='photo.ppm')
         lignes=Path('serie.log').read_text(errors='replace').splitlines()
-        selection=[s for s in lignes if s.startswith(('A8 ','NVQR ','NVPLAN ','NVPILE '))]
+        selection=[s for s in lignes if s.startswith(('A8 ','NVQR ','NVPLAN ','NVPILE ','NVCHRONO '))]
         require(any(s.startswith('NVQR ') for s in lignes)==qr and
                 ('A8 Collecte PCI QR terminee' in lignes)==qr,'Mode QR')
         for s in ('Pont 8086:29c0 rev 00','Q35 | aucun VT BAR','DRHD ','decodeur VT-d independant absent',

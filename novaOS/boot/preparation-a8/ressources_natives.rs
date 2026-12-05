@@ -231,6 +231,26 @@ impl<'a> Registre<'a> {
         Ok(())
     }
 
+    /// Preuve partielle, sans accès matériel. Exiger un BAR propre et un seul
+    /// producteur racine englobant. Un trou, un alias ou une traduction
+    /// inconnue conserve le refus, même si le RID figure dans DMAR.
+    pub fn bar_usb(self,a:Adresse,base:u64,n:u64)->R<()> {
+        let fin=base.checked_add(n).filter(|_|base!=0 && n>=4096 && n.is_power_of_two() && base%n==0)
+            .ok_or("xHCI | geometrie BAR0")?;
+        let (mut propre,mut racines)=(0,0);
+        for e in self.plages(){
+            if e.bus!=e.cpu {return Err("xHCI | translation non etablie")}
+            if !e.touche(base,fin){continue}
+            if e.source==0 && e.titulaire.0==a.0 && e.role==4 && e.cpu<=base && fin<=e.cpu+e.n {
+                racines+=1usize;
+            }else if e.source==1 && e.titulaire==a && e.registre==16 && e.role==1 && e.cpu==base && e.n==n {
+                propre+=1usize;
+            }else{return Err("xHCI | titre ou recouvrement BAR0")}
+        }
+        if (propre,racines)!=(1,1){return Err("xHCI | BAR0 ou producteur racine non unique")}
+        Ok(())
+    }
+
     fn rapprocher(self, a: Adresse, v: &Vue, detail: &Cell<Option<Detail>>) -> R<()> {
         if v.i2c(a) && !v.spans[0].is_some_and(|(reg, _, n)| reg == 16 && n.is_none()) {
             v.decrire(detail,16,self.plages().find(|p|p.titulaire==a && p.registre==16));
@@ -378,6 +398,17 @@ pub mod extensions;
 
 // Une page de configuration par fonction. Marquer aussi les corps dont
 // nous utilisons la géométrie, indépendamment de l'ordre des liens.
+// Intel 100 PCH erratum 23, 200/mobile erratum 22. Deux DWORD,
+// y compris lorsque le demi-mot réservé lu à +6 vaut zéro.
+pub fn acs_separe(id:u32)->bool {
+    id as u16 == 0x8086 && matches!(id>>16,
+        0xa110..=0xa11f | 0xa167..=0xa16a | 0xa290..=0xa29f |
+        0xa2e7..=0xa2ee | 0x9d10..=0x9d1b)
+}
+pub fn joindre_acs(cap:u32,ctl:u32)->Option<u32>{
+    (cap & !0x1f == 0 && ctl & !cap == 0).then_some(cap | ctl<<16)
+}
+
 fn marquer(bits: &mut [u64; 16], p: usize, mots: usize) -> R<()> {
     if !(256..=4092).contains(&p) || p % 4 != 0 || mots > (4096 - p) / 4 {
         return Err("offset ou longueur PCIe");
@@ -611,6 +642,7 @@ fn lire_une(
         let mut pos = 256;
         let mut occupes = [0; 16];
         let mut entetes = [0u64; 16];
+        let mut separe=None;
         let mut index = sriov::Index::default();
         let mut trafic = canaux::Index::default();
         let lu = |p| {
@@ -699,6 +731,14 @@ fn lire_une(
                         return Err("geometrie ACS inconnue");
                     }
                     noter(pos + 4, x);
+                    if acs_separe(v.ident) {
+                        let (port,flags)=express.ok_or("ACS Intel | PCIe absent")?;
+                        if !pont || flags>>4 & 15 !=4 || !matches!(flags&15,1|2)
+                            || joindre_acs(x,0).is_none() || separe.replace((pos,c,port,x)).is_some() {
+                            return Err("ACS Intel | profil non prouve");
+                        }
+                        marquer(&mut occupes,pos+8,1)?;
+                    }
                     if x & 32 != 0 {
                         let n = if (x>>8)&255 == 0 { 256 } else { (x>>8)&255 };
                         marquer(&mut occupes, pos + 8, (n as usize).div_ceil(32))?;
@@ -788,7 +828,17 @@ fn lire_une(
         // les seuls en-têtes vérifiés de ce passage. Seuls les contrôles
         // déjà délimités restent à échantillonner pour l'isolation.
         let tete = |p:usize| p<4096 && p%4==0 && entetes[p/256] & (1u64<<(p/4%64))!=0;
+        // Après vérification de toute la géométrie, y compris les liens
+        // rétrogrades. Garder les deux mots bruts dans la collecte.
+        let normalise=if let Some((pos,c,port,x))=separe {
+            let stable=|| l(0)==v.ident && l(port)==copie(port) && l(pos)==c && l(pos+4)==x;
+            if !stable(){return Err("ACS Intel | entete instable")}
+            let ctl=lu(pos+8);
+            if lu(pos+8)!=ctl || !stable(){return Err("ACS Intel | controle instable")}
+            Some((pos+4,joindre_acs(x,ctl).ok_or("ACS Intel | bits inconnus")?))
+        } else {None};
         v.isolation = capacites::lire(&|p| {
+            if let Some((o,x))=normalise {if p==o {return Some(x)}}
             if tete(p) { Some(copie(p)) }
             else if p>=260 && tete(p-4) && matches!(copie(p-4) as u16,13|15|19|27) {
                 Some(l(p))

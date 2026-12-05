@@ -92,3 +92,21 @@ fn faute_ou_racine_changeante_refusee() {
         ).is_err());
     }
 }
+
+#[test]
+fn versions_independantes_et_limite_du_profil_passif() {
+    use std::cell::Cell;
+    for (a,b) in [(0,0),(0x40,0x10),(0x110,0x110),(0x41,0x41),(u32::MAX,u32::MAX)] {
+        let n=Cell::new(0);
+        let mut brut=None;
+        assert!(lecture::sonder(|o|{assert_eq!(o,0); n.set(n.get()+1); if n.get()==1 {a}else{b}},
+            |_|panic!("lecture apres refus"), &mut brut).is_err());
+        assert_eq!((brut,n.get()),(Some((a,b)),2));
+    }
+    for ver in [0x10,0x20,0x30,0x40,0x50,0x60] {
+        let mut brut=None;
+        let v=lecture::sonder(|o|if o==0 {ver}else{0},|o|match o{8|16|32=>0,_=>panic!()},&mut brut).unwrap();
+        assert_eq!((v.version,brut),(ver,Some((ver,ver))));
+        if ver>=0x30 {assert!(lecture::observer(|_|ver,|_|panic!()).is_err());}
+    }
+}

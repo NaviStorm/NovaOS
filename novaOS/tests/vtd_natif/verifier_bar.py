@@ -60,6 +60,11 @@ def ventilation(brut):
 def sources():
     return {str(p.relative_to(NOVA)): h(p) for p in (
         FIXTURES / "msi.pci", FIXTURES / "dynabook.pci", HISTORIQUE / "ethernet.zip",
+        NOVA / "boot/novalogs/usb/qualifier_photo.py", A / "pixels_regression.py",
+        A / "perimetre.rs", A / "confinement_tests.rs", A / "registres_tests.rs",
+        NOVA / "kernel/src/hardware/physical_dma/lecture.rs",
+        *(NOVA / "kernel/src/memory" / n for n in ("temps_passif.rs","tables.rs")),
+        *(NOVA / "kernel/src/console" / n for n in ("rapport.rs","optique.rs")),
         A / "collecte_pi.rs", A / "apertures.rs", A / "ressources_mmio.h",
         A / "test_ressources_efi.c", A / "verifier_photos_pi.py",
         A / "projeter_groupe.py", FIXTURES / "fa8940c9.pci",
@@ -214,7 +219,7 @@ def verifier_collecte(z,q,historique):
         if not historique:
             exiger("test confinement_dpc::famille_intel_et_second_port ... ok" in lire("parcours_natif"),
                    "Famille DPC")
-            exiger("37 fonctions | 678 mots disponibles | 36 locales | veto GM107 | aucune lecture hors releve" in lire("releve"),
+            exiger("37 fonctions | 678 mots disponibles | 34 locales | veto GM107 | 2 CTL ACS absents refuses" in lire("releve"),
                    "Projection des deux collectes")
         for s in ("deux refus sur 21","pont refuse ferme sa descendance","MSI 16 dont ALX apres NVIDIA",
                   "titre perdu coupe la collecte","4 DRHD simulees","aucune page DRHD ou miroir BAR0"):

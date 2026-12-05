@@ -744,6 +744,11 @@ fn mots_fa8940c9() {
         let vus = RefCell::new(std::collections::BTreeSet::new());
         let verdict = observer_dpc(|o| {
             vus.borrow_mut().insert(o);
+            // Un mot absent doit produire le refus. Ne pas inventer un CTL.
+            if o==0x148 && matches!(f.ident,0xa1108086|0xa1138086) {
+                assert!(!mots.contains_key(&o));
+                return u32::MAX;
+            }
             *mots.get(&o).unwrap_or_else(||panic!("{bdf} +{o:x} absent"))
         },|_,_|{},Some(Some(&f)),&Cell::new(None),origine,&Cell::new(None),&Cell::new(None),&dpc);
         compte[0]+=1;
@@ -752,6 +757,9 @@ fn mots_fa8940c9() {
             assert_eq!(verdict.unwrap_err(),"VSEC NVIDIA | effets et ressources GM107 non prouves");
             assert!(vus.borrow().iter().all(|&o|o<=0x604));
             compte[2]+=1;
+        } else if matches!(f.ident,0xa1108086|0xa1138086) {
+            assert_eq!(verdict.unwrap_err(),"ACS Intel | bits inconnus");
+            assert!(vus.borrow_mut().remove(&0x148));
         } else {
             assert!(verdict.unwrap_or_else(|e|panic!("{bdf} {e}")).is_some());
         }
@@ -764,5 +772,5 @@ fn mots_fa8940c9() {
         assert!(vus.borrow().len()<=mots.len());
     }
     assert_eq!(compte,[37,678,1,2]);
-    println!("fa8940c9 | 37 fonctions | 678 mots disponibles | 36 locales | veto GM107 | aucune lecture hors releve");
+    println!("fa8940c9 | 37 fonctions | 678 mots disponibles | 34 locales | veto GM107 | 2 CTL ACS absents refuses");
 }

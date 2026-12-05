@@ -98,6 +98,7 @@ struct Bus {
     presente: Option<u64>,
     lectures: Vec<u64>,
     retrait_perdu: bool,
+    mutation:Option<(u64,u64,u64)>,
     ecam: u64,
     secondaires:Vec<u8>,
 }
@@ -128,7 +129,11 @@ impl Bus {
     }
     fn remove(&mut self, _: &mut Frames, _: *mut Page) -> Result<u64, Error> {
         if self.retrait_perdu {return Err(Error::Verification)}
-        self.presente.take().ok_or(Error::Missing)
+        let p=self.presente.take().ok_or(Error::Missing)?;
+        if let Some((cible,mot,v))=self.mutation {
+            if p==cible {self.mot(mot,v);self.mutation=None;}
+        }
+        Ok(p)
     }
 }
 mod heap {
@@ -541,6 +546,39 @@ fn decodeurs_jusqu_aux_registres_sans_gcd() {
                 println!("simulation PCIEXBAR={ecam:x} MCFG=0..{} DRHD={} retraits={}",
                     mcfg[0].last_bus,unites.unites.len(),pages.len());
             });
+            // Deux puis quatre DRHD simulées, mêmes entrées, deux stratégies.
+            let role=|p|unites.unites.iter().position(|&a|a==p).map(|i|roles[i]).ok_or("hors lot");
+            let mut lot:Vec<_>=[1,0,2,3].into_iter().take(unites.unites.len())
+                .map(|i|(unites.unites[i],Err("a lire"))).collect();
+            let debut=test.traces.retraits.get();
+            let avant:Vec<_>=lot.iter().map(|&(p,_)|(p,test.drhd_portees(p,Some(&h),titres,role))).collect();
+            let separes=test.traces.retraits.get()-debut;
+            let debut=test.traces.retraits.get();
+            test.lot_drhd(Some(&h),Ok(titres),&mut lot,role);
+            let groupes=test.traces.retraits.get()-debut;
+            assert_eq!(lot,avant);
+            assert!(groupes<separes && lot.iter().all(|x|x.1.is_ok()));
+            println!("Frontieres simulees DRHD={} separes={separes} groupes={groupes}",lot.len());
+            let gfx=unites.unites[0];
+            heap::M.with_borrow_mut(|m|m.space.mot(gfx,0x70));
+            test.lot_drhd(Some(&h),Ok(titres),&mut lot,role);
+            assert!(lot[0].1.is_ok() && lot[1].1.is_err() && lot[2..].iter().all(|x|x.1.is_ok()));
+            assert!(test.traces.versions.borrow().contains(&(gfx,0x70,0x70)));
+            // Déplacement du décodeur pendant le deuxième accès. Annuler
+            // également les admissions antérieures du lot et vider sa frontière.
+            let changement=mmio::Observation{traces:&mmio::Traces::default(),..test};
+            heap::M.with_borrow_mut(|m|{
+                m.space.mot(gfx,0x30);
+                m.space.mutation=Some((gfx,mch-1+0x5400,0));
+            });
+            changement.lot_drhd(Some(&h),Ok(titres),&mut lot,role);
+            assert!(lot.iter().all(|x|x.1.is_err()));
+            assert!(changement.traces.refus_pci.get().is_some());
+            heap::M.with_borrow_mut(|m|{
+                assert!(m.space.mutation.is_none() && m.space.presente.is_none());
+                m.space.mot(gfx,0x10);
+                m.space.mot(mch-1+0x5400,gfx|1);
+            });
             let conflit=[ecam+longueur-4096..ecam+longueur];
             assert!(mmio::Observation{exclusions:&conflit,..test}.pont(&fs).is_err());
             assert!(mmio::Observation{carte:&carte,..test}.pont(&fs).is_err());
@@ -618,3 +656,6 @@ mod inactives;
 mod canaux_tests;
 #[path="rejeu_bar/confinement_dpc.rs"]
 mod confinement_dpc;
+
+#[path="confinement_tests.rs"]
+mod confinement;
