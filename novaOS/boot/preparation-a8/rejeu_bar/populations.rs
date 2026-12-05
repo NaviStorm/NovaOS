@@ -602,6 +602,35 @@ fn populations_entieres() {
                 let (_,v)=r.drhd(page,Some(&h),d,role).unwrap();
                 assert_eq!((v.version,v.cap,v.ecap,v.gsts,v.fsts),(16,0x1234,10,0,0));
             }
+            // IMG_5719 et IMG_5720, mêmes cinq registres par unité. Les
+            // autres données viennent du banc, y compris RTADDR sentinelle.
+            let mesures = [
+                (0xfed91000, 0x10, 0x00d2008c40660462, 0xf050da),
+                (0xfed90000, 0x40, 0x01c0000c40660462, 0x29a00f0505e),
+                (0xfed84000, 0x10, 0x00d2008c40660462, 0xf050da),
+                (0xfed85000, 0x10, 0x00d2008c40660462, 0xf050da),
+            ];
+            heap::M.with_borrow_mut(|m| {
+                for (p, ver, cap, ecap) in mesures {
+                    m.space.mot(p, u64::from(ver));
+                    m.space.mot(p + 8, cap);
+                    m.space.mot(p + 16, ecap);
+                    m.space.mot(p + 24, 0x40000000 << 32);
+                }
+            });
+            let mut lot = mesures.map(|(p, ..)| (p, Err("non lu")));
+            r.lot_drhd(Some(&h), Ok(d), &mut lot, |p| {
+                Ok(roles[u.unites.iter().position(|&a| a == p).unwrap()])
+            });
+            for ((p, lecture), (base, ver, cap, ecap)) in lot.into_iter().zip(mesures) {
+                let (_, v) = lecture.unwrap();
+                assert_eq!((p, v.version, v.cap, v.ecap, v.gsts, v.fsts),
+                           (base, ver, cap, ecap, 0x40000000, 0));
+                assert_eq!((v.racine, v.file, v.interruptions), (true, Some(false), Some(false)));
+                println!("Rejeu IMG_5719/5720 DRHD {p:x} VER={ver:02x} CAP={cap:x} ECAP={ecap:x}");
+            }
+            assert!(!r.traces.doute.get());
+            heap::M.with_borrow(|m| assert!(!m.space.lectures.contains(&0xdead0000)));
             let vues=r.traces.etendues.borrow();
             let e=vues.as_ref().unwrap().iter().find(|e|e.adresse==(0,bus,devfn)).unwrap();
             let d=e.dpc.unwrap();

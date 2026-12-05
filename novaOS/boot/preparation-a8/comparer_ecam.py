@@ -52,6 +52,7 @@ def comparer(parent):
             fichiers.extend(OS/"novaOS/kernel/src"/n for n in
                             ("memory/mmio_passif.rs", "hardware/physical_dma/lecture.rs"))
             if not ancien:
+                fichiers.append(A / "garde_tas.rs")
                 fichiers.append(OS/"novaOS/kernel/src/memory/temps_passif.rs")
                 fichiers.extend([A/"geometrie_ecam.rs",A/"lecture_cpu.rs",A/"sriov_passif.rs",A/"constructeur.rs",A/"bar_passif.rs",A/"canaux.rs",A/"extensions.rs"])
             for p in fichiers:
