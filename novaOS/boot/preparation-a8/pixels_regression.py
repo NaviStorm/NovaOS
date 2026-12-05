@@ -72,9 +72,8 @@ def comparer(ppm, journal, police, *, lignes_qmp_alignees=False):
                 titre=f"NovaOS QR fixes | {codec} {avant} -> {apres} octets | {n} codes a photographier"
                 chronos=[s.removeprefix("NVCHRONO ") for s in journal if s.startswith("NVCHRONO ")]
                 if chronos:
-                    import re
                     t,=chronos
-                    if not re.fullmatch(r"Zstd [0-9]+ us [|] rendu [0-9]+ us",t):
+                    if not re.fullmatch(r"Zstd (?:[0-9]+|\?) us [|] rendu (?:[0-9]+|\?) us",t):
                         raise ValueError("mesure QR")
                     long=titre+" | "+t
                     court=f"NovaOS {codec} {n} QR | {t}"
@@ -107,7 +106,13 @@ def comparer(ppm, journal, police, *, lignes_qmp_alignees=False):
         premier=(pages-1)*corps
         titre="NovaOS | Diagnostic passif des decodeurs VT-d"
         if titre in rows:
-            premier=max(rows.index(titre),len(rows)-corps)
+            # Le noyau ouvre la synthèse avant ses mesures. Les anciennes
+            # captures commencent directement au titre. Compter le repli.
+            indice=lignes.index(titre)
+            while indice and lignes[indice-1].startswith("Temps inclusifs us/appels | "):
+                indice-=1
+            debut=sum(max(1,(len(line)+cols-1)//cols) for line in lignes[:indice])
+            premier=max(debut,len(rows)-corps)
         vue=list(enumerate(rows[premier:]))
         vue.append((corps,f"{verdict} | {premier//corps+1}/{pages}"))
         oracle=bytearray(papier*(w*h))

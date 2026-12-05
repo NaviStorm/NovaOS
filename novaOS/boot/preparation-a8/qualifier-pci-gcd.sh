@@ -15,6 +15,7 @@ archive=$2
 lab=$3
 test -f "$archive" && test -x "$lab"
 test "$(df -k "$parent" | awk 'END {print $4}')" -gt 41943040
+python3 -B "$a/test_pixels_regression.py"
 mkdir -m 700 "$q"
 mkdir "$q/hotes" "$q/arm"
 export PATH="/opt/homebrew/opt/llvm/bin:$PATH"
