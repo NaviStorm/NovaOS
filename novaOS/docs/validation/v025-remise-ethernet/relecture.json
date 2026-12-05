@@ -1,0 +1,70 @@
+[
+  {
+    "source": "51852d0969e4bc7638b5bfef829b0efea2ca77e36d55fadb69b5447a48605ba7",
+    "pages": [
+      3,
+      20
+    ],
+    "controleur": "0000:03:00.0",
+    "bar0_bas": "df100004",
+    "retraits": 4999,
+    "racine": "00000000fed91000",
+    "consommateurs": 15,
+    "bme": [
+      "0000:00:00.0",
+      "0000:00:01.0",
+      "0000:00:14.0",
+      "0000:00:17.0",
+      "0000:00:1c.0",
+      "0000:00:1c.3",
+      "0000:00:1f.0",
+      "0000:01:00.0",
+      "0000:03:00.0"
+    ],
+    "stockage": [
+      "0000:00:17.0"
+    ],
+    "obstacle": {
+      "acs_cap": 15,
+      "acs_ctl": 0,
+      "manque": 16,
+      "veto_gpu": true
+    },
+    "tlv17_simule": "refus",
+    "droit_physique": false
+  },
+  {
+    "source": "52a257efaa4d2d2f01caa119df223ada261858c8585bbb3dbe38238eee3b0d7f",
+    "pages": [
+      3,
+      25
+    ],
+    "controleur": "0000:00:1f.6",
+    "bar0_bas": "84400000",
+    "retraits": 8857,
+    "racine": "00000000fed91000",
+    "consommateurs": 18,
+    "bme": [
+      "0000:00:00.0",
+      "0000:00:0d.0",
+      "0000:00:14.0",
+      "0000:00:15.0",
+      "0000:00:15.2",
+      "0000:00:1c.0",
+      "0000:00:1d.0",
+      "0000:00:1f.0",
+      "0000:00:1f.6",
+      "0000:58:00.0"
+    ],
+    "stockage": [
+      "0000:58:00.0"
+    ],
+    "obstacle": {
+      "rtps": true,
+      "tes": false,
+      "titulaire": null
+    },
+    "tlv17_simule": "refus",
+    "droit_physique": false
+  }
+]

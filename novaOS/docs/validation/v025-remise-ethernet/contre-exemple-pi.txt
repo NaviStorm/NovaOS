@@ -1,0 +1,10 @@
+Simulation avant correction locale / synthetic case before local fix
+BAR0 + 5800h, 256 octets / bytes. decodeurs_jusqu_aux_registres_sans_gcd
+assertion `left == right` failed: MAC Tgp RID 000000fe | DMA IRQ refuses | PHY non remis
+BAR0 PCI 80000000 CMD 0006 BME 1 INTxDisable 0
+PMCSR 0000 MSI/MSIX ctl Some(80)/None
+BAR0 +20000
+BAR0 RO stable 8=00000000 d0=00000000 100=00000000 400=00000000 f00=00000000 5820=00000000 5b54=00008000 5f04=00000000
+SWFLAG 0 indice gestion true | agent non exclu
+  left: true
+ right: false

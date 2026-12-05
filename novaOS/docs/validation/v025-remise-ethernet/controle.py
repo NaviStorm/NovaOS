@@ -1,0 +1,103 @@
+# SPDX-License-Identifier: MIT
+"""Contrôles supplémentaires sans VM / additional offline cross-checks."""
+import hashlib
+import json
+from pathlib import Path
+import re
+from zipfile import ZipFile
+
+P = Path(__file__).resolve().parent
+CLES = {"PK", "KEK", "db", "dbx"}
+
+
+def lire(nom):
+    return json.loads((P / (nom + ".json")).read_bytes())
+
+
+def exiger(ok, raison):
+    if not ok:
+        raise ValueError(raison)
+
+
+def magasin(v):
+    a, b = (v[k]["bases"] for k in ("avant", "apres"))
+    exiger(CLES <= set(a) and a == b, "UEFI")
+
+
+def acteurs(a):
+    magasin(a)
+    exiger(a["retrait"], "Copie modèle")
+    positifs = [s for s in a["journal"] if "valide profil=" in s]
+    attendus = {f"Ethernet PCI valide profil={i} boite={b} trames=288 restitution_CPU=OK"
+                for i in (1, 2, 3) for b in ("true", "false")}
+    exiger(len(positifs) == 6 and set(positifs) == attendus, "Modèles Ring 3")
+    refus = [s for s in a["journal"] if "refus profil=" in s]
+    exiger(len(refus) == 8 and all(s.endswith("restitution_CPU=OK") for s in refus)
+           and {int(s.split("faute=")[1].split()[0]) for s in refus} == set(range(1, 9)),
+           "Refus Ring 3")
+
+
+def main():
+    q, h, a = lire("qualification"), lire("comparaison"), lire("acteurs")
+    c = lire("construction")
+    exiger(q["taille"] == 4_005_560_320 and q["image"] == c["image"]
+           and c["comparaison_integrale"] and q["stage"] == q["reconstruction"]
+           and set(q["stage"]) == {"BOOTX64.EFI", "NOVAOS.ELF", "TIERS.TXT", "limine.conf"},
+           "Construction")
+    exiger(c["taille"] == q["taille"] and c["actif_campagne"] == c["actif_reconstruit"]
+           and set(c["actif_par_essai"].values()) == {c["actif_campagne"]}, "Binaire réseau")
+    exiger(q["copie_supprimee"] and h["retrait"] and q["arm"]["retrait"]["copie_supprimee"]
+           and q["original"] == h["original"], "Retraits")
+    exiger(set(q["cas"]) == set(q["banques"]) and len(q["cas"]) == 11 and
+           len(h["banques"]) == 3 and set(q["arm"]["magasins"]) == {"1", "2", "4", "8"},
+           "Matrice")
+    for banques in (q["banques"], h["banques"], q["arm"]["magasins"]):
+        for v in banques.values():
+            magasin(v)
+    for n in q["arm"]["magasins"]:
+        exiger(q["arm"]["smp"][n]["rendezvous"] == (1 << int(n)) - 1, "SMP ArmVirt")
+    exiger(any("refus=R02" in ligne for ligne in q["cas"]["ancien_fragment"]["panique"]),
+           "Témoin R02")
+    exiger({v["cpu"] for n, v in q["cas"].items() if n != "ancien_fragment"}
+           == {1, 2, 4, 6, 8}, "SMP Q35")
+    for nom, cas in q["cas"].items():
+        if nom != "ancien_fragment":
+            exiger(cas["image"] == q["image"] and cas["pixels"]["divergents"] == 0, nom)
+        exiger(set(cas["terminal"]) == set(cas["avant"]) ==
+               {"interne", "media1", "temoin_nvme"}, nom)
+        for k, fin in cas["terminal"].items():
+            avant = cas["avant"][k]
+            exiger(all(avant[x] == fin[x] for x in ("wr_bytes", "flush_operations")), nom)
+    acteurs(a)
+    cible = lire("acteurs-cibles")
+    acteurs(cible)
+    exiger(cible["pilotes"] == a["pilotes"] == c["pilotes"], "ELF Ring 3")
+    with ZipFile(P / "ethernet.zip") as z:
+        e = json.loads(z.read("ovmf.json"))
+        exiger(e["original"] == q["original"] and e["copie_supprimee"] and e["verrou_libere"]
+               and len(e["controles"]) == len({x["essai"] for x in e["controles"]}) == 13
+               and {x["essai"] for x in e["controles"]} == set(c["actif_par_essai"])
+               and all(x["bases_verifiees"] for x in e["controles"]), "Ethernet")
+    exiger(sorted(m["pages"] for m in lire("relecture")) == [[3, 20], [3, 25]], "QR R05")
+    for mesure, ref in zip(lire("relecture"), json.loads(
+            (P.parent / "v025-prise-ethernet/unites.json").read_bytes()), strict=True):
+        exiger(mesure["source"] == ref["sha256"] and mesure["controleur"] == ref["bdf"]
+               and mesure["droit_physique"] is False and mesure["tlv17_simule"] == "refus",
+               "Provenance R05")
+    t = (P / "tests-hotes.txt").read_text()
+    for nom in ("traductions_exactes_sans_mapper_les_trous",
+                "deux_familles_arret_borne_sans_activer_intx",
+                "veto_gestion_titre_et_alimentation",
+                "refus_irreversibles_et_verrou_conserve",
+                "pmcsr_uniquement_apres_validation_des_bornes",
+                "heritage_independant_de_tes_et_changement_entre_passages"):
+        exiger(len(re.findall(nom + r" \.\.\. ok", t)) == 2, nom)
+    exiger((P / "horloge.txt").read_bytes() ==
+           (P.parent / "v025-r05-msi/horloge-finale.txt").read_bytes(), "R05")
+    exiger(hashlib.sha256((P.parents[2] / "abi/syscalls.toml").read_bytes()).hexdigest()
+           == c["abi"], "ABI")
+    print("Q35 11, HHDM 3, ArmVirt 4, acteurs 1 + 1, Ethernet 13. A8 fermé / closed.")
+
+
+if __name__ == "__main__":
+    main()
