@@ -63,6 +63,11 @@ def sources():
         NOVA / "boot/novalogs/usb/qualifier_photo.py", A / "pixels_regression.py",
         A / "perimetre.rs", A / "confinement_tests.rs", A / "registres_tests.rs",
         A / "test_pixels_regression.py",
+        A / "garde_tas.rs", A / "suivi_inventaire_tests.rs",
+        FIXTURES / "fixture_r05.rs", FIXTURES / "sonde_r05.rs", FIXTURES / "instrumenter_r05.py",
+        NOVA / "boot/novalogs/usb/r05_q35.py",
+        *(NOVA / "kernel/src" / n for n in ("live_smp.rs", "suivi_inventaire.rs", "live_video.rs",
+                                            "smp.rs", "main.rs", "arch/x86_64/interrupts.rs")),
         NOVA / "kernel/src/hardware/physical_dma/lecture.rs",
         *(NOVA / "kernel/src/memory" / n for n in ("temps_passif.rs","tables.rs")),
         *(NOVA / "kernel/src/console" / n for n in ("rapport.rs","optique.rs")),
@@ -340,6 +345,9 @@ def verifier_hotes(d, ancien, compacte, fine, inactives, vc_historique, historiq
                         elif json.loads((d/"qualification.json").read_bytes())["image"]=="99d5bb00ac1f64477361832bb35184ab43d71b2a44c2608300f2918a3f339549":
                             exiger(h(d/"hotes-bar.json")=="05d68ba0a21a4f5d43eabe078e3c5aa4392fa45c9a5bef963d0964b913b0e2de",
                                    "Manifeste historique du confinement")
+                        elif json.loads((d/"qualification.json").read_bytes())["image"]=="668323329c3b28e3a227fbe0ffd3bd964879ffcc1df4cbb04507f69f785f9135":
+                            exiger(h(d/"hotes-bar.json")=="dc37970b3466cee2b671f477672dd81c084dad59088dafaf2675e68b8fd129c1",
+                                   "Manifeste historique de la lecture isolée")
                         else:
                             exiger(j["sources"] == sources(), "Origine des projections, témoins et code de rejeu")
                         verifier_dpc(j,historique)

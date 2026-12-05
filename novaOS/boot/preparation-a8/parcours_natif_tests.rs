@@ -7,6 +7,7 @@ extern crate alloc;
 extern crate self as novaos_vtd_multi;
 use std::cell::RefCell;
 use std::collections::BTreeMap;
+mod garde_tas;
 #[path = "../../kernel/src/hardware/physical_dma/lecture.rs"]
 mod lecture;
 #[path = "../../kernel/src/memory/mmio_passif.rs"]
@@ -126,9 +127,11 @@ impl Bus {
         Ok(())
     }
     fn descriptor(&self, _: &Frames, _: *mut Page) -> Result<u64, Error> {
+        garde_tas::lecture(self.presente.is_some());
         self.presente.ok_or(Error::Missing)
     }
     fn remove(&mut self, _: &mut Frames, _: *mut Page) -> Result<u64, Error> {
+        garde_tas::lecture(false);
         if self.retrait_perdu {return Err(Error::Verification)}
         let p=self.presente.take().ok_or(Error::Missing)?;
         if let Some((cible,mot,v))=self.mutation {

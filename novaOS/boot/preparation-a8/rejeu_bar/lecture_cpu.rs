@@ -11,7 +11,7 @@ fn ecrire(p: u64, v: u32) {
     });
 }
 
-pub(super) fn verifier(obs: &mmio::Observation<'_>, h: &mmio::Pont, ecam: u64, roles: &[Portee]) {
+pub(super) fn verifier(obs: &mmio::Observation<'_>, h: &mmio::Pont, ecam: u64, roles: &[Portee], origines: &[u8]) {
     let port = ecam + (8 << 12);
     let gpu = ecam + (1 << 20);
     let ancien = heap::M.with_borrow(|m| [*m.space.pages[&port], *m.space.pages[&gpu]]);
@@ -34,6 +34,9 @@ pub(super) fn verifier(obs: &mmio::Observation<'_>, h: &mmio::Pont, ecam: u64, r
     // en-tête +900 est ABSENT de 5696/97. L1 PM terminal simulé ici.
     ecrire(port + 60, 0x001001ff);
     ecrire(gpu + 0x900, 0x1001e);
+    if let Some(path) = std::env::var_os("NOVA_FIXTURE_R05") {
+        fixture_r05::exporter(path, obs, roles, origines);
+    }
     let role = |p| {
         obs.unites
             .unites

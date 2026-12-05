@@ -5,6 +5,8 @@
 use super::*;
 #[path="lecture_cpu.rs"]
 mod lecture_cpu;
+#[path="fixture_r05.rs"]
+mod fixture_r05;
 type Id = (u8, u8);
 fn x(s: &str) -> u64 {
     u64::from_str_radix(s, 16).unwrap()
@@ -677,7 +679,7 @@ fn populations_entieres() {
             let gpu=liste.iter().find(|e|e.adresse==(0,1,0)).unwrap();
             assert_eq!(gpu.mot(0x604),Some(0x02410001));
             assert!(gpu.mots.iter().all(|&(o,_)|o<0x608 || o==0x900));
-            lecture_cpu::verifier(&obs,&h,ecam,&roles);
+            lecture_cpu::verifier(&obs,&h,ecam,&roles,&origines);
             // Perte du titre conventionnel au même endroit. Pas de
             // prolongement vers ALX lorsque l'indépendance n'est plus établie.
             let debut=heap::M.with_borrow_mut(|m|{

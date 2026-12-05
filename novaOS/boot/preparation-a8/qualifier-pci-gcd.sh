@@ -41,6 +41,9 @@ for arch in arm64 x86_64; do
         --manifest-path "$nova/tests/console_rapport/Cargo.toml" -- --nocapture \
         >"$q/hotes/console-$target.log" 2>"$q/hotes/console-$target-build.log"
     echo "EFI $arch OK" >"$q/hotes/efi-$arch.log"
+    rustup run stable rustc --edition 2024 --target "$target" --test \
+        --cfg 'feature="live-admission-a8"' "$a/suivi_inventaire_tests.rs" -o "$q/hotes/suivi-$arch"
+    "$q/hotes/suivi-$arch" >"$q/hotes/suivi-$arch.log"
     rustup run stable rustc --edition 2024 --target "$target" "$a/annexe_optique_tests.rs" -o "$q/hotes/export-$arch"
     "$q/hotes/export-$arch" >"$q/hotes/export-$arch.bin"
     NOVA_ANNEXE="$q/hotes/export-$arch.bin" python3 -B "$nova/boot/collecte-pci/test_retour.py" >"$q/hotes/optique-$arch.log" 2>&1
