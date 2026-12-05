@@ -1,6 +1,6 @@
 # Qualification de e4b568fc · Qualification of e4b568fc
 
-[Analyse FR](README.md) · [Analysis EN](README.en.md) · [Recette / Replay](reproduire.md) · [Décision / Decision](operateur.md) · [Empreintes / Digests](SHA256SUMS)
+[Analyse FR](README.md) · [Analysis EN](README.en.md) · [Recette / Replay](reproduire.md) · [Clôture physique](physique.md) · [Physical closure](physical.md) · [Empreintes / Digests](SHA256SUMS)
 
 ## Construction et symboles · Build and symbols
 
@@ -35,9 +35,9 @@ At **34,371,720,000 cycles** the BSP interrupt observes global withdrawal **2,23
 | [Ethernet isolé](ethernet.zip), [mesures](mesures-reseau.json) | Treize scénarios `--double`, validation `--exiger-reseau`, relecture des 930 trames de référence. Suite de 930 trames, 611 émises et 608 livrées. Charge prolongée de 2 141 trames, 1 499 émises et 1 495 livrées. Contrôle des pertes, reprises, DMA, IRQ, perte du pilote, révocation, quarantaine et supports protégés. 25 tests des vérificateurs. | Thirteen isolated scenarios with both loads, mandatory network gate and separate historical 930-frame replay. Of 930 frames, 611 outbound and 608 delivered. Extended load totals 2,141, with 1,499 outbound and 1,495 delivered. Checked loss, recovery, DMA, IRQ, driver loss, revocation, quarantine and protected storage. 25 verifier tests. |
 | [NOVALOGS v2](preuves-natives-v2.zip), [retour](retour-usb.txt), [secours](secours-gop.zip) | Huit démarrages avec binaire Q35 spécifique. Dépôt BOT de cinq fichiers, 12 417 octets, 29 LBA modifiés, huit synchronisations du gardien. Relecture du support, marqueur, refus de signature, expiration, rejeu, incarnation, emplacement occupé, remplacement et échec de synchronisation. Relecture des sept secours QR. | Eight boots with a separate Q35 binary. Five BOT files, 12,417 bytes, 29 changed LBAs, eight guardian syncs. Checked media readback, marker, signature failure, expiry, replay, incarnation, occupied slot, replacement and flush failure. All seven QR fallbacks decoded. |
 
-Les intervalles observés décrivent ces exécutions de laboratoire. La sonde de pile de l’encodeur optique est distincte des prologues du chemin BSP. Les anciens dossiers sont relus hors VM pour compatibilité. Les scénarios des anciens injecteurs SMP sans rapport avec l'inventaire n'ont pas été redémarrés. La nouvelle contre-épreuve vise directement l’expiration BSP. Aucun essai physique du candidat. Le veto DMA, IRQ, xHCI et Ethernet reste en vigueur sur PC.
+Les intervalles observés décrivent ces exécutions de laboratoire. La sonde de pile de l’encodeur optique est distincte des prologues du chemin BSP. Les anciens dossiers sont relus hors VM pour compatibilité. Les scénarios des anciens injecteurs SMP sans rapport avec l'inventaire n'ont pas été redémarrés. La nouvelle contre-épreuve vise directement l’expiration BSP. Les six essais physiques ultérieurs figurent dans la [clôture](physique.md). Le veto DMA, IRQ, xHCI et Ethernet reste en vigueur sur PC.
 
-Timings describe these lab runs only. The optical encoder stack check is separate from the BSP prologues. Earlier evidence was replayed offline for compatibility. Historical SMP fault injectors unrelated to inventory were not rebooted. The new counterexample directly targets BSP expiry. No physical trial of the candidate. DMA, IRQ, xHCI and Ethernet activation remain barred on PCs.
+Timings describe these lab runs only. The optical encoder stack check is separate from the BSP prologues. Earlier evidence was replayed offline for compatibility. Historical SMP fault injectors unrelated to inventory were not rebooted. The new counterexample directly targets BSP expiry. The [physical report](physical.md) covers six subsequent boots. DMA, IRQ, xHCI and Ethernet activation remain barred on PCs.
 
 ## Incidents et garde des magasins · Incidents and firmware controls
 

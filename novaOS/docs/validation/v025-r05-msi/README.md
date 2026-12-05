@@ -1,8 +1,8 @@
 # R05 sur MSI pendant l’inventaire passif
 
-[English](README.en.md) · [Qualification](qualification.md) · [Reproduction](reproduire.md) · [Six essais proposés](operateur.md) · [Empreintes](SHA256SUMS)
+[English](README.en.md) · [Qualification](qualification.md) · [Reproduction](reproduire.md) · [Protocole initial](operateur.md) · [Empreintes](SHA256SUMS)
 
-**Candidat passif en attente de décision MOE.** Sur Q35 à 16 Gio, le premier noyau qui prolonge l’inventaire derrière le pont PEG reproduit exactement les jalons, les quatre identifiants APIC et les masques d'IMG_5721. La série attribue cet arrêt au chien de garde du processeur d’amorçage. La correction laisse le travail progresser tant que des retraits MMIO vérifiés se succèdent dans le délai initial. Les quatre CPU atteignent l’ordonnanceur. L’origine de l’arrêt physique reste à confirmer sur MSI.
+**Six démarrages passifs réussis.** Sur le MSI, une IRQ franchit le seuil historique pendant la progression. Les trois modes terminent et les deux unités VT-d deviennent lisibles. Le Dynabook conserve ses quatre lectures. Les 51 QR sont vérifiés. La durée du refus initial reste incertaine. [Clôture physique, portée SMP et limites](physique.md)
 
 Image commune aux trois entrées du menu sur les deux PC, sous `OS-archives/v025-r05-msi/novaos-passif.img`, à côté du dépôt. Taille de 4 005 560 320 octets, SHA-256 intégral `e4b568fcaa4b6bf960d6c04398a7d28a43cfcc818b69cc63f34f14ee5404a9b5`. Les deux constructions et l’archive concordent octet par octet. [Sources et outils](construction.json)
 
@@ -42,4 +42,4 @@ Le [test permanent](../../../boot/preparation-a8/suivi_inventaire_tests.rs) trai
 
 ## Décision physique
 
-Le [différentiel Q35](qualification.md) reproduit le défaut du temporisateur et vérifie le correctif. Demande à la MOE pour les trois modes sur chacun des deux PC, dont le relevé du témoin IRQ en STANDARD sur MSI. Vérifier le maintien des quatre lectures Dynabook. La fusion reste bloquée jusqu'à validation physique, examen de la causalité et décision MOE. A8 fermé. [Procédure](operateur.md)
+Le correctif est confirmé sur le parcours physique. La synchronisation du profil passif est établie. Les masques du test distinct des travailleurs restent sans mesure physique. La fusion attend la décision MOE. A8 fermé. [Résultats](physique.md) · [Preuves QR](controle-photos.md) · [Stratégie mémoire](memoire.md)

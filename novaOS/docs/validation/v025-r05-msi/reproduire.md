@@ -1,6 +1,6 @@
 # Reproduction · Replay
 
-[Rapport](README.md) · [Report](README.en.md)
+[Rapport](README.md) · [Report](README.en.md) · [Clôture physique et relecture des 51 QR / Physical closure and 51-symbol replay](controle-photos.md)
 
 Les captures et tests simulés sont des preuves de laboratoire. Le candidat privé reste passif. Le profil Ethernet actif est un binaire Q35 distinct avec liaison AF_UNIX privée sans pont, TAP ou accès IP extérieur. Arrêter sur refus de confinement.
 

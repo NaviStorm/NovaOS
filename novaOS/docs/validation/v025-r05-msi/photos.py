@@ -50,7 +50,7 @@ def planche(image, lecteur, dossier, nb, x, y, dx, dy, pente, gauche):
             cote = round((dx + marge) * 4032 / 650)
             cadre = f"{cote}x{cote}+{cx-cote//2}+{cy-cote//2}"
             filtres = ["-bordercolor", "white", "-border", "60"]
-            if nb == 25 and i == 23:
+            if image.name == "IMG_5720.HEIC" and nb == 25 and i == 23:
                 # Perspective mesurée sur la photo brute du Dynabook.
                 # Les quatre coins proviennent exclusivement de cette case.
                 cadre = "520x520+3460+1430"

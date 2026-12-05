@@ -1,8 +1,8 @@
 # MSI R05 during passive inventory
 
-[Français](README.md) · [Qualification](qualification.md) · [Replay](reproduire.md) · [Six proposed trials](operateur.md) · [Digests](SHA256SUMS)
+[Français](README.md) · [Qualification](qualification.md) · [Replay](reproduire.md) · [Original procedure](operateur.md) · [Digests](SHA256SUMS)
 
-**Passive candidate pending MOE decision.** On Q35 with 16 GiB, the first kernel extending inventory past the PEG bridge reproduces the milestones, four APIC identifiers and masks in IMG_5721. Serial output attributes this stop to the bootstrap processor watchdog. The fix allows progress while verified MMIO withdrawals continue within the original interval. All four CPUs reach scheduling. Physical attribution still needs confirmation on MSI.
+**Six successful passive boots.** On MSI a timer interrupt exceeded the old threshold during progress. All three modes completed and both VT-d units became readable. Dynabook retains all four reads. All 51 QR symbols were verified. The duration of the initial refusal remains uncertain. [Physical closure, SMP scope and limits](physical.md)
 
 One image serves all three menu entries on both PCs. It is under `OS-archives/v025-r05-msi/novaos-passif.img` beside the repository. Size 4,005,560,320 bytes, whole-image SHA-256 `e4b568fcaa4b6bf960d6c04398a7d28a43cfcc818b69cc63f34f14ee5404a9b5`. Both builds and the archive matched byte for byte. [Sources and tools](construction.json)
 
@@ -42,4 +42,4 @@ The [permanent test](../../../boot/preparation-a8/suivi_inventaire_tests.rs) cov
 
 ## Physical decision
 
-The [Q35 comparison](qualification.md) reproduces the watchdog defect and verifies the correction. MOE approval is requested for all three modes per PC, including the STANDARD IRQ witness on MSI. Verify all four Dynabook reads. Integration awaits physical validation, causal review and MOE decision. A8 closed. [Procedure](operateur.md)
+The fix is confirmed on the physical path. Passive synchronization is established. The separate worker test masks remain physically unmeasured. Integration awaits the MOE decision. A8 closed. [Results](physical.md) · [QR evidence](controle-photos.md) · [Memory strategy](memoire.md)

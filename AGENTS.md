@@ -114,6 +114,8 @@ Après contrôle de provenance, d’intégrité, de confidentialité et des droi
 
 ## Non-régression de chaque livraison NovaOS
 
+Pour qualifier la mémoire sous QEMU, maintenir une matrice de **384 Mio, 4, 16, 32, 64 et 128 Gio**. Choisir les points et les témoins selon le chemin modifié. Consigner les tailles exercées, les résultats réutilisés, les omissions motivées et les contraintes de l’hôte. Concentrer la campagne complète sur le candidat final et cibler les variations de RAM. Voir la [stratégie mémoire et le retour R05](novaOS/docs/validation/v025-r05-msi/memoire.md).
+
 Exécuter de nouveau les tests critiques à chaque livraison et exercer toutes les entrées du menu de démarrage. Distinguer dans le rapport les observations nouvelles, les preuves historiques et les tests non exécutés avec leur motif. Ajouter un test automatisé permanent pour chaque anomalie corrigée et identifier le premier commit fautif lorsque les preuves le permettent. Toute régression connue bloque la fusion. Avant de fusionner un changement affectant le démarrage physique, obtenir la validation des scénarios sur le MSI et le Dynabook. Les autorisations permanentes des bancs Q35 et ArmVirt/GICv2 s’appliquent.
 
 ## Validation et commits

@@ -6,9 +6,9 @@
 |---|---|---|
 | [99d5bb00](v025-confinement/README.md) | Trois modes réussis. 996 retraits vérifiés, GM107 bloque les deux unités. | Historique du lot confinement. |
 | [66832332](v025-lecture-isolee/README.md) | Trois refus R05 pendant la tâche principale, avant lancement des AP. IMG_5721 en STANDARD. | Trois succès communiqués. Quatre unités attribuées en lecture passive, 8 857 retraits vérifiés en STANDARD. |
-| [e4b568fc](v025-r05-msi/README.md) | Attente des trois modes et du témoin temporel. | Attente des trois modes et des quatre verdicts. |
+| [e4b568fc](v025-r05-msi/physique.md) | IMG_5722 à 5724, trois succès. Seuil historique franchi sur IRQ, 4 999 retraits et 2/2 unités lisibles. Veto GM107 maintenu. | IMG_5725 à 5727, trois succès, 8 857 retraits et 4/4 unités lisibles. |
 
-Les [relevés](v025-r05-msi/README.md) des deux premières images portent sur les machines et modes précisés. Relecture complète du support et retour Windows non communiqués pour ces essais. La cause physique de R05 reste à départager. Fusion suspendue, A8 fermé.
+La MOA valide les six démarrages passifs du correctif. [51 QR vérifiés](v025-r05-msi/controle-photos.md), deux paires identiques. Aucun retrait incertain, zéro pilote actif. La mise en ligne et le retrait des secondaires sont confirmés par le parcours terminal. Les masques du test séparé des travailleurs manquent. Le témoin MSI confirme le mécanisme corrigé. La durée d’IMG_5721 reste incertaine. Relecture complète du support et retour Windows non communiqués. Décision de fusion en attente. A8 fermé.
 
 ### MSI GE62 6QC et Dynabook TECRA A50-J · image passive 4f137611
 

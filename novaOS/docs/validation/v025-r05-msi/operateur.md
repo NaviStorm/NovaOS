@@ -1,8 +1,8 @@
-# Prochain essai soumis à décision · Proposed next trial
+# Protocole de la campagne terminée · Completed campaign procedure
 
 [FR](README.md) · [EN](README.en.md) · [Lecture des résultats / Interpreting results](qualification.md)
 
-**A8 fermé.** Cette fiche ne donne aucune autorisation de préparer un support ou de démarrer. Aucun essai de ce candidat sur PC dans ce lot. / **A8 closed.** This checklist grants no permission to write media or boot. No physical trial of this candidate in this delivery.
+**A8 fermé.** Les six essais sont terminés. Cette fiche historique ne donne aucune autorisation supplémentaire. [Résultats et portée réelle du contrôle SMP](physique.md). / **A8 closed.** All six trials are complete. This historical checklist grants no further permission. [Results and actual SMP coverage](physical.md).
 
 ## Préparation / Preparation
 
