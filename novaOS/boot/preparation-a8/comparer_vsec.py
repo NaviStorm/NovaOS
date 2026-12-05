@@ -65,6 +65,9 @@ def rejouer(parent, base, essai, modules, options=()):
         for nom in communs+modules:
             p=A/(nom+".rs")
             (t/p.name).write_bytes(contenu(p))
+        # Prendre aussi les dépendances de la révision examinée.
+        if "pub mod lecture_cpu;" in (t/"ressources_natives.rs").read_text():
+            (t/"lecture_cpu.rs").write_bytes(contenu(A/"lecture_cpu.rs"))
         # Entrée de test commune aux trois lecteurs, y compris quand un
         # ancien lecteur précède la collecte de la projection Dynabook.
         (t/"dynabook.pci").write_bytes((A/"rejeu_bar/dynabook.pci").read_bytes())

@@ -17,7 +17,12 @@ def comparer(parent):
     parent = parent.resolve(strict=True)
     if not parent.is_relative_to((OS.parent/"OS-build").resolve(strict=True)):
         raise ValueError("Utiliser OS-build")
-    source = (A/"parcours_natif_tests.rs").read_text()
+    # Figer le stimulus commun avant les extensions du banc PCI/PI.
+    # Seul le harnais de mémoire doit suivre les types du lecteur candidat.
+    ref = "5ad1f524c83a9cfaa519e1286aae7fc4f0242b2e"
+    path = A/"parcours_natif_tests.rs"
+    source = subprocess.check_output(
+        ["git","show",ref+":"+str(path.relative_to(OS))],cwd=OS,text=True)
     # Deux bornes sur le même System Agent. Conserver tous les autres mots,
     # y compris l'enveloppe PI, la route racine et les quatre VT BAR simulés.
     source = source.replace("for tiger in [false, true] {",
@@ -35,7 +40,9 @@ def comparer(parent):
                 Ok(_)=>println!("dernier={dernier} pont admis"),
             }
 ''' + source[debut:fin] + "        }\n    }\n}\n")
-    print("Fixture commune SHA-256", hashlib.sha256(source.encode()).hexdigest())
+    marker = "fn fonction(devfn:"
+    stimulus = source[source.index(marker):]
+    print("Stimulus commun SHA-256", hashlib.sha256(stimulus.encode()).hexdigest())
     noms = ["apertures", "decodeurs", "ecam_passif", "photo_decodeurs", "rapport", "ressources_natives"]
     for ancien in (True,False):
         print(BASE if ancien else "candidat")
@@ -45,7 +52,8 @@ def comparer(parent):
             fichiers.extend(OS/"novaOS/kernel/src"/n for n in
                             ("memory/mmio_passif.rs", "hardware/physical_dma/lecture.rs"))
             if not ancien:
-                fichiers.extend([A/"geometrie_ecam.rs",A/"sriov_passif.rs",A/"constructeur.rs",A/"bar_passif.rs",A/"canaux.rs",A/"extensions.rs"])
+                fichiers.append(OS/"novaOS/kernel/src/memory/temps_passif.rs")
+                fichiers.extend([A/"geometrie_ecam.rs",A/"lecture_cpu.rs",A/"sriov_passif.rs",A/"constructeur.rs",A/"bar_passif.rs",A/"canaux.rs",A/"extensions.rs"])
             for p in fichiers:
                 rel = p.relative_to(OS)
                 dest = root/rel
@@ -53,7 +61,12 @@ def comparer(parent):
                 dest.write_bytes(subprocess.check_output(["git","show",BASE+":"+str(rel)],cwd=OS)
                                  if ancien else p.read_bytes())
             test = root/A.relative_to(OS)/"temoin.rs"
-            test.write_text(source)
+            code = source
+            if not ancien:
+                current = path.read_text()
+                scaffold = current[:current.index(marker)].replace("mod annexe_optique;", "")
+                code = scaffold + stimulus
+            test.write_text(code)
             subprocess.run(["rustup","run","stable","rustc","--edition","2024","-Awarnings",
                             "--test",test,"-o",root/"temoin"],check=True)
             out = subprocess.check_output([root/"temoin","--nocapture"],text=True)
