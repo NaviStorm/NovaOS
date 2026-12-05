@@ -293,6 +293,171 @@ fn decodeurs_jusqu_aux_registres_sans_gcd() {
             natif: Some(r),
             fonctions: &fs,
         };
+        if tiger {
+            // IMG_5689 donne le MCH, la première page, le type, les attributs,
+            // les capacités et le bit image. Cartes EFI, producteur identifié,
+            // PI des DRHD, lectures MCH/VT et réponses positives sont simulés.
+            let b = mch - 1;
+            let attr = 0x8000_0000_0000_0001u64;
+            let caps = 0xc300_0000_0002_6001u64;
+            let mut carte = Vec::new();
+            let mut titres = Vec::new();
+            let mut plages = Vec::new();
+            for (p, n) in [
+                unites.unites[2],
+                unites.unites[3],
+                unites.unites[0],
+                unites.unites[1],
+                b,
+            ]
+            .map(|p| (p, if p == b { 0x20000u64 } else { PAGE }))
+            {
+                for x in [11, p, 0, n / PAGE, attr] {
+                    carte.extend(x.to_le_bytes());
+                }
+                for x in [p, n] {
+                    plages.extend(x.to_le_bytes());
+                }
+                for x in [p, n, caps, attr, 3 | (33 << 32)] {
+                    titres.extend(x.to_le_bytes());
+                }
+            }
+            // Photographie 5689 agrandie. Runtime est sur ECAM. Sur MCH
+            // seul UC est actif, contrairement au bit disponible dans caps.
+            titres[184..192].copy_from_slice(&1u64.to_le_bytes());
+            carte[192..200].copy_from_slice(&1u64.to_le_bytes());
+            let cas = |t: &[u8], m: &[u8], ex: &[std::ops::Range<u64>], attendu: bool| {
+                let pi = Ressources {
+                    interdits: &plages,
+                    faits_pi: Some(t),
+                    pi_complet: true,
+                    ..ressources
+                };
+                pi.verifier_faits().unwrap();
+                let traces = mmio::Traces::default();
+                let o = mmio::Observation {
+                    ressources: Some(pi),
+                    carte: m,
+                    traces: &traces,
+                    exclusions: ex,
+                    ..obs
+                };
+                let pont = o.pont(&fs).unwrap();
+                heap::M.with_borrow_mut(|m| m.space.lectures.clear());
+                let d = o.decodeurs_vtd(&pont);
+                assert_eq!(d.is_ok(), attendu, "{d:?}");
+                if !attendu {
+                    heap::M.with_borrow(|m| {
+                        assert!(
+                            !m.space
+                                .lectures
+                                .iter()
+                                .any(|p| (b..b + 0x20000).contains(p) || unites.unites.contains(p))
+                        )
+                    });
+                    return;
+                }
+                for i in [1, 0, 2, 3] {
+                    let p = unites.unites[i];
+                    let j = [2, 3, 0, 1].iter().position(|x| *x == i).unwrap();
+                    let ok = matches!(t[40 * j + 36], 33 | 65);
+                    heap::M.with_borrow_mut(|m| m.space.lectures.clear());
+                    assert_eq!(o.drhd(p, Some(&pont), d.unwrap(), roles[i]).is_ok(), ok);
+                    heap::M.with_borrow(|m| assert_eq!(m.space.lectures.contains(&p), ok));
+                    assert!(!traces.doute.get());
+                }
+            };
+            for code in [1u32, 2, 3, 5, 7, 9, 17, 33, 65, 129, 257, 513, 1025, 2049] {
+                let mut t = titres.clone();
+                t[196..200].copy_from_slice(&code.to_le_bytes());
+                cas(&t, &carte, &[], matches!(code, 33 | 65));
+            }
+            for i in 0..4 {
+                let mut t = titres.clone();
+                t[40 * i + 36] = 1;
+                cas(&t, &carte, &[], true);
+            }
+            for (i, v) in [(160, 6), (176, 1), (184, 16), (193, 32)] {
+                let mut m = carte.clone();
+                m[i] = v;
+                cas(&titres, &m, &[], false);
+            }
+            cas(&titres, &carte[..160], &[], true);
+            let mut brut = titres.clone();
+            brut[196] = 1;
+            cas(&brut, &carte[..160], &[], false);
+            let mut runtime_pi = titres.clone();
+            runtime_pi[191] = 128;
+            cas(&runtime_pi, &carte[..160], &[], false);
+            cas(&runtime_pi, &carte, &[], false);
+            cas(&titres, &[&carte[..], &carte[160..]].concat(), &[], false);
+            cas(&titres, &carte, &[b + 0x1f000..b + 0x20000], false);
+            for (i, v) in [(176, 9), (184, 9), (185, 32), (192, 1)] {
+                let mut t = titres.clone();
+                t[i] = v;
+                cas(&t, &carte, &[], false);
+            }
+            // Agrégation EFI simulée 90000 + 91000. Seule la page demandée
+            // est mappée. Une portée discordante chez le voisin suffit au veto.
+            let mut fusion = [&carte[..120], &carte[160..]].concat();
+            fusion[104] = 2;
+            let pi = Ressources {
+                interdits: &plages,
+                faits_pi: Some(&titres),
+                pi_complet: true,
+                ..ressources
+            };
+            let o = mmio::Observation {
+                ressources: Some(pi),
+                carte: &fusion,
+                traces: &mmio::Traces::default(),
+                ..obs
+            };
+            let h = o.pont(&fs).unwrap();
+            let d = o.decodeurs_vtd(&h).unwrap();
+            let p = unites.unites[1];
+            let autre = unites.unites[0];
+            let role = |a| {
+                if a == p {
+                    Ok(Portee::Defaut)
+                } else {
+                    Ok(Portee::Graphique)
+                }
+            };
+            heap::M.with_borrow_mut(|m| m.space.lectures.clear());
+            assert!(o.drhd_portees(p, Some(&h), d, role).is_ok());
+            heap::M.with_borrow_mut(|m| {
+                assert!(m.space.lectures.contains(&p) && !m.space.lectures.contains(&autre));
+                m.space.lectures.clear();
+            });
+            assert!(o.drhd(p, Some(&h), d, Portee::Defaut).is_err());
+            assert!(
+                o.drhd_portees(p, Some(&h), d, |_| Ok(Portee::Defaut))
+                    .is_err()
+            );
+            let mut tiers = titres.clone();
+            tiers[116] = 1;
+            let ko = mmio::Observation {
+                ressources: Some(Ressources {
+                    faits_pi: Some(&tiers),
+                    ..pi
+                }),
+                ..o
+            };
+            assert!(ko.drhd_portees(p, Some(&h), d, role).is_err());
+            let mut trou = fusion.clone();
+            trou[104] = 3;
+            assert!(
+                mmio::Observation { carte: &trou, ..o }
+                    .drhd_portees(p, Some(&h), d, role)
+                    .is_err()
+            );
+            heap::M.with_borrow(|m| assert!(!m.space.lectures.contains(&p)));
+            println!(
+                "IMG_5689 MCH image seule refusee avant mapping, producteurs simules DXE/pont, quatre vetos DRHD independants OK"
+            );
+        }
+
         // Le même chemin que la machine, avec des descripteurs explicitement synthétiques.
         let longueur=0x1000_0000u64;
         let plage=[ecam.to_le_bytes(),longueur.to_le_bytes()].concat();

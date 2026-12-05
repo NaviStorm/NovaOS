@@ -157,10 +157,38 @@ impl FaitPi {
             titulaire: (mot(32) >> 32) as u32,
         };
         (matches!(f.genre, 1..=6)
-            && matches!(f.titulaire, 0..=3 | 5 | 7 | 9 | 17)
+            && matches!(f.titulaire, 0..=3 | 5 | 7 | 9 | 17 | 33 | 65 | 129 | 257 | 513 | 1025 | 2049)
             && f.taille != 0
             && f.base.checked_add(f.taille).is_some())
         .then_some(f)
+    }
+
+    // Producteur observé avant EBS, jamais une délégation. Ne pas
+    // réutiliser ce chemin pour PCIEXBAR, un BAR de pilote ou un bail.
+    pub fn producteur_chipset(self, titre: (u64, u64)) -> Result<(), &'static str> {
+        if (self.base, self.taille) != titre {
+            return Err("PI et decodeur de tailles ou bases differentes");
+        }
+        if self.genre != 3 {
+            return Err("PI hors MMIO chipset");
+        }
+        match self.titulaire {
+            33 | 65 => (),
+            129 => return Err("PI autre image Boot, producteur non etabli"),
+            257 => return Err("PI image non exclusivement Boot"),
+            513 => return Err("PI descripteur ou image non recoupe"),
+            1025 => return Err("PI route du pont non recoupee"),
+            2049 => return Err("PI protocole LoadedImage absent"),
+            _ => return Err("PI titulaire non prouve pour ce decodeur"),
+        }
+        if self.capacites & 31 != 1
+            || self.attributs & 1 == 0
+            || self.attributs & !0x8000_0000_0002_5001 != 0
+            || self.attributs & !self.capacites != 0
+        {
+            return Err("attributs PI MMIO incompatibles");
+        }
+        Ok(())
     }
 
     // Une réservation exacte sans titulaire concurrent ne fournit aucun

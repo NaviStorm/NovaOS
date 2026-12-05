@@ -13,7 +13,7 @@ CHUNK = 480
 HEADER = struct.Struct("<BBHIQ")
 NOMS = ("", "enumeration", "racine", "appel", "descripteur", "fin_liste",
         "refus", "fonction", "configuration_pci", "diagnostic", "parent", "refus_initial",
-        "bilan_natif", "fonction_native", "unite_native")
+        "bilan_natif", "fonction_native", "unite_native", "cartes_natives", "origine_usb")
 
 
 def exiger(condition, message):
@@ -201,13 +201,35 @@ def decoder(brut, *, transport="QR"):
         b["mode"]=transport
         fs=[r for r in annexe if r["type"]=="fonction_native"]
         us=[r for r in annexe if r["type"]=="unite_native"]
-        exiger(len(fs)==b["fonctions"] and len(us)==b["unites"] and annexe==[b,*fs,*us],
+        cs=[r for r in annexe if r["type"]=="cartes_natives"]
+        exiger(len(cs)==b["index"]-1, "Version ou cartes manquantes")
+        usb=[r for r in annexe if r["type"]=="origine_usb"]
+        exiger(len(usb)<=len(cs),"Origine USB dupliquée ou sans cartes")
+        if cs:
+            gs=[g for g in cs[0]["groupes"] if g["cible"]=="DRHD"]
+            bases=[g["base"] for g in gs]
+            exiger(len(set(bases))==len(bases) and
+                   sorted(bases)==sorted(u["base"] for u in us if u["segment"]==0), "Couverture DRHD")
+            exiger(sorted(x for g in gs for x in g["fonctions_declarees"])==
+                   sorted(f["bdf"] for f in fs), "Partition des fonctions déclarées")
+            # Unité déclarée et demandeurs voisins. Cette relation ne confère
+            # aucun droit et ne prouve pas un domaine de traduction actif.
+            affectations={x:g for g in gs for x in g["fonctions_declarees"]}
+            if usb and "bdf" in usb[0]:
+                rid=usb[0]["bdf"]
+                exiger(any(f["bdf"]==rid and f["classe_efi"][:6]=="0c0330" for f in fs),
+                       "Origine sans contrôleur xHCI")
+                usb[0]["drhd_declaree"]=affectations[rid]["base"]
+            for f in fs:
+                if f["classe_efi"][:4]=="0200" or f["classe_efi"][:6]=="0c0330":
+                    f["drhd_declaree"]=affectations[f["bdf"]]["base"]
+        exiger(len(fs)==b["fonctions"] and len(us)==b["unites"] and annexe==[b,*fs,*us,*cs,*usb],
                "Annexe native incomplète ou désordonnée")
         exiger(len({r["bdf"] for r in fs})==len(fs),"BDF natif dupliqué")
         exiger(b["veto"] or all(r["indicateur"]==0 for r in fs),"Refus sans veto")
         exiger(not (b["veto"] or b["indicateur"]) or not any(r["indicateur"]==0 for r in us),
                "Admission contradictoire")
-        doc.update(schema="NovaOS/PCI/1+natif1",sha256_efi=hashlib.sha256(prefixe_efi(brut,b)).hexdigest())
+        doc.update(schema="NovaOS/PCI/1+natif"+str(b["index"]),sha256_efi=hashlib.sha256(prefixe_efi(brut,b)).hexdigest())
     return doc
 
 
@@ -216,17 +238,88 @@ def prefixe_efi(brut,bilan):
     return brut[:8]+struct.pack("<I",n)+brut[12:n]
 
 
+PRODUCTEURS = {
+    0: "aucun", 1: "image_non_identifiee", 2: "appareil", 3: "image_et_appareil",
+    5: "pont_ecam", 7: "pont_et_racine_ecam", 9: "dxe_reserve_ecam", 17: "route_ecam",
+    33: "coeur_dxe_boot_recoupe", 65: "pont_boot_recoupe", 129: "autre_image_boot",
+    257: "image_ou_carte_hors_boot", 513: "preuve_incoherente", 1025: "route_non_recoupee",
+    2049: "loaded_image_absent",
+}
+DECODEURS = ("GFX", "VTVC0", "IPU", "iTBT0", "iTBT1", "iTBT2", "iTBT3",
+             "EDRAM", "GDXC_ou_REGBAR", "TCSS")
+
+
+def cartes_pi(data):
+    """Observation de cartes en RAM. Une correspondance ne confère aucun droit."""
+    exiger(data and len(data) % 40 == 0, "Longueur des cartes")
+    groupes = []
+    for k, f, a, n, x, y in struct.iter_unpack("<II4Q", data):
+        if k in (1, 2):
+            exiger(f <= 1 and not (x or y) and a and not a % 4096 and a+n <= 2**64
+                   and (n == 4096 if k == 2 else not groupes and n in (32768, 131072)),
+                   "Cible des cartes")
+            b, fin = a, a+n
+            g = dict(cible="MCHBAR" if k == 1 else "DRHD", base=f"{b:016x}", octets=n,
+                     pi_complet=bool(f), plages=[], lectures={}, fonctions_declarees=[])
+            groupes.append(g)
+        elif not groupes:
+            raise ValueError("Cible manquante")
+        elif k == 7:
+            exiger(g["cible"] == "MCHBAR" and f < 2 and a < len(DECODEURS) and not (x or y),
+                   "Mesure MCH")
+            cle = f"{DECODEURS[a]}/{f+1}"
+            exiger(cle not in g["lectures"], "Mesure répétée")
+            g["lectures"][cle] = f"{n:016x}"
+        elif k == 8:
+            exiger(g["cible"] == "DRHD" and f<65536 and not (a or n or x or y), "Affectation DRHD")
+            g["fonctions_declarees"].append(f"{f>>16:04x}:{f>>8&255:02x}:{f>>3&31:02x}.{f&7}")
+        else:
+            exiger(k in (3, 4, 5, 6) and n and a < fin and b < a+n <= 2**64, "Intersection de carte")
+            p = dict(source=("EFI", "PI", "exclusion", "plateforme")[k-3], base=f"{a:016x}",
+                     octets=n, exacte=(a == b and a+n == fin))
+            if k == 3:
+                exiger(y <= 1, "Indicateur virtuel")
+                p.update(genre=f, attributs=f"{x:016x}", virtuel_non_nul=bool(y))
+            elif k == 4:
+                exiger(1 <= (f & 255) <= 6 and f >> 8 in PRODUCTEURS, "Fait PI")
+                p.update(genre=f & 255, titulaire=f >> 8, producteur=PRODUCTEURS[f >> 8],
+                         attributs=f"{x:016x}", capacites=f"{y:016x}")
+            else:
+                exiger(not (f or x or y) and (k != 5 or not g["pi_complet"]), "Plage sans provenance")
+            g["plages"].append(p)
+    return groupes
+
+
 def natif(r,kind,cause,index,adresse,data,pos):
     # Les textes proviennent des motifs constants du lecteur. Aucune
     # interprétation de ces observations comme autorisation matérielle.
     r.pop("statut_efi")
     r["champ_natif"]=f"{adresse:016x}"
     if kind==12:
-        exiger(index==1 and cause<=1 and len(data)>=16,"Version du bilan natif")
+        exiger(index in (1,2) and cause<=1 and len(data)>=16,"Version du bilan natif")
         fin,n,m,v,a=struct.unpack_from("<IIIHH",data)
         exiger(fin==pos and len(data)==16+v+a,"Frontière EFI ou longueur du bilan")
         r.update(octets_efi=fin,fonctions=n,unites=m,retraits=adresse,retrait_incertain=bool(cause),
                  veto=data[16:16+v].decode(),arret=data[16+v:].decode())
+    elif kind==16:
+        exiger(index==1 and cause in (0,1) and adresse<2**32,"Origine USB")
+        if cause:
+            exiger(not adresse,"Adresse sans origine")
+        else:
+            exiger(len(data)>=16,"Géométrie USB")
+            secteur,blocs,lun,gcd,n=struct.unpack_from("<IQHBB",data)
+            exiger(secteur and blocs and lun<=256 and 1<=n<=6 and len(data)>16+2*n,"Route USB")
+            route=list(struct.iter_unpack("<BB",data[16:16+2*n]))
+            exiger(all(port!=255 for port,_ in route),"Port USB réservé")
+            r.update(bdf=f"{adresse>>16:04x}:{adresse>>8&255:02x}:{adresse>>3&31:02x}.{adresse&7}",
+                     secteur=secteur,blocs=blocs,lun=None if lun==256 else lun,gcd=gcd,
+                     route_port_interface=[list(x) for x in route])
+            data=data[16+2*n:]
+        exiger(data and data.isascii(),"Motif de refus USB")
+        r.update(obstacle=data.decode("ascii"),ecriture_physique_autorisee=False)
+    elif kind==15:
+        exiger(index==1 and not cause and not adresse, "Version des cartes")
+        r["groupes"]=cartes_pi(data)
     elif kind==13:
         exiger(not index and cause<=2 and adresse<1<<32 and len(data)>=10,"Fonction native")
         ident,classe,n=struct.unpack_from("<IIH",data)

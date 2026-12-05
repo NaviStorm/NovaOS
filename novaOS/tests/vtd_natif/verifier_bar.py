@@ -60,6 +60,8 @@ def ventilation(brut):
 def sources():
     return {str(p.relative_to(NOVA)): h(p) for p in (
         FIXTURES / "msi.pci", FIXTURES / "dynabook.pci", HISTORIQUE / "ethernet.zip",
+        A / "collecte_pi.rs", A / "apertures.rs", A / "ressources_mmio.h",
+        A / "test_ressources_efi.c", A / "verifier_photos_pi.py",
         A / "projeter_groupe.py", FIXTURES / "fa8940c9.pci",
         A / "comparer_dpc.py", FIXTURES / "confinement_dpc.rs", FIXTURES / "fab25cc7.txt",
         A / "annexe_optique.rs", A / "annexe_optique_tests.rs", A / "observations_pcie.h",
@@ -240,7 +242,18 @@ def verifier_collecte(z,q,historique):
             exiger([s for s in cas["serie"] if s.startswith("NVQR ")]==
                    [f"NVQR {i+1}/{len(pages)}" for i in range(len(pages))],"Inventaire de planche")
         doc=codec.decoder(brut)
-        exiger(doc["schema"]=="NovaOS/PCI/1+natif1" and not doc["budget_epuise"],"Annexe QR")
+        ancien=historique or q["image"]=="3415574ccd79241d2a7ff5a11f96271a7817b6ceee2600d14bf7eec2d72df58b"
+        exiger(doc["schema"]=="NovaOS/PCI/1+natif"+("1" if ancien else "2") and
+               not doc["budget_epuise"],"Annexe QR")
+        if not ancien:
+            cartes,=[x for x in doc["enregistrements"] if x["type"]=="cartes_natives"]
+            origine,=[x for x in doc["enregistrements"] if x["type"]=="origine_usb"]
+            drhd,=cartes["groupes"]
+            exiger(drhd["cible"]=="DRHD" and len(drhd["fonctions_declarees"])==9 and
+                   not origine["ecriture_physique_autorisee"] and origine["obstacle"],"Preuve PI/USB")
+            for arch in ("arm64","x86_64"):
+                exiger("IMG_5689 MCH image seule refusee avant mapping" in
+                       z.read(f"hotes/releve-{arch}.log").decode(),"Rejeu de la réservation MCH")
         rows=doc["enregistrements"]
         b,=[r for r in rows if r["type"]=="bilan_natif"]
         exiger((b["fonctions"],b["unites"],b["retraits"],b["retrait_incertain"],b["veto"],b["arret"])
@@ -303,6 +316,9 @@ def verifier_hotes(d, ancien, compacte, fine, inactives, vc_historique, historiq
                         if historique:
                             exiger(h(d/"hotes-bar.json")=="f95f8563b59a0f6e826910933a21bd778483ac4dc37d1f5875124745294d8f1b",
                                    "Manifeste de la génération DPC")
+                        elif json.loads((d/"qualification.json").read_bytes())["image"]=="3415574ccd79241d2a7ff5a11f96271a7817b6ceee2600d14bf7eec2d72df58b":
+                            exiger(h(d/"hotes-bar.json")=="a845fa76a3ed3b07dab4ab0b7d397c4e66bab597ff6784f09d37d23707c15016",
+                                   "Manifeste de la collecte groupée")
                         else:
                             exiger(j["sources"] == sources(), "Origine des projections, témoins et code de rejeu")
                         verifier_dpc(j,historique)

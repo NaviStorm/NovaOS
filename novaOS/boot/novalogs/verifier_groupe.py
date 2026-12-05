@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: MIT
 """Relecture publique du laboratoire. Aucun signataire, périphérique ou montage."""
+import hashlib
 import argparse
 import json
 from pathlib import Path
@@ -60,9 +61,11 @@ def verifier(d,travail,lecteur):
             v=volume(z,"nominal",p)
             exiger(commande(cli,v,"verifier")["etat"]=="valide","Marqueur")
             doc=commande(cli,v,"analyser")["pci"]
+            ancien=hashlib.sha256(initial.read_bytes()).hexdigest()=="b62938e66151b98235252f554a0669efbf05dfc17e3e27f5b5090daa14c3a3c7"
+            schema="NovaOS/PCI/1+natif"+("1" if ancien else "2")
             bilan,=[r for r in doc["enregistrements"] if r["type"]=="bilan_natif"]
             exiger(bilan["mode"]=="NOVALOGS" and not doc["budget_epuise"] and
-                   doc["schema"]=="NovaOS/PCI/1+natif1","Annexe native")
+                   doc["schema"]==schema,"Annexe native")
             commande(cli,v,"extraire","--sortie",p/"lecture")
             b=(p/"lecture/COLLECTE.BIN").read_bytes()
             exiger(decoder(b,transport="NOVALOGS")==doc,"Retour binaire")
@@ -95,7 +98,7 @@ def verifier(d,travail,lecteur):
                     exiger(flux==b,"Secours différent du relevé nominal")
                     qr=decoder(flux)
                     serie=z.read(cas+"/serie.log")
-                    exiger(not qr["budget_epuise"] and qr["schema"]=="NovaOS/PCI/1+natif1"
+                    exiger(not qr["budget_epuise"] and qr["schema"]==schema
                            and b"NVPILE 196608 temoin intact" in serie and b"NVPLAN Zstd " in serie,
                            "Secours incomplet")
                     print(cas,qr["sha256"],"QR OK")

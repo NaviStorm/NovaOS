@@ -6,6 +6,26 @@ type R<T> = Result<T, &'static str>;
 const MAX: usize = (1 << 20) + 16;
 const PLEIN: &str = "budget QR natif epuise";
 
+// TLV 15. Groupes MCH et DRHD, même lorsque le parcours matériel a
+// refusé la première page. Entrées little endian de 40 octets. Aucun
+// handle, pointeur virtuel ou contenu des tables de traduction.
+#[derive(Default)]
+pub struct Cartes(Vec<u8>);
+impl Cartes {
+    pub fn ligne(&mut self, type_: u32, flags: u32, champs: [u64; 4]) -> R<()> {
+        if self.0.len() > MAX - 40 {
+            return Err(PLEIN);
+        }
+        self.0.try_reserve(40).map_err(|_| PLEIN)?;
+        self.0.extend(type_.to_le_bytes());
+        self.0.extend(flags.to_le_bytes());
+        for mot in champs {
+            self.0.extend(mot.to_le_bytes());
+        }
+        Ok(())
+    }
+}
+
 pub struct Annexe<'a> {
     data: &'a mut Vec<u8>,
     debut: usize,
@@ -66,6 +86,48 @@ impl<'a> Annexe<'a> {
             self.data.extend(x.to_le_bytes());
         }
         self.fonctions += 1;
+        Ok(())
+    }
+
+    pub fn cartes(&mut self, c: &Cartes) -> R<()> {
+        if !c.0.is_empty() {
+            self.ouvrir(15, 0, 1, 0, c.0.len())?;
+            self.data.extend_from_slice(&c.0);
+            self.data[self.debut + 2] = 2;
+        }
+        Ok(())
+    }
+
+    // Seulement pour une origine physique observée ou son refus explicite.
+    // Aucun numéro de série, GUID, pointeur d'anneau ou capacité de transfert.
+    pub fn origine(
+        &mut self,
+        chemin: Option<(u32, u32, u64, Option<u8>, u8, &[(u8, u8)])>,
+        motif: &str,
+    ) -> R<()> {
+        if self.data[self.debut + 2] != 2 {
+            return Ok(());
+        }
+        if motif.is_empty() || !motif.is_ascii() {
+            return Err("motif USB");
+        }
+        if let Some((rid, secteur, blocs, lun, gcd, route)) = chemin {
+            if !(1..=6).contains(&route.len()) {
+                return Err("profondeur USB");
+            }
+            self.ouvrir(16, 0, 1, rid.into(), 16 + 2 * route.len() + motif.len())?;
+            self.data.extend(secteur.to_le_bytes());
+            self.data.extend(blocs.to_le_bytes());
+            self.data
+                .extend(lun.map(u16::from).unwrap_or(256).to_le_bytes());
+            self.data.extend([gcd, route.len() as u8]);
+            for &(port, interface) in route {
+                self.data.extend([port, interface]);
+            }
+        } else {
+            self.ouvrir(16, 1, 1, 0, motif.len())?;
+        }
+        self.data.extend_from_slice(motif.as_bytes());
         Ok(())
     }
 

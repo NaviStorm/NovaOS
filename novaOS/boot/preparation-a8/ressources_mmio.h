@@ -462,20 +462,118 @@ static bool nova_route_ecam(EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL *root,
     return true;
 }
 
+// Preuve de provenance avant EBS, sans déréférencer un handle ni exporter
+// d'adresse d'image. Les valeurs impaires conservent le bit ImageHandle.
+// Seuls 33 et 65 identifient un producteur. Aucun titre de propriété.
+enum nova_producteur {
+    NOVA_PI_DXE_BOOT=33, NOVA_PI_PONT_BOOT=65, NOVA_PI_AUTRE_BOOT=129,
+    NOVA_PI_NON_BOOT=257, NOVA_PI_INCOHERENT=513, NOVA_PI_SANS_ROUTE=1025,
+    NOVA_PI_SANS_IMAGE_CHARGEE=2049
+};
+
+static bool nova_meme_gcd(nova_get_descriptor lire, uint64_t adresse, const struct nova_gcd *e) {
+    struct nova_gcd v={0};
+    return !lire(adresse,&v) && v.base==e->base && v.taille==e->taille &&
+        v.capacites==e->capacites && v.attributs==e->attributs && v.type==e->type &&
+        v.image==e->image && v.appareil==e->appareil;
+}
+
+// Vérifier toute l'image, même si le PE est réparti entre code et données.
+// Pas de trou, de recouvrement ni de page Runtime dans le producteur.
+static bool nova_image_boot(const struct nova_carte *m, const EFI_LOADED_IMAGE_PROTOCOL *i) {
+    uint64_t b=(uintptr_t)i->ImageBase;
+    if (i->ImageCodeType!=EfiBootServicesCode || i->ImageDataType!=EfiBootServicesData ||
+        !b || !i->ImageSize || i->ImageSize>UINT64_MAX-b) return false;
+    uint64_t fin=b+i->ImageSize;
+    while (b<fin) {
+        uint64_t suite=b, prochain=fin;
+        for (UINTN k=0;k<m->n;k+=m->pas) {
+            EFI_MEMORY_DESCRIPTOR d;
+            memcpy(&d,m->p+k,sizeof d);
+            if (!d.NumberOfPages || (d.PhysicalStart&4095) ||
+                d.NumberOfPages>(UINT64_MAX-d.PhysicalStart)/4096) return false;
+            uint64_t z=d.PhysicalStart+4096*d.NumberOfPages;
+            if (z<=b || d.PhysicalStart>=fin) continue;
+            if (d.PhysicalStart>b) {
+                if (d.PhysicalStart<prochain) prochain=d.PhysicalStart;
+                continue;
+            }
+            if (suite!=b || (d.Type!=EfiBootServicesCode && d.Type!=EfiBootServicesData) ||
+                (d.Attribute&(EFI_MEMORY_RUNTIME|EFI_MEMORY_RP))) return false;
+            suite=z;
+        }
+        if (suite==b || (prochain<fin && prochain<suite)) return false;
+        b=suite;
+    }
+    return true;
+}
+
+static bool nova_producteur_racine(const struct nova_carte *m, const EFI_LOADED_IMAGE_PROTOCOL *img,
+                                  EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL *root) {
+    EFI_GUID allocation={0xcf8034be,0x6768,0x4d8b,{0xb7,0x39,0x7c,0xce,0x68,0x3a,0x9f,0xbe}};
+    void **ops=NULL;
+    if (!root->ParentHandle ||
+        gBS->HandleProtocol(root->ParentHandle,&allocation,(void **)&ops) ||
+        !ops || nova_disponible(m,ops,false)<4*sizeof(*ops)) return false;
+    for (unsigned j=0;j<4;j++) if (!nova_code_image(m,img,ops[j])) return false;
+    return nova_code_image(m,img,(void *)root->Configuration) &&
+        nova_code_image(m,img,(void *)root->Pci.Read) && nova_code_image(m,img,(void *)root->Mem.Read);
+}
+
+// Le handle d'allocation seul ne suffit jamais. Recouper la carte globale
+// aux deux extrémités, la route PCI de la racine et les services en mémoire.
+// Le noyau redémontrera la destination exacte, les exclusions et le décodage.
+static uint32_t nova_producteur_mmio(const struct nova_carte *m, const struct nova_liste *l,
+        const struct nova_gcd *e, const struct nova_dxe *dxe, uint64_t pci, uint64_t mch) {
+    EFI_GUID charge=EFI_LOADED_IMAGE_PROTOCOL_GUID, pont=EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL_GUID;
+    EFI_LOADED_IMAGE_PROTOCOL *img=NULL;
+    EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL *root=NULL;
+    nova_get_descriptor local=(nova_get_descriptor)dxe->avant[4];
+    unsigned taille=(pci>>1)&7;
+    if (!e->image || e->appareil || e->type!=3 || !e->taille || e->taille>UINT64_MAX-e->base ||
+        !nova_disponible(m,(const void *)local,true) || (void *)local==(void *)dxe->get_map ||
+        !nova_meme_gcd(local,e->base,e)) return NOVA_PI_INCOHERENT;
+    EFI_STATUS etat=gBS->HandleProtocol(e->image,&charge,(void **)&img);
+    if (etat==EFI_UNSUPPORTED || etat==EFI_NOT_FOUND) return NOVA_PI_SANS_IMAGE_CHARGEE;
+    if (etat || !img || nova_disponible(m,img,false)<sizeof(*img) ||
+        img->Revision!=EFI_LOADED_IMAGE_PROTOCOL_REVISION) return NOVA_PI_INCOHERENT;
+    if (!nova_image_boot(m,img)) return NOVA_PI_NON_BOOT;
+    if (!l->racine_unique || !(pci&1) || taille>2 ||
+        gBS->HandleProtocol(l->racine_unique,&pont,(void **)&root) ||
+        !root || nova_disponible(m,root,false)<sizeof(*root) ||
+        !nova_disponible(m,(void *)root->Pci.Read,true) ||
+        !nova_route_ecam(root,l,pci,mch,0x10000000ull>>taille)) return NOVA_PI_SANS_ROUTE;
+    bool coeur=nova_code_image(m,img,(void *)dxe->get_map) && nova_code_image(m,img,(void *)local);
+    bool pont_verifie=nova_producteur_racine(m,img,root);
+    if (!nova_meme_gcd(local,e->base+e->taille-1,e) || !nova_meme_gcd(local,e->base,e) ||
+        (coeur && pont_verifie)) return NOVA_PI_INCOHERENT;
+    return coeur ? NOVA_PI_DXE_BOOT : pont_verifie ? NOVA_PI_PONT_BOOT : NOVA_PI_AUTRE_BOOT;
+}
+
 // Un ImageHandle seul ne désigne pas le propriétaire du décodeur.
 // Exiger le producteur du pont unique et le code de ses deux protocoles.
 static uint32_t nova_titulaire_pi(const struct nova_carte *m, const struct nova_liste *l,
                                 const struct nova_gcd *e, const struct nova_dxe *dxe, uint64_t pcie, uint64_t mch) {
     uint32_t droits=(e->image ? 1u : 0u) | (e->appareil ? 2u : 0u);
+    // Limiter les recherches nouvelles aux enveloppes MCH et aux pages
+    // MMIO candidates. La portée DMAR sera établie seulement après EBS.
+    if (droits==1 && e->type==3 && (mch&1)) {
+        for (size_t i=0;i<l->n_fonctions;i++) {
+            const struct nova_a8_pci *h=l->fonctions+i;
+            if (h->segment || h->bus || h->devfn) continue;
+            uint64_t n=h->ident==0x9a148086 && h->classe==0x06000001 ? 0x20000 :
+                       h->ident==0x19108086 && h->classe==0x06000007 ? 0x8000 : 0;
+            if (n && (e->taille==4096 || (e->base==(mch&~1ull) && e->taille==n)))
+                return nova_producteur_mmio(m,l,e,dxe,pcie,mch);
+        }
+    }
     unsigned taille=(pcie>>1)&7;
     if (!(pcie&1) || taille>2 || (pcie&~7ull)!=e->base ||
         e->taille!=(0x10000000ull>>taille) || !l->racine_unique || !e->image ||
         (e->appareil && e->appareil!=l->racine_unique)) return droits;
     EFI_GUID charge=EFI_LOADED_IMAGE_PROTOCOL_GUID, pont=EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL_GUID;
-    EFI_GUID allocation={0xcf8034be,0x6768,0x4d8b,{0xb7,0x39,0x7c,0xce,0x68,0x3a,0x9f,0xbe}};
     EFI_LOADED_IMAGE_PROTOCOL *img=NULL;
     EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL *root=NULL;
-    void **ops=NULL;
     if (e->type==3 && !e->appareil &&
         !gBS->HandleProtocol(l->racine_unique,&pont,(void **)&root) &&
         root && nova_disponible(m,root,false)>=sizeof(*root) &&
@@ -493,13 +591,8 @@ static uint32_t nova_titulaire_pi(const struct nova_carte *m, const struct nova_
         nova_code_image(m,img,(void *)dxe->get_map) &&
         nova_code_image(m,img,dxe->avant[4])) return droits|8;
     if (gBS->HandleProtocol(l->racine_unique,&pont,(void **)&root) ||
-        !root || nova_disponible(m,root,false)<sizeof(*root) || root->SegmentNumber || !root->ParentHandle ||
-        gBS->HandleProtocol(root->ParentHandle,&allocation,(void **)&ops) ||
-        !ops || nova_disponible(m,ops,false)<4*sizeof(*ops)) return droits;
-    for (unsigned i=0;i<4;i++) if (!nova_code_image(m,img,ops[i])) return droits;
-    if (nova_code_image(m,img,(void *)root->Configuration) &&
-        nova_code_image(m,img,(void *)root->Pci.Read) &&
-        nova_code_image(m,img,(void *)root->Mem.Read)) droits=(droits&3)|4;
+        !root || nova_disponible(m,root,false)<sizeof(*root) || root->SegmentNumber) return droits;
+    if (nova_producteur_racine(m,img,root)) droits=(droits&3)|4;
     return droits;
 }
 static enum nova_pi nova_ressources_pi(struct nova_carte *m,struct nova_liste *l,

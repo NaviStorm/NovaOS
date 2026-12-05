@@ -371,6 +371,14 @@ static void allocation_sans_routage(void) {
 }
 #include "test_normalisation_pci.h"
 #include "../collecte-pci/cas-limites.h"
+// Le faux pont doit occuper une image disjointe des fonctions DXE,
+// indépendamment de l'ordre choisi par l'éditeur de liens Darwin.
+#ifdef __APPLE__
+#define NOVA_TEST_PONT __attribute__((section("__TEXT,__pont_pi,regular,pure_instructions")))
+#else
+#define NOVA_TEST_PONT __attribute__((section("pont_pi")))
+#endif
+NOVA_TEST_PONT
 static EFI_STATUS EFIAPI racine_ecam(EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL *p,
     EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL_WIDTH w,UINT64 off,UINTN n,void *out) {
     assert(p && !p->SegmentNumber && w==EfiPciIoWidthUint32 && n==1);
@@ -385,6 +393,10 @@ static EFI_STATUS EFIAPI racine_ecam(EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL *p,
     }
     memcpy(out,&x,4);return EFI_SUCCESS;
 }
+NOVA_TEST_PONT
+static EFI_STATUS EFIAPI configuration_pi(EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL *p,void **out) {
+    (void)p;(void)out;abort();
+}
 static void preuve_ecam(void) {
     struct nova_a8_pci h={.ident=0x9a148086,.classe=0x06000001};
     struct nova_liste l={.fonctions=&h,.n_fonctions=1,.pont_efi={.magic=0x31304f524248564eull}};
@@ -398,8 +410,89 @@ static void preuve_ecam(void) {
     root.SegmentNumber=1;
     assert(!nova_route_ecam(&root,&l,0xc0000001,0xfedc0001,0x10000000));
 }
+// Fournisseur synthétique. Aucun appel vers un firmware réel.
+static struct nova_gcd alloue;
+static EFI_LOADED_IMAGE_PROTOCOL charge_pi;
+static EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL racine_pi;
+static bool sans_image, changement;
+static void *operations_pi[4];
+static EFI_STATUS EFIAPI protocole_pi(EFI_HANDLE h, EFI_GUID *g, void **p) {
+    (void)g;
+    if (h==&racine_pi) *p=&racine_pi;
+    else if (h==operations_pi) *p=operations_pi;
+    else if (h==&charge_pi && !sans_image) *p=&charge_pi;
+    else return EFI_UNSUPPORTED;
+    return EFI_SUCCESS;
+}
+static EFI_STATUS EFIAPI descripteur_pi(uint64_t p,struct nova_gcd *v) {
+    assert(p==alloue.base || p==alloue.base+alloue.taille-1);
+    *v=alloue;
+    if (changement && p!=alloue.base) v->appareil=&racine_pi;
+    return EFI_SUCCESS;
+}
+static EFI_STATUS EFIAPI globale_pi(UINTN *n,struct nova_gcd **g) {
+    (void)n;(void)g;abort();
+}
+static void preuve_producteur(void) {
+    struct nova_a8_pci h={.ident=0x9a148086,.classe=0x06000001};
+    struct nova_liste l={.fonctions=&h,.n_fonctions=1,.racine_unique=&racine_pi,
+        .pont_efi={.magic=0x31304f524248564eull}};
+    struct nova_dxe d={.get_map=globale_pi};
+    d.avant[4]=(void *)descripteur_pi;
+    racine_pi.Pci.Read=racine_ecam;
+    gBS->HandleProtocol=protocole_pi;
+    uintptr_t a=(uintptr_t)descripteur_pi,b=(uintptr_t)globale_pi,c=(uintptr_t)racine_ecam;
+    uintptr_t bas=a<b?a:b,fin=(a>b?a:b)+1;
+    charge_pi=(EFI_LOADED_IMAGE_PROTOCOL){.Revision=EFI_LOADED_IMAGE_PROTOCOL_REVISION,
+        .ImageCodeType=EfiBootServicesCode,.ImageDataType=EfiBootServicesData,
+        .ImageBase=(void *)bas,.ImageSize=fin-bas};
+    alloue=(struct nova_gcd){.base=0xfedc0000,.taille=0x20000,.type=3,
+        .capacites=0xc300000000026001ull,.attributs=1,.image=&charge_pi};
+    if (c<bas) bas=c;
+    if (c>=fin) fin=c+1;
+    uintptr_t cfg=(uintptr_t)configuration_pi;
+    if (cfg<bas) bas=cfg;
+    if (cfg>=fin) fin=cfg+1;
+    bas&=~4095ull;
+    // Un même segment synthétique non Runtime contient les objets de test.
+    uintptr_t deb=(uintptr_t)&charge_pi,lim=deb+sizeof charge_pi;
+    uintptr_t r=(uintptr_t)&racine_pi;
+    if (r<deb) deb=r;
+    if (r+sizeof racine_pi>lim) lim=r+sizeof racine_pi;
+    uintptr_t ops=(uintptr_t)operations_pi;
+    if (ops<deb) deb=ops;
+    if (ops+sizeof operations_pi>lim) lim=ops+sizeof operations_pi;
+    if (deb<bas) bas=deb&~4095ull;
+    if (lim>fin) fin=lim;
+    EFI_MEMORY_DESCRIPTOR pages[2]={{.Type=EfiBootServicesCode,.PhysicalStart=bas,
+        .NumberOfPages=(fin-bas+4095)/4096}};
+    struct nova_carte m={(uint8_t *)pages,sizeof pages[0],sizeof pages[0]};
+#define CLASSER() nova_titulaire_pi(&m,&l,&alloue,&d,0xc0000001,0xfedc0001)
+    assert(CLASSER()==33);
+    changement=true;assert(CLASSER()==513);changement=false;
+    sans_image=true;assert(CLASSER()==2049);sans_image=false;
+    charge_pi.ImageCodeType=EfiRuntimeServicesCode;assert(CLASSER()==257);
+    charge_pi.ImageCodeType=EfiBootServicesCode;
+    pages[0].Attribute=EFI_MEMORY_RUNTIME;assert(CLASSER()==257);pages[0].Attribute=0;
+    pages[1]=pages[0];m.n=sizeof pages;assert(!nova_image_boot(&m,&charge_pi));m.n=m.pas;
+    instable=true;lectures=0;assert(CLASSER()==1025);instable=false;lectures=0;
+    alloue.appareil=&racine_pi;assert(CLASSER()==3);alloue.appareil=NULL;
+    charge_pi.ImageBase=(void *)racine_ecam;
+    charge_pi.ImageSize=1;assert(CLASSER()==129);
+    racine_pi.ParentHandle=operations_pi;
+    charge_pi.ImageBase=(void *)(cfg<c?cfg:c);
+    charge_pi.ImageSize=1+(cfg<c?c-cfg:cfg-c);
+    racine_pi.Configuration=configuration_pi;
+    racine_pi.Mem.Read=racine_ecam;
+    for (unsigned i=0;i<4;i++) operations_pi[i]=(void *)racine_ecam;
+    assert(CLASSER()==65);
+    operations_pi[3]=NULL;
+    assert(CLASSER()==129);
+#undef CLASSER
+}
 int main(void) {
     preuve_ecam();
+    preuve_producteur();
     gBS->AllocatePool=allouer;gBS->FreePool=liberer;gBS->GetMemoryMap=sans_carte;
     assert(nova_fixtures_collecte());
     gBS->HandleProtocol=ouvrir;io.Pci.Read=pci;

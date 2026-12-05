@@ -3,7 +3,7 @@
 extern crate alloc;
 mod annexe_optique;
 use annexe_optique::ajouter;
-fn exemple() -> Vec<u8> {
+fn exemple(cartes: bool) -> Vec<u8> {
     let mut v = b"NVPCID01\x10\0\0\0\0\0\0\0".to_vec();
     ajouter(&mut v, 99, false, "refus simule", "", |a| {
         a.fonction(
@@ -18,15 +18,27 @@ fn exemple() -> Vec<u8> {
             0x02000010,
             Some((None, &[(0, 0xe0a11969)])),
         )?;
-        a.fonction((1, 1, 0), 1, 2, None)?;
-        a.unite(0, 0xfed91000, Err("veto"))
+        a.fonction((0, 2, 0), 1, 2, None)?;
+        a.unite(0, 0xfed91000, Err("veto"))?;
+        if cartes {
+            let mut c = annexe_optique::Cartes::default();
+            c.ligne(1, 1, [0xfedc0000, 0x20000, 0, 0])?;
+            c.ligne(4, 259, [0xfedc0000, 0x20000, 1, 0xc300000000026001])?;
+            c.ligne(2, 1, [0xfed91000, 4096, 0, 0])?;
+            for rid in [0x100, 0x300, 0x200] {
+                c.ligne(8, rid, [0; 4])?;
+            }
+            a.cartes(&c)?;
+            a.origine(None, "chemin non prouve")?;
+        }
+        Ok(())
     })
     .unwrap();
     v
 }
 fn main() {
     use std::io::Write;
-    std::io::stdout().write_all(&exemple()).unwrap()
+    std::io::stdout().write_all(&exemple(true)).unwrap()
 }
 #[test]
 fn annulation_sans_modifier_efi() {
@@ -50,7 +62,7 @@ fn annulation_sans_modifier_efi() {
 }
 #[test]
 fn longueur_et_prefixe() {
-    let v = exemple();
+    let v = exemple(false);
     assert_eq!(v[8..12], (v.len() as u32).to_le_bytes());
     assert_eq!(&v[16..20], &[12, 0, 1, 0]);
 }
