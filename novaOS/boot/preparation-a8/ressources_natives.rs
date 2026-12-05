@@ -1357,3 +1357,54 @@ pub fn corroborer(registre:Registre<'_>,fs:&[Fonction],a:Adresse,v:&Vue,
     registre.rapprocher(a,v,detail)?;
     Ok(divergence)
 }
+
+impl Registre<'_> {
+    /// Lecture Ethernet seulement. Le BAR doit être le seul consommateur,
+    /// dans une unique fenêtre racine directe et, le cas échéant, l'unique
+    /// fenêtre mémoire ordinaire du pont parent déjà corroboré.
+    pub fn bar_ethernet(self, a: Adresse, amont: Option<Adresse>, base: u64) -> R<u64> {
+        if (a.1 == 0) != amont.is_none() || a.0 != 0 || amont.is_some_and(|b| b.0 != 0 || b.1 != 0)
+        {
+            return Err("route BAR0 non directe");
+        }
+        let mut titres = self
+            .plages()
+            .filter(|e| e.titulaire == a && e.registre == 16 && e.source == 1);
+        let b = titres.next().ok_or("BAR0 sans titre")?;
+        if titres.next().is_some()
+            || b.role != 1
+            || b.cpu != base
+            || base == 0
+            || b.n < 4096
+            || !b.n.is_power_of_two()
+            || base % b.n != 0
+        {
+            return Err("titre BAR0 ambigu");
+        }
+        let z = base.checked_add(b.n).ok_or("fin BAR0")?;
+        let (mut racine, mut pont) = (false, false);
+        for e in self.plages() {
+            if e.cpu != e.bus {
+                return Err("translation PCI incertaine");
+            }
+            if !e.touche(base, z) {
+                continue;
+            }
+            if e.source == 1 && e.titulaire == a && e.registre == 16 {
+                continue;
+            }
+            if e.role != 4 || e.cpu > base || e.cpu + e.n < z {
+                return Err("alias BAR0");
+            }
+            match e.source {
+                0 if e.titulaire.0 == 0 && !racine => racine = true,
+                4 if Some(e.titulaire) == amont && e.registre == 32 && !pont => pont = true,
+                _ => return Err("producteur BAR0 ambigu"),
+            }
+        }
+        if !racine || pont != amont.is_some() {
+            return Err("route BAR0 incomplete");
+        }
+        Ok(b.n)
+    }
+}

@@ -143,6 +143,16 @@ impl<'a> Annexe<'a> {
         Ok(())
     }
 
+    /// Extension de diagnostic seulement. Aucun pointeur de table ni jeton.
+    pub fn ethernet(&mut self,rid:u32,s:&str)->R<()>{
+        if s.is_empty() || !s.bytes().all(|b|b==10 || (32..=126).contains(&b)){
+            return Err("texte Ethernet invalide")
+        }
+        self.ouvrir(17,1,1,u64::from(rid),s.len())?;
+        self.data.extend_from_slice(s.as_bytes());
+        Ok(())
+    }
+
     pub fn unite(&mut self, seg: u16, p: u64, v: Result<(u32, u64, u64, u32, u32), &str>) -> R<()> {
         match v {
             Ok((ver, cap, ecap, gsts, fsts)) => {

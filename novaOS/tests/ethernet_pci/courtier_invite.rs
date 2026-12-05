@@ -16,7 +16,27 @@ const PAIR: [u8; 6] = [2, 0x4e, 0x56, 0, 0, 1];
 fn word(s: &[u8]) -> u64 {
     u64::from_le_bytes(s[..8].try_into().unwrap())
 }
+// Ces pages sont la RAM privée du modèle, sans aucun mapping matériel.
+// Le code des accès volatils et de la séquence est celui du courtier.
+#[path="../../kernel/src/hardware/physical_dma/port_oem.rs"]
+mod port_oem;
+use port_oem::{Ordre,Port};
+#[repr(C,align(4096))]
+struct Pages([u32;8192]);
+static mut MAC:Pages=Pages([0;8192]);
+#[repr(C,align(4096))]
+struct Configuration([u32;1024]);
+static mut CFG:Configuration=Configuration([0;1024]);
+const fn titres(id:u32,cr:u32)->[(u16,u32);7]{
+    [(0,id),(4,0x100402),(8,cr),(12,0),(16,0x8000),(52,0x80),(128,0x30001)]
+}
+static TGP:[(u16,u32);7]=titres(0x15fc8086,0x02000020);
+static ALX:[(u16,u32);7]=titres(0xe0a11969,0x02000010);
+fn mot_mac(o:usize,x:u32) {
+    unsafe { core::ptr::addr_of_mut!(MAC).cast::<u32>().add(o/4).write_volatile(x); }
+}
 struct Modele {
+    port:Option<Port<'static,Bail>>,
     registre_garde: u32,
     generation: u64,
     transition: Option<[u32; 2]>,
@@ -74,6 +94,11 @@ impl Garde for Modele {
         if (a, z) != attendu {
             return false;
         }
+        let ordre=if self.gele {Ordre::Rendre}else{Ordre::Prendre};
+        // L'ancien protocole de l'acteur modélise INTx. Le courtier
+        // matériel fermé maintient le bit de masquage dans sa page ECAM.
+        let paire=if self.intel {[a,z]}else{[0x402;2]};
+        if self.port.as_mut().and_then(|p|p.appliquer(&b,ordre,Some(paire))).is_none(){return false}
         self.registre_garde = z;
         self.generation += 2;
         self.transition = Some([a, z]);
@@ -146,10 +171,10 @@ impl Source for Modele {
     }
     fn registre(&self, o: u32) -> Option<u32> {
         match (self.intel, o) {
-            (true, 0xf00) => Some(self.registre_garde),
-            (true, 0x5f04) => Some(4096),
-            (true, 0xd0 | 0x100 | 0x400 | 8)
-            | (false, 0x1604 | 0x15a0 | 0x1590 | 0x1480 | 0x1410) => Some(0),
+            (true, 0xf00 | 0x5f04 | 0xd0 | 0x100 | 0x400 | 8 | 0x5820 | 0x5b54)
+            | (false, 0x1604 | 0x15a0 | 0x1590 | 0x1480 | 0x1410) => {
+                Some(unsafe {core::ptr::addr_of!(MAC).cast::<u32>().add(o as usize/4).read_volatile()})
+            }
             _ => None,
         }
     }
@@ -402,6 +427,10 @@ impl Modele {
                                 u32::from_le_bytes(mots[4..].try_into().unwrap()),
                             ),
                     )?;
+                    if self.port.is_some() {
+                        let (o,_,v)=champs[self.moteurs];
+                        mot_mac(o.into(),v);
+                    }
                     self.moteurs += 1;
                 }
                 [13] if self.moteurs == 4 && !self.actif => self.actif = true,
@@ -552,6 +581,15 @@ impl Modele {
                                     u32::from_le_bytes(rest[4..].try_into().unwrap()),
                                 ),
                     )?;
+                    if let Some(b)=self.courant() {
+                        self.port.as_mut().ok_or(REFUSED)?.appliquer(&b,Ordre::Arreter(self.arret),None).ok_or(REFUSED)?;
+                        if self.intel && self.arret==0 {
+                            // Effet matériel IMC -> IMS simulé explicitement.
+                            let imc=unsafe{core::ptr::addr_of!(MAC).cast::<u32>().add(0xd8/4).read_volatile()};
+                            require(imc==u32::MAX)?;
+                            mot_mac(0xd0,0);
+                        }
+                    }
                     self.arret += 1;
                     if self.arret == expect.len() {
                         // ICR lu dans le modèle Intel, acquittement explicite ALX.
@@ -598,6 +636,7 @@ extern "C" fn run() -> ! {
         _ => exit(DENIED),
     };
     let mut m = Modele {
+        port:None,
         registre_garde: if id == 0xe0a11969 { 0x402 } else { 0 },
         generation: 2,
         transition: None,
@@ -623,6 +662,17 @@ extern "C" fn run() -> ! {
         trames: [[0; FRAME]; 8],
         longueurs: [0; 8],
     };
+    if let Some(b)=m.courant(){
+        let cr=0x02000000 | u32::from(m.revision);
+        unsafe {
+            let titres=if m.intel {&TGP}else{&ALX};
+            for &(o,v) in titres { CFG.0[usize::from(o)/4]=v; }
+            if m.intel {mot_mac(0x5f04,4096);}
+            m.port=Port::lier(b,core::ptr::addr_of_mut!(CFG) as usize,
+                core::ptr::addr_of_mut!(MAC) as usize,32768,0x8000,id,cr,titres);
+        }
+        if m.port.is_none(){exit(DENIED)}
+    }
     let res = Canal::new(config(2), config(1), config(1)).and_then(|c| m.servir(c));
     if res.is_err() {
         m.isole = true;

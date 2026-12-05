@@ -54,6 +54,11 @@ def comparer(parent):
             if not ancien:
                 fichiers.append(A / "garde_tas.rs")
                 fichiers.append(OS/"novaOS/kernel/src/memory/temps_passif.rs")
+                # Le témoin courant compile le même lecteur borné que le Live.
+                # L'ancien conserve exclusivement ses sources et son stimulus.
+                fichiers.append(OS/"novaOS/kernel/src/memory/mac_passif.rs")
+                fichiers.extend(OS/"novaOS/user/ethernet-pci"/n for n in
+                                ("lecture_bornee.rs","selection.rs","identifiants.rs"))
                 fichiers.extend([A/"geometrie_ecam.rs",A/"lecture_cpu.rs",A/"sriov_passif.rs",A/"constructeur.rs",A/"bar_passif.rs",A/"canaux.rs",A/"extensions.rs"])
             for p in fichiers:
                 rel = p.relative_to(OS)

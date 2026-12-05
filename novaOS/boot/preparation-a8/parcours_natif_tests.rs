@@ -56,8 +56,10 @@ const PAGE: u64 = 4096;
 const PHYS_MASK: u64 = 0x000f_ffff_ffff_f000;
 type Page = [u64; 512];
 static SERIE: std::sync::Mutex<()> = std::sync::Mutex::new(());
-static mut FENETRE: Page = [0; 512];
-const SCRATCH: *mut Page = &raw mut FENETRE;
+#[repr(align(4096))]
+struct Alignee(Page);
+static mut FENETRE: Alignee = Alignee([0;512]);
+const SCRATCH: *mut Page = (&raw mut FENETRE).cast();
 enum Error {
     Missing,
     Verification,
@@ -303,6 +305,7 @@ fn decodeurs_jusqu_aux_registres_sans_gcd() {
             fonctions: &fs,
         };
         if tiger {
+            passage_ethernet(&obs,&origines,&pci_cpu,&fixes,ecam);
             // IMG_5689 donne le MCH, la première page, le type, les attributs,
             // les capacités et le bit image. Cartes EFI, producteur identifié,
             // PI des DRHD, lectures MCH/VT et réponses positives sont simulés.
@@ -663,3 +666,127 @@ mod confinement_dpc;
 
 #[path="confinement_tests.rs"]
 mod confinement;
+
+// Bus, titres, BAR et états de gestion entièrement synthétiques.
+// Même route de lecture et mêmes retraits que le diagnostic du Live.
+fn passage_ethernet(
+    obs: &mmio::Observation<'_>,
+    origines: &[u8],
+    cpu: &[u8],
+    fixes: &[u8],
+    ecam: u64,
+) {
+    let mac = fonction(254, 0x15fc8086, 0x02000020);
+    let mut fs = obs.fonctions.to_vec();
+    fs.push(mac);
+    let cfg = ecam + (254 << 12);
+    let base = 0x80000000u64;
+    let n = 0x20000u64;
+    let plage = [base.to_le_bytes(), n.to_le_bytes()].concat();
+    let mut pci = cpu.to_vec();
+    pci.extend(&plage);
+    let mut titres = origines.to_vec();
+    titres.extend(base.to_le_bytes());
+    titres.extend(&plage);
+    titres.extend([0, 0, 0, 254, 1, 1, 16, 0]);
+    let r = Registre::lire(&titres, &pci, fixes, &fs).unwrap();
+    assert_eq!(r.bar_ethernet((0, 0, 254), None, base), Ok(n));
+    assert!(r.bar_ethernet((0, 0, 254), Some((0, 0, 1)), base).is_err());
+    assert!(r.bar_ethernet((0, 0, 253), None, base).is_err());
+    let mots = vec![
+        (0, mac.ident),
+        (4, 0x100006),
+        (8, mac.classe),
+        (12, 0),
+        (16, base as u32),
+        (52, 0xc8),
+        (0xc8, 0xc823d001),
+        (0xd0, 0x800005),
+    ];
+    heap::M.with_borrow_mut(|m| {
+        m.space.mot(cfg, u64::from(mac.ident) | (0x100006 << 32));
+        m.space.mot(cfg + 8, mac.classe.into());
+        m.space.mot(cfg + 16, base);
+        m.space.mot(cfg + 48, 0xc8 << 32);
+        m.space.mot(cfg + 0xc8, 0xc823d001);
+        m.space.mot(cfg + 0xd0, 0x800005);
+        m.space.mot(base, 0);
+        m.space.mot(base + 0x5b50, 0x8000 << 32);
+    });
+    let mut photo = rapport::photo_decodeurs::Photo::default();
+    photo.hote = [Some((0, 0, 0)); 2];
+    photo.voisins = [[Some(0); 3]; 2];
+    photo.vt = [[Some(0); 7]; 2];
+    let facts = [base, n, 1, 1, 3 | (33 << 32)]
+        .map(u64::to_le_bytes)
+        .concat();
+    // Un fragment supplémentaire de PI qui touche seulement la
+    // deuxième page doit bloquer la première lecture du MAC.
+    let mut chevauchement=plage.clone();
+    chevauchement.extend((base+0x5800).to_le_bytes());
+    chevauchement.extend(0x100u64.to_le_bytes());
+    for cas in 0..7 {
+        let traces = mmio::Traces::default();
+        *traces.etendues.borrow_mut() = Some(vec![mmio::Etendue {
+            adresse: (0, 0, 254),
+            canaux: [None; 2],
+            dpc: None,
+            refus: None,
+            detail: None,
+            mots: mots.clone(),
+            rcrb: vec![],
+        }]);
+        let occupe = cas == 1;
+        let exclusions = [base + 0x5000..base + 0x6000];
+        let o = mmio::Observation {
+            traces: &traces,
+            fonctions: &fs,
+            natif: Some(r),
+            exclusions: if cas == 2 { &exclusions } else { &[] },
+            ressources: Some(Ressources {
+                pci: &pci,
+                plateforme: if occupe { &[] } else if cas==6 { &chevauchement } else { &plage },
+                interdits: if occupe { &plage } else { &[] },
+                faits_pi: Some(if occupe { &facts } else { &[] }),
+                pi_complet: true,
+                ..obs.ressources.unwrap()
+            }),
+            ..*obs
+        };
+        let h = o.pont(&fs).unwrap();
+        if cas == 3 {
+            traces.refus_pci.set(Some("veto GM107"));
+        }
+        heap::M.with_borrow_mut(|m| {
+            m.space.lectures.clear();
+            m.space
+                .mot(cfg + 0xc8, 0xc823d001 | if cas == 4 { 3 << 32 } else { 0 });
+        });
+        let mut sortie = vec![];
+        o.relever_mac(&h, Ok(Default::default()), &photo, cas != 5, &mut sortie)
+            .unwrap();
+        assert_eq!(sortie.len(), 1);
+        let s = &sortie[0].1;
+        assert_eq!(s.contains("BAR0 RO stable"), cas == 0, "{s}");
+        if cas == 0 {
+            assert!(s.contains("5b54=00008000") && s.contains("true"), "{s}");
+        }
+        assert!(s.contains("DMA IRQ refuses") && !traces.doute.get());
+        heap::M.with_borrow(|m| {
+            for p in [base, base + 0x5000] {
+                assert_eq!(
+                    m.space.lectures.iter().filter(|&&x| x == p).count(),
+                    if cas == 0 { 2 } else { 0 },
+                    "{s}"
+                );
+            }
+            assert_eq!(m.space.presente, None);
+        });
+    }
+    heap::M.with_borrow_mut(|m| {
+        for p in [cfg, base, base + 0x5000] {
+            m.space.pages.remove(&p);
+        }
+        m.space.lectures.clear();
+    });
+}

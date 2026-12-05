@@ -62,6 +62,19 @@ fn annulation_sans_modifier_efi() {
 }
 #[test]
 fn longueur_et_prefixe() {
+    // Le RID et l'interdiction restent dans l'en-tête binaire.
+    // Vérifier aussi le retour au préfixe intact si le texte est invalide.
+    let mut trame=b"NVPCID01\x10\0\0\0\0\0\0\0".to_vec();
+    let avant=trame.clone();
+    assert!(ajouter(&mut trame,0,false,"","",|a|a.ethernet(254,"x\0")).is_err());
+    assert_eq!(trame,avant);
+    let texte="MAC Tgp RID 000000fe | DMA IRQ refuses | PHY non remis";
+    ajouter(&mut trame,0,false,"","",|a|a.ethernet(254,texte)).unwrap();
+    let fin=trame.len()-texte.len();
+    assert_eq!(&trame[fin..],texte.as_bytes());
+    assert_eq!(&trame[fin-16..fin-12],&[17,1,1,0]);
+    assert_eq!(&trame[fin-12..fin-8],&(texte.len() as u32).to_le_bytes());
+    assert_eq!(&trame[fin-8..fin],&254u64.to_le_bytes());
     let v = exemple(false);
     assert_eq!(v[8..12], (v.len() as u32).to_le_bytes());
     assert_eq!(&v[16..20], &[12, 0, 1, 0]);

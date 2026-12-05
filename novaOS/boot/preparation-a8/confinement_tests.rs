@@ -65,6 +65,16 @@ fn perimetre_sans_acs_et_alias_transitifs() {
         ),
         (5, 4, 1, 5, 1, 1, Some(0xe3))
     );
+    // CAP 000f observé. Le contrôle 000f est contrefactuel. Même
+    // l'activation de tous ces bits laisserait Upstream Forwarding absent.
+    for ctl in [0,15,29] {
+        fs[1].acs=Some((15,ctl));
+        let g=analyser(&fs,0x300,&[],&[preuve()]).unwrap();
+        assert_eq!((g.membres.len(),g.opaques,g.reserves),(5,1,1));
+        let s=obstacles(&fs,0x300).unwrap();
+        assert!(s.contains("capacite insuffisante") && s.contains("Racine 4 SID")
+            && s.contains("G 00000100 DRHD 2000 opaque") && s.contains("RMRR stockage"));
+    }
     fs[1].acs = Some((31, 29));
     assert_eq!(analyser(&fs, 0x300, &[], &[]).unwrap().membres.len(), 5);
     for i in 0..4 {

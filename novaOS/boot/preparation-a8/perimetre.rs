@@ -109,7 +109,7 @@ pub fn analyser(
             let coupe = !pont.opaque
                 && pont
                     .acs
-                    .is_some_and(|(c, v)| c & v & 0x1d == 0x1d && v & !c == 0 && v & 0x60 == 0)
+                    .is_some_and(|(c, v)| acs_necessaire(c,v))
                 && pieces.next().is_some_and(|a| {
                     a.alias_exhaustifs
                         && a.racine_sans_bypass
@@ -154,4 +154,57 @@ pub fn analyser(
         }
     }
     Ok(r)
+}
+
+// Aucune activation ACS par le diagnostic. Le masque est nécessaire à la
+// coupure du profil NovaOS. La preuve externe reste obligatoire dans analyser.
+fn acs_necessaire(cap: u16, ctl: u16) -> bool {
+    cap & ctl & 0x1d == 0x1d && ctl & !cap == 0 && ctl & 0x60 == 0
+}
+
+/// Distinction exploitable hors ligne entre voisins possibles et consommateurs
+/// de la racine. Les alias absents du relevé ne sont jamais réputés exclus.
+pub fn obstacles(fs: &[Fonction], rid: u32) -> R<alloc::string::String> {
+    use core::fmt::Write;
+    let g = analyser(fs, rid, &[], &[])?;
+    let mut s = alloc::format!(
+        "\nRacine {} SID dont {} stockage | groupe prudent {} | opaques {}",
+        g.meme_unite,
+        g.stockage_unite,
+        g.membres.len(),
+        g.opaques
+    );
+    for f in fs
+        .iter()
+        .filter(|f| g.membres.binary_search(&f.rid).is_ok())
+    {
+        let _ = write!(
+            s,
+            "\nG {:08x} DRHD {:x}{}{}{}",
+            f.rid,
+            f.unite,
+            if f.opaque { " opaque" } else { "" },
+            if f.rmrr { " RMRR" } else { "" },
+            if f.stockage { " stockage" } else { "" }
+        );
+        if f.pont.is_some() {
+            match f.acs {
+                None => s.push_str(" ACS inconnu/absent"),
+                Some((c, v)) => {
+                    let _ = write!(
+                        s,
+                        " ACS {c:04x}/{v:04x} {}",
+                        if c & 0x1d != 0x1d {
+                            "capacite insuffisante"
+                        } else if !acs_necessaire(c, v) {
+                            "controle insuffisant"
+                        } else {
+                            "preuve de route absente"
+                        }
+                    );
+                }
+            }
+        }
+    }
+    Ok(s)
 }

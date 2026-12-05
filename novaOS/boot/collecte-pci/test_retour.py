@@ -92,6 +92,18 @@ class Annexe(unittest.TestCase):
                   bilan()+record(13,0,0,mot[:-6]+struct.pack("<HI",4096,1))+u):
             with self.assertRaises(ValueError): decoder(enveloppe(t))
 
+    def test_remise_sans_grant(self):
+        b=record(12,0,1,struct.pack("<IIIHH",16,1,0,0,0))
+        f=record(13,0,0,struct.pack("<IIH",0x15fc8086,0x02000020,0))
+        texte=b"MAC Tgp RID 00000000 | DMA IRQ refuses | PHY non remis"
+        m=record(17,1,1,texte)
+        r=decoder(assembler(pages(enveloppe(b+f+m))))
+        self.assertFalse(r["enregistrements"][-1]["activation_autorisee"])
+        for t in (m+m,record(17,0,1,texte),record(17,1,1,texte+b"\x00"),
+                  record(17,1,1,texte.replace(b"Tgp",b"Alx")),
+                  record(17,1,1,texte.replace(b"00000000",b"00000001"))):
+            with self.assertRaises(ValueError): decoder(enveloppe(b+f+t))
+
     def test_cartes_sans_grant(self):
         def ligne(k,f,a=0,n=0,x=0,y=0):
             return struct.pack("<II4Q",k,f,a,n,x,y)

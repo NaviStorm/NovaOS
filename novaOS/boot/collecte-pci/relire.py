@@ -13,7 +13,7 @@ CHUNK = 480
 HEADER = struct.Struct("<BBHIQ")
 NOMS = ("", "enumeration", "racine", "appel", "descripteur", "fin_liste",
         "refus", "fonction", "configuration_pci", "diagnostic", "parent", "refus_initial",
-        "bilan_natif", "fonction_native", "unite_native", "cartes_natives", "origine_usb")
+        "bilan_natif", "fonction_native", "unite_native", "cartes_natives", "origine_usb", "remise_ethernet")
 
 
 def exiger(condition, message):
@@ -223,7 +223,14 @@ def decoder(brut, *, transport="QR"):
             for f in fs:
                 if f["classe_efi"][:4]=="0200" or f["classe_efi"][:6]=="0c0330":
                     f["drhd_declaree"]=affectations[f["bdf"]]["base"]
-        exiger(len(fs)==b["fonctions"] and len(us)==b["unites"] and annexe==[b,*fs,*us,*cs,*usb],
+        mac=[r for r in annexe if r["type"]=="remise_ethernet"]
+        profils={("e0a11969","02000010"):"Alx",("15fc8086","02000020"):"Tgp"}
+        exiger(len({r["bdf"] for r in mac})==len(mac) and
+               all(any(f["bdf"]==r["bdf"] and
+                       profils.get((f["ident_efi"],f["classe_efi"]))==r["diagnostic"][0].split()[1]
+                       for f in fs) for r in mac),
+               "Remise Ethernet dupliquée ou sans contrôleur")
+        exiger(len(fs)==b["fonctions"] and len(us)==b["unites"] and annexe==[b,*fs,*us,*cs,*usb,*mac],
                "Annexe native incomplète ou désordonnée")
         exiger(len({r["bdf"] for r in fs})==len(fs),"BDF natif dupliqué")
         exiger(b["veto"] or all(r["indicateur"]==0 for r in fs),"Refus sans veto")
@@ -378,6 +385,14 @@ def natif(r,kind,cause,index,adresse,data,pos):
         exiger(fin==pos and len(data)==16+v+a,"Frontière EFI ou longueur du bilan")
         r.update(octets_efi=fin,fonctions=n,unites=m,retraits=adresse,retrait_incertain=bool(cause),
                  veto=data[16:16+v].decode(),arret=data[16+v:].decode())
+    elif kind==17:
+        exiger(index==1 and cause==1 and adresse<2**32 and data and
+               all(x==10 or 32<=x<=126 for x in data), "Diagnostic Ethernet invalide")
+        exiger(data.splitlines()[0] in [
+            f"MAC {p} RID {adresse:08x} | DMA IRQ refuses | PHY non remis".encode()
+            for p in ("Alx","Tgp")], "Contradiction RID ou droits Ethernet")
+        r.update(bdf=f"{adresse>>16:04x}:{adresse>>8&255:02x}:{adresse>>3&31:02x}.{adresse&7}",
+                 diagnostic=data.decode("ascii").splitlines(),activation_autorisee=False)
     elif kind==16:
         exiger(index==1 and cause in (0,1) and adresse<2**32,"Origine USB")
         if cause:
