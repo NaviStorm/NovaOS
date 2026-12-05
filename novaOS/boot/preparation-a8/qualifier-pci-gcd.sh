@@ -47,9 +47,11 @@ for arch in arm64 x86_64; do
     for suite in remise photo mmio registres parcours_natif heritage annexe_optique; do
         rustup run stable rustc --edition 2024 --target "$target" --test "$a/${suite}_tests.rs" \
             -o "$q/hotes/$suite-$arch" 2>"$q/hotes/$suite-$arch-build.log"
-        "$q/hotes/$suite-$arch" >"$q/hotes/$suite-$arch.log"
+        NOVA_ANNEXE_PEG="$q/hotes/peg-$arch.bin" "$q/hotes/$suite-$arch" >"$q/hotes/$suite-$arch.log"
     done
+    python3 -B "$nova/boot/collecte-pci/verifier_lecture_cpu.py" "$q/hotes/peg-$arch.bin"
 done
+cmp "$q/hotes/peg-arm64.bin" "$q/hotes/peg-x86_64.bin"
 cmp "$q/hotes/export-arm64.bin" "$q/hotes/export-x86_64.bin"
 make -C "$nova" abi-check >"$q/hotes/abi.log"
 test "$(rg -c '^\[call\.' "$nova/abi/syscalls.toml")" = 48

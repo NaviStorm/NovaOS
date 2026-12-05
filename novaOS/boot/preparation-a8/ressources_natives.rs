@@ -6,6 +6,8 @@ use alloc::vec::Vec;
 use core::cell::Cell;
 type R<T> = Result<T, &'static str>;
 pub type Adresse = (u16, u8, u8);
+#[path="lecture_cpu.rs"]
+pub mod lecture_cpu;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Nature {
@@ -355,6 +357,9 @@ pub struct Vue {
     pub msi: Option<u16>,
     pub msix: Option<u16>,
     pub pcie: bool,
+    express: Option<u16>,
+    // Uniquement produit par observer_cpu. Interdit toute utilisation active.
+    pub opaque: Option<&'static str>,
     pub canaux: [Option<canaux::Resume>;2],
     pub declaration: Option<(u16,u8)> ,
     pub isolation: Option<capacites::Inventaire>,
@@ -425,6 +430,7 @@ fn marquer(bits: &mut [u64; 16], p: usize, mots: usize) -> R<()> {
 
 fn lire_une(
     convention_seule:bool,
+    limite:Option<lecture_cpu::Frontiere>,
     l: &impl Fn(usize) -> u32,
     noter: &impl Fn(usize, u32),
     copie: &impl Fn(usize) -> u32,
@@ -626,6 +632,7 @@ fn lire_une(
                     }
                 }
                 if express.replace((pos,ctrl)).is_some() { return Err("PCI Express duplique"); }
+                v.express=Some(ctrl);
                 v.pcie = true;
                 etendu = true
             }
@@ -669,6 +676,11 @@ fn lire_une(
             };
             let id = c & 65535;
             let version = (c >> 16) & 15;
+            // Après une VSEC opaque, seulement des formats standard bornables
+            // ou une autre enveloppe. Aucun lecteur de pointeur, VF ou DVSEC.
+            if v.opaque.is_some() && !matches!(id,1|3|4|6|0xb|0x18|0x19|0x1e|0x1f) {
+                return Err("VSEC | suite non prouvee");
+            }
             if id == 65535 || (id != 0 && version == 0) {
                 return Err("entete etendue PCIe illisible");
             }
@@ -703,9 +715,14 @@ fn lire_une(
                     trafic.ajouter(&mut occupes,pos,c,&structure,&mut v.canaux)?;
                 }
                 0x10 | 0x24 => index.ajouter(&mut occupes, pos, c, &lu)?,
-                0xb | 0x23 => constructeur::Releve::indexer(
-                    &v, adresse, &mut occupes, pos, c, &lu, fabricant,
-                )?,
+                0xb | 0x23 => {
+                    let hors_lien=limite.is_some_and(|p|p.couvre(adresse,&v));
+                    if let Some(m)=constructeur::Releve::indexer(
+                        &v, adresse, &mut occupes, pos, c, &lu, fabricant, hors_lien,
+                    )? {
+                        v.opaque.get_or_insert(m);
+                    }
+                }
                 0x1d => {
                     let borne = extensions::dpc(&mut occupes,&v,pos,c,express,&structure,dpc);
                     if let Some(r)=dpc.get().filter(|r|usize::from(r.pos)==pos) {
@@ -821,7 +838,7 @@ fn lire_une(
             }
         }
         trafic.terminer(&lu,&mut v.canaux)?;
-        constructeur::Releve::completer(&lu, fabricant)?;
+        if v.opaque.is_none() {constructeur::Releve::completer(&lu, fabricant)?;}
         vf.set(index.lire(&lu)?);
         // Le lecteur descriptif ACS/ATS/PRI/PASID ne doit pas repartir
         // d'un chaînage matériel différent vers un corps opaque. Rejouer
@@ -898,23 +915,56 @@ pub fn observer_dpc(
     fabricant: &Cell<Option<constructeur::Releve>>,
     dpc: &Cell<Option<extensions::Dpc>>,
 ) -> R<Option<Vue>> {
+    observer_cpu(l,trace,attendu,detail,origine,vf,fabricant,dpc,None)
+}
+
+// Chemin du seul inventaire natif. Une Vue opaque doit rester un veto
+// explicite, même lorsque la topologie permet les lectures locales au CPU.
+pub(crate) fn observer_cpu(
+    l: impl Fn(usize) -> u32,
+    trace: impl Fn(usize, u32),
+    attendu: Option<Option<&Fonction>>,
+    detail: &Cell<Option<Detail>>,
+    origine: Option<(Adresse, Registre<'_>)>,
+    vf: &Cell<Option<sriov::Releve>>,
+    fabricant: &Cell<Option<constructeur::Releve>>,
+    dpc: &Cell<Option<extensions::Dpc>>,
+    limite:Option<lecture_cpu::Frontiere>,
+) -> R<Option<Vue>> {
     // Comparer également tous les liens, même lorsque les deux listes
     // projetteraient les mêmes BAR. Aucun balayage des données opaques.
     use core::cell::Cell;
     let liens = [const { Cell::new(u32::MAX) }; 1024];
     let change = Cell::new(false);
+    // Sur le lien projeté, figer aussi les mots non consignés par les
+    // anciens lecteurs. Un nouvel offset en seconde passe est refusé
+    // AVANT la lecture physique, même si le nouveau lien semble valide.
+    let seconde=Cell::new(false);
     let vue = || {
         // Veto indépendant de la position dans la chaîne, y compris pour
         // un lien rétrograde ou une table annoncée avant sa cible opaque.
         let ident = Cell::new(0);
         let veto = Cell::new(false);
-        let resultat = lire_une(false,
+        let resultat = lire_une(false,limite,
             &|p| {
                 if veto.get() || extensions::interdit(ident.get(),p) {
                     veto.set(true);
                     return u32::MAX;
                 }
+                if limite.is_some() && (p>4092 || p%4!=0 ||
+                    (seconde.get() && liens[p/4].get()==u32::MAX)) {
+                    veto.set(true);
+                    return u32::MAX;
+                }
                 let x=l(p);
+                if limite.is_some() {
+                    let ancien=liens[p/4].get();
+                    if x==u32::MAX || (ancien!=u32::MAX && ancien!=x) {
+                        veto.set(true);
+                        return u32::MAX;
+                    }
+                    liens[p/4].set(x);
+                }
                 if p==0 {ident.set(x);}
                 x
             },
@@ -950,6 +1000,7 @@ pub fn observer_dpc(
     let va = vf.get();
     let fournisseur = fabricant.get();
     let confinement = dpc.get();
+    seconde.set(true);
     let mut b = vue()?;
     if confinement != dpc.get() {return Err("DPC | changement entre lectures");}
     if fournisseur != fabricant.get() {
@@ -984,6 +1035,12 @@ pub fn observer_dpc(
     }
     if let (Some(pf), Some(mut r)) = (&a, fabricant.get()) {
         if let Some((a, registre)) = origine { registre.rapprocher(a, pf, detail)?; }
+        if pf.opaque.is_some() {
+            if vf.get().is_some() || pf.declaration.is_some() || pf.irq_ambigu {
+                return Err("VSEC | ressources supplementaires non exclues");
+            }
+            return Ok(a);
+        }
         let verdict = r.verifier(pf, origine);
         fabricant.set(Some(r));
         verdict?;
@@ -1016,7 +1073,7 @@ pub fn independance(f:&Fonction,r:Registre<'_>,l:impl Fn(usize)->u32)->R<()> {
     let controle=|| -> R<_> {
         let copie=[const {Cell::new(u32::MAX)};64];
         let lire=|o|if o<256 {l(o)} else {u32::MAX};
-        let v=lire_une(true,&lire,&|p,x|copie[p/4].set(x),&|p|copie[p/4].get(),
+        let v=lire_une(true,None,&lire,&|p,x|copie[p/4].set(x),&|p|copie[p/4].get(),
             Some(Some(f)),&Cell::new(None),&Cell::new(None),Some(a),&Cell::new(None),&Cell::new(None))?
             .ok_or("fonction perdue apres refus")?;
         r.rapprocher(a,&v,&Cell::new(None))?;

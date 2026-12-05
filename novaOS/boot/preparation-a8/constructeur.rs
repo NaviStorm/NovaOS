@@ -62,7 +62,8 @@ impl Releve {
         h: u32,
         lire: &impl Fn(usize) -> u32,
         trace: &Cell<Option<Self>>,
-    ) -> R<()> {
+        hors_lien: bool,
+    ) -> R<Option<&'static str>> {
         let precedent = trace.get();
         let mut r = Self {
             pos,
@@ -107,15 +108,20 @@ impl Releve {
             });
         }
         if !r.cnvi(pf, a) {
-            // L'enveloppe seule ne tranche ni les effets de lecture, ni
-            // l'existence d'une cible de décodage. Ne suivre aucun lien.
+            // Sans frontière indépendante, arrêt sur place. Sinon conserver
+            // le veto et parcourir uniquement la chaîne PCIe normalisée.
+            // Le bitmap couvre déjà chaque DWORD du corps inaccessible.
             if lire(pos) != h || lire(pos+4) != x {
                 return Err("VSEC | enveloppe instable");
             }
-            if pf.ident==0x139b_10de && pf.classe as u8==0xa2 && x==0x0241_0001 {
-                return Err("VSEC NVIDIA | effets et ressources GM107 non prouves");
+            let motif=if pf.ident==0x139b_10de && pf.classe as u8==0xa2 && x==0x0241_0001 {
+                "VSEC NVIDIA | effets et ressources GM107 non prouves"
+            } else {"VSEC 000b | profil constructeur inconnu"};
+            if !hors_lien {return Err(motif);}
+            if x as u16==0xffff || precedent.is_some() && pf.opaque.is_none() {
+                return Err("VSEC | chaine mixte ou identifiant invalide");
             }
-            return Err("VSEC 000b | profil constructeur inconnu");
+            return Ok(Some(motif));
         }
         if precedent.is_some() {
             return Err("profil DevIdle duplique");
@@ -123,7 +129,7 @@ impl Releve {
         if (x >> 16) & 15 != 0 || n != 20 {
             return Err("revision ou longueur DevIdle");
         }
-        Ok(())
+        Ok(None)
     }
 
     // Le corps n'est accessible qu'après validation de toute la chaîne.

@@ -3,6 +3,8 @@
 //! Les fichiers .pci, bbc3949a.txt et les champs explicitement marqués sont observés. Les autres complétions
 //! sont des stimuli de laboratoire, même si elles coïncident avec Windows.
 use super::*;
+#[path="lecture_cpu.rs"]
+mod lecture_cpu;
 type Id = (u8, u8);
 fn x(s: &str) -> u64 {
     u64::from_str_radix(s, 16).unwrap()
@@ -657,7 +659,9 @@ fn populations_entieres() {
             println!("fab25cc7 simulation Dynabook DPC brut conserve | VC simule | 21 fonctions | 4 DRHD simulees | changement bloque");
         } else {
             assert_eq!(pf.ident,0x139b10de);
-            assert_eq!(r.recenser(&h).unwrap_err(),"VSEC NVIDIA | effets et ressources GM107 non prouves");
+            // Le rejeu historique ne contient aucun en-tête exploitable à
+            // +900. La projection ne doit donc toujours lire aucune unité.
+            assert_eq!(r.recenser(&h).unwrap_err(),"VSEC | suite non prouvee");
             assert!(r.decrire_pcie(&h,pf).is_err());
             assert!(r.decodeurs_vtd(&h).is_err());
             assert_eq!(r.traces.arret.get(),None);
@@ -672,7 +676,8 @@ fn populations_entieres() {
                 .all(|p|!u.unites.contains(p) && !(0xde000000..0xdf000000).contains(p))));
             let gpu=liste.iter().find(|e|e.adresse==(0,1,0)).unwrap();
             assert_eq!(gpu.mot(0x604),Some(0x02410001));
-            assert!(gpu.mots.iter().all(|&(o,_)|o<0x608));
+            assert!(gpu.mots.iter().all(|&(o,_)|o<0x608 || o==0x900));
+            lecture_cpu::verifier(&obs,&h,ecam,&roles);
             // Perte du titre conventionnel au même endroit. Pas de
             // prolongement vers ALX lorsque l'indépendance n'est plus établie.
             let debut=heap::M.with_borrow_mut(|m|{

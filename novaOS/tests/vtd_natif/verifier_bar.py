@@ -78,6 +78,8 @@ def sources():
         *(Path(__file__).with_name(n) for n in ("banc.py", "observateur.py", "lot_ethernet.py",
           "archives.py", "drainage_msix.py", "test_drainage_msix.py")),
         Path(__file__).resolve(), A / "comparer_vc.py", A / "canaux.rs", A / "extensions.rs",
+        NOVA / "boot/collecte-pci/verifier_lecture_cpu.py",
+        A / "lecture_cpu.rs", FIXTURES / "lecture_cpu.rs", FIXTURES / "peg.pci",
         A / "parcours_natif_tests.rs", FIXTURES / "canaux.rs", FIXTURES / "bbc3949a.txt",
         FIXTURES / "capacites.tsv", A / "comparer_ecam.py",
         A / "comparer_inactif.py", A / "bar_passif.rs", FIXTURES / "inactives.rs",
@@ -335,6 +337,9 @@ def verifier_hotes(d, ancien, compacte, fine, inactives, vc_historique, historiq
                         elif json.loads((d/"qualification.json").read_bytes())["image"]=="4f137611c538f00e427e73c88cae11fe36476df90d67fe7eb37d32cd306e4676":
                             exiger(h(d/"hotes-bar.json")=="eaa2ca6be2d2c5f22bcbbec3a22ed4de24acbfc65a2de10e39c2849ba3d3e4cf",
                                    "Manifeste de l’attribution PI")
+                        elif json.loads((d/"qualification.json").read_bytes())["image"]=="99d5bb00ac1f64477361832bb35184ab43d71b2a44c2608300f2918a3f339549":
+                            exiger(h(d/"hotes-bar.json")=="05d68ba0a21a4f5d43eabe078e3c5aa4392fa45c9a5bef963d0964b913b0e2de",
+                                   "Manifeste historique du confinement")
                         else:
                             exiger(j["sources"] == sources(), "Origine des projections, témoins et code de rejeu")
                         verifier_dpc(j,historique)
@@ -493,8 +498,20 @@ def verifier(d, police, image=None, exiger_reseau=False):
                     exiger(f"Spleen {mode} grille {grille} | 195 glyphes conformes" in rendu,"Matrice Spleen")
                 taille="compacte" if compacte else "fine" if fine else "native"
                 exiger(f"A8 Console paginee Spleen {taille} | journal RAM" in q["cas"]["standard"]["serie"],"Grille du candidat")
+            # Les anciens manifestes sont figés par SHA. Le nouveau parcours
+            # revalide le pont et son ascendance avant de consulter la feuille.
+            projection=dpc and not historique and q["image"] not in (
+                "3415574ccd79241d2a7ff5a11f96271a7817b6ceee2600d14bf7eec2d72df58b",
+                "4f137611c538f00e427e73c88cae11fe36476df90d67fe7eb37d32cd306e4676",
+                "99d5bb00ac1f64477361832bb35184ab43d71b2a44c2608300f2918a3f339549")
+            if projection:
+                exiger("PEG simulation | 5696/97 + fin 900 simulee | 2 lectures CPU | veto VSEC DMA IRQ USB conserve" in journal
+                       and "PEG simulation | portee absente sans lecture | autre fabricant | lien substitue interdit" in journal,
+                       "Lecture CPU sans délégation")
+                exiger("PEG simulation | rejets de route, chaine, fenetres et derive tardive | lot invalide" in journal,
+                       "Contre-épreuves du lien PEG")
             for ligne in ("PCIEXBAR=c0000000 MCFG=0..88 DRHD=4 retraits=2362",
-                          "fonctions=16 QR_complets=10 tailles_EFI=12 ressources_Windows_separees=30 exclusions=22 retraits=5951",
+                          "fonctions=16 QR_complets=10 tailles_EFI=12 ressources_Windows_separees=30 exclusions=22 retraits="+("5963" if projection else "5951"),
                           "fonctions=21 QR_complets=16 tailles_EFI=14 ressources_Windows_separees=25 exclusions=28 retraits=12643"):
                 exiger(journal.count("simulation "+ligne)==1, "Population "+arch)
             exiger(journal.count("SPI=0 pointeurs_suivis=0")==2 and

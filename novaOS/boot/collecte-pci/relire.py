@@ -202,7 +202,7 @@ def decoder(brut, *, transport="QR"):
         fs=[r for r in annexe if r["type"]=="fonction_native"]
         us=[r for r in annexe if r["type"]=="unite_native"]
         cs=[r for r in annexe if r["type"]=="cartes_natives"]
-        exiger(len(cs)==b["index"]-1, "Version ou cartes manquantes")
+        exiger(len(cs)==int(b["index"]>=2), "Version ou cartes manquantes")
         usb=[r for r in annexe if r["type"]=="origine_usb"]
         exiger(len(usb)<=len(cs),"Origine USB dupliquée ou sans cartes")
         if cs:
@@ -227,10 +227,79 @@ def decoder(brut, *, transport="QR"):
                "Annexe native incomplète ou désordonnée")
         exiger(len({r["bdf"] for r in fs})==len(fs),"BDF natif dupliqué")
         exiger(b["veto"] or all(r["indicateur"]==0 for r in fs),"Refus sans veto")
-        exiger(not (b["veto"] or b["indicateur"]) or not any(r["indicateur"]==0 for r in us),
-               "Admission contradictoire")
+        if b["index"]==3:
+            # Seul ce format sépare les observations CPU et le veto matériel.
+            # Le lecteur vérifie la cohérence des mots exportés. Il ne crée
+            # jamais de bail et ne prétend pas réattester les mappings du BSP.
+            b["lecture_cpu_seule"]=frontiere_cpu(b,fs,us,cs[0]["groupes"])
+            b["activation_autorisee"]=False
+        else:
+            exiger(not (b["veto"] or b["indicateur"]) or not any(r["indicateur"]==0 for r in us),
+                   "Admission contradictoire")
         doc.update(schema="NovaOS/PCI/1+natif"+str(b["index"]),sha256_efi=hashlib.sha256(prefixe_efi(brut,b)).hexdigest())
     return doc
+
+
+def frontiere_cpu(b,fs,us,groupes):
+    refuses=[f for f in fs if f["indicateur"]]
+    exiger(not b["indicateur"] and not b["arret"] and b["retraits"] and
+           len(refuses)==1 and refuses[0]["indicateur"]==1 and
+           refuses[0]["motif"]==b["veto"] and b["veto"].startswith("VSEC "),
+           "Veto matériel ou retrait incohérent")
+    feuille=refuses[0]
+    def mots(f):
+        w={x["offset"]:int(x["brut"],16) for x in f["mots"]}
+        exiger(len(w)==len(f["mots"]) and w.get(0)==int(f["ident_efi"],16)
+               and w.get(8)==int(f["classe_efi"],16),"Identité ou stabilité PCI")
+        return w
+    bus=int(feuille["bdf"][5:7],16)
+    exiger(feuille["bdf"]==f"0000:{bus:02x}:00.0" and bus and
+           sum(f["bdf"][0:7]==feuille["bdf"][0:7] for f in fs)==1,"Feuille ambiguë")
+    ports=[f for f in fs if f["bdf"]=="0000:00:01.0" and
+           (f["ident_efi"],f["classe_efi"])==("19018086","06040007")]
+    exiger(len(ports)==1 and any((f["bdf"],f["ident_efi"],f["classe_efi"])==
+          ("0000:00:00.0","19108086","06000007") for f in fs),"Profil du pont")
+    w=mots(ports[0])
+    exiger({4,12,24,32,36,60}<=w.keys() and w[4]&2 and (w[12]>>16)&127==1 and
+           w[24]&0xffffff==bus*0x10100 and not (w[60]>>16)&0x4c,"Contrôle du pont")
+    fenetres=[]
+    for o in (32,36):
+        x=w[o]
+        fmt=x&15
+        exiger(fmt==((x>>16)&15) and fmt<=int(o==36),"Format de fenêtre")
+        a,z=(x&0xfff0)<<16,(x&0xfff00000)|0xfffff
+        if fmt:
+            exiger(40 in w and 44 in w,"Fenêtre tronquée")
+            a|=w[40]<<32
+            z|=w[44]<<32
+        exiger(a<=z<2**64-1 and all(z<i or j<=a for i,j in fenetres),"Fenêtres ambiguës")
+        fenetres.append([a,z+1])
+    e=mots(feuille)
+    p=256
+    pris=set()
+    opaque=False
+    while p:
+        exiger(p>=256 and p in e and p not in pris and e[p] not in (0,0xffffffff),
+               "Chaîne PCIe incomplète")
+        pris.add(p)
+        if e[p]&0xffff==11:
+            exiger(p+4 not in pris and p+4 in e and (e[p]>>16)&15==1,"Enveloppe VSEC absente")
+            n=e[p+4]>>20
+            exiger(8<=n<=4096-p and n%4==0 and not any(p+8<=o<p+n for o in e)
+                   and not any(p<o<p+n for o in pris),
+                   "Corps VSEC lu ou mal borné")
+            pris.update(range(p+4,p+n,4))
+            opaque=True
+        p=e[p]>>20
+    exiger(opaque and groupes and groupes[0]["cible"]=="MCHBAR" and us,"Preuve CPU incomplète")
+    lues={u["base"] for u in us if not u["indicateur"]}
+    for g in groupes:
+        if g["cible"]=="DRHD" and g["base"] not in lues:
+            continue
+        a=int(g["base"],16)
+        exiger(a>=0x100000 and all(a+g["octets"]<=i or j<=a for i,j in fenetres),
+               "Lecture vers une fenêtre aval")
+    return dict(pont=ports[0]["bdf"],feuille=feuille["bdf"],fenetres_fin_exclue=fenetres)
 
 
 def prefixe_efi(brut,bilan):
@@ -296,7 +365,7 @@ def natif(r,kind,cause,index,adresse,data,pos):
     r.pop("statut_efi")
     r["champ_natif"]=f"{adresse:016x}"
     if kind==12:
-        exiger(index in (1,2) and cause<=1 and len(data)>=16,"Version du bilan natif")
+        exiger(index in (1,2,3) and cause<=1 and len(data)>=16,"Version du bilan natif")
         fin,n,m,v,a=struct.unpack_from("<IIIHH",data)
         exiger(fin==pos and len(data)==16+v+a,"Frontière EFI ou longueur du bilan")
         r.update(octets_efi=fin,fonctions=n,unites=m,retraits=adresse,retrait_incertain=bool(cause),

@@ -89,6 +89,18 @@ impl<'a> Annexe<'a> {
         Ok(())
     }
 
+    // v3 distingue un veto matériel persistant des observations CPU.
+    // Ne jamais produire ce format sans cartes et sans veto.
+    pub fn lecture_cpu(&mut self) -> R<()> {
+        let p=self.debut;
+        if self.data[p+1]!=0 || self.data[p+2]!=2 || self.data[p+28..p+30]==[0,0]
+            || self.data[p+30..p+32]!=[0,0] {
+            return Err("annexe CPU sans preuve");
+        }
+        self.data[p+2]=3;
+        Ok(())
+    }
+
     pub fn cartes(&mut self, c: &Cartes) -> R<()> {
         if !c.0.is_empty() {
             self.ouvrir(15, 0, 1, 0, c.0.len())?;

@@ -12,6 +12,7 @@ mod lecture;
 #[path = "../../kernel/src/memory/mmio_passif.rs"]
 mod mmio;
 mod rapport;
+mod annexe_optique;
 use rapport::{Fonction, apertures::Ressources, decodeurs::Portee, natives::Registre};
 mod admission_a8 {
     pub(crate) use crate::rapport;
