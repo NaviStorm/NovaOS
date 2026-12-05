@@ -1,0 +1,654 @@
+{
+  "5684": {
+    "sha256": "0d5dfb3bb4ef28eae2f892b6ead2730150ff10f18d6109cf4d318c06d17857ce",
+    "octets": 13992,
+    "ancien": 30,
+    "1920x1080": [
+      {
+        "codec": "zstd",
+        "version": "ruzstd 0.9.1 Fastest",
+        "octets": 3169,
+        "pourcent_restant": 22.65,
+        "qr": 2,
+        "pas": 5,
+        "colonnes": 2,
+        "encodage_ns": 86868,
+        "decodage_ns": 38666,
+        "rendu_ns": 8010667,
+        "essais": {
+          "planche": {
+            "images": 1,
+            "etat": "OK",
+            "lecture_ns": 125617208
+          },
+          "planche_jpeg": {
+            "images": 1,
+            "etat": "OK",
+            "lecture_ns": 150084541
+          },
+          "individuelles_jpeg": {
+            "images": 2,
+            "etat": "OK",
+            "lecture_ns": 438717750
+          }
+        }
+      },
+      {
+        "codec": "deflate",
+        "version": "1.2.12",
+        "octets": 2196,
+        "pourcent_restant": 15.69,
+        "qr": 2,
+        "pas": 6,
+        "colonnes": 2,
+        "encodage_ns": 129396,
+        "decodage_ns": 5625,
+        "rendu_ns": 5929042,
+        "essais": {
+          "planche": {
+            "images": 1,
+            "etat": "OK",
+            "lecture_ns": 134343333
+          },
+          "planche_jpeg": {
+            "images": 1,
+            "etat": "OK",
+            "lecture_ns": 126499500
+          },
+          "individuelles_jpeg": {
+            "images": 2,
+            "etat": "OK",
+            "lecture_ns": 367408750
+          }
+        }
+      },
+      {
+        "codec": "lz4",
+        "version": "1.11.1",
+        "octets": 3696,
+        "pourcent_restant": 26.42,
+        "qr": 3,
+        "pas": 3,
+        "colonnes": 3,
+        "encodage_ns": 7458,
+        "decodage_ns": 2750,
+        "rendu_ns": 10707834,
+        "essais": {
+          "planche": {
+            "images": 1,
+            "etat": "OK",
+            "lecture_ns": 221078916
+          },
+          "planche_jpeg": {
+            "images": 1,
+            "etat": "OK",
+            "lecture_ns": 413423500
+          },
+          "individuelles_jpeg": {
+            "images": 3,
+            "etat": "OK",
+            "lecture_ns": 707334958
+          }
+        }
+      },
+      {
+        "codec": "brut",
+        "version": "NVP2",
+        "octets": 13992,
+        "pourcent_restant": 100.0,
+        "qr": 18,
+        "pas": 2,
+        "colonnes": 8,
+        "encodage_ns": 0,
+        "decodage_ns": 83,
+        "rendu_ns": 25635333,
+        "essais": {
+          "planche": {
+            "images": 1,
+            "etat": "OK",
+            "lecture_ns": 265631541
+          },
+          "planche_jpeg": {
+            "images": 1,
+            "etat": "Collecte incompl\u00e8te | photos manquantes 5, 6, 8, 9, 10, 12, 13, 14",
+            "lecture_ns": 624304875
+          },
+          "individuelles_jpeg": {
+            "images": 18,
+            "etat": "OK",
+            "lecture_ns": 3266823792
+          }
+        }
+      }
+    ],
+    "1366x768": [
+      {
+        "codec": "zstd",
+        "version": "ruzstd 0.9.1 Fastest",
+        "octets": 3169,
+        "pourcent_restant": 22.65,
+        "qr": 2,
+        "pas": 4,
+        "colonnes": 2,
+        "encodage_ns": 88443,
+        "decodage_ns": 39645,
+        "rendu_ns": 7961125,
+        "essais": {
+          "planche": {
+            "images": 1,
+            "etat": "OK",
+            "lecture_ns": 108904666
+          },
+          "planche_jpeg": {
+            "images": 1,
+            "etat": "OK",
+            "lecture_ns": 135774667
+          },
+          "individuelles_jpeg": {
+            "images": 2,
+            "etat": "OK",
+            "lecture_ns": 596647292
+          }
+        }
+      },
+      {
+        "codec": "deflate",
+        "version": "1.2.12",
+        "octets": 2196,
+        "pourcent_restant": 15.69,
+        "qr": 2,
+        "pas": 4,
+        "colonnes": 2,
+        "encodage_ns": 128542,
+        "decodage_ns": 5542,
+        "rendu_ns": 5779042,
+        "essais": {
+          "planche": {
+            "images": 1,
+            "etat": "OK",
+            "lecture_ns": 102379417
+          },
+          "planche_jpeg": {
+            "images": 1,
+            "etat": "OK",
+            "lecture_ns": 126057042
+          },
+          "individuelles_jpeg": {
+            "images": 2,
+            "etat": "OK",
+            "lecture_ns": 476451000
+          }
+        }
+      },
+      {
+        "codec": "lz4",
+        "version": "1.11.1",
+        "octets": 3696,
+        "pourcent_restant": 26.42,
+        "qr": 5,
+        "pas": 3,
+        "colonnes": 3,
+        "encodage_ns": 7250,
+        "decodage_ns": 2750,
+        "rendu_ns": 8725250,
+        "essais": {
+          "planche": {
+            "images": 1,
+            "etat": "OK",
+            "lecture_ns": 121343500
+          },
+          "planche_jpeg": {
+            "images": 1,
+            "etat": "OK",
+            "lecture_ns": 368529750
+          },
+          "individuelles_jpeg": {
+            "images": 5,
+            "etat": "OK",
+            "lecture_ns": 934552584
+          }
+        }
+      },
+      {
+        "codec": "brut",
+        "version": "NVP2",
+        "octets": 13992,
+        "pourcent_restant": 100.0,
+        "qr": 8,
+        "pas": 2,
+        "colonnes": 4,
+        "encodage_ns": 0,
+        "decodage_ns": 42,
+        "rendu_ns": 24904959,
+        "essais": {
+          "planche": {
+            "images": 1,
+            "etat": "OK",
+            "lecture_ns": 729154458
+          },
+          "planche_jpeg": {
+            "images": 1,
+            "etat": "Aucune page optique",
+            "lecture_ns": 524521709
+          },
+          "individuelles_jpeg": {
+            "images": 8,
+            "etat": "Aucune page optique",
+            "lecture_ns": 2117722833
+          }
+        }
+      }
+    ],
+    "1024x768": [
+      {
+        "codec": "zstd",
+        "version": "ruzstd 0.9.1 Fastest",
+        "octets": 3169,
+        "pourcent_restant": 22.65,
+        "qr": 2,
+        "pas": 3,
+        "colonnes": 2,
+        "encodage_ns": 86935,
+        "decodage_ns": 37479,
+        "rendu_ns": 7797667,
+        "essais": {
+          "planche": {
+            "images": 1,
+            "etat": "OK",
+            "lecture_ns": 138628834
+          },
+          "planche_jpeg": {
+            "images": 1,
+            "etat": "OK",
+            "lecture_ns": 132056333
+          },
+          "individuelles_jpeg": {
+            "images": 2,
+            "etat": "OK",
+            "lecture_ns": 452833125
+          }
+        }
+      },
+      {
+        "codec": "deflate",
+        "version": "1.2.12",
+        "octets": 2196,
+        "pourcent_restant": 15.69,
+        "qr": 2,
+        "pas": 3,
+        "colonnes": 2,
+        "encodage_ns": 127312,
+        "decodage_ns": 5583,
+        "rendu_ns": 5694875,
+        "essais": {
+          "planche": {
+            "images": 1,
+            "etat": "OK",
+            "lecture_ns": 122378417
+          },
+          "planche_jpeg": {
+            "images": 1,
+            "etat": "OK",
+            "lecture_ns": 169769458
+          },
+          "individuelles_jpeg": {
+            "images": 2,
+            "etat": "OK",
+            "lecture_ns": 445419917
+          }
+        }
+      },
+      {
+        "codec": "lz4",
+        "version": "1.11.1",
+        "octets": 3696,
+        "pourcent_restant": 26.42,
+        "qr": 5,
+        "pas": 2,
+        "colonnes": 4,
+        "encodage_ns": 7292,
+        "decodage_ns": 2708,
+        "rendu_ns": 8487458,
+        "essais": {
+          "planche": {
+            "images": 1,
+            "etat": "OK",
+            "lecture_ns": 105334875
+          },
+          "planche_jpeg": {
+            "images": 1,
+            "etat": "OK",
+            "lecture_ns": 114726375
+          },
+          "individuelles_jpeg": {
+            "images": 5,
+            "etat": "OK",
+            "lecture_ns": 850997750
+          }
+        }
+      },
+      {
+        "codec": "brut",
+        "octets": 13992,
+        "qr": 0,
+        "refus": "REFUS QR complet trop grand pour ecran | aucun fragment affiche",
+        "essais": {}
+      }
+    ]
+  },
+  "5687": {
+    "sha256": "3a4b2af821ed42a294320aab62c331093696513f4ff45edba4028cf0d8809f57",
+    "octets": 17422,
+    "ancien": 37,
+    "1920x1080": [
+      {
+        "codec": "zstd",
+        "version": "ruzstd 0.9.1 Fastest",
+        "octets": 3565,
+        "pourcent_restant": 20.46,
+        "qr": 2,
+        "pas": 5,
+        "colonnes": 2,
+        "encodage_ns": 101155,
+        "decodage_ns": 38250,
+        "rendu_ns": 8080208,
+        "essais": {
+          "planche": {
+            "images": 1,
+            "etat": "OK",
+            "lecture_ns": 130167292
+          },
+          "planche_jpeg": {
+            "images": 1,
+            "etat": "OK",
+            "lecture_ns": 152841666
+          },
+          "individuelles_jpeg": {
+            "images": 2,
+            "etat": "OK",
+            "lecture_ns": 467229916
+          }
+        }
+      },
+      {
+        "codec": "deflate",
+        "version": "1.2.12",
+        "octets": 2447,
+        "pourcent_restant": 14.05,
+        "qr": 2,
+        "pas": 5,
+        "colonnes": 2,
+        "encodage_ns": 164021,
+        "decodage_ns": 7750,
+        "rendu_ns": 7556458,
+        "essais": {
+          "planche": {
+            "images": 1,
+            "etat": "OK",
+            "lecture_ns": 139040541
+          },
+          "planche_jpeg": {
+            "images": 1,
+            "etat": "OK",
+            "lecture_ns": 146643292
+          },
+          "individuelles_jpeg": {
+            "images": 2,
+            "etat": "OK",
+            "lecture_ns": 446471792
+          }
+        }
+      },
+      {
+        "codec": "lz4",
+        "version": "1.11.1",
+        "octets": 4026,
+        "pourcent_restant": 23.11,
+        "qr": 3,
+        "pas": 3,
+        "colonnes": 3,
+        "encodage_ns": 8167,
+        "decodage_ns": 3000,
+        "rendu_ns": 10907375,
+        "essais": {
+          "planche": {
+            "images": 1,
+            "etat": "OK",
+            "lecture_ns": 162691834
+          },
+          "planche_jpeg": {
+            "images": 1,
+            "etat": "OK",
+            "lecture_ns": 421480250
+          },
+          "individuelles_jpeg": {
+            "images": 3,
+            "etat": "OK",
+            "lecture_ns": 705361542
+          }
+        }
+      },
+      {
+        "codec": "brut",
+        "version": "NVP2",
+        "octets": 17422,
+        "pourcent_restant": 100.0,
+        "qr": 22,
+        "pas": 2,
+        "colonnes": 8,
+        "encodage_ns": 0,
+        "decodage_ns": 83,
+        "rendu_ns": 30963208,
+        "essais": {
+          "planche": {
+            "images": 1,
+            "etat": "OK",
+            "lecture_ns": 315169833
+          },
+          "planche_jpeg": {
+            "images": 1,
+            "etat": "Collecte incompl\u00e8te | photos manquantes 2, 9, 11, 12, 13, 14, 16",
+            "lecture_ns": 877435750
+          },
+          "individuelles_jpeg": {
+            "images": 22,
+            "etat": "Collecte incompl\u00e8te | photos manquantes 1",
+            "lecture_ns": 4442682417
+          }
+        }
+      }
+    ],
+    "1366x768": [
+      {
+        "codec": "zstd",
+        "version": "ruzstd 0.9.1 Fastest",
+        "octets": 3565,
+        "pourcent_restant": 20.46,
+        "qr": 2,
+        "pas": 4,
+        "colonnes": 2,
+        "encodage_ns": 109043,
+        "decodage_ns": 38333,
+        "rendu_ns": 8174000,
+        "essais": {
+          "planche": {
+            "images": 1,
+            "etat": "OK",
+            "lecture_ns": 106386584
+          },
+          "planche_jpeg": {
+            "images": 1,
+            "etat": "OK",
+            "lecture_ns": 125532584
+          },
+          "individuelles_jpeg": {
+            "images": 2,
+            "etat": "OK",
+            "lecture_ns": 579299083
+          }
+        }
+      },
+      {
+        "codec": "deflate",
+        "version": "1.2.12",
+        "octets": 2447,
+        "pourcent_restant": 14.05,
+        "qr": 2,
+        "pas": 4,
+        "colonnes": 2,
+        "encodage_ns": 164458,
+        "decodage_ns": 7583,
+        "rendu_ns": 7492875,
+        "essais": {
+          "planche": {
+            "images": 1,
+            "etat": "OK",
+            "lecture_ns": 107486292
+          },
+          "planche_jpeg": {
+            "images": 1,
+            "etat": "OK",
+            "lecture_ns": 129691583
+          },
+          "individuelles_jpeg": {
+            "images": 2,
+            "etat": "OK",
+            "lecture_ns": 550808292
+          }
+        }
+      },
+      {
+        "codec": "lz4",
+        "version": "1.11.1",
+        "octets": 4026,
+        "pourcent_restant": 23.11,
+        "qr": 6,
+        "pas": 3,
+        "colonnes": 3,
+        "encodage_ns": 8000,
+        "decodage_ns": 2917,
+        "rendu_ns": 10228375,
+        "essais": {
+          "planche": {
+            "images": 1,
+            "etat": "OK",
+            "lecture_ns": 133142458
+          },
+          "planche_jpeg": {
+            "images": 1,
+            "etat": "OK",
+            "lecture_ns": 262819917
+          },
+          "individuelles_jpeg": {
+            "images": 6,
+            "etat": "OK",
+            "lecture_ns": 967211167
+          }
+        }
+      },
+      {
+        "codec": "brut",
+        "octets": 17422,
+        "qr": 0,
+        "refus": "REFUS QR complet trop grand pour ecran | aucun fragment affiche",
+        "essais": {}
+      }
+    ],
+    "1024x768": [
+      {
+        "codec": "zstd",
+        "version": "ruzstd 0.9.1 Fastest",
+        "octets": 3565,
+        "pourcent_restant": 20.46,
+        "qr": 2,
+        "pas": 3,
+        "colonnes": 2,
+        "encodage_ns": 107800,
+        "decodage_ns": 39104,
+        "rendu_ns": 8782834,
+        "essais": {
+          "planche": {
+            "images": 1,
+            "etat": "OK",
+            "lecture_ns": 159253042
+          },
+          "planche_jpeg": {
+            "images": 1,
+            "etat": "OK",
+            "lecture_ns": 146342792
+          },
+          "individuelles_jpeg": {
+            "images": 2,
+            "etat": "OK",
+            "lecture_ns": 510144958
+          }
+        }
+      },
+      {
+        "codec": "deflate",
+        "version": "1.2.12",
+        "octets": 2447,
+        "pourcent_restant": 14.05,
+        "qr": 2,
+        "pas": 3,
+        "colonnes": 2,
+        "encodage_ns": 164125,
+        "decodage_ns": 7583,
+        "rendu_ns": 7384958,
+        "essais": {
+          "planche": {
+            "images": 1,
+            "etat": "OK",
+            "lecture_ns": 138787333
+          },
+          "planche_jpeg": {
+            "images": 1,
+            "etat": "OK",
+            "lecture_ns": 123984666
+          },
+          "individuelles_jpeg": {
+            "images": 2,
+            "etat": "OK",
+            "lecture_ns": 405794209
+          }
+        }
+      },
+      {
+        "codec": "lz4",
+        "version": "1.11.1",
+        "octets": 4026,
+        "pourcent_restant": 23.11,
+        "qr": 6,
+        "pas": 2,
+        "colonnes": 4,
+        "encodage_ns": 8042,
+        "decodage_ns": 3000,
+        "rendu_ns": 10012166,
+        "essais": {
+          "planche": {
+            "images": 1,
+            "etat": "OK",
+            "lecture_ns": 103418000
+          },
+          "planche_jpeg": {
+            "images": 1,
+            "etat": "OK",
+            "lecture_ns": 122605000
+          },
+          "individuelles_jpeg": {
+            "images": 6,
+            "etat": "OK",
+            "lecture_ns": 972576333
+          }
+        }
+      },
+      {
+        "codec": "brut",
+        "octets": 17422,
+        "qr": 0,
+        "refus": "REFUS QR complet trop grand pour ecran | aucun fragment affiche",
+        "essais": {}
+      }
+    ]
+  }
+}

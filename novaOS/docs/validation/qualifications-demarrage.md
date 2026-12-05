@@ -1,5 +1,18 @@
 # Registre des qualifications de démarrage UEFI x86_64
 
+### MSI GE62 6QC et Dynabook TECRA A50-J · image passive fa8940c9
+
+La MOA valide STANDARD et QR sur chaque PC pour le [candidat DPC](v025-dpc-vsec/README.md), SHA-256 `fa8940c9962d0048f68580106bce46b9dea74eece9cefec3d86a1b502ecde441`. Les photographies et les deux [relevés QR intégraux](v025-collecte-groupee/materiel.md) documentent les résultats suivants. Les valeurs des films sont celles des démarrages QR.
+
+| Machine | Film | Pages | Fonctions | Retraits vérifiés | DRHD admises | Obstacle |
+|---|---|---:|---:|---:|---:|---|
+| MSI | IMG_5684 | 30/30 | 16/16 | 996 | 0/2 | VSEC GM107 |
+| Dynabook | IMG_5687 | 37/37 | 21/21 | 1 011 | 0/4 | DPC 9A25 sur 00:07.1 |
+
+Aucun retrait incertain, aucun pilote actif. Sur Dynabook, le port 9A23 et le passage VC sont confirmés. L'acceptation porte sur le diagnostic passif. Absence d'E/S internes, isolation DMA et durabilité USB non mesurées physiquement. Les contrôles individuels de l'empreinte source, de la relecture du support et du retour Windows ne sont pas communiqués.
+
+Le [candidat suivant](v025-collecte-groupee/README.md) dispose de preuves de laboratoire. Aucun résultat physique de cette entrée ne lui est transféré. A8 reste fermé.
+
 ### MSI GE62 6QC et Dynabook TECRA A50-J · image passive fab25cc7
 
 La MOA rattache les relevés suivants au [candidat VC](v025-pcie-vc/README.md), SHA-256 `fab25cc799538383d247565a44d93d64ce562435a12bf805c097ec2265d23c43`. Il s'agit de transcriptions, conservées dans [la fixture brute](../../boot/preparation-a8/rejeu_bar/fab25cc7.txt). La date, l'association individuelle photo/entrée, la vérification de la clé et le retour Windows ne sont pas communiqués pour ces relevés.

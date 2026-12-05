@@ -1,0 +1,29 @@
+# Décisions techniques et sources / Engineering decisions and sources
+
+[FR](README.md) · [EN](README.en.md) · [Mesures physiques / Physical evidence](materiel.md) · [Export](usb.md)
+
+Étude de comportement en lecture seule. Aucun code de pilote copié. Les licences citées portent sur les fichiers consultés, avec leurs avis individuels. Le moteur NovaOS reste MIT. Les spécifications sont citées sans redistribution.
+
+Read-only behavioural study. No driver code was copied. Licences below refer to the consulted files with their individual notices. NovaOS remains MIT. Specifications are linked without redistribution.
+
+## PCIe et domaines / PCIe and domains
+
+- [Correctif Linux originel](https://github.com/torvalds/linux/commit/5459c0b7046752e519a646e1c2404852bb628459) et [table ultérieure](https://github.com/torvalds/linux/blob/97d73c8251226cf27cc6656b4c542869bb8c69fa/drivers/pci/quirks.c#L6514). Comparaison automatique des 19 identifiants avec l'arbre Linux local. La mesure matérielle garde sa valeur brute. Le correctif Linux de lecture de journal ne justifie aucune lecture de journal dans NovaOS. / Automated comparison with all 19 IDs in the local Linux tree. Keep the raw observation. The Linux log handling workaround grants no permission to read the log here.
+- [Registres et références NVIDIA, dont la correction de +61C](../v025-dpc-vsec/references.md). [En-tête GM107](https://github.com/NVIDIA/open-gpu-kernel-modules/blob/f6913565e860631c94879f463d0f3e0a7e7da9e2/src/common/inc/swref/published/maxwell/gm107/dev_nv_pcfg_xve_addendum.h) et [code BIF](https://github.com/NVIDIA/open-gpu-kernel-modules/blob/f6913565e860631c94879f463d0f3e0a7e7da9e2/src/nvidia/src/kernel/gpu/bif/arch/maxwell/kernel_bif_gm107.c), 620.85.02, avis MIT. Aucun transfert des définitions Turing. / No inference from Turing.
+- [Nouveau Linux](https://github.com/torvalds/linux/tree/97d73c8251226cf27cc6656b4c542869bb8c69fa/drivers/gpu/drm/nouveau/nvkm) (fichiers MIT), `engine/device/base.c:1879`, `subdev/pci/gk104.c:207`, `subdev/bar/gm107.c:27–65`. [Port NetBSD](https://github.com/NetBSD/src/blob/1a3a45d2654724700b89ad0b1fa6ecdb271318f9/sys/external/bsd/drm2/dist/drm/nouveau/nvkm/engine/device/nouveau_nvkm_engine_device_base.c#L1986). La sélection des opérations PCI et BAR et la fenêtre de configuration à 88000 sur 1000 hex concernent un pilote qui a déjà la carte en charge. Le port reprend la même famille de code. Il manque encore la preuve des effets au repos et de l'exhaustivité des exclusions. / PCI and BAR dispatch and the 0x1000 configuration window at 0x88000 apply to an owning driver. The BSD port shares that code lineage. Passive read effects and complete exclusions remain unproved.
+
+## Support de démarrage / Boot medium
+
+[UEFI 2.10, image chargée](https://uefi.org/specs/UEFI/2.10/09_Protocols_EFI_Loaded_Image.html) et [protocoles de média](https://uefi.org/specs/UEFI/2.10/13_Protocols_Media_Access.html). Le handle initial permet de remonter au chemin. Les protocoles de fichiers peuvent modifier les métadonnées. Même avec Block I/O borné, MediaId et FlushBlocks, il faut établir la continuité et les effets du firmware. / Trace the device path from the loaded image. File operations can change metadata. Bounded Block I/O, MediaId and FlushBlocks still require continuity and firmware-side checks.
+
+[xHCI 1.2b, §4 et arrêt d'endpoint](https://cdrdv2-public.intel.com/625472/625472_xHCI_Rev1_2b.pdf#page=118) et [USB Mass Storage BOT 1.0, §6](https://www.usb.org/sites/default/files/usbmassbulk_10.pdf). Distinguer consommation des descripteurs, événement de fin, CSW et durabilité du média. Un succès USB seul ne prouve pas la synchronisation. / Distinguish descriptor consumption, completion events, CSW and medium durability. USB success alone does not prove a flush.
+
+| Arbre consulté / Tree | Chemins, lignes / Files, lines | Conséquence / Consequence |
+|---|---|---|
+| [Linux 7.4-rc2 local en lecture seule](https://github.com/torvalds/linux/tree/97d73c8251226cf27cc6656b4c542869bb8c69fa/drivers) GPL-2.0 | `usb/host/pci-quirks.c:1159`, `xhci.c:121`, `xhci-ring.c:1194` | Ne jamais forcer la remise après expiration. Vérifier aussi les événements tardifs. / Never force handoff after timeout. Check late completions. |
+| Même arbre / same | `usb/storage/transport.c:604,1112`, `scsi/sd.c:1254,1874` | Vérifier taille, sens, étiquette et résidu BOT. Refuser les tolérances spécifiques et le succès sans synchronisation établie. / Check BOT lengths, direction, tag and residue. Reject device exceptions and unproved flushes. |
+| Même arbre / same | `iommu/intel/dmar.c:215`, `iommu/intel/iommu.c:3262`, `pci/search.c:28`, `pci/pci.c:3723`, `pci/quirks.c:6514–6550` | Relier la fonction réelle au domaine, épuiser les transactions et invalider avant réemploi. / Bind the actual function to its domain, drain and invalidate before reuse. |
+| [FreeBSD](https://github.com/freebsd/freebsd-src/tree/b50c2ed425e85abfc652f7c5b7d6e2f8537727a1/sys) BSD | `dev/usb/controller/xhci.c:432`, `dev/usb/storage/umass.c`, `x86/iommu/intel_ctx.c:189`, `dev/pci/pci.c:1642`, `cam/scsi/scsi_da.c:3520` | Comparer arrêt, contexte, ressources et cache du disque. / Cross-check halt, context, resources and disk cache. |
+| [OpenBSD](https://github.com/openbsd/src/tree/340f39cc909dd7fe3f06c14e31fbe4d0c529ac1b/sys) ISC/BSD | `dev/usb/xhci.c:571`, `dev/usb/umass.c:921,1017`, `dev/pci/pci.c:604` | Vérifier séparément arrêt du contrôleur, chemin de commande et identité PCI. / Verify controller halt, command path and PCI identity independently. |
+
+Le banc v2 conserve sa propre preuve signée de remise. Aucun de ces pilotes ne délivre cette preuve pour les deux PC. Une partition de même nom ou une copie identique ne suffit jamais. / The v2 harness retains its signed handoff proof. None of these drivers supplies that evidence on either PC. A matching label or a bitwise copy is insufficient.

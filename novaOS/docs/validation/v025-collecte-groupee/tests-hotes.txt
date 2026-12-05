@@ -1,0 +1,30 @@
+integrite-court.log
+.................
+----------------------------------------------------------------------
+Ran 17 tests in 0.021s
+
+OK
+CRC de la table des partitions refus
+GPT secondaire refus
+signature secteur FAT32 refus
+FAT première copie refus
+FAT deuxième copie refus
+NOVALOGS absente, GPT cohérente refus
+6 anomalies refusées
+
+transport.log
+....
+----------------------------------------------------------------------
+Ran 4 tests in 0.003s
+
+OK
+
+oracles-final.log
+.........................
+----------------------------------------------------------------------
+Ran 25 tests in 0.087s
+
+OK
+
+famille.log
+19 identifiants concordants
