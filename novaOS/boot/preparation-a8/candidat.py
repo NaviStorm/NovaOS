@@ -135,6 +135,7 @@ def compiler_systeme(out, source, temoin=None, collecte=False, choix_collecte=Fa
             f"\n/NovaOS diagnostic passif\n{chemin}\n    cmdline: {cmdline}\n")
     if choix_collecte:
         menu += f"\n/NovaOS diagnostic passif + collecte QR\n{chemin}\n    cmdline: smp-test\n"
+        menu += f"\n/NovaOS diagnostic passif + QR brut sans compression\n{chemin}\n    cmdline: smp-test qr-brut\n"
     conf = menu.encode("ascii")
     (stage / "limine.conf").write_bytes(conf)
     shutil.copyfile(source / "bin/BOOTX64.EFI", stage / "BOOTX64.EFI")

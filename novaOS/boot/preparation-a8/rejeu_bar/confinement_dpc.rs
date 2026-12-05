@@ -79,7 +79,7 @@ fn releves_et_portee() {
         (0x1001d, 32, 0, Some(4096), true)
     );
     for (i, w) in [
-        (0, 0x9a258086),
+        (0, 0x9a248086),
         (0, 0x9a231234),
         (2, 0x06040002),
         (2, 0x06040101),
@@ -110,6 +110,57 @@ fn releves_et_portee() {
     println!(
         "DPC 9a23 +a00=0001001d +a04=00000020 taille brute=0 fin=1000 simulation port v2 sans FLIT | statut et journal non lus"
     );
+}
+
+// Relevé MOA fa8940c9, 0000:00:07.1. Le lien entrant, le reste
+// de la fonction et les autres variantes de la boucle sont simulés.
+#[test]
+fn famille_intel_et_second_port() {
+    let mut p = page(true);
+    p[0] = 0x9a25_8086;
+    p[16] = 0x0142_0010;
+    assert_eq!((p[2], p[640], p[641]), (0x06040001, 0x0001001d, 0x20));
+    assert!(include_str!("dynabook.pci").contains("qr 0000:00:07.1 9a258086 00100007 06040001"));
+    let (v, r) = voir(&p);
+    v.unwrap();
+    let r = r.unwrap();
+    assert_eq!((r.flags, r.annonce(), r.opaque, r.fin), (0x142, 0, true, Some(4096)));
+    assert!(!r.flit());
+    let attendus = [
+        0x461f, 0x462f, 0x463f, 0x466e, 0x8a1d, 0x8a1f, 0x8a21, 0x8a23,
+        0x9a23, 0x9a25, 0x9a27, 0x9a29, 0x9a2b, 0x9a2d, 0x9a2f, 0x9a31,
+        0xa72f, 0xa73f, 0xa76e,
+    ];
+    // Vérifier également les trous et les limites des familles Intel.
+    for id in 0..=0xffffu32 {
+        let ident = id << 16 | 0x8086;
+        assert_eq!(super::rapport::natives::extensions::interdit(ident, 0xa08),
+                   attendus.contains(&id));
+    }
+    for id in attendus {
+        p[0] = id << 16 | 0x8086;
+        let (v, r) = voir(&p);
+        v.unwrap();
+        let r = r.unwrap();
+        assert!(r.opaque && r.annonce() == 0 && r.fin == Some(4096));
+        for (i, w) in [(0, id << 16 | 0x1234), (2, 0x06040002), (3, 0),
+                       (16, 0x81420010), (640, 0x1001001d), (641, 0x21),
+                       (641, 0x120), (641, 0x2020), (64, 0xa0810003)] {
+            let mut q = p;
+            q[i] = w;
+            assert!(lire(|o| { assert!(o < 0xa08); q[o / 4] }).0.is_err(), "{id:x} {i} {w:x}");
+        }
+        let n = Cell::new(0);
+        assert!(lire(|o| {
+            assert!(o < 0xa08);
+            if o == 0xa04 {
+                n.set(n.get()+1);
+                if n.get() > 1 { return 0x420; }
+            }
+            p[o/4]
+        }).0.is_err());
+    }
+    println!("DPC 9a25 flags=0142 +a00=0001001d +a04=00000020 | 19 variantes et contre-epreuves | aucune lecture du journal");
 }
 
 #[test]

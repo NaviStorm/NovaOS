@@ -21,23 +21,86 @@ def exiger(condition, message):
         raise ValueError(message)
 
 
+V2 = struct.Struct(">4sBBHHHII32s")
+FORMATS = (800, 1200, 1800, 2250)
+
+
+def decompresser(flux, taille):
+    # Une trame ordinaire sans dictionnaire. Taille de sortie imposée même
+    # si le compresseur a omis Frame_Content_Size. Pas de chaîne de trames.
+    import ctypes as c
+    exiger(16 <= taille <= MAXIMUM and 6 <= len(flux) < taille and
+           flux[:4] == b"\x28\xb5\x2f\xfd" and not flux[4] & 0x1b, "En-tête Zstandard")
+    if not flux[4] & 32:
+        exiger(flux[5] <= 80, "Fenêtre Zstandard supérieure à 1 Mio")
+    # Pas de recherche de dylib relative au dossier des photos.
+    for nom in ("/opt/homebrew/opt/zstd/lib/libzstd.1.dylib",
+                "/usr/local/opt/zstd/lib/libzstd.1.dylib",
+                "/usr/local/lib/libzstd.1.dylib", "libzstd.so.1" if sys.platform.startswith("linux") else None):
+        if nom:
+            try:
+                z = c.CDLL(nom)
+                break
+            except OSError:
+                pass
+    else:
+        raise ValueError("libzstd absente | utiliser le lecteur avec Zstandard ou le mode QR brut")
+    pointeur, nombre = c.c_void_p, c.c_size_t
+    z.ZSTD_findFrameCompressedSize.argtypes = (pointeur,nombre)
+    z.ZSTD_findFrameCompressedSize.restype = nombre
+    z.ZSTD_getFrameContentSize.argtypes = (pointeur,nombre)
+    z.ZSTD_getFrameContentSize.restype = c.c_ulonglong
+    z.ZSTD_decompress.argtypes = (pointeur,nombre,pointeur,nombre)
+    z.ZSTD_decompress.restype = nombre
+    exiger(z.ZSTD_findFrameCompressedSize(flux,len(flux)) == len(flux) and
+           z.ZSTD_getFrameContentSize(flux,len(flux)) in (taille,(1<<64)-1), "Trame ou longueur Zstandard")
+    sortie = c.create_string_buffer(taille)
+    exiger(z.ZSTD_decompress(sortie,taille,flux,len(flux)) == taille, "Décompression ou taille divergente")
+    return sortie.raw
+
+
+def page(ligne):
+    if ligne.startswith("NVP2:"):
+        # L'hexadécimal est uniquement le canal local Swift -> Python.
+        s = ligne[5:]
+        exiger(2*V2.size < len(s) <= 2*(V2.size+max(FORMATS)) and re.fullmatch("[0-9a-fA-F]+",s),
+               "Transport local NVP2")
+        bloc = bytes.fromhex(s)
+        magic, codec, flags, i, n, pas, taille, brut, sha = V2.unpack_from(bloc)
+        data = bloc[V2.size:]
+        exiger(magic == b"NVP2" and not flags and codec in (0,1) and pas in FORMATS and
+               16 <= brut <= MAXIMUM and 0 < taille <= brut and (taille < brut) == bool(codec) and
+               n == (taille+pas-1)//pas and i < n and len(data) == min(pas,taille-i*pas),
+               "Bornes ou format NVP2")
+        return (2,sha,n,codec,pas,taille,brut),i,data
+    m = re.fullmatch(r"NVP1:([0-9A-F]{64}):(0|[1-9][0-9]{0,3}):([1-9][0-9]{0,3}):([0-9A-F]{2,960})", ligne)
+    exiger(m, "Page optique invalide")
+    sha, index, total, contenu = m.groups()
+    i, n, data = int(index), int(total), bytes.fromhex(contenu)
+    exiger(0 <= i < n <= (MAXIMUM + CHUNK-1)//CHUNK and i*CHUNK+len(data)<=MAXIMUM and
+           (len(data) == CHUNK or i == n-1), "Bornes de page")
+    return (1,bytes.fromhex(sha),n,0,CHUNK,None,None),i,data
+
+
 def assembler(lignes):
     pages = {}
     ident = None
     for ligne in lignes:
-        m = re.fullmatch(r"NVP1:([0-9A-F]{64}):(0|[1-9][0-9]{0,3}):([1-9][0-9]{0,3}):([0-9A-F]{2,960})", ligne.strip())
-        exiger(m, "Page optique invalide")
-        sha, index, total, contenu = m.groups()
-        i, n, data = int(index), int(total), bytes.fromhex(contenu)
-        exiger(0 <= i < n <= (MAXIMUM + CHUNK-1)//CHUNK and
-               (len(data) == CHUNK or i == n-1), "Bornes de page")
+        exiger(len(ligne)<=4620, "Ligne optique trop longue")
+        cle,i,data = page(ligne.strip())
         if ident is None:
-            ident = (sha, n)
-        exiger(ident == (sha, n) and pages.setdefault(i, data) == data, "Collectes mélangées ou page contradictoire")
-    exiger(ident and len(pages) == ident[1], "Collecte incomplète")
-    brut = b"".join(pages[i] for i in range(len(pages)))
-    exiger(hashlib.sha256(brut).hexdigest().upper() == ident[0], "SHA-256 divergent")
-    return brut
+            ident = cle
+        exiger(ident == cle and pages.setdefault(i,data)==data, "Collectes mélangées ou page contradictoire")
+    exiger(ident, "Aucune page optique")
+    version,sha,n,codec,_,taille,brut = ident
+    if len(pages)!=n:
+        raise ValueError("Collecte incomplète | photos manquantes " +
+                         ", ".join(str(i+1) for i in range(n) if i not in pages))
+    flux = b"".join(pages[i] for i in range(n))
+    exiger(version==1 or len(flux)==taille, "Taille optique divergente")
+    data = decompresser(flux,brut) if codec else flux
+    exiger(hashlib.sha256(data).digest()==sha, "SHA-256 divergent")
+    return data
 
 
 def champs_descripteur(data):
@@ -124,7 +187,7 @@ def topologie(enregistrements):
     return fonctions
 
 
-def decoder(brut):
+def decoder(brut, *, transport="QR"):
     exiger(16 <= len(brut) <= MAXIMUM and brut[:8] == b"NVPCID01", "En-tête de collecte")
     taille, perte = struct.unpack_from("<II", brut, 8)
     exiger(taille == len(brut) and perte in (0, 1), "Longueur de collecte")
@@ -135,6 +198,7 @@ def decoder(brut):
     if debut is not None:
         annexe=sortie[debut:]
         b=annexe[0]
+        b["mode"]=transport
         fs=[r for r in annexe if r["type"]=="fonction_native"]
         us=[r for r in annexe if r["type"]=="unite_native"]
         exiger(len(fs)==b["fonctions"] and len(us)==b["unites"] and annexe==[b,*fs,*us],
@@ -162,7 +226,7 @@ def natif(r,kind,cause,index,adresse,data,pos):
         fin,n,m,v,a=struct.unpack_from("<IIIHH",data)
         exiger(fin==pos and len(data)==16+v+a,"Frontière EFI ou longueur du bilan")
         r.update(octets_efi=fin,fonctions=n,unites=m,retraits=adresse,retrait_incertain=bool(cause),
-                 veto=data[16:16+v].decode(),arret=data[16+v:].decode(),mode="QR")
+                 veto=data[16:16+v].decode(),arret=data[16+v:].decode())
     elif kind==13:
         exiger(not index and cause<=2 and adresse<1<<32 and len(data)>=10,"Fonction native")
         ident,classe,n=struct.unpack_from("<IIH",data)
@@ -244,7 +308,7 @@ def main():
         with os.fdopen(os.open(args.sortie,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600),"wb") as f:
             f.write(data)
         return
-    doc=decoder(assembler(sys.stdin))
+    doc=decoder(assembler(iter(lambda:sys.stdin.readline(4621),"")))
     with os.fdopen(os.open(args.sortie,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600),"w") as f:
         json.dump(doc,f,indent=2,ensure_ascii=False)
         f.write("\n")

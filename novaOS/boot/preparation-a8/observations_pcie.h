@@ -64,8 +64,17 @@ static bool nova_relever_pcie(EFI_PCI_IO_PROTOCOL *io, struct nova_obs_pcie *o) 
 // Un lien antérieur mensonger ne doit pas atteindre le journal ou le
 // corps propriétaire avant même la découverte de la capacité.
 static bool nova_opaque(UINT32 ident, unsigned pos) {
-    return (ident==0x9a238086 && pos>=0xa08) ||
-           (ident==0x139b10de && pos>=0x608 && pos<0x624);
+    // Garde avant tout suivi de lien, y compris une révision non qualifiée.
+    // Même ensemble que PORTS_DPC_INTEL. Cette liste ne donne aucun droit.
+    static const uint16_t ports_dpc_intel[] = {
+        0x461f, 0x462f, 0x463f, 0x466e, 0x8a1d, 0x8a1f, 0x8a21, 0x8a23,
+        0x9a23, 0x9a25, 0x9a27, 0x9a29, 0x9a2b, 0x9a2d, 0x9a2f, 0x9a31,
+        0xa72f, 0xa73f, 0xa76e,
+    };
+    if ((uint16_t)ident == 0x8086 && pos >= 0xa08)
+        for (unsigned i=0; i<sizeof ports_dpc_intel / sizeof ports_dpc_intel[0]; ++i)
+            if ((ident >> 16) == ports_dpc_intel[i]) return true;
+    return ident==0x139b10de && pos>=0x608 && pos<0x624;
 }
 
 static unsigned nova_relever_etendu(struct nova_cfg *cfg, struct nova_obs_pcie *o, UINT32 ident) {

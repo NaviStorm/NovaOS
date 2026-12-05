@@ -48,14 +48,28 @@ def verifier_geometrie(dossier, q):
                "Deux captures, pertes et progression simultanée obligatoires")
 
 
+def matrice(q):
+    # Une planche NVP2 engage le troisième choix, même si sa preuve manque.
+    nouveaux = "optique_brut" in q or any(
+        ligne.startswith("NVPLAN ") for nom, cas in q["cas"].items()
+        if nom != "ancien_fragment" for ligne in cas["serie"])
+    attendus = {"standard", "mono", "six", "huit", "qr", "standard_fragment",
+                "qr_fragment", "standard_haut", "qr_haut"}
+    if nouveaux:
+        attendus.add("qr_brut")
+        exiger("optique_brut" in q and any(
+            ligne.startswith("NVPLAN brut ") for ligne in q["cas"].get("qr_brut", {}).get("serie", [])),
+            "Preuve du secours brut manquante")
+    exiger(set(q["cas"]) == attendus | {"ancien_fragment"}, "Matrice passive")
+    return attendus
+
+
 def relire(dossier, geometrie=False):
     verifier(dossier)
     q = json.loads((dossier / "qualification.json").read_bytes())
     if geometrie:
         verifier_geometrie(dossier, q)
-    attendus = {"standard", "mono", "six", "huit", "qr", "standard_fragment",
-                "qr_fragment", "standard_haut", "qr_haut"}
-    exiger(set(q["cas"]) == attendus | {"ancien_fragment"}, "Matrice passive")
+    attendus = matrice(q)
     for nom in sorted(attendus):
         serie = q["cas"][nom]["serie"]
         comptes = [m[1] for ligne in serie if (m := re.fullmatch(

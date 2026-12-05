@@ -151,21 +151,28 @@ def main():
         for cas in campagne:
             controle_politique = lambda path: etat_banque(path,initial,db)
             suivi = mesures["banques"][cas] = {}
-            with utilisation(bank, suivi, attendu=precedent, inscriptible=True,
-                             verifier_politique=controle_politique) as fd:
-                if a.native_v2 or cas == "remise" or a.refus_materiels or a.refus_recus:
-                    # Le banc instrumenté prend lui-même le verrou commun avant sa VM.
-                    descriptors = tuple(f.fileno() for f in fd)
+            if a.native_v2 or cas == "remise" or a.refus_materiels or a.refus_recus:
+                # L'observateur ouvre et referme la banque sous le verrou du banc 6C.
+                trace = root/("banque-"+cas+".json")
+                require(not trace.exists(), "Contrôle de banque déjà présent")
+                try:
                     subprocess.run([sys.executable, "-B", Path(__file__).with_name("observateur.py"),
-                                    root, empreinte, *map(str, descriptors), cas], pass_fds=descriptors, check=True)
-                else:
-                    with live.qualification(work, {}, action="Diagnostic NOVALOGS Q35"):
+                                    root, empreinte, precedent, cas], check=True)
+                finally:
+                    if trace.is_file():
+                        suivi.update(json.loads(trace.read_bytes()))
+                require(suivi["avant"]["fichier"] == precedent and
+                        suivi["apres"]["bases"] == suivi["avant"]["bases"], "Continuité des bases")
+            else:
+                with live.qualification(work, {}, action="Diagnostic NOVALOGS Q35"):
+                    with utilisation(bank, suivi, attendu=precedent, inscriptible=True,
+                                     verifier_politique=controle_politique) as fd:
                         mesures["cas"][cas] = controle(root,img,empreinte,bank,fd,cas)
             precedent = suivi["apres"]["fichier"]
     finally:
         with live.qualification(work, {}, action="Clôture du magasin de campagne NOVALOGS"):
             bank.unlink()
-            require(h(originaux()["inactif"]) == OFF and not bank.exists(), "Clôture du magasin")
+            require(h(originaux()["inactif"]) == OFF and live.digest(FW) == FW_SHA and not bank.exists(), "Clôture du magasin")
             mesures["original_apres"] = OFF
             nom = "banques-refus.json" if a.refus_materiels else "resultats-q35.json"
             if a.optique:

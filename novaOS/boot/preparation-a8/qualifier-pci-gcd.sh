@@ -62,10 +62,10 @@ elf="$q/arm-cargo/aarch64-unknown-none-softfloat/release/novaos"
 sh "$a/armvirt-smp.sh" "$q/arm" "$archive" "${ARM_FAT_PYTHON:-$lab}" "$elf" >"$q/arm-preparation.log" 2>&1
 "$lab" -B "$a/regression_arm.py" "$q/arm" "$q/arm/arm-smp.iso" --elf "$elf" --gic 2 >"$q/arm-test.log" 2>&1
 "$lab" -B "$nova/boot/novalogs/usb/qualifier_photo.py" "$q" --r02 \
-    --haute --cas standard qr mono six huit ancien_fragment standard_fragment qr_fragment standard_haut qr_haut >"$q/q35.log" 2>"$q/q35-erreurs.log"
+    --haute --cas standard qr mono six huit ancien_fragment standard_fragment qr_fragment standard_haut qr_haut qr_brut >"$q/q35.log" 2>"$q/q35-erreurs.log"
 run=$(cat "$q/q35.log")
 xcrun swiftc -module-cache-path "$q/swift-cache" "$nova/boot/collecte-pci/lire-qr.swift" -o "$q/lire-qr"
-for cas in qr qr_fragment qr_haut; do
+for cas in qr qr_fragment qr_haut qr_brut; do
     "$q/lire-qr" "$run/$cas"/qr-*.png >"$q/pages-$cas.txt"
     python3 -B "$nova/boot/collecte-pci/relire.py" "$q/$cas.json" <"$q/pages-$cas.txt"
     python3 -B "$nova/boot/collecte-pci/relire.py" "$q/$cas.bin" --depuis-json "$q/$cas.json"

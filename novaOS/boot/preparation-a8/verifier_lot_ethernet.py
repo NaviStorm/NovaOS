@@ -33,6 +33,8 @@ def relire(dossier, police):
             f=q["cas"][nom]["frontiere"]
             exiger(f["physique"]==1<<32 and f["va"]-f["offset"]==1<<32 and f["ram"][2]==0,
                    "HHDM haut absent")
+    if "qr_brut" in q["cas"]:
+        cpu["qr_brut"]=2
     exiger(set(q["cas"]) == set(q["banques"]) == set(cpu), "Inventaire des démarrages")
     precedent = q["original"]
     bases = q["banques"]["standard"]["avant"]["bases"]
@@ -73,7 +75,7 @@ def relire(dossier, police):
             exiger(pixels == r["pixels"] and not pixels["divergents"] and
                    "A8 Pilotes actifs 0 | DMA non attribue" in r["serie"] and
                    "A8 VERDICT PASSIF OK | arret local | A8 ferme" in r["serie"], f"{cas} : verdict")
-        for suffixe in (["_fragment", "_haut"] if "qr_haut" in cpu else ["_fragment"]):
+        for suffixe in (["_fragment", "_haut"] if "qr_haut" in cpu else ["_fragment"])+(["_brut"] if "qr_brut" in cpu else []):
             lignes = archive.read("pages-qr"+suffixe+".txt").decode().splitlines()
             raw = assembler(lignes)
             exiger(q["optique"+suffixe] == dict(pages=len(lignes), octets=len(raw),

@@ -28,7 +28,8 @@ class Prevol:
     serveur = Serveur
     noms = tuple(CAPACITES)
 
-    def __init__(self, root, cellule):
+    def __init__(self, root, cellule, attendu):
+        self.attendu = attendu
         self.surveiller_bs = cellule.startswith("v2-")
         if self.surveiller_bs:
             from native_v2 import GardienChronometre, EchecFlush
@@ -42,8 +43,16 @@ class Prevol:
         if self.surveiller_bs:
             cmd.extend(["-trace","scsi_req_parsed", "-trace","scsi_req_parsed_lba"])
         banque = self.root/"admission.fd"
-        # Les deux descripteurs sont hérités de banque.utilisation dans le parent.
-        suivis = [int(v) for v in sys.argv[3:5]]
+        # Appelé dans le verrou du transfert. ExitStack ferme la VM avant
+        # de contrôler les quatre bases et de retirer le droit d'écriture.
+        sys.path.insert(0, str(NOVA/"boot/preparation-a8"))
+        from banque import utilisation
+        def verifier(p):
+            outil = Path(__file__).resolve().with_name("controle_banque.py")
+            return json.loads(subprocess.check_output([sys.executable, "-B", outil, p], cwd=NOVA))
+        fd = stack.enter_context(utilisation(banque, self.suivi, attendu=self.attendu,
+            inscriptible=True, verifier_politique=verifier))
+        suivis = [f.fileno() for f in fd]
         ref = banque.lstat()
         require(len(suivis)==2 and len(set(suivis))==2 and all(os.path.samestat(ref,os.fstat(v)) for v in suivis),
                 "Descripteurs étrangers à la banque")
@@ -88,6 +97,29 @@ class Prevol:
         self.preuves["cas"]=cas
         self.preuves["termine_firmware"]=libere[2]
 
+    def surface_limine(self,dbg,elf):
+        # À nova_start seulement. Les réponses Limine peuvent être retirées ensuite.
+        if not self.surveiller_bs:
+            return
+        import struct
+        nm=subprocess.check_output(["llvm-nm","-C","--defined-only",elf],text=True)
+        def adresse(nom):
+            a,=[int(l.split()[0],16) for l in nm.splitlines() if l.endswith(" novaos::boot::"+nom)]
+            return a
+        def mots(p,n):
+            require(0xffff800000000000<=p and p+8*n<=1<<64 and p%8==0,"Pointeur Limine")
+            return struct.unpack("<"+"Q"*n,bytes.fromhex(dbg.command(f"m{p:x},{8*n:x}")))
+        h,=mots(adresse("HHDM")+40,1)
+        _,decalage=mots(h,2)
+        r,=mots(adresse("FRAMEBUFFER")+40,1)
+        _,nombre,liste=mots(r,3)
+        require(nombre==1,"Surface unique du laboratoire")
+        fb,=mots(liste,1)
+        va,w,h,pas,format_pixel=mots(fb,5)
+        require(format_pixel & 65535 == 32 and 0<w*4<=pas and pas%4==0 and
+                0<h*pas<=128<<20 and va>=decalage,"Géométrie remise")
+        self.surface=(va-decalage,w,h,pas)
+
     def terminal(self,q,dbg,symboles,j):
         nm=subprocess.check_output(["llvm-nm","--defined-only",symboles],text=True)
         a,=[int(l.split()[0],16) for l in nm.splitlines() if l.endswith(" nova_a8_terminal")]
@@ -97,6 +129,16 @@ class Prevol:
         require(dbg.pc()==a,"Arrêt terminal non atteint")
         dbg.remove(a)
         serie=Path("serie.log").read_bytes()
+        if b"NVPLAN " in serie:
+            # Ce Q35 expose seulement le GOP en RAM du banc 5J. Réutiliser
+            # sa surface déjà attribuée et liée au contrat, sans carte ajoutée.
+            from console_ram import projeter
+            base,n,_,_,_,fmt=json.loads(Path("contrat.bin").read_bytes()[288:-64])["surface"]
+            pa,w,h,pas=self.surface
+            require(base<=pa and pa+h*pas<=base+n,"Pixels hors étendue GOP signée")
+            # La géométrie du firmware peut changer au chargement du noyau.
+            self.preuves["surface_terminale"]=[pa,w,h,pas]
+            projeter(q,[pa,h*pas,w,h,pas//4,fmt],"secours.ppm")
         if self.surveiller_bs:
             self.preuves["secondes_remise_terminal"] = time.monotonic() - self.debut
             self.preuves["console"] = [s for s in serie.decode(errors="replace").splitlines() if "NOVALOGS" in s or "VERDICT" in s or "arret=" in s]
@@ -130,7 +172,7 @@ def main():
     build=root/"diagnostic"
     img=root/"diagnostic.img"
     digest=sys.argv[2]
-    cellule=sys.argv[5]
+    cellule=sys.argv[4]
     cas_v2 = {"v2-nominal":"nominal","v2-signature":"signature","v2-expire":"expire",
               "v2-rejeu":"rejeu","v2-incarnation":"incoherent","v2-occupe":"occupe","v2-flush":"nominal","v2-remplacement":"retrait-apres-bail"}
     require(cellule in cas_v2 or cellule in ("remise","clone","substitution","lecture-seule","partition-absente","fat-corrompue",
@@ -150,10 +192,12 @@ def main():
         build=build, natif=cas, recu_anterieur=precedent,symboles=build/"cargo/x86_64-unknown-none/release/novaos",
         terminal=True,reconnexion=False,sha_firmware=FIRMWARE,sha_plugin=PLUGIN,sha_image=digest,
         cpus=1,threads=1,r05=False,ecran=False)
-    campagne=Prevol(root,cellule)
+    campagne=Prevol(root,cellule,sys.argv[3])
     try:
         executer(a,diagnostic=campagne)
     finally:
+        with (root/("banque-"+cellule+".json")).open("x") as f:
+            json.dump(campagne.suivi,f,indent=2)
         (root/("resultats-"+sortie+".json")).write_text(json.dumps(dict(image=digest,
                                                        constat=campagne.preuves),indent=2)+"\n")
 

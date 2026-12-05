@@ -60,6 +60,7 @@ def ventilation(brut):
 def sources():
     return {str(p.relative_to(NOVA)): h(p) for p in (
         FIXTURES / "msi.pci", FIXTURES / "dynabook.pci", HISTORIQUE / "ethernet.zip",
+        A / "projeter_groupe.py", FIXTURES / "fa8940c9.pci",
         A / "comparer_dpc.py", FIXTURES / "confinement_dpc.rs", FIXTURES / "fab25cc7.txt",
         A / "annexe_optique.rs", A / "annexe_optique_tests.rs", A / "observations_pcie.h",
         A / "test_observations_pcie.c", A / "qualifier-pci-gcd.sh", A / "regression.py",
@@ -178,25 +179,28 @@ def preparer(r, b, d):
         f.write("\n")
 
 
-def verifier_dpc(j):
-    serie = [
-        "7d7e9ea8f082063edc24b8f81582d37e91229f7a",
-        "simulation 9a23 lectures_a04=0 local",
-        "simulation 139b lectures_a04=0 VSEC 000b | profil constructeur inconnu",
-        "simulation VC lectures_a04=0 capacite ou version PCIe non attribuee",
-        "61d670d58c987299f46c60a3a77d2fa420d4f82d",
-        "simulation 9a23 lectures_a04=1 DPC | journal RP non borne",
-        "simulation 139b lectures_a04=0 VSEC 000b | profil constructeur inconnu",
-        "simulation VC lectures_a04=0 local",
-        "candidat",
-        "simulation 9a23 lectures_a04=4 local",
-        "simulation 139b lectures_a04=0 VSEC NVIDIA | effets et ressources GM107 non prouves",
-        "simulation VC lectures_a04=0 local",
+def verifier_dpc(j, historique):
+    refus="DPC | journal RP non borne"
+    inconnu="VSEC 000b | profil constructeur inconnu"
+    veto="VSEC NVIDIA | effets et ressources GM107 non prouves"
+    mesures=[
+        ("7d7e9ea8f082063edc24b8f81582d37e91229f7a", (0,"local"), (0,"local"), inconnu,
+         "capacite ou version PCIe non attribuee"),
+        ("61d670d58c987299f46c60a3a77d2fa420d4f82d", (1,refus), (1,refus), inconnu, "local"),
     ]
+    if not historique:
+        mesures.append(("d1ec5e0ba0f03c8a79565561649b57f4fe660de6", (4,"local"), (2,refus), veto, "local"))
+    mesures.append(("candidat", (4,"local"), (4,"local"), veto, "local"))
+    serie=[]
+    for ref,(a,ra),(b,rb),gpu,vc in mesures:
+        serie.extend([ref,f"simulation 9a23 lectures_a04={a} {ra}"])
+        if not historique:
+            serie.append(f"simulation 9a25 lectures_a04={b} {rb}")
+        serie.extend(["simulation 139b lectures_a04=0 "+gpu,"simulation VC lectures_a04=0 "+vc])
     exiger(j["dpc"]==["aarch64",*serie,"x86_64",*serie],"Différentiel DPC/VSEC/VC")
 
 
-def verifier_collecte(z,q):
+def verifier_collecte(z,q,historique):
     import importlib.util
     spec=importlib.util.spec_from_file_location("optique",NOVA/"boot/collecte-pci/relire.py")
     codec=importlib.util.module_from_spec(spec)
@@ -205,20 +209,36 @@ def verifier_collecte(z,q):
         lire=lambda nom:z.read(f"hotes/{nom}-{arch}.log").decode()
         for nom in ("releves_et_portee","tailles_et_support_flit","chaine_complete_et_interdictions","nvidia_et_instabilite"):
             exiger("test confinement_dpc::"+nom+" ... ok" in lire("parcours_natif"),nom)
+        if not historique:
+            exiger("test confinement_dpc::famille_intel_et_second_port ... ok" in lire("parcours_natif"),
+                   "Famille DPC")
+            exiger("37 fonctions | 678 mots disponibles | 36 locales | veto GM107 | aucune lecture hors releve" in lire("releve"),
+                   "Projection des deux collectes")
         for s in ("deux refus sur 21","pont refuse ferme sa descendance","MSI 16 dont ALX apres NVIDIA",
                   "titre perdu coupe la collecte","4 DRHD simulees","aucune page DRHD ou miroir BAR0"):
             exiger(s in lire("releve"),s)
         exiger("2 passed; 0 failed" in lire("annexe_optique") and lire("optique").rstrip().endswith("OK")
                and "skipped" not in lire("optique") and "OK" in lire("lectures"),"Contrôles optiques et EFI")
+    if not historique:
+        exiger("qr_brut" in q["cas"],"Entrée sans compression absente")
     for nom,cas in q["cas"].items():
         if nom=="ancien_fragment":
             continue
         qr=nom.startswith("qr")
         mode="QR | EFI et observations natives" if qr else "STANDARD | diagnostic passif"
-        exiger("A8 Mode "+mode+" | lot DPC-VSEC" in cas["serie"],"Mode du menu")
+        exiger("A8 Mode "+mode+" | lot "+("DPC-VSEC" if historique else "COLLECTE") in cas["serie"],"Mode du menu")
         if not qr:
             continue
-        brut=codec.assembler(z.read(f"pages-{nom}.txt").decode().splitlines())
+        pages=z.read(f"pages-{nom}.txt").decode().splitlines()
+        brut=codec.assembler(pages)
+        if not historique:
+            taille=65536 if nom=="qr_brut" else 196608
+            exiger(f"NVPILE {taille} temoin intact" in cas["serie"],"Témoin de pile optique")
+            cle=codec.page(pages[0])[0]
+            exiger(cle[0]==2 and cle[3]==int(nom!="qr_brut") and len(pages)==cle[2],
+                   "Mode ou couverture NVP2")
+            exiger([s for s in cas["serie"] if s.startswith("NVQR ")]==
+                   [f"NVQR {i+1}/{len(pages)}" for i in range(len(pages))],"Inventaire de planche")
         doc=codec.decoder(brut)
         exiger(doc["schema"]=="NovaOS/PCI/1+natif1" and not doc["budget_epuise"],"Annexe QR")
         rows=doc["enregistrements"]
@@ -257,7 +277,7 @@ def verifier_vc(j):
         exiger("test remise_et_retrait_lies_au_bail ... ok" in a["pilotes"], "Cycle du bail privé")
 
 
-def verifier_hotes(d, ancien, compacte, fine, inactives, vc_historique):
+def verifier_hotes(d, ancien, compacte, fine, inactives, vc_historique, historique):
     j = json.loads((d/"hotes-bar.json").read_bytes())
     if ancien:
         # Le manifeste antérieur lie les sources du commit 34797393.
@@ -280,8 +300,12 @@ def verifier_hotes(d, ancien, compacte, fine, inactives, vc_historique):
                         exiger(h(d/"hotes-bar.json")=="7c50d409f492468f1de042b097c50caf14443f7d3cf6fba5f710c01be50efa29",
                                "Manifeste de la génération VC")
                     else:
-                        exiger(j["sources"] == sources(), "Origine des deux projections, témoins et code de rejeu")
-                        verifier_dpc(j)
+                        if historique:
+                            exiger(h(d/"hotes-bar.json")=="f95f8563b59a0f6e826910933a21bd778483ac4dc37d1f5875124745294d8f1b",
+                                   "Manifeste de la génération DPC")
+                        else:
+                            exiger(j["sources"] == sources(), "Origine des projections, témoins et code de rejeu")
+                        verifier_dpc(j,historique)
                     verifier_vc(j)
                 cas=["simulation CMD=0004 titre=true ","simulation CMD=0006 titre=true ","simulation CMD=0004 titre=false "]
                 exiger(j["inactif"]==["7519a84198d2c2dd4ed4d68bd4187e4afd8c27bc"]+
@@ -365,9 +389,12 @@ def verifier(d, police, image=None, exiger_reseau=False):
     exiger((d/"population.md").read_text()==inventaire(vc,dpc), "Tableau de provenance PCI")
     if vc_historique:
         exiger(h(d/"capacites.md")=="18c6137f48ddcd56a797b3d379ea56c38f12c94fbd2c087fd0e4c26a6dbc3e47","Catalogue VC")
-    if dpc:
+    historique=q["image"]=="fa8940c9962d0048f68580106bce46b9dea74eece9cefec3d86a1b502ecde441"
+    if historique:
+        exiger(h(d/"capacites.md")=="cd30de852d2769aa67bdd1e33145280eb6662767ec8d418a54b309db3d9b73e5","Catalogue DPC")
+    elif dpc:
         exiger((d/"capacites.md").read_text()==catalogue(), "Catalogue PCIe divergent")
-    verifier_hotes(d,ancien,compacte,fine,inactives,vc_historique)
+    verifier_hotes(d,ancien,compacte,fine,inactives,vc_historique,historique)
     verifier_passif(d)
     ecrans(d, police)
     hhdm(d, police)
@@ -380,7 +407,7 @@ def verifier(d, police, image=None, exiger_reseau=False):
                and cas["serie"][-1]=="A8 VERDICT PASSIF OK | arret local | A8 ferme", nom)
     with ZipFile(d/"traces.zip") as z:
         if dpc:
-            verifier_collecte(z,q)
+            verifier_collecte(z,q,historique)
         exiger(b"48 selecteurs" in z.read("hotes/abi.log"), "ABI")
         for arch in ("arm64","x86_64"):
             journal = z.read(f"hotes/releve-{arch}.log").decode()
@@ -459,7 +486,7 @@ def verifier(d, police, image=None, exiger_reseau=False):
     bilan = verifier_double(actif, HISTORIQUE / "ethernet.zip", q)
     if not ancien:
         from verifier_double import flux
-        precedent=HISTORIQUE.parent/("v025-bar-vtd-natif" if compacte else "v025-sriov-vtd" if fine else "v025-vsec-vtd" if inactives else "v025-bar-inactives" if vc_historique else "v025-pcie-vc")/"ethernet.zip"
+        precedent=HISTORIQUE.parent/("v025-bar-vtd-natif" if compacte else "v025-sriov-vtd" if fine else "v025-vsec-vtd" if inactives else "v025-bar-inactives" if vc_historique else "v025-pcie-vc" if historique else "v025-dpc-vsec")/"ethernet.zip"
         for nom, archive in (("parent",precedent),("candidat",actif)):
             with ZipFile(archive) as z:
                 preuve=flux(z,"prolonge",json.loads(z.read("prolonge/controle.json"))["ovmf"])

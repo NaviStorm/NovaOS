@@ -51,6 +51,8 @@ def archiver(q, banc, dossier, police, *, passif_seul=False):
         optiques = [("qr", "optique"), ("qr_fragment", "optique_fragment")]
         if "qr_haut" in resultat["cas"]:
             optiques.append(("qr_haut", "optique_haut"))
+        if "qr_brut" in resultat["cas"]:
+            optiques.append(("qr_brut", "optique_brut"))
         for cas, cle in optiques:
             brut = (q / (cas + ".bin")).read_bytes()
             pages = q / f"pages-{cas}.txt"

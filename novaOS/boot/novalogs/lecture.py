@@ -185,7 +185,7 @@ def main():
                     if a.action == "analyser":
                         resultat["diagnostic"] = doc
                         if fichiers.get("COLLECTE.BIN"):
-                            resultat["pci"] = decoder(fichiers["COLLECTE.BIN"])
+                            resultat["pci"] = decoder(fichiers["COLLECTE.BIN"], transport="NOVALOGS")
             except (ValueError, KeyError, OSError, zlib.error, RecursionError) as err:
                 erreurs += 1
                 resultat = dict(rapport=slot, etat="refus", motif=str(err))

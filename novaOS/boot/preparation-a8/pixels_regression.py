@@ -62,6 +62,33 @@ def comparer(ppm, journal, police, *, lignes_qmp_alignees=False):
             cols,corps=w//dx,h//dy-1
             police_binaire=Path(__file__).resolve().parents[2]/"kernel/src/hardware/framebuffer"/f"spleen-{largeur}x{hauteur}.bin"
             trame=police_binaire.read_bytes()
+            plans=[s for s in journal if s.startswith("NVPLAN ")]
+            if plans:
+                # Le contenu binaire est contrôlé par Vision sur la capture
+                # terminale puis par rendu intégral dans verifier_planche.py.
+                import hashlib
+                plan,=plans
+                _,codec,avant,apres,n,pas=plan.split()
+                titre=f"NovaOS QR fixes | {codec} {avant} -> {apres} octets | {n} codes a photographier"
+                attendu=bytearray([255])*(w*2*dy*3)
+                for r,ligne in enumerate((titre,lignes[-1])):
+                    if len(ligne)>cols:
+                        raise ValueError("Pied optique tronqué")
+                    for c,ch in enumerate(ligne):
+                        stride=(largeur+7)//8
+                        for j in range(hauteur):
+                            for i in range(largeur):
+                                if trame[((ord(ch)-32)*hauteur+j)*stride+i//8] & (128>>(i%8)):
+                                    for y in range(r*dy+j*scale,r*dy+(j+1)*scale):
+                                        pos=3*(y*w+c*dx+i*scale)
+                                        attendu[pos:pos+3*scale]=bytes(3*scale)
+                planche=rgb[:-len(attendu)]
+                if set(planche)!={0,255} or int(pas)<2:
+                    raise ValueError("Contraste ou pas optique")
+                pied=rgb[-len(attendu):]
+                return dict(largeur=w,hauteur=h,echelle=scale,lignes=2,pixels=w*2*dy,
+                    hauteur_planche=h-2*dy,planche=hashlib.sha256(planche).hexdigest(),
+                    divergents=sum(pied[i:i+3]!=attendu[i:i+3] for i in range(0,len(pied),3)))
         if cols<20 or corps<2:
             raise ValueError("Surface incompatible")
         rows=[part for line in lignes for part in

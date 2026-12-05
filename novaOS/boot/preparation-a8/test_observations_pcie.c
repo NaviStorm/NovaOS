@@ -90,8 +90,14 @@ int main(void) {
     nova_notation_pcie(double_vue,&f,0,&o); assert(o.etat==3 && !o.acs);
     // Aucune poursuite de l'annexe EFI dans des journaux ou corps opaques,
     // même si un lien falsifié les présente directement comme en-tête.
-    for(unsigned i=0;i<2;i++) {
-        f.ident=i?0x139b10de:0x9a238086;
+    const uint16_t ports[] = {
+        0x461f, 0x462f, 0x463f, 0x466e, 0x8a1d, 0x8a1f, 0x8a21, 0x8a23,
+        0x9a23, 0x9a25, 0x9a27, 0x9a29, 0x9a2b, 0x9a2d, 0x9a2f, 0x9a31,
+        0xa72f, 0xa73f, 0xa76e,
+    };
+    for (unsigned n=0; n<=sizeof ports / sizeof ports[0]; ++n) {
+        bool i=n==0;
+        f.ident=i?0x139b10de:((UINT32)ports[n-1]<<16)|0x8086;
         unsigned h=i?0x600:0xa00;
         q=p; q.lectures=0; q.interdit=h+8;
         q.mots[64]=(h<<20)|0x10003;

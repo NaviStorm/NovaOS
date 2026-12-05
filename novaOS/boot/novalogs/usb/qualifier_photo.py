@@ -19,7 +19,7 @@ from regression import attendre, lire_serie
 TAILLE = 4_005_560_320
 
 
-def demarrer(dossier, image, digest, banque, fd, elf, qr, *, n=None, topo=None, ram=384, x2=False, fragment=False, ancien=False, pairs=False, pages=False, haute=False, manque=False, placement_test=False, dimensions=(1024,768)):
+def demarrer(dossier, image, digest, banque, fd, elf, qr, *, brut=False, n=None, topo=None, ram=384, x2=False, fragment=False, ancien=False, pairs=False, pages=False, haute=False, manque=False, placement_test=False, dimensions=(1024,768)):
     n = n or (2 if qr else 4)
     from fragmentation_r02 import observer, partage, symboles_image
     sym = symboles_image(image) if ancien else live.symboles(elf, ['nova_a8_terminal']+(['novaos::boot::HHDM','novaos::boot::EFI_MAP'] if haute else []))
@@ -43,7 +43,7 @@ def demarrer(dossier, image, digest, banque, fd, elf, qr, *, n=None, topo=None, 
         if qr:
             def choisir():
                 attendre(b'Booting automatically',45)
-                q.call('send-key', keys=[{'type':'qcode','data':'2'}])
+                q.call('send-key', keys=[{'type':'qcode','data':'3' if brut else '2'}])
             with ThreadPoolExecutor(max_workers=1) as pool:
                 choix=pool.submit(choisir)
                 live.atteindre(d,sym['nova_start'])
@@ -96,26 +96,10 @@ def demarrer(dossier, image, digest, banque, fd, elf, qr, *, n=None, topo=None, 
             return dict(carte=carte,fixture=fixture,image=digest,avant=avant,terminal=fin,
                         panique=lire_serie().decode(errors='replace').splitlines()[-4:])
         ptes=pages_cpu.observer(q,d,elf,live.atteindre,ram) if pages else None
+        # Le verdict est stable. L'image finale doit contenir la planche entière.
+        live.atteindre(d,sym['nova_a8_terminal'])
         if qr:
-            def photographier():
-                def attendre_page(marque):
-                    fin=time.monotonic()+60
-                    while time.monotonic()<fin:
-                        texte=lire_serie()
-                        if marque in texte: return texte
-                        time.sleep(0.04)
-                    raise ValueError(f'Page QR absente {marque!r}')
-                serie=attendre_page(b'NVQR 1/')
-                total=int(re.search(rb'NVQR 1/(\d+)',serie).group(1))
-                for i in range(1,total+1):
-                    attendre_page(f'NVQR {i}/{total}'.encode())
-                    q.call('screendump',filename=f'qr-{i:04d}.png',format='png')
-            with ThreadPoolExecutor(max_workers=1) as pool:
-                photos=pool.submit(photographier)
-                live.atteindre(d,sym['nova_a8_terminal'])
-                photos.result()
-        else:
-            live.atteindre(d,sym['nova_a8_terminal'])
+            q.call('screendump',filename='qr-0001.png',format='png')
         if pages:
             ptes["terminal"]={"page":pages_cpu.photographie(q,ram)}
         fin=statistiques(q)
@@ -126,7 +110,7 @@ def demarrer(dossier, image, digest, banque, fd, elf, qr, *, n=None, topo=None, 
         require(len(q.call('query-cpus-fast'))==n,'Topologie CPU QMP')
         q.call('screendump',filename='photo.ppm')
         lignes=Path('serie.log').read_text(errors='replace').splitlines()
-        selection=[s for s in lignes if s.startswith(('A8 ','NVQR '))]
+        selection=[s for s in lignes if s.startswith(('A8 ','NVQR ','NVPLAN ','NVPILE '))]
         require(any(s.startswith('NVQR ') for s in lignes)==qr and
                 ('A8 Collecte PCI QR terminee' in lignes)==qr,'Mode QR')
         for s in ('Pont 8086:29c0 rev 00','Q35 | aucun VT BAR','DRHD ','decodeur VT-d independant absent',
@@ -190,6 +174,7 @@ def campagne(root, r02=False, cas_demandes=None, haute=False):
             if haute:
                 profils.update(standard_haut=dict(n=4,ram=1536,haute=True,dimensions=(1920,1080)),
                                qr_haut=dict(n=2,ram=768,haute=True,dimensions=(1280,720)))
+            profils['qr_brut']=dict(n=2,ram=768,brut=True,dimensions=(1920,1080))
             if cas_demandes:
                 profils={cas:profils[cas] for cas in cas_demandes}
             for cas,params in profils.items():

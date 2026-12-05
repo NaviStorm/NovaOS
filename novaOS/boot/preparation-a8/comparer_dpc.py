@@ -1,11 +1,12 @@
 # SPDX-License-Identifier: MIT
-"""Comparer trois lecteurs réels sur les deux paires de DWORD et le VC suivant simulé."""
+"""Comparer quatre lecteurs sur les relevés DPC/VSEC et un VC simulé."""
 import argparse
 from pathlib import Path
 from comparer_vsec import rejouer
 
 MAIN="7d7e9ea8f082063edc24b8f81582d37e91229f7a"
 VC="61d670d58c987299f46c60a3a77d2fa420d4f82d"
+DPC="d1ec5e0ba0f03c8a79565561649b57f4fe660de6"
 ESSAI=r"""
 extern crate alloc;
 mod rapport;
@@ -14,7 +15,7 @@ fn essai(cas:&str, p:[u32;1024]) {
     let compte=core::cell::Cell::new(0usize);
     let r=observer(|o|{
         assert!(o<4096 && o%4==0);
-        if cas=="9a23" {
+        if cas=="9a23" || cas=="9a25" {
             assert!(o<=0xa04);
             if o==0xa04 {compte.set(compte.get()+1);}
         }
@@ -30,6 +31,8 @@ fn main(){
     p[0]=0x9a238086;p[2]=0x06040001;p[3]=0x810000;p[16]=0x420010;
     p[64]=0xa0010003;p[640]=0x0001001d;p[641]=0x00000020;
     essai("9a23",p);
+    p[0]=0x9a258086;p[16]=0x01420010;
+    essai("9a25",p);
     p[0]=0x139b10de;p[2]=0x030200a2;p[3]=0;p[16]=0x20010;
     p[64]=0x60010003;p[384]=0x9001000b;p[385]=0x02410001;
     essai("139b",p);
@@ -47,6 +50,6 @@ if __name__=="__main__":
     parent=cli.parse_args().parent
     for arch in ("aarch64","x86_64"):
         print(arch,flush=True)
-        for ref in (MAIN,VC,None):
+        for ref in (MAIN,VC,DPC,None):
             modules=("constructeur","bar_passif")+(() if ref==MAIN else ("canaux","extensions"))
             rejouer(parent,ref,ESSAI,modules,("--target",arch+"-apple-darwin"))

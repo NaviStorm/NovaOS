@@ -576,6 +576,15 @@ fn populations_entieres() {
             m.space.mot(p+if tiger {64} else {96},if tiger {0x420010} else {0x20010});
             m.space.mot(p+256,(pos<<20)|0x10003);
             m.space.mot(p+pos,mots);
+            if tiger {
+                // Même passage, deuxième port de fa8940c9. Seuls les Flags,
+                // l'identité et les deux DWORD DPC sont observés ici.
+                let p2 = p + 4096;
+                assert!(fs.iter().any(|f| (f.bus,f.devfn,f.ident)==(0,57,0x9a258086)));
+                m.space.mot(p2+64,0x01420010);
+                m.space.mot(p2+256,0xa0010003);
+                m.space.mot(p2+0xa00,0x00000020_0001001d);
+            }
             m.space.lectures.len()
         });
         let r=mmio::Observation{traces:&mmio::Traces::default(),..obs};
@@ -596,6 +605,10 @@ fn populations_entieres() {
             assert!(e.mots.iter().all(|&(o,_)|o<0xa08));
             heap::M.with_borrow(|m|assert_eq!(m.space.lectures[debut..].iter()
                 .find(|p|u.unites.contains(p)),Some(&0xfed91000)));
+            let second=vues.as_ref().unwrap().iter().find(|e|e.adresse==(0,0,57)).unwrap();
+            let d=second.dpc.unwrap();
+            assert!(d.opaque && d.flags==0x142 && d.annonce()==0 && d.fin==Some(4096));
+            assert!(second.mots.iter().all(|&(o,_)|o<0xa08));
             drop(vues);
             // Une nouvelle tête ne doit pas envoyer le lecteur descriptif
             // dans le journal. Un changement valide isolément reste un veto.
@@ -678,4 +691,78 @@ fn populations_entieres() {
         assert!(!r.traces.doute.get());
         heap::M.with_borrow(|m|assert!(m.space.presente.is_none()));
     }
+}
+
+// Rejeu local strict, sans admission globale. Une valeur observée est
+// répétée par le modèle. Toute demande d'un offset absent fait échouer le test.
+#[test]
+fn mots_fa8940c9() {
+    use std::cell::Cell;
+    use rapport::natives::observer_dpc;
+    let mut compte = [0usize; 4];
+    for ligne in include_str!("fa8940c9.pci").lines().filter(|s| !s.starts_with('#')) {
+        let mut champs = ligne.split_whitespace();
+        let bdf = champs.next().unwrap();
+        let (bus, devfn) = id(bdf);
+        let titre = champs.next().unwrap();
+        let mut mots = BTreeMap::new();
+        for s in champs {
+            let (o,w) = s.split_once('=').unwrap();
+            assert!(mots.insert(x(o) as usize,x(w) as u32).is_none());
+        }
+        let mut f = fonction(devfn,mots[&0],mots[&8]);
+        f.bus = bus;
+        if (mots[&12] >> 16) & 127 == 1 {
+            let [_,a,b,_] = mots[&24].to_le_bytes();
+            f.pont = Some((a,b));
+        }
+        // Registre minimal pour les seules fonctions qui en ont besoin
+        // pendant le décodage local. Aucun titre de DRHD n'est reconstitué.
+        let mut t = [0u8;64];
+        let mut ex = [0u8;32];
+        let origine = if let Some((bar,racine)) = titre.split_once('/') {
+            let (base,n)=bar.split_once('+').unwrap();
+            let (rb,rn)=racine.split_once('+').unwrap();
+            t[..8].copy_from_slice(&x(base).to_le_bytes());
+            t[8..16].copy_from_slice(&x(base).to_le_bytes());
+            t[16..24].copy_from_slice(&x(n).to_le_bytes());
+            t[24..32].copy_from_slice(&[0,0,bus,devfn,1,1,16,0]);
+            t[32..40].copy_from_slice(&x(rb).to_le_bytes());
+            t[40..48].copy_from_slice(&x(rb).to_le_bytes());
+            t[48..56].copy_from_slice(&x(rn).to_le_bytes());
+            t[61]=4;
+            ex[..8].copy_from_slice(&t[..8]);
+            ex[8..16].copy_from_slice(&t[16..24]);
+            ex[16..24].copy_from_slice(&t[32..40]);
+            ex[24..].copy_from_slice(&t[48..56]);
+            Some(((0,bus,devfn),Registre::lire(&t,&ex,&[],core::slice::from_ref(&f)).unwrap()))
+        } else {
+            assert_eq!(titre,"-");
+            None
+        };
+        let dpc = Cell::new(None);
+        let vus = RefCell::new(std::collections::BTreeSet::new());
+        let verdict = observer_dpc(|o| {
+            vus.borrow_mut().insert(o);
+            *mots.get(&o).unwrap_or_else(||panic!("{bdf} +{o:x} absent"))
+        },|_,_|{},Some(Some(&f)),&Cell::new(None),origine,&Cell::new(None),&Cell::new(None),&dpc);
+        compte[0]+=1;
+        compte[1]+=mots.len();
+        if f.ident==0x139b10de {
+            assert_eq!(verdict.unwrap_err(),"VSEC NVIDIA | effets et ressources GM107 non prouves");
+            assert!(vus.borrow().iter().all(|&o|o<=0x604));
+            compte[2]+=1;
+        } else {
+            assert!(verdict.unwrap_or_else(|e|panic!("{bdf} {e}")).is_some());
+        }
+        if matches!(f.ident,0x9a238086|0x9a258086) {
+            let d=dpc.get().unwrap();
+            assert_eq!((d.flags,d.entete,d.brut,d.opaque,d.fin),(0x142,0x1001d,0x20,true,Some(4096)));
+            assert!(vus.borrow().iter().all(|&o|o<=0xa04));
+            compte[3]+=1;
+        }
+        assert!(vus.borrow().len()<=mots.len());
+    }
+    assert_eq!(compte,[37,678,1,2]);
+    println!("fa8940c9 | 37 fonctions | 678 mots disponibles | 36 locales | veto GM107 | aucune lecture hors releve");
 }

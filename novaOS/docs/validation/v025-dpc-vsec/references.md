@@ -27,8 +27,10 @@ The +88600h row is relative to BAR0. Each bit selects a DWORD from PCI configura
 |---|---|---|---|
 | 600, 604 | oui / yes | non / no | En-têtes structurels seuls / structural headers only |
 | 608, 60c | oui / yes | non / no | interdite / forbidden |
-| 610, 61c | oui / yes | oui / yes | interdite / forbidden |
-| 614, 618, 620 | non / no | non / no | interdite / forbidden |
+| 610 | oui / yes | oui / yes | interdite / forbidden |
+| 614, 618, 61c, 620 | non / no | non / no | interdite / forbidden |
+
+Rectificatif documentaire après le lot fa8940c9. +61C correspond au bit 7, nul dans les deux octets bas 1F et 10. La lecture reste interdite. Correction after fa8940c9. Bit 7 for +61C is clear in both low bytes. Reads remain forbidden.
 
 Les bits de sauvegarde ne décrivent ni l'effet d'une lecture passive, ni le rôle d'une adresse, ni le décodage en aval. Un bit nul ne prouve pas un registre inerte. Le code de restauration intervient dans un contexte pilote différent. Aucune définition Turing extrapolée.
 

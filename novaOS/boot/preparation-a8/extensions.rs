@@ -136,12 +136,25 @@ pub(super) fn borner(
     }
 }
 
-// Interdictions supplémentaires sur les deux dispositions observées. Elles
+// Faits PCI des correctifs dpc_log_size, Linux 7.4-rc2, quirks.c.
+// Même filtre préventif en EFI (observations_pcie.h), concordance testée.
+// L'identifiant seul ne prouve ni le défaut ni une taille de journal.
+const PORTS_DPC_INTEL: &[u16] = &[
+    0x461f, 0x462f, 0x463f, 0x466e, 0x8a1d, 0x8a1f, 0x8a21, 0x8a23,
+    0x9a23, 0x9a25, 0x9a27, 0x9a29, 0x9a2b, 0x9a2d, 0x9a2f, 0x9a31,
+    0xa72f, 0xa73f, 0xa76e,
+];
+
+fn port_dpc_intel(ident: u32) -> bool {
+    ident as u16 == 0x8086 && PORTS_DPC_INTEL.contains(&((ident >> 16) as u16))
+}
+
+// Interdictions supplémentaires sur les dispositions documentées. Elles
 // filtrent même un faux lien rencontré AVANT l'en-tête concerné. Ces offsets
 // relatifs à une fonction n'autorisent jamais une lecture ou une attribution.
 pub fn interdit(ident: u32, o: usize) -> bool {
     match ident {
-        0x9a23_8086 => o >= 0xa08,
+        i if port_dpc_intel(i) => o >= 0xa08,
         0x139b_10de => (0x608..0x624).contains(&o),
         _ => false,
     }
@@ -230,12 +243,12 @@ pub(super) fn dpc(
         if (4..=9).contains(&n) {
             p + 0x20 + 4 * n
         } else {
-            // Linux 5459c0b7 identifie le défaut 9a23 et utilise 4 DW
+            // Linux 5459c0b7 et ses compléments utilisent 4 DW
             // pour son dump. Ici on ne corrige aucun registre ni compteur.
             // Profil réduit aux faits recoupés, chaîne terminée, place
             // pour la plus grande forme non FLIT et suffixe entier libre.
             if n != 0
-                || v.ident != 0x9a23_8086
+                || !port_dpc_intel(v.ident)
                 || v.classe != 0x0604_0001
                 || flags & 15 != 2
                 || brut != 0x20

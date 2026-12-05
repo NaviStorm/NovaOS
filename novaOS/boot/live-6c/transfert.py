@@ -293,6 +293,8 @@ def executer(args, support_suite=None, *, diagnostic=None):
                         resultat["nova_start"]=pc==nova
                         if pc==nova:
                             resultat["etapes"]["nova_start"]=etape()
+                            if diagnostic is not None and hasattr(diagnostic,"surface_limine"):
+                                diagnostic.surface_limine(dbg,ELF_SYM)
                             requete=struct.pack("<6Q",0xc7b1dd30df4c8b88,0x0a82e883a194f07b,0x8ebaabe51f490179,0x2aa86a59ffb4ab0f,0,0)
                             if requete in elf:
                                 usb.exiger(elf.count(requete)==1,"Requête Keep IOMMU ambiguë")
