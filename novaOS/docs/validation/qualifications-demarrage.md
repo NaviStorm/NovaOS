@@ -1,5 +1,16 @@
 # Registre des qualifications de démarrage UEFI x86_64
 
+### MSI GE62 6QC et Dynabook TECRA A50-J · image passive fab25cc7
+
+La MOA rattache les relevés suivants au [candidat VC](v025-pcie-vc/README.md), SHA-256 `fab25cc799538383d247565a44d93d64ce562435a12bf805c097ec2265d23c43`. Il s'agit de transcriptions, conservées dans [la fixture brute](../../boot/preparation-a8/rejeu_bar/fab25cc7.txt). La date, l'association individuelle photo/entrée, la vérification de la clé et le retour Windows ne sont pas communiqués pour ces relevés.
+
+| Machine et clichés | Fonction | Mots photographiés | Refus | Retraits vérifiés / incertains | Pilotes actifs | DRHD admises |
+|---|---|---|---|---:|---:|---:|
+| MSI IMG_5681, IMG_5682 | 0000:01:00.0 NVIDIA 10de:139b A2 | +600 = 9001000b, +604 = 02410001 | VSEC 000b, profil constructeur inconnu | 247 / 0 | 0 | 0/2 |
+| Dynabook IMG_5679, IMG_5680 | 0000:00:07.0 | +a00 = 0001001d, +a04 = 00000020 | DPC, journal RP non borné | 55 / 0 | 0 | 0/4 |
+
+L'identité Intel 8086:9a23 révision 01 vient du rapprochement avec la collecte antérieure. Le refus DPC intervient avant le VC du NVMe, qui reste à revalider. Aucune conclusion sur l'isolation DMA ni les E/S physiques. Le [lot DPC et VSEC](v025-dpc-vsec/README.md) prépare une [campagne groupée](v025-dpc-vsec/campagne.md) encore non exécutée. A8 réseau physique fermé.
+
 ### MSI GE62 6QC et Dynabook TECRA A50-J · image passive bbc3949a
 
 La MOA confirme les quatre démarrages du [candidat passif](v025-bar-inactives/README.md), SHA-256 `bbc3949a1d737a494e2404e037a4f2a96656c1c4b0f7627ff274ecb54e1969e7`. Les entrées STANDARD et QR ont abouti sur chaque ordinateur, sans R02 observé, avec Spleen 8 × 16, zéro pilote actif et zéro retrait MMIO incertain. La dérogation liée à l'indisponibilité du MSI est levée. Date des essais, vérification du support, extinction et retour Windows non communiqués.
