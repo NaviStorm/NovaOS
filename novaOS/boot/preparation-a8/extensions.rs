@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: MIT
 //! Bornes des voisins de VC en configuration étendue. Pas de lecture
 //! des journaux, des numéros de série ou des cibles décrites.
-use super::{R, marquer};
+use super::{R, Vue, marquer};
+use core::cell::Cell;
 
 /// Versions dont le lecteur sait au moins identifier et borner la structure.
 /// Une enveloppe connue peut encore être refusée, notamment pour DVSEC.
@@ -130,19 +131,132 @@ pub(super) fn borner(
             };
             corps(pris, n)
         }
-        0x1d => {
-            corps(pris, 2)?;
-            let cap = champ(lire, p + 4)? & 0xffff;
-            if cap & 32 != 0 {
-                let n = ((cap >> 8) & 15) | ((cap >> 9) & 16);
-                if !(4..=9).contains(&n) {
-                    return Err("DPC | journal RP non borne");
-                }
-                suite(pris, 2, 7 + n as usize)?;
-            }
-            Ok(())
-        }
         0x1e => corps(pris, 3),
         _ => Err("profil PCIe non borne"),
     }
+}
+
+// Interdictions supplémentaires sur les deux dispositions observées. Elles
+// filtrent même un faux lien rencontré AVANT l'en-tête concerné. Ces offsets
+// relatifs à une fonction n'autorisent jamais une lecture ou une attribution.
+pub fn interdit(ident: u32, o: usize) -> bool {
+    match ident {
+        0x9a23_8086 => o >= 0xa08,
+        0x139b_10de => (0x608..0x624).contains(&o),
+        _ => false,
+    }
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Dpc {
+    pub ident: u32,
+    pub revision: u8,
+    pub pos: u16,
+    pub entete: u32,
+    pub brut: u32,
+    pub flags: u16,
+    // Fin exclue de la réservation ECAM. Aucune taille de journal déduite.
+    pub fin: Option<u16>,
+    pub opaque: bool,
+}
+
+impl Dpc {
+    pub fn flit(self) -> bool {
+        // PCI Express Capabilities bit 15 (support), jamais Link Status 2.
+        self.flags & 0x8000 != 0
+    }
+
+    pub fn annonce(self) -> u8 {
+        let bas = ((self.brut >> 8) & 15) as u8;
+        bas | if self.flit() {
+            ((self.brut >> 9) & 16) as u8
+        } else {
+            0
+        }
+    }
+}
+
+// DPC v1. Ne lire ni Status/Source, ni les registres RP PIO, même sur
+// le profil Intel. Le bitmap est commun aux en-têtes, corps et tables VC.
+// Le lecteur ne publie la vue qu'après la chaîne entière et sa répétition.
+pub(super) fn dpc(
+    pris: &mut [u64; 16],
+    v: &Vue,
+    p: usize,
+    h: u32,
+    express: Option<(usize, u16)>,
+    lire: &impl Fn(usize) -> u32,
+    trace: &Cell<Option<Dpc>>,
+) -> R<()> {
+    if trace.get().is_some() {
+        return Err("DPC | doublon");
+    }
+    let (_, flags) = express.ok_or("DPC | port PCIe absent")?;
+    let port = flags >> 4 & 15;
+    if !matches!(flags & 15, 1 | 2) || !matches!(port, 4 | 6) || v.pont.is_none() {
+        return Err("DPC | type ou version du port");
+    }
+    marquer(pris, p + 4, 2)?;
+    let brut = champ(lire, p + 4)?;
+    let mut r = Dpc {
+        ident: v.ident,
+        revision: v.classe as u8,
+        pos: p as u16,
+        entete: h,
+        brut,
+        flags,
+        fin: None,
+        opaque: false,
+    };
+    trace.set(Some(r));
+    if !r.flit() && brut & 0x2000 != 0 {
+        return Err("DPC | bit 13 reserve sans support FLIT");
+    }
+    let n = r.annonce() as usize;
+    let fin = if brut & 32 == 0 {
+        if n != 0 {
+            return Err("DPC | taille sans extension RP");
+        }
+        p + 12
+    } else {
+        if port != 4 {
+            return Err("DPC | extension hors racine");
+        }
+        // Le champ à cinq bits est observable. Sa géométrie étendue
+        // n'est pas qualifiée par ce lecteur, même si le lien est lent.
+        if r.flit() {
+            return Err("DPC | journal FLIT non qualifie");
+        }
+        if (4..=9).contains(&n) {
+            p + 0x20 + 4 * n
+        } else {
+            // Linux 5459c0b7 identifie le défaut 9a23 et utilise 4 DW
+            // pour son dump. Ici on ne corrige aucun registre ni compteur.
+            // Profil réduit aux faits recoupés, chaîne terminée, place
+            // pour la plus grande forme non FLIT et suffixe entier libre.
+            if n != 0
+                || v.ident != 0x9a23_8086
+                || v.classe != 0x0604_0001
+                || flags & 15 != 2
+                || brut != 0x20
+                || p != 0xa00
+            {
+                return Err("DPC | journal RP non borne");
+            }
+            if h >> 20 != 0 {
+                return Err("DPC | suffixe opaque non terminal");
+            }
+            if p + 0x20 + 4 * 9 > 4096 {
+                return Err("DPC | suffixe tronque");
+            }
+            r.opaque = true;
+            4096
+        }
+    };
+    if fin > p + 12 {
+        marquer(pris, p + 12, (fin - p - 12) / 4)?;
+    }
+    r.fin = Some(fin as u16);
+    trace.set(Some(r));
+    Ok(())
 }

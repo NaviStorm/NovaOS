@@ -559,5 +559,123 @@ fn populations_entieres() {
             assert!(r.decodeurs_vtd(&h).is_err());
             heap::M.with_borrow(|m| assert!(m.space.presente.is_none()));
         }
+
+        // Second passage distinct. Le positif historique à six unités
+        // ci-dessus omet le blocage NVIDIA. Ne jamais le présenter comme
+        // la projection des dernières photos. Seuls deux DWORD par machine
+        // viennent de fab25cc7. Les liens entrants et Flags sont simulés.
+        let ligne=include_str!("fab25cc7.txt").lines()
+            .filter(|l|!l.starts_with('#')).nth(usize::from(tiger)).unwrap();
+        let colonnes:Vec<_>=ligne.split_whitespace().collect();
+        let (bus,devfn)=id(colonnes[1]);
+        let p=ecam+(u64::from(bus)<<20)+(u64::from(devfn)<<12);
+        let pos=x(colonnes[2]);
+        let mots=x(colonnes[3])|(x(colonnes[4])<<32);
+        let pf=fs.iter().find(|f| (f.bus,f.devfn)==(bus,devfn)).unwrap();
+        let debut=heap::M.with_borrow_mut(|m|{
+            m.space.mot(p+if tiger {64} else {96},if tiger {0x420010} else {0x20010});
+            m.space.mot(p+256,(pos<<20)|0x10003);
+            m.space.mot(p+pos,mots);
+            m.space.lectures.len()
+        });
+        let r=mmio::Observation{traces:&mmio::Traces::default(),..obs};
+        if tiger {
+            assert_eq!(pf.ident,0x9a238086);
+            assert_eq!(r.recenser(&h).unwrap().fonctions,21);
+            r.decrire_pcie(&h,pf).unwrap();
+            let d=r.decodeurs_vtd(&h).unwrap();
+            for (&page,&role) in u.unites.iter().zip(&roles).filter(|(_,v)|**v==Portee::Defaut)
+                .chain(u.unites.iter().zip(&roles).filter(|(_,v)|**v!=Portee::Defaut)) {
+                let (_,v)=r.drhd(page,Some(&h),d,role).unwrap();
+                assert_eq!((v.version,v.cap,v.ecap,v.gsts,v.fsts),(16,0x1234,10,0,0));
+            }
+            let vues=r.traces.etendues.borrow();
+            let e=vues.as_ref().unwrap().iter().find(|e|e.adresse==(0,bus,devfn)).unwrap();
+            let d=e.dpc.unwrap();
+            assert!(d.opaque && d.annonce()==0 && d.fin==Some(4096));
+            assert!(e.mots.iter().all(|&(o,_)|o<0xa08));
+            heap::M.with_borrow(|m|assert_eq!(m.space.lectures[debut..].iter()
+                .find(|p|u.unites.contains(p)),Some(&0xfed91000)));
+            drop(vues);
+            // Une nouvelle tête ne doit pas envoyer le lecteur descriptif
+            // dans le journal. Un changement valide isolément reste un veto.
+            heap::M.with_borrow_mut(|m|m.space.mot(p+256,0xa2010003));
+            assert!(r.decrire_pcie(&h,pf).is_err());
+            heap::M.with_borrow_mut(|m|{
+                m.space.mot(p+256,(pos<<20)|0x10003);
+                m.space.mot(p+pos,0x420_0001001d);
+            });
+            assert!(r.recenser(&h).is_err());
+            heap::M.with_borrow_mut(|m|m.space.mot(p+pos,mots));
+            assert!(r.decodeurs_vtd(&h).is_err());
+            // Deux obstacles indépendants. Un refus sur le port Thunderbolt
+            // ne doit masquer ni le NVMe ni la carte réseau. En revanche
+            // un pont sans preuve ferme sa propre branche.
+            let disque=ecam+(88<<20);
+            heap::M.with_borrow_mut(|m|{
+                m.space.mot(p+pos,0x120_0001001d);
+                m.space.mot(disque+0x260,0x1ffff);
+            });
+            let s=mmio::Observation{traces:&mmio::Traces::default(),..obs};
+            assert_eq!(s.recenser(&h).unwrap_err(),"DPC | journal RP non borne");
+            assert_eq!(s.traces.arret.get(),None);
+            let vues=s.traces.etendues.borrow();
+            let liste=vues.as_ref().unwrap();
+            assert_eq!(liste.len(),21);
+            assert_eq!(liste.iter().filter(|t|t.refus.is_some()).count(),2);
+            assert!(liste.iter().any(|t|t.adresse==(0,88,0) && t.refus.is_some()));
+            assert!(liste.iter().any(|t|t.adresse==(0,0,254) && t.refus.is_none()));
+            assert!(s.decodeurs_vtd(&h).is_err());
+            let parent=fs.iter().find(|f|f.pont.is_some_and(|(b,_)|b==88)).unwrap();
+            let pp=ecam+(u64::from(parent.devfn)<<12);
+            let i=heap::M.with_borrow_mut(|m|{
+                m.space.mot(pp+256,0x1ffff);
+                m.space.lectures.len()
+            });
+            let t=mmio::Observation{traces:&mmio::Traces::default(),..obs};
+            assert!(t.recenser(&h).is_err());
+            let vues=t.traces.etendues.borrow();
+            let liste=vues.as_ref().unwrap();
+            assert!(liste.iter().any(|e|e.adresse==(0,0,parent.devfn) && e.refus.is_some()));
+            assert!(liste.iter().any(|e|e.adresse==(0,87,0)));
+            assert!(!liste.iter().any(|e|e.adresse==(0,88,0)));
+            heap::M.with_borrow(|m|assert!(!m.space.lectures[i..].contains(&disque)));
+            println!("collecte simulee | deux refus sur 21 | pont refuse ferme sa descendance | autre bus conserve");
+            println!("fab25cc7 simulation Dynabook DPC brut conserve | VC simule | 21 fonctions | 4 DRHD simulees | changement bloque");
+        } else {
+            assert_eq!(pf.ident,0x139b10de);
+            assert_eq!(r.recenser(&h).unwrap_err(),"VSEC NVIDIA | effets et ressources GM107 non prouves");
+            assert!(r.decrire_pcie(&h,pf).is_err());
+            assert!(r.decodeurs_vtd(&h).is_err());
+            assert_eq!(r.traces.arret.get(),None);
+            let vues=r.traces.etendues.borrow();
+            let liste=vues.as_ref().unwrap();
+            assert_eq!(liste.len(),16);
+            assert!(liste.iter().any(|e|e.adresse==(0,3,0) && e.refus.is_none()));
+            let (_,v)=r.traces.profil_refus.get().unwrap();
+            assert_eq!((v.entete,v.definition),(0x9001000b,Some(0x02410001)));
+            assert!(v.bar.is_none() && v.dev_idle.is_none());
+            heap::M.with_borrow(|m|assert!(m.space.lectures[debut..].iter()
+                .all(|p|!u.unites.contains(p) && !(0xde000000..0xdf000000).contains(p))));
+            let gpu=liste.iter().find(|e|e.adresse==(0,1,0)).unwrap();
+            assert_eq!(gpu.mot(0x604),Some(0x02410001));
+            assert!(gpu.mots.iter().all(|&(o,_)|o<0x608));
+            // Perte du titre conventionnel au même endroit. Pas de
+            // prolongement vers ALX lorsque l'indépendance n'est plus établie.
+            let debut=heap::M.with_borrow_mut(|m|{
+                let v=m.space.pages[&p][2];
+                m.space.mot(p+16,v^0x1000);
+                m.space.lectures.len()
+            });
+            let t=mmio::Observation{traces:&mmio::Traces::default(),..obs};
+            assert!(t.recenser(&h).is_err());
+            assert!(t.traces.arret.get().is_some());
+            assert_eq!(t.traces.interruption.get(),Some((0,1,0)));
+            heap::M.with_borrow(|m|assert!(!m.space.lectures[debut..].contains(&(ecam+(3<<20)))));
+            println!("collecte simulee | MSI 16 dont ALX apres NVIDIA | titre perdu coupe la collecte");
+            println!("fab25cc7 simulation MSI refus NVIDIA | aucune page DRHD ou miroir BAR0");
+        }
+        assert!(!r.traces.doute.get());
+        heap::M.with_borrow(|m|assert!(m.space.presente.is_none()));
     }
 }

@@ -393,6 +393,7 @@ fn marquer(bits: &mut [u64; 16], p: usize, mots: usize) -> R<()> {
 }
 
 fn lire_une(
+    convention_seule:bool,
     l: &impl Fn(usize) -> u32,
     noter: &impl Fn(usize, u32),
     copie: &impl Fn(usize) -> u32,
@@ -401,11 +402,14 @@ fn lire_une(
     vf: &Cell<Option<sriov::Releve>>,
     adresse: Option<Adresse>,
     fabricant: &Cell<Option<constructeur::Releve>>,
+    dpc: &Cell<Option<extensions::Dpc>>,
 ) -> R<Option<Vue>> {
+    dpc.set(None);
     vf.set(None);
     fabricant.set(None);
     detail.set(None);
     let id = l(0);
+    if copie(0)!=u32::MAX && copie(0)!=id {return Err("identite ECAM instable");}
     noter(0, id);
     if id == u32::MAX {
         return Ok(None);
@@ -420,9 +424,12 @@ fn lire_une(
     }
     let etat = l(4);
     let entete_brute = l(12);
+    let classe=l(8);
+    noter(8,classe);
+    noter(12,entete_brute);
     let mut v = Vue {
         ident: id,
-        classe: l(8),
+        classe,
         commande: etat as u16,
         entete: (entete_brute >> 16) as u8,
         ..Vue::default()
@@ -458,6 +465,7 @@ fn lire_une(
     while j < nb {
         let off = 16 + j * 4;
         let lo = l(off);
+        noter(off,lo);
         v.bruts[j] = lo;
         if j == 0 {
             v.bar0 = lo;
@@ -465,6 +473,7 @@ fn lire_une(
         // Le haut n'est accessible que pour une paire dans cet en-tête.
         if lo & 7 == 4 && j + 1 < nb {
             v.bruts[j + 1] = l(off + 4);
+            noter(off+4,v.bruts[j+1]);
         }
         v.decrire(detail, off, None);
         if lo == u32::MAX {
@@ -507,11 +516,14 @@ fn lire_une(
         if v.classe >> 8 != 0x060400 {
             return Err("pont non positif");
         }
-        let bus = l(24).to_le_bytes();
+        let mot_bus=l(24);
+        noter(24,mot_bus);
+        let bus = mot_bus.to_le_bytes();
         v.pont = Some((bus[0], bus[1], bus[2]));
         for i in 0..2 {
             let off = 32 + i * 4;
             let w = l(off);
+            noter(off,w);
             v.bruts[4 + i] = w;
             v.decrire(detail, off, None);
             let format = w & 15;
@@ -523,6 +535,7 @@ fn lire_une(
             if format == 1 {
                 v.bruts[6] = l(40);
                 v.bruts[7] = l(44);
+                noter(40,v.bruts[6]);noter(44,v.bruts[7]);
                 b |= u64::from(v.bruts[6]) << 32;
                 haut |= u64::from(v.bruts[7]) << 32;
                 v.decrire(detail, off, None)
@@ -538,7 +551,9 @@ fn lire_une(
     }
     detail.set(None);
     let mut pos = if etat & (1 << 20) != 0 {
-        (l(52) & 255) as usize
+        let pointeur=l(52);
+        noter(52,pointeur);
+        (pointeur & 255) as usize
     } else {
         0
     };
@@ -591,6 +606,7 @@ fn lire_une(
         pos = ((c >> 8) & 255) as usize;
     }
     if v.sans_base() {detail.set(None);}
+    if convention_seule {return Ok(Some(v));}
     if etendu {
         let mut pos = 256;
         let mut occupes = [0; 16];
@@ -658,7 +674,18 @@ fn lire_une(
                 0xb | 0x23 => constructeur::Releve::indexer(
                     &v, adresse, &mut occupes, pos, c, &lu, fabricant,
                 )?,
-                1|3|4|6|7|0x16|0x17|0x19|0x1d..=0x1f|0x22|0x25..=0x27|0x2a =>
+                0x1d => {
+                    let borne = extensions::dpc(&mut occupes,&v,pos,c,express,&structure,dpc);
+                    if let Some(r)=dpc.get().filter(|r|usize::from(r.pos)==pos) {
+                        let (port,flags)=express.ok_or("DPC | port perdu")?;
+                        if copie(port)>>16!=u32::from(flags) || l(port)!=copie(port)
+                            || l(pos)!=c || l(pos+4)!=r.brut {
+                            return Err("DPC | lecture instable");
+                        }
+                    }
+                    borne?;
+                }
+                1|3|4|6|7|0x16|0x17|0x19|0x1e|0x1f|0x22|0x25..=0x27|0x2a =>
                     extensions::borner(&mut occupes,pos,id,version,express,&structure)?,
                 5 => {
                     if v.declaration.is_some() {return Err("RCLD | doublon")}
@@ -667,13 +694,13 @@ fn lire_une(
                 }
                 13 => {
                     marquer(&mut occupes, pos + 4, 1)?;
-                    let x = l(pos + 4) & 0xffff;
-                    if x == 0xffff {
+                    let x = l(pos + 4);
+                    if x & 0xffff == 0xffff {
                         return Err("geometrie ACS inconnue");
                     }
                     noter(pos + 4, x);
                     if x & 32 != 0 {
-                        let n = if x >> 8 == 0 { 256 } else { x >> 8 };
+                        let n = if (x>>8)&255 == 0 { 256 } else { (x>>8)&255 };
                         marquer(&mut occupes, pos + 8, (n as usize).div_ceil(32))?;
                     }
                 }
@@ -808,15 +835,41 @@ pub fn observer_profils(
     vf: &Cell<Option<sriov::Releve>>,
     fabricant: &Cell<Option<constructeur::Releve>>,
 ) -> R<Option<Vue>> {
+    observer_dpc(l,trace,attendu,detail,origine,vf,fabricant,&Cell::new(None))
+}
+
+pub fn observer_dpc(
+    l: impl Fn(usize) -> u32,
+    trace: impl Fn(usize, u32),
+    attendu: Option<Option<&Fonction>>,
+    detail: &Cell<Option<Detail>>,
+    origine: Option<(Adresse, Registre<'_>)>,
+    vf: &Cell<Option<sriov::Releve>>,
+    fabricant: &Cell<Option<constructeur::Releve>>,
+    dpc: &Cell<Option<extensions::Dpc>>,
+) -> R<Option<Vue>> {
     // Comparer également tous les liens, même lorsque les deux listes
     // projetteraient les mêmes BAR. Aucun balayage des données opaques.
     use core::cell::Cell;
     let liens = [const { Cell::new(u32::MAX) }; 1024];
     let change = Cell::new(false);
     let vue = || {
-        lire_une(
-            &l,
+        // Veto indépendant de la position dans la chaîne, y compris pour
+        // un lien rétrograde ou une table annoncée avant sa cible opaque.
+        let ident = Cell::new(0);
+        let veto = Cell::new(false);
+        let resultat = lire_une(false,
+            &|p| {
+                if veto.get() || extensions::interdit(ident.get(),p) {
+                    veto.set(true);
+                    return u32::MAX;
+                }
+                let x=l(p);
+                if p==0 {ident.set(x);}
+                x
+            },
             &|p, x| {
+                if veto.get() {return;}
                 trace(p, x);
                 let ancien = liens[p / 4].replace(x);
                 if ancien != u32::MAX && ancien != x {
@@ -829,7 +882,10 @@ pub fn observer_profils(
             vf,
             origine.map(|x| x.0),
             fabricant,
-        ).map_err(|e| {
+            dpc,
+        );
+        if veto.get() {return Err("PCIe | lecture interdite dans une zone opaque");}
+        resultat.map_err(|e| {
             if let (Some((a,r)), Some(mut d))=(origine,detail.get()) {
                 if (16..40).contains(&d.offset) {
                     d.efi=r.plages().find(|p|p.source!=0 && p.titulaire==a &&
@@ -843,7 +899,9 @@ pub fn observer_profils(
     let mut a = vue()?;
     let va = vf.get();
     let fournisseur = fabricant.get();
+    let confinement = dpc.get();
     let mut b = vue()?;
+    if confinement != dpc.get() {return Err("DPC | changement entre lectures");}
     if fournisseur != fabricant.get() {
         return Err("VSEC/DVSEC instable");
     }
@@ -900,13 +958,94 @@ pub struct Bilan {
     pub retour: Option<(Adresse, u16, u16)>,
 }
 
+// Preuve négative uniquement. Même lecteur de BAR et de fenêtres,
+// limité aux 256 premiers octets. Aucune Vue partielle ne sort ici.
+// Une discordance de titre ne peut jamais servir de raccourci ECAM.
+pub fn independance(f:&Fonction,r:Registre<'_>,l:impl Fn(usize)->u32)->R<()> {
+    let a=(f.segment,f.bus,f.devfn);
+    let controle=|| -> R<_> {
+        let copie=[const {Cell::new(u32::MAX)};64];
+        let lire=|o|if o<256 {l(o)} else {u32::MAX};
+        let v=lire_une(true,&lire,&|p,x|copie[p/4].set(x),&|p|copie[p/4].get(),
+            Some(Some(f)),&Cell::new(None),&Cell::new(None),Some(a),&Cell::new(None),&Cell::new(None))?
+            .ok_or("fonction perdue apres refus")?;
+        r.rapprocher(a,&v,&Cell::new(None))?;
+        Ok((v,copie.map(Cell::into_inner)))
+    };
+    let a=controle()?;
+    if a!=controle()? {return Err("titres instables apres refus");}
+    Ok(())
+}
+
+// Un échec de contenu n'est jamais converti en Vue. Pour exclure
+// sa branche, il faut encore établir sa forme conventionnelle. Un pont
+// refusé interdit sa plage à la descente ET aux autres ponts frères.
+pub enum Passage {
+    Complet(Vue),
+    Ecarte { entete:u8, pont:Option<(u8,u8,u8)>, motif:&'static str },
+}
+
+#[derive(Clone,Copy,PartialEq,Eq)]
+pub struct Route {
+    entete:u8,
+    bus:Option<u32>,
+}
+
+impl Route {
+    // Ne lire 18h comme route qu'après avoir vérifié le type 1, l'identité
+    // et la classe contre la remise. Pas de consultation de corps étendu.
+    pub fn lire(f:&Fonction,l:impl Fn(usize)->u32)->R<Self> {
+        if l(0)!=f.ident || l(8)!=f.classe {return Err("identite de route ECAM");}
+        let entete=(l(12)>>16) as u8;
+        let bus=match (entete&127,f.pont) {
+            (0,None)=>None,
+            (1,Some((b,h))) if f.classe>>8==0x060400=>{
+                let x=l(24);
+                if x&0xffffff!=u32::from_le_bytes([f.bus,b,h,0]) || b<=f.bus || h<b {
+                    return Err("route secondaire non prouvee");
+                }
+                Some(x)
+            }
+            _=>return Err("type de route ECAM"),
+        };
+        Ok(Self{entete,bus})
+    }
+    pub fn ecarter(self,motif:&'static str)->Passage {
+        Passage::Ecarte{entete:self.entete,pont:self.bus.map(|x|{
+            let [a,b,c,_]=x.to_le_bytes();(a,b,c)
+        }),motif}
+    }
+}
+
 // Une racine par route ECAM prouvée. Aucune liste de handles EFI dans
 // l'énumérateur. L'appelant décide comment rapprocher les occupants.
 pub fn decouvrir(
     racines: &[(u16, u8, u8)],
     mut lire: impl FnMut(Adresse) -> R<Option<Vue>>,
-    mut visiter: impl FnMut(Adresse, &Vue) -> R<()>,
+    visiter: impl FnMut(Adresse, &Vue) -> R<()>,
 ) -> R<Bilan> {
+    enumerer(racines,|a| Ok(lire(a)?.map(Passage::Complet)),visiter)?
+}
+
+// Même règle pour le parcours strict et pour l'étiquetage d'un refus
+// local avant de décider si la collecte peut continuer sur un autre BDF.
+pub fn variante_vc(devfn:u8,v:&Vue,mf:&mut bool)->R<()> {
+    if devfn&7==0 {*mf=v.canaux[1].is_some();}
+    else if v.canaux[1].is_some() {return Err("MFVC | hors fonction zero");}
+    if let Some(r)=v.canaux[0] {
+        if (r.entete as u16==9)!=*mf {return Err("VC | variante incompatible avec MFVC");}
+    }
+    Ok(())
+}
+
+// L'erreur externe arrête le parcours (route ou retrait non prouvé).
+// L'erreur interne est un veto définitif après visite des routes indépendantes.
+fn enumerer(
+    racines:&[(u16,u8,u8)],
+    mut lire:impl FnMut(Adresse)->R<Option<Passage>>,
+    mut visiter:impl FnMut(Adresse,&Vue)->R<()>,
+)->R<R<Bilan>> {
+    let mut premier=None;
     let mut file = Vec::new();
     if racines.is_empty() {
         return Err("racine ECAM absente");
@@ -914,16 +1053,17 @@ pub fn decouvrir(
     file.try_reserve(racines.len())
         .map_err(|_| "memoire topologie")?;
     for &(s, b, h) in racines {
-        if b > h || file.iter().any(|&(t, x, y)| s == t && b <= y && x <= h) {
+        if b > h || file.iter().any(|&(t, x, y, _)| s == t && b <= y && x <= h) {
             return Err("racines ECAM ambigues");
         }
-        file.push((s, b, h));
+        file.push((s, b, h,true));
     }
     let mut bilan = Bilan::default();
     let mut i = 0;
     while i < file.len() {
-        let (segment, bus, max) = file[i];
+        let (segment, bus, max, ouvert) = file[i];
         i += 1;
+        if !ouvert {continue;}
         let mut unique = false;
         let mut mf = false;
         for devfn in 0..=255 {
@@ -935,35 +1075,41 @@ pub fn decouvrir(
                 continue;
             }
             let a = (segment, bus, devfn);
-            let Some(v) = lire(a)? else { continue };
-            if devfn & 7 == 0 && v.entete & 0x80 == 0 {
+            let Some(passage) = lire(a)? else { continue };
+            let (entete,pont,valide)=match &passage {
+                Passage::Complet(v)=>(v.entete,v.pont,true),
+                Passage::Ecarte{entete,pont,motif}=>{
+                    premier.get_or_insert(*motif);
+                    (*entete,*pont,false)
+                }
+            };
+            if devfn & 7 == 0 && entete & 0x80 == 0 {
                 // En adressage conventionnel la fonction zéro stable définit
                 // le format du slot. Une autre fonction annoncée est un conflit.
                 unique = true;
                 bilan.monofonctions += 1;
             }
-            if let Some((primaire, b, h)) = v.pont {
+            if let Some((primaire, b, h)) = pont {
                 if primaire != bus
                     || b <= bus
                     || h < b
                     || h > max
                     || file
                         .iter()
-                        .any(|&(s, x, y)| s == segment && x > bus && x <= h && b <= y)
+                        .any(|&(s, x, y, _)| s == segment && x > bus && x <= h && b <= y)
                 {
                     return Err("route de pont ambigue");
                 }
                 file.try_reserve(1).map_err(|_| "memoire topologie")?;
-                file.push((segment, b, h));
+                file.push((segment, b, h,valide));
                 bilan.ponts += 1;
             }
+            // Le bit multifonction a été relu. Les sœurs conventionnelles
+            // restent observables, sans déduire MFVC de la fonction refusée.
+            let Passage::Complet(v)=passage else {continue;};
             // L'adressage ARI aval est déjà refusé. Le choix de la
             // variante VC dépend de la fonction zéro du même périphérique.
-            if devfn&7==0 {mf=v.canaux[1].is_some();}
-            else if v.canaux[1].is_some() {return Err("MFVC | hors fonction zero");}
-            if let Some(r)=v.canaux[0] {
-                if (r.entete as u16==9)!=mf {return Err("VC | variante incompatible avec MFVC");}
-            }
+            variante_vc(devfn,&v,&mut mf)?;
             if v.canaux.iter().flatten().any(|r|r.incertains!=0) {bilan.incertitudes+=1;}
             visiter(a, &v)?;
             if let Some((p, q)) = v.retour {
@@ -976,7 +1122,7 @@ pub fn decouvrir(
             bilan.msix += usize::from(v.msix.is_some());
         }
     }
-    Ok(bilan)
+    Ok(premier.map_or(Ok(bilan),Err))
 }
 
 /// Les racines sont des preuves de topologie distinctes des plages MCFG.
@@ -999,6 +1145,20 @@ pub fn explorer_plan_detail(
     mut lire: impl FnMut(Adresse, u64) -> R<Option<Vue>>,
     detail: &Cell<Option<Detail>>,
 ) -> R<Bilan> {
+    verifier_plan(racines,plan,fs)?;
+    explorer_detail(
+        racines,
+        registre,
+        fs,
+        |a| {
+            detail.set(None);
+            lire(a, plan.page(a.0, a.1, a.2)?)
+        },
+        detail,
+    )
+}
+
+fn verifier_plan(racines:&[(u16,u8,u8)],plan:&apertures::geometrie::Plan,fs:&[Fonction])->R<()> {
     if !plan.complet() {
         return Err("autre domaine sans decodeur ECAM prouve");
     }
@@ -1017,16 +1177,19 @@ pub fn explorer_plan_detail(
             return Err("fonction PCI dupliquee");
         }
     }
-    explorer_detail(
-        racines,
-        registre,
-        fs,
-        |a| {
-            detail.set(None);
-            lire(a, plan.page(a.0, a.1, a.2)?)
-        },
-        detail,
-    )
+    Ok(())
+}
+
+// Seul le producteur des mappings peut distinguer le refus local d'un
+// échec de retrait. Un Passage écarté rend toujours le résultat global Err.
+pub fn collecter_plan(
+    racines:&[(u16,u8,u8)],plan:&apertures::geometrie::Plan,fs:&[Fonction],
+    mut lire:impl FnMut(Adresse,u64)->R<Option<Passage>>,
+)->R<R<Bilan>> {
+    verifier_plan(racines,plan,fs)?;
+    let bilan=enumerer(racines,|a|lire(a,plan.page(a.0,a.1,a.2)?),|_,_|Ok(()))?;
+    if matches!(&bilan,Ok(b) if b.fonctions!=fs.len()) {return Err("population ECAM incomplete");}
+    Ok(bilan)
 }
 
 pub fn explorer(
@@ -1047,34 +1210,43 @@ fn explorer_detail(
 ) -> R<Bilan> {
     let mut divergences = 0;
     let mut bilan = decouvrir(racines, lire, |a, v| {
-        let f = fs
-            .iter()
-            .find(|f| (f.segment, f.bus, f.devfn) == a)
-            .ok_or("fonction ECAM inattendue")?;
-        if (v.ident, v.classe, v.pont) != (f.ident, f.classe, f.pont.map(|(b, h)| (a.1, b, h))) {
-            return Err("identite ou pont ECAM modifie");
-        }
-        if a.2 & 7 == 0
-            && v.entete & 128 == 0
-            && fs.iter().any(|x| {
-                x.segment == a.0 && x.bus == a.1 && x.devfn >> 3 == a.2 >> 3 && x.devfn & 7 != 0
-            })
-        {
-            return Err("EFI annonce un voisin sur slot monofonction");
-        }
-        if let Some(o) = f.pcie.filter(|o| o.etat == 2) {
-            if !v
-                .isolation
-                .is_some_and(|c| (c.acs, c.supports, c.actifs) == (o.acs, o.disponibles, o.actifs))
-            {
-                divergences += 1;
-            }
-        }
-        registre.rapprocher(a, v, detail)
+        divergences+=usize::from(corroborer(registre,fs,a,v,detail)?);
+        Ok(())
     })?;
     bilan.incertitudes += divergences;
     if bilan.fonctions != fs.len() {
         return Err("population ECAM incomplete");
     }
     Ok(bilan)
+}
+
+
+pub fn corroborer(registre:Registre<'_>,fs:&[Fonction],a:Adresse,v:&Vue,
+    detail:&Cell<Option<Detail>>)->R<bool> {
+    let mut divergence=false;
+    let f = fs
+        .iter()
+        .find(|f| (f.segment, f.bus, f.devfn) == a)
+        .ok_or("fonction ECAM inattendue")?;
+    if (v.ident, v.classe, v.pont) != (f.ident, f.classe, f.pont.map(|(b, h)| (a.1, b, h))) {
+        return Err("identite ou pont ECAM modifie");
+    }
+    if a.2 & 7 == 0
+        && v.entete & 128 == 0
+        && fs.iter().any(|x| {
+            x.segment == a.0 && x.bus == a.1 && x.devfn >> 3 == a.2 >> 3 && x.devfn & 7 != 0
+        })
+    {
+        return Err("EFI annonce un voisin sur slot monofonction");
+    }
+    if let Some(o) = f.pcie.filter(|o| o.etat == 2) {
+        if !v
+            .isolation
+            .is_some_and(|c| (c.acs, c.supports, c.actifs) == (o.acs, o.disponibles, o.actifs))
+        {
+            divergence = true;
+        }
+    }
+    registre.rapprocher(a,v,detail)?;
+    Ok(divergence)
 }

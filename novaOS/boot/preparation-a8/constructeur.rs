@@ -107,6 +107,14 @@ impl Releve {
             });
         }
         if !r.cnvi(pf, a) {
+            // L'enveloppe seule ne tranche ni les effets de lecture, ni
+            // l'existence d'une cible de décodage. Ne suivre aucun lien.
+            if lire(pos) != h || lire(pos+4) != x {
+                return Err("VSEC | enveloppe instable");
+            }
+            if pf.ident==0x139b_10de && pf.classe as u8==0xa2 && x==0x0241_0001 {
+                return Err("VSEC NVIDIA | effets et ressources GM107 non prouves");
+            }
             return Err("VSEC 000b | profil constructeur inconnu");
         }
         if precedent.is_some() {

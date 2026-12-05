@@ -31,17 +31,25 @@ for arch in arm64 x86_64; do
     /usr/bin/clang -arch "$arch" -O2 -Wall -Wextra -Werror -Wno-unused-function -fshort-wchar \
         -I"$q/hotes" -I"$q/limine/picoefi/inc" "$a/test_ressources_efi.c" -o "$q/hotes/efi-$arch"
     "$q/hotes/efi-$arch"
+    /usr/bin/clang -std=c11 -arch "$arch" -O2 -Wall -Wextra -Werror \
+        "$a/test_observations_pcie.c" -o "$q/hotes/lectures-$arch"
+    "$q/hotes/lectures-$arch"
+    echo "EFI lectures $arch OK" >"$q/hotes/lectures-$arch.log"
     CARGO_TARGET_DIR="$q/console-cargo" RUSTDOC="$(rustup which --toolchain stable rustdoc)" \
         rustup run stable cargo test --offline --locked --target "$target" \
         --manifest-path "$nova/tests/console_rapport/Cargo.toml" -- --nocapture \
         >"$q/hotes/console-$target.log" 2>"$q/hotes/console-$target-build.log"
     echo "EFI $arch OK" >"$q/hotes/efi-$arch.log"
-    for suite in remise photo mmio registres parcours_natif heritage; do
+    rustup run stable rustc --edition 2024 --target "$target" "$a/annexe_optique_tests.rs" -o "$q/hotes/export-$arch"
+    "$q/hotes/export-$arch" >"$q/hotes/export-$arch.bin"
+    NOVA_ANNEXE="$q/hotes/export-$arch.bin" python3 -B "$nova/boot/collecte-pci/test_retour.py" >"$q/hotes/optique-$arch.log" 2>&1
+    for suite in remise photo mmio registres parcours_natif heritage annexe_optique; do
         rustup run stable rustc --edition 2024 --target "$target" --test "$a/${suite}_tests.rs" \
             -o "$q/hotes/$suite-$arch" 2>"$q/hotes/$suite-$arch-build.log"
         "$q/hotes/$suite-$arch" >"$q/hotes/$suite-$arch.log"
     done
 done
+cmp "$q/hotes/export-arm64.bin" "$q/hotes/export-x86_64.bin"
 make -C "$nova" abi-check >"$q/hotes/abi.log"
 test "$(rg -c '^\[call\.' "$nova/abi/syscalls.toml")" = 48
 echo '48 selecteurs' >>"$q/hotes/abi.log"

@@ -12,7 +12,8 @@ MAXIMUM = (1 << 20) + 16
 CHUNK = 480
 HEADER = struct.Struct("<BBHIQ")
 NOMS = ("", "enumeration", "racine", "appel", "descripteur", "fin_liste",
-        "refus", "fonction", "configuration_pci", "diagnostic", "parent", "refus_initial")
+        "refus", "fonction", "configuration_pci", "diagnostic", "parent", "refus_initial",
+        "bilan_natif", "fonction_native", "unite_native")
 
 
 def exiger(condition, message):
@@ -128,14 +129,64 @@ def decoder(brut):
     taille, perte = struct.unpack_from("<II", brut, 8)
     exiger(taille == len(brut) and perte in (0, 1), "Longueur de collecte")
     sortie = decoder_enregistrements(brut, taille)
-    return dict(schema="NovaOS/PCI/1", sha256=hashlib.sha256(brut).hexdigest(), topologie=topologie(sortie),
-                octets=taille, budget_epuise=bool(perte), entete=brut[:16].hex(), enregistrements=sortie)
+    doc=dict(schema="NovaOS/PCI/1", sha256=hashlib.sha256(brut).hexdigest(), topologie=topologie(sortie),
+             octets=taille, budget_epuise=bool(perte), entete=brut[:16].hex(), enregistrements=sortie)
+    debut=next((i for i,r in enumerate(sortie) if r["type"]=="bilan_natif"),None)
+    if debut is not None:
+        annexe=sortie[debut:]
+        b=annexe[0]
+        fs=[r for r in annexe if r["type"]=="fonction_native"]
+        us=[r for r in annexe if r["type"]=="unite_native"]
+        exiger(len(fs)==b["fonctions"] and len(us)==b["unites"] and annexe==[b,*fs,*us],
+               "Annexe native incomplète ou désordonnée")
+        exiger(len({r["bdf"] for r in fs})==len(fs),"BDF natif dupliqué")
+        exiger(b["veto"] or all(r["indicateur"]==0 for r in fs),"Refus sans veto")
+        exiger(not (b["veto"] or b["indicateur"]) or not any(r["indicateur"]==0 for r in us),
+               "Admission contradictoire")
+        doc.update(schema="NovaOS/PCI/1+natif1",sha256_efi=hashlib.sha256(prefixe_efi(brut,b)).hexdigest())
+    return doc
+
+
+def prefixe_efi(brut,bilan):
+    n=bilan["octets_efi"]
+    return brut[:8]+struct.pack("<I",n)+brut[12:n]
+
+
+def natif(r,kind,cause,index,adresse,data,pos):
+    # Les textes proviennent des motifs constants du lecteur. Aucune
+    # interprétation de ces observations comme autorisation matérielle.
+    r.pop("statut_efi")
+    r["champ_natif"]=f"{adresse:016x}"
+    if kind==12:
+        exiger(index==1 and cause<=1 and len(data)>=16,"Version du bilan natif")
+        fin,n,m,v,a=struct.unpack_from("<IIIHH",data)
+        exiger(fin==pos and len(data)==16+v+a,"Frontière EFI ou longueur du bilan")
+        r.update(octets_efi=fin,fonctions=n,unites=m,retraits=adresse,retrait_incertain=bool(cause),
+                 veto=data[16:16+v].decode(),arret=data[16+v:].decode(),mode="QR")
+    elif kind==13:
+        exiger(not index and cause<=2 and adresse<1<<32 and len(data)>=10,"Fonction native")
+        ident,classe,n=struct.unpack_from("<IIH",data)
+        exiger(10+n<=len(data) and (len(data)-10-n)%6==0 and bool(n)==bool(cause),"Motif ou mots ECAM")
+        mots=[{"offset":p,"brut":f"{x:08x}"} for p,x in struct.iter_unpack("<HI",data[10+n:])]
+        exiger(all(m["offset"]<=4092 and m["offset"]%4==0 for m in mots) and
+               (cause!=2 or not mots),"Offset ECAM ou fonction non lue")
+        r.update(bdf=f"{adresse>>16:04x}:{adresse>>8&255:02x}:{adresse>>3&31:02x}.{adresse&7}",
+                 ident_efi=f"{ident:08x}",classe_efi=f"{classe:08x}",mots=mots,
+                 resultat=("observation_locale","refus","sans_observation")[cause],motif=data[10:10+n].decode())
+    else:
+        exiger(cause<=1 and (len(data)>0 if cause else len(data)==28),"Verdict DRHD")
+        r.update(segment=index,base=f"{adresse:016x}")
+        if cause:
+            r["refus"]=data.decode()
+        else:
+            r["lecture_passive"]=dict(zip(("VER","CAP","ECAP","GSTS","FSTS"),struct.unpack("<IQQII",data)))
 
 
 def decoder_enregistrements(brut, taille):
     """Décode les TLV jusqu'à une frontière vérifiée par l'appelant."""
     sortie = []
     contexte = {}
+    annexe = False
     pos = 16
     while pos < taille:
         exiger(taille-pos >= HEADER.size, "En-tête tronqué")
@@ -145,6 +196,13 @@ def decoder_enregistrements(brut, taille):
         data = brut[pos:pos+n]
         pos += n
         r = dict(type=NOMS[kind], index=index, indicateur=cause, statut_efi=f"{statut:016x}", brut=data.hex())
+        if kind>=12:
+            exiger((kind==12)!=annexe,"Ordre de l'annexe native")
+            annexe=True
+            natif(r,kind,cause,index,statut,data,pos-n-HEADER.size)
+            sortie.append(r)
+            continue
+        exiger(not annexe,"Donnée EFI après le bilan natif")
         if kind in (1,9,11): contexte={}
         if kind in (2,7): contexte={"protocole":"racine" if kind==2 else "fonction", "ordinal":index}
         if kind==11: contexte={"source":"refus_initial","liste":"racine" if index else "BAR"}
@@ -179,7 +237,7 @@ def main():
         data=bytearray.fromhex(doc["entete"])
         for r in doc["enregistrements"]:
             brut=bytes.fromhex(r["brut"])
-            data+=HEADER.pack(NOMS.index(r["type"]),r["indicateur"],r["index"],len(brut),int(r["statut_efi"],16))
+            data+=HEADER.pack(NOMS.index(r["type"]),r["indicateur"],r["index"],len(brut),int(r.get("champ_natif",r.get("statut_efi")),16))
             data+=brut
             exiger(len(data)<=MAXIMUM,"Rapport trop grand")
         exiger(decoder(data)==doc,"Rapport modifié")

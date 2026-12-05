@@ -60,7 +60,15 @@ static bool nova_relever_pcie(EFI_PCI_IO_PROTOCOL *io, struct nova_obs_pcie *o) 
 
 // 2 : complet, 3 : lecture inaccessible, 4 : structure invalide.
 // Les bits partiels ne sortent jamais du relevé privé.
-static unsigned nova_relever_etendu(struct nova_cfg *cfg, struct nova_obs_pcie *o) {
+// Veto seuls, identiques aux intervalles négatifs du lecteur natif.
+// Un lien antérieur mensonger ne doit pas atteindre le journal ou le
+// corps propriétaire avant même la découverte de la capacité.
+static bool nova_opaque(UINT32 ident, unsigned pos) {
+    return (ident==0x9a238086 && pos>=0xa08) ||
+           (ident==0x139b10de && pos>=0x608 && pos<0x624);
+}
+
+static unsigned nova_relever_etendu(struct nova_cfg *cfg, struct nova_obs_pcie *o, UINT32 ident) {
     unsigned pos = 0x100;
     uint64_t occupes[16] = {0}; // Un bit par DWORD de l'espace de configuration PCIe.
     while (pos) {
@@ -68,16 +76,21 @@ static unsigned nova_relever_etendu(struct nova_cfg *cfg, struct nova_obs_pcie *
         if (pos < 0x100 || pos > 4092 || (pos & 3)) return 4;
         unsigned mot = pos / 4;
         if (occupes[mot / 64] & (1ull << (mot % 64))) return 4;
+        if (nova_opaque(ident,pos)) return 6;
         if (!nova_cfg_etendue(cfg, pos, &tete)) return 3;
         // PCI-SIG ID 0000h : en-tête seul, toute version est licite, y compris zéro.
         unsigned id = tete & 65535, version = (tete >> 16) & 15;
         if (id == 65535 || (id && !version)) return 4;
+        // Cette annexe facultative ne sait pas borner ces corps.
+        // Ne jamais suivre leur lien en EFI. Le noyau refait sa preuve.
+        if ((id==0x1d || id==0x0b || id==0x23) && (tete>>20)) return 6;
         // Le numéro de série (DSN) occupe trois mots. Sa valeur reste privée.
         unsigned mots = id==3 && version==1 ? 3 : 1;
         if (id == 0x0d || id == 0x0f || id == 0x13 || id == 0x1b) {
             mots = id == 0x13 ? 4 : 2;
             if (version != 1) return 6; // Format connu dans une révision non prise en charge.
             if (mots > 1024 - mot) return 4;
+            if (nova_opaque(ident,pos+4)) return 6;
             if (!nova_cfg_etendue(cfg, pos + 4, &v)) return 3;
             if (id == 0x0d) {
                 if (o->acs) return 4;
@@ -112,11 +125,11 @@ static void nova_notation_pcie(struct nova_cfg cfg, const struct nova_a8_pci *f,
     struct nova_obs_pcie a = {0}, b = {0};
     bool ok = nova_relever_pcie(cfg.io, &a);
     struct nova_obs_pcie ext_a = a;
-    unsigned ea = ok && a.etat == 2 ? nova_relever_etendu(&cfg, &ext_a) : 0;
+    unsigned ea = ok && a.etat == 2 ? nova_relever_etendu(&cfg, &ext_a, f->ident) : 0;
     if (!ok || !nova_relever_pcie(cfg.io, &b) || memcmp(&a, &b, sizeof(a))) {
         memset(&a, 0, sizeof(a));
     } else if (a.etat == 2) {
-        unsigned eb = nova_relever_etendu(&cfg, &b);
+        unsigned eb = nova_relever_etendu(&cfg, &b, f->ident);
         if (ea == 2 && eb == 2 && !memcmp(&ext_a, &b, sizeof(b))) a = b;
         else a.etat = (ea == eb && ea != 2) ? ea : 5;
     }

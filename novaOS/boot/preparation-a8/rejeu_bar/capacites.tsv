@@ -28,7 +28,7 @@ id	nom	familles	versions_documentees	versions_lecteur	decision	fr	en
 001a	PMUX	TR	?	-	F	Multiplexage non attribué	Unattributed multiplexing
 001b	PASID	DS	1	1	B	Aucun espace délégué	No delegated address space
 001c	LN Requester	TQ	1	-	F	Notifications non analysées	Notifications not analysed
-001d	DPC	SQ	1	1	B	Extension racine et longueur du journal	Root extension and log length
+001d	DPC	SQ	1	1	B	Taille selon support FLIT, journal jamais lu, suffixe opaque 9a23 sous conditions	Size gated by FLIT support, no log reads, conditional opaque 9a23 tail
 001e	L1 PM Substates	P	1,2	1	B	v2 avec statut refusée, aucune transition	Reject v2 with status, no power transition
 001f	PTM	I	1	1	B	Aucune synchronisation	No synchronisation
 0020	M-PCIe	T	?	-	F	Transport M-PHY	M-PHY transport

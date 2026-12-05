@@ -1,5 +1,7 @@
 """Tests indépendants du canal optique et des deux catégories physiques, sur octets synthétiques."""
 import hashlib
+import os
+from pathlib import Path
 import struct
 import unittest
 from relire import assembler, decoder, HEADER
@@ -73,6 +75,31 @@ class Retour(unittest.TestCase):
             with self.assertRaises(ValueError): decoder(raw[:fin])
         with self.assertRaises(ValueError): decoder(enveloppe(HEADER.pack(4,0,0,0xffffffff,0)))
         self.assertTrue(decoder(b"NVPCID01"+struct.pack("<II",16,1))["budget_epuise"])
+
+
+class Annexe(unittest.TestCase):
+    def test_ordre_longueurs_et_veto(self):
+        mot=struct.pack("<IIH",7,8,0)+struct.pack("<HI",0x100,9)
+        f=record(13,0,0,mot)
+        u=record(14,0,0,struct.pack("<IQQII",1,2,3,4,5))
+        def bilan(v=b"",n=1,m=1):
+            return record(12,0,1,struct.pack("<IIIHH",16,n,m,len(v),0)+v)
+        brut=enveloppe(bilan()+f+u)
+        r=decoder(assembler(pages(brut)))
+        self.assertEqual(r["enregistrements"][-1]["lecture_passive"]["ECAP"],3)
+        for t in (f,bilan()+u+f,bilan()+f,bilan(n=2)+f+f+u,bilan(b"veto")+f+u,
+                  bilan()+record(13,0,0,mot[:-1])+u,bilan()+f+u+record(1,0,0),
+                  bilan()+record(13,0,0,mot[:-6]+struct.pack("<HI",4096,1))+u):
+            with self.assertRaises(ValueError): decoder(enveloppe(t))
+
+    @unittest.skipUnless(os.environ.get("NOVA_ANNEXE"),"produit par qualifier-pci-gcd.sh")
+    def test_producteur_noyau(self):
+        raw=Path(os.environ["NOVA_ANNEXE"]).read_bytes()
+        r=decoder(assembler(pages(raw)))
+        self.assertEqual(r["sha256_efi"],hashlib.sha256(enveloppe(b"")).hexdigest())
+        b,gpu,alx,absent,u=r["enregistrements"]
+        self.assertEqual((b["retraits"],gpu["motif"],gpu["mots"][-1]["brut"]),(99,"VSEC","02410001"))
+        self.assertEqual((alx["bdf"],absent["resultat"],u["refus"]),("0000:03:00.0","sans_observation","veto"))
 
 
 if __name__=="__main__":

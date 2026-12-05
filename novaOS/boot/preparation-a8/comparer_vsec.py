@@ -51,25 +51,34 @@ fn main() {
 }
 """
 
-def comparer(parent, base=BASE, essai=ESSAI, modules_avant=()):
+def rejouer(parent, base, essai, modules, options=()):
+    """Compiler exactement un lecteur isolé. None désigne les fichiers de travail."""
     parent=parent.resolve(strict=True)
     if not parent.is_relative_to((OS.parent/"OS-build").resolve(strict=True)):
         raise ValueError("Utiliser OS-build")
-    modules=("apertures","decodeurs","ecam_passif","geometrie_ecam","photo_decodeurs",
+    communs=("apertures","decodeurs","ecam_passif","geometrie_ecam","photo_decodeurs",
              "rapport","ressources_natives","sriov_passif")
-    for ancien in (True,False):
-        with tempfile.TemporaryDirectory(dir=parent) as temp:
-            t=Path(temp)
-            for nom in modules+(modules_avant if ancien else ("constructeur","bar_passif","canaux","extensions")):
-                p=A/(nom+".rs")
-                (t/p.name).write_bytes(subprocess.check_output(
-                    ["git","show",base+":"+str(p.relative_to(OS))],cwd=OS) if ancien else p.read_bytes())
-            (t/"dynabook.pci").write_bytes((A/"rejeu_bar/dynabook.pci").read_bytes())
-            (t/"main.rs").write_text(essai)
-            print(base if ancien else "candidat",flush=True)
-            subprocess.run(["rustup","run","stable","rustc","--edition","2024","-Awarnings",
-                            *(["--cfg","ancien"] if ancien else []),"main.rs"],cwd=t,check=True)
-            subprocess.run([t/"main"],check=True)
+    def contenu(p):
+        return subprocess.check_output(["git","show",base+":"+str(p.relative_to(OS))],cwd=OS) if base else p.read_bytes()
+    with tempfile.TemporaryDirectory(dir=parent) as temp:
+        t=Path(temp)
+        for nom in communs+modules:
+            p=A/(nom+".rs")
+            (t/p.name).write_bytes(contenu(p))
+        # Entrée de test commune aux trois lecteurs, y compris quand un
+        # ancien lecteur précède la collecte de la projection Dynabook.
+        (t/"dynabook.pci").write_bytes((A/"rejeu_bar/dynabook.pci").read_bytes())
+        (t/"main.rs").write_text(essai)
+        print(base or "candidat",flush=True)
+        subprocess.run(["rustup","run","stable","rustc","--edition","2024","-Awarnings",
+                        *options,"main.rs"],cwd=t,check=True)
+        subprocess.run([t/"main"],check=True)
+
+
+def comparer(parent, base=BASE, essai=ESSAI, modules_avant=()):
+    rejouer(parent,base,essai,modules_avant,("--cfg","ancien"))
+    rejouer(parent,None,essai,("constructeur","bar_passif","canaux","extensions"))
+
 
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)

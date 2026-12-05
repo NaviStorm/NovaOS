@@ -10,7 +10,7 @@ typedef struct pci EFI_PCI_IO_PROTOCOL;
 struct pci {
     struct { int (*Read)(struct pci *, unsigned, unsigned, unsigned, void *); } Pci;
     uint32_t mots[1024];
-    unsigned lectures, refus, instable;
+    unsigned lectures, refus, instable, interdit;
 };
 typedef struct racine EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL;
 struct racine {
@@ -29,6 +29,7 @@ static int lire_racine(struct racine *r, unsigned largeur, uint64_t adresse, uns
 static int lire(struct pci *p, unsigned width, unsigned pos, unsigned n, void *out) {
     assert(width == EfiPciIoWidthUint32 && n == 1 && pos <= 4092 && pos % 4 == 0);
     assert(++p->lectures < 100);
+    assert(!p->interdit || pos!=p->interdit);
     if (p->refus == pos) return 1;
     *(uint32_t *)out = p->mots[pos/4];
     if (p->instable == pos) p->mots[pos/4] ^= 4;
@@ -87,6 +88,29 @@ int main(void) {
     nova_notation_pcie(double_vue,&f,0,&o); assert(o.etat==2 && o.acs_ctl==29);
     q.lectures=0; q.mots[0x104/4]^=1;
     nova_notation_pcie(double_vue,&f,0,&o); assert(o.etat==3 && !o.acs);
+    // Aucune poursuite de l'annexe EFI dans des journaux ou corps opaques,
+    // même si un lien falsifié les présente directement comme en-tête.
+    for(unsigned i=0;i<2;i++) {
+        f.ident=i?0x139b10de:0x9a238086;
+        unsigned h=i?0x600:0xa00;
+        q=p; q.lectures=0; q.interdit=h+8;
+        q.mots[64]=(h<<20)|0x10003;
+        q.mots[h/4]=((h+8)<<20)|(i?0x1000b:0x1001d);
+        nova_notation_pcie((struct nova_cfg){.io=&q},&f,0,&o);
+        assert(o.etat==6 && !o.acs);
+        q.mots[64]=((h+8)<<20)|0x10003;
+        nova_notation_pcie((struct nova_cfg){.io=&q},&f,0,&o);
+        assert(o.etat==6);
+        q.mots[64]=((h+4)<<20)|0x10003;
+        q.mots[h/4+1]=0x1000d;
+        nova_notation_pcie((struct nova_cfg){.io=&q},&f,0,&o);
+        assert(o.etat==6);
+        q.mots[64]=(h<<20)|0x10003;
+        q.mots[h/4]=i?0x9001000b:0x1001d;
+        q.interdit=0x900;
+        nova_notation_pcie((struct nova_cfg){.io=&q},&f,0,&o);
+        assert(o.etat==(i?6:2));
+    }
     p.lectures=0; p.mots[4/4]=4;
     nova_notation_pcie((struct nova_cfg){.io=&p},&f,2,&o); assert(o.etat==1 && o.commande==4 && !o.acs);
 }

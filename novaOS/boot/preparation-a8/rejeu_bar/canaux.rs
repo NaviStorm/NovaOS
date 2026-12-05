@@ -261,6 +261,11 @@ fn voisins_bornes_et_versions() {
         (0x2a, 1, 0, 9),
     ] {
         let mut p = page((version << 16) | id);
+        if id == 0x1d {
+            p[2] = 0x06040001;
+            p[3] = 1 << 16;
+            p[16] = 0x420010;
+        }
         p[65] = cap;
         p[64] |= (0x100 + 4 * n) << 20;
         lire(&p).unwrap_or_else(|e| panic!("{id:x} {e}"));

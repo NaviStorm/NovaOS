@@ -284,7 +284,12 @@ def inspecter(out, image, media, banque, fd, cas, controles, observation=None, p
             preuve.update(calibrage=cal, apic=ids)
         q.call("cont")
         if collecte_qr:
-            total=(taille+479)//480
+            # La remise EFI peut être complétée par les observations du noyau.
+            premiere=attendre(b"NVQR 1/")
+            m=re.search(rb"NVQR 1/([0-9]+)",premiere)
+            require(m is not None,"Nombre de pages optiques")
+            total=int(m.group(1))
+            require((taille+479)//480<=total<=((1<<20)+16+479)//480,"Bornes du flux optique")
             require(not collecte_longue or total>=30,"Collecte longue inférieure à trente pages")
             for i in range(1,total+1):
                 attendre(f"NVQR {i}/{total}".encode())

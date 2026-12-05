@@ -451,3 +451,5 @@ mod inactives;
 
 #[path="rejeu_bar/canaux.rs"]
 mod canaux_tests;
+#[path="rejeu_bar/confinement_dpc.rs"]
+mod confinement_dpc;
