@@ -1,5 +1,16 @@
 # Registre des qualifications de démarrage UEFI x86_64
 
+### MSI GE62 6QC et Dynabook TECRA A50-J · image passive 3415574c
+
+La MOA valide les six démarrages du [candidat groupé](v025-collecte-groupee/README.md) `3415574ccd79241d2a7ff5a11f96271a7817b6ceee2600d14bf7eec2d72df58b`. Pour chaque PC, STANDARD, planche compressée puis planche brute. Les quatre [reconstructions vérifiées](v025-attribution-pi/physique.json) donnent deux rapports, identiques entre les deux modes optiques d’un même ordinateur. Photos originales conservées en privé chez la MOA. Relecture du support après écriture et retour Windows non communiqués.
+
+| PC | Photos dans cet ordre | Fonctions | Retraits vérifiés / incertains | DRHD admises | Premier obstacle |
+|---|---|---:|---:|---:|---|
+| Dynabook | 5689, 5690, 5691 | 21/21 | 2 519 / 0 | 0/4 | PI sur la page MCHBAR FEDC5000. Les deux ports DPC et VC passent |
+| MSI | 5692, 5693, 5694 | 16/16 | 996 / 0 | 0/2 | VSEC GM107 |
+
+Zéro pilote actif. Ces constats ne mesurent ni les E/S des firmwares ni le confinement DMA/IRQ. Le commit `ad4bb5b6144f795fbcc8bcfa0072a86d65ad43ba` est intégré. Le [candidat suivant](v025-attribution-pi/README.md) attend sa propre qualification physique et la décision MOE. A8 fermé.
+
 ### MSI GE62 6QC et Dynabook TECRA A50-J · image passive fa8940c9
 
 La MOA valide STANDARD et QR sur chaque PC pour le [candidat DPC](v025-dpc-vsec/README.md), SHA-256 `fa8940c9962d0048f68580106bce46b9dea74eece9cefec3d86a1b502ecde441`. Les photographies et les deux [relevés QR intégraux](v025-collecte-groupee/materiel.md) documentent les résultats suivants. Les valeurs des films sont celles des démarrages QR.

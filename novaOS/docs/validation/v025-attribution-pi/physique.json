@@ -1,0 +1,87 @@
+[
+  {
+    "photo": "IMG_5690",
+    "pages": 3,
+    "octets": 17410,
+    "sha256": "821be0ddccbfd0c22b0479c0a3e6f6fb2cd8a722972834dcbf3035c410bbf87c",
+    "prefixe_efi": "117316779a76cbe21c998091cf00b162ded3544222d73881899287dd19a4022f",
+    "fonctions": 21,
+    "mots": 393,
+    "retraits": 2519,
+    "incertains": 0,
+    "refus_drhd": {
+      "fed84000": "ressource PI occupee ou incompatible",
+      "fed85000": "ressource PI occupee ou incompatible",
+      "fed90000": "ressource PI occupee ou incompatible",
+      "fed91000": "ressource PI occupee ou incompatible"
+    },
+    "commandes": {
+      "0000:00:0d.0": {
+        "pci": "8086:9a13",
+        "commande": "0006",
+        "bme": true
+      },
+      "0000:00:14.0": {
+        "pci": "8086:a0ed",
+        "commande": "0006",
+        "bme": true
+      },
+      "0000:58:00.0": {
+        "pci": "1e0f:0001",
+        "commande": "0006",
+        "bme": true
+      },
+      "0000:00:1f.6": {
+        "pci": "8086:15fc",
+        "commande": "0006",
+        "bme": true
+      }
+    },
+    "photo_brute": "IMG_5691",
+    "pages_brutes": 22,
+    "identiques": true
+  },
+  {
+    "photo": "IMG_5693",
+    "pages": 2,
+    "octets": 13992,
+    "sha256": "0d5dfb3bb4ef28eae2f892b6ead2730150ff10f18d6109cf4d318c06d17857ce",
+    "prefixe_efi": "a03b03d3a78946963fa2af388c9c6284d437eba9b79b02107ea0ecb32b7e62da",
+    "fonctions": 16,
+    "mots": 285,
+    "retraits": 996,
+    "incertains": 0,
+    "refus_drhd": {
+      "fed90000": "VSEC NVIDIA | effets et ressources GM107 non prouves",
+      "fed91000": "VSEC NVIDIA | effets et ressources GM107 non prouves"
+    },
+    "commandes": {
+      "0000:01:00.0": {
+        "pci": "10de:139b",
+        "commande": "0006",
+        "bme": true
+      },
+      "0000:00:14.0": {
+        "pci": "8086:a12f",
+        "commande": "0006",
+        "bme": true
+      },
+      "0000:00:17.0": {
+        "pci": "8086:a103",
+        "commande": "0007",
+        "bme": true
+      },
+      "0000:03:00.0": {
+        "pci": "1969:e0a1",
+        "commande": "0007",
+        "bme": true
+      }
+    },
+    "photo_brute": "IMG_5694",
+    "pages_brutes": 18,
+    "identiques": true,
+    "acs_gpu_annonce": false,
+    "acs_alx_cap": "000f",
+    "acs_alx_ctl": "0000"
+  }
+]
