@@ -1,5 +1,9 @@
 # Registre des qualifications de démarrage UEFI x86_64
 
+### Candidat passif 66832332 · en attente de décision
+
+[Aucune mesure physique de ce candidat](v025-lecture-isolee/README.md). La séparation des lectures CPU et du veto matériel est exercée sur un pont simulé à partir de mots observés. Le registre +900 du GPU et les verdicts réels restent à relever. Les résultats Q35 et ArmVirt sont distincts. Conserver A8 fermé.
+
 ### MSI GE62 6QC et Dynabook TECRA A50-J · image passive 4f137611
 
 La MOA valide six démarrages de `4f137611c538f00e427e73c88cae11fe36476df90d67fe7eb37d32cd306e4676`, STANDARD et les deux planches QR sur chaque ordinateur. Les quatre [relevés vérifiés](v025-confinement/materiel.md) concordent octet pour octet entre les modes optiques de chaque PC. Aucun retrait incertain ni pilote actif. Relecture intégrale des supports et retour Windows non communiqués.
@@ -9,7 +13,7 @@ La MOA valide six démarrages de `4f137611c538f00e427e73c88cae11fe36476df90d67fe
 | MSI | 16 | 996 | Refus GM107 sur les deux unités. Le champ de contrôle ACS précédemment interprété nul sur les ports A110/A113 est inconnu. |
 | Dynabook | 21 | 11 384 | Lectures admises sur FED91000, FED84000 et FED85000. FED90000 a refusé une version dont le mot brut manque. |
 
-Seul le commit accepté `ffb8272289813a784238fc5f5bbea067f9d1795f` a rejoint main. Les lectures ne prouvent aucune isolation active ni absence d'E/S firmware. Le [nouveau candidat](v025-confinement/README.md) reste à qualifier physiquement. A8 fermé.
+Seul le commit accepté `ffb8272289813a784238fc5f5bbea067f9d1795f` a rejoint main. Les lectures ne prouvent aucune isolation active ni absence d'E/S firmware. Le [candidat intermédiaire 99d5bb00](v025-confinement/README.md) reste archivé sans résultat physique communiqué. A8 fermé.
 
 ### MSI GE62 6QC et Dynabook TECRA A50-J · image passive 3415574c
 
