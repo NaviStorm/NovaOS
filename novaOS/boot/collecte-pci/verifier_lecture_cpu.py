@@ -53,6 +53,9 @@ def verifier(brut):
         (positions[256, 0x604]+2, struct.pack("<I", 0xfff10001)),
         (positions[256, 0x900], struct.pack("<H", 0x608)),
         (positions[256, 0x900]+2, struct.pack("<I", 0x6001001e)),
+        (positions[256, 0x900]+2, struct.pack("<I", 0x10023)),  # DVSEC
+        (positions[256, 0x900]+2, struct.pack("<I", 0x2001e)),  # L1 PM v2 inconnu
+        (positions[256, 0x604]+2, struct.pack("<I", 0x0241ffff)),
     ]
     for offset, valeur in erreurs:
         faux = brut[:offset] + valeur + brut[offset+len(valeur):]

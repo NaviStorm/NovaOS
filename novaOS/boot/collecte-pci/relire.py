@@ -279,11 +279,19 @@ def frontiere_cpu(b,fs,us,groupes):
     pris=set()
     opaque=False
     while p:
-        exiger(p>=256 and p in e and p not in pris and e[p] not in (0,0xffffffff),
+        exiger(256<=p<=4092 and not p%4 and p in e and p not in pris and e[p] not in (0,0xffffffff),
                "Chaîne PCIe incomplète")
         pris.add(p)
-        if e[p]&0xffff==11:
-            exiger(p+4 not in pris and p+4 in e and (e[p]>>16)&15==1,"Enveloppe VSEC absente")
+        ident,version=e[p]&0xffff,(e[p]>>16)&15
+        if opaque:
+            # Même liste fermée que le parcours CPU. Un lien syntaxiquement
+            # correct peut désigner une ressource que le noyau aurait refusée.
+            exiger(ident in (1,3,4,6,0xb,0x18,0x19,0x1e,0x1f)
+                   and (version==1 or (ident==1 and version==2)),
+                   "Suite de VSEC incompatible avec la lecture CPU")
+        if ident==11:
+            exiger(p+4 not in pris and p+4 in e and version==1
+                   and e[p+4]&0xffff!=0xffff,"Enveloppe VSEC absente ou invalide")
             n=e[p+4]>>20
             exiger(8<=n<=4096-p and n%4==0 and not any(p+8<=o<p+n for o in e)
                    and not any(p<o<p+n for o in pris),
