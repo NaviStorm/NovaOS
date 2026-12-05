@@ -62,6 +62,7 @@ def sources():
         FIXTURES / "msi.pci", FIXTURES / "dynabook.pci", HISTORIQUE / "ethernet.zip",
         NOVA / "boot/novalogs/usb/qualifier_photo.py", A / "pixels_regression.py",
         A / "perimetre.rs", A / "confinement_tests.rs", A / "registres_tests.rs",
+        A / "test_pixels_regression.py",
         NOVA / "kernel/src/hardware/physical_dma/lecture.rs",
         *(NOVA / "kernel/src/memory" / n for n in ("temps_passif.rs","tables.rs")),
         *(NOVA / "kernel/src/console" / n for n in ("rapport.rs","optique.rs")),
@@ -219,7 +220,14 @@ def verifier_collecte(z,q,historique):
         if not historique:
             exiger("test confinement_dpc::famille_intel_et_second_port ... ok" in lire("parcours_natif"),
                    "Famille DPC")
-            exiger("37 fonctions | 678 mots disponibles | 34 locales | veto GM107 | 2 CTL ACS absents refuses" in lire("releve"),
+            # L'ancien rejeu lisait le demi-mot standard. Conserver sa trace
+            # uniquement sur les deux images figées, sans en déduire ACS actif.
+            avant_acs=q["image"] in (
+                "3415574ccd79241d2a7ff5a11f96271a7817b6ceee2600d14bf7eec2d72df58b",
+                "4f137611c538f00e427e73c88cae11fe36476df90d67fe7eb37d32cd306e4676")
+            fin=("36 locales | veto GM107 | aucune lecture hors releve" if avant_acs else
+                 "34 locales | veto GM107 | 2 CTL ACS absents refuses")
+            exiger("37 fonctions | 678 mots disponibles | "+fin in lire("releve"),
                    "Projection des deux collectes")
         for s in ("deux refus sur 21","pont refuse ferme sa descendance","MSI 16 dont ALX apres NVIDIA",
                   "titre perdu coupe la collecte","4 DRHD simulees","aucune page DRHD ou miroir BAR0"):
@@ -324,6 +332,9 @@ def verifier_hotes(d, ancien, compacte, fine, inactives, vc_historique, historiq
                         elif json.loads((d/"qualification.json").read_bytes())["image"]=="3415574ccd79241d2a7ff5a11f96271a7817b6ceee2600d14bf7eec2d72df58b":
                             exiger(h(d/"hotes-bar.json")=="a845fa76a3ed3b07dab4ab0b7d397c4e66bab597ff6784f09d37d23707c15016",
                                    "Manifeste de la collecte groupée")
+                        elif json.loads((d/"qualification.json").read_bytes())["image"]=="4f137611c538f00e427e73c88cae11fe36476df90d67fe7eb37d32cd306e4676":
+                            exiger(h(d/"hotes-bar.json")=="eaa2ca6be2d2c5f22bcbbec3a22ed4de24acbfc65a2de10e39c2849ba3d3e4cf",
+                                   "Manifeste de l’attribution PI")
                         else:
                             exiger(j["sources"] == sources(), "Origine des projections, témoins et code de rejeu")
                         verifier_dpc(j,historique)

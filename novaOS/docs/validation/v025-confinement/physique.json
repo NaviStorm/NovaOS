@@ -1,0 +1,896 @@
+[
+  {
+    "acs": {
+      "0000:00:1c.0": {
+        "cap": 15,
+        "controle": null,
+        "offset_manquant": "148"
+      },
+      "0000:00:1c.3": {
+        "cap": 15,
+        "controle": null,
+        "offset_manquant": "148"
+      }
+    },
+    "affectations": {
+      "00000000fed90000": [
+        "0000:00:02.0"
+      ],
+      "00000000fed91000": [
+        "0000:00:00.0",
+        "0000:00:01.0",
+        "0000:00:14.0",
+        "0000:00:14.2",
+        "0000:00:16.0",
+        "0000:00:17.0",
+        "0000:00:1c.0",
+        "0000:00:1c.3",
+        "0000:00:1f.0",
+        "0000:00:1f.2",
+        "0000:00:1f.3",
+        "0000:00:1f.4",
+        "0000:01:00.0",
+        "0000:02:00.0",
+        "0000:03:00.0"
+      ]
+    },
+    "bilan": {
+      "arret": "",
+      "fonctions": 16,
+      "mode": "QR",
+      "octets_efi": 11594,
+      "retrait_incertain": false,
+      "retraits": 996,
+      "unites": 2,
+      "veto": "VSEC NVIDIA | effets et ressources GM107 non prouves"
+    },
+    "efi": "a03b03d3a78946963fa2af388c9c6284d437eba9b79b02107ea0ecb32b7e62da",
+    "fonctions": {
+      "0000:00:00.0": {
+        "bus_18": null,
+        "classe": "06000007",
+        "commande_012": 6,
+        "id": "19108086",
+        "veto": ""
+      },
+      "0000:00:01.0": {
+        "bus_18": 65792,
+        "classe": "06040007",
+        "commande_012": 7,
+        "id": "19018086",
+        "veto": ""
+      },
+      "0000:00:02.0": {
+        "bus_18": null,
+        "classe": "03000006",
+        "commande_012": 7,
+        "id": "191b8086",
+        "veto": ""
+      },
+      "0000:00:14.0": {
+        "bus_18": null,
+        "classe": "0c033031",
+        "commande_012": 6,
+        "id": "a12f8086",
+        "veto": ""
+      },
+      "0000:00:14.2": {
+        "bus_18": null,
+        "classe": "11800031",
+        "commande_012": 2,
+        "id": "a1318086",
+        "veto": ""
+      },
+      "0000:00:16.0": {
+        "bus_18": null,
+        "classe": "07800031",
+        "commande_012": 0,
+        "id": "a13a8086",
+        "veto": ""
+      },
+      "0000:00:17.0": {
+        "bus_18": null,
+        "classe": "01060131",
+        "commande_012": 7,
+        "id": "a1038086",
+        "veto": ""
+      },
+      "0000:00:1c.0": {
+        "bus_18": 131584,
+        "classe": "060400f1",
+        "commande_012": 7,
+        "id": "a1108086",
+        "veto": ""
+      },
+      "0000:00:1c.3": {
+        "bus_18": 197376,
+        "classe": "060400f1",
+        "commande_012": 7,
+        "id": "a1138086",
+        "veto": ""
+      },
+      "0000:00:1f.0": {
+        "bus_18": null,
+        "classe": "06010031",
+        "commande_012": 7,
+        "id": "a14e8086",
+        "veto": ""
+      },
+      "0000:00:1f.2": {
+        "bus_18": null,
+        "classe": "05800031",
+        "commande_012": 0,
+        "id": "a1218086",
+        "veto": ""
+      },
+      "0000:00:1f.3": {
+        "bus_18": null,
+        "classe": "04030031",
+        "commande_012": 0,
+        "id": "a1708086",
+        "veto": ""
+      },
+      "0000:00:1f.4": {
+        "bus_18": null,
+        "classe": "0c050031",
+        "commande_012": 3,
+        "id": "a1238086",
+        "veto": ""
+      },
+      "0000:01:00.0": {
+        "bus_18": null,
+        "classe": "030200a2",
+        "commande_012": 6,
+        "id": "139b10de",
+        "veto": "VSEC NVIDIA | effets et ressources GM107 non prouves"
+      },
+      "0000:02:00.0": {
+        "bus_18": null,
+        "classe": "02800081",
+        "commande_012": 0,
+        "id": "31658086",
+        "veto": ""
+      },
+      "0000:03:00.0": {
+        "bus_18": null,
+        "classe": "02000010",
+        "commande_012": 7,
+        "id": "e0a11969",
+        "veto": ""
+      }
+    },
+    "octets": 14854,
+    "pages": 2,
+    "photo": 5696,
+    "sha256": "23ecbeb9e031d7d59c166a54298c896438550c6eddced7e2f89faa4aca220c81",
+    "unites": [
+      {
+        "base": "00000000fed90000",
+        "refus": "VSEC NVIDIA | effets et ressources GM107 non prouves",
+        "segment": 0
+      },
+      {
+        "base": "00000000fed91000",
+        "refus": "VSEC NVIDIA | effets et ressources GM107 non prouves",
+        "segment": 0
+      }
+    ],
+    "usb": {
+      "bdf": "0000:00:14.0",
+      "blocs": 7823360,
+      "drhd_declaree": "00000000fed91000",
+      "ecriture_physique_autorisee": false,
+      "gcd": 0,
+      "lun": null,
+      "obstacle": "VSEC NVIDIA | effets et ressources GM107 non prouves",
+      "route_port_interface": [
+        [
+          3,
+          0
+        ]
+      ],
+      "secteur": 512
+    }
+  },
+  {
+    "acs": {
+      "0000:00:1c.0": {
+        "cap": 15,
+        "controle": null,
+        "offset_manquant": "148"
+      },
+      "0000:00:1c.3": {
+        "cap": 15,
+        "controle": null,
+        "offset_manquant": "148"
+      }
+    },
+    "affectations": {
+      "00000000fed90000": [
+        "0000:00:02.0"
+      ],
+      "00000000fed91000": [
+        "0000:00:00.0",
+        "0000:00:01.0",
+        "0000:00:14.0",
+        "0000:00:14.2",
+        "0000:00:16.0",
+        "0000:00:17.0",
+        "0000:00:1c.0",
+        "0000:00:1c.3",
+        "0000:00:1f.0",
+        "0000:00:1f.2",
+        "0000:00:1f.3",
+        "0000:00:1f.4",
+        "0000:01:00.0",
+        "0000:02:00.0",
+        "0000:03:00.0"
+      ]
+    },
+    "bilan": {
+      "arret": "",
+      "fonctions": 16,
+      "mode": "QR",
+      "octets_efi": 11594,
+      "retrait_incertain": false,
+      "retraits": 996,
+      "unites": 2,
+      "veto": "VSEC NVIDIA | effets et ressources GM107 non prouves"
+    },
+    "efi": "a03b03d3a78946963fa2af388c9c6284d437eba9b79b02107ea0ecb32b7e62da",
+    "fonctions": {
+      "0000:00:00.0": {
+        "bus_18": null,
+        "classe": "06000007",
+        "commande_012": 6,
+        "id": "19108086",
+        "veto": ""
+      },
+      "0000:00:01.0": {
+        "bus_18": 65792,
+        "classe": "06040007",
+        "commande_012": 7,
+        "id": "19018086",
+        "veto": ""
+      },
+      "0000:00:02.0": {
+        "bus_18": null,
+        "classe": "03000006",
+        "commande_012": 7,
+        "id": "191b8086",
+        "veto": ""
+      },
+      "0000:00:14.0": {
+        "bus_18": null,
+        "classe": "0c033031",
+        "commande_012": 6,
+        "id": "a12f8086",
+        "veto": ""
+      },
+      "0000:00:14.2": {
+        "bus_18": null,
+        "classe": "11800031",
+        "commande_012": 2,
+        "id": "a1318086",
+        "veto": ""
+      },
+      "0000:00:16.0": {
+        "bus_18": null,
+        "classe": "07800031",
+        "commande_012": 0,
+        "id": "a13a8086",
+        "veto": ""
+      },
+      "0000:00:17.0": {
+        "bus_18": null,
+        "classe": "01060131",
+        "commande_012": 7,
+        "id": "a1038086",
+        "veto": ""
+      },
+      "0000:00:1c.0": {
+        "bus_18": 131584,
+        "classe": "060400f1",
+        "commande_012": 7,
+        "id": "a1108086",
+        "veto": ""
+      },
+      "0000:00:1c.3": {
+        "bus_18": 197376,
+        "classe": "060400f1",
+        "commande_012": 7,
+        "id": "a1138086",
+        "veto": ""
+      },
+      "0000:00:1f.0": {
+        "bus_18": null,
+        "classe": "06010031",
+        "commande_012": 7,
+        "id": "a14e8086",
+        "veto": ""
+      },
+      "0000:00:1f.2": {
+        "bus_18": null,
+        "classe": "05800031",
+        "commande_012": 0,
+        "id": "a1218086",
+        "veto": ""
+      },
+      "0000:00:1f.3": {
+        "bus_18": null,
+        "classe": "04030031",
+        "commande_012": 0,
+        "id": "a1708086",
+        "veto": ""
+      },
+      "0000:00:1f.4": {
+        "bus_18": null,
+        "classe": "0c050031",
+        "commande_012": 3,
+        "id": "a1238086",
+        "veto": ""
+      },
+      "0000:01:00.0": {
+        "bus_18": null,
+        "classe": "030200a2",
+        "commande_012": 6,
+        "id": "139b10de",
+        "veto": "VSEC NVIDIA | effets et ressources GM107 non prouves"
+      },
+      "0000:02:00.0": {
+        "bus_18": null,
+        "classe": "02800081",
+        "commande_012": 0,
+        "id": "31658086",
+        "veto": ""
+      },
+      "0000:03:00.0": {
+        "bus_18": null,
+        "classe": "02000010",
+        "commande_012": 7,
+        "id": "e0a11969",
+        "veto": ""
+      }
+    },
+    "octets": 14854,
+    "pages": 19,
+    "photo": 5697,
+    "sha256": "23ecbeb9e031d7d59c166a54298c896438550c6eddced7e2f89faa4aca220c81",
+    "unites": [
+      {
+        "base": "00000000fed90000",
+        "refus": "VSEC NVIDIA | effets et ressources GM107 non prouves",
+        "segment": 0
+      },
+      {
+        "base": "00000000fed91000",
+        "refus": "VSEC NVIDIA | effets et ressources GM107 non prouves",
+        "segment": 0
+      }
+    ],
+    "usb": {
+      "bdf": "0000:00:14.0",
+      "blocs": 7823360,
+      "drhd_declaree": "00000000fed91000",
+      "ecriture_physique_autorisee": false,
+      "gcd": 0,
+      "lun": null,
+      "obstacle": "VSEC NVIDIA | effets et ressources GM107 non prouves",
+      "route_port_interface": [
+        [
+          3,
+          0
+        ]
+      ],
+      "secteur": 512
+    }
+  },
+  {
+    "acs": {},
+    "affectations": {
+      "00000000fed84000": [
+        "0000:00:07.0"
+      ],
+      "00000000fed85000": [
+        "0000:00:07.1"
+      ],
+      "00000000fed90000": [
+        "0000:00:02.0"
+      ],
+      "00000000fed91000": [
+        "0000:00:00.0",
+        "0000:00:0d.0",
+        "0000:00:0d.2",
+        "0000:00:14.0",
+        "0000:00:14.2",
+        "0000:00:14.3",
+        "0000:00:15.0",
+        "0000:00:15.2",
+        "0000:00:16.0",
+        "0000:00:1c.0",
+        "0000:00:1d.0",
+        "0000:00:1f.0",
+        "0000:00:1f.3",
+        "0000:00:1f.4",
+        "0000:00:1f.5",
+        "0000:00:1f.6",
+        "0000:57:00.0",
+        "0000:58:00.0"
+      ]
+    },
+    "bilan": {
+      "arret": "",
+      "fonctions": 21,
+      "mode": "QR",
+      "octets_efi": 14266,
+      "retrait_incertain": false,
+      "retraits": 11384,
+      "unites": 4,
+      "veto": ""
+    },
+    "efi": "117316779a76cbe21c998091cf00b162ded3544222d73881899287dd19a4022f",
+    "fonctions": {
+      "0000:00:00.0": {
+        "bus_18": null,
+        "classe": "06000001",
+        "commande_012": 6,
+        "id": "9a148086",
+        "veto": ""
+      },
+      "0000:00:02.0": {
+        "bus_18": null,
+        "classe": "03000001",
+        "commande_012": 7,
+        "id": "9a498086",
+        "veto": ""
+      },
+      "0000:00:07.0": {
+        "bus_18": 2818304,
+        "classe": "06040001",
+        "commande_012": 3,
+        "id": "9a238086",
+        "veto": ""
+      },
+      "0000:00:07.1": {
+        "bus_18": 5647360,
+        "classe": "06040001",
+        "commande_012": 3,
+        "id": "9a258086",
+        "veto": ""
+      },
+      "0000:00:0d.0": {
+        "bus_18": null,
+        "classe": "0c033001",
+        "commande_012": 6,
+        "id": "9a138086",
+        "veto": ""
+      },
+      "0000:00:0d.2": {
+        "bus_18": null,
+        "classe": "0c034001",
+        "commande_012": 0,
+        "id": "9a1b8086",
+        "veto": ""
+      },
+      "0000:00:14.0": {
+        "bus_18": null,
+        "classe": "0c033020",
+        "commande_012": 6,
+        "id": "a0ed8086",
+        "veto": ""
+      },
+      "0000:00:14.2": {
+        "bus_18": null,
+        "classe": "05000020",
+        "commande_012": 0,
+        "id": "a0ef8086",
+        "veto": ""
+      },
+      "0000:00:14.3": {
+        "bus_18": null,
+        "classe": "02800020",
+        "commande_012": 0,
+        "id": "a0f08086",
+        "veto": ""
+      },
+      "0000:00:15.0": {
+        "bus_18": null,
+        "classe": "0c800020",
+        "commande_012": 4,
+        "id": "a0e88086",
+        "veto": ""
+      },
+      "0000:00:15.2": {
+        "bus_18": null,
+        "classe": "0c800020",
+        "commande_012": 4,
+        "id": "a0ea8086",
+        "veto": ""
+      },
+      "0000:00:16.0": {
+        "bus_18": null,
+        "classe": "07800020",
+        "commande_012": 0,
+        "id": "a0e08086",
+        "veto": ""
+      },
+      "0000:00:1c.0": {
+        "bus_18": 5723904,
+        "classe": "06040020",
+        "commande_012": 7,
+        "id": "a0bf8086",
+        "veto": ""
+      },
+      "0000:00:1d.0": {
+        "bus_18": 5789696,
+        "classe": "06040020",
+        "commande_012": 7,
+        "id": "a0b08086",
+        "veto": ""
+      },
+      "0000:00:1f.0": {
+        "bus_18": null,
+        "classe": "06010020",
+        "commande_012": 7,
+        "id": "a0828086",
+        "veto": ""
+      },
+      "0000:00:1f.3": {
+        "bus_18": null,
+        "classe": "04010020",
+        "commande_012": 0,
+        "id": "a0c88086",
+        "veto": ""
+      },
+      "0000:00:1f.4": {
+        "bus_18": null,
+        "classe": "0c050020",
+        "commande_012": 3,
+        "id": "a0a38086",
+        "veto": ""
+      },
+      "0000:00:1f.5": {
+        "bus_18": null,
+        "classe": "0c800020",
+        "commande_012": 2,
+        "id": "a0a48086",
+        "veto": ""
+      },
+      "0000:00:1f.6": {
+        "bus_18": null,
+        "classe": "02000020",
+        "commande_012": 6,
+        "id": "15fc8086",
+        "veto": ""
+      },
+      "0000:57:00.0": {
+        "bus_18": null,
+        "classe": "ff000001",
+        "commande_012": 0,
+        "id": "522a10ec",
+        "veto": ""
+      },
+      "0000:58:00.0": {
+        "bus_18": null,
+        "classe": "01080200",
+        "commande_012": 6,
+        "id": "00011e0f",
+        "veto": ""
+      }
+    },
+    "octets": 19339,
+    "pages": 3,
+    "photo": 5700,
+    "sha256": "bae5f1bad7424a0d674058a1d11137b667216c46c882826d3eb0e42de20ddaad",
+    "unites": [
+      {
+        "base": "00000000fed90000",
+        "refus": "version VT-d non reconnue",
+        "segment": 0
+      },
+      {
+        "base": "00000000fed84000",
+        "lecture_passive": {
+          "CAP": 59110347485086818,
+          "ECAP": 15749338,
+          "FSTS": 0,
+          "GSTS": 1073741824,
+          "VER": 16
+        },
+        "segment": 0
+      },
+      {
+        "base": "00000000fed85000",
+        "lecture_passive": {
+          "CAP": 59110347485086818,
+          "ECAP": 15749338,
+          "FSTS": 0,
+          "GSTS": 1073741824,
+          "VER": 16
+        },
+        "segment": 0
+      },
+      {
+        "base": "00000000fed91000",
+        "lecture_passive": {
+          "CAP": 59110347485086818,
+          "ECAP": 15749338,
+          "FSTS": 0,
+          "GSTS": 1073741824,
+          "VER": 16
+        },
+        "segment": 0
+      }
+    ],
+    "usb": {
+      "bdf": "0000:00:14.0",
+      "blocs": 7823360,
+      "drhd_declaree": "00000000fed91000",
+      "ecriture_physique_autorisee": false,
+      "gcd": 29,
+      "lun": null,
+      "obstacle": "exclusions natives sans droit xHCI",
+      "route_port_interface": [
+        [
+          2,
+          0
+        ]
+      ],
+      "secteur": 512
+    }
+  },
+  {
+    "acs": {},
+    "affectations": {
+      "00000000fed84000": [
+        "0000:00:07.0"
+      ],
+      "00000000fed85000": [
+        "0000:00:07.1"
+      ],
+      "00000000fed90000": [
+        "0000:00:02.0"
+      ],
+      "00000000fed91000": [
+        "0000:00:00.0",
+        "0000:00:0d.0",
+        "0000:00:0d.2",
+        "0000:00:14.0",
+        "0000:00:14.2",
+        "0000:00:14.3",
+        "0000:00:15.0",
+        "0000:00:15.2",
+        "0000:00:16.0",
+        "0000:00:1c.0",
+        "0000:00:1d.0",
+        "0000:00:1f.0",
+        "0000:00:1f.3",
+        "0000:00:1f.4",
+        "0000:00:1f.5",
+        "0000:00:1f.6",
+        "0000:57:00.0",
+        "0000:58:00.0"
+      ]
+    },
+    "bilan": {
+      "arret": "",
+      "fonctions": 21,
+      "mode": "QR",
+      "octets_efi": 14266,
+      "retrait_incertain": false,
+      "retraits": 11384,
+      "unites": 4,
+      "veto": ""
+    },
+    "efi": "117316779a76cbe21c998091cf00b162ded3544222d73881899287dd19a4022f",
+    "fonctions": {
+      "0000:00:00.0": {
+        "bus_18": null,
+        "classe": "06000001",
+        "commande_012": 6,
+        "id": "9a148086",
+        "veto": ""
+      },
+      "0000:00:02.0": {
+        "bus_18": null,
+        "classe": "03000001",
+        "commande_012": 7,
+        "id": "9a498086",
+        "veto": ""
+      },
+      "0000:00:07.0": {
+        "bus_18": 2818304,
+        "classe": "06040001",
+        "commande_012": 3,
+        "id": "9a238086",
+        "veto": ""
+      },
+      "0000:00:07.1": {
+        "bus_18": 5647360,
+        "classe": "06040001",
+        "commande_012": 3,
+        "id": "9a258086",
+        "veto": ""
+      },
+      "0000:00:0d.0": {
+        "bus_18": null,
+        "classe": "0c033001",
+        "commande_012": 6,
+        "id": "9a138086",
+        "veto": ""
+      },
+      "0000:00:0d.2": {
+        "bus_18": null,
+        "classe": "0c034001",
+        "commande_012": 0,
+        "id": "9a1b8086",
+        "veto": ""
+      },
+      "0000:00:14.0": {
+        "bus_18": null,
+        "classe": "0c033020",
+        "commande_012": 6,
+        "id": "a0ed8086",
+        "veto": ""
+      },
+      "0000:00:14.2": {
+        "bus_18": null,
+        "classe": "05000020",
+        "commande_012": 0,
+        "id": "a0ef8086",
+        "veto": ""
+      },
+      "0000:00:14.3": {
+        "bus_18": null,
+        "classe": "02800020",
+        "commande_012": 0,
+        "id": "a0f08086",
+        "veto": ""
+      },
+      "0000:00:15.0": {
+        "bus_18": null,
+        "classe": "0c800020",
+        "commande_012": 4,
+        "id": "a0e88086",
+        "veto": ""
+      },
+      "0000:00:15.2": {
+        "bus_18": null,
+        "classe": "0c800020",
+        "commande_012": 4,
+        "id": "a0ea8086",
+        "veto": ""
+      },
+      "0000:00:16.0": {
+        "bus_18": null,
+        "classe": "07800020",
+        "commande_012": 0,
+        "id": "a0e08086",
+        "veto": ""
+      },
+      "0000:00:1c.0": {
+        "bus_18": 5723904,
+        "classe": "06040020",
+        "commande_012": 7,
+        "id": "a0bf8086",
+        "veto": ""
+      },
+      "0000:00:1d.0": {
+        "bus_18": 5789696,
+        "classe": "06040020",
+        "commande_012": 7,
+        "id": "a0b08086",
+        "veto": ""
+      },
+      "0000:00:1f.0": {
+        "bus_18": null,
+        "classe": "06010020",
+        "commande_012": 7,
+        "id": "a0828086",
+        "veto": ""
+      },
+      "0000:00:1f.3": {
+        "bus_18": null,
+        "classe": "04010020",
+        "commande_012": 0,
+        "id": "a0c88086",
+        "veto": ""
+      },
+      "0000:00:1f.4": {
+        "bus_18": null,
+        "classe": "0c050020",
+        "commande_012": 3,
+        "id": "a0a38086",
+        "veto": ""
+      },
+      "0000:00:1f.5": {
+        "bus_18": null,
+        "classe": "0c800020",
+        "commande_012": 2,
+        "id": "a0a48086",
+        "veto": ""
+      },
+      "0000:00:1f.6": {
+        "bus_18": null,
+        "classe": "02000020",
+        "commande_012": 6,
+        "id": "15fc8086",
+        "veto": ""
+      },
+      "0000:57:00.0": {
+        "bus_18": null,
+        "classe": "ff000001",
+        "commande_012": 0,
+        "id": "522a10ec",
+        "veto": ""
+      },
+      "0000:58:00.0": {
+        "bus_18": null,
+        "classe": "01080200",
+        "commande_012": 6,
+        "id": "00011e0f",
+        "veto": ""
+      }
+    },
+    "octets": 19339,
+    "pages": 25,
+    "photo": 5701,
+    "sha256": "bae5f1bad7424a0d674058a1d11137b667216c46c882826d3eb0e42de20ddaad",
+    "unites": [
+      {
+        "base": "00000000fed90000",
+        "refus": "version VT-d non reconnue",
+        "segment": 0
+      },
+      {
+        "base": "00000000fed84000",
+        "lecture_passive": {
+          "CAP": 59110347485086818,
+          "ECAP": 15749338,
+          "FSTS": 0,
+          "GSTS": 1073741824,
+          "VER": 16
+        },
+        "segment": 0
+      },
+      {
+        "base": "00000000fed85000",
+        "lecture_passive": {
+          "CAP": 59110347485086818,
+          "ECAP": 15749338,
+          "FSTS": 0,
+          "GSTS": 1073741824,
+          "VER": 16
+        },
+        "segment": 0
+      },
+      {
+        "base": "00000000fed91000",
+        "lecture_passive": {
+          "CAP": 59110347485086818,
+          "ECAP": 15749338,
+          "FSTS": 0,
+          "GSTS": 1073741824,
+          "VER": 16
+        },
+        "segment": 0
+      }
+    ],
+    "usb": {
+      "bdf": "0000:00:14.0",
+      "blocs": 7823360,
+      "drhd_declaree": "00000000fed91000",
+      "ecriture_physique_autorisee": false,
+      "gcd": 29,
+      "lun": null,
+      "obstacle": "exclusions natives sans droit xHCI",
+      "route_port_interface": [
+        [
+          2,
+          0
+        ]
+      ],
+      "secteur": 512
+    }
+  }
+]

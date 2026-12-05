@@ -1,0 +1,14 @@
+5696 23ecbeb9e031d7d59c166a54298c896438550c6eddced7e2f89faa4aca220c81
+RID 000000a0 amont None groupe 16 BME 10 opaques 1 DRHD 15 stockage 1
+RID 00000300 amont Some("000000e3") groupe 16 BME 10 opaques 1 DRHD 15 stockage 1
+5697 23ecbeb9e031d7d59c166a54298c896438550c6eddced7e2f89faa4aca220c81
+RID 000000a0 amont None groupe 16 BME 10 opaques 1 DRHD 15 stockage 1
+RID 00000300 amont Some("000000e3") groupe 16 BME 10 opaques 1 DRHD 15 stockage 1
+5700 bae5f1bad7424a0d674058a1d11137b667216c46c882826d3eb0e42de20ddaad
+RID 00000068 amont None groupe 21 BME 11 opaques 0 DRHD 18 stockage 1
+RID 000000a0 amont None groupe 21 BME 11 opaques 0 DRHD 18 stockage 1
+RID 000000fe amont None groupe 21 BME 11 opaques 0 DRHD 18 stockage 1
+5701 bae5f1bad7424a0d674058a1d11137b667216c46c882826d3eb0e42de20ddaad
+RID 00000068 amont None groupe 21 BME 11 opaques 0 DRHD 18 stockage 1
+RID 000000a0 amont None groupe 21 BME 11 opaques 0 DRHD 18 stockage 1
+RID 000000fe amont None groupe 21 BME 11 opaques 0 DRHD 18 stockage 1
