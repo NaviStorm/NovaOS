@@ -1,8 +1,14 @@
 # Registre des qualifications de démarrage UEFI x86_64
 
-### Candidat passif 66832332 · en attente de décision
+### MSI GE62 6QC et Dynabook TECRA A50-J · régression R05
 
-[Aucune mesure physique de ce candidat](v025-lecture-isolee/README.md). La séparation des lectures CPU et du veto matériel est exercée sur un pont simulé à partir de mots observés. Le registre +900 du GPU et les verdicts réels restent à relever. Les résultats Q35 et ArmVirt sont distincts. Conserver A8 fermé.
+| Image | MSI | Dynabook |
+|---|---|---|
+| [99d5bb00](v025-confinement/README.md) | Trois modes réussis. 996 retraits vérifiés, GM107 bloque les deux unités. | Historique du lot confinement. |
+| [66832332](v025-lecture-isolee/README.md) | Trois refus R05 pendant la tâche principale, avant lancement des AP. IMG_5721 en STANDARD. | Trois succès communiqués. Quatre unités attribuées en lecture passive, 8 857 retraits vérifiés en STANDARD. |
+| [e4b568fc](v025-r05-msi/README.md) | Attente des trois modes et du témoin temporel. | Attente des trois modes et des quatre verdicts. |
+
+Les [relevés](v025-r05-msi/README.md) des deux premières images portent sur les machines et modes précisés. Relecture complète du support et retour Windows non communiqués pour ces essais. La cause physique de R05 reste à départager. Fusion suspendue, A8 fermé.
 
 ### MSI GE62 6QC et Dynabook TECRA A50-J · image passive 4f137611
 
