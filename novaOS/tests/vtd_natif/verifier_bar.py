@@ -103,6 +103,10 @@ def sources():
         NOVA / "kernel/src/hardware/framebuffer/compacte.py",
         NOVA / "kernel/src/hardware/framebuffer/spleen-10x20.bin",
         NOVA / "tests/console_rapport/tests.rs", NOVA / "user/ethernet-pci/producteur.rs",
+        *(NOVA / n for n in ("boot/diagnostic-5u/garde.rs", "boot/diagnostic-5u/tests_groupes.rs",
+          "kernel/src/hardware/physical_dma/natif.rs", "user/ethernet-pci/prise.rs",
+          "user/ethernet-pci/mediateur.rs", "user/ethernet-pci/port.rs",
+          "user/ethernet-pci/variante.rs", "tests/ethernet_pci/test_prise.rs")),
         NOVA / "tests/ethernet_pci/validation.rs", NOVA / "tests/ethernet_pci/courtier_invite.rs",
         FIXTURES / "refus.rs", Path(__file__).with_name("modele_flux.rs"),
         Path(__file__).with_name("modele_flux.py"), Path(__file__).with_name("liaison_longue.py"))}
@@ -352,6 +356,11 @@ def verifier_hotes(d, ancien, compacte, fine, inactives, vc_historique, historiq
                         elif json.loads((d/"qualification.json").read_bytes())["image"]=="668323329c3b28e3a227fbe0ffd3bd964879ffcc1df4cbb04507f69f785f9135":
                             exiger(h(d/"hotes-bar.json")=="dc37970b3466cee2b671f477672dd81c084dad59088dafaf2675e68b8fd129c1",
                                    "Manifeste historique de la lecture isolée")
+                        elif (json.loads((d/"qualification.json").read_bytes())["image"] ==
+                              "e4b568fcaa4b6bf960d6c04398a7d28a43cfcc818b69cc63f34f14ee5404a9b5"
+                              and h(d/"acteurs.json") == "4038531384a592f16732b8790bb8b03032576c0ae1eea4ba04f7533a874dfe8d"):
+                            exiger(h(d/"hotes-bar.json") == "18520768a4f7bfded4dd7a6caea7e244b0060f7437655a50113a446b8241b03c",
+                                   "Manifeste historique R05")
                         else:
                             exiger(j["sources"] == sources(), "Origine des projections, témoins et code de rejeu")
                         verifier_dpc(j,historique)

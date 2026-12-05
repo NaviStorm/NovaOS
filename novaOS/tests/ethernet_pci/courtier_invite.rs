@@ -17,6 +17,11 @@ fn word(s: &[u8]) -> u64 {
     u64::from_le_bytes(s[..8].try_into().unwrap())
 }
 struct Modele {
+    registre_garde: u32,
+    generation: u64,
+    transition: Option<[u32; 2]>,
+    isole: bool,
+    gele: bool,
     faute: u64,
     injecte: bool,
     intel: bool,
@@ -39,19 +44,75 @@ struct Modele {
 }
 #[path = "../../user/ethernet-pci/producteur.rs"]
 mod production;
+#[path = "../../user/ethernet-pci/selection.rs"]
+mod selection;
 use production::{Bail, Preuve, Source, Variante};
 
 // Source synthétique confinée au banc sans matériel. Le gestionnaire
 // conserve séparément son veto si des descripteurs restent prêtés.
+use production::prise::{Garde, Prise, Solde};
+
+// Le modèle possède ses compteurs indépendants des déclarations Ring 3.
+// Aucune de ces preuves simulées ne peut être importée par le noyau.
+impl Garde for Modele {
+    fn pci(&self, b: Bail) -> Option<(u32, u32)> {
+        (self.courant() == Some(b)).then_some((self.id, 0x02000000 | u32::from(self.revision)))
+    }
+    fn exclusive(&self, b: Bail) -> bool {
+        !self.isole && self.courant() == Some(b)
+    }
+    fn commuter(&mut self, b: Bail, seq: u64, a: u32, z: u32) -> bool {
+        if !self.exclusive(b) || self.sequence(b) != Some(seq) || self.registre_garde != a {
+            return false;
+        }
+        let couple = if self.intel { (0, 32) } else { (0x402, 2) };
+        let attendu = if self.gele {
+            (couple.1, couple.0)
+        } else {
+            couple
+        };
+        if (a, z) != attendu {
+            return false;
+        }
+        self.registre_garde = z;
+        self.generation += 2;
+        self.transition = Some([a, z]);
+        true
+    }
+    fn apres_revocation(&self, b: Bail) -> Option<Solde> {
+        (self.exclusive(b)
+            && self.gele
+            && self.irq == 0
+            && self.tx == self.termine
+            && self.tx == self.rx)
+            .then_some(Solde {
+                consomme: self.rx,
+                produit: self.pretes,
+                autres: 0,
+            })
+    }
+    fn isoler(&mut self, _: Bail) {
+        self.isole = true
+    }
+}
 impl Source for Modele {
     // Modèle mono-acteur sans mutation concurrente pendant l'emprunt.
-    fn sequence(&self,b:Bail)->Option<u64>{
+    fn sequence(&self, b: Bail) -> Option<u64> {
         // Deux intervalles immuables du modèle, avant programmation et
         // après arrêt. Aucune séquence utilisable durant les transferts.
-        if self.courant()!=Some(b) {return None}
-        if !self.actif && self.base==0 {Some(2)}
-        else if self.actif && self.arret==if self.intel {3} else {4} {Some(4)}
-        else {None}
+        if self.courant() != Some(b) {
+            return None;
+        }
+        if self.isole {
+            return None;
+        }
+        if !self.actif && self.base == 0 {
+            Some(self.generation)
+        } else if self.actif && self.arret == if self.intel { 3 } else { 4 } {
+            Some(self.generation)
+        } else {
+            None
+        }
     }
     fn courant(&self) -> Option<Bail> {
         let profil = match self.id {
@@ -77,11 +138,15 @@ impl Source for Modele {
             }
     }
     fn commande(&self) -> Option<u16> {
-        Some(2)
+        Some(if self.intel {
+            2
+        } else {
+            self.registre_garde as u16
+        })
     }
     fn registre(&self, o: u32) -> Option<u32> {
         match (self.intel, o) {
-            (true, 0xf00) => Some(32),
+            (true, 0xf00) => Some(self.registre_garde),
             (true, 0x5f04) => Some(4096),
             (true, 0xd0 | 0x100 | 0x400 | 8)
             | (false, 0x1604 | 0x15a0 | 0x1590 | 0x1480 | 0x1410) => Some(0),
@@ -95,7 +160,7 @@ impl Source for Modele {
         self.intel.then_some(0)
     }
     fn transition(&self, _: Bail) -> Option<[u32; 2]> {
-        Some(if self.intel { [0, 32] } else { [0x402, 2] })
+        self.transition
     }
 }
 
@@ -169,6 +234,7 @@ impl Modele {
         Ok(index)
     }
     fn servir(&mut self, c: Canal) -> Result<()> {
+        let mut prise: Option<Prise> = None;
         let mut suivi: Option<production::Suivi> = None;
         loop {
             let msg = c.recevoir(NIC)?;
@@ -224,14 +290,19 @@ impl Modele {
                             u32::from_le_bytes(val.try_into().unwrap()),
                         ) == expected[self.base],
                     )?;
-                    if self.base==0 && self.id!=0x10d38086 {
-                        suivi=Some(suivi.take().ok_or(REFUSED)?.engager(self).ok_or(REFUSED)?);
+                    if self.base == 0 && self.id != 0x10d38086 {
+                        suivi = Some(
+                            prise
+                                .as_ref()
+                                .ok_or(REFUSED)?
+                                .engager(self, suivi.take().ok_or(REFUSED)?)
+                                .ok_or(REFUSED)?,
+                        );
                     }
                     self.base += 1;
                 }
                 [18, 1, retrait, tour] if self.id != 0x10d38086 && *tour < 2 => {
-                    // Modèle de canal sans périphérique. Les RX toujours prêtés
-                    // imposent la quarantaine même avec ces observations favorables.
+                    // Le retrait des prêts RX exige encore la réconciliation finale.
                     require(
                         (*retrait == 0 && !self.actif && self.base == 0)
                             || (*retrait == 1
@@ -240,9 +311,12 @@ impl Modele {
                                 && self.tx == self.termine
                                 && self.tx == self.rx),
                     )?;
-                    let (prochain,r)=suivi.take().ok_or(REFUSED)?
-                        .passage(self,*retrait==1,*tour).ok_or(REFUSED)?;
-                    suivi=Some(prochain);
+                    let (prochain, r) = suivi
+                        .take()
+                        .ok_or(REFUSED)?
+                        .passage(self, *retrait == 1, *tour)
+                        .ok_or(REFUSED)?;
+                    suivi = Some(prochain);
                     c.envoyer(NIC, &r)?;
                     continue;
                 }
@@ -259,9 +333,10 @@ impl Modele {
                     }
                     if let Some(b) = self.courant() {
                         require(suivi.is_none())?;
-                        let (g,route)=production::Suivi::ouvrir(self,b).ok_or(REFUSED)?;
-                        suivi=Some(g);
-                        r=route;
+                        let (titre, g, route) = Prise::prendre(self, b).ok_or(REFUSED)?;
+                        prise = Some(titre);
+                        suivi = Some(g);
+                        r = route;
                     }
                     match self.faute {
                         2 => {
@@ -478,14 +553,33 @@ impl Modele {
                                 ),
                     )?;
                     self.arret += 1;
-                }
-                [9, 1] if self.actif && self.arret == if self.intel { 3 } else { 4 } => {
-                    require(self.tx == self.rx && self.tx == self.termine && self.tx > 0)?;
-                    if self.id!=0x10d38086 {
-                        let bilan=suivi.take().ok_or(REFUSED)?.terminer(
-                            self,self.pretes.checked_sub(self.rx),false,true);
-                        require(bilan==production::Bilan::Quarantaine)?;
+                    if self.arret == expect.len() {
+                        // ICR lu dans le modèle Intel, acquittement explicite ALX.
+                        if self.intel {
+                            self.irq = 0
+                        }
+                        self.generation += 2;
                     }
+                }
+                [19, 1, plage @ ..] if plage.len() == 16 && self.actif && self.id != 0x10d38086 => {
+                    // Dernière requête du canal. Plus aucune proposition ne sera exécutée.
+                    self.gele = true;
+                    let rx = [word(plage), word(&plage[8..])];
+                    let bilan =
+                        prise
+                            .take()
+                            .ok_or(REFUSED)?
+                            .rendre(self, suivi.take().ok_or(REFUSED)?, rx);
+                    require(
+                        bilan == production::Bilan::RetraitCorrobore
+                            && !self.isole
+                            && self.registre_garde == if self.intel { 0 } else { 0x402 },
+                    )?;
+                    self.actif = false;
+                    return c.envoyer(NIC, &[0, 0]);
+                }
+                [9, 1] if self.id == 0x10d38086 && self.actif && self.arret == 3 => {
+                    require(self.tx == self.rx && self.tx == self.termine && self.tx > 0)?;
                     self.actif = false;
                     return c.envoyer(NIC, &[0, 1]);
                 }
@@ -504,6 +598,11 @@ extern "C" fn run() -> ! {
         _ => exit(DENIED),
     };
     let mut m = Modele {
+        registre_garde: if id == 0xe0a11969 { 0x402 } else { 0 },
+        generation: 2,
+        transition: None,
+        isole: false,
+        gele: false,
         faute: config(3),
         injecte: false,
         intel: id as u16 == 0x8086,
@@ -525,6 +624,9 @@ extern "C" fn run() -> ! {
         longueurs: [0; 8],
     };
     let res = Canal::new(config(2), config(1), config(1)).and_then(|c| m.servir(c));
+    if res.is_err() {
+        m.isole = true;
+    }
     if m.faute != 0 {
         let etat = match m.faute {
             1 | 2 | 3 | 6 => !m.actif && m.base == 0 && m.tx == 0,
