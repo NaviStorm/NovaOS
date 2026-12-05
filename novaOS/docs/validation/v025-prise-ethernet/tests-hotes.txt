@@ -1,0 +1,133 @@
+vtd-aarch64.log
+running 38 tests
+test pcie::tests::capacites_traductions_et_redirections ... ok
+test tests::groupes::pci_conventionnel_refuse_capacites_inconnues_cycles_et_pcie ... ok
+test tests::groupes::fenetre_subordonnee_ne_remplace_pas_le_pont_manquant ... ok
+test garde::tests::six_lectures_physiques_et_mutations_simulees ... ok
+test tests::graphique_explicite_xhci_nic_et_sata_sur_unite_commune ... ok
+test tests::chemin_multisaut_et_pont_irresolu ... ok
+test tests::couverture_declaree_sans_autorite_sur_les_alias ... ok
+test tests::groupes::hpet_borne_au_groupe_alias_et_controles_acs_du_chemin ... ok
+test tests::groupes::perimetre_commun_independant_de_l_ordre_mais_pas_des_voisins ... ok
+test tests::groupes::preuve_acs_absente_perimee_ou_non_isolante_refusee ... ok
+test tests::alias_inconnu_absent_cyclique_ou_inter_unites ... ok
+test tests::chevauchement_et_portee_absente ... ok
+test tests::deux_unites_et_domaines_locaux_ordre_indifferent ... ok
+test tests::conservation_racine_sata_et_identite_domaine ... ok
+test tests::domaine_partage_alias_divergent_et_unite_erronee ... ok
+test tests::limites_entete_tables_et_structures_inconnues ... ok
+test tests::groupes::racine_partagee_lie_aussi_irq_et_reservations_du_voisin ... ok
+test tests::affinite_numa_intercalee_ne_confere_pas_de_bail ... ok
+test tests::politique_ne_peut_preter_le_pe_les_tables_le_mmio_ni_le_stockage ... ok
+test tests::permissions_directionnelles_et_mappings_fermes ... ok
+test tests::portees_directes_distinguent_l_endpoint_et_le_sous_arbre ... ok
+test tests::portee_irq_et_fonction_pci_peuvent_partager_un_rid_declaratif ... ok
+test tests::refuse_mmio_declare_ram_et_limites_arithmetiques ... ok
+test tests::refus_si_sata_change_ou_si_son_mmio_recouvre_un_pret ... ok
+test tests::remise_froide_isole_le_seul_demandeur_sur_son_unite ... ok
+test tests::revision_deux_decrit_seulement_les_structures_connues ... ok
+test tests::rmrr_appliquee_a_un_alias_et_a_son_titulaire ... ok
+test tests::roles_et_cliche_initial_verifies ... ok
+test tests::segments_et_unite_sans_fonction_dma ... ok
+test tests::limites_inclusives_des_unites_et_fonctions ... ok
+test tests::unite_par_defaut_unique_et_derniere_du_segment ... ok
+test garde::bme_sans_modification_collaterale ... ok
+test topologie5i::tests::groupes_candidats_stables_et_ponts_ambigus_refuses ... ok
+test tests::traductions_inactives_directes_ats_et_cliche_incomplet ... ok
+test topologie5i::tests::longueurs_adresses_et_budget_refuses ... ok
+test topologie5i::tests::priorite_explicite_rmrr_et_ambiguite ... ok
+test topologie5i::tests::scopes_traversent_les_ponts_sans_changer_de_segment ... ok
+test tests::rmrr_et_drhd_au_dela_du_premier_mot ... ok
+test result: ok. 38 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+vtd-x86_64.log
+running 38 tests
+test garde::tests::six_lectures_physiques_et_mutations_simulees ... ok
+test pcie::tests::capacites_traductions_et_redirections ... ok
+test tests::chemin_multisaut_et_pont_irresolu ... ok
+test tests::chevauchement_et_portee_absente ... ok
+test tests::couverture_declaree_sans_autorite_sur_les_alias ... ok
+test tests::alias_inconnu_absent_cyclique_ou_inter_unites ... ok
+test tests::deux_unites_et_domaines_locaux_ordre_indifferent ... ok
+test tests::affinite_numa_intercalee_ne_confere_pas_de_bail ... ok
+test tests::conservation_racine_sata_et_identite_domaine ... ok
+test tests::domaine_partage_alias_divergent_et_unite_erronee ... ok
+test tests::groupes::pci_conventionnel_refuse_capacites_inconnues_cycles_et_pcie ... ok
+test tests::groupes::hpet_borne_au_groupe_alias_et_controles_acs_du_chemin ... ok
+test tests::groupes::fenetre_subordonnee_ne_remplace_pas_le_pont_manquant ... ok
+test tests::graphique_explicite_xhci_nic_et_sata_sur_unite_commune ... ok
+test tests::groupes::perimetre_commun_independant_de_l_ordre_mais_pas_des_voisins ... ok
+test tests::groupes::preuve_acs_absente_perimee_ou_non_isolante_refusee ... ok
+test tests::groupes::racine_partagee_lie_aussi_irq_et_reservations_du_voisin ... ok
+test tests::limites_entete_tables_et_structures_inconnues ... ok
+test tests::politique_ne_peut_preter_le_pe_les_tables_le_mmio_ni_le_stockage ... ok
+test tests::permissions_directionnelles_et_mappings_fermes ... ok
+test tests::portee_irq_et_fonction_pci_peuvent_partager_un_rid_declaratif ... ok
+test tests::portees_directes_distinguent_l_endpoint_et_le_sous_arbre ... ok
+test tests::refuse_mmio_declare_ram_et_limites_arithmetiques ... ok
+test tests::revision_deux_decrit_seulement_les_structures_connues ... ok
+test tests::remise_froide_isole_le_seul_demandeur_sur_son_unite ... ok
+test tests::refus_si_sata_change_ou_si_son_mmio_recouvre_un_pret ... ok
+test tests::rmrr_appliquee_a_un_alias_et_a_son_titulaire ... ok
+test tests::roles_et_cliche_initial_verifies ... ok
+test tests::segments_et_unite_sans_fonction_dma ... ok
+test topologie5i::tests::groupes_candidats_stables_et_ponts_ambigus_refuses ... ok
+test tests::unite_par_defaut_unique_et_derniere_du_segment ... ok
+test topologie5i::tests::longueurs_adresses_et_budget_refuses ... ok
+test tests::traductions_inactives_directes_ats_et_cliche_incomplet ... ok
+test topologie5i::tests::priorite_explicite_rmrr_et_ambiguite ... ok
+test tests::limites_inclusives_des_unites_et_fonctions ... ok
+test topologie5i::tests::scopes_traversent_les_ponts_sans_changer_de_segment ... ok
+test garde::bme_sans_modification_collaterale ... ok
+test tests::rmrr_et_drhd_au_dela_du_premier_mot ... ok
+test result: ok. 38 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+pilotes.log
+aarch64-apple-darwin
+running 17 tests
+test alx_b0_520_tx_rx ... ok
+test commandes_mdio_clauses_et_adresses_par_profil ... ok
+test erreurs_rx_retrait_et_perte_de_recu ... ok
+test identites_et_variantes ... ok
+test intel_82574_520_tx_rx ... ok
+test intel_tgp_520_tx_rx ... ok
+test mappings_errones_et_saturation ... ok
+test production_double_privee_et_perte_de_preuve ... ok
+test programmation_unique_et_sens_des_commandes_mac ... ok
+test refus_rejeu_apres_un_tour_et_writeback_etranger ... ok
+test registres_station_phy_et_irq ... ok
+test remise_et_retrait_lies_au_bail ... ok
+test retour_mdio_lie_au_phy_a_la_commande_et_au_registre ... ok
+test revision_propriete_phy_errata_et_repos ... ok
+test scellement_rx_sans_restitution_implicite ... ok
+test test_prise::perte_apres_les_deux_messages_interdit_la_premiere_base ... ok
+test test_prise::prise_et_restitution_exclusives ... ok
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+x86_64-apple-darwin
+running 17 tests
+test alx_b0_520_tx_rx ... ok
+test commandes_mdio_clauses_et_adresses_par_profil ... ok
+test erreurs_rx_retrait_et_perte_de_recu ... ok
+test identites_et_variantes ... ok
+test intel_82574_520_tx_rx ... ok
+test intel_tgp_520_tx_rx ... ok
+test mappings_errones_et_saturation ... ok
+test production_double_privee_et_perte_de_preuve ... ok
+test programmation_unique_et_sens_des_commandes_mac ... ok
+test refus_rejeu_apres_un_tour_et_writeback_etranger ... ok
+test registres_station_phy_et_irq ... ok
+test remise_et_retrait_lies_au_bail ... ok
+test retour_mdio_lie_au_phy_a_la_commande_et_au_registre ... ok
+test revision_propriete_phy_errata_et_repos ... ok
+test scellement_rx_sans_restitution_implicite ... ok
+test test_prise::perte_apres_les_deux_messages_interdit_la_premiere_base ... ok
+test test_prise::prise_et_restitution_exclusives ... ok
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+Ran 25 tests in 0.087s
+
+OK
