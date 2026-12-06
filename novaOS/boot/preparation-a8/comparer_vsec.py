@@ -2,6 +2,7 @@
 """Même entrée sur le parent et le candidat. Cas DevIdle initial et variantes synthétiques."""
 import argparse
 from pathlib import Path
+from dependances_pci import lecteur
 import subprocess
 import tempfile
 
@@ -61,7 +62,7 @@ def rejouer(parent, base, essai, modules, options=()):
     def contenu(p):
         return subprocess.check_output(["git","show",base+":"+str(p.relative_to(OS))],cwd=OS) if base else p.read_bytes()
     with tempfile.TemporaryDirectory(dir=parent) as temp:
-        t=Path(temp)
+        t=lecteur(temp, not base)
         for nom in communs+modules:
             p=A/(nom+".rs")
             (t/p.name).write_bytes(contenu(p))

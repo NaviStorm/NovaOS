@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: MIT
 """Même entrée pour le lecteur de dce5dc0e et son successeur. Aucun périphérique."""
 from pathlib import Path
+from dependances_pci import lecteur
 import subprocess
 import sys
 import tempfile
@@ -67,7 +68,7 @@ def comparer(parent):
                "rapport","ressources_natives")
     for ancien in (True,False):
         with tempfile.TemporaryDirectory(dir=parent) as temp:
-            t=Path(temp)
+            t=lecteur(temp, not ancien)
             for nom in modules + (() if ancien else ("lecture_cpu","sriov_passif","constructeur","bar_passif","canaux","extensions")):
                 p=A/(nom+".rs")
                 (t/p.name).write_bytes(subprocess.check_output(

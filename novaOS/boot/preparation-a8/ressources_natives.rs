@@ -134,7 +134,7 @@ pub struct Registre<'a> {
     fixes: &'a [u8],
 }
 impl<'a> Registre<'a> {
-    fn plages(self) -> impl Iterator<Item = Plage> + 'a {
+    fn plages(self) -> impl Iterator<Item = Plage> + Clone + 'a {
         self.octets.chunks_exact(32).map(Plage::lire)
     }
     pub fn lire(octets: &'a [u8], exclusions: &[u8], fixes: &'a [u8], fs: &[Fonction]) -> R<Self> {
@@ -405,14 +405,9 @@ pub mod extensions;
 // nous utilisons la géométrie, indépendamment de l'ordre des liens.
 // Intel 100 PCH erratum 23, 200/mobile erratum 22. Deux DWORD,
 // y compris lorsque le demi-mot réservé lu à +6 vaut zéro.
-pub fn acs_separe(id:u32)->bool {
-    id as u16 == 0x8086 && matches!(id>>16,
-        0xa110..=0xa11f | 0xa167..=0xa16a | 0xa290..=0xa29f |
-        0xa2e7..=0xa2ee | 0x9d10..=0x9d1b)
-}
-pub fn joindre_acs(cap:u32,ctl:u32)->Option<u32>{
-    (cap & !0x1f == 0 && ctl & !cap == 0).then_some(cap | ctl<<16)
-}
+#[path="../diagnostic-5u/acs_intel.rs"]
+mod acs_intel;
+pub use acs_intel::{acs_separe,joindre_acs};
 
 fn marquer(bits: &mut [u64; 16], p: usize, mots: usize) -> R<()> {
     if !(256..=4092).contains(&p) || p % 4 != 0 || mots > (4096 - p) / 4 {
@@ -1371,44 +1366,13 @@ impl Registre<'_> {
         {
             return Err("route BAR0 non directe");
         }
-        let mut titres = self
-            .plages()
-            .filter(|e| e.titulaire == a && e.registre == 16 && e.source == 1);
-        let b = titres.next().ok_or("BAR0 sans titre")?;
-        if titres.next().is_some()
-            || b.role != 1
-            || b.cpu != base
-            || base == 0
-            || b.n < 4096
-            || !b.n.is_power_of_two()
-            || base % b.n != 0
-        {
-            return Err("titre BAR0 ambigu");
-        }
-        let z = base.checked_add(b.n).ok_or("fin BAR0")?;
-        let (mut racine, mut pont) = (None, false);
-        for e in self.plages() {
-            if e.cpu != e.bus {
-                return Err("translation PCI incertaine");
-            }
-            if !e.touche(base, z) {
-                continue;
-            }
-            if e.source == 1 && e.titulaire == a && e.registre == 16 {
-                continue;
-            }
-            if e.role != 4 || e.cpu > base || e.cpu + e.n < z {
-                return Err("alias BAR0");
-            }
-            match e.source {
-                0 if e.titulaire.0 == 0 && racine.is_none() => racine = Some((e.cpu,e.n)),
-                4 if Some(e.titulaire) == amont && e.registre == 32 && !pont => pont = true,
-                _ => return Err("producteur BAR0 ambigu"),
-            }
-        }
-        if pont != amont.is_some() {
-            return Err("route BAR0 incomplete");
-        }
-        Ok((racine.ok_or("route BAR0 incomplete")?,b.n))
+        self.route_ethernet(a,amont.as_slice(),base)
+    }
+
+    pub fn route_ethernet(self,a:Adresse,ponts:&[Adresse],base:u64)->R<((u64,u64),u64)> {
+        if a.0!=0 {return Err("segment non corrobore")}
+        arbre_pci::chemin(self.plages(), a, ponts, base)
     }
 }
+#[path="arbre_pci.rs"]
+mod arbre_pci;

@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: MIT
 """Contre-épreuve différentielle. Trois causes synthétiques, aucun accès matériel."""
 from pathlib import Path
+from dependances_pci import lecteur
 import subprocess
 import sys
 import tempfile
@@ -40,7 +41,7 @@ def comparer(parent):
         raise ValueError("Utiliser OS-build")
     for ancien in (True,False):
         with tempfile.TemporaryDirectory(dir=parent) as temp:
-            t=Path(temp)
+            t=lecteur(temp, not ancien)
             for nom in (() if ancien else ("lecture_cpu","sriov_passif","constructeur","bar_passif","canaux","extensions")) + ("apertures","decodeurs","ecam_passif","geometrie_ecam","photo_decodeurs","rapport","ressources_natives"):
                 p=A/(nom+".rs")
                 (t/p.name).write_bytes(subprocess.check_output(

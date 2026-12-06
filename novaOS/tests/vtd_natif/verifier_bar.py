@@ -87,6 +87,12 @@ def sources():
         NOVA / "kernel/src/hardware/physical_dma/port_82574.rs",
         *(Path(__file__).with_name(n) for n in ("banc.py", "observateur.py", "lot_ethernet.py",
           "archives.py", "drainage_msix.py", "test_drainage_msix.py")),
+        Path(__file__).with_name("profils_reels.rs"),
+        A/"dependances_pci.py", A/"arbre_pci.rs",
+        *(NOVA/"boot/diagnostic-5u"/n for n in ("lib.rs","acs_intel.rs","ponts.rs","reprise_native.rs")),
+        *(NOVA/"kernel/src/hardware/physical_dma"/n for n in ("suivi_irq.rs","banc_q35.rs")),
+        NOVA/"user/ethernet-pci/offre.rs", NOVA/"tests/ethernet_pci/premier_echange.py",
+        NOVA/"tests/ethernet_pci/test_premier_echange.py",
         Path(__file__).resolve(), A / "comparer_vc.py", A / "canaux.rs", A / "extensions.rs",
         NOVA / "boot/collecte-pci/verifier_lecture_cpu.py",
         A / "lecture_cpu.rs", FIXTURES / "lecture_cpu.rs", FIXTURES / "peg.pci",
@@ -376,6 +382,11 @@ def verifier_hotes(d, ancien, compacte, fine, inactives, vc_historique, historiq
                               and h(d/"acteurs.json") == "42ea4f81b53fa032e3dbea29cc442d808b4533c21acba96dd919c5c4b4cb537c"):
                             exiger(h(d/"hotes-bar.json") == "52d20c6ad0c469f1de0cab714a35091195aecf04113bc85344d5cec6877b56c1",
                                    "Manifeste historique de remise Ethernet")
+                        elif (json.loads((d/"qualification.json").read_bytes())["image"] ==
+                              "6a218e65fe3d397339b0d3c24440b5efb0980474d53e92fcc873d40f1d530006"
+                              and h(d/"acteurs.json") == "e71ef3205de4db32a8cfa0ebfbc1557821b73cae6b290cecf01842c200c9fd2a"):
+                            exiger(h(d/"hotes-bar.json") == "92c3448b8925605d502eff9d4934f5adc7df44d9cfff772235e149f92b08f7d8",
+                                   "Manifeste historique de délégation Ethernet")
                         else:
                             exiger(j["sources"] == sources(), "Origine des projections, témoins et code de rejeu")
                         verifier_dpc(j,historique)

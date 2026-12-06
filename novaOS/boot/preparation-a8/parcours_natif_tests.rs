@@ -840,7 +840,7 @@ fn tester_delegation(obs: &mmio::Observation<'_>, photo: &rapport::photo_decodeu
         ident: 0x15fc8086,
         classe: 0x02000020,
     };
-    for cas in 0..20 {
+    for cas in 0..28 {
         obs.traces
             .refus_pci
             .set((cas == 19).then_some("veto GM107"));
@@ -901,7 +901,17 @@ fn tester_delegation(obs: &mmio::Observation<'_>, photo: &rapport::photo_decodeu
             }
             Ok(e)
         };
-        let mut g = unsafe { Gel::recevoir(t, &verifier) };
+        // Seul le modèle fournit le gel de plateforme. Essais sans cession OEM.
+        let preuve=|condition,bar| {
+            assert!(bar==enfant);
+            if matches!((cas,condition),(21,Protection::SortieServices)|(22,Protection::FinProducteurBoot)
+                |(23,Protection::AgentsPersistantsExclus)|(24,Protection::MemoireContinue)
+                |(25,Protection::RouteEtCacheExclusifs)) || cas==26 && PAGE_MAC.get(){
+                return Err("preuve native absente")
+            }
+            Ok(if cas==27 {Epoque{generation:2,..e}}else{e})
+        };
+        let mut g = unsafe { if cas>=20 {Gel::reprendre(t,&verifier,&preuve)}else{Gel::recevoir(t, &verifier)} };
         if cas == 8 {
             let mut premier = vec![];
             o.relever_avec_titre(
@@ -946,7 +956,7 @@ fn tester_delegation(obs: &mmio::Observation<'_>, photo: &rapport::photo_decodeu
         if cas == 14 {
             assert!(s.contains("delegation exclusive absente"), "{s}")
         }
-        assert_eq!(s.contains("BAR0 RO stable"), cas == 0, "cas {cas} {s}");
+        assert_eq!(s.contains("BAR0 RO stable"), matches!(cas,0|20), "cas {cas} {s}");
         heap::M.with_borrow_mut(|m| {
             let pages: Vec<_> = m
                 .space
@@ -958,8 +968,8 @@ fn tester_delegation(obs: &mmio::Observation<'_>, photo: &rapport::photo_decodeu
             assert_eq!(
                 pages,
                 match cas {
-                    0 => vec![b, b + 0x5000, b, b + 0x5000],
-                    10 | 18 => vec![b],
+                    0 | 20 => vec![b, b + 0x5000, b, b + 0x5000],
+                    10 | 18 | 26 => vec![b],
                     _ => vec![],
                 },
                 "cas {cas} {s}"

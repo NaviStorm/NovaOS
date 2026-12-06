@@ -193,6 +193,13 @@ def suivre(q,debug,elf,run,pair,journal,mode):
         ligne,=[l for l in nm.splitlines() if l.endswith(" "+nom)]
         return int(ligne.split()[0],16)
     adrs={symbole(n):n for n in noms}
+    ancienne = None
+    if mode == "udp4":
+        # Point avant la première écriture de reprise, sans adresse de code fixe.
+        symboles = subprocess.check_output(["/opt/homebrew/opt/llvm/bin/llvm-nm","-C","--defined-only",elf],text=True)
+        entree, = [int(l.split()[0],16) for l in symboles.splitlines()
+                   if " t novaos_vtd_multi::reprise_native::reprendre::<" in l]
+        adrs[entree]="dormante"
     arret=Event()
     erreurs=[]
     debug_actif=[]
@@ -242,7 +249,17 @@ def suivre(q,debug,elf,run,pair,journal,mode):
                 elif nom=="nova_vtd_bme_ferme_observable":
                     journal["apres_fermeture"] = remise_nic(q, run)
                     journal["froids"] = etat_drhd(q)
+                elif nom=="dormante":
+                    v=etat_drhd(q)
+                    ancienne=registre(q,0x20,8)
+                    exiger(v["GSTS"]==1<<30 and not v["FSTS"] and ancienne and not ancienne%4096
+                           and v["IQ"]==v["IR"]==0,"Témoin dormant")
+                    journal["dormante"]=v
                 elif nom=="nova_vtd_racine_observable":
+                    if mode=="udp4":
+                        nouvelle=registre(q,0x20,8)
+                        exiger(ancienne and nouvelle and not nouvelle%4096 and ancienne!=nouvelle,"Bascule de racine")
+                        journal["racines_distinctes"]=True
                     journal["tables_avant"]=niv(q,run)
                     if mode in ("icmp","udp4","suite"):
                         journal["propres"] = etat_drhd(q)

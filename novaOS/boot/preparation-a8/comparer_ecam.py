@@ -52,6 +52,7 @@ def comparer(parent):
             fichiers.extend(OS/"novaOS/kernel/src"/n for n in
                             ("memory/mmio_passif.rs", "hardware/physical_dma/lecture.rs"))
             if not ancien:
+                fichiers.extend([A/"arbre_pci.rs", A.parent/"diagnostic-5u/acs_intel.rs"])
                 fichiers.append(A / "garde_tas.rs")
                 fichiers.append(OS/"novaOS/kernel/src/memory/temps_passif.rs")
                 # Le témoin courant compile le même lecteur borné que le Live.

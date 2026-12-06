@@ -3,10 +3,30 @@ import hashlib
 import io
 import struct
 import unittest
-from premier_echange import verifier
+from premier_echange import verifier, corroborer
+from copy import deepcopy
 
 
 class Capture(unittest.TestCase):
+    def test_compteurs_et_retrait(self):
+        defi = bytes(range(16))
+        cap = dict(tx="a"*64, rx="b"*64)
+        a = dict(bail=1,tx=37,rx=51,pertes=0,erreurs=0)
+        z = dict(a,tx=38,rx=52)
+        station = dict(**cap,avant=a,apres=z,ferme=z.copy())
+        pair = dict(station,tx=cap["rx"],rx=cap["tx"])
+        bon = dict(version=1,defi=defi.hex(),station=station,pair=pair)
+        self.assertTrue(corroborer(cap,defi,bon)["compteurs_corrobores"])
+        for cote in ("station","pair"):
+            for etape,k,v in (("avant","tx",2**64-1),("avant","rx",True),
+                              ("apres","bail",2),("apres","tx",39),("ferme","rx",53),
+                              ("ferme","erreurs",1),("apres","pertes",1)):
+                mauvais=deepcopy(bon)
+                mauvais[cote][etape][k]=v
+                self.assertRaises(ValueError,corroborer,cap,defi,mauvais)
+        self.assertRaises(ValueError,corroborer,cap,defi,dict(bon,pair=station))
+        self.assertRaises(ValueError,corroborer,cap,bytes(16),bon)
+
     def test_aller_retour_et_refus(self):
         a, b, nonce = bytes.fromhex("020000000001"), bytes.fromhex("020000000002"), bytes(range(16))
         h = hashlib.sha256

@@ -4,6 +4,11 @@
 #![no_std]
 #![no_main]
 #![allow(dead_code)]
+// Le binaire autonome réutilise la même enveloppe que la bibliothèque v1.
+extern crate self as ethernet_v1;
+#[path="../ethernet_v1/wire.rs"]
+pub mod wire;
+const _:()=assert!(wire::FRAME==canal::FRAME);
 #[path = "../../user/ethernet/canal.rs"]
 mod canal;
 #[path = "../../user/storage/runtime.rs"]
@@ -35,7 +40,16 @@ static ALX:[(u16,u32);7]=titres(0xe0a11969,0x02000010);
 fn mot_mac(o:usize,x:u32) {
     unsafe { core::ptr::addr_of_mut!(MAC).cast::<u32>().add(o/4).write_volatile(x); }
 }
+#[path="../../user/killer-e2400/profil.rs"] mod geometrie;
+#[path="../../user/ethernet-pci/domaine.rs"] mod domaine;
+#[path="../../user/ethernet-pci/silicium.rs"] mod silicium;
+#[path="../../user/ethernet-pci/registres.rs"] mod registres;
+#[path="../../user/ethernet-pci/offre.rs"] mod offre;
+#[path="../../kernel/src/hardware/physical_dma/suivi_irq.rs"] mod suivi_irq;
 struct Modele {
+    profil:selection::Profil,
+    notifications:suivi_irq::Suivi,
+    lots_tx:u64,
     port:Option<Port<'static,Bail>>,
     registre_garde: u32,
     generation: u64,
@@ -117,6 +131,7 @@ impl Garde for Modele {
             })
     }
     fn isoler(&mut self, _: Bail) {
+        self.notifications.bloquer();
         self.isole = true
     }
 }
@@ -140,9 +155,9 @@ impl Source for Modele {
         }
     }
     fn courant(&self) -> Option<Bail> {
-        let profil = match self.id {
-            0xe0a11969 => Variante::Alx,
-            0x15fc8086 => Variante::Tgp,
+        let profil = match self.profil {
+            selection::Profil::AlxB0 => Variante::Alx,
+            selection::Profil::I219Tgp => Variante::Tgp,
             _ => return None,
         };
         Some(Bail {
@@ -159,7 +174,10 @@ impl Source for Modele {
                 Preuve::Invalidations => self.actif && self.arret == if self.intel { 3 } else { 4 },
                 Preuve::Pages => !self.actif && self.base == 0,
                 Preuve::Drainage => self.tx == self.termine && self.tx == self.rx,
-                _ => true, // Autorité et interruptions fictives du seul modèle.
+                // Sources synthétiques du modèle fermé. Aucun droit physique.
+                Preuve::Mac | Preuve::Phy => self.port.is_some() && !self.isole,
+                Preuve::Domaine | Preuve::MsiRemappe => !self.isole && !self.notifications.incident(),
+                Preuve::IrqMasquee | Preuve::Purge => self.irq==0 && !self.notifications.ouvert() && !self.notifications.incident(),
             }
     }
     fn commande(&self) -> Option<u16> {
@@ -228,35 +246,8 @@ impl Modele {
         m
     }
     fn propositions(&self, b: &[u8], tx: bool) -> Result<u8> {
-        require(b.len() == 36)?;
-        let index = b[1];
-        let count = if tx { self.tx } else { self.pretes };
-        require(index == count as u8 && word(&b[2..]) == count + 1)?;
-        let offset = u16::from_le_bytes([b[27], b[28]]);
-        let wanted = match (self.intel, tx) {
-            (true, true) => 0x3818,
-            (true, false) => 0x2818,
-            (false, true) => 0x15f2,
-            (false, false) => 0x15e0,
-        };
-        require(offset == wanted && b[29] == if self.intel { 32 } else { 16 })?;
-        let expected = if self.intel && !tx {
-            index
-        } else {
-            index.wrapping_add(1)
-        };
-        require(u32::from_le_bytes(b[30..34].try_into().unwrap()) == u32::from(expected))?;
-        let addr = if tx && !self.intel {
-            word(&b[19..])
-        } else {
-            word(&b[11..])
-        };
-        let base = if tx { 0x100000 } else { 0x200000 };
-        require(
-            addr == base + 2048 * u64::from(index)
-                && b[10] == if self.intel || tx { 16 } else { 8 },
-        )?;
-        Ok(index)
+        let (base,compteur)=if tx {(0x100000,self.tx)}else{(0x200000,self.pretes)};
+        offre::verifier(self.profil,tx,base,compteur,FRAME,b).ok_or(REFUSED)
     }
     fn servir(&mut self, c: Canal) -> Result<()> {
         let mut prise: Option<Prise> = None;
@@ -264,6 +255,8 @@ impl Modele {
         loop {
             let msg = c.recevoir(NIC)?;
             let b = &msg.payload[..msg.len as usize];
+            require(!self.isole && !self.notifications.incident() && !self.gele &&
+                b.first().is_some_and(|op|offre::permis(self.arret,*op)))?;
             match b {
                 [1] => {
                     let mut ident = self.ident();
@@ -433,7 +426,7 @@ impl Modele {
                     }
                     self.moteurs += 1;
                 }
-                [13] if self.moteurs == 4 && !self.actif => self.actif = true,
+                [13] if self.moteurs == 4 && !self.actif => {require(self.notifications.ouvrir())?;self.actif=true},
                 [op @ (2 | 15)] if self.nego => {
                     if *op == 15 {
                         require(!self.signal_lien && !self.actif && self.pretes == 0)?;
@@ -494,6 +487,8 @@ impl Modele {
                     }
                     if self.faute == 7 {
                         self.injecte = true;
+                        self.notifications.bloquer();
+                        self.isole=true;
                         // La disparition du propriétaire ferme les capacités dérivées.
                         return Ok(());
                     }
@@ -504,6 +499,8 @@ impl Modele {
                     };
                     let mut r = [0; 31];
                     r[0] = 1;
+                    self.notifications.signaler(true);
+                    require(self.notifications.ouvert())?;
                     self.irq = if self.intel { 1 } else { 0x8000 };
                     r[1..5].copy_from_slice(&self.irq.to_le_bytes());
                     r[5..13].copy_from_slice(&count.to_le_bytes());
@@ -524,6 +521,7 @@ impl Modele {
                         }
                         _ => {}
                     }
+                    self.lots_tx=self.lots_tx.checked_add(1).ok_or(REFUSED)?;
                     self.termine = count;
                     c.envoyer(NIC, &r[..if self.intel { 31 } else { 15 }])?;
                     continue;
@@ -537,6 +535,8 @@ impl Modele {
                     let n = self.longueurs[i] as u16;
                     let mut r = [0; 32];
                     r[0] = 1;
+                    self.notifications.signaler(true);
+                    require(self.notifications.ouvert())?;
                     self.irq = if self.intel { 0x80 } else { 0x10000 };
                     r[1..5].copy_from_slice(&self.irq.to_le_bytes());
                     r[5..13].copy_from_slice(&(self.rx + 1).to_le_bytes());
@@ -563,6 +563,7 @@ impl Modele {
                     self.irq = 0;
                 }
                 [17, i, lo, hi, rest @ ..] if self.actif && rest.len() == 8 => {
+                    if self.arret==0 {require(self.notifications.geler())?;}
                     let intel = [(0xd8, !0u32, !0u32), (0x100, 2, 0), (0x400, 2, 0)];
                     let alx = [
                         (0x1604, !0u32, 0),
@@ -613,6 +614,7 @@ impl Modele {
                             && !self.isole
                             && self.registre_garde == if self.intel { 0 } else { 0x402 },
                     )?;
+                    require(self.notifications.nombre()==self.lots_tx.checked_add(self.rx).ok_or(REFUSED)? && self.notifications.sceller())?;
                     self.actif = false;
                     return c.envoyer(NIC, &[0, 0]);
                 }
@@ -635,7 +637,11 @@ extern "C" fn run() -> ! {
         3 => (0x10d38086, 0),
         _ => exit(DENIED),
     };
+    let selection::Selection::Modele(profil)=selection::choisir(0x020000,id as u16,(id>>16) as u16,revision) else {exit(DENIED)};
     let mut m = Modele {
+        profil,
+        notifications:suivi_irq::Suivi::neuf(),
+        lots_tx:0,
         port:None,
         registre_garde: if id == 0xe0a11969 { 0x402 } else { 0 },
         generation: 2,
@@ -644,7 +650,7 @@ extern "C" fn run() -> ! {
         gele: false,
         faute: config(3),
         injecte: false,
-        intel: id as u16 == 0x8086,
+        intel: profil.famille()==selection::Famille::E1000e,
         id,
         revision,
         base: 0,
@@ -675,6 +681,7 @@ extern "C" fn run() -> ! {
     }
     let res = Canal::new(config(2), config(1), config(1)).and_then(|c| m.servir(c));
     if res.is_err() {
+        m.notifications.bloquer();
         m.isole = true;
     }
     if m.faute != 0 {

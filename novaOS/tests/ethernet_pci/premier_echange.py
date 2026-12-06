@@ -45,12 +45,41 @@ def verifier(f, station, pair, defi, tx, rx):
     return dict(tx=tx, rx=rx, octets_par_sens=60, horodatages_pair=temps, resolution=magic.hex())
 
 
+def corroborer(capture, defi, bilan):
+    """Même convention pour les deux pilotes. Compteurs absolus par bail.
+    Une perte de capture, une saturation ou un changement de bail invalide le bilan.
+    Les observations de confinement restent à contrôler indépendamment.
+    """
+    exiger(type(bilan) is dict and set(bilan) == {"version", "defi", "station", "pair"}
+           and type(bilan["version"]) is int and bilan["version"] == 1
+           and bilan["defi"] == defi.hex(), "version ou défi du bilan")
+    for cote, tx, rx in (("station","tx","rx"), ("pair","rx","tx")):
+        b = bilan[cote]
+        exiger(type(b) is dict and set(b) == {"tx","rx","avant","apres","ferme"}
+               and b["tx"] == capture[tx] and b["rx"] == capture[rx], "empreintes "+cote)
+        etats = [b[k] for k in ("avant","apres","ferme")]
+        for e in etats:
+            exiger(type(e) is dict and set(e) == {"bail","tx","rx","pertes","erreurs"}
+                   and all(type(v) is int and 0 <= v < 2**64 for v in e.values())
+                   and e["bail"] > 0 and e["pertes"] == e["erreurs"] == 0, "compteurs "+cote)
+        a, z, ferme = etats
+        exiger(z == dict(a, tx=a["tx"]+1, rx=a["rx"]+1) and ferme == z,
+               "continuité, deltas ou trafic après retrait "+cote)
+    return dict(capture, compteurs_corrobores=True)
+
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("pcap", type=Path)
     for k in ("station", "pair", "defi", "sha_tx", "sha_rx"):
         p.add_argument(k)
+    p.add_argument("--bilan", type=Path, help="Compteurs des deux extrémités et silence après retrait")
     a = p.parse_args()
     with a.pcap.open("rb") as f:
-        print(json.dumps(verifier(f, bytes.fromhex(a.station), bytes.fromhex(a.pair),
-                                  bytes.fromhex(a.defi), a.sha_tx, a.sha_rx)))
+        resultat = verifier(f, bytes.fromhex(a.station), bytes.fromhex(a.pair),
+                                  bytes.fromhex(a.defi), a.sha_tx, a.sha_rx)
+    if a.bilan:
+        resultat = corroborer(resultat, bytes.fromhex(a.defi), json.loads(a.bilan.read_bytes()))
+    else:
+        resultat["compteurs_corrobores"] = False
+    print(json.dumps(resultat))
