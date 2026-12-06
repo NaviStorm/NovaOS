@@ -1,0 +1,168 @@
+Deux captures conformes, traces périphériques stables et collecte QR vérifiée.
+10 terminaux passifs, témoin R02 et quatre rendez-vous ArmVirt vérifiés.
+ancienne {'apres': 181, 'avant': 180, 'copies': 180, 'dernier_apres': 4294967296, 'dernier_avant': 4294967296, 'dernier_copie': 3758096384} OK
+corrigee {'apres': 181, 'avant': 180, 'copies': 181, 'dernier_apres': 4294967296, 'dernier_avant': 4294967296, 'dernier_copie': 4294967296} OK
+compacte {'apres': 181, 'avant': 180, 'copies': 181, 'dernier_apres': 4294967296, 'dernier_avant': 4294967296, 'dernier_copie': 4294967296} OK
+qr 7677 octets, EFI 9c9af2266a48e7154729d95ef3824f301b7092b448b08684a6a6d6dd653b7ae6 ECAM 9/9, DRHD refusée
+qr_brut 7677 octets, EFI 9c9af2266a48e7154729d95ef3824f301b7092b448b08684a6a6d6dd653b7ae6 ECAM 9/9, DRHD refusée
+qr_fragment 7677 octets, EFI 9c9af2266a48e7154729d95ef3824f301b7092b448b08684a6a6d6dd653b7ae6 ECAM 9/9, DRHD refusée
+qr_haut 7677 octets, EFI d81efa09eee7efc21114dba346eff93955f4c008ab1faf05fe060d242c3c9ee6 ECAM 9/9, DRHD refusée
+Passif, acteurs CPU et rejeux hôtes vérifiés
+{'trames': 2147, 'duree_ms': 157275, 'reprises_ms': {4: 2867, 6: 2682}, 'silence_ms': 124030, 'graine': 'bc84d79659141dbe55938bbc36dadf82620fac2897aec0b747534adf533ce6b7', 'doublons_en_transit': 0, 'pertes_tx_base_un': [7, 8, 30, 38], 'livres_sha256': 'd884c078f7489e5a7dfd8528c1e68f78421ef5bf8d319c42751ffd66134dec39', 'tx': 1505, 'tours': [96, 240, 72, 64, 128], 'octets_v6': [5299, 1562, 1627, 3075], 'progression_pendant_pertes': True, 'syn_quota': 2, 'serveurs_t2': ['192.0.2.5', 'fe80::5'], 'retrait_route': True}
+{"profil": "prolonge", "reemploi_cpu": 8, "remappages": 2379, "trames": 2147}
+{'duree_ms': 142227, 'retransmission_ms': 2424, 'silence_ms': 124032, 'trames': 930, 'pertes_tx_base_un': [7, 8, 25], 'livres_sha256': 'abc2a6fe9a7a4d25c4e66a6cab4261b466c1d5f791c43845114d457d6c411c29', 'tx': 611, 'tours': [96, 96, 96], 'pendant_perte': True}
+{"profil": "suite", "reemploi_cpu": 8, "remappages": 1168, "trames": 930}
+{"profil": "icmp", "reemploi_cpu": 8, "remappages": 3, "trames": 2}
+{"profil": "udp4", "reemploi_cpu": 8, "remappages": 3, "trames": 2}
+{"profil": "msix", "reemploi_cpu": 8, "remappages": 4, "trames": 2}
+multi-icmp 4 trames
+multi-faute 0 trames
+{"profil": "dmafaute", "reemploi_cpu": 0, "remappages": 0, "trames": 0}
+{"profil": "irqinattendue", "reemploi_cpu": 0, "remappages": 1, "trames": 0}
+{"profil": "piloteperdu", "reemploi_cpu": 0, "remappages": 2, "trames": 2}
+{"profil": "sata", "reemploi_cpu": 0, "remappages": 0, "trames": 0}
+{"profil": "nvme", "reemploi_cpu": 0, "remappages": 0, "trames": 0}
+{"profil": "xhci", "reemploi_cpu": 0, "remappages": 0, "trames": 0}
+SHA-256 ELF actif 7ef178d4b1e7a829cd3074b46a3983da79cb4bb1cd3194cae207112f0f137525
+319 réponses altérées refusées et substitution croisée refusée
+huit 738 retraits
+mono 738 retraits
+qr 738 retraits
+qr_brut 738 retraits
+qr_fragment 738 retraits
+qr_haut 738 retraits
+six 738 retraits
+standard 738 retraits
+standard_fragment 738 retraits
+standard_haut 738 retraits
+{'duree_ms': 142227, 'retransmission_ms': 2424, 'silence_ms': 124032, 'trames': 930, 'pertes_tx_base_un': [7, 8, 25], 'livres_sha256': 'abc2a6fe9a7a4d25c4e66a6cab4261b466c1d5f791c43845114d457d6c411c29', 'tx': 611, 'tours': [96, 96, 96], 'pendant_perte': True}
+DHCP 4 T1, T1 suivant et T2 depuis renouvellement (µs PCAP) (1407566, 2057831, 7999887)
+DHCP 6 T1, T1 suivant et T2 depuis renouvellement (µs PCAP) (1355271, 3979244, 8012880)
+{
+  "historique": {
+    "duree_ms": 142270,
+    "livrees": 608,
+    "livres_sha256": "6b1bc87a982dea055ff88c48a61a7a689f978c6e64ded9f6d919bc44251dba3f",
+    "pendant_perte": true,
+    "pertes_tx_base_un": [
+      7,
+      8,
+      25
+    ],
+    "reprises_pcap": [
+      {
+        "delai_us": 2439556,
+        "livree": 160,
+        "perdue": 25
+      }
+    ],
+    "retransmission_ms": 2439,
+    "silence_ms": 124031,
+    "tours": [
+      96,
+      96,
+      96
+    ],
+    "trames": 930,
+    "tx": 611,
+    "vers_invite": 319
+  },
+  "prolonge": {
+    "doublons_en_transit": 0,
+    "duree_ms": 157275,
+    "graine": "bc84d79659141dbe55938bbc36dadf82620fac2897aec0b747534adf533ce6b7",
+    "livrees": 1501,
+    "livres_sha256": "d884c078f7489e5a7dfd8528c1e68f78421ef5bf8d319c42751ffd66134dec39",
+    "octets_v6": [
+      5299,
+      1562,
+      1627,
+      3075
+    ],
+    "pertes_tx_base_un": [
+      7,
+      8,
+      30,
+      38
+    ],
+    "progression_pendant_pertes": true,
+    "reprises_ms": {
+      "4": 2867,
+      "6": 2682
+    },
+    "reprises_pcap": [
+      {
+        "delai_us": 2867204,
+        "livree": 234,
+        "perdue": 30
+      },
+      {
+        "delai_us": 2683185,
+        "livree": 235,
+        "perdue": 38
+      }
+    ],
+    "retrait_route": true,
+    "serveurs_t2": [
+      "192.0.2.5",
+      "fe80::5"
+    ],
+    "silence_ms": 124030,
+    "syn_quota": 2,
+    "tours": [
+      96,
+      240,
+      72,
+      64,
+      128
+    ],
+    "trames": 2147,
+    "tx": 1505,
+    "vers_invite": 642
+  },
+  "suite": {
+    "duree_ms": 142227,
+    "livrees": 608,
+    "livres_sha256": "abc2a6fe9a7a4d25c4e66a6cab4261b466c1d5f791c43845114d457d6c411c29",
+    "pendant_perte": true,
+    "pertes_tx_base_un": [
+      7,
+      8,
+      25
+    ],
+    "reprises_pcap": [
+      {
+        "delai_us": 2424385,
+        "livree": 160,
+        "perdue": 25
+      }
+    ],
+    "retransmission_ms": 2424,
+    "silence_ms": 124032,
+    "tours": [
+      96,
+      96,
+      96
+    ],
+    "trames": 930,
+    "tx": 611,
+    "vers_invite": 319
+  },
+  "ventilation_candidat": {
+    "rx": 642,
+    "tx_hors_tcp6": 221,
+    "tx_tcp6_ack": 508,
+    "tx_tcp6_controle": 10,
+    "tx_tcp6_donnees": 506,
+    "tx_tcp6_fenetre": 260
+  },
+  "ventilation_parent": {
+    "rx": 642,
+    "tx_hors_tcp6": 222,
+    "tx_tcp6_ack": 508,
+    "tx_tcp6_controle": 10,
+    "tx_tcp6_donnees": 506,
+    "tx_tcp6_fenetre": 241
+  }
+}
+Qualification Ethernet active Q35 vérifiée

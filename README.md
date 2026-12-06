@@ -44,6 +44,8 @@ flowchart TD
 
 ## État du projet
 
+**Courtier Ethernet v0.25.0 · A8 fermé.** [Reprise native et retrait sous Q35, conditions sur les deux PC](novaOS/docs/validation/v025-courtier-ethernet/README.md) · [English](novaOS/docs/validation/v025-courtier-ethernet/README.en.md).
+
 **Études Ethernet v0.25.0 · A8 fermé.** [Décision proposée](novaOS/docs/validation/v025-plateforme-ethernet/README.md) · [English](novaOS/docs/validation/v025-plateforme-ethernet/README.en.md). Archives documentaires sans intégration technique · [v025-delegation-ethernet](novaOS/docs/validation/v025-plateforme-ethernet/historique/v025-delegation-ethernet/README.md) · [v025-arbitrage-autorite](novaOS/docs/validation/v025-plateforme-ethernet/historique/v025-arbitrage-autorite/README.md) · [v025-faisabilite-reprise](novaOS/docs/validation/v025-plateforme-ethernet/historique/v025-faisabilite-reprise/README.md)
 
 | Domaine | État | Ce que l’on peut utiliser ou suivre |

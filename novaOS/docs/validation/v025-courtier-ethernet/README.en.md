@@ -1,0 +1,41 @@
+# NovaOS v0.25.0 · Native takeover and Ethernet revocation
+
+[Français](README.md) · [Linux paths and specifications](references.md) · [Results and limits](qualification.md) · [Reproduction](reproduire.md)
+
+**Physical A8 remains closed.** The kernel replaced a dormant VT-d root and exchanged traffic on Q35. The harness controls the history of that root. Neither laptop gained physical rights. This revision has no physical validation or functional merge.
+
+## Authority and trust
+
+After successful ExitBootServices, NovaOS can establish its own claim to a resource. A proprietary OEM transfer signature is no longer a general prerequisite. Ending boot services does not automatically stop DMA engines, interrupts or persistent agents. Cooperative and native claims require equivalent protection. The native path establishes evidence inside the kernel. A report, a quiet interval or a driver assertion cannot establish it.
+
+| Element | Required trust and verification |
+|---|---|
+| CPU and kernel | Trusted privileged execution from first use of sensitive pages, correct paging, cache attributes, ordering and invalidations. One broker, private tables and Ring 3 drivers without raw access. |
+| Chipset | Documented revision semantics and errata, coverage of CPU, DMA, peer and interrupt paths, complete identities and aliases. Acknowledgements cover only their specified operations. |
+| Firmware | Verify boot information provenance and stability within scope. Cross-check final map, PI, ACPI, decoders and topology. Exclude concurrent SMM, ME and other persistent activity. Future silence cannot be assumed. |
+| Continuity | Independent protection or demonstrable inhibition of every source must cover first exposure through final invalidation. A later measurement cannot repair an initially unprotected interval. Any additional trust assumption needs MOE approval. |
+
+Linux normally takes platform policy authority, reserves ranges, builds groups and may reinitialise a unit according to its state and boot context. Successful Linux boots motivate separating authority from the transfer protocol. They establish neither continuous protection nor agent quiescence. The [specific paths](references.md) come from local source review. No GPL code was copied.
+
+## Delivered mechanisms
+
+1. The [PCI/MMIO subtree](../../../boot/preparation-a8/arbre_pci.rs) is built for the requested BAR. The corroborated bus path supplies depth even for equal windows. Require a unique root, one window per bridge, full nesting, a unique leaf and no competitor at the BAR. Reject nonzero translation, overflow, ambiguity and conflicting cache attributes. This targeted tree does not reallocate neighbours.
+2. A single-use [CPU claim](../../../kernel/src/memory/delegation_mac.rs) binds boot, generation, final map, producer and child. The privileged native provider must maintain five live properties through each read. These cover successful exit, termination of the boot producer, exclusion of persistent agents, continuous memory protection and exclusive routing/cache attributes. Only bounded RO/NX/UC MAC reads can follow. PI attribution is still required. No physical freeze provider exists here. [Cases 00 and 20](delegation.txt) exercise both origins in simulation.
+3. The [kernel broker](../../../kernel/src/hardware/physical_dma/natif.rs) calls the [VT-d transition](../../../boot/diagnostic-5u/reprise_native.rs). Hold continuous exclusion, pin the old page, freeze all consumers and IRQs, verify classic format, RTPS only, stable aligned pointer and idle queues and fault status. Never follow inherited pointers. Any necessary early barrier must survive the root change independently. This path cannot take over an active PMR. Install distinct private pages, read back RTADDR, issue SRTP, wait for RTPS, invalidate context, translation and interrupt caches with acknowledged completion, and check enables. RTPS can already be set before SRTP. Checks also cover commands, ordered reads and subsequent invalidations. Loss of evidence after commitment retains the unit and pages in quarantine. Q35 knows and pins the initial empty page. The privileged caller must actually hold exclusion throughout. Repeated samples alone cannot do so.
+4. On 82574 withdrawal the unit lock protects the vector and frames through invalidations and final engine, BME and pending interrupt checks. A late IRQ could previously arrive between the last check and release. [Atomic tracking](../../../kernel/src/hardware/physical_dma/suivi_irq.rs) counts notifications and latches failure during drain. If final closure cannot be sealed the frames remain quarantined.
+5. Ring 3 actors use dynamically selected family and revision. In the models the broker refuses submissions after stop and [recomputes](../../../user/ethernet-pci/offre.rs) all 36 bytes from the lease, credit, allowed address and full sequence. A circular index alone could admit replay after wrap. Tests flip each bit, truncate and replay offers. They also cover batched ALX submission. A model cannot prove silicon shutdown.
+6. The [first exchange verifier](../../../tests/ethernet_pci/premier_echange.py) uses one rule for both drivers. With `--bilan`, require version 1, a 16-byte hex challenge, `station` and `pair` records with reciprocal `tx/rx` digests matching the capture and `avant/apres/ferme` counters. Each side retains its lease, gains exactly one send and one receive, and reports no loss, error or progress after withdrawal. Without the record, capture evidence is partial. Neither proves confinement on its own.
+
+## Path on existing hardware
+
+**Dynabook first.** [Replay](unites.txt) distinguishes FED91000, FED84000 and FED85000 (hex VER 10, compatible classic format) from FED90000 (40, still passively readable, outside the active backend). All four show RTPS without TES. DMAR bit 2 and advertised PMR support prove neither active coverage nor continuity. For 00:1f.6, BAR0 [84400000,84420000) lies inside [6a000000,84420000) with zero translation. Observed PI holder 1 falls short of the attributed producer encoding 4097. Command 0006 includes BME. Geometry alone grants no right.
+
+1. Establish protection of the first loader pages and continuity through kernel entry, using an already effective standard barrier or demonstrably inhibited masters. Bind the PI producer and end of its rights to the same boot's final map. Without early protection evidence, safe takeover remains unproved under the current model.
+2. Extend exclusion to the 18 functions on FED91000, including bridges and ten observed bus masters. Preserve USB and NVMe 58:00.0, reservations, aliases, IOAPIC and HPET routes. Prove submission stop, in-flight drain and interrupt control before switching. The active path currently excludes bridges and RMRRs on the unit. No root replacement on this laptop.
+3. Establish exclusion of the TGP MAC/PHY management agent, stop rights and ring control. Only then install a minimal domain, remap interrupts and prove revocation and quarantine before any Ring 3 loan. No assumed reset or delegation rights.
+
+**MSI second.** Both observed idle classic units retain group restrictions. The [PCH profile](../../../boot/diagnostic-5u/acs_intel.rs) reads CAP at +4 and CTL at +8 separately on documented families after chain checks. The previous packed read could confuse capability with control. On A113, port 00:1c.3 towards ALX 03:00.0, 000f/0000 proves no active filtering. The conservative path still requires five controls. An independent alternative proof is missing. Respect the DMAR x2APIC opt-out too.
+
+The GM107 veto covers the GPU and dependent paths. To separate Ethernet without interpreting its VSEC, exclude unsafe DMI/PEG routes, hidden windows or aliases, peer bypass and IRQ injection in both directions. Include posted requests, alternate DMA identities, SATA and USB RMRRs. Otherwise keep the group indivisible and retain the veto. Physical ALX INTx stays masked. No BIOS change.
+
+Once established, submit a bounded isolated cable test with independent capture and withdrawal checks to MOE. Physical activation requires separate approval. Both laptops must validate boot changes before integration. No purchase or fresh passive collection requested.
