@@ -464,8 +464,9 @@ static bool nova_route_ecam(EFI_PCI_ROOT_BRIDGE_IO_PROTOCOL *root,
 
 // Preuve de provenance avant EBS, sans déréférencer un handle ni exporter
 // d'adresse d'image. Les valeurs impaires conservent le bit ImageHandle.
-// Seuls 33 et 65 identifient un producteur. Aucun titre de propriété.
+// 33 et 65 concernent le chipset, 4097 la fenêtre PCI. Aucun titre de propriété.
 enum nova_producteur {
+    NOVA_PI_FENETRE_PONT=4097, /* provenance seule, jamais titre chipset */
     NOVA_PI_DXE_BOOT=33, NOVA_PI_PONT_BOOT=65, NOVA_PI_AUTRE_BOOT=129,
     NOVA_PI_NON_BOOT=257, NOVA_PI_INCOHERENT=513, NOVA_PI_SANS_ROUTE=1025,
     NOVA_PI_SANS_IMAGE_CHARGEE=2049
@@ -555,6 +556,31 @@ static uint32_t nova_producteur_mmio(const struct nova_carte *m, const struct no
 static uint32_t nova_titulaire_pi(const struct nova_carte *m, const struct nova_liste *l,
                                 const struct nova_gcd *e, const struct nova_dxe *dxe, uint64_t pcie, uint64_t mch) {
     uint32_t droits=(e->image ? 1u : 0u) | (e->appareil ? 2u : 0u);
+    // Fenêtre productrice entière, sans translation. Même le rapprochement
+    // du code d'allocation et de la route ne délègue aucun enfant du pont.
+    bool hote_connu=false;
+    for (size_t i=0;i<l->n_fonctions;i++) {
+        const struct nova_a8_pci *h=l->fonctions+i;
+        if (!h->segment && !h->bus && !h->devfn &&
+            ((h->ident==0x9a148086 && h->classe==0x06000001) ||
+             (h->ident==0x19108086 && h->classe==0x06000007))) hote_connu=true;
+    }
+    if (hote_connu && droits==1 && e->type==3 && l->racine_unique && (mch&1)) {
+        size_t producteurs=0;
+        for (size_t i=0;i<l->racines_fin;i++) {
+            const struct nova_entree *p=l->entrees+i;
+            if (p->titulaire.racine==l->racine_unique && !p->titulaire.segment &&
+                p->r.source==NOVA_CONFIGURATION && p->r.role==NOVA_PRODUITE &&
+                !p->r.espace && !p->r.translation && p->r.hote==e->base &&
+                p->r.pci==e->base && p->r.longueur==e->taille) producteurs++;
+        }
+        if (producteurs) {
+            if (producteurs!=1) return NOVA_PI_INCOHERENT;
+            uint32_t origine=nova_producteur_mmio(m,l,e,dxe,pcie,mch);
+            if (origine==NOVA_PI_PONT_BOOT) return NOVA_PI_FENETRE_PONT;
+            return origine==NOVA_PI_DXE_BOOT ? NOVA_PI_AUTRE_BOOT : origine;
+        }
+    }
     // Limiter les recherches nouvelles aux enveloppes MCH et aux pages
     // MMIO candidates. La portée DMAR sera établie seulement après EBS.
     if (droits==1 && e->type==3 && (mch&1)) {

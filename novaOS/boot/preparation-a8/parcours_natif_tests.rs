@@ -96,8 +96,10 @@ mod paging {
         a == b
     }
 }
+thread_local! { static PAGE_MAC:core::cell::Cell<bool>=const {core::cell::Cell::new(false)}; }
 #[derive(Default)]
 struct Bus {
+    alias:Option<u64>,
     pages: BTreeMap<u64, Box<Page>>,
     presente: Option<u64>,
     lectures: Vec<u64>,
@@ -112,11 +114,13 @@ impl Bus {
             .entry(p & !4095)
             .or_insert_with(|| Box::new([0; 512]))[(p as usize & 4095) / 8] = v;
     }
-    fn verifier_sans_alias(&self, _: &Frames, _: u64) -> Result<(), Error> {
+    fn verifier_sans_alias(&self, _: &Frames, p: u64) -> Result<(), Error> {
+        if self.alias==Some(p){return Err(Error::Verification)}
         Ok(())
     }
     fn insert(&mut self, _: &mut Frames, va: *mut Page, p: u64) -> Result<(), Error> {
         assert!(self.presente.replace(p).is_none());
+        if p==0x84400000 {PAGE_MAC.set(true)}
         self.lectures.push(p);
         let contenu = self.pages.get(&p).map(|v| **v).unwrap_or_else(|| {
             assert!(
@@ -379,7 +383,7 @@ fn decodeurs_jusqu_aux_registres_sans_gcd() {
                     assert!(!traces.doute.get());
                 }
             };
-            for code in [1u32, 2, 3, 5, 7, 9, 17, 33, 65, 129, 257, 513, 1025, 2049] {
+            for code in [1u32, 2, 3, 5, 7, 9, 17, 33, 65, 129, 257, 513, 1025, 2049, 4097] {
                 let mut t = titres.clone();
                 t[196..200].copy_from_slice(&code.to_le_bytes());
                 cas(&t, &carte, &[], matches!(code, 33 | 65));
@@ -680,7 +684,7 @@ fn passage_ethernet(
     let mut fs = obs.fonctions.to_vec();
     fs.push(mac);
     let cfg = ecam + (254 << 12);
-    let base = 0x80000000u64;
+    let base = 0x84400000u64;
     let n = 0x20000u64;
     let plage = [base.to_le_bytes(), n.to_le_bytes()].concat();
     let mut pci = cpu.to_vec();
@@ -722,8 +726,8 @@ fn passage_ethernet(
         .concat();
     // Un fragment supplémentaire de PI qui touche seulement la
     // deuxième page doit bloquer la première lecture du MAC.
-    let mut chevauchement=plage.clone();
-    chevauchement.extend((base+0x5800).to_le_bytes());
+    let mut chevauchement = plage.clone();
+    chevauchement.extend((base + 0x5800).to_le_bytes());
     chevauchement.extend(0x100u64.to_le_bytes());
     for cas in 0..7 {
         let traces = mmio::Traces::default();
@@ -745,7 +749,13 @@ fn passage_ethernet(
             exclusions: if cas == 2 { &exclusions } else { &[] },
             ressources: Some(Ressources {
                 pci: &pci,
-                plateforme: if occupe { &[] } else if cas==6 { &chevauchement } else { &plage },
+                plateforme: if occupe {
+                    &[]
+                } else if cas == 6 {
+                    &chevauchement
+                } else {
+                    &plage
+                },
                 interdits: if occupe { &plage } else { &[] },
                 faits_pi: Some(if occupe { &facts } else { &[] }),
                 pi_complet: true,
@@ -767,26 +777,201 @@ fn passage_ethernet(
             .unwrap();
         assert_eq!(sortie.len(), 1);
         let s = &sortie[0].1;
-        assert_eq!(s.contains("BAR0 RO stable"), cas == 0, "{s}");
+        assert!(!s.contains("BAR0 RO stable"), "{s}");
         if cas == 0 {
-            assert!(s.contains("5b54=00008000") && s.contains("true"), "{s}");
+            assert!(s.contains("delegation exclusive absente"), "{s}")
         }
         assert!(s.contains("DMA IRQ refuses") && !traces.doute.get());
         heap::M.with_borrow(|m| {
             for p in [base, base + 0x5000] {
                 assert_eq!(
                     m.space.lectures.iter().filter(|&&x| x == p).count(),
-                    if cas == 0 { 2 } else { 0 },
+                    0,
                     "{s}"
                 );
             }
             assert_eq!(m.space.presente, None);
         });
     }
+    let traces = mmio::Traces::default();
+    *traces.etendues.borrow_mut() = Some(vec![mmio::Etendue {
+        adresse: (0, 0, 254),
+        canaux: [None; 2],
+        dpc: None,
+        refus: None,
+        detail: None,
+        mots,
+        rcrb: vec![],
+    }]);
+    let o = mmio::Observation {
+        traces: &traces,
+        fonctions: &fs,
+        natif: Some(r),
+        ressources: Some(Ressources {
+            pci: &pci,
+            pi_complet: true,
+            ..obs.ressources.unwrap()
+        }),
+        ..*obs
+    };
+    tester_delegation(&o, &photo);
     heap::M.with_borrow_mut(|m| {
         for p in [cfg, base, base + 0x5000] {
             m.space.pages.remove(&p);
         }
         m.space.lectures.clear();
     });
+}
+
+// Géométrie Dynabook. Propriétaire, gel, titre et registres simulés.
+fn tester_delegation(obs: &mmio::Observation<'_>, photo: &rapport::photo_decodeurs::Photo) {
+    use mmio::mac_passif::delegation::*;
+    let e = Epoque {
+        boot: [1; 32],
+        generation: 1,
+        cle_efi: 40,
+        producteur: [3; 32],
+    };
+    let b = 0x84400000u64;
+    let enfant = Enfant {
+        racine: (0x6a000000, 0x1a420000),
+        bar: (b, 0x20000),
+        adresse: (0, 0, 254),
+        ident: 0x15fc8086,
+        classe: 0x02000020,
+    };
+    for cas in 0..20 {
+        obs.traces
+            .refus_pci
+            .set((cas == 19).then_some("veto GM107"));
+        let code = if cas == 1 { 1 } else { 4097u64 };
+        let faits = [
+            enfant.racine.0,
+            enfant.racine.1,
+            0xc300000000026001,
+            if cas == 2 { 8 } else { 1 },
+            3 | (code << 32),
+        ]
+        .map(u64::to_le_bytes)
+        .concat();
+        let mut autre = obs.carte.to_vec();
+        autre[0] ^= 1;
+        let conflit = [(b + 0x1ffff, 1)];
+        let partiel = [(b + 0x5800).to_le_bytes(), 256u64.to_le_bytes()].concat();
+        let exclusion = [b + 0x1f000..b + 0x20000];
+        let o = mmio::Observation {
+            exclusions: if cas == 17 { &exclusion } else { &[] },
+            ressources: Some(Ressources {
+                interdits: &faits[..16],
+                faits_pi: Some(&faits),
+                plateforme: if cas == 16 { &partiel } else { &[] },
+                ..obs.ressources.unwrap()
+            }),
+            ..*obs
+        };
+        let mut t = Etat {
+            epoque: e,
+            carte: obs.carte,
+            pas: obs.pas,
+            enfant,
+            concurrents: &[],
+        };
+        match cas {
+            3 => t.carte = &autre,
+            4 => t.concurrents = &conflit,
+            5 => t.enfant.bar.1 -= 4096,
+            6 => t.epoque.cle_efi += 1,
+            7 => t.epoque.boot = [2; 32],
+            9 => t.enfant.adresse.2 -= 1,
+            12 => t.epoque.producteur = [0; 32],
+            13 => t.enfant.racine.1 -= 4096,
+            15 => t.enfant.ident ^= 1,
+            _ => (),
+        }
+        PAGE_MAC.set(false);
+        let verifier = || {
+            // Interruption après pose de la première page, avant la fin du relevé.
+            if PAGE_MAC.get() {
+                if cas == 10 {
+                    return Err("interruption");
+                }
+                if cas == 18 {
+                    return Ok(Epoque { cle_efi: 41, ..e });
+                }
+            }
+            Ok(e)
+        };
+        let mut g = unsafe { Gel::recevoir(t, &verifier) };
+        if cas == 8 {
+            let mut premier = vec![];
+            o.relever_avec_titre(
+                &o.pont(o.fonctions).unwrap(),
+                Ok(Default::default()),
+                photo,
+                true,
+                &mut premier,
+                Some((enfant.adresse, &mut g)),
+            )
+            .unwrap();
+            assert!(premier[0].1.contains("BAR0 RO stable"));
+        }
+        heap::M.with_borrow_mut(|m| {
+            m.space.lectures.clear();
+            m.space.alias = (cas == 11).then_some(b + 0x1f000)
+        });
+        let mut sortie = vec![];
+        o.relever_avec_titre(
+            &o.pont(o.fonctions).unwrap(),
+            Ok(Default::default()),
+            photo,
+            true,
+            &mut sortie,
+            if cas == 14 {
+                None
+            } else {
+                Some((enfant.adresse, &mut g))
+            },
+        )
+        .unwrap();
+        let s = &sortie[0].1;
+        if cas == 0 {
+            assert!(
+                s.contains("5b54=00008000") && s.contains("indice gestion true"),
+                "{s}"
+            )
+        }
+        if cas == 8 {
+            assert!(s.contains("deja consommee"), "{s}")
+        }
+        if cas == 14 {
+            assert!(s.contains("delegation exclusive absente"), "{s}")
+        }
+        assert_eq!(s.contains("BAR0 RO stable"), cas == 0, "cas {cas} {s}");
+        heap::M.with_borrow_mut(|m| {
+            let pages: Vec<_> = m
+                .space
+                .lectures
+                .iter()
+                .copied()
+                .filter(|p| (b..b + 0x20000).contains(p))
+                .collect();
+            assert_eq!(
+                pages,
+                match cas {
+                    0 => vec![b, b + 0x5000, b, b + 0x5000],
+                    10 | 18 => vec![b],
+                    _ => vec![],
+                },
+                "cas {cas} {s}"
+            );
+            assert_eq!(m.space.presente, None);
+            if std::env::var_os("NOVA_PREUVE_DELEGATION").is_some() {
+                println!(
+                    "BAR-test {cas:02} pages={pages:x?} {}",
+                    s.lines().last().unwrap()
+                );
+            }
+            m.space.alias = None;
+        });
+    }
 }

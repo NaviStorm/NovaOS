@@ -1363,6 +1363,10 @@ impl Registre<'_> {
     /// dans une unique fenêtre racine directe et, le cas échéant, l'unique
     /// fenêtre mémoire ordinaire du pont parent déjà corroboré.
     pub fn bar_ethernet(self, a: Adresse, amont: Option<Adresse>, base: u64) -> R<u64> {
+        self.hierarchie_ethernet(a,amont,base).map(|(_,n)|n)
+    }
+
+    pub fn hierarchie_ethernet(self,a:Adresse,amont:Option<Adresse>,base:u64)->R<((u64,u64),u64)> {
         if (a.1 == 0) != amont.is_none() || a.0 != 0 || amont.is_some_and(|b| b.0 != 0 || b.1 != 0)
         {
             return Err("route BAR0 non directe");
@@ -1382,7 +1386,7 @@ impl Registre<'_> {
             return Err("titre BAR0 ambigu");
         }
         let z = base.checked_add(b.n).ok_or("fin BAR0")?;
-        let (mut racine, mut pont) = (false, false);
+        let (mut racine, mut pont) = (None, false);
         for e in self.plages() {
             if e.cpu != e.bus {
                 return Err("translation PCI incertaine");
@@ -1397,14 +1401,14 @@ impl Registre<'_> {
                 return Err("alias BAR0");
             }
             match e.source {
-                0 if e.titulaire.0 == 0 && !racine => racine = true,
+                0 if e.titulaire.0 == 0 && racine.is_none() => racine = Some((e.cpu,e.n)),
                 4 if Some(e.titulaire) == amont && e.registre == 32 && !pont => pont = true,
                 _ => return Err("producteur BAR0 ambigu"),
             }
         }
-        if !racine || pont != amont.is_some() {
+        if pont != amont.is_some() {
             return Err("route BAR0 incomplete");
         }
-        Ok(b.n)
+        Ok((racine.ok_or("route BAR0 incomplete")?,b.n))
     }
 }

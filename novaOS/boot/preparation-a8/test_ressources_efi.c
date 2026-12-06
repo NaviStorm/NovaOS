@@ -486,6 +486,17 @@ static void preuve_producteur(void) {
     racine_pi.Mem.Read=racine_ecam;
     for (unsigned i=0;i<4;i++) operations_pi[i]=(void *)racine_ecam;
     assert(CLASSER()==65);
+    struct nova_gcd sauve=alloue;
+    alloue.base=0x6a000000; alloue.taille=0x1a420000;
+    struct nova_entree fenetres[2]={{.titulaire={.racine=l.racine_unique},
+        .r={.source=NOVA_CONFIGURATION,.role=NOVA_PRODUITE,.pci=alloue.base,
+            .hote=alloue.base,.longueur=alloue.taille}}};
+    l.entrees=fenetres; l.nombre=l.racines_fin=1;
+    assert(CLASSER()==4097);
+    changement=true; assert(CLASSER()!=4097); changement=false;
+    fenetres[1]=fenetres[0]; l.nombre=l.racines_fin=2;
+    assert(CLASSER()==513);
+    l.nombre=l.racines_fin=0; l.entrees=NULL; alloue=sauve;
     operations_pi[3]=NULL;
     assert(CLASSER()==129);
 #undef CLASSER

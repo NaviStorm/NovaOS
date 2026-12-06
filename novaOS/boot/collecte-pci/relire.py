@@ -328,6 +328,7 @@ PRODUCTEURS = {
     33: "coeur_dxe_boot_recoupe", 65: "pont_boot_recoupe", 129: "autre_image_boot",
     257: "image_ou_carte_hors_boot", 513: "preuve_incoherente", 1025: "route_non_recoupee",
     2049: "loaded_image_absent",
+    4097: "fenetre_pont_sans_droit",
 }
 DECODEURS = ("GFX", "VTVC0", "IPU", "iTBT0", "iTBT1", "iTBT2", "iTBT3",
              "EDRAM", "GDXC_ou_REGBAR", "TCSS")
