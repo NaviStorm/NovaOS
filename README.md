@@ -44,6 +44,8 @@ flowchart TD
 
 ## État du projet
 
+**Études Ethernet v0.25.0 · A8 fermé.** [Décision proposée](novaOS/docs/validation/v025-plateforme-ethernet/README.md) · [English](novaOS/docs/validation/v025-plateforme-ethernet/README.en.md). Archives documentaires sans intégration technique · [v025-delegation-ethernet](novaOS/docs/validation/v025-plateforme-ethernet/historique/v025-delegation-ethernet/README.md) · [v025-arbitrage-autorite](novaOS/docs/validation/v025-plateforme-ethernet/historique/v025-arbitrage-autorite/README.md) · [v025-faisabilite-reprise](novaOS/docs/validation/v025-plateforme-ethernet/historique/v025-faisabilite-reprise/README.md)
+
 | Domaine | État | Ce que l’on peut utiliser ou suivre |
 |---|---|---|
 | Démarrage et affichage | Implémenté | UEFI avec Limine, framebuffer et journal série sur les deux architectures. |
