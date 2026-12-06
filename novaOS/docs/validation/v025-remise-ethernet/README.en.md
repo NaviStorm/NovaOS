@@ -2,7 +2,7 @@
 
 [Français](README.md) · [Per-machine rights](rights.md) · [Decision and protocol](validation.md) · [Reproduction](reproduire.md) · [Digests](SHA256SUMS)
 
-**Decision on 5 December 2026. The passive candidate passed laboratory checks. Both physical activations remain denied. A8 stays closed.** All six boots of this image are pending before a merge decision. A first wired exchange needs separate MOE approval.
+**6 December 2026 · [Six physical passive passes](physical.md), 53 of 53 QR symbols.** Merge awaits engineering approval. Both physical activations remain denied. A8 stays closed. See [proposed handoff](strategy.md) and [Linux comparison](linux.en.md). Lab results below date from 5 December.
 
 ## Common image
 

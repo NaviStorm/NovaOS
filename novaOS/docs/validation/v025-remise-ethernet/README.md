@@ -2,7 +2,7 @@
 
 [English](README.en.md) · [Droits par machine](droits.md) · [Décision et protocole](validation.md) · [Reproduction](reproduire.md) · [Empreintes](SHA256SUMS)
 
-**Décision du 5 décembre 2026. Candidat passif qualifié en laboratoire. Activation refusée sur les deux PC. A8 fermé.** Les six validations de cette image restent à obtenir avant décision de fusion. Le premier échange sur câble exige une autre décision MOE.
+**6 décembre 2026 · [Six validations physiques passives](physique.md), 53 QR sur 53.** Fusion soumise à la MOE. Activation refusée sur les deux PC. A8 fermé. Voir [la remise proposée](strategie.md) et [la comparaison avec Linux](linux.md). Les résultats de laboratoire ci-dessous datent du 5 décembre.
 
 ## Image commune
 

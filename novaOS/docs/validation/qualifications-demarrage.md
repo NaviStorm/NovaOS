@@ -1,5 +1,9 @@
 # Registre des qualifications de démarrage UEFI x86_64
 
+### MSI GE62 6QC et Dynabook TECRA A50-J · remise Ethernet passive du 6 décembre 2026
+
+La MOA valide les six démarrages de `2ad2632e`, commit `03dfee8f`. [53 QR vérifiés](v025-remise-ethernet/physique.md), deux paires identiques. MSI 16/16 PCI, 2/2 DRHD, 4 999 retraits. Dynabook 21/21 PCI, 4/4 DRHD, 8 860 retraits. Zéro retrait incertain, aucun pilote actif. Synchronisation du chemin passif confirmée, effectifs et masques directs absents. [Remise à arbitrer](v025-remise-ethernet/strategie.md). Fusion en attente de décision MOE. A8 fermé.
+
 ### MSI GE62 6QC et Dynabook TECRA A50-J · régression R05
 
 | Image | MSI | Dynabook |

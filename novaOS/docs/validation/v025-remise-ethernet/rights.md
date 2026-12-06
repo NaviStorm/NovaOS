@@ -1,5 +1,7 @@
 # Controller ownership and broker limits
 
+Analysis before the hardware results. [Real type 17 reports](physical.md) and the [handoff strategy](strategy.md) supplement the simulations below.
+
 [Français](droits.md) · [Replay](relecture.json) · [Six units, CAP and ECAP](../v025-prise-ethernet/unites.json) · [Sources](references.md)
 
 ## What the hardware evidence establishes

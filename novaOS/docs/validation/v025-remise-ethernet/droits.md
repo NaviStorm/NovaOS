@@ -1,5 +1,7 @@
 # Propriété des deux contrôleurs et limites du courtier
 
+Analyse antérieure au retour physique. Les [relevés réels de type 17](physique.md) et la [stratégie de remise](strategie.md) complètent les simulations ci-dessous.
+
 [English](rights.md) · [Relecture chiffrée](relecture.json) · [Six unités, CAP et ECAP](../v025-prise-ethernet/unites.json) · [Références](references.md)
 
 ## Ce que les mesures établissent

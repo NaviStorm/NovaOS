@@ -1,17 +1,11 @@
 # Décision MOE · MOE decision
 
-**A8 fermé.** Ce lot livre un diagnostic passif. Aucun envoi, branchement réseau, changement de firmware ou droit physique demandé. La réussite des six démarrages est nécessaire avant toute décision de fusion. L'ouverture active demande une décision distincte **par machine**.
+**A8 fermé.** Les [six validations passives](physique.md) sont acquises. Aucun nouveau démarrage demandé. Fusion soumise à la MOE. Toute opération active demande une décision distincte par machine. Voir la [stratégie proposée](strategie.md).
 
-## Une image, six validations passives à consigner par la MOA
-
-Vérifier taille et SHA-256 de l'image du [rapport](README.md). Identifier la clé avant utilisation. Sans câble, conserver les paramètres OEM et identifier explicitement machine, image et mode sur chaque relevé. Aucun démarrage par CodexDev. Aucun export USB natif demandé. Photographies fixes uniquement.
-
-| Machine | STANDARD | QR compressé | QR brut | Seuil attendu d'après le témoin R05 |
+| Machine | STANDARD | QR compressé | QR brut | Observation |
 |---|---|---|---|---|
-| Dynabook | en attente | en attente | en attente | 21/21 PCI, quatre DRHD dont FED91000, aucun pilote |
-| MSI | en attente | en attente | en attente | 16/16 PCI, deux DRHD en lecture CPU, veto GM107, aucun pilote |
-
-Pour chaque case relever le verdict terminal passif, SMP complet, absence de R02/R05, les retraits vérifiés et zéro incertain. Le nombre peut évoluer avec les nouvelles lectures. Conserver tous les motifs de refus, le premier obstacle et chaque verdict DRHD. Vérifier les deux reconstructions QR, toutes leurs pages et leurs empreintes propres. Comparer le contenu et expliquer toute divergence entre démarrages, sans présumer leurs octets identiques. Consigner les contrôles omis. Un écart inexpliqué suspend la décision.
+| Dynabook | OK 5731 | OK 5732 | OK 5734 | 21/21 PCI, quatre DRHD dont FED91000, aucun pilote |
+| MSI | OK 5728 | OK 5729 | OK 5730 | 16/16 PCI, deux DRHD en lecture CPU, veto GM107, aucun pilote |
 
 Le lecteur conserve les anciens relevés. L'extension privée 17 porte le RID, la version 1 et un refus explicite. L'absence de cette extension ne confère rien. Une attribution CPU ou un verdict passif positif ne vaut jamais un bail. Chercher en priorité GSTS, le motif BAR0 ou ses deux lectures concordantes, la portée PCI/DRHD, les RMRR et sources IRQ déclarées, les voisins opaques et ACS. L'état des tables héritées, les accès du firmware et les alias cachés ne se déduisent pas de ces photos.
 
@@ -33,11 +27,11 @@ Exiger un TX achevé et un RX livré au bon titulaire, deux empreintes invitées
 python3 -B novaOS/tests/ethernet_pci/premier_echange.py "$PCAP" "$MAC_OS" "$MAC_PAIR" "$DEFI" "$SHA_TX" "$SHA_RX"
 ```
 
-## English · six pending passive results
+## English · six successful passive boots
 
-**A8 remains closed.** No network connection, firmware change, active test or physical grant is requested. Both computers must pass all three modes before a merge decision. Active use needs separate per-machine approval.
+**A8 remains closed.** No network connection, firmware change, active test or physical grant is requested. [Both passed all modes](physical.md). Merge awaits approval. See [proposed strategy](strategy.md). Active use needs separate per-machine approval.
 
-Verify size and SHA-256 against the [report](README.en.md). Identify the boot medium. With no cable, retain OEM settings and record machine, mode and image for each run. Operator only. No native USB export. Use still photographs. STANDARD, compressed QR and raw QR are all pending on each machine. Expect 21/21 functions and four DRHDs including FED91000 on Dynabook, 16/16 functions and two CPU-readable DRHDs with the GM107 veto on MSI. Require a passive terminal verdict, full SMP, no R02/R05, zero active drivers and zero uncertain removals. Record the verified count, which can change with the extra reads. Keep every refusal, first obstacle and per-unit verdict. Reconstruct both QR streams completely, verify each digest and explain any differences between boots. Record skipped checks. Suspend the decision on unexplained differences.
+No further boot requested. All three modes passed on both computers. See the physical report for the limits of the SMP evidence.
 
 Legacy reports remain readable. Private record 17 carries RID, version 1 and explicit denial. Its absence confers nothing. Passive success and CPU attribution grant no lease. Inspect GSTS, the BAR0 refusal or matching samples, declared PCI/DRHD scope, RMRRs and IRQ sources, opaque neighbours and ACS. Photos cannot prove hidden alias exclusion, firmware inactivity or inherited table contents.
 
