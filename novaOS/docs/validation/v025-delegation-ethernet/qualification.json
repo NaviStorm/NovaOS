@@ -1,0 +1,5231 @@
+{
+  "arm": {
+    "magasins": {
+      "1": {
+        "apres": {
+          "bases": {
+            "KEK": "absente",
+            "PK": "absente",
+            "db": "absente",
+            "dbx": "absente"
+          },
+          "fichier": "96ae212443a2a3a26b9a7a0103bd785349e1e56678f7d24bcec0b2a84809c61a",
+          "variables": [
+            "Boot0000",
+            "Boot0001",
+            "Boot0002",
+            "BootOrder",
+            "ConIn",
+            "ConOut",
+            "ErrOut",
+            "Key0000",
+            "Key0001",
+            "Lang",
+            "MTC",
+            "MemoryTypeInformation",
+            "PlatformLang",
+            "Timeout",
+            "VarErrorFlag"
+          ]
+        },
+        "avant": {
+          "bases": {
+            "KEK": "absente",
+            "PK": "absente",
+            "db": "absente",
+            "dbx": "absente"
+          },
+          "fichier": "b3b855c5a80310168051164986855692d1bdb06e67619856177965cd87c6774f",
+          "variables": []
+        }
+      },
+      "2": {
+        "apres": {
+          "bases": {
+            "KEK": "absente",
+            "PK": "absente",
+            "db": "absente",
+            "dbx": "absente"
+          },
+          "fichier": "8e07cb73b70cb138572f1d8b1713d1ba57149d0a1e37f31e2f41d1c44a83bc81",
+          "variables": [
+            "Boot0000",
+            "Boot0001",
+            "Boot0002",
+            "BootOrder",
+            "ConIn",
+            "ConOut",
+            "ErrOut",
+            "Key0000",
+            "Key0001",
+            "Lang",
+            "MTC",
+            "MemoryTypeInformation",
+            "PlatformLang",
+            "Timeout",
+            "VarErrorFlag"
+          ]
+        },
+        "avant": {
+          "bases": {
+            "KEK": "absente",
+            "PK": "absente",
+            "db": "absente",
+            "dbx": "absente"
+          },
+          "fichier": "96ae212443a2a3a26b9a7a0103bd785349e1e56678f7d24bcec0b2a84809c61a",
+          "variables": [
+            "Boot0000",
+            "Boot0001",
+            "Boot0002",
+            "BootOrder",
+            "ConIn",
+            "ConOut",
+            "ErrOut",
+            "Key0000",
+            "Key0001",
+            "Lang",
+            "MTC",
+            "MemoryTypeInformation",
+            "PlatformLang",
+            "Timeout",
+            "VarErrorFlag"
+          ]
+        }
+      },
+      "4": {
+        "apres": {
+          "bases": {
+            "KEK": "absente",
+            "PK": "absente",
+            "db": "absente",
+            "dbx": "absente"
+          },
+          "fichier": "1c25f0508f5d3a57e4e9140477f526822c6aea2d45ac25f23fb3615eb725021d",
+          "variables": [
+            "Boot0000",
+            "Boot0001",
+            "Boot0002",
+            "BootOrder",
+            "ConIn",
+            "ConOut",
+            "ErrOut",
+            "Key0000",
+            "Key0001",
+            "Lang",
+            "MTC",
+            "MemoryTypeInformation",
+            "PlatformLang",
+            "Timeout",
+            "VarErrorFlag"
+          ]
+        },
+        "avant": {
+          "bases": {
+            "KEK": "absente",
+            "PK": "absente",
+            "db": "absente",
+            "dbx": "absente"
+          },
+          "fichier": "8e07cb73b70cb138572f1d8b1713d1ba57149d0a1e37f31e2f41d1c44a83bc81",
+          "variables": [
+            "Boot0000",
+            "Boot0001",
+            "Boot0002",
+            "BootOrder",
+            "ConIn",
+            "ConOut",
+            "ErrOut",
+            "Key0000",
+            "Key0001",
+            "Lang",
+            "MTC",
+            "MemoryTypeInformation",
+            "PlatformLang",
+            "Timeout",
+            "VarErrorFlag"
+          ]
+        }
+      },
+      "8": {
+        "apres": {
+          "bases": {
+            "KEK": "absente",
+            "PK": "absente",
+            "db": "absente",
+            "dbx": "absente"
+          },
+          "fichier": "2f66361098f3cb62bb97af93bdf5af42bd5d8f222d38240a30a6aef01446374a",
+          "variables": [
+            "Boot0000",
+            "Boot0001",
+            "Boot0002",
+            "BootOrder",
+            "ConIn",
+            "ConOut",
+            "ErrOut",
+            "Key0000",
+            "Key0001",
+            "Lang",
+            "MTC",
+            "MemoryTypeInformation",
+            "PlatformLang",
+            "Timeout",
+            "VarErrorFlag"
+          ]
+        },
+        "avant": {
+          "bases": {
+            "KEK": "absente",
+            "PK": "absente",
+            "db": "absente",
+            "dbx": "absente"
+          },
+          "fichier": "1c25f0508f5d3a57e4e9140477f526822c6aea2d45ac25f23fb3615eb725021d",
+          "variables": [
+            "Boot0000",
+            "Boot0001",
+            "Boot0002",
+            "BootOrder",
+            "ConIn",
+            "ConOut",
+            "ErrOut",
+            "Key0000",
+            "Key0001",
+            "Lang",
+            "MTC",
+            "MemoryTypeInformation",
+            "PlatformLang",
+            "Timeout",
+            "VarErrorFlag"
+          ]
+        }
+      }
+    },
+    "prevol": {
+      "elf": "a87e9b28ad228add11d20327a3000c4e39deba6858bd788134b6ed43ccaa2a7c",
+      "gic": 2,
+      "iso": "b8af105a1759c27f1a75d3a4ece4dd9a8248a8de3ff26fa0e1bce1194c8b8961"
+    },
+    "retrait": {
+      "copie_supprimee": true,
+      "originaux": [
+        "47765fe344818cbc464b1c14ae658fb4b854f5c2ceffa982411731eb4865594d",
+        "b3b855c5a80310168051164986855692d1bdb06e67619856177965cd87c6774f",
+        "b8af105a1759c27f1a75d3a4ece4dd9a8248a8de3ff26fa0e1bce1194c8b8961"
+      ]
+    },
+    "smp": {
+      "1": {
+        "code_lecture_seule": true,
+        "cpu": 1,
+        "lignes": [
+          [
+            "0",
+            "0",
+            "34"
+          ]
+        ],
+        "rendezvous": 1,
+        "sha256": [
+          "47765fe344818cbc464b1c14ae658fb4b854f5c2ceffa982411731eb4865594d",
+          "b3b855c5a80310168051164986855692d1bdb06e67619856177965cd87c6774f",
+          "b8af105a1759c27f1a75d3a4ece4dd9a8248a8de3ff26fa0e1bce1194c8b8961"
+        ]
+      },
+      "2": {
+        "code_lecture_seule": true,
+        "cpu": 2,
+        "lignes": [
+          [
+            "0",
+            "0",
+            "40"
+          ],
+          [
+            "1",
+            "1",
+            "40"
+          ]
+        ],
+        "rendezvous": 3,
+        "sha256": [
+          "47765fe344818cbc464b1c14ae658fb4b854f5c2ceffa982411731eb4865594d",
+          "b3b855c5a80310168051164986855692d1bdb06e67619856177965cd87c6774f",
+          "b8af105a1759c27f1a75d3a4ece4dd9a8248a8de3ff26fa0e1bce1194c8b8961"
+        ]
+      },
+      "4": {
+        "code_lecture_seule": true,
+        "cpu": 4,
+        "lignes": [
+          [
+            "0",
+            "0",
+            "52"
+          ],
+          [
+            "1",
+            "1",
+            "52"
+          ],
+          [
+            "2",
+            "2",
+            "52"
+          ],
+          [
+            "3",
+            "3",
+            "52"
+          ]
+        ],
+        "rendezvous": 15,
+        "sha256": [
+          "47765fe344818cbc464b1c14ae658fb4b854f5c2ceffa982411731eb4865594d",
+          "b3b855c5a80310168051164986855692d1bdb06e67619856177965cd87c6774f",
+          "b8af105a1759c27f1a75d3a4ece4dd9a8248a8de3ff26fa0e1bce1194c8b8961"
+        ]
+      },
+      "8": {
+        "code_lecture_seule": true,
+        "cpu": 8,
+        "lignes": [
+          [
+            "0",
+            "0",
+            "90"
+          ],
+          [
+            "1",
+            "1",
+            "99"
+          ],
+          [
+            "2",
+            "2",
+            "98"
+          ],
+          [
+            "3",
+            "3",
+            "98"
+          ],
+          [
+            "4",
+            "4",
+            "99"
+          ],
+          [
+            "5",
+            "5",
+            "99"
+          ],
+          [
+            "6",
+            "6",
+            "99"
+          ],
+          [
+            "7",
+            "7",
+            "98"
+          ]
+        ],
+        "rendezvous": 255,
+        "sha256": [
+          "47765fe344818cbc464b1c14ae658fb4b854f5c2ceffa982411731eb4865594d",
+          "b3b855c5a80310168051164986855692d1bdb06e67619856177965cd87c6774f",
+          "b8af105a1759c27f1a75d3a4ece4dd9a8248a8de3ff26fa0e1bce1194c8b8961"
+        ]
+      }
+    }
+  },
+  "banques": {
+    "ancien_fragment": {
+      "apres": {
+        "bases": {
+          "CustomMode": {
+            "donnees": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+            "metadonnees": "7efde6b4c79948d341109d1e0eda4fdd813511e0efa0b5cbcf9ccc561994294c"
+          },
+          "KEK": {
+            "donnees": "f7b69ebd6b7ea5e08747a80187e97bebc6a6aceb5e82999b637fd6b8b707d5b3",
+            "metadonnees": "a072fdf2f1d48279c96f55ec17ee76135a4677ea7f64605de4c12dd1ec3677b2"
+          },
+          "PK": {
+            "donnees": "469735e2a7d596eef588ccf67214e12fe606d2691571d3e525d77cbe1db056dd",
+            "metadonnees": "9a660fcdcd7bff84c8a9296a978fbc0c289b65d4c20479bb2a43f3704a2b3aeb"
+          },
+          "SecureBootEnable": {
+            "donnees": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+            "metadonnees": "4dea9df1030cf9e3c5458ae7231ccdb363758a08bbd1b4af6521a3e1cd3f773d"
+          },
+          "db": {
+            "donnees": "aae9caa1cc6862699cd06fae9bcd11d8e987e86dd190888bf9eca9b72c1460cb",
+            "metadonnees": "958ff5f12017c30f0c52aac9bd6961444f1d8da0ebd7026e4c1310240a799b3e"
+          },
+          "dbx": {
+            "donnees": "857a88a42c81314554bbc397ec3ce5f6249db5e27c887d3d476635e12443260f",
+            "metadonnees": "92856a78a514cfd1c485a8025951f3736bd47fd67ed866d21f445c0eb27dae9f"
+          }
+        },
+        "exceptions": {
+          "VendorKeysNv": "01",
+          "certdb": "04000000"
+        },
+        "fichier": "83aa48f1168cfae4f0f3e6b704654c3273b69f8cdb1794b518c24773b134cd14"
+      },
+      "avant": {
+        "bases": {
+          "CustomMode": {
+            "donnees": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+            "metadonnees": "7efde6b4c79948d341109d1e0eda4fdd813511e0efa0b5cbcf9ccc561994294c"
+          },
+          "KEK": {
+            "donnees": "f7b69ebd6b7ea5e08747a80187e97bebc6a6aceb5e82999b637fd6b8b707d5b3",
+            "metadonnees": "a072fdf2f1d48279c96f55ec17ee76135a4677ea7f64605de4c12dd1ec3677b2"
+          },
+          "PK": {
+            "donnees": "469735e2a7d596eef588ccf67214e12fe606d2691571d3e525d77cbe1db056dd",
+            "metadonnees": "9a660fcdcd7bff84c8a9296a978fbc0c289b65d4c20479bb2a43f3704a2b3aeb"
+          },
+          "SecureBootEnable": {
+            "donnees": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+            "metadonnees": "4dea9df1030cf9e3c5458ae7231ccdb363758a08bbd1b4af6521a3e1cd3f773d"
+          },
+          "db": {
+            "donnees": "aae9caa1cc6862699cd06fae9bcd11d8e987e86dd190888bf9eca9b72c1460cb",
+            "metadonnees": "958ff5f12017c30f0c52aac9bd6961444f1d8da0ebd7026e4c1310240a799b3e"
+          },
+          "dbx": {
+            "donnees": "857a88a42c81314554bbc397ec3ce5f6249db5e27c887d3d476635e12443260f",
+            "metadonnees": "92856a78a514cfd1c485a8025951f3736bd47fd67ed866d21f445c0eb27dae9f"
+          }
+        },
+        "exceptions": {
+          "VendorKeysNv": "01",
+          "certdb": "04000000"
+        },
+        "fichier": "7e908b3e4d4b74f795b9ec706b7fa4ce6e15f6c931960a3876e31f2ff347a0a9"
+      }
+    },
+    "huit": {
+      "apres": {
+        "bases": {
+          "CustomMode": {
+            "donnees": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+            "metadonnees": "7efde6b4c79948d341109d1e0eda4fdd813511e0efa0b5cbcf9ccc561994294c"
+          },
+          "KEK": {
+            "donnees": "f7b69ebd6b7ea5e08747a80187e97bebc6a6aceb5e82999b637fd6b8b707d5b3",
+            "metadonnees": "a072fdf2f1d48279c96f55ec17ee76135a4677ea7f64605de4c12dd1ec3677b2"
+          },
+          "PK": {
+            "donnees": "469735e2a7d596eef588ccf67214e12fe606d2691571d3e525d77cbe1db056dd",
+            "metadonnees": "9a660fcdcd7bff84c8a9296a978fbc0c289b65d4c20479bb2a43f3704a2b3aeb"
+          },
+          "SecureBootEnable": {
+            "donnees": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+            "metadonnees": "4dea9df1030cf9e3c5458ae7231ccdb363758a08bbd1b4af6521a3e1cd3f773d"
+          },
+          "db": {
+            "donnees": "aae9caa1cc6862699cd06fae9bcd11d8e987e86dd190888bf9eca9b72c1460cb",
+            "metadonnees": "958ff5f12017c30f0c52aac9bd6961444f1d8da0ebd7026e4c1310240a799b3e"
+          },
+          "dbx": {
+            "donnees": "857a88a42c81314554bbc397ec3ce5f6249db5e27c887d3d476635e12443260f",
+            "metadonnees": "92856a78a514cfd1c485a8025951f3736bd47fd67ed866d21f445c0eb27dae9f"
+          }
+        },
+        "exceptions": {
+          "VendorKeysNv": "01",
+          "certdb": "04000000"
+        },
+        "fichier": "7e908b3e4d4b74f795b9ec706b7fa4ce6e15f6c931960a3876e31f2ff347a0a9"
+      },
+      "avant": {
+        "bases": {
+          "CustomMode": {
+            "donnees": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+            "metadonnees": "7efde6b4c79948d341109d1e0eda4fdd813511e0efa0b5cbcf9ccc561994294c"
+          },
+          "KEK": {
+            "donnees": "f7b69ebd6b7ea5e08747a80187e97bebc6a6aceb5e82999b637fd6b8b707d5b3",
+            "metadonnees": "a072fdf2f1d48279c96f55ec17ee76135a4677ea7f64605de4c12dd1ec3677b2"
+          },
+          "PK": {
+            "donnees": "469735e2a7d596eef588ccf67214e12fe606d2691571d3e525d77cbe1db056dd",
+            "metadonnees": "9a660fcdcd7bff84c8a9296a978fbc0c289b65d4c20479bb2a43f3704a2b3aeb"
+          },
+          "SecureBootEnable": {
+            "donnees": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+            "metadonnees": "4dea9df1030cf9e3c5458ae7231ccdb363758a08bbd1b4af6521a3e1cd3f773d"
+          },
+          "db": {
+            "donnees": "aae9caa1cc6862699cd06fae9bcd11d8e987e86dd190888bf9eca9b72c1460cb",
+            "metadonnees": "958ff5f12017c30f0c52aac9bd6961444f1d8da0ebd7026e4c1310240a799b3e"
+          },
+          "dbx": {
+            "donnees": "857a88a42c81314554bbc397ec3ce5f6249db5e27c887d3d476635e12443260f",
+            "metadonnees": "92856a78a514cfd1c485a8025951f3736bd47fd67ed866d21f445c0eb27dae9f"
+          }
+        },
+        "exceptions": {
+          "VendorKeysNv": "01",
+          "certdb": "04000000"
+        },
+        "fichier": "8520c2a9b5293cb26037505092e8bbabebfb2f063561210ccf81831869d82e77"
+      }
+    },
+    "mono": {
+      "apres": {
+        "bases": {
+          "CustomMode": {
+            "donnees": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+            "metadonnees": "7efde6b4c79948d341109d1e0eda4fdd813511e0efa0b5cbcf9ccc561994294c"
+          },
+          "KEK": {
+            "donnees": "f7b69ebd6b7ea5e08747a80187e97bebc6a6aceb5e82999b637fd6b8b707d5b3",
+            "metadonnees": "a072fdf2f1d48279c96f55ec17ee76135a4677ea7f64605de4c12dd1ec3677b2"
+          },
+          "PK": {
+            "donnees": "469735e2a7d596eef588ccf67214e12fe606d2691571d3e525d77cbe1db056dd",
+            "metadonnees": "9a660fcdcd7bff84c8a9296a978fbc0c289b65d4c20479bb2a43f3704a2b3aeb"
+          },
+          "SecureBootEnable": {
+            "donnees": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+            "metadonnees": "4dea9df1030cf9e3c5458ae7231ccdb363758a08bbd1b4af6521a3e1cd3f773d"
+          },
+          "db": {
+            "donnees": "aae9caa1cc6862699cd06fae9bcd11d8e987e86dd190888bf9eca9b72c1460cb",
+            "metadonnees": "958ff5f12017c30f0c52aac9bd6961444f1d8da0ebd7026e4c1310240a799b3e"
+          },
+          "dbx": {
+            "donnees": "857a88a42c81314554bbc397ec3ce5f6249db5e27c887d3d476635e12443260f",
+            "metadonnees": "92856a78a514cfd1c485a8025951f3736bd47fd67ed866d21f445c0eb27dae9f"
+          }
+        },
+        "exceptions": {
+          "VendorKeysNv": "01",
+          "certdb": "04000000"
+        },
+        "fichier": "4a4ee78f299b8e3f5b89a68b44ed046074f52599520fba49f04fbada20e6e666"
+      },
+      "avant": {
+        "bases": {
+          "CustomMode": {
+            "donnees": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+            "metadonnees": "7efde6b4c79948d341109d1e0eda4fdd813511e0efa0b5cbcf9ccc561994294c"
+          },
+          "KEK": {
+            "donnees": "f7b69ebd6b7ea5e08747a80187e97bebc6a6aceb5e82999b637fd6b8b707d5b3",
+            "metadonnees": "a072fdf2f1d48279c96f55ec17ee76135a4677ea7f64605de4c12dd1ec3677b2"
+          },
+          "PK": {
+            "donnees": "469735e2a7d596eef588ccf67214e12fe606d2691571d3e525d77cbe1db056dd",
+            "metadonnees": "9a660fcdcd7bff84c8a9296a978fbc0c289b65d4c20479bb2a43f3704a2b3aeb"
+          },
+          "SecureBootEnable": {
+            "donnees": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+            "metadonnees": "4dea9df1030cf9e3c5458ae7231ccdb363758a08bbd1b4af6521a3e1cd3f773d"
+          },
+          "db": {
+            "donnees": "aae9caa1cc6862699cd06fae9bcd11d8e987e86dd190888bf9eca9b72c1460cb",
+            "metadonnees": "958ff5f12017c30f0c52aac9bd6961444f1d8da0ebd7026e4c1310240a799b3e"
+          },
+          "dbx": {
+            "donnees": "857a88a42c81314554bbc397ec3ce5f6249db5e27c887d3d476635e12443260f",
+            "metadonnees": "92856a78a514cfd1c485a8025951f3736bd47fd67ed866d21f445c0eb27dae9f"
+          }
+        },
+        "exceptions": {
+          "VendorKeysNv": "01",
+          "certdb": "04000000"
+        },
+        "fichier": "98918b322d0001fdb2ffe26e81fbdb4cfacde86a78909ea4f9c4c726052725ee"
+      }
+    },
+    "qr": {
+      "apres": {
+        "bases": {
+          "CustomMode": {
+            "donnees": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+            "metadonnees": "7efde6b4c79948d341109d1e0eda4fdd813511e0efa0b5cbcf9ccc561994294c"
+          },
+          "KEK": {
+            "donnees": "f7b69ebd6b7ea5e08747a80187e97bebc6a6aceb5e82999b637fd6b8b707d5b3",
+            "metadonnees": "a072fdf2f1d48279c96f55ec17ee76135a4677ea7f64605de4c12dd1ec3677b2"
+          },
+          "PK": {
+            "donnees": "469735e2a7d596eef588ccf67214e12fe606d2691571d3e525d77cbe1db056dd",
+            "metadonnees": "9a660fcdcd7bff84c8a9296a978fbc0c289b65d4c20479bb2a43f3704a2b3aeb"
+          },
+          "SecureBootEnable": {
+            "donnees": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+            "metadonnees": "4dea9df1030cf9e3c5458ae7231ccdb363758a08bbd1b4af6521a3e1cd3f773d"
+          },
+          "db": {
+            "donnees": "aae9caa1cc6862699cd06fae9bcd11d8e987e86dd190888bf9eca9b72c1460cb",
+            "metadonnees": "958ff5f12017c30f0c52aac9bd6961444f1d8da0ebd7026e4c1310240a799b3e"
+          },
+          "dbx": {
+            "donnees": "857a88a42c81314554bbc397ec3ce5f6249db5e27c887d3d476635e12443260f",
+            "metadonnees": "92856a78a514cfd1c485a8025951f3736bd47fd67ed866d21f445c0eb27dae9f"
+          }
+        },
+        "exceptions": {
+          "VendorKeysNv": "01",
+          "certdb": "04000000"
+        },
+        "fichier": "98918b322d0001fdb2ffe26e81fbdb4cfacde86a78909ea4f9c4c726052725ee"
+      },
+      "avant": {
+        "bases": {
+          "CustomMode": {
+            "donnees": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+            "metadonnees": "7efde6b4c79948d341109d1e0eda4fdd813511e0efa0b5cbcf9ccc561994294c"
+          },
+          "KEK": {
+            "donnees": "f7b69ebd6b7ea5e08747a80187e97bebc6a6aceb5e82999b637fd6b8b707d5b3",
+            "metadonnees": "a072fdf2f1d48279c96f55ec17ee76135a4677ea7f64605de4c12dd1ec3677b2"
+          },
+          "PK": {
+            "donnees": "469735e2a7d596eef588ccf67214e12fe606d2691571d3e525d77cbe1db056dd",
+            "metadonnees": "9a660fcdcd7bff84c8a9296a978fbc0c289b65d4c20479bb2a43f3704a2b3aeb"
+          },
+          "SecureBootEnable": {
+            "donnees": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+            "metadonnees": "4dea9df1030cf9e3c5458ae7231ccdb363758a08bbd1b4af6521a3e1cd3f773d"
+          },
+          "db": {
+            "donnees": "aae9caa1cc6862699cd06fae9bcd11d8e987e86dd190888bf9eca9b72c1460cb",
+            "metadonnees": "958ff5f12017c30f0c52aac9bd6961444f1d8da0ebd7026e4c1310240a799b3e"
+          },
+          "dbx": {
+            "donnees": "857a88a42c81314554bbc397ec3ce5f6249db5e27c887d3d476635e12443260f",
+            "metadonnees": "92856a78a514cfd1c485a8025951f3736bd47fd67ed866d21f445c0eb27dae9f"
+          }
+        },
+        "exceptions": {
+          "VendorKeysNv": "01",
+          "certdb": "04000000"
+        },
+        "fichier": "c0e2887c6b82c47a9da3190ea1adf35bd57379977ad981b706b7a599bb977a14"
+      }
+    },
+    "qr_brut": {
+      "apres": {
+        "bases": {
+          "CustomMode": {
+            "donnees": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+            "metadonnees": "7efde6b4c79948d341109d1e0eda4fdd813511e0efa0b5cbcf9ccc561994294c"
+          },
+          "KEK": {
+            "donnees": "f7b69ebd6b7ea5e08747a80187e97bebc6a6aceb5e82999b637fd6b8b707d5b3",
+            "metadonnees": "a072fdf2f1d48279c96f55ec17ee76135a4677ea7f64605de4c12dd1ec3677b2"
+          },
+          "PK": {
+            "donnees": "469735e2a7d596eef588ccf67214e12fe606d2691571d3e525d77cbe1db056dd",
+            "metadonnees": "9a660fcdcd7bff84c8a9296a978fbc0c289b65d4c20479bb2a43f3704a2b3aeb"
+          },
+          "SecureBootEnable": {
+            "donnees": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+            "metadonnees": "4dea9df1030cf9e3c5458ae7231ccdb363758a08bbd1b4af6521a3e1cd3f773d"
+          },
+          "db": {
+            "donnees": "aae9caa1cc6862699cd06fae9bcd11d8e987e86dd190888bf9eca9b72c1460cb",
+            "metadonnees": "958ff5f12017c30f0c52aac9bd6961444f1d8da0ebd7026e4c1310240a799b3e"
+          },
+          "dbx": {
+            "donnees": "857a88a42c81314554bbc397ec3ce5f6249db5e27c887d3d476635e12443260f",
+            "metadonnees": "92856a78a514cfd1c485a8025951f3736bd47fd67ed866d21f445c0eb27dae9f"
+          }
+        },
+        "exceptions": {
+          "VendorKeysNv": "01",
+          "certdb": "04000000"
+        },
+        "fichier": "1ccd4683062ec4b7c83481790b622b2894f54e66bcae772b0b3668e1f4d22c2b"
+      },
+      "avant": {
+        "bases": {
+          "CustomMode": {
+            "donnees": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+            "metadonnees": "7efde6b4c79948d341109d1e0eda4fdd813511e0efa0b5cbcf9ccc561994294c"
+          },
+          "KEK": {
+            "donnees": "f7b69ebd6b7ea5e08747a80187e97bebc6a6aceb5e82999b637fd6b8b707d5b3",
+            "metadonnees": "a072fdf2f1d48279c96f55ec17ee76135a4677ea7f64605de4c12dd1ec3677b2"
+          },
+          "PK": {
+            "donnees": "469735e2a7d596eef588ccf67214e12fe606d2691571d3e525d77cbe1db056dd",
+            "metadonnees": "9a660fcdcd7bff84c8a9296a978fbc0c289b65d4c20479bb2a43f3704a2b3aeb"
+          },
+          "SecureBootEnable": {
+            "donnees": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+            "metadonnees": "4dea9df1030cf9e3c5458ae7231ccdb363758a08bbd1b4af6521a3e1cd3f773d"
+          },
+          "db": {
+            "donnees": "aae9caa1cc6862699cd06fae9bcd11d8e987e86dd190888bf9eca9b72c1460cb",
+            "metadonnees": "958ff5f12017c30f0c52aac9bd6961444f1d8da0ebd7026e4c1310240a799b3e"
+          },
+          "dbx": {
+            "donnees": "857a88a42c81314554bbc397ec3ce5f6249db5e27c887d3d476635e12443260f",
+            "metadonnees": "92856a78a514cfd1c485a8025951f3736bd47fd67ed866d21f445c0eb27dae9f"
+          }
+        },
+        "exceptions": {
+          "VendorKeysNv": "01",
+          "certdb": "04000000"
+        },
+        "fichier": "afa5f446c695ef747b53efeb05c4ea8612ffed93ac0566aa7c2ae6b4957f5bfb"
+      }
+    },
+    "qr_fragment": {
+      "apres": {
+        "bases": {
+          "CustomMode": {
+            "donnees": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+            "metadonnees": "7efde6b4c79948d341109d1e0eda4fdd813511e0efa0b5cbcf9ccc561994294c"
+          },
+          "KEK": {
+            "donnees": "f7b69ebd6b7ea5e08747a80187e97bebc6a6aceb5e82999b637fd6b8b707d5b3",
+            "metadonnees": "a072fdf2f1d48279c96f55ec17ee76135a4677ea7f64605de4c12dd1ec3677b2"
+          },
+          "PK": {
+            "donnees": "469735e2a7d596eef588ccf67214e12fe606d2691571d3e525d77cbe1db056dd",
+            "metadonnees": "9a660fcdcd7bff84c8a9296a978fbc0c289b65d4c20479bb2a43f3704a2b3aeb"
+          },
+          "SecureBootEnable": {
+            "donnees": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+            "metadonnees": "4dea9df1030cf9e3c5458ae7231ccdb363758a08bbd1b4af6521a3e1cd3f773d"
+          },
+          "db": {
+            "donnees": "aae9caa1cc6862699cd06fae9bcd11d8e987e86dd190888bf9eca9b72c1460cb",
+            "metadonnees": "958ff5f12017c30f0c52aac9bd6961444f1d8da0ebd7026e4c1310240a799b3e"
+          },
+          "dbx": {
+            "donnees": "857a88a42c81314554bbc397ec3ce5f6249db5e27c887d3d476635e12443260f",
+            "metadonnees": "92856a78a514cfd1c485a8025951f3736bd47fd67ed866d21f445c0eb27dae9f"
+          }
+        },
+        "exceptions": {
+          "VendorKeysNv": "01",
+          "certdb": "04000000"
+        },
+        "fichier": "8a58ad436041a70c83dab2b3193103b77943d5f36ada36844d757bb0bbaa4461"
+      },
+      "avant": {
+        "bases": {
+          "CustomMode": {
+            "donnees": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+            "metadonnees": "7efde6b4c79948d341109d1e0eda4fdd813511e0efa0b5cbcf9ccc561994294c"
+          },
+          "KEK": {
+            "donnees": "f7b69ebd6b7ea5e08747a80187e97bebc6a6aceb5e82999b637fd6b8b707d5b3",
+            "metadonnees": "a072fdf2f1d48279c96f55ec17ee76135a4677ea7f64605de4c12dd1ec3677b2"
+          },
+          "PK": {
+            "donnees": "469735e2a7d596eef588ccf67214e12fe606d2691571d3e525d77cbe1db056dd",
+            "metadonnees": "9a660fcdcd7bff84c8a9296a978fbc0c289b65d4c20479bb2a43f3704a2b3aeb"
+          },
+          "SecureBootEnable": {
+            "donnees": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+            "metadonnees": "4dea9df1030cf9e3c5458ae7231ccdb363758a08bbd1b4af6521a3e1cd3f773d"
+          },
+          "db": {
+            "donnees": "aae9caa1cc6862699cd06fae9bcd11d8e987e86dd190888bf9eca9b72c1460cb",
+            "metadonnees": "958ff5f12017c30f0c52aac9bd6961444f1d8da0ebd7026e4c1310240a799b3e"
+          },
+          "dbx": {
+            "donnees": "857a88a42c81314554bbc397ec3ce5f6249db5e27c887d3d476635e12443260f",
+            "metadonnees": "92856a78a514cfd1c485a8025951f3736bd47fd67ed866d21f445c0eb27dae9f"
+          }
+        },
+        "exceptions": {
+          "VendorKeysNv": "01",
+          "certdb": "04000000"
+        },
+        "fichier": "329c122bed88f966ac8b9949a4f84dbf749749dffa1402d48434ce5167d419f0"
+      }
+    },
+    "qr_haut": {
+      "apres": {
+        "bases": {
+          "CustomMode": {
+            "donnees": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+            "metadonnees": "7efde6b4c79948d341109d1e0eda4fdd813511e0efa0b5cbcf9ccc561994294c"
+          },
+          "KEK": {
+            "donnees": "f7b69ebd6b7ea5e08747a80187e97bebc6a6aceb5e82999b637fd6b8b707d5b3",
+            "metadonnees": "a072fdf2f1d48279c96f55ec17ee76135a4677ea7f64605de4c12dd1ec3677b2"
+          },
+          "PK": {
+            "donnees": "469735e2a7d596eef588ccf67214e12fe606d2691571d3e525d77cbe1db056dd",
+            "metadonnees": "9a660fcdcd7bff84c8a9296a978fbc0c289b65d4c20479bb2a43f3704a2b3aeb"
+          },
+          "SecureBootEnable": {
+            "donnees": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+            "metadonnees": "4dea9df1030cf9e3c5458ae7231ccdb363758a08bbd1b4af6521a3e1cd3f773d"
+          },
+          "db": {
+            "donnees": "aae9caa1cc6862699cd06fae9bcd11d8e987e86dd190888bf9eca9b72c1460cb",
+            "metadonnees": "958ff5f12017c30f0c52aac9bd6961444f1d8da0ebd7026e4c1310240a799b3e"
+          },
+          "dbx": {
+            "donnees": "857a88a42c81314554bbc397ec3ce5f6249db5e27c887d3d476635e12443260f",
+            "metadonnees": "92856a78a514cfd1c485a8025951f3736bd47fd67ed866d21f445c0eb27dae9f"
+          }
+        },
+        "exceptions": {
+          "VendorKeysNv": "01",
+          "certdb": "04000000"
+        },
+        "fichier": "afa5f446c695ef747b53efeb05c4ea8612ffed93ac0566aa7c2ae6b4957f5bfb"
+      },
+      "avant": {
+        "bases": {
+          "CustomMode": {
+            "donnees": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+            "metadonnees": "7efde6b4c79948d341109d1e0eda4fdd813511e0efa0b5cbcf9ccc561994294c"
+          },
+          "KEK": {
+            "donnees": "f7b69ebd6b7ea5e08747a80187e97bebc6a6aceb5e82999b637fd6b8b707d5b3",
+            "metadonnees": "a072fdf2f1d48279c96f55ec17ee76135a4677ea7f64605de4c12dd1ec3677b2"
+          },
+          "PK": {
+            "donnees": "469735e2a7d596eef588ccf67214e12fe606d2691571d3e525d77cbe1db056dd",
+            "metadonnees": "9a660fcdcd7bff84c8a9296a978fbc0c289b65d4c20479bb2a43f3704a2b3aeb"
+          },
+          "SecureBootEnable": {
+            "donnees": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+            "metadonnees": "4dea9df1030cf9e3c5458ae7231ccdb363758a08bbd1b4af6521a3e1cd3f773d"
+          },
+          "db": {
+            "donnees": "aae9caa1cc6862699cd06fae9bcd11d8e987e86dd190888bf9eca9b72c1460cb",
+            "metadonnees": "958ff5f12017c30f0c52aac9bd6961444f1d8da0ebd7026e4c1310240a799b3e"
+          },
+          "dbx": {
+            "donnees": "857a88a42c81314554bbc397ec3ce5f6249db5e27c887d3d476635e12443260f",
+            "metadonnees": "92856a78a514cfd1c485a8025951f3736bd47fd67ed866d21f445c0eb27dae9f"
+          }
+        },
+        "exceptions": {
+          "VendorKeysNv": "01",
+          "certdb": "04000000"
+        },
+        "fichier": "a7c9fdc3c8f9288dd796e42f8daf135ac78690cd3ec2894185c24ed9fad3e49a"
+      }
+    },
+    "six": {
+      "apres": {
+        "bases": {
+          "CustomMode": {
+            "donnees": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+            "metadonnees": "7efde6b4c79948d341109d1e0eda4fdd813511e0efa0b5cbcf9ccc561994294c"
+          },
+          "KEK": {
+            "donnees": "f7b69ebd6b7ea5e08747a80187e97bebc6a6aceb5e82999b637fd6b8b707d5b3",
+            "metadonnees": "a072fdf2f1d48279c96f55ec17ee76135a4677ea7f64605de4c12dd1ec3677b2"
+          },
+          "PK": {
+            "donnees": "469735e2a7d596eef588ccf67214e12fe606d2691571d3e525d77cbe1db056dd",
+            "metadonnees": "9a660fcdcd7bff84c8a9296a978fbc0c289b65d4c20479bb2a43f3704a2b3aeb"
+          },
+          "SecureBootEnable": {
+            "donnees": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+            "metadonnees": "4dea9df1030cf9e3c5458ae7231ccdb363758a08bbd1b4af6521a3e1cd3f773d"
+          },
+          "db": {
+            "donnees": "aae9caa1cc6862699cd06fae9bcd11d8e987e86dd190888bf9eca9b72c1460cb",
+            "metadonnees": "958ff5f12017c30f0c52aac9bd6961444f1d8da0ebd7026e4c1310240a799b3e"
+          },
+          "dbx": {
+            "donnees": "857a88a42c81314554bbc397ec3ce5f6249db5e27c887d3d476635e12443260f",
+            "metadonnees": "92856a78a514cfd1c485a8025951f3736bd47fd67ed866d21f445c0eb27dae9f"
+          }
+        },
+        "exceptions": {
+          "VendorKeysNv": "01",
+          "certdb": "04000000"
+        },
+        "fichier": "8520c2a9b5293cb26037505092e8bbabebfb2f063561210ccf81831869d82e77"
+      },
+      "avant": {
+        "bases": {
+          "CustomMode": {
+            "donnees": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+            "metadonnees": "7efde6b4c79948d341109d1e0eda4fdd813511e0efa0b5cbcf9ccc561994294c"
+          },
+          "KEK": {
+            "donnees": "f7b69ebd6b7ea5e08747a80187e97bebc6a6aceb5e82999b637fd6b8b707d5b3",
+            "metadonnees": "a072fdf2f1d48279c96f55ec17ee76135a4677ea7f64605de4c12dd1ec3677b2"
+          },
+          "PK": {
+            "donnees": "469735e2a7d596eef588ccf67214e12fe606d2691571d3e525d77cbe1db056dd",
+            "metadonnees": "9a660fcdcd7bff84c8a9296a978fbc0c289b65d4c20479bb2a43f3704a2b3aeb"
+          },
+          "SecureBootEnable": {
+            "donnees": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+            "metadonnees": "4dea9df1030cf9e3c5458ae7231ccdb363758a08bbd1b4af6521a3e1cd3f773d"
+          },
+          "db": {
+            "donnees": "aae9caa1cc6862699cd06fae9bcd11d8e987e86dd190888bf9eca9b72c1460cb",
+            "metadonnees": "958ff5f12017c30f0c52aac9bd6961444f1d8da0ebd7026e4c1310240a799b3e"
+          },
+          "dbx": {
+            "donnees": "857a88a42c81314554bbc397ec3ce5f6249db5e27c887d3d476635e12443260f",
+            "metadonnees": "92856a78a514cfd1c485a8025951f3736bd47fd67ed866d21f445c0eb27dae9f"
+          }
+        },
+        "exceptions": {
+          "VendorKeysNv": "01",
+          "certdb": "04000000"
+        },
+        "fichier": "4a4ee78f299b8e3f5b89a68b44ed046074f52599520fba49f04fbada20e6e666"
+      }
+    },
+    "standard": {
+      "apres": {
+        "bases": {
+          "CustomMode": {
+            "donnees": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+            "metadonnees": "7efde6b4c79948d341109d1e0eda4fdd813511e0efa0b5cbcf9ccc561994294c"
+          },
+          "KEK": {
+            "donnees": "f7b69ebd6b7ea5e08747a80187e97bebc6a6aceb5e82999b637fd6b8b707d5b3",
+            "metadonnees": "a072fdf2f1d48279c96f55ec17ee76135a4677ea7f64605de4c12dd1ec3677b2"
+          },
+          "PK": {
+            "donnees": "469735e2a7d596eef588ccf67214e12fe606d2691571d3e525d77cbe1db056dd",
+            "metadonnees": "9a660fcdcd7bff84c8a9296a978fbc0c289b65d4c20479bb2a43f3704a2b3aeb"
+          },
+          "SecureBootEnable": {
+            "donnees": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+            "metadonnees": "4dea9df1030cf9e3c5458ae7231ccdb363758a08bbd1b4af6521a3e1cd3f773d"
+          },
+          "db": {
+            "donnees": "aae9caa1cc6862699cd06fae9bcd11d8e987e86dd190888bf9eca9b72c1460cb",
+            "metadonnees": "958ff5f12017c30f0c52aac9bd6961444f1d8da0ebd7026e4c1310240a799b3e"
+          },
+          "dbx": {
+            "donnees": "857a88a42c81314554bbc397ec3ce5f6249db5e27c887d3d476635e12443260f",
+            "metadonnees": "92856a78a514cfd1c485a8025951f3736bd47fd67ed866d21f445c0eb27dae9f"
+          }
+        },
+        "exceptions": {
+          "VendorKeysNv": "01",
+          "certdb": "04000000"
+        },
+        "fichier": "c0e2887c6b82c47a9da3190ea1adf35bd57379977ad981b706b7a599bb977a14"
+      },
+      "avant": {
+        "bases": {
+          "CustomMode": {
+            "donnees": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+            "metadonnees": "7efde6b4c79948d341109d1e0eda4fdd813511e0efa0b5cbcf9ccc561994294c"
+          },
+          "KEK": {
+            "donnees": "f7b69ebd6b7ea5e08747a80187e97bebc6a6aceb5e82999b637fd6b8b707d5b3",
+            "metadonnees": "a072fdf2f1d48279c96f55ec17ee76135a4677ea7f64605de4c12dd1ec3677b2"
+          },
+          "PK": {
+            "donnees": "469735e2a7d596eef588ccf67214e12fe606d2691571d3e525d77cbe1db056dd",
+            "metadonnees": "9a660fcdcd7bff84c8a9296a978fbc0c289b65d4c20479bb2a43f3704a2b3aeb"
+          },
+          "SecureBootEnable": {
+            "donnees": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+            "metadonnees": "4dea9df1030cf9e3c5458ae7231ccdb363758a08bbd1b4af6521a3e1cd3f773d"
+          },
+          "db": {
+            "donnees": "aae9caa1cc6862699cd06fae9bcd11d8e987e86dd190888bf9eca9b72c1460cb",
+            "metadonnees": "958ff5f12017c30f0c52aac9bd6961444f1d8da0ebd7026e4c1310240a799b3e"
+          },
+          "dbx": {
+            "donnees": "857a88a42c81314554bbc397ec3ce5f6249db5e27c887d3d476635e12443260f",
+            "metadonnees": "92856a78a514cfd1c485a8025951f3736bd47fd67ed866d21f445c0eb27dae9f"
+          }
+        },
+        "exceptions": {},
+        "fichier": "8c09b326b45951f539619b4d0f33e5e8fdbafa1cca9b173468f9df7e4a7725e0"
+      }
+    },
+    "standard_fragment": {
+      "apres": {
+        "bases": {
+          "CustomMode": {
+            "donnees": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+            "metadonnees": "7efde6b4c79948d341109d1e0eda4fdd813511e0efa0b5cbcf9ccc561994294c"
+          },
+          "KEK": {
+            "donnees": "f7b69ebd6b7ea5e08747a80187e97bebc6a6aceb5e82999b637fd6b8b707d5b3",
+            "metadonnees": "a072fdf2f1d48279c96f55ec17ee76135a4677ea7f64605de4c12dd1ec3677b2"
+          },
+          "PK": {
+            "donnees": "469735e2a7d596eef588ccf67214e12fe606d2691571d3e525d77cbe1db056dd",
+            "metadonnees": "9a660fcdcd7bff84c8a9296a978fbc0c289b65d4c20479bb2a43f3704a2b3aeb"
+          },
+          "SecureBootEnable": {
+            "donnees": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+            "metadonnees": "4dea9df1030cf9e3c5458ae7231ccdb363758a08bbd1b4af6521a3e1cd3f773d"
+          },
+          "db": {
+            "donnees": "aae9caa1cc6862699cd06fae9bcd11d8e987e86dd190888bf9eca9b72c1460cb",
+            "metadonnees": "958ff5f12017c30f0c52aac9bd6961444f1d8da0ebd7026e4c1310240a799b3e"
+          },
+          "dbx": {
+            "donnees": "857a88a42c81314554bbc397ec3ce5f6249db5e27c887d3d476635e12443260f",
+            "metadonnees": "92856a78a514cfd1c485a8025951f3736bd47fd67ed866d21f445c0eb27dae9f"
+          }
+        },
+        "exceptions": {
+          "VendorKeysNv": "01",
+          "certdb": "04000000"
+        },
+        "fichier": "329c122bed88f966ac8b9949a4f84dbf749749dffa1402d48434ce5167d419f0"
+      },
+      "avant": {
+        "bases": {
+          "CustomMode": {
+            "donnees": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+            "metadonnees": "7efde6b4c79948d341109d1e0eda4fdd813511e0efa0b5cbcf9ccc561994294c"
+          },
+          "KEK": {
+            "donnees": "f7b69ebd6b7ea5e08747a80187e97bebc6a6aceb5e82999b637fd6b8b707d5b3",
+            "metadonnees": "a072fdf2f1d48279c96f55ec17ee76135a4677ea7f64605de4c12dd1ec3677b2"
+          },
+          "PK": {
+            "donnees": "469735e2a7d596eef588ccf67214e12fe606d2691571d3e525d77cbe1db056dd",
+            "metadonnees": "9a660fcdcd7bff84c8a9296a978fbc0c289b65d4c20479bb2a43f3704a2b3aeb"
+          },
+          "SecureBootEnable": {
+            "donnees": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+            "metadonnees": "4dea9df1030cf9e3c5458ae7231ccdb363758a08bbd1b4af6521a3e1cd3f773d"
+          },
+          "db": {
+            "donnees": "aae9caa1cc6862699cd06fae9bcd11d8e987e86dd190888bf9eca9b72c1460cb",
+            "metadonnees": "958ff5f12017c30f0c52aac9bd6961444f1d8da0ebd7026e4c1310240a799b3e"
+          },
+          "dbx": {
+            "donnees": "857a88a42c81314554bbc397ec3ce5f6249db5e27c887d3d476635e12443260f",
+            "metadonnees": "92856a78a514cfd1c485a8025951f3736bd47fd67ed866d21f445c0eb27dae9f"
+          }
+        },
+        "exceptions": {
+          "VendorKeysNv": "01",
+          "certdb": "04000000"
+        },
+        "fichier": "83aa48f1168cfae4f0f3e6b704654c3273b69f8cdb1794b518c24773b134cd14"
+      }
+    },
+    "standard_haut": {
+      "apres": {
+        "bases": {
+          "CustomMode": {
+            "donnees": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+            "metadonnees": "7efde6b4c79948d341109d1e0eda4fdd813511e0efa0b5cbcf9ccc561994294c"
+          },
+          "KEK": {
+            "donnees": "f7b69ebd6b7ea5e08747a80187e97bebc6a6aceb5e82999b637fd6b8b707d5b3",
+            "metadonnees": "a072fdf2f1d48279c96f55ec17ee76135a4677ea7f64605de4c12dd1ec3677b2"
+          },
+          "PK": {
+            "donnees": "469735e2a7d596eef588ccf67214e12fe606d2691571d3e525d77cbe1db056dd",
+            "metadonnees": "9a660fcdcd7bff84c8a9296a978fbc0c289b65d4c20479bb2a43f3704a2b3aeb"
+          },
+          "SecureBootEnable": {
+            "donnees": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+            "metadonnees": "4dea9df1030cf9e3c5458ae7231ccdb363758a08bbd1b4af6521a3e1cd3f773d"
+          },
+          "db": {
+            "donnees": "aae9caa1cc6862699cd06fae9bcd11d8e987e86dd190888bf9eca9b72c1460cb",
+            "metadonnees": "958ff5f12017c30f0c52aac9bd6961444f1d8da0ebd7026e4c1310240a799b3e"
+          },
+          "dbx": {
+            "donnees": "857a88a42c81314554bbc397ec3ce5f6249db5e27c887d3d476635e12443260f",
+            "metadonnees": "92856a78a514cfd1c485a8025951f3736bd47fd67ed866d21f445c0eb27dae9f"
+          }
+        },
+        "exceptions": {
+          "VendorKeysNv": "01",
+          "certdb": "04000000"
+        },
+        "fichier": "a7c9fdc3c8f9288dd796e42f8daf135ac78690cd3ec2894185c24ed9fad3e49a"
+      },
+      "avant": {
+        "bases": {
+          "CustomMode": {
+            "donnees": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+            "metadonnees": "7efde6b4c79948d341109d1e0eda4fdd813511e0efa0b5cbcf9ccc561994294c"
+          },
+          "KEK": {
+            "donnees": "f7b69ebd6b7ea5e08747a80187e97bebc6a6aceb5e82999b637fd6b8b707d5b3",
+            "metadonnees": "a072fdf2f1d48279c96f55ec17ee76135a4677ea7f64605de4c12dd1ec3677b2"
+          },
+          "PK": {
+            "donnees": "469735e2a7d596eef588ccf67214e12fe606d2691571d3e525d77cbe1db056dd",
+            "metadonnees": "9a660fcdcd7bff84c8a9296a978fbc0c289b65d4c20479bb2a43f3704a2b3aeb"
+          },
+          "SecureBootEnable": {
+            "donnees": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+            "metadonnees": "4dea9df1030cf9e3c5458ae7231ccdb363758a08bbd1b4af6521a3e1cd3f773d"
+          },
+          "db": {
+            "donnees": "aae9caa1cc6862699cd06fae9bcd11d8e987e86dd190888bf9eca9b72c1460cb",
+            "metadonnees": "958ff5f12017c30f0c52aac9bd6961444f1d8da0ebd7026e4c1310240a799b3e"
+          },
+          "dbx": {
+            "donnees": "857a88a42c81314554bbc397ec3ce5f6249db5e27c887d3d476635e12443260f",
+            "metadonnees": "92856a78a514cfd1c485a8025951f3736bd47fd67ed866d21f445c0eb27dae9f"
+          }
+        },
+        "exceptions": {
+          "VendorKeysNv": "01",
+          "certdb": "04000000"
+        },
+        "fichier": "8a58ad436041a70c83dab2b3193103b77943d5f36ada36844d757bb0bbaa4461"
+      }
+    }
+  },
+  "campagne_ethernet": "jointe",
+  "cas": {
+    "ancien_fragment": {
+      "avant": {
+        "interne": {
+          "flush_operations": 0,
+          "rd_bytes": 4608,
+          "wr_bytes": 0
+        },
+        "media1": {
+          "flush_operations": 0,
+          "rd_bytes": 8341504,
+          "wr_bytes": 0
+        },
+        "temoin_nvme": {
+          "flush_operations": 0,
+          "rd_bytes": 0,
+          "wr_bytes": 0
+        }
+      },
+      "carte": {
+        "descripteurs": [
+          [
+            0,
+            4096,
+            0
+          ],
+          [
+            4096,
+            4096,
+            5
+          ],
+          [
+            8192,
+            188416,
+            0
+          ],
+          [
+            196608,
+            131072,
+            1
+          ],
+          [
+            327680,
+            225280,
+            0
+          ],
+          [
+            552960,
+            4096,
+            5
+          ],
+          [
+            557056,
+            90112,
+            0
+          ],
+          [
+            647168,
+            8192,
+            1
+          ],
+          [
+            1048576,
+            7340032,
+            0
+          ],
+          [
+            8388608,
+            24576,
+            3
+          ],
+          [
+            8413184,
+            4096,
+            0
+          ],
+          [
+            8417280,
+            4096,
+            3
+          ],
+          [
+            8421376,
+            12288,
+            0
+          ],
+          [
+            8433664,
+            4096,
+            3
+          ],
+          [
+            8437760,
+            20480,
+            0
+          ],
+          [
+            8458240,
+            18870272,
+            3
+          ],
+          [
+            27328512,
+            187723776,
+            0
+          ],
+          [
+            215052288,
+            6254592,
+            6
+          ],
+          [
+            221306880,
+            6221824,
+            5
+          ],
+          [
+            227528704,
+            39845888,
+            0
+          ],
+          [
+            267374592,
+            131072,
+            5
+          ],
+          [
+            267505664,
+            516096,
+            0
+          ],
+          [
+            268021760,
+            299008,
+            5
+          ],
+          [
+            268320768,
+            27230208,
+            0
+          ],
+          [
+            295550976,
+            12947456,
+            5
+          ],
+          [
+            308498432,
+            8192,
+            0
+          ],
+          [
+            308506624,
+            19619840,
+            5
+          ],
+          [
+            328126464,
+            1048576,
+            1
+          ],
+          [
+            329175040,
+            1048576,
+            1
+          ],
+          [
+            330223616,
+            524288,
+            1
+          ],
+          [
+            330747904,
+            73728,
+            2
+          ],
+          [
+            330821632,
+            524288,
+            3
+          ],
+          [
+            331345920,
+            2859008,
+            5
+          ],
+          [
+            334204928,
+            16384,
+            1
+          ],
+          [
+            334221312,
+            8192,
+            3
+          ],
+          [
+            334229504,
+            528384,
+            5
+          ],
+          [
+            334757888,
+            786432,
+            3
+          ],
+          [
+            335544320,
+            67108864,
+            1
+          ],
+          [
+            2147483648,
+            16777216,
+            7
+          ],
+          [
+            3758096384,
+            268435456,
+            1
+          ]
+        ],
+        "sha256": "0f78d72b334c6c338e2296c06b0ca8bfccba8716c5f032d9ff94c21702141d14"
+      },
+      "fixture": {
+        "base": 215052288,
+        "coupure": 4224,
+        "entrees_avant": 40,
+        "longueur": 6254592,
+        "type": 6
+      },
+      "image": "f34db95b5f12cfc2575754a67d04a03c6bdf2c0786aec31b0d91667cd78a4025",
+      "panique": [
+        "Initialisation m\u00e9moire : Occupied",
+        "SMP diagnostic cpu=0 sp=0xffff800011a79a20",
+        "SMP arret motif=panique coordinateur=0 attendus=0xf en_ligne=0x1 ack=0x1 absents=0xe muets=0x0",
+        "NOVA6A journal=0x20011 refus=R02"
+      ],
+      "terminal": {
+        "interne": {
+          "flush_operations": 0,
+          "rd_bytes": 4608,
+          "wr_bytes": 0
+        },
+        "media1": {
+          "flush_operations": 0,
+          "rd_bytes": 8341504,
+          "wr_bytes": 0
+        },
+        "temoin_nvme": {
+          "flush_operations": 0,
+          "rd_bytes": 0,
+          "wr_bytes": 0
+        }
+      }
+    },
+    "huit": {
+      "apics": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "avant": {
+        "interne": {
+          "flush_operations": 0,
+          "rd_bytes": 4608,
+          "wr_bytes": 0
+        },
+        "media1": {
+          "flush_operations": 0,
+          "rd_bytes": 8898560,
+          "wr_bytes": 0
+        },
+        "temoin_nvme": {
+          "flush_operations": 0,
+          "rd_bytes": 0,
+          "wr_bytes": 0
+        }
+      },
+      "carte": {
+        "descripteurs": [
+          [
+            0,
+            4096,
+            0
+          ],
+          [
+            4096,
+            4096,
+            5
+          ],
+          [
+            8192,
+            188416,
+            0
+          ],
+          [
+            196608,
+            131072,
+            1
+          ],
+          [
+            327680,
+            225280,
+            0
+          ],
+          [
+            552960,
+            4096,
+            5
+          ],
+          [
+            557056,
+            90112,
+            0
+          ],
+          [
+            647168,
+            8192,
+            1
+          ],
+          [
+            1048576,
+            7340032,
+            0
+          ],
+          [
+            8388608,
+            24576,
+            3
+          ],
+          [
+            8413184,
+            4096,
+            0
+          ],
+          [
+            8417280,
+            4096,
+            3
+          ],
+          [
+            8421376,
+            12288,
+            0
+          ],
+          [
+            8433664,
+            4096,
+            3
+          ],
+          [
+            8437760,
+            20480,
+            0
+          ],
+          [
+            8458240,
+            18870272,
+            3
+          ],
+          [
+            27328512,
+            455094272,
+            0
+          ],
+          [
+            482422784,
+            6787072,
+            6
+          ],
+          [
+            489209856,
+            6754304,
+            5
+          ],
+          [
+            495964160,
+            39845888,
+            0
+          ],
+          [
+            535810048,
+            131072,
+            5
+          ],
+          [
+            535941120,
+            94208,
+            0
+          ],
+          [
+            536035328,
+            557056,
+            5
+          ],
+          [
+            536592384,
+            27213824,
+            0
+          ],
+          [
+            563806208,
+            28672,
+            5
+          ],
+          [
+            563834880,
+            8192,
+            0
+          ],
+          [
+            563843072,
+            12959744,
+            5
+          ],
+          [
+            576802816,
+            8192,
+            0
+          ],
+          [
+            576811008,
+            19750912,
+            5
+          ],
+          [
+            596561920,
+            1048576,
+            1
+          ],
+          [
+            597610496,
+            1048576,
+            1
+          ],
+          [
+            598659072,
+            524288,
+            1
+          ],
+          [
+            599183360,
+            73728,
+            2
+          ],
+          [
+            599257088,
+            524288,
+            3
+          ],
+          [
+            599781376,
+            2859008,
+            5
+          ],
+          [
+            602640384,
+            16384,
+            1
+          ],
+          [
+            602656768,
+            8192,
+            3
+          ],
+          [
+            602664960,
+            528384,
+            5
+          ],
+          [
+            603193344,
+            786432,
+            3
+          ],
+          [
+            603979776,
+            67108864,
+            1
+          ],
+          [
+            2147483648,
+            16777216,
+            7
+          ],
+          [
+            3758096384,
+            268435456,
+            1
+          ]
+        ],
+        "sha256": "b80c64082402e4a112b6ff0632983d34fe72b36f4cd44d34dda9392c25c3a3c4"
+      },
+      "cpu": 8,
+      "debut_trace": 208100,
+      "empreintes": {
+        "interne.raw": "bb9f8df61474d25e71fa00722318cd387396ca1736605e1248821cc0de3d3af8",
+        "nvme.raw": "bb9f8df61474d25e71fa00722318cd387396ca1736605e1248821cc0de3d3af8"
+      },
+      "fixture": null,
+      "frontiere": null,
+      "identifiants": [],
+      "image": "6a218e65fe3d397339b0d3c24440b5efb0980474d53e92fcc873d40f1d530006",
+      "lapic": [
+        "SMP LAPIC x2APIC"
+      ],
+      "pages_cpu": null,
+      "pixels": {
+        "divergents": 0,
+        "echelle": 1,
+        "hauteur": 2048,
+        "largeur": 2048,
+        "lignes": 83,
+        "pixels": 4194304
+      },
+      "ram": 640,
+      "serie": [
+        "A8 Console paginee Spleen native | journal RAM",
+        "A8 Surface 2048x2048 | 186 colonnes 93 lignes dont 1 de statut",
+        "A8 CPU en ligne 00ff / 8 | x2APIC etape 5 erreur 0 IRQ 2",
+        "A8 Avant APIC : ticks 116 | capture 115 ticks en 460994 us",
+        "A8 Secure Boot inactif | origine USB UEFI | confiance reduite",
+        "A8 Ressources EFI complet (0) 0000:00:00.0 detail 0002 EFI 0000000000000000",
+        "A8 Plages PCI exclues | incertaines false | imbriquees true | recouvrements non attribues false",
+        "A8 Pont EFI stable | PCIEXBAR 00000000e0000001 | MCHBAR 0000000000000000",
+        "A8 Decodeur EFI actif e0000000 256 Mio | lecture native separee",
+        "A8 Modele SMBIOS : Q35 temoin passif",
+        "A8 CPU QEMU TCG CPU version 2.5+ [00000663]",
+        "A8 RAM utilisable (carte Limine) : 505 Mio",
+        "A8 VT-d : 1 DRHD declares | droits effectifs inconnus",
+        "A8 DMAR declarations : DRHD 1 | RMRR 0 | autres 0",
+        "A8 PCIEXBAR et MCFG concordants | ECAM CPU RO UC NX",
+        "A8 Decodeurs VT-d actifs et stables dans MCHBAR : 0",
+        "A8 ECAM 0010 ACS absent ATS/PRI/PASID 0/0",
+        "A8 ECAM 0018 ACS absent ATS/PRI/PASID 0/0 | taille inconnue ailleurs",
+        "A8 ECAM 0028 ACS absent ATS/PRI/PASID 0/0",
+        "A8 DRHD fed90000 | registres non etablis : decodeur VT-d independant absent",
+        "A8 PCI 0000:00:00.0 8086:29c0 aucun",
+        "A8 PCI 0000:00:01.0 1234:1111 aucun",
+        "A8 PCI 0000:00:02.0 1b36:000d aucun",
+        "A8 PCI 0000:00:03.0 8086:10d3 e1000e 82574L",
+        "A8 PCI BME 1 BAR0 attr 80 | MSI 1/0 MSI-X 1/0",
+        "A8 VT-d : unite candidate partagee avec le stockage",
+        "A8 RID 0018 DRHD fed90000 RMRR 0 USB partage 1",
+        "A8 PCI 0000:00:04.0 8086:100e aucun",
+        "A8 PCI 0000:00:05.0 1b36:0010 aucun",
+        "A8 PCI 0000:00:1f.0 8086:2918 aucun",
+        "A8 PCI 0000:00:1f.2 8086:2922 aucun",
+        "A8 PCI 0000:00:1f.3 8086:2930 aucun",
+        "A8 Heritage USB 0000:0010 BME 1 PCIe 9 ACS absent",
+        "A8 Heritage reseau 0000:0018 BME 1 PCIe 9 ACS absent",
+        "A8 RID 0018 ATS PRI PASID cap/actif 0/0 (bits 1/2/4)",
+        "A8 Heritage reseau 0000:0020 BME 1 PCIe non declare",
+        "A8 Heritage stockage 0000:0028 BME 1 PCIe 9 ACS absent",
+        "A8 Heritage stockage 0000:00fa BME 1 PCIe non declare",
+        "A8 Remise absente : alias, PHY et DMA en vol non prouves",
+        "A8 ACPI IOAPIC : selectionne",
+        "A8 ACPI HPET : conflit",
+        "A8 Pilotes Ethernet identifies en Ring 3 : 1 | actifs : 0",
+        "A8 Q35 temoin passif | CPU 00000663 | 505 Mio | Secure Boot inactif",
+        "A8 Activation refusee : domaine, IRQ, PHY et drainage non prouves",
+        "A8 Developpement | confiance reduite | composants verifies",
+        "A8 Origine USB EFI 0000:00:02.0 route [(0, 0)] LUN None",
+        "A8 USB 7823360 blocs x 512 | ESP 2048+67584 | lecture seule EFI false",
+        "A8 xHCI EFI version 0100 ports 8 RUN 1 HALT 0 xECP 2",
+        "A8 USBLEGSUP 00000000 USBLEGCTLSTS 00000000",
+        "A8 xHCI BAR GCD 1d | exact false MMIO true titulaire PCI false producteur true etape 7 pairs 9",
+        "A8 xHCI natif RO | ports 8 connectes 1 changements 0 RUN false HALT true BIOS None OS None SMI None CRR false DCBAA true EINT true | contextes ou interruption herites",
+        "A8 xHCI IR0 RO | IE true IP true ERSTSZ 1 ERSTBA true ERDP true EHB false",
+        "A8 xHCI DRHD declaree fed90000",
+        "A8 NOVALOGS REFUS | decodeur VT-d independant absent | continuite du port non prouvee | secours QR",
+        "A8 Temps inclusifs us/appels | PCI 141706/1 | MMIO 203/1 | excl 1057/738 | VTd 0/0",
+        "A8 Temps inclusifs us/appels | alias 411376/738 | pose 3525/738 | retrait 3225/738",
+        "A8 NovaOS | Diagnostic passif des decodeurs VT-d",
+        "A8 Pont 8086:29c0 rev 00",
+        "A8 PCIEXBAR EFI 00000000e0000001 | MCHBAR EFI 0000000000000000",
+        "A8 CAPID0_A non lu VTDD ?",
+        "A8 Q35 | aucun VT BAR du System Agent expose",
+        "A8 PI complet 1 | PCI 11 exclusions 20 plateforme 6",
+        "A8 PCIEXBAR 256 Mio | MCFG seg0 1 plages 256 bus | dernier 255 decimal",
+        "A8 ECAM natif 9 fonctions | ponts 0 MSI 2 MSI-X 3 | slots simples 6",
+        "A8 Indices DMA/IRQ incomplets ou discordants 1",
+        "A8 PCI 9/9 fonctions | 11 exclusions bornees",
+        "A8 Ressources attribuees 9 (releve EFI) | enveloppes indeterminees 0",
+        "A8 Carte EFI 126 desc. | exclusions HPET/APIC 3 | RMRR 0",
+        "A8 RID 00000010 DRHD fed90000 partage 9 dont stockage 2 | cible BME Some(1) RMRR false amont None",
+        "A8  Perimetre prudent 9 | opaques 0 BME actifs/? 9 RID RMRR 0 | alias/P2P non clos | DMA/IRQ interdits",
+        "A8 RID 00000018 DRHD fed90000 partage 9 dont stockage 2 | cible BME Some(1) RMRR false amont None",
+        "A8  Perimetre prudent 9 | opaques 0 BME actifs/? 9 RID RMRR 0 | alias/P2P non clos | DMA/IRQ interdits",
+        "A8 RID 00000020 DRHD fed90000 partage 9 dont stockage 2 | cible BME Some(1) RMRR false amont None",
+        "A8  Perimetre prudent 9 | opaques 0 BME actifs/? 9 RID RMRR 0 | alias/P2P non clos | DMA/IRQ interdits",
+        "A8 Portee Ethernet declaree | aucun droit DMA/IRQ",
+        "A8 DRHD fed90000 ? accord ? | exclusions non validees | REFUS decodeur VT-d independant absent",
+        "A8 PI ECAM compatible page e0000000 plage e0000000+10000000 type 1 attr 0000000000000001",
+        "A8  PI capacites 8700000000026001 titulaire reservation coeur DXE",
+        "A8 Retraits verifies RO/NX/UC 738 | retrait incertain 0",
+        "A8 Premier obstacle | decodeur VT-d independant absent",
+        "A8 Pilotes actifs 0 | DMA non attribue",
+        "A8 Mode STANDARD | diagnostic passif | lot COLLECTE",
+        "A8 VERDICT PASSIF OK | arret local | A8 ferme"
+      ],
+      "terminal": {
+        "interne": {
+          "flush_operations": 0,
+          "rd_bytes": 4608,
+          "wr_bytes": 0
+        },
+        "media1": {
+          "flush_operations": 0,
+          "rd_bytes": 8898560,
+          "wr_bytes": 0
+        },
+        "temoin_nvme": {
+          "flush_operations": 0,
+          "rd_bytes": 0,
+          "wr_bytes": 0
+        }
+      },
+      "topologie": "8,sockets=1,cores=4,threads=2",
+      "trace_sha256": "995366b1b12492bdb88bd81c6c5f78c2cf5c1f58cf3034e2506f38f923f323ff"
+    },
+    "mono": {
+      "apics": [
+        0
+      ],
+      "avant": {
+        "interne": {
+          "flush_operations": 0,
+          "rd_bytes": 4608,
+          "wr_bytes": 0
+        },
+        "media1": {
+          "flush_operations": 0,
+          "rd_bytes": 8898560,
+          "wr_bytes": 0
+        },
+        "temoin_nvme": {
+          "flush_operations": 0,
+          "rd_bytes": 0,
+          "wr_bytes": 0
+        }
+      },
+      "carte": {
+        "descripteurs": [
+          [
+            0,
+            196608,
+            0
+          ],
+          [
+            196608,
+            131072,
+            1
+          ],
+          [
+            327680,
+            323584,
+            0
+          ],
+          [
+            651264,
+            4096,
+            1
+          ],
+          [
+            1048576,
+            7340032,
+            0
+          ],
+          [
+            8388608,
+            24576,
+            3
+          ],
+          [
+            8413184,
+            4096,
+            0
+          ],
+          [
+            8417280,
+            4096,
+            3
+          ],
+          [
+            8421376,
+            12288,
+            0
+          ],
+          [
+            8433664,
+            4096,
+            3
+          ],
+          [
+            8437760,
+            20480,
+            0
+          ],
+          [
+            8458240,
+            18870272,
+            3
+          ],
+          [
+            27328512,
+            187117568,
+            0
+          ],
+          [
+            214446080,
+            6787072,
+            6
+          ],
+          [
+            221233152,
+            6754304,
+            5
+          ],
+          [
+            227987456,
+            39845888,
+            0
+          ],
+          [
+            267833344,
+            131072,
+            5
+          ],
+          [
+            267964416,
+            27635712,
+            0
+          ],
+          [
+            295600128,
+            28672,
+            5
+          ],
+          [
+            295628800,
+            8192,
+            0
+          ],
+          [
+            295636992,
+            360448,
+            5
+          ],
+          [
+            295997440,
+            307200,
+            0
+          ],
+          [
+            296304640,
+            10919936,
+            5
+          ],
+          [
+            307224576,
+            8192,
+            0
+          ],
+          [
+            307232768,
+            24576,
+            5
+          ],
+          [
+            307257344,
+            8192,
+            0
+          ],
+          [
+            307265536,
+            1323008,
+            5
+          ],
+          [
+            308588544,
+            8192,
+            0
+          ],
+          [
+            308596736,
+            19529728,
+            5
+          ],
+          [
+            328126464,
+            1048576,
+            1
+          ],
+          [
+            329175040,
+            1048576,
+            1
+          ],
+          [
+            330223616,
+            524288,
+            1
+          ],
+          [
+            330747904,
+            73728,
+            2
+          ],
+          [
+            330821632,
+            524288,
+            3
+          ],
+          [
+            331345920,
+            2101248,
+            5
+          ],
+          [
+            333447168,
+            45056,
+            0
+          ],
+          [
+            333492224,
+            1171456,
+            5
+          ],
+          [
+            334663680,
+            16384,
+            1
+          ],
+          [
+            334680064,
+            8192,
+            3
+          ],
+          [
+            334688256,
+            299008,
+            5
+          ],
+          [
+            334987264,
+            557056,
+            3
+          ],
+          [
+            335544320,
+            67108864,
+            1
+          ],
+          [
+            2147483648,
+            16777216,
+            7
+          ],
+          [
+            3758096384,
+            268435456,
+            1
+          ]
+        ],
+        "sha256": "ef5ba8007894c0cb1636eb66e9af029c7f92e6b57f3403142eeb734595313767"
+      },
+      "cpu": 1,
+      "debut_trace": 208100,
+      "empreintes": {
+        "interne.raw": "bb9f8df61474d25e71fa00722318cd387396ca1736605e1248821cc0de3d3af8",
+        "nvme.raw": "bb9f8df61474d25e71fa00722318cd387396ca1736605e1248821cc0de3d3af8"
+      },
+      "fixture": null,
+      "frontiere": null,
+      "identifiants": [],
+      "image": "6a218e65fe3d397339b0d3c24440b5efb0980474d53e92fcc873d40f1d530006",
+      "lapic": [
+        "SMP LAPIC xAPIC"
+      ],
+      "pages_cpu": null,
+      "pixels": {
+        "divergents": 0,
+        "echelle": 1,
+        "hauteur": 2048,
+        "largeur": 2048,
+        "lignes": 83,
+        "pixels": 4194304
+      },
+      "ram": 384,
+      "serie": [
+        "A8 Console paginee Spleen native | journal RAM",
+        "A8 Surface 2048x2048 | 186 colonnes 93 lignes dont 1 de statut",
+        "A8 CPU en ligne 0001 / 1 | xAPIC etape 5 erreur 0 IRQ 2",
+        "A8 Avant APIC : ticks 66 | capture 65 ticks en 262755 us",
+        "A8 Secure Boot inactif | origine USB UEFI | confiance reduite",
+        "A8 Ressources EFI complet (0) 0000:00:00.0 detail 0002 EFI 0000000000000000",
+        "A8 Plages PCI exclues | incertaines false | imbriquees true | recouvrements non attribues false",
+        "A8 Pont EFI stable | PCIEXBAR 00000000e0000001 | MCHBAR 0000000000000000",
+        "A8 Decodeur EFI actif e0000000 256 Mio | lecture native separee",
+        "A8 Modele SMBIOS : Q35 temoin passif",
+        "A8 CPU QEMU TCG CPU version 2.5+ [00000663]",
+        "A8 RAM utilisable (carte Limine) : 250 Mio",
+        "A8 VT-d : 1 DRHD declares | droits effectifs inconnus",
+        "A8 DMAR declarations : DRHD 1 | RMRR 0 | autres 0",
+        "A8 PCIEXBAR et MCFG concordants | ECAM CPU RO UC NX",
+        "A8 Decodeurs VT-d actifs et stables dans MCHBAR : 0",
+        "A8 ECAM 0010 ACS absent ATS/PRI/PASID 0/0",
+        "A8 ECAM 0018 ACS absent ATS/PRI/PASID 0/0 | taille inconnue ailleurs",
+        "A8 ECAM 0028 ACS absent ATS/PRI/PASID 0/0",
+        "A8 DRHD fed90000 | registres non etablis : decodeur VT-d independant absent",
+        "A8 PCI 0000:00:00.0 8086:29c0 aucun",
+        "A8 PCI 0000:00:01.0 1234:1111 aucun",
+        "A8 PCI 0000:00:02.0 1b36:000d aucun",
+        "A8 PCI 0000:00:03.0 8086:10d3 e1000e 82574L",
+        "A8 PCI BME 1 BAR0 attr 80 | MSI 1/0 MSI-X 1/0",
+        "A8 VT-d : unite candidate partagee avec le stockage",
+        "A8 RID 0018 DRHD fed90000 RMRR 0 USB partage 1",
+        "A8 PCI 0000:00:04.0 8086:100e aucun",
+        "A8 PCI 0000:00:05.0 1b36:0010 aucun",
+        "A8 PCI 0000:00:1f.0 8086:2918 aucun",
+        "A8 PCI 0000:00:1f.2 8086:2922 aucun",
+        "A8 PCI 0000:00:1f.3 8086:2930 aucun",
+        "A8 Heritage USB 0000:0010 BME 1 PCIe 9 ACS absent",
+        "A8 Heritage reseau 0000:0018 BME 1 PCIe 9 ACS absent",
+        "A8 RID 0018 ATS PRI PASID cap/actif 0/0 (bits 1/2/4)",
+        "A8 Heritage reseau 0000:0020 BME 1 PCIe non declare",
+        "A8 Heritage stockage 0000:0028 BME 1 PCIe 9 ACS absent",
+        "A8 Heritage stockage 0000:00fa BME 1 PCIe non declare",
+        "A8 Remise absente : alias, PHY et DMA en vol non prouves",
+        "A8 ACPI IOAPIC : selectionne",
+        "A8 ACPI HPET : conflit",
+        "A8 Pilotes Ethernet identifies en Ring 3 : 1 | actifs : 0",
+        "A8 Q35 temoin passif | CPU 00000663 | 250 Mio | Secure Boot inactif",
+        "A8 Activation refusee : domaine, IRQ, PHY et drainage non prouves",
+        "A8 Developpement | confiance reduite | composants verifies",
+        "A8 Origine USB EFI 0000:00:02.0 route [(0, 0)] LUN None",
+        "A8 USB 7823360 blocs x 512 | ESP 2048+67584 | lecture seule EFI false",
+        "A8 xHCI EFI version 0100 ports 8 RUN 1 HALT 0 xECP 2",
+        "A8 USBLEGSUP 00000000 USBLEGCTLSTS 00000000",
+        "A8 xHCI BAR GCD 1d | exact false MMIO true titulaire PCI false producteur true etape 7 pairs 9",
+        "A8 xHCI natif RO | ports 8 connectes 1 changements 0 RUN false HALT true BIOS None OS None SMI None CRR false DCBAA true EINT true | contextes ou interruption herites",
+        "A8 xHCI IR0 RO | IE true IP true ERSTSZ 1 ERSTBA true ERDP true EHB false",
+        "A8 xHCI DRHD declaree fed90000",
+        "A8 NOVALOGS REFUS | decodeur VT-d independant absent | continuite du port non prouvee | secours QR",
+        "A8 Temps inclusifs us/appels | PCI 81252/1 | MMIO 119/1 | excl 963/738 | VTd 0/0",
+        "A8 Temps inclusifs us/appels | alias 229999/738 | pose 2778/738 | retrait 2499/738",
+        "A8 NovaOS | Diagnostic passif des decodeurs VT-d",
+        "A8 Pont 8086:29c0 rev 00",
+        "A8 PCIEXBAR EFI 00000000e0000001 | MCHBAR EFI 0000000000000000",
+        "A8 CAPID0_A non lu VTDD ?",
+        "A8 Q35 | aucun VT BAR du System Agent expose",
+        "A8 PI complet 1 | PCI 11 exclusions 20 plateforme 6",
+        "A8 PCIEXBAR 256 Mio | MCFG seg0 1 plages 256 bus | dernier 255 decimal",
+        "A8 ECAM natif 9 fonctions | ponts 0 MSI 2 MSI-X 3 | slots simples 6",
+        "A8 Indices DMA/IRQ incomplets ou discordants 1",
+        "A8 PCI 9/9 fonctions | 11 exclusions bornees",
+        "A8 Ressources attribuees 9 (releve EFI) | enveloppes indeterminees 0",
+        "A8 Carte EFI 126 desc. | exclusions HPET/APIC 3 | RMRR 0",
+        "A8 RID 00000010 DRHD fed90000 partage 9 dont stockage 2 | cible BME Some(1) RMRR false amont None",
+        "A8  Perimetre prudent 9 | opaques 0 BME actifs/? 9 RID RMRR 0 | alias/P2P non clos | DMA/IRQ interdits",
+        "A8 RID 00000018 DRHD fed90000 partage 9 dont stockage 2 | cible BME Some(1) RMRR false amont None",
+        "A8  Perimetre prudent 9 | opaques 0 BME actifs/? 9 RID RMRR 0 | alias/P2P non clos | DMA/IRQ interdits",
+        "A8 RID 00000020 DRHD fed90000 partage 9 dont stockage 2 | cible BME Some(1) RMRR false amont None",
+        "A8  Perimetre prudent 9 | opaques 0 BME actifs/? 9 RID RMRR 0 | alias/P2P non clos | DMA/IRQ interdits",
+        "A8 Portee Ethernet declaree | aucun droit DMA/IRQ",
+        "A8 DRHD fed90000 ? accord ? | exclusions non validees | REFUS decodeur VT-d independant absent",
+        "A8 PI ECAM compatible page e0000000 plage e0000000+10000000 type 1 attr 0000000000000001",
+        "A8  PI capacites 8700000000026001 titulaire reservation coeur DXE",
+        "A8 Retraits verifies RO/NX/UC 738 | retrait incertain 0",
+        "A8 Premier obstacle | decodeur VT-d independant absent",
+        "A8 Pilotes actifs 0 | DMA non attribue",
+        "A8 Mode STANDARD | diagnostic passif | lot COLLECTE",
+        "A8 VERDICT PASSIF OK | arret local | A8 ferme"
+      ],
+      "terminal": {
+        "interne": {
+          "flush_operations": 0,
+          "rd_bytes": 4608,
+          "wr_bytes": 0
+        },
+        "media1": {
+          "flush_operations": 0,
+          "rd_bytes": 8898560,
+          "wr_bytes": 0
+        },
+        "temoin_nvme": {
+          "flush_operations": 0,
+          "rd_bytes": 0,
+          "wr_bytes": 0
+        }
+      },
+      "topologie": "1",
+      "trace_sha256": "93bd4a463802d935c8644a896908375b87472bc9a2e0a3f26057ed43b6ec98e0"
+    },
+    "qr": {
+      "apics": [
+        0,
+        1
+      ],
+      "avant": {
+        "interne": {
+          "flush_operations": 0,
+          "rd_bytes": 4608,
+          "wr_bytes": 0
+        },
+        "media1": {
+          "flush_operations": 0,
+          "rd_bytes": 8898560,
+          "wr_bytes": 0
+        },
+        "temoin_nvme": {
+          "flush_operations": 0,
+          "rd_bytes": 0,
+          "wr_bytes": 0
+        }
+      },
+      "carte": {
+        "descripteurs": [
+          [
+            0,
+            4096,
+            0
+          ],
+          [
+            4096,
+            4096,
+            5
+          ],
+          [
+            8192,
+            188416,
+            0
+          ],
+          [
+            196608,
+            131072,
+            1
+          ],
+          [
+            327680,
+            225280,
+            0
+          ],
+          [
+            552960,
+            4096,
+            5
+          ],
+          [
+            557056,
+            90112,
+            0
+          ],
+          [
+            647168,
+            8192,
+            1
+          ],
+          [
+            1048576,
+            7340032,
+            0
+          ],
+          [
+            8388608,
+            24576,
+            3
+          ],
+          [
+            8413184,
+            4096,
+            0
+          ],
+          [
+            8417280,
+            4096,
+            3
+          ],
+          [
+            8421376,
+            12288,
+            0
+          ],
+          [
+            8433664,
+            4096,
+            3
+          ],
+          [
+            8437760,
+            20480,
+            0
+          ],
+          [
+            8458240,
+            18870272,
+            3
+          ],
+          [
+            27328512,
+            187052032,
+            0
+          ],
+          [
+            214380544,
+            6787072,
+            6
+          ],
+          [
+            221167616,
+            6754304,
+            5
+          ],
+          [
+            227921920,
+            39845888,
+            0
+          ],
+          [
+            267767808,
+            131072,
+            5
+          ],
+          [
+            267898880,
+            27684864,
+            0
+          ],
+          [
+            295583744,
+            380928,
+            5
+          ],
+          [
+            295964672,
+            221184,
+            0
+          ],
+          [
+            296185856,
+            12378112,
+            5
+          ],
+          [
+            308563968,
+            8192,
+            0
+          ],
+          [
+            308572160,
+            19554304,
+            5
+          ],
+          [
+            328126464,
+            1048576,
+            1
+          ],
+          [
+            329175040,
+            1048576,
+            1
+          ],
+          [
+            330223616,
+            524288,
+            1
+          ],
+          [
+            330747904,
+            73728,
+            2
+          ],
+          [
+            330821632,
+            524288,
+            3
+          ],
+          [
+            331345920,
+            3252224,
+            5
+          ],
+          [
+            334598144,
+            16384,
+            1
+          ],
+          [
+            334614528,
+            8192,
+            3
+          ],
+          [
+            334622720,
+            331776,
+            5
+          ],
+          [
+            334954496,
+            589824,
+            3
+          ],
+          [
+            335544320,
+            67108864,
+            1
+          ],
+          [
+            2147483648,
+            16777216,
+            7
+          ],
+          [
+            3758096384,
+            268435456,
+            1
+          ]
+        ],
+        "sha256": "e762450c070aab2098ef98e7069d8597f59a72aa15b15f7a956a29ecd72bdf20"
+      },
+      "cpu": 2,
+      "debut_trace": 208100,
+      "empreintes": {
+        "interne.raw": "bb9f8df61474d25e71fa00722318cd387396ca1736605e1248821cc0de3d3af8",
+        "nvme.raw": "bb9f8df61474d25e71fa00722318cd387396ca1736605e1248821cc0de3d3af8"
+      },
+      "fixture": null,
+      "frontiere": null,
+      "identifiants": [],
+      "image": "6a218e65fe3d397339b0d3c24440b5efb0980474d53e92fcc873d40f1d530006",
+      "lapic": [
+        "SMP LAPIC xAPIC"
+      ],
+      "pages_cpu": null,
+      "pixels": {
+        "divergents": 0,
+        "echelle": 1,
+        "hauteur": 2048,
+        "hauteur_planche": 2004,
+        "largeur": 2048,
+        "lignes": 2,
+        "pixels": 90112,
+        "planche": "7d8b5de94d43e4de201d79cc8c33ec0792436061841e6ae58d9dce5233d24552"
+      },
+      "ram": 384,
+      "serie": [
+        "A8 Console paginee Spleen native | journal RAM",
+        "A8 Surface 2048x2048 | 186 colonnes 93 lignes dont 1 de statut",
+        "A8 CPU en ligne 0003 / 2 | xAPIC etape 5 erreur 0 IRQ 2",
+        "A8 Avant APIC : ticks 67 | capture 66 ticks en 265128 us",
+        "A8 Secure Boot inactif | origine USB UEFI | confiance reduite",
+        "A8 Ressources EFI complet (0) 0000:00:00.0 detail 0002 EFI 0000000000000000",
+        "A8 Plages PCI exclues | incertaines false | imbriquees true | recouvrements non attribues false",
+        "A8 Pont EFI stable | PCIEXBAR 00000000e0000001 | MCHBAR 0000000000000000",
+        "A8 Decodeur EFI actif e0000000 256 Mio | lecture native separee",
+        "A8 Modele SMBIOS : Q35 temoin passif",
+        "A8 CPU QEMU TCG CPU version 2.5+ [00000663]",
+        "A8 RAM utilisable (carte Limine) : 250 Mio",
+        "A8 VT-d : 1 DRHD declares | droits effectifs inconnus",
+        "A8 DMAR declarations : DRHD 1 | RMRR 0 | autres 0",
+        "A8 PCIEXBAR et MCFG concordants | ECAM CPU RO UC NX",
+        "A8 Decodeurs VT-d actifs et stables dans MCHBAR : 0",
+        "A8 ECAM 0010 ACS absent ATS/PRI/PASID 0/0",
+        "A8 ECAM 0018 ACS absent ATS/PRI/PASID 0/0 | taille inconnue ailleurs",
+        "A8 ECAM 0028 ACS absent ATS/PRI/PASID 0/0",
+        "A8 DRHD fed90000 | registres non etablis : decodeur VT-d independant absent",
+        "A8 PCI 0000:00:00.0 8086:29c0 aucun",
+        "A8 PCI 0000:00:01.0 1234:1111 aucun",
+        "A8 PCI 0000:00:02.0 1b36:000d aucun",
+        "A8 PCI 0000:00:03.0 8086:10d3 e1000e 82574L",
+        "A8 PCI BME 1 BAR0 attr 80 | MSI 1/0 MSI-X 1/0",
+        "A8 VT-d : unite candidate partagee avec le stockage",
+        "A8 RID 0018 DRHD fed90000 RMRR 0 USB partage 1",
+        "A8 PCI 0000:00:04.0 8086:100e aucun",
+        "A8 PCI 0000:00:05.0 1b36:0010 aucun",
+        "A8 PCI 0000:00:1f.0 8086:2918 aucun",
+        "A8 PCI 0000:00:1f.2 8086:2922 aucun",
+        "A8 PCI 0000:00:1f.3 8086:2930 aucun",
+        "A8 Heritage USB 0000:0010 BME 1 PCIe 9 ACS absent",
+        "A8 Heritage reseau 0000:0018 BME 1 PCIe 9 ACS absent",
+        "A8 RID 0018 ATS PRI PASID cap/actif 0/0 (bits 1/2/4)",
+        "A8 Heritage reseau 0000:0020 BME 1 PCIe non declare",
+        "A8 Heritage stockage 0000:0028 BME 1 PCIe 9 ACS absent",
+        "A8 Heritage stockage 0000:00fa BME 1 PCIe non declare",
+        "A8 Remise absente : alias, PHY et DMA en vol non prouves",
+        "A8 ACPI IOAPIC : selectionne",
+        "A8 ACPI HPET : conflit",
+        "A8 Pilotes Ethernet identifies en Ring 3 : 1 | actifs : 0",
+        "A8 Q35 temoin passif | CPU 00000663 | 250 Mio | Secure Boot inactif",
+        "A8 Activation refusee : domaine, IRQ, PHY et drainage non prouves",
+        "A8 Developpement | confiance reduite | composants verifies",
+        "A8 Origine USB EFI 0000:00:02.0 route [(0, 0)] LUN None",
+        "A8 USB 7823360 blocs x 512 | ESP 2048+67584 | lecture seule EFI false",
+        "A8 xHCI EFI version 0100 ports 8 RUN 1 HALT 0 xECP 2",
+        "A8 USBLEGSUP 00000000 USBLEGCTLSTS 00000000",
+        "A8 xHCI BAR GCD 1d | exact false MMIO true titulaire PCI false producteur true etape 7 pairs 9",
+        "A8 xHCI natif RO | ports 8 connectes 1 changements 0 RUN false HALT true BIOS None OS None SMI None CRR false DCBAA true EINT true | contextes ou interruption herites",
+        "A8 xHCI IR0 RO | IE true IP true ERSTSZ 1 ERSTBA true ERDP true EHB false",
+        "A8 xHCI DRHD declaree fed90000",
+        "A8 NOVALOGS REFUS | decodeur VT-d independant absent | continuite du port non prouvee | secours QR",
+        "A8 Temps inclusifs us/appels | PCI 79363/1 | MMIO 134/1 | excl 992/738 | VTd 0/0",
+        "A8 Temps inclusifs us/appels | alias 232942/738 | pose 3005/738 | retrait 2565/738",
+        "A8 NovaOS | Diagnostic passif des decodeurs VT-d",
+        "A8 Pont 8086:29c0 rev 00",
+        "A8 PCIEXBAR EFI 00000000e0000001 | MCHBAR EFI 0000000000000000",
+        "A8 CAPID0_A non lu VTDD ?",
+        "A8 Q35 | aucun VT BAR du System Agent expose",
+        "A8 PI complet 1 | PCI 11 exclusions 20 plateforme 6",
+        "A8 PCIEXBAR 256 Mio | MCFG seg0 1 plages 256 bus | dernier 255 decimal",
+        "A8 ECAM natif 9 fonctions | ponts 0 MSI 2 MSI-X 3 | slots simples 6",
+        "A8 Indices DMA/IRQ incomplets ou discordants 1",
+        "A8 PCI 9/9 fonctions | 11 exclusions bornees",
+        "A8 Ressources attribuees 9 (releve EFI) | enveloppes indeterminees 0",
+        "A8 Carte EFI 112 desc. | exclusions HPET/APIC 3 | RMRR 0",
+        "A8 RID 00000010 DRHD fed90000 partage 9 dont stockage 2 | cible BME Some(1) RMRR false amont None",
+        "A8  Perimetre prudent 9 | opaques 0 BME actifs/? 9 RID RMRR 0 | alias/P2P non clos | DMA/IRQ interdits",
+        "A8 RID 00000018 DRHD fed90000 partage 9 dont stockage 2 | cible BME Some(1) RMRR false amont None",
+        "A8  Perimetre prudent 9 | opaques 0 BME actifs/? 9 RID RMRR 0 | alias/P2P non clos | DMA/IRQ interdits",
+        "A8 RID 00000020 DRHD fed90000 partage 9 dont stockage 2 | cible BME Some(1) RMRR false amont None",
+        "A8  Perimetre prudent 9 | opaques 0 BME actifs/? 9 RID RMRR 0 | alias/P2P non clos | DMA/IRQ interdits",
+        "A8 Portee Ethernet declaree | aucun droit DMA/IRQ",
+        "A8 DRHD fed90000 ? accord ? | exclusions non validees | REFUS decodeur VT-d independant absent",
+        "A8 PI ECAM compatible page e0000000 plage e0000000+10000000 type 1 attr 0000000000000001",
+        "A8  PI capacites 8700000000026001 titulaire reservation coeur DXE",
+        "A8 Retraits verifies RO/NX/UC 738 | retrait incertain 0",
+        "A8 Premier obstacle | decodeur VT-d independant absent",
+        "A8 Pilotes actifs 0 | DMA non attribue",
+        "A8 Mode QR | EFI et observations natives | lot COLLECTE",
+        "NVCHRONO Zstd 19161 us | rendu 68686 us",
+        "NVPILE 196608 temoin intact",
+        "NVPLAN Zstd 7677 1970 2 7",
+        "NVQR 1/2",
+        "NVQR 2/2",
+        "A8 Collecte PCI QR terminee",
+        "A8 VERDICT PASSIF OK | arret local | A8 ferme"
+      ],
+      "terminal": {
+        "interne": {
+          "flush_operations": 0,
+          "rd_bytes": 4608,
+          "wr_bytes": 0
+        },
+        "media1": {
+          "flush_operations": 0,
+          "rd_bytes": 8898560,
+          "wr_bytes": 0
+        },
+        "temoin_nvme": {
+          "flush_operations": 0,
+          "rd_bytes": 0,
+          "wr_bytes": 0
+        }
+      },
+      "topologie": "2",
+      "trace_sha256": "5387c1dabf48e60b2e1aa2c662dddb2663ec875a862732593bf3296ab7c300c7"
+    },
+    "qr_brut": {
+      "apics": [
+        0,
+        1
+      ],
+      "avant": {
+        "interne": {
+          "flush_operations": 0,
+          "rd_bytes": 4608,
+          "wr_bytes": 0
+        },
+        "media1": {
+          "flush_operations": 0,
+          "rd_bytes": 8898560,
+          "wr_bytes": 0
+        },
+        "temoin_nvme": {
+          "flush_operations": 0,
+          "rd_bytes": 0,
+          "wr_bytes": 0
+        }
+      },
+      "carte": {
+        "descripteurs": [
+          [
+            0,
+            4096,
+            0
+          ],
+          [
+            4096,
+            4096,
+            5
+          ],
+          [
+            8192,
+            188416,
+            0
+          ],
+          [
+            196608,
+            131072,
+            1
+          ],
+          [
+            327680,
+            225280,
+            0
+          ],
+          [
+            552960,
+            4096,
+            5
+          ],
+          [
+            557056,
+            90112,
+            0
+          ],
+          [
+            647168,
+            8192,
+            1
+          ],
+          [
+            1048576,
+            7340032,
+            0
+          ],
+          [
+            8388608,
+            24576,
+            3
+          ],
+          [
+            8413184,
+            4096,
+            0
+          ],
+          [
+            8417280,
+            4096,
+            3
+          ],
+          [
+            8421376,
+            12288,
+            0
+          ],
+          [
+            8433664,
+            4096,
+            3
+          ],
+          [
+            8437760,
+            20480,
+            0
+          ],
+          [
+            8458240,
+            18870272,
+            3
+          ],
+          [
+            27328512,
+            589705216,
+            0
+          ],
+          [
+            617033728,
+            6787072,
+            6
+          ],
+          [
+            623820800,
+            6754304,
+            5
+          ],
+          [
+            630575104,
+            39845888,
+            0
+          ],
+          [
+            670420992,
+            131072,
+            5
+          ],
+          [
+            670552064,
+            27697152,
+            0
+          ],
+          [
+            698249216,
+            380928,
+            5
+          ],
+          [
+            698630144,
+            221184,
+            0
+          ],
+          [
+            698851328,
+            12365824,
+            5
+          ],
+          [
+            711217152,
+            8192,
+            0
+          ],
+          [
+            711225344,
+            19554304,
+            5
+          ],
+          [
+            730779648,
+            1048576,
+            1
+          ],
+          [
+            731828224,
+            1048576,
+            1
+          ],
+          [
+            732876800,
+            524288,
+            1
+          ],
+          [
+            733401088,
+            73728,
+            2
+          ],
+          [
+            733474816,
+            524288,
+            3
+          ],
+          [
+            733999104,
+            3252224,
+            5
+          ],
+          [
+            737251328,
+            16384,
+            1
+          ],
+          [
+            737267712,
+            8192,
+            3
+          ],
+          [
+            737275904,
+            331776,
+            5
+          ],
+          [
+            737607680,
+            589824,
+            3
+          ],
+          [
+            738197504,
+            67108864,
+            1
+          ],
+          [
+            2147483648,
+            16777216,
+            7
+          ],
+          [
+            3758096384,
+            268435456,
+            1
+          ]
+        ],
+        "sha256": "b9177bcdca0fff5c623dfac2624ae9f3f9281281f756578093f15cfafca7f7f4"
+      },
+      "cpu": 2,
+      "debut_trace": 208100,
+      "empreintes": {
+        "interne.raw": "bb9f8df61474d25e71fa00722318cd387396ca1736605e1248821cc0de3d3af8",
+        "nvme.raw": "bb9f8df61474d25e71fa00722318cd387396ca1736605e1248821cc0de3d3af8"
+      },
+      "fixture": null,
+      "frontiere": null,
+      "identifiants": [],
+      "image": "6a218e65fe3d397339b0d3c24440b5efb0980474d53e92fcc873d40f1d530006",
+      "lapic": [
+        "SMP LAPIC xAPIC"
+      ],
+      "pages_cpu": null,
+      "pixels": {
+        "divergents": 0,
+        "echelle": 1,
+        "hauteur": 2048,
+        "hauteur_planche": 2004,
+        "largeur": 2048,
+        "lignes": 2,
+        "pixels": 90112,
+        "planche": "fa9514ab295ccdc6137f9e2e5f7525b5b6335ea010b1e4d35d06c5ff25356465"
+      },
+      "ram": 768,
+      "serie": [
+        "A8 Console paginee Spleen native | journal RAM",
+        "A8 Surface 2048x2048 | 186 colonnes 93 lignes dont 1 de statut",
+        "A8 CPU en ligne 0003 / 2 | xAPIC etape 5 erreur 0 IRQ 2",
+        "A8 Avant APIC : ticks 130 | capture 129 ticks en 517315 us",
+        "A8 Secure Boot inactif | origine USB UEFI | confiance reduite",
+        "A8 Ressources EFI complet (0) 0000:00:00.0 detail 0002 EFI 0000000000000000",
+        "A8 Plages PCI exclues | incertaines false | imbriquees true | recouvrements non attribues false",
+        "A8 Pont EFI stable | PCIEXBAR 00000000e0000001 | MCHBAR 0000000000000000",
+        "A8 Decodeur EFI actif e0000000 256 Mio | lecture native separee",
+        "A8 Modele SMBIOS : Q35 temoin passif",
+        "A8 CPU QEMU TCG CPU version 2.5+ [00000663]",
+        "A8 RAM utilisable (carte Limine) : 634 Mio",
+        "A8 VT-d : 1 DRHD declares | droits effectifs inconnus",
+        "A8 DMAR declarations : DRHD 1 | RMRR 0 | autres 0",
+        "A8 PCIEXBAR et MCFG concordants | ECAM CPU RO UC NX",
+        "A8 Decodeurs VT-d actifs et stables dans MCHBAR : 0",
+        "A8 ECAM 0010 ACS absent ATS/PRI/PASID 0/0",
+        "A8 ECAM 0018 ACS absent ATS/PRI/PASID 0/0 | taille inconnue ailleurs",
+        "A8 ECAM 0028 ACS absent ATS/PRI/PASID 0/0",
+        "A8 DRHD fed90000 | registres non etablis : decodeur VT-d independant absent",
+        "A8 PCI 0000:00:00.0 8086:29c0 aucun",
+        "A8 PCI 0000:00:01.0 1234:1111 aucun",
+        "A8 PCI 0000:00:02.0 1b36:000d aucun",
+        "A8 PCI 0000:00:03.0 8086:10d3 e1000e 82574L",
+        "A8 PCI BME 1 BAR0 attr 80 | MSI 1/0 MSI-X 1/0",
+        "A8 VT-d : unite candidate partagee avec le stockage",
+        "A8 RID 0018 DRHD fed90000 RMRR 0 USB partage 1",
+        "A8 PCI 0000:00:04.0 8086:100e aucun",
+        "A8 PCI 0000:00:05.0 1b36:0010 aucun",
+        "A8 PCI 0000:00:1f.0 8086:2918 aucun",
+        "A8 PCI 0000:00:1f.2 8086:2922 aucun",
+        "A8 PCI 0000:00:1f.3 8086:2930 aucun",
+        "A8 Heritage USB 0000:0010 BME 1 PCIe 9 ACS absent",
+        "A8 Heritage reseau 0000:0018 BME 1 PCIe 9 ACS absent",
+        "A8 RID 0018 ATS PRI PASID cap/actif 0/0 (bits 1/2/4)",
+        "A8 Heritage reseau 0000:0020 BME 1 PCIe non declare",
+        "A8 Heritage stockage 0000:0028 BME 1 PCIe 9 ACS absent",
+        "A8 Heritage stockage 0000:00fa BME 1 PCIe non declare",
+        "A8 Remise absente : alias, PHY et DMA en vol non prouves",
+        "A8 ACPI IOAPIC : selectionne",
+        "A8 ACPI HPET : conflit",
+        "A8 Pilotes Ethernet identifies en Ring 3 : 1 | actifs : 0",
+        "A8 Q35 temoin passif | CPU 00000663 | 634 Mio | Secure Boot inactif",
+        "A8 Activation refusee : domaine, IRQ, PHY et drainage non prouves",
+        "A8 Developpement | confiance reduite | composants verifies",
+        "A8 Origine USB EFI 0000:00:02.0 route [(0, 0)] LUN None",
+        "A8 USB 7823360 blocs x 512 | ESP 2048+67584 | lecture seule EFI false",
+        "A8 xHCI EFI version 0100 ports 8 RUN 1 HALT 0 xECP 2",
+        "A8 USBLEGSUP 00000000 USBLEGCTLSTS 00000000",
+        "A8 xHCI BAR GCD 1d | exact false MMIO true titulaire PCI false producteur true etape 7 pairs 9",
+        "A8 xHCI natif RO | ports 8 connectes 1 changements 0 RUN false HALT true BIOS None OS None SMI None CRR false DCBAA true EINT true | contextes ou interruption herites",
+        "A8 xHCI IR0 RO | IE true IP true ERSTSZ 1 ERSTBA true ERDP true EHB false",
+        "A8 xHCI DRHD declaree fed90000",
+        "A8 NOVALOGS REFUS | decodeur VT-d independant absent | continuite du port non prouvee | secours QR",
+        "A8 Temps inclusifs us/appels | PCI 154894/1 | MMIO 117/1 | excl 1071/738 | VTd 0/0",
+        "A8 Temps inclusifs us/appels | alias 483517/738 | pose 2933/738 | retrait 2462/738",
+        "A8 NovaOS | Diagnostic passif des decodeurs VT-d",
+        "A8 Pont 8086:29c0 rev 00",
+        "A8 PCIEXBAR EFI 00000000e0000001 | MCHBAR EFI 0000000000000000",
+        "A8 CAPID0_A non lu VTDD ?",
+        "A8 Q35 | aucun VT BAR du System Agent expose",
+        "A8 PI complet 1 | PCI 11 exclusions 20 plateforme 6",
+        "A8 PCIEXBAR 256 Mio | MCFG seg0 1 plages 256 bus | dernier 255 decimal",
+        "A8 ECAM natif 9 fonctions | ponts 0 MSI 2 MSI-X 3 | slots simples 6",
+        "A8 Indices DMA/IRQ incomplets ou discordants 1",
+        "A8 PCI 9/9 fonctions | 11 exclusions bornees",
+        "A8 Ressources attribuees 9 (releve EFI) | enveloppes indeterminees 0",
+        "A8 Carte EFI 112 desc. | exclusions HPET/APIC 3 | RMRR 0",
+        "A8 RID 00000010 DRHD fed90000 partage 9 dont stockage 2 | cible BME Some(1) RMRR false amont None",
+        "A8  Perimetre prudent 9 | opaques 0 BME actifs/? 9 RID RMRR 0 | alias/P2P non clos | DMA/IRQ interdits",
+        "A8 RID 00000018 DRHD fed90000 partage 9 dont stockage 2 | cible BME Some(1) RMRR false amont None",
+        "A8  Perimetre prudent 9 | opaques 0 BME actifs/? 9 RID RMRR 0 | alias/P2P non clos | DMA/IRQ interdits",
+        "A8 RID 00000020 DRHD fed90000 partage 9 dont stockage 2 | cible BME Some(1) RMRR false amont None",
+        "A8  Perimetre prudent 9 | opaques 0 BME actifs/? 9 RID RMRR 0 | alias/P2P non clos | DMA/IRQ interdits",
+        "A8 Portee Ethernet declaree | aucun droit DMA/IRQ",
+        "A8 DRHD fed90000 ? accord ? | exclusions non validees | REFUS decodeur VT-d independant absent",
+        "A8 PI ECAM compatible page e0000000 plage e0000000+10000000 type 1 attr 0000000000000001",
+        "A8  PI capacites 8700000000026001 titulaire reservation coeur DXE",
+        "A8 Retraits verifies RO/NX/UC 738 | retrait incertain 0",
+        "A8 Premier obstacle | decodeur VT-d independant absent",
+        "A8 Pilotes actifs 0 | DMA non attribue",
+        "A8 Mode QR | EFI et observations natives | lot COLLECTE",
+        "NVCHRONO Zstd 0 us | rendu 203553 us",
+        "NVPILE 65536 temoin intact",
+        "NVPLAN brut 7677 7677 5 4",
+        "NVQR 1/5",
+        "NVQR 2/5",
+        "NVQR 3/5",
+        "NVQR 4/5",
+        "NVQR 5/5",
+        "A8 Collecte PCI QR terminee",
+        "A8 VERDICT PASSIF OK | arret local | A8 ferme"
+      ],
+      "terminal": {
+        "interne": {
+          "flush_operations": 0,
+          "rd_bytes": 4608,
+          "wr_bytes": 0
+        },
+        "media1": {
+          "flush_operations": 0,
+          "rd_bytes": 8898560,
+          "wr_bytes": 0
+        },
+        "temoin_nvme": {
+          "flush_operations": 0,
+          "rd_bytes": 0,
+          "wr_bytes": 0
+        }
+      },
+      "topologie": "2",
+      "trace_sha256": "f3bbaed4ee22b10e9b6b9eaaa1fc5b2e696a16b7ee22d4fcb0bae8ca13ccf273"
+    },
+    "qr_fragment": {
+      "apics": [
+        0,
+        2,
+        4,
+        6
+      ],
+      "avant": {
+        "interne": {
+          "flush_operations": 0,
+          "rd_bytes": 4608,
+          "wr_bytes": 0
+        },
+        "media1": {
+          "flush_operations": 0,
+          "rd_bytes": 8898560,
+          "wr_bytes": 0
+        },
+        "temoin_nvme": {
+          "flush_operations": 0,
+          "rd_bytes": 0,
+          "wr_bytes": 0
+        }
+      },
+      "carte": {
+        "descripteurs": [
+          [
+            0,
+            4096,
+            0
+          ],
+          [
+            4096,
+            4096,
+            5
+          ],
+          [
+            8192,
+            188416,
+            0
+          ],
+          [
+            196608,
+            131072,
+            1
+          ],
+          [
+            327680,
+            225280,
+            0
+          ],
+          [
+            552960,
+            4096,
+            5
+          ],
+          [
+            557056,
+            90112,
+            0
+          ],
+          [
+            647168,
+            8192,
+            1
+          ],
+          [
+            1048576,
+            7340032,
+            0
+          ],
+          [
+            8388608,
+            24576,
+            3
+          ],
+          [
+            8413184,
+            4096,
+            0
+          ],
+          [
+            8417280,
+            4096,
+            3
+          ],
+          [
+            8421376,
+            12288,
+            0
+          ],
+          [
+            8433664,
+            4096,
+            3
+          ],
+          [
+            8437760,
+            20480,
+            0
+          ],
+          [
+            8458240,
+            18870272,
+            3
+          ],
+          [
+            27328512,
+            186658816,
+            0
+          ],
+          [
+            213987328,
+            6787072,
+            6
+          ],
+          [
+            220774400,
+            6754304,
+            5
+          ],
+          [
+            227528704,
+            39845888,
+            0
+          ],
+          [
+            267374592,
+            131072,
+            5
+          ],
+          [
+            267505664,
+            479232,
+            0
+          ],
+          [
+            267984896,
+            303104,
+            5
+          ],
+          [
+            268288000,
+            27230208,
+            0
+          ],
+          [
+            295518208,
+            12980224,
+            5
+          ],
+          [
+            308498432,
+            8192,
+            0
+          ],
+          [
+            308506624,
+            19619840,
+            5
+          ],
+          [
+            328126464,
+            1048576,
+            1
+          ],
+          [
+            329175040,
+            1048576,
+            1
+          ],
+          [
+            330223616,
+            524288,
+            1
+          ],
+          [
+            330747904,
+            73728,
+            2
+          ],
+          [
+            330821632,
+            524288,
+            3
+          ],
+          [
+            331345920,
+            2859008,
+            5
+          ],
+          [
+            334204928,
+            16384,
+            1
+          ],
+          [
+            334221312,
+            8192,
+            3
+          ],
+          [
+            334229504,
+            528384,
+            5
+          ],
+          [
+            334757888,
+            786432,
+            3
+          ],
+          [
+            335544320,
+            67108864,
+            1
+          ],
+          [
+            2147483648,
+            16777216,
+            7
+          ],
+          [
+            3758096384,
+            268435456,
+            1
+          ]
+        ],
+        "sha256": "987679555587d1adc29076268b8fff62818224f1517fbf4d1552bc4e457475ac"
+      },
+      "cpu": 4,
+      "debut_trace": 208100,
+      "empreintes": {
+        "interne.raw": "bb9f8df61474d25e71fa00722318cd387396ca1736605e1248821cc0de3d3af8",
+        "nvme.raw": "bb9f8df61474d25e71fa00722318cd387396ca1736605e1248821cc0de3d3af8"
+      },
+      "fixture": {
+        "base": 213987328,
+        "coupure": 4224,
+        "entrees_avant": 40,
+        "longueur": 6787072,
+        "type": 6
+      },
+      "frontiere": null,
+      "identifiants": [],
+      "image": "6a218e65fe3d397339b0d3c24440b5efb0980474d53e92fcc873d40f1d530006",
+      "lapic": [
+        "SMP LAPIC xAPIC"
+      ],
+      "pages_cpu": null,
+      "pixels": {
+        "divergents": 0,
+        "echelle": 1,
+        "hauteur": 2048,
+        "hauteur_planche": 2004,
+        "largeur": 2048,
+        "lignes": 2,
+        "pixels": 90112,
+        "planche": "7d8b5de94d43e4de201d79cc8c33ec0792436061841e6ae58d9dce5233d24552"
+      },
+      "ram": 384,
+      "serie": [
+        "A8 Console paginee Spleen native | journal RAM",
+        "A8 Surface 2048x2048 | 186 colonnes 93 lignes dont 1 de statut",
+        "A8 CPU en ligne 000f / 4 | xAPIC etape 5 erreur 0 IRQ 2",
+        "A8 Avant APIC : ticks 68 | capture 67 ticks en 270814 us",
+        "A8 Secure Boot inactif | origine USB UEFI | confiance reduite",
+        "A8 Ressources EFI complet (0) 0000:00:00.0 detail 0002 EFI 0000000000000000",
+        "A8 Plages PCI exclues | incertaines false | imbriquees true | recouvrements non attribues false",
+        "A8 Pont EFI stable | PCIEXBAR 00000000e0000001 | MCHBAR 0000000000000000",
+        "A8 Decodeur EFI actif e0000000 256 Mio | lecture native separee",
+        "A8 Modele SMBIOS : Q35 temoin passif",
+        "A8 CPU QEMU TCG CPU version 2.5+ [00000663]",
+        "A8 RAM utilisable (carte Limine) : 249 Mio",
+        "A8 VT-d : 1 DRHD declares | droits effectifs inconnus",
+        "A8 DMAR declarations : DRHD 1 | RMRR 0 | autres 0",
+        "A8 PCIEXBAR et MCFG concordants | ECAM CPU RO UC NX",
+        "A8 Decodeurs VT-d actifs et stables dans MCHBAR : 0",
+        "A8 ECAM 0010 ACS absent ATS/PRI/PASID 0/0",
+        "A8 ECAM 0018 ACS absent ATS/PRI/PASID 0/0 | taille inconnue ailleurs",
+        "A8 ECAM 0028 ACS absent ATS/PRI/PASID 0/0",
+        "A8 DRHD fed90000 | registres non etablis : decodeur VT-d independant absent",
+        "A8 PCI 0000:00:00.0 8086:29c0 aucun",
+        "A8 PCI 0000:00:01.0 1234:1111 aucun",
+        "A8 PCI 0000:00:02.0 1b36:000d aucun",
+        "A8 PCI 0000:00:03.0 8086:10d3 e1000e 82574L",
+        "A8 PCI BME 1 BAR0 attr 80 | MSI 1/0 MSI-X 1/0",
+        "A8 VT-d : unite candidate partagee avec le stockage",
+        "A8 RID 0018 DRHD fed90000 RMRR 0 USB partage 1",
+        "A8 PCI 0000:00:04.0 8086:100e aucun",
+        "A8 PCI 0000:00:05.0 1b36:0010 aucun",
+        "A8 PCI 0000:00:1f.0 8086:2918 aucun",
+        "A8 PCI 0000:00:1f.2 8086:2922 aucun",
+        "A8 PCI 0000:00:1f.3 8086:2930 aucun",
+        "A8 Heritage USB 0000:0010 BME 1 PCIe 9 ACS absent",
+        "A8 Heritage reseau 0000:0018 BME 1 PCIe 9 ACS absent",
+        "A8 RID 0018 ATS PRI PASID cap/actif 0/0 (bits 1/2/4)",
+        "A8 Heritage reseau 0000:0020 BME 1 PCIe non declare",
+        "A8 Heritage stockage 0000:0028 BME 1 PCIe 9 ACS absent",
+        "A8 Heritage stockage 0000:00fa BME 1 PCIe non declare",
+        "A8 Remise absente : alias, PHY et DMA en vol non prouves",
+        "A8 ACPI IOAPIC : selectionne",
+        "A8 ACPI HPET : conflit",
+        "A8 Pilotes Ethernet identifies en Ring 3 : 1 | actifs : 0",
+        "A8 Q35 temoin passif | CPU 00000663 | 249 Mio | Secure Boot inactif",
+        "A8 Activation refusee : domaine, IRQ, PHY et drainage non prouves",
+        "A8 Developpement | confiance reduite | composants verifies",
+        "A8 Origine USB EFI 0000:00:02.0 route [(0, 0)] LUN None",
+        "A8 USB 7823360 blocs x 512 | ESP 2048+67584 | lecture seule EFI false",
+        "A8 xHCI EFI version 0100 ports 8 RUN 1 HALT 0 xECP 2",
+        "A8 USBLEGSUP 00000000 USBLEGCTLSTS 00000000",
+        "A8 xHCI BAR GCD 1d | exact false MMIO true titulaire PCI false producteur true etape 7 pairs 9",
+        "A8 xHCI natif RO | ports 8 connectes 1 changements 0 RUN false HALT true BIOS None OS None SMI None CRR false DCBAA true EINT true | contextes ou interruption herites",
+        "A8 xHCI IR0 RO | IE true IP true ERSTSZ 1 ERSTBA true ERDP true EHB false",
+        "A8 xHCI DRHD declaree fed90000",
+        "A8 NOVALOGS REFUS | decodeur VT-d independant absent | continuite du port non prouvee | secours QR",
+        "A8 Temps inclusifs us/appels | PCI 81296/1 | MMIO 126/1 | excl 948/738 | VTd 0/0",
+        "A8 Temps inclusifs us/appels | alias 235508/738 | pose 2945/738 | retrait 2774/738",
+        "A8 NovaOS | Diagnostic passif des decodeurs VT-d",
+        "A8 Pont 8086:29c0 rev 00",
+        "A8 PCIEXBAR EFI 00000000e0000001 | MCHBAR EFI 0000000000000000",
+        "A8 CAPID0_A non lu VTDD ?",
+        "A8 Q35 | aucun VT BAR du System Agent expose",
+        "A8 PI complet 1 | PCI 11 exclusions 20 plateforme 6",
+        "A8 PCIEXBAR 256 Mio | MCFG seg0 1 plages 256 bus | dernier 255 decimal",
+        "A8 ECAM natif 9 fonctions | ponts 0 MSI 2 MSI-X 3 | slots simples 6",
+        "A8 Indices DMA/IRQ incomplets ou discordants 1",
+        "A8 PCI 9/9 fonctions | 11 exclusions bornees",
+        "A8 Ressources attribuees 9 (releve EFI) | enveloppes indeterminees 0",
+        "A8 Carte EFI 116 desc. | exclusions HPET/APIC 3 | RMRR 0",
+        "A8 RID 00000010 DRHD fed90000 partage 9 dont stockage 2 | cible BME Some(1) RMRR false amont None",
+        "A8  Perimetre prudent 9 | opaques 0 BME actifs/? 9 RID RMRR 0 | alias/P2P non clos | DMA/IRQ interdits",
+        "A8 RID 00000018 DRHD fed90000 partage 9 dont stockage 2 | cible BME Some(1) RMRR false amont None",
+        "A8  Perimetre prudent 9 | opaques 0 BME actifs/? 9 RID RMRR 0 | alias/P2P non clos | DMA/IRQ interdits",
+        "A8 RID 00000020 DRHD fed90000 partage 9 dont stockage 2 | cible BME Some(1) RMRR false amont None",
+        "A8  Perimetre prudent 9 | opaques 0 BME actifs/? 9 RID RMRR 0 | alias/P2P non clos | DMA/IRQ interdits",
+        "A8 Portee Ethernet declaree | aucun droit DMA/IRQ",
+        "A8 DRHD fed90000 ? accord ? | exclusions non validees | REFUS decodeur VT-d independant absent",
+        "A8 PI ECAM compatible page e0000000 plage e0000000+10000000 type 1 attr 0000000000000001",
+        "A8  PI capacites 8700000000026001 titulaire reservation coeur DXE",
+        "A8 Retraits verifies RO/NX/UC 738 | retrait incertain 0",
+        "A8 Premier obstacle | decodeur VT-d independant absent",
+        "A8 Pilotes actifs 0 | DMA non attribue",
+        "A8 Mode QR | EFI et observations natives | lot COLLECTE",
+        "NVCHRONO Zstd 24323 us | rendu 71461 us",
+        "NVPILE 196608 temoin intact",
+        "NVPLAN Zstd 7677 1970 2 7",
+        "NVQR 1/2",
+        "NVQR 2/2",
+        "A8 Collecte PCI QR terminee",
+        "A8 VERDICT PASSIF OK | arret local | A8 ferme"
+      ],
+      "terminal": {
+        "interne": {
+          "flush_operations": 0,
+          "rd_bytes": 4608,
+          "wr_bytes": 0
+        },
+        "media1": {
+          "flush_operations": 0,
+          "rd_bytes": 8898560,
+          "wr_bytes": 0
+        },
+        "temoin_nvme": {
+          "flush_operations": 0,
+          "rd_bytes": 0,
+          "wr_bytes": 0
+        }
+      },
+      "topologie": "1,maxcpus=8,sockets=1,cores=4,threads=2",
+      "trace_sha256": "5a973be1e15dc7c99576cdebbcfb18ee52e2f2dc5680913708d9044f33636602"
+    },
+    "qr_haut": {
+      "apics": [
+        0,
+        1
+      ],
+      "avant": {
+        "interne": {
+          "flush_operations": 0,
+          "rd_bytes": 4608,
+          "wr_bytes": 0
+        },
+        "media1": {
+          "flush_operations": 0,
+          "rd_bytes": 8898560,
+          "wr_bytes": 0
+        },
+        "temoin_nvme": {
+          "flush_operations": 0,
+          "rd_bytes": 0,
+          "wr_bytes": 0
+        }
+      },
+      "carte": {
+        "descripteurs": [
+          [
+            0,
+            4096,
+            0
+          ],
+          [
+            4096,
+            4096,
+            5
+          ],
+          [
+            8192,
+            188416,
+            0
+          ],
+          [
+            196608,
+            131072,
+            1
+          ],
+          [
+            327680,
+            225280,
+            0
+          ],
+          [
+            552960,
+            4096,
+            5
+          ],
+          [
+            557056,
+            90112,
+            0
+          ],
+          [
+            647168,
+            8192,
+            1
+          ],
+          [
+            1048576,
+            7340032,
+            0
+          ],
+          [
+            8388608,
+            24576,
+            3
+          ],
+          [
+            8413184,
+            4096,
+            0
+          ],
+          [
+            8417280,
+            4096,
+            3
+          ],
+          [
+            8421376,
+            12288,
+            0
+          ],
+          [
+            8433664,
+            4096,
+            3
+          ],
+          [
+            8437760,
+            20480,
+            0
+          ],
+          [
+            8458240,
+            18870272,
+            3
+          ],
+          [
+            27328512,
+            321269760,
+            0
+          ],
+          [
+            348598272,
+            6787072,
+            6
+          ],
+          [
+            355385344,
+            6754304,
+            5
+          ],
+          [
+            362139648,
+            39845888,
+            0
+          ],
+          [
+            401985536,
+            131072,
+            5
+          ],
+          [
+            402116608,
+            27684864,
+            0
+          ],
+          [
+            429801472,
+            380928,
+            5
+          ],
+          [
+            430182400,
+            217088,
+            0
+          ],
+          [
+            430399488,
+            12935168,
+            5
+          ],
+          [
+            443334656,
+            8192,
+            0
+          ],
+          [
+            443342848,
+            19001344,
+            5
+          ],
+          [
+            462344192,
+            1048576,
+            1
+          ],
+          [
+            463392768,
+            1048576,
+            1
+          ],
+          [
+            464441344,
+            524288,
+            1
+          ],
+          [
+            464965632,
+            73728,
+            2
+          ],
+          [
+            465039360,
+            524288,
+            3
+          ],
+          [
+            465563648,
+            3252224,
+            5
+          ],
+          [
+            468815872,
+            16384,
+            1
+          ],
+          [
+            468832256,
+            8192,
+            3
+          ],
+          [
+            468840448,
+            331776,
+            5
+          ],
+          [
+            469172224,
+            589824,
+            3
+          ],
+          [
+            469762048,
+            67108864,
+            1
+          ],
+          [
+            2147483648,
+            16777216,
+            7
+          ],
+          [
+            3758096384,
+            268435456,
+            1
+          ],
+          [
+            4294967296,
+            268435456,
+            0
+          ]
+        ],
+        "sha256": "cea535e114de5bde41d451642ed0d3c2f4469089ca320b6d2f905d8ca70f8cca"
+      },
+      "cpu": 2,
+      "debut_trace": 208100,
+      "empreintes": {
+        "interne.raw": "bb9f8df61474d25e71fa00722318cd387396ca1736605e1248821cc0de3d3af8",
+        "nvme.raw": "bb9f8df61474d25e71fa00722318cd387396ca1736605e1248821cc0de3d3af8"
+      },
+      "fixture": null,
+      "frontiere": {
+        "chemin": [
+          [
+            39,
+            467937280,
+            467898407
+          ],
+          [
+            30,
+            467898400,
+            467689479
+          ],
+          [
+            21,
+            467689472,
+            4294967427
+          ]
+        ],
+        "efi": [
+          [
+            7,
+            4294967296,
+            65536,
+            15
+          ]
+        ],
+        "offset": 18446603336221196288,
+        "physique": 4294967296,
+        "ram": [
+          4294967296,
+          268435456,
+          0
+        ],
+        "va": 18446603340516163584
+      },
+      "identifiants": [],
+      "image": "6a218e65fe3d397339b0d3c24440b5efb0980474d53e92fcc873d40f1d530006",
+      "lapic": [
+        "SMP LAPIC xAPIC"
+      ],
+      "pages_cpu": null,
+      "pixels": {
+        "divergents": 0,
+        "echelle": 1,
+        "hauteur": 2048,
+        "hauteur_planche": 2004,
+        "largeur": 2048,
+        "lignes": 2,
+        "pixels": 90112,
+        "planche": "2085c2c0437121ad14d2686658c0896327dcdaebcf6d532787b81a064a2557be"
+      },
+      "ram": 768,
+      "serie": [
+        "A8 Console paginee Spleen native | journal RAM",
+        "A8 Surface 2048x2048 | 186 colonnes 93 lignes dont 1 de statut",
+        "A8 CPU en ligne 0003 / 2 | xAPIC etape 5 erreur 0 IRQ 2",
+        "A8 Avant APIC : ticks 135 | capture 134 ticks en 537534 us",
+        "A8 Secure Boot inactif | origine USB UEFI | confiance reduite",
+        "A8 Ressources EFI complet (0) 0000:00:00.0 detail 0002 EFI 0000000000000000",
+        "A8 Plages PCI exclues | incertaines false | imbriquees true | recouvrements non attribues false",
+        "A8 Pont EFI stable | PCIEXBAR 00000000e0000001 | MCHBAR 0000000000000000",
+        "A8 Decodeur EFI actif e0000000 256 Mio | lecture native separee",
+        "A8 Modele SMBIOS : Q35 temoin passif",
+        "A8 CPU QEMU TCG CPU version 2.5+ [00000663]",
+        "A8 RAM utilisable (carte Limine) : 634 Mio",
+        "A8 VT-d : 1 DRHD declares | droits effectifs inconnus",
+        "A8 DMAR declarations : DRHD 1 | RMRR 0 | autres 0",
+        "A8 PCIEXBAR et MCFG concordants | ECAM CPU RO UC NX",
+        "A8 Decodeurs VT-d actifs et stables dans MCHBAR : 0",
+        "A8 ECAM 0010 ACS absent ATS/PRI/PASID 0/0",
+        "A8 ECAM 0018 ACS absent ATS/PRI/PASID 0/0 | taille inconnue ailleurs",
+        "A8 ECAM 0028 ACS absent ATS/PRI/PASID 0/0",
+        "A8 DRHD fed90000 | registres non etablis : decodeur VT-d independant absent",
+        "A8 PCI 0000:00:00.0 8086:29c0 aucun",
+        "A8 PCI 0000:00:01.0 1234:1111 aucun",
+        "A8 PCI 0000:00:02.0 1b36:000d aucun",
+        "A8 PCI 0000:00:03.0 8086:10d3 e1000e 82574L",
+        "A8 PCI BME 1 BAR0 attr 80 | MSI 1/0 MSI-X 1/0",
+        "A8 VT-d : unite candidate partagee avec le stockage",
+        "A8 RID 0018 DRHD fed90000 RMRR 0 USB partage 1",
+        "A8 PCI 0000:00:04.0 8086:100e aucun",
+        "A8 PCI 0000:00:05.0 1b36:0010 aucun",
+        "A8 PCI 0000:00:1f.0 8086:2918 aucun",
+        "A8 PCI 0000:00:1f.2 8086:2922 aucun",
+        "A8 PCI 0000:00:1f.3 8086:2930 aucun",
+        "A8 Heritage USB 0000:0010 BME 1 PCIe 9 ACS absent",
+        "A8 Heritage reseau 0000:0018 BME 1 PCIe 9 ACS absent",
+        "A8 RID 0018 ATS PRI PASID cap/actif 0/0 (bits 1/2/4)",
+        "A8 Heritage reseau 0000:0020 BME 1 PCIe non declare",
+        "A8 Heritage stockage 0000:0028 BME 1 PCIe 9 ACS absent",
+        "A8 Heritage stockage 0000:00fa BME 1 PCIe non declare",
+        "A8 Remise absente : alias, PHY et DMA en vol non prouves",
+        "A8 ACPI IOAPIC : selectionne",
+        "A8 ACPI HPET : conflit",
+        "A8 Pilotes Ethernet identifies en Ring 3 : 1 | actifs : 0",
+        "A8 Q35 temoin passif | CPU 00000663 | 634 Mio | Secure Boot inactif",
+        "A8 Activation refusee : domaine, IRQ, PHY et drainage non prouves",
+        "A8 Developpement | confiance reduite | composants verifies",
+        "A8 Origine USB EFI 0000:00:02.0 route [(0, 0)] LUN None",
+        "A8 USB 7823360 blocs x 512 | ESP 2048+67584 | lecture seule EFI false",
+        "A8 xHCI EFI version 0100 ports 8 RUN 1 HALT 0 xECP 2",
+        "A8 USBLEGSUP 00000000 USBLEGCTLSTS 00000000",
+        "A8 xHCI BAR GCD 1d | exact false MMIO true titulaire PCI false producteur true etape 7 pairs 9",
+        "A8 xHCI natif RO | ports 8 connectes 1 changements 0 RUN false HALT true BIOS None OS None SMI None CRR false DCBAA true EINT true | contextes ou interruption herites",
+        "A8 xHCI IR0 RO | IE true IP true ERSTSZ 1 ERSTBA true ERDP true EHB false",
+        "A8 xHCI DRHD declaree fed90000",
+        "A8 NOVALOGS REFUS | decodeur VT-d independant absent | continuite du port non prouvee | secours QR",
+        "A8 Temps inclusifs us/appels | PCI 156787/1 | MMIO 157/1 | excl 1102/738 | VTd 0/0",
+        "A8 Temps inclusifs us/appels | alias 503044/738 | pose 3277/738 | retrait 2715/738",
+        "A8 NovaOS | Diagnostic passif des decodeurs VT-d",
+        "A8 Pont 8086:29c0 rev 00",
+        "A8 PCIEXBAR EFI 00000000e0000001 | MCHBAR EFI 0000000000000000",
+        "A8 CAPID0_A non lu VTDD ?",
+        "A8 Q35 | aucun VT BAR du System Agent expose",
+        "A8 PI complet 1 | PCI 11 exclusions 21 plateforme 6",
+        "A8 PCIEXBAR 256 Mio | MCFG seg0 1 plages 256 bus | dernier 255 decimal",
+        "A8 ECAM natif 9 fonctions | ponts 0 MSI 2 MSI-X 3 | slots simples 6",
+        "A8 Indices DMA/IRQ incomplets ou discordants 1",
+        "A8 PCI 9/9 fonctions | 11 exclusions bornees",
+        "A8 Ressources attribuees 9 (releve EFI) | enveloppes indeterminees 0",
+        "A8 Carte EFI 114 desc. | exclusions HPET/APIC 3 | RMRR 0",
+        "A8 RID 00000010 DRHD fed90000 partage 9 dont stockage 2 | cible BME Some(1) RMRR false amont None",
+        "A8  Perimetre prudent 9 | opaques 0 BME actifs/? 9 RID RMRR 0 | alias/P2P non clos | DMA/IRQ interdits",
+        "A8 RID 00000018 DRHD fed90000 partage 9 dont stockage 2 | cible BME Some(1) RMRR false amont None",
+        "A8  Perimetre prudent 9 | opaques 0 BME actifs/? 9 RID RMRR 0 | alias/P2P non clos | DMA/IRQ interdits",
+        "A8 RID 00000020 DRHD fed90000 partage 9 dont stockage 2 | cible BME Some(1) RMRR false amont None",
+        "A8  Perimetre prudent 9 | opaques 0 BME actifs/? 9 RID RMRR 0 | alias/P2P non clos | DMA/IRQ interdits",
+        "A8 Portee Ethernet declaree | aucun droit DMA/IRQ",
+        "A8 DRHD fed90000 ? accord ? | exclusions non validees | REFUS decodeur VT-d independant absent",
+        "A8 PI ECAM compatible page e0000000 plage e0000000+10000000 type 1 attr 0000000000000001",
+        "A8  PI capacites 8700000000026001 titulaire reservation coeur DXE",
+        "A8 Retraits verifies RO/NX/UC 738 | retrait incertain 0",
+        "A8 Premier obstacle | decodeur VT-d independant absent",
+        "A8 Pilotes actifs 0 | DMA non attribue",
+        "A8 Mode QR | EFI et observations natives | lot COLLECTE",
+        "NVCHRONO Zstd 19609 us | rendu 70446 us",
+        "NVPILE 196608 temoin intact",
+        "NVPLAN Zstd 7677 1975 2 7",
+        "NVQR 1/2",
+        "NVQR 2/2",
+        "A8 Collecte PCI QR terminee",
+        "A8 VERDICT PASSIF OK | arret local | A8 ferme"
+      ],
+      "terminal": {
+        "interne": {
+          "flush_operations": 0,
+          "rd_bytes": 4608,
+          "wr_bytes": 0
+        },
+        "media1": {
+          "flush_operations": 0,
+          "rd_bytes": 8898560,
+          "wr_bytes": 0
+        },
+        "temoin_nvme": {
+          "flush_operations": 0,
+          "rd_bytes": 0,
+          "wr_bytes": 0
+        }
+      },
+      "topologie": "2",
+      "trace_sha256": "c1c402bf8076a3c9586c653d99e2390ebc12d969434035624ed04d4c6b76190a"
+    },
+    "six": {
+      "apics": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        6
+      ],
+      "avant": {
+        "interne": {
+          "flush_operations": 0,
+          "rd_bytes": 4608,
+          "wr_bytes": 0
+        },
+        "media1": {
+          "flush_operations": 0,
+          "rd_bytes": 8898560,
+          "wr_bytes": 0
+        },
+        "temoin_nvme": {
+          "flush_operations": 0,
+          "rd_bytes": 0,
+          "wr_bytes": 0
+        }
+      },
+      "carte": {
+        "descripteurs": [
+          [
+            0,
+            4096,
+            0
+          ],
+          [
+            4096,
+            4096,
+            5
+          ],
+          [
+            8192,
+            188416,
+            0
+          ],
+          [
+            196608,
+            131072,
+            1
+          ],
+          [
+            327680,
+            225280,
+            0
+          ],
+          [
+            552960,
+            4096,
+            5
+          ],
+          [
+            557056,
+            90112,
+            0
+          ],
+          [
+            647168,
+            8192,
+            1
+          ],
+          [
+            1048576,
+            7340032,
+            0
+          ],
+          [
+            8388608,
+            24576,
+            3
+          ],
+          [
+            8413184,
+            4096,
+            0
+          ],
+          [
+            8417280,
+            4096,
+            3
+          ],
+          [
+            8421376,
+            12288,
+            0
+          ],
+          [
+            8433664,
+            4096,
+            3
+          ],
+          [
+            8437760,
+            20480,
+            0
+          ],
+          [
+            8458240,
+            18870272,
+            3
+          ],
+          [
+            27328512,
+            321007616,
+            0
+          ],
+          [
+            348336128,
+            6787072,
+            6
+          ],
+          [
+            355123200,
+            6754304,
+            5
+          ],
+          [
+            361877504,
+            39845888,
+            0
+          ],
+          [
+            401723392,
+            131072,
+            5
+          ],
+          [
+            401854464,
+            290816,
+            0
+          ],
+          [
+            402145280,
+            294912,
+            5
+          ],
+          [
+            402440192,
+            27230208,
+            0
+          ],
+          [
+            429670400,
+            12980224,
+            5
+          ],
+          [
+            442650624,
+            8192,
+            0
+          ],
+          [
+            442658816,
+            19685376,
+            5
+          ],
+          [
+            462344192,
+            1048576,
+            1
+          ],
+          [
+            463392768,
+            1048576,
+            1
+          ],
+          [
+            464441344,
+            524288,
+            1
+          ],
+          [
+            464965632,
+            73728,
+            2
+          ],
+          [
+            465039360,
+            524288,
+            3
+          ],
+          [
+            465563648,
+            2990080,
+            5
+          ],
+          [
+            468553728,
+            16384,
+            1
+          ],
+          [
+            468570112,
+            8192,
+            3
+          ],
+          [
+            468578304,
+            462848,
+            5
+          ],
+          [
+            469041152,
+            720896,
+            3
+          ],
+          [
+            469762048,
+            67108864,
+            1
+          ],
+          [
+            2147483648,
+            16777216,
+            7
+          ],
+          [
+            3758096384,
+            268435456,
+            1
+          ]
+        ],
+        "sha256": "035ea6ed2de4256a6dce14a9fb48cefa752e7cf7adab985e32dc34695238e901"
+      },
+      "cpu": 6,
+      "debut_trace": 208100,
+      "empreintes": {
+        "interne.raw": "bb9f8df61474d25e71fa00722318cd387396ca1736605e1248821cc0de3d3af8",
+        "nvme.raw": "bb9f8df61474d25e71fa00722318cd387396ca1736605e1248821cc0de3d3af8"
+      },
+      "fixture": null,
+      "frontiere": null,
+      "identifiants": [],
+      "image": "6a218e65fe3d397339b0d3c24440b5efb0980474d53e92fcc873d40f1d530006",
+      "lapic": [
+        "SMP LAPIC xAPIC"
+      ],
+      "pages_cpu": null,
+      "pixels": {
+        "divergents": 0,
+        "echelle": 1,
+        "hauteur": 2048,
+        "largeur": 2048,
+        "lignes": 83,
+        "pixels": 4194304
+      },
+      "ram": 512,
+      "serie": [
+        "A8 Console paginee Spleen native | journal RAM",
+        "A8 Surface 2048x2048 | 186 colonnes 93 lignes dont 1 de statut",
+        "A8 CPU en ligne 003f / 6 | xAPIC etape 5 erreur 0 IRQ 2",
+        "A8 Avant APIC : ticks 94 | capture 93 ticks en 373507 us",
+        "A8 Secure Boot inactif | origine USB UEFI | confiance reduite",
+        "A8 Ressources EFI complet (0) 0000:00:00.0 detail 0002 EFI 0000000000000000",
+        "A8 Plages PCI exclues | incertaines false | imbriquees true | recouvrements non attribues false",
+        "A8 Pont EFI stable | PCIEXBAR 00000000e0000001 | MCHBAR 0000000000000000",
+        "A8 Decodeur EFI actif e0000000 256 Mio | lecture native separee",
+        "A8 Modele SMBIOS : Q35 temoin passif",
+        "A8 CPU QEMU TCG CPU version 2.5+ [00000663]",
+        "A8 RAM utilisable (carte Limine) : 377 Mio",
+        "A8 VT-d : 1 DRHD declares | droits effectifs inconnus",
+        "A8 DMAR declarations : DRHD 1 | RMRR 0 | autres 0",
+        "A8 PCIEXBAR et MCFG concordants | ECAM CPU RO UC NX",
+        "A8 Decodeurs VT-d actifs et stables dans MCHBAR : 0",
+        "A8 ECAM 0010 ACS absent ATS/PRI/PASID 0/0",
+        "A8 ECAM 0018 ACS absent ATS/PRI/PASID 0/0 | taille inconnue ailleurs",
+        "A8 ECAM 0028 ACS absent ATS/PRI/PASID 0/0",
+        "A8 DRHD fed90000 | registres non etablis : decodeur VT-d independant absent",
+        "A8 PCI 0000:00:00.0 8086:29c0 aucun",
+        "A8 PCI 0000:00:01.0 1234:1111 aucun",
+        "A8 PCI 0000:00:02.0 1b36:000d aucun",
+        "A8 PCI 0000:00:03.0 8086:10d3 e1000e 82574L",
+        "A8 PCI BME 1 BAR0 attr 80 | MSI 1/0 MSI-X 1/0",
+        "A8 VT-d : unite candidate partagee avec le stockage",
+        "A8 RID 0018 DRHD fed90000 RMRR 0 USB partage 1",
+        "A8 PCI 0000:00:04.0 8086:100e aucun",
+        "A8 PCI 0000:00:05.0 1b36:0010 aucun",
+        "A8 PCI 0000:00:1f.0 8086:2918 aucun",
+        "A8 PCI 0000:00:1f.2 8086:2922 aucun",
+        "A8 PCI 0000:00:1f.3 8086:2930 aucun",
+        "A8 Heritage USB 0000:0010 BME 1 PCIe 9 ACS absent",
+        "A8 Heritage reseau 0000:0018 BME 1 PCIe 9 ACS absent",
+        "A8 RID 0018 ATS PRI PASID cap/actif 0/0 (bits 1/2/4)",
+        "A8 Heritage reseau 0000:0020 BME 1 PCIe non declare",
+        "A8 Heritage stockage 0000:0028 BME 1 PCIe 9 ACS absent",
+        "A8 Heritage stockage 0000:00fa BME 1 PCIe non declare",
+        "A8 Remise absente : alias, PHY et DMA en vol non prouves",
+        "A8 ACPI IOAPIC : selectionne",
+        "A8 ACPI HPET : conflit",
+        "A8 Pilotes Ethernet identifies en Ring 3 : 1 | actifs : 0",
+        "A8 Q35 temoin passif | CPU 00000663 | 377 Mio | Secure Boot inactif",
+        "A8 Activation refusee : domaine, IRQ, PHY et drainage non prouves",
+        "A8 Developpement | confiance reduite | composants verifies",
+        "A8 Origine USB EFI 0000:00:02.0 route [(0, 0)] LUN None",
+        "A8 USB 7823360 blocs x 512 | ESP 2048+67584 | lecture seule EFI false",
+        "A8 xHCI EFI version 0100 ports 8 RUN 1 HALT 0 xECP 2",
+        "A8 USBLEGSUP 00000000 USBLEGCTLSTS 00000000",
+        "A8 xHCI BAR GCD 1d | exact false MMIO true titulaire PCI false producteur true etape 7 pairs 9",
+        "A8 xHCI natif RO | ports 8 connectes 1 changements 0 RUN false HALT true BIOS None OS None SMI None CRR false DCBAA true EINT true | contextes ou interruption herites",
+        "A8 xHCI IR0 RO | IE true IP true ERSTSZ 1 ERSTBA true ERDP true EHB false",
+        "A8 xHCI DRHD declaree fed90000",
+        "A8 NOVALOGS REFUS | decodeur VT-d independant absent | continuite du port non prouvee | secours QR",
+        "A8 Temps inclusifs us/appels | PCI 113766/1 | MMIO 180/1 | excl 1108/738 | VTd 0/0",
+        "A8 Temps inclusifs us/appels | alias 331321/738 | pose 2954/738 | retrait 2832/738",
+        "A8 NovaOS | Diagnostic passif des decodeurs VT-d",
+        "A8 Pont 8086:29c0 rev 00",
+        "A8 PCIEXBAR EFI 00000000e0000001 | MCHBAR EFI 0000000000000000",
+        "A8 CAPID0_A non lu VTDD ?",
+        "A8 Q35 | aucun VT BAR du System Agent expose",
+        "A8 PI complet 1 | PCI 11 exclusions 20 plateforme 6",
+        "A8 PCIEXBAR 256 Mio | MCFG seg0 1 plages 256 bus | dernier 255 decimal",
+        "A8 ECAM natif 9 fonctions | ponts 0 MSI 2 MSI-X 3 | slots simples 6",
+        "A8 Indices DMA/IRQ incomplets ou discordants 1",
+        "A8 PCI 9/9 fonctions | 11 exclusions bornees",
+        "A8 Ressources attribuees 9 (releve EFI) | enveloppes indeterminees 0",
+        "A8 Carte EFI 122 desc. | exclusions HPET/APIC 3 | RMRR 0",
+        "A8 RID 00000010 DRHD fed90000 partage 9 dont stockage 2 | cible BME Some(1) RMRR false amont None",
+        "A8  Perimetre prudent 9 | opaques 0 BME actifs/? 9 RID RMRR 0 | alias/P2P non clos | DMA/IRQ interdits",
+        "A8 RID 00000018 DRHD fed90000 partage 9 dont stockage 2 | cible BME Some(1) RMRR false amont None",
+        "A8  Perimetre prudent 9 | opaques 0 BME actifs/? 9 RID RMRR 0 | alias/P2P non clos | DMA/IRQ interdits",
+        "A8 RID 00000020 DRHD fed90000 partage 9 dont stockage 2 | cible BME Some(1) RMRR false amont None",
+        "A8  Perimetre prudent 9 | opaques 0 BME actifs/? 9 RID RMRR 0 | alias/P2P non clos | DMA/IRQ interdits",
+        "A8 Portee Ethernet declaree | aucun droit DMA/IRQ",
+        "A8 DRHD fed90000 ? accord ? | exclusions non validees | REFUS decodeur VT-d independant absent",
+        "A8 PI ECAM compatible page e0000000 plage e0000000+10000000 type 1 attr 0000000000000001",
+        "A8  PI capacites 8700000000026001 titulaire reservation coeur DXE",
+        "A8 Retraits verifies RO/NX/UC 738 | retrait incertain 0",
+        "A8 Premier obstacle | decodeur VT-d independant absent",
+        "A8 Pilotes actifs 0 | DMA non attribue",
+        "A8 Mode STANDARD | diagnostic passif | lot COLLECTE",
+        "A8 VERDICT PASSIF OK | arret local | A8 ferme"
+      ],
+      "terminal": {
+        "interne": {
+          "flush_operations": 0,
+          "rd_bytes": 4608,
+          "wr_bytes": 0
+        },
+        "media1": {
+          "flush_operations": 0,
+          "rd_bytes": 8898560,
+          "wr_bytes": 0
+        },
+        "temoin_nvme": {
+          "flush_operations": 0,
+          "rd_bytes": 0,
+          "wr_bytes": 0
+        }
+      },
+      "topologie": "6,sockets=2,cores=3,threads=1",
+      "trace_sha256": "b9c9904c027cc3a89e08b73d4cdfeca29698d3b979b6ad53702bc1a3d5352968"
+    },
+    "standard": {
+      "apics": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "avant": {
+        "interne": {
+          "flush_operations": 0,
+          "rd_bytes": 4608,
+          "wr_bytes": 0
+        },
+        "media1": {
+          "flush_operations": 0,
+          "rd_bytes": 8898560,
+          "wr_bytes": 0
+        },
+        "temoin_nvme": {
+          "flush_operations": 0,
+          "rd_bytes": 0,
+          "wr_bytes": 0
+        }
+      },
+      "carte": {
+        "descripteurs": [
+          [
+            0,
+            4096,
+            0
+          ],
+          [
+            4096,
+            4096,
+            5
+          ],
+          [
+            8192,
+            188416,
+            0
+          ],
+          [
+            196608,
+            131072,
+            1
+          ],
+          [
+            327680,
+            225280,
+            0
+          ],
+          [
+            552960,
+            4096,
+            5
+          ],
+          [
+            557056,
+            90112,
+            0
+          ],
+          [
+            647168,
+            8192,
+            1
+          ],
+          [
+            1048576,
+            7340032,
+            0
+          ],
+          [
+            8388608,
+            24576,
+            3
+          ],
+          [
+            8413184,
+            4096,
+            0
+          ],
+          [
+            8417280,
+            4096,
+            3
+          ],
+          [
+            8421376,
+            12288,
+            0
+          ],
+          [
+            8433664,
+            4096,
+            3
+          ],
+          [
+            8437760,
+            20480,
+            0
+          ],
+          [
+            8458240,
+            18870272,
+            3
+          ],
+          [
+            27328512,
+            186920960,
+            0
+          ],
+          [
+            214249472,
+            6787072,
+            6
+          ],
+          [
+            221036544,
+            6754304,
+            5
+          ],
+          [
+            227790848,
+            39845888,
+            0
+          ],
+          [
+            267636736,
+            131072,
+            5
+          ],
+          [
+            267767808,
+            487424,
+            0
+          ],
+          [
+            268255232,
+            32768,
+            5
+          ],
+          [
+            268288000,
+            27230208,
+            0
+          ],
+          [
+            295518208,
+            12980224,
+            5
+          ],
+          [
+            308498432,
+            8192,
+            0
+          ],
+          [
+            308506624,
+            19619840,
+            5
+          ],
+          [
+            328126464,
+            1048576,
+            1
+          ],
+          [
+            329175040,
+            1048576,
+            1
+          ],
+          [
+            330223616,
+            524288,
+            1
+          ],
+          [
+            330747904,
+            73728,
+            2
+          ],
+          [
+            330821632,
+            524288,
+            3
+          ],
+          [
+            331345920,
+            3121152,
+            5
+          ],
+          [
+            334467072,
+            16384,
+            1
+          ],
+          [
+            334483456,
+            8192,
+            3
+          ],
+          [
+            334491648,
+            397312,
+            5
+          ],
+          [
+            334888960,
+            655360,
+            3
+          ],
+          [
+            335544320,
+            67108864,
+            1
+          ],
+          [
+            2147483648,
+            16777216,
+            7
+          ],
+          [
+            3758096384,
+            268435456,
+            1
+          ]
+        ],
+        "sha256": "c317c3e187f76f8bcc0ea9e25220b709e91dcebabecbee67af3d963fe32de62c"
+      },
+      "cpu": 4,
+      "debut_trace": 217145,
+      "empreintes": {
+        "interne.raw": "bb9f8df61474d25e71fa00722318cd387396ca1736605e1248821cc0de3d3af8",
+        "nvme.raw": "bb9f8df61474d25e71fa00722318cd387396ca1736605e1248821cc0de3d3af8"
+      },
+      "fixture": null,
+      "frontiere": null,
+      "identifiants": [],
+      "image": "6a218e65fe3d397339b0d3c24440b5efb0980474d53e92fcc873d40f1d530006",
+      "lapic": [
+        "SMP LAPIC xAPIC"
+      ],
+      "pages_cpu": {
+        "bar0": 34359754752,
+        "interrupteur": {
+          "page": {
+            "cr0": 2147549209,
+            "cr3": 8192,
+            "cr4": 3147808,
+            "efer": 3329,
+            "mots": [
+              [
+                11408,
+                1658883
+              ],
+              [
+                1658880,
+                1654787
+              ],
+              [
+                1654912,
+                1650691
+              ],
+              [
+                1650688,
+                9223372071214534681
+              ]
+            ],
+            "ram_ordinaire": [
+              [
+                0,
+                196608
+              ],
+              [
+                327680,
+                655360
+              ],
+              [
+                1048576,
+                335544320
+              ]
+            ]
+          },
+          "pat": 1120986924038,
+          "rip_lecteur": 18446744071563402864,
+          "rip_pat": 18446744071562259602
+        },
+        "observer": {
+          "page": {
+            "cr0": 2147549209,
+            "cr3": 8192,
+            "cr4": 3147808,
+            "efer": 3329,
+            "mots": [
+              [
+                11408,
+                1650691
+              ],
+              [
+                1650688,
+                1654787
+              ],
+              [
+                1654912,
+                1658883
+              ],
+              [
+                1658880,
+                9223372071214530585
+              ]
+            ],
+            "ram_ordinaire": [
+              [
+                0,
+                196608
+              ],
+              [
+                327680,
+                655360
+              ],
+              [
+                1048576,
+                335544320
+              ]
+            ]
+          },
+          "pat": 1120986924038,
+          "rip_lecteur": 18446744071563404416,
+          "rip_pat": 18446744071562262466
+        },
+        "ram_mio": 384,
+        "rtsoff": 4096,
+        "taille": 16384,
+        "terminal": {
+          "page": {
+            "cr0": 2147549209,
+            "cr3": 8192,
+            "cr4": 3147808,
+            "efer": 3329,
+            "mots": [
+              [
+                11408,
+                1876003
+              ],
+              [
+                1875968,
+                1880099
+              ],
+              [
+                1880192,
+                0
+              ]
+            ],
+            "ram_ordinaire": [
+              [
+                0,
+                196608
+              ],
+              [
+                327680,
+                655360
+              ],
+              [
+                1048576,
+                335544320
+              ]
+            ]
+          }
+        },
+        "va": 18446683600603578368
+      },
+      "pixels": {
+        "divergents": 0,
+        "echelle": 1,
+        "hauteur": 2048,
+        "largeur": 2048,
+        "lignes": 83,
+        "pixels": 4194304
+      },
+      "ram": 384,
+      "serie": [
+        "A8 Console paginee Spleen native | journal RAM",
+        "A8 Surface 2048x2048 | 186 colonnes 93 lignes dont 1 de statut",
+        "A8 CPU en ligne 000f / 4 | xAPIC etape 5 erreur 0 IRQ 2",
+        "A8 Avant APIC : ticks 67 | capture 66 ticks en 267374 us",
+        "A8 Secure Boot inactif | origine USB UEFI | confiance reduite",
+        "A8 Ressources EFI complet (0) 0000:00:00.0 detail 0002 EFI 0000000000000000",
+        "A8 Plages PCI exclues | incertaines false | imbriquees true | recouvrements non attribues false",
+        "A8 Pont EFI stable | PCIEXBAR 00000000e0000001 | MCHBAR 0000000000000000",
+        "A8 Decodeur EFI actif e0000000 256 Mio | lecture native separee",
+        "A8 Modele SMBIOS : Q35 temoin passif",
+        "A8 CPU QEMU TCG CPU version 2.5+ [00000663]",
+        "A8 RAM utilisable (carte Limine) : 250 Mio",
+        "A8 VT-d : 1 DRHD declares | droits effectifs inconnus",
+        "A8 DMAR declarations : DRHD 1 | RMRR 0 | autres 0",
+        "A8 PCIEXBAR et MCFG concordants | ECAM CPU RO UC NX",
+        "A8 Decodeurs VT-d actifs et stables dans MCHBAR : 0",
+        "A8 ECAM 0010 ACS absent ATS/PRI/PASID 0/0",
+        "A8 ECAM 0018 ACS absent ATS/PRI/PASID 0/0 | taille inconnue ailleurs",
+        "A8 ECAM 0028 ACS absent ATS/PRI/PASID 0/0",
+        "A8 DRHD fed90000 | registres non etablis : decodeur VT-d independant absent",
+        "A8 PCI 0000:00:00.0 8086:29c0 aucun",
+        "A8 PCI 0000:00:01.0 1234:1111 aucun",
+        "A8 PCI 0000:00:02.0 1b36:000d aucun",
+        "A8 PCI 0000:00:03.0 8086:10d3 e1000e 82574L",
+        "A8 PCI BME 1 BAR0 attr 80 | MSI 1/0 MSI-X 1/0",
+        "A8 VT-d : unite candidate partagee avec le stockage",
+        "A8 RID 0018 DRHD fed90000 RMRR 0 USB partage 1",
+        "A8 PCI 0000:00:04.0 8086:100e aucun",
+        "A8 PCI 0000:00:05.0 1b36:0010 aucun",
+        "A8 PCI 0000:00:1f.0 8086:2918 aucun",
+        "A8 PCI 0000:00:1f.2 8086:2922 aucun",
+        "A8 PCI 0000:00:1f.3 8086:2930 aucun",
+        "A8 Heritage USB 0000:0010 BME 1 PCIe 9 ACS absent",
+        "A8 Heritage reseau 0000:0018 BME 1 PCIe 9 ACS absent",
+        "A8 RID 0018 ATS PRI PASID cap/actif 0/0 (bits 1/2/4)",
+        "A8 Heritage reseau 0000:0020 BME 1 PCIe non declare",
+        "A8 Heritage stockage 0000:0028 BME 1 PCIe 9 ACS absent",
+        "A8 Heritage stockage 0000:00fa BME 1 PCIe non declare",
+        "A8 Remise absente : alias, PHY et DMA en vol non prouves",
+        "A8 ACPI IOAPIC : selectionne",
+        "A8 ACPI HPET : conflit",
+        "A8 Pilotes Ethernet identifies en Ring 3 : 1 | actifs : 0",
+        "A8 Q35 temoin passif | CPU 00000663 | 250 Mio | Secure Boot inactif",
+        "A8 Activation refusee : domaine, IRQ, PHY et drainage non prouves",
+        "A8 Developpement | confiance reduite | composants verifies",
+        "A8 Origine USB EFI 0000:00:02.0 route [(0, 0)] LUN None",
+        "A8 USB 7823360 blocs x 512 | ESP 2048+67584 | lecture seule EFI false",
+        "A8 xHCI EFI version 0100 ports 8 RUN 1 HALT 0 xECP 2",
+        "A8 USBLEGSUP 00000000 USBLEGCTLSTS 00000000",
+        "A8 xHCI BAR GCD 1d | exact false MMIO true titulaire PCI false producteur true etape 7 pairs 9",
+        "A8 xHCI natif RO | ports 8 connectes 1 changements 0 RUN false HALT true BIOS None OS None SMI None CRR false DCBAA true EINT true | contextes ou interruption herites",
+        "A8 xHCI IR0 RO | IE true IP true ERSTSZ 1 ERSTBA true ERDP true EHB false",
+        "A8 xHCI DRHD declaree fed90000",
+        "A8 NOVALOGS REFUS | decodeur VT-d independant absent | continuite du port non prouvee | secours QR",
+        "A8 Temps inclusifs us/appels | PCI 78819/1 | MMIO 123/1 | excl 1234/738 | VTd 0/0",
+        "A8 Temps inclusifs us/appels | alias 233791/738 | pose 2984/738 | retrait 2773/738",
+        "A8 NovaOS | Diagnostic passif des decodeurs VT-d",
+        "A8 Pont 8086:29c0 rev 00",
+        "A8 PCIEXBAR EFI 00000000e0000001 | MCHBAR EFI 0000000000000000",
+        "A8 CAPID0_A non lu VTDD ?",
+        "A8 Q35 | aucun VT BAR du System Agent expose",
+        "A8 PI complet 1 | PCI 11 exclusions 20 plateforme 6",
+        "A8 PCIEXBAR 256 Mio | MCFG seg0 1 plages 256 bus | dernier 255 decimal",
+        "A8 ECAM natif 9 fonctions | ponts 0 MSI 2 MSI-X 3 | slots simples 6",
+        "A8 Indices DMA/IRQ incomplets ou discordants 1",
+        "A8 PCI 9/9 fonctions | 11 exclusions bornees",
+        "A8 Ressources attribuees 9 (releve EFI) | enveloppes indeterminees 0",
+        "A8 Carte EFI 116 desc. | exclusions HPET/APIC 3 | RMRR 0",
+        "A8 RID 00000010 DRHD fed90000 partage 9 dont stockage 2 | cible BME Some(1) RMRR false amont None",
+        "A8  Perimetre prudent 9 | opaques 0 BME actifs/? 9 RID RMRR 0 | alias/P2P non clos | DMA/IRQ interdits",
+        "A8 RID 00000018 DRHD fed90000 partage 9 dont stockage 2 | cible BME Some(1) RMRR false amont None",
+        "A8  Perimetre prudent 9 | opaques 0 BME actifs/? 9 RID RMRR 0 | alias/P2P non clos | DMA/IRQ interdits",
+        "A8 RID 00000020 DRHD fed90000 partage 9 dont stockage 2 | cible BME Some(1) RMRR false amont None",
+        "A8  Perimetre prudent 9 | opaques 0 BME actifs/? 9 RID RMRR 0 | alias/P2P non clos | DMA/IRQ interdits",
+        "A8 Portee Ethernet declaree | aucun droit DMA/IRQ",
+        "A8 DRHD fed90000 ? accord ? | exclusions non validees | REFUS decodeur VT-d independant absent",
+        "A8 PI ECAM compatible page e0000000 plage e0000000+10000000 type 1 attr 0000000000000001",
+        "A8  PI capacites 8700000000026001 titulaire reservation coeur DXE",
+        "A8 Retraits verifies RO/NX/UC 738 | retrait incertain 0",
+        "A8 Premier obstacle | decodeur VT-d independant absent",
+        "A8 Pilotes actifs 0 | DMA non attribue",
+        "A8 Mode STANDARD | diagnostic passif | lot COLLECTE",
+        "A8 VERDICT PASSIF OK | arret local | A8 ferme"
+      ],
+      "terminal": {
+        "interne": {
+          "flush_operations": 0,
+          "rd_bytes": 4608,
+          "wr_bytes": 0
+        },
+        "media1": {
+          "flush_operations": 0,
+          "rd_bytes": 8898560,
+          "wr_bytes": 0
+        },
+        "temoin_nvme": {
+          "flush_operations": 0,
+          "rd_bytes": 0,
+          "wr_bytes": 0
+        }
+      },
+      "topologie": "4",
+      "trace_sha256": "21be61930d212ee6f52dda5483a9ace157c6a424ca2e7d755a5181425d6f4adf"
+    },
+    "standard_fragment": {
+      "apics": [
+        0,
+        2,
+        4,
+        6
+      ],
+      "avant": {
+        "interne": {
+          "flush_operations": 0,
+          "rd_bytes": 4608,
+          "wr_bytes": 0
+        },
+        "media1": {
+          "flush_operations": 0,
+          "rd_bytes": 8898560,
+          "wr_bytes": 0
+        },
+        "temoin_nvme": {
+          "flush_operations": 0,
+          "rd_bytes": 0,
+          "wr_bytes": 0
+        }
+      },
+      "carte": {
+        "descripteurs": [
+          [
+            0,
+            4096,
+            0
+          ],
+          [
+            4096,
+            4096,
+            5
+          ],
+          [
+            8192,
+            188416,
+            0
+          ],
+          [
+            196608,
+            131072,
+            1
+          ],
+          [
+            327680,
+            225280,
+            0
+          ],
+          [
+            552960,
+            4096,
+            5
+          ],
+          [
+            557056,
+            90112,
+            0
+          ],
+          [
+            647168,
+            8192,
+            1
+          ],
+          [
+            1048576,
+            7340032,
+            0
+          ],
+          [
+            8388608,
+            24576,
+            3
+          ],
+          [
+            8413184,
+            4096,
+            0
+          ],
+          [
+            8417280,
+            4096,
+            3
+          ],
+          [
+            8421376,
+            12288,
+            0
+          ],
+          [
+            8433664,
+            4096,
+            3
+          ],
+          [
+            8437760,
+            20480,
+            0
+          ],
+          [
+            8458240,
+            18870272,
+            3
+          ],
+          [
+            27328512,
+            186658816,
+            0
+          ],
+          [
+            213987328,
+            6787072,
+            6
+          ],
+          [
+            220774400,
+            6754304,
+            5
+          ],
+          [
+            227528704,
+            39845888,
+            0
+          ],
+          [
+            267374592,
+            131072,
+            5
+          ],
+          [
+            267505664,
+            487424,
+            0
+          ],
+          [
+            267993088,
+            294912,
+            5
+          ],
+          [
+            268288000,
+            27230208,
+            0
+          ],
+          [
+            295518208,
+            12980224,
+            5
+          ],
+          [
+            308498432,
+            8192,
+            0
+          ],
+          [
+            308506624,
+            19619840,
+            5
+          ],
+          [
+            328126464,
+            1048576,
+            1
+          ],
+          [
+            329175040,
+            1048576,
+            1
+          ],
+          [
+            330223616,
+            524288,
+            1
+          ],
+          [
+            330747904,
+            73728,
+            2
+          ],
+          [
+            330821632,
+            524288,
+            3
+          ],
+          [
+            331345920,
+            2859008,
+            5
+          ],
+          [
+            334204928,
+            16384,
+            1
+          ],
+          [
+            334221312,
+            8192,
+            3
+          ],
+          [
+            334229504,
+            528384,
+            5
+          ],
+          [
+            334757888,
+            786432,
+            3
+          ],
+          [
+            335544320,
+            67108864,
+            1
+          ],
+          [
+            2147483648,
+            16777216,
+            7
+          ],
+          [
+            3758096384,
+            268435456,
+            1
+          ]
+        ],
+        "sha256": "255584c8fc50d036020b492ba49b6f96dc1e05f5bc1d1e35c21470b7e74113c7"
+      },
+      "cpu": 4,
+      "debut_trace": 208100,
+      "empreintes": {
+        "interne.raw": "bb9f8df61474d25e71fa00722318cd387396ca1736605e1248821cc0de3d3af8",
+        "nvme.raw": "bb9f8df61474d25e71fa00722318cd387396ca1736605e1248821cc0de3d3af8"
+      },
+      "fixture": {
+        "base": 213987328,
+        "coupure": 4224,
+        "entrees_avant": 40,
+        "longueur": 6787072,
+        "type": 6
+      },
+      "frontiere": null,
+      "identifiants": [],
+      "image": "6a218e65fe3d397339b0d3c24440b5efb0980474d53e92fcc873d40f1d530006",
+      "lapic": [
+        "SMP LAPIC xAPIC"
+      ],
+      "pages_cpu": null,
+      "pixels": {
+        "divergents": 0,
+        "echelle": 1,
+        "hauteur": 2048,
+        "largeur": 2048,
+        "lignes": 83,
+        "pixels": 4194304
+      },
+      "ram": 384,
+      "serie": [
+        "A8 Console paginee Spleen native | journal RAM",
+        "A8 Surface 2048x2048 | 186 colonnes 93 lignes dont 1 de statut",
+        "A8 CPU en ligne 000f / 4 | xAPIC etape 5 erreur 0 IRQ 2",
+        "A8 Avant APIC : ticks 66 | capture 65 ticks en 264300 us",
+        "A8 Secure Boot inactif | origine USB UEFI | confiance reduite",
+        "A8 Ressources EFI complet (0) 0000:00:00.0 detail 0002 EFI 0000000000000000",
+        "A8 Plages PCI exclues | incertaines false | imbriquees true | recouvrements non attribues false",
+        "A8 Pont EFI stable | PCIEXBAR 00000000e0000001 | MCHBAR 0000000000000000",
+        "A8 Decodeur EFI actif e0000000 256 Mio | lecture native separee",
+        "A8 Modele SMBIOS : Q35 temoin passif",
+        "A8 CPU QEMU TCG CPU version 2.5+ [00000663]",
+        "A8 RAM utilisable (carte Limine) : 249 Mio",
+        "A8 VT-d : 1 DRHD declares | droits effectifs inconnus",
+        "A8 DMAR declarations : DRHD 1 | RMRR 0 | autres 0",
+        "A8 PCIEXBAR et MCFG concordants | ECAM CPU RO UC NX",
+        "A8 Decodeurs VT-d actifs et stables dans MCHBAR : 0",
+        "A8 ECAM 0010 ACS absent ATS/PRI/PASID 0/0",
+        "A8 ECAM 0018 ACS absent ATS/PRI/PASID 0/0 | taille inconnue ailleurs",
+        "A8 ECAM 0028 ACS absent ATS/PRI/PASID 0/0",
+        "A8 DRHD fed90000 | registres non etablis : decodeur VT-d independant absent",
+        "A8 PCI 0000:00:00.0 8086:29c0 aucun",
+        "A8 PCI 0000:00:01.0 1234:1111 aucun",
+        "A8 PCI 0000:00:02.0 1b36:000d aucun",
+        "A8 PCI 0000:00:03.0 8086:10d3 e1000e 82574L",
+        "A8 PCI BME 1 BAR0 attr 80 | MSI 1/0 MSI-X 1/0",
+        "A8 VT-d : unite candidate partagee avec le stockage",
+        "A8 RID 0018 DRHD fed90000 RMRR 0 USB partage 1",
+        "A8 PCI 0000:00:04.0 8086:100e aucun",
+        "A8 PCI 0000:00:05.0 1b36:0010 aucun",
+        "A8 PCI 0000:00:1f.0 8086:2918 aucun",
+        "A8 PCI 0000:00:1f.2 8086:2922 aucun",
+        "A8 PCI 0000:00:1f.3 8086:2930 aucun",
+        "A8 Heritage USB 0000:0010 BME 1 PCIe 9 ACS absent",
+        "A8 Heritage reseau 0000:0018 BME 1 PCIe 9 ACS absent",
+        "A8 RID 0018 ATS PRI PASID cap/actif 0/0 (bits 1/2/4)",
+        "A8 Heritage reseau 0000:0020 BME 1 PCIe non declare",
+        "A8 Heritage stockage 0000:0028 BME 1 PCIe 9 ACS absent",
+        "A8 Heritage stockage 0000:00fa BME 1 PCIe non declare",
+        "A8 Remise absente : alias, PHY et DMA en vol non prouves",
+        "A8 ACPI IOAPIC : selectionne",
+        "A8 ACPI HPET : conflit",
+        "A8 Pilotes Ethernet identifies en Ring 3 : 1 | actifs : 0",
+        "A8 Q35 temoin passif | CPU 00000663 | 249 Mio | Secure Boot inactif",
+        "A8 Activation refusee : domaine, IRQ, PHY et drainage non prouves",
+        "A8 Developpement | confiance reduite | composants verifies",
+        "A8 Origine USB EFI 0000:00:02.0 route [(0, 0)] LUN None",
+        "A8 USB 7823360 blocs x 512 | ESP 2048+67584 | lecture seule EFI false",
+        "A8 xHCI EFI version 0100 ports 8 RUN 1 HALT 0 xECP 2",
+        "A8 USBLEGSUP 00000000 USBLEGCTLSTS 00000000",
+        "A8 xHCI BAR GCD 1d | exact false MMIO true titulaire PCI false producteur true etape 7 pairs 9",
+        "A8 xHCI natif RO | ports 8 connectes 1 changements 0 RUN false HALT true BIOS None OS None SMI None CRR false DCBAA true EINT true | contextes ou interruption herites",
+        "A8 xHCI IR0 RO | IE true IP true ERSTSZ 1 ERSTBA true ERDP true EHB false",
+        "A8 xHCI DRHD declaree fed90000",
+        "A8 NOVALOGS REFUS | decodeur VT-d independant absent | continuite du port non prouvee | secours QR",
+        "A8 Temps inclusifs us/appels | PCI 80026/1 | MMIO 125/1 | excl 1043/738 | VTd 0/0",
+        "A8 Temps inclusifs us/appels | alias 228950/738 | pose 2845/738 | retrait 2572/738",
+        "A8 NovaOS | Diagnostic passif des decodeurs VT-d",
+        "A8 Pont 8086:29c0 rev 00",
+        "A8 PCIEXBAR EFI 00000000e0000001 | MCHBAR EFI 0000000000000000",
+        "A8 CAPID0_A non lu VTDD ?",
+        "A8 Q35 | aucun VT BAR du System Agent expose",
+        "A8 PI complet 1 | PCI 11 exclusions 20 plateforme 6",
+        "A8 PCIEXBAR 256 Mio | MCFG seg0 1 plages 256 bus | dernier 255 decimal",
+        "A8 ECAM natif 9 fonctions | ponts 0 MSI 2 MSI-X 3 | slots simples 6",
+        "A8 Indices DMA/IRQ incomplets ou discordants 1",
+        "A8 PCI 9/9 fonctions | 11 exclusions bornees",
+        "A8 Ressources attribuees 9 (releve EFI) | enveloppes indeterminees 0",
+        "A8 Carte EFI 116 desc. | exclusions HPET/APIC 3 | RMRR 0",
+        "A8 RID 00000010 DRHD fed90000 partage 9 dont stockage 2 | cible BME Some(1) RMRR false amont None",
+        "A8  Perimetre prudent 9 | opaques 0 BME actifs/? 9 RID RMRR 0 | alias/P2P non clos | DMA/IRQ interdits",
+        "A8 RID 00000018 DRHD fed90000 partage 9 dont stockage 2 | cible BME Some(1) RMRR false amont None",
+        "A8  Perimetre prudent 9 | opaques 0 BME actifs/? 9 RID RMRR 0 | alias/P2P non clos | DMA/IRQ interdits",
+        "A8 RID 00000020 DRHD fed90000 partage 9 dont stockage 2 | cible BME Some(1) RMRR false amont None",
+        "A8  Perimetre prudent 9 | opaques 0 BME actifs/? 9 RID RMRR 0 | alias/P2P non clos | DMA/IRQ interdits",
+        "A8 Portee Ethernet declaree | aucun droit DMA/IRQ",
+        "A8 DRHD fed90000 ? accord ? | exclusions non validees | REFUS decodeur VT-d independant absent",
+        "A8 PI ECAM compatible page e0000000 plage e0000000+10000000 type 1 attr 0000000000000001",
+        "A8  PI capacites 8700000000026001 titulaire reservation coeur DXE",
+        "A8 Retraits verifies RO/NX/UC 738 | retrait incertain 0",
+        "A8 Premier obstacle | decodeur VT-d independant absent",
+        "A8 Pilotes actifs 0 | DMA non attribue",
+        "A8 Mode STANDARD | diagnostic passif | lot COLLECTE",
+        "A8 VERDICT PASSIF OK | arret local | A8 ferme"
+      ],
+      "terminal": {
+        "interne": {
+          "flush_operations": 0,
+          "rd_bytes": 4608,
+          "wr_bytes": 0
+        },
+        "media1": {
+          "flush_operations": 0,
+          "rd_bytes": 8898560,
+          "wr_bytes": 0
+        },
+        "temoin_nvme": {
+          "flush_operations": 0,
+          "rd_bytes": 0,
+          "wr_bytes": 0
+        }
+      },
+      "topologie": "1,maxcpus=8,sockets=1,cores=4,threads=2",
+      "trace_sha256": "cf55e64118ea4060dd718d1c7c9ce1fa61151cfc92bfcef8ecc64d7a869e93ad"
+    },
+    "standard_haut": {
+      "apics": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "avant": {
+        "interne": {
+          "flush_operations": 0,
+          "rd_bytes": 4608,
+          "wr_bytes": 0
+        },
+        "media1": {
+          "flush_operations": 0,
+          "rd_bytes": 8898560,
+          "wr_bytes": 0
+        },
+        "temoin_nvme": {
+          "flush_operations": 0,
+          "rd_bytes": 0,
+          "wr_bytes": 0
+        }
+      },
+      "carte": {
+        "descripteurs": [
+          [
+            0,
+            4096,
+            0
+          ],
+          [
+            4096,
+            4096,
+            5
+          ],
+          [
+            8192,
+            188416,
+            0
+          ],
+          [
+            196608,
+            131072,
+            1
+          ],
+          [
+            327680,
+            225280,
+            0
+          ],
+          [
+            552960,
+            4096,
+            5
+          ],
+          [
+            557056,
+            90112,
+            0
+          ],
+          [
+            647168,
+            8192,
+            1
+          ],
+          [
+            1048576,
+            7340032,
+            0
+          ],
+          [
+            8388608,
+            24576,
+            3
+          ],
+          [
+            8413184,
+            4096,
+            0
+          ],
+          [
+            8417280,
+            4096,
+            3
+          ],
+          [
+            8421376,
+            12288,
+            0
+          ],
+          [
+            8433664,
+            4096,
+            3
+          ],
+          [
+            8437760,
+            20480,
+            0
+          ],
+          [
+            8458240,
+            18870272,
+            3
+          ],
+          [
+            27328512,
+            321138688,
+            0
+          ],
+          [
+            348467200,
+            6787072,
+            6
+          ],
+          [
+            355254272,
+            6754304,
+            5
+          ],
+          [
+            362008576,
+            39845888,
+            0
+          ],
+          [
+            401854464,
+            131072,
+            5
+          ],
+          [
+            401985536,
+            499712,
+            0
+          ],
+          [
+            402485248,
+            32768,
+            5
+          ],
+          [
+            402518016,
+            27230208,
+            0
+          ],
+          [
+            429748224,
+            12967936,
+            5
+          ],
+          [
+            442716160,
+            8192,
+            0
+          ],
+          [
+            442724352,
+            19619840,
+            5
+          ],
+          [
+            462344192,
+            1048576,
+            1
+          ],
+          [
+            463392768,
+            1048576,
+            1
+          ],
+          [
+            464441344,
+            524288,
+            1
+          ],
+          [
+            464965632,
+            73728,
+            2
+          ],
+          [
+            465039360,
+            524288,
+            3
+          ],
+          [
+            465563648,
+            3121152,
+            5
+          ],
+          [
+            468684800,
+            16384,
+            1
+          ],
+          [
+            468701184,
+            8192,
+            3
+          ],
+          [
+            468709376,
+            397312,
+            5
+          ],
+          [
+            469106688,
+            655360,
+            3
+          ],
+          [
+            469762048,
+            67108864,
+            1
+          ],
+          [
+            2147483648,
+            16777216,
+            7
+          ],
+          [
+            3758096384,
+            268435456,
+            1
+          ],
+          [
+            4294967296,
+            1073741824,
+            0
+          ]
+        ],
+        "sha256": "31745db58fe7a4607b14836b1a9b218a43cff6e3b522452b81ecf3cf55cb23eb"
+      },
+      "cpu": 4,
+      "debut_trace": 208100,
+      "empreintes": {
+        "interne.raw": "bb9f8df61474d25e71fa00722318cd387396ca1736605e1248821cc0de3d3af8",
+        "nvme.raw": "bb9f8df61474d25e71fa00722318cd387396ca1736605e1248821cc0de3d3af8"
+      },
+      "fixture": null,
+      "frontiere": {
+        "chemin": [
+          [
+            39,
+            467814400,
+            467775527
+          ],
+          [
+            30,
+            467775520,
+            4294967427
+          ]
+        ],
+        "efi": [
+          [
+            7,
+            4294967296,
+            262144,
+            15
+          ]
+        ],
+        "offset": 18446603336221196288,
+        "physique": 4294967296,
+        "ram": [
+          4294967296,
+          1073741824,
+          0
+        ],
+        "va": 18446603340516163584
+      },
+      "identifiants": [],
+      "image": "6a218e65fe3d397339b0d3c24440b5efb0980474d53e92fcc873d40f1d530006",
+      "lapic": [
+        "SMP LAPIC xAPIC"
+      ],
+      "pages_cpu": null,
+      "pixels": {
+        "divergents": 0,
+        "echelle": 1,
+        "hauteur": 2048,
+        "largeur": 2048,
+        "lignes": 83,
+        "pixels": 4194304
+      },
+      "ram": 1536,
+      "serie": [
+        "A8 Console paginee Spleen native | journal RAM",
+        "A8 Surface 2048x2048 | 186 colonnes 93 lignes dont 1 de statut",
+        "A8 CPU en ligne 000f / 4 | xAPIC etape 5 erreur 0 IRQ 2",
+        "A8 Avant APIC : ticks 266 | capture 265 ticks en 1060756 us",
+        "A8 Secure Boot inactif | origine USB UEFI | confiance reduite",
+        "A8 Ressources EFI complet (0) 0000:00:00.0 detail 0002 EFI 0000000000000000",
+        "A8 Plages PCI exclues | incertaines false | imbriquees true | recouvrements non attribues false",
+        "A8 Pont EFI stable | PCIEXBAR 00000000e0000001 | MCHBAR 0000000000000000",
+        "A8 Decodeur EFI actif e0000000 256 Mio | lecture native separee",
+        "A8 Modele SMBIOS : Q35 temoin passif",
+        "A8 CPU QEMU TCG CPU version 2.5+ [00000663]",
+        "A8 RAM utilisable (carte Limine) : 1402 Mio",
+        "A8 VT-d : 1 DRHD declares | droits effectifs inconnus",
+        "A8 DMAR declarations : DRHD 1 | RMRR 0 | autres 0",
+        "A8 PCIEXBAR et MCFG concordants | ECAM CPU RO UC NX",
+        "A8 Decodeurs VT-d actifs et stables dans MCHBAR : 0",
+        "A8 ECAM 0010 ACS absent ATS/PRI/PASID 0/0",
+        "A8 ECAM 0018 ACS absent ATS/PRI/PASID 0/0 | taille inconnue ailleurs",
+        "A8 ECAM 0028 ACS absent ATS/PRI/PASID 0/0",
+        "A8 DRHD fed90000 | registres non etablis : decodeur VT-d independant absent",
+        "A8 PCI 0000:00:00.0 8086:29c0 aucun",
+        "A8 PCI 0000:00:01.0 1234:1111 aucun",
+        "A8 PCI 0000:00:02.0 1b36:000d aucun",
+        "A8 PCI 0000:00:03.0 8086:10d3 e1000e 82574L",
+        "A8 PCI BME 1 BAR0 attr 80 | MSI 1/0 MSI-X 1/0",
+        "A8 VT-d : unite candidate partagee avec le stockage",
+        "A8 RID 0018 DRHD fed90000 RMRR 0 USB partage 1",
+        "A8 PCI 0000:00:04.0 8086:100e aucun",
+        "A8 PCI 0000:00:05.0 1b36:0010 aucun",
+        "A8 PCI 0000:00:1f.0 8086:2918 aucun",
+        "A8 PCI 0000:00:1f.2 8086:2922 aucun",
+        "A8 PCI 0000:00:1f.3 8086:2930 aucun",
+        "A8 Heritage USB 0000:0010 BME 1 PCIe 9 ACS absent",
+        "A8 Heritage reseau 0000:0018 BME 1 PCIe 9 ACS absent",
+        "A8 RID 0018 ATS PRI PASID cap/actif 0/0 (bits 1/2/4)",
+        "A8 Heritage reseau 0000:0020 BME 1 PCIe non declare",
+        "A8 Heritage stockage 0000:0028 BME 1 PCIe 9 ACS absent",
+        "A8 Heritage stockage 0000:00fa BME 1 PCIe non declare",
+        "A8 Remise absente : alias, PHY et DMA en vol non prouves",
+        "A8 ACPI IOAPIC : selectionne",
+        "A8 ACPI HPET : conflit",
+        "A8 Pilotes Ethernet identifies en Ring 3 : 1 | actifs : 0",
+        "A8 Q35 temoin passif | CPU 00000663 | 1402 Mio | Secure Boot inactif",
+        "A8 Activation refusee : domaine, IRQ, PHY et drainage non prouves",
+        "A8 Developpement | confiance reduite | composants verifies",
+        "A8 Origine USB EFI 0000:00:02.0 route [(0, 0)] LUN None",
+        "A8 USB 7823360 blocs x 512 | ESP 2048+67584 | lecture seule EFI false",
+        "A8 xHCI EFI version 0100 ports 8 RUN 1 HALT 0 xECP 2",
+        "A8 USBLEGSUP 00000000 USBLEGCTLSTS 00000000",
+        "A8 xHCI BAR GCD 1d | exact false MMIO true titulaire PCI false producteur true etape 7 pairs 9",
+        "A8 xHCI natif RO | ports 8 connectes 1 changements 0 RUN false HALT true BIOS None OS None SMI None CRR false DCBAA true EINT true | contextes ou interruption herites",
+        "A8 xHCI IR0 RO | IE true IP true ERSTSZ 1 ERSTBA true ERDP true EHB false",
+        "A8 xHCI DRHD declaree fed90000",
+        "A8 NOVALOGS REFUS | decodeur VT-d independant absent | continuite du port non prouvee | secours QR",
+        "A8 Temps inclusifs us/appels | PCI 313347/1 | MMIO 121/1 | excl 1240/738 | VTd 0/0",
+        "A8 Temps inclusifs us/appels | alias 1019170/738 | pose 3581/738 | retrait 3075/738",
+        "A8 NovaOS | Diagnostic passif des decodeurs VT-d",
+        "A8 Pont 8086:29c0 rev 00",
+        "A8 PCIEXBAR EFI 00000000e0000001 | MCHBAR EFI 0000000000000000",
+        "A8 CAPID0_A non lu VTDD ?",
+        "A8 Q35 | aucun VT BAR du System Agent expose",
+        "A8 PI complet 1 | PCI 11 exclusions 21 plateforme 6",
+        "A8 PCIEXBAR 256 Mio | MCFG seg0 1 plages 256 bus | dernier 255 decimal",
+        "A8 ECAM natif 9 fonctions | ponts 0 MSI 2 MSI-X 3 | slots simples 6",
+        "A8 Indices DMA/IRQ incomplets ou discordants 1",
+        "A8 PCI 9/9 fonctions | 11 exclusions bornees",
+        "A8 Ressources attribuees 9 (releve EFI) | enveloppes indeterminees 0",
+        "A8 Carte EFI 117 desc. | exclusions HPET/APIC 3 | RMRR 0",
+        "A8 RID 00000010 DRHD fed90000 partage 9 dont stockage 2 | cible BME Some(1) RMRR false amont None",
+        "A8  Perimetre prudent 9 | opaques 0 BME actifs/? 9 RID RMRR 0 | alias/P2P non clos | DMA/IRQ interdits",
+        "A8 RID 00000018 DRHD fed90000 partage 9 dont stockage 2 | cible BME Some(1) RMRR false amont None",
+        "A8  Perimetre prudent 9 | opaques 0 BME actifs/? 9 RID RMRR 0 | alias/P2P non clos | DMA/IRQ interdits",
+        "A8 RID 00000020 DRHD fed90000 partage 9 dont stockage 2 | cible BME Some(1) RMRR false amont None",
+        "A8  Perimetre prudent 9 | opaques 0 BME actifs/? 9 RID RMRR 0 | alias/P2P non clos | DMA/IRQ interdits",
+        "A8 Portee Ethernet declaree | aucun droit DMA/IRQ",
+        "A8 DRHD fed90000 ? accord ? | exclusions non validees | REFUS decodeur VT-d independant absent",
+        "A8 PI ECAM compatible page e0000000 plage e0000000+10000000 type 1 attr 0000000000000001",
+        "A8  PI capacites 8700000000026001 titulaire reservation coeur DXE",
+        "A8 Retraits verifies RO/NX/UC 738 | retrait incertain 0",
+        "A8 Premier obstacle | decodeur VT-d independant absent",
+        "A8 Pilotes actifs 0 | DMA non attribue",
+        "A8 Mode STANDARD | diagnostic passif | lot COLLECTE",
+        "A8 VERDICT PASSIF OK | arret local | A8 ferme"
+      ],
+      "terminal": {
+        "interne": {
+          "flush_operations": 0,
+          "rd_bytes": 4608,
+          "wr_bytes": 0
+        },
+        "media1": {
+          "flush_operations": 0,
+          "rd_bytes": 8898560,
+          "wr_bytes": 0
+        },
+        "temoin_nvme": {
+          "flush_operations": 0,
+          "rd_bytes": 0,
+          "wr_bytes": 0
+        }
+      },
+      "topologie": "4",
+      "trace_sha256": "6de980c3b31d58d6b7b31f5c2026ebe335c25829343f8d6c537ec20f48519826"
+    }
+  },
+  "copie_supprimee": true,
+  "firmware": "32807682a9e5c0e2d192ecb6077941d4be8bcfa6b9cd6e60830c3a9f48c0555a",
+  "image": "6a218e65fe3d397339b0d3c24440b5efb0980474d53e92fcc873d40f1d530006",
+  "optique": {
+    "octets": 7677,
+    "pages": 2,
+    "sha256": "1ee1fbdbcf5c0941ca1ed9b432ca39f4ea8ae400d2e2b7a86e0bd2fac2c1ffe6"
+  },
+  "optique_brut": {
+    "octets": 7677,
+    "pages": 5,
+    "sha256": "1ee1fbdbcf5c0941ca1ed9b432ca39f4ea8ae400d2e2b7a86e0bd2fac2c1ffe6"
+  },
+  "optique_fragment": {
+    "octets": 7677,
+    "pages": 2,
+    "sha256": "1ee1fbdbcf5c0941ca1ed9b432ca39f4ea8ae400d2e2b7a86e0bd2fac2c1ffe6"
+  },
+  "optique_haut": {
+    "octets": 7677,
+    "pages": 2,
+    "sha256": "46e02e2599f90b702e06d9fd34675572be61dd959c5c9f01c108e3e00086620d"
+  },
+  "original": "8c09b326b45951f539619b4d0f33e5e8fdbafa1cca9b173468f9df7e4a7725e0",
+  "reconstruction": {
+    "BOOTX64.EFI": "32c252114dd4e3d6266890127ca54065d4a6c82cd41154e0109f0f17de817045",
+    "NOVAOS.ELF": "e97638d8cc26bc1c2d27c2aa36220a2d6ee9b32a7110061543056c23a3115760",
+    "TIERS.TXT": "04d3bdcb05196a1a8c8870b6df496c949e4104b16efac0658b1b36f5d7286924",
+    "limine.conf": "ee49f008f53cc8729ac06eddbd1d18e78f34a02e0423856d314d2d1a289ecbd5"
+  },
+  "stage": {
+    "BOOTX64.EFI": "32c252114dd4e3d6266890127ca54065d4a6c82cd41154e0109f0f17de817045",
+    "NOVAOS.ELF": "e97638d8cc26bc1c2d27c2aa36220a2d6ee9b32a7110061543056c23a3115760",
+    "TIERS.TXT": "04d3bdcb05196a1a8c8870b6df496c949e4104b16efac0658b1b36f5d7286924",
+    "limine.conf": "ee49f008f53cc8729ac06eddbd1d18e78f34a02e0423856d314d2d1a289ecbd5"
+  },
+  "taille": 4005560320
+}
