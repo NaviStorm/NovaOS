@@ -72,7 +72,7 @@ flowchart TD
 
 ## Compiler et démarrer
 
-Depuis la racine du dépôt, sur un Mac Apple Silicon, utiliser Rust stable avec les cibles `x86_64-unknown-none` et `aarch64-unknown-none-softfloat`, QEMU avec les firmwares EDK II, xorriso et Python 3.
+Préparer d’abord [l’assemblage verrouillé NovaCoreUtils](components/raccordement/README.md). Toutes les recettes ci-dessous partent de la racine de **cet assemblage**. Sur Mac Apple Silicon, utiliser Rust stable avec les cibles `x86_64-unknown-none` et `aarch64-unknown-none-softfloat`, QEMU avec les firmwares EDK II, xorriso et Python 3.12 ou ultérieur.
 
 ```sh
 make -C novaOS ARCH=x86_64 build
@@ -113,7 +113,7 @@ NovaFS utilise son propre workspace Cargo et des images jetables. Ses bancs macO
 OS/
 ├── novaOS/         Micro-noyau, ABI, services, pilotes et bancs QEMU
 ├── novaFS/         Moteur de fichiers indépendant et laboratoire macOS
-├── components/     Shell, commandes natives et bibliothèque utilisateur
+├── components/     Shell, bibliothèque utilisateur et raccordement à NovaCoreUtils
 ├── distribution/   Image installable UTM AArch64 et documentation
 └── README.md
 ```

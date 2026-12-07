@@ -112,7 +112,7 @@ Les journaux individuels et la provenance des quatre noyaux se trouvent dans le 
 [CC]: ../../user/cache_client_test.rs
 [CS]: ../../tests/cache_stockage.rs
 [CF]: ../../tests/cache_corruption_fixture.rs
-[SH]: ../../../components/coreutils/probe.rs
+[SH]: https://github.com/NovaOS-Foundation/NovaCoreUtils/blob/543aeb997dc2edca011e4ed5123c615a3c9eeb27/components/coreutils/probe.rs
 [CLI]: ../../tests/tmp_prive_cli.py
 [REF]: ../../tests/tmp_prive_refus.py
 [AD]: ../../kernel/src/sched/process/storage.rs

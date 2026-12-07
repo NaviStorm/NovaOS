@@ -72,7 +72,7 @@ La relecture hôte de l’export UTM éteint a retrouvé les **20 objets de `/te
 | Protection des données | F08, F09, F13, F18–F21 sur copies fraîches avec destinations ou opérandes existants | Refus de remplacement et commandes informatives sans disparition ni changement de contenu. | PASS, quatre profils, différences d’inventaire dans `disques/`. |
 | Ordonnancement précis | Écrivain intercalé entre deux réponses de lecture du répertoire, pénurie physique exactement pendant la collecte d’un glob, révocation exactement après le premier fragment de `cat` | La production ne fournit pas de point de rendez-vous au banc pour ces intercalages. Les essais de quotas, de deux clients et de révocation ci-dessus ont été exécutés. | NON TESTÉ, NT01–NT03 pour chacun des quatre profils. |
 
-Le terminal de production et les sondes utilisent les mêmes contrats de capacités. Les identifiants ci-dessus précisent le profil qui a exercé chaque opération. [Espace de noms](../namespace-v0.12.0.md) · [ABI native](../abi.md) · [Contrats IPC](../ipc-security.md) · [Sonde de droits et de révocation](../../../components/coreutils/probe.rs)
+Le terminal de production et les sondes utilisent les mêmes contrats de capacités. Les identifiants ci-dessus précisent le profil qui a exercé chaque opération. [Espace de noms](../namespace-v0.12.0.md) · [ABI native](../abi.md) · [Contrats IPC](../ipc-security.md) · [Sonde de droits et de révocation](https://github.com/NovaOS-Foundation/NovaCoreUtils/blob/543aeb997dc2edca011e4ed5123c615a3c9eeb27/components/coreutils/probe.rs)
 
 ## Régressions rejouées
 
