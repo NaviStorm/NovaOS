@@ -92,7 +92,7 @@ class Registre(unittest.TestCase):
             "bcdfe4ccfd98c9e4a58f5cead3ce666e917ce33c", "abi/syscalls.toml").decode())
         self.assertEqual(len(previous["call"]), 46)
         self.assertEqual({k: self.calls[k] for k in previous["call"]}, previous["call"])
-        self.assertEqual(set(self.calls)-set(previous["call"]), {"SERVICE_PROCESS", "CACHE_CONTROL"})
+        self.assertEqual(set(self.calls)-set(previous["call"]), {"SERVICE_PROCESS", "CACHE_CONTROL", "IPC_PIPE_READ"})
         phase3 = tomllib.loads(historical(
             "aa2c44a81e3ce444a75db40efa91f91f68b093a4", "abi/syscalls.toml").decode())["call"]
         self.assertEqual(len(phase3), 47)
@@ -100,6 +100,14 @@ class Registre(unittest.TestCase):
         self.assertEqual(self.calls["CACHE_CONTROL"]["number"], 0x1007c)
         self.assertEqual(self.calls["SERVICE_PROCESS"]["number"], 0x1007b)
         self.assertEqual(self.calls["SERVICE_PROCESS"]["module"], "instances")
+
+    def test_pipe_read_additif(self):
+        before = tomllib.loads(historical("4b648031698f6855ee6caa88458ef1f2d27b9ed5", "abi/syscalls.toml").decode())
+        self.assertEqual(self.registry["reserved"], before["reserved"])
+        self.assertEqual({k: self.calls[k] for k in before["call"]}, before["call"])
+        self.assertEqual(set(self.calls) - set(before["call"]), {"IPC_PIPE_READ"})
+        self.assertEqual(self.calls["IPC_PIPE_READ"]["number"], 0x1003c)
+        self.assertEqual(self.registry["layout"], before["layout"])
 
     def test_portes_et_dispatch(self):
         rust_gate = (ROOT / "user/gate.rs").read_text().lower()

@@ -15,6 +15,15 @@ fn invalid(option: &str, lang: documentation::Language, focused: bool) -> rt::Re
 }
 
 pub fn answer(name: &str, args: &[&str], lang: documentation::Language, focused: bool) -> rt::Result<Option<u64>> {
+    if name == "od" {
+        let Some(reply) = nova_cli::od_documentation::query(args, matches!(lang, documentation::Language::French), false) else { return Ok(None); };
+        if !reply.stderr.is_empty() {
+            if focused { console::write(tty::ERROR, lang.select("invalid argument\n", "argument invalide\n"))?; }
+            else { console::write(tty::ERROR, &alloc::string::String::from_utf8_lossy(&reply.stderr))?; }
+        }
+        console::write(tty::OUTPUT, reply.stdout)?;
+        return Ok(Some(reply.status));
+    }
     let error_language = if focused { lang } else { documentation::Language::French };
     let Some(page) = documentation::lookup(name) else {
         return Ok(None);

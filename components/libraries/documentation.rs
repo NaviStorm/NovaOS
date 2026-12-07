@@ -1,4 +1,6 @@
 //! Catalogue v1 des pages publiques. Les versions suivent le paquet qui construit le binaire.
+#[path = "od_documentation.rs"]
+pub mod od_documentation;
 use alloc::{format, string::String};
 use core::fmt::Write;
 
@@ -30,6 +32,16 @@ pub struct Page {
     pub topics: &'static [(Text, Text)],
 }
 pub static PAGES: &[Page] = &[
+    Page {
+        name: "od", provider: "nova-cli",
+        description: Text("Display file bytes in selected formats.", "Afficher les octets de fichiers selon les formats choisis."),
+        syntax: Text::same("od [OPTION]... [FILE]..."),
+        arguments: Text::same("--help, --version"), examples: Text::same("od -An -tx1 fichier"),
+        rights: Text("Documentation requires no business capability.", "La documentation ne demande aucune capacité métier."),
+        effects: Text("Documentation performs no P9 writes.", "La consultation documentaire n’écrit pas sur P9."),
+        limits: Text("Native execution requires a signed package and delegated input.", "L’exécution native nécessite un paquet signé et des entrées déléguées."),
+        topics: &[],
+    },
     Page {
         name:"resolve",provider:"shell",
         description:Text("Resolve a DNS name through the delegated service.","Résoudre un nom DNS via le service délégué."),
@@ -1165,6 +1177,7 @@ pub fn lookup(name: &str) -> Option<&'static Page> {
 
 impl Page {
     pub fn version(&self, lang: Language) -> String {
+        if self.name == "od" { return od_documentation::docs::version(matches!(lang, Language::French)).into(); }
         let component = if self.provider == "nova-cli" {
             "nova-cli"
         } else {
@@ -1182,6 +1195,11 @@ impl Page {
     }
 
     pub fn render(&self, path: &[&str], manual: bool, lang: Language) -> Option<String> {
+        if self.name == "od" {
+            if !path.is_empty() { return None; }
+            let fr = matches!(lang, Language::French);
+            return Some(if manual { od_documentation::manual(fr) } else { od_documentation::docs::help(fr) }.into());
+        }
         let mut text = String::new();
         if path.is_empty() {
             writeln!(

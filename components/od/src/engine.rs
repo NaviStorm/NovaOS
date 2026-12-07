@@ -30,7 +30,7 @@ impl Format {
     }
 }
 pub fn formats(text: &str) -> Result<Vec<Format>, String> {
-    formats_quoted(text, crate::args::quote_number)
+    formats_quoted(text, super::args::quote_number)
 }
 pub fn formats_quoted(text: &str, quote: fn(&str) -> String) -> Result<Vec<Format>, String> {
     let quoted = quote(text);

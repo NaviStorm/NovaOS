@@ -36,6 +36,7 @@ fn input<const N: usize>(
 #[derive(Clone, Copy)]
 enum Head {
     Deposit,
+    Remainder,
     Notification,
     EndOfStream,
     Offer(usize),
@@ -46,6 +47,7 @@ impl Domain {
         let e = self.ends.get_mut(ep.slot());
         if e.sequence == u64::MAX
             && e.len == 0
+            && e.pipe.is_none_or(|p| p.remainder.is_none())
             && e.bits == 0
             && !self.waits.ids().any(|i| {
                 let w = self.waits.get(i);
@@ -103,6 +105,11 @@ impl Domain {
     fn head(&self, ep: Reference) -> Option<Head> {
         let e = self.ends.get(ep.slot());
         let mut first = (e.len != 0).then(|| (e.deposits[e.head].rank, Head::Deposit));
+        if let Some(tail) = e.pipe.and_then(|p| p.remainder)
+            && first.is_none_or(|(rank, _)| tail.rank < rank)
+        {
+            first = Some((tail.rank, Head::Remainder));
+        }
         if e.bits != 0 && first.is_none_or(|(r, _)| e.notified < r) {
             first = Some((e.notified, Head::Notification));
         }
@@ -178,6 +185,7 @@ impl Domain {
         let ep = self.ends.get(n.endpoint.slot());
         if ep.sequence == u64::MAX
             && (ep.len != 0
+                || ep.pipe.is_some_and(|p| p.remainder.is_some())
                 || ep.bits != 0
                 || self.waits.ids().any(|i| {
                     let w = self.waits.get(i);
@@ -249,7 +257,9 @@ impl Domain {
         out[..4].copy_from_slice(&VERSION.to_le_bytes());
         out[4..8].copy_from_slice(&184u32.to_le_bytes());
         out[8..16].copy_from_slice(&timeout.to_le_bytes());
-        out[16..20].copy_from_slice(&options.to_le_bytes());
+        let prefix = options & 0x10000 != 0;
+        let capacity = options & 0xff;
+        out[16..20].copy_from_slice(&(if prefix { capacity } else { options }).to_le_bytes());
         // Ce verrou couvre la revalidation, la copie et la publication logique.
         // Le commit manipule exclusivement des slots déjà provisionnés.
         heap::with_pages(|m| {
@@ -263,6 +273,7 @@ impl Domain {
                         let e = self.ends.get(ep.slot());
                         (1u32, e.deposits[e.head].msg, 0, 0)
                     }
+                    Head::Remainder => (1, self.ends.get(ep.slot()).pipe.unwrap().remainder.unwrap().msg, 0, 0),
                     Head::EndOfStream => (2, Message::EMPTY, 1, 0),
                     Head::Notification => (2, Message::EMPTY, self.ends.get(ep.slot()).bits, 0),
                     Head::Offer(i) => match self.waits.get(i).op {
@@ -311,6 +322,19 @@ impl Domain {
                         _ => unreachable!(),
                     },
                 };
+                let original_len = msg.len;
+                let mut suffix = None;
+                let mut msg = msg;
+                if prefix && kind == 1 {
+                    if msg.tag != 0 || msg.len == 0 { return Err(BAD_ARGUMENT); }
+                    if capacity < msg.len {
+                        let mut tail = Message { len: msg.len - capacity, ..Message::EMPTY };
+                        tail.bytes[..tail.len as usize].copy_from_slice(&msg.bytes[capacity as usize..msg.len as usize]);
+                        msg.len = capacity;
+                        msg.bytes[capacity as usize..].fill(0);
+                        suffix = Some(tail);
+                    }
+                }
                 out[24..28].copy_from_slice(&kind.to_le_bytes());
                 out[28..32].copy_from_slice(&msg.len.to_le_bytes());
                 out[32..40].copy_from_slice(&msg.tag.to_le_bytes());
@@ -341,6 +365,7 @@ impl Domain {
                         let e = self.ends.get(ep.slot());
                         e.deposits[e.head].admitted
                     }
+                    Head::Remainder => self.ends.get(ep.slot()).pipe.unwrap().remainder.unwrap().admitted,
                     Head::EndOfStream => metrics::stamp(),
                     Head::Notification => self.ends.get(ep.slot()).notified_at,
                     Head::Offer(i) => self.metrics.admitted[i],
@@ -348,13 +373,31 @@ impl Domain {
                 match head {
                     Head::Deposit => {
                         let e = self.ends.get_mut(ep.slot());
-                        e.deposits[e.head].msg = Message::EMPTY;
-                        e.head = (e.head + 1) % 8;
-                        e.len -= 1;
+                        if let Some(tail) = suffix {
+                            e.deposits[e.head].msg = tail;
+                        } else {
+                            e.deposits[e.head].msg = Message::EMPTY;
+                            e.head = (e.head + 1) % 8;
+                            e.len -= 1;
+                        }
+                    }
+                    Head::Remainder => {
+                        let pipe = self.ends.get_mut(ep.slot()).pipe.as_mut().unwrap();
+                        if let Some(tail) = suffix { pipe.remainder.as_mut().unwrap().msg = tail; }
+                        else { pipe.remainder = None; }
                     }
                     Head::EndOfStream => (),
                     Head::Notification => self.ends.get_mut(ep.slot()).bits = 0,
-                    Head::Offer(i) => self.complete(i, Ok(u64::from(msg.len))),
+                    Head::Offer(i) => {
+                        if let Some(tail) = suffix {
+                            let rank = self.waits.get(i).rank;
+                            let pipe = self.ends.get_mut(ep.slot()).pipe.as_mut().unwrap();
+                            assert!(pipe.remainder.is_none());
+                            pipe.remainder = Some(Deposit { admitted, rank, msg: tail });
+                        }
+                        // L'offre entière est admise : préfixe livré et suffixe détenu par le canal.
+                        self.complete(i, Ok(u64::from(original_len)));
+                    }
                 }
                 if install.is_some_and(|v| v.3) {
                     self.sweep();
@@ -393,7 +436,7 @@ impl Domain {
             IPC_CLOSE => 0,
             IPC_REVOKE | IPC_CANCEL => MANAGE,
             IPC_SEND | IPC_NOTIFY => SEND,
-            IPC_RECEIVE => RECEIVE,
+            IPC_RECEIVE | IPC_PIPE_READ => RECEIVE,
             IPC_GIVE => SEND | GRANT,
             _ => return Err(UNKNOWN_CALL),
         };
@@ -462,14 +505,19 @@ impl Domain {
                 }
                 len as u64
             }
-            IPC_RECEIVE => {
+            IPC_RECEIVE | IPC_PIPE_READ => {
+                if id == IPC_PIPE_READ && self.ends.get(ep.slot()).pipe.is_none() {
+                    return Err(DENIED);
+                }
                 let buf = input::<24>(space, b, c, 184, true)?;
                 let timeout = word(&buf, 8);
                 let options = dword(&buf, 16);
-                if options > 1 || dword(&buf, 20) != 0 || timeout > 15000 {
+                let valid = if id == IPC_PIPE_READ { (1..=128).contains(&options) } else { options <= 1 };
+                if !valid || dword(&buf, 20) != 0 || timeout > 15000 {
                     return Err(BAD_ARGUMENT);
                 }
                 now.checked_add(timeout).ok_or(LIMIT)?;
+                let options = if id == IPC_PIPE_READ { options | 0x10000 } else { options };
                 let op = Operation::Receive {
                     address: b,
                     options,

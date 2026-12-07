@@ -19,6 +19,7 @@ impl Role {
 
 #[derive(Clone, Copy, Default)]
 pub(super) struct Pipe {
+    pub(super) remainder: Option<Deposit>,
     writer: Option<Pid>,
     reader: Option<Pid>,
     pub(super) writer_closed: bool,

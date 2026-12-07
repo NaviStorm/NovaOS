@@ -277,6 +277,13 @@ impl<'a> Engine<'a> {
         let name = f
             .aliases
             .expand(name, &mut words, |s| f.word(s, &self.pid))?;
+        // Les consultations OD sont résolues avant sélection de capacités ou accès P9.
+        if name == "od" {
+            let literal: Vec<_> = words.iter().map(|w| w.text.as_str()).collect();
+            if let Some(code) = super::doc_options::answer(&name, &literal, f.language(), self.focused())? {
+                return Ok(Flow::Status(code));
+            }
+        }
         #[cfg(feature = "nsh-hid-6e")]
         if !self.fs.has_ports() && let Some(program) = Program::named(&name, false)
             && let [word] = words.as_slice() && matches!(word.text.as_str(), "--help" | "--version")

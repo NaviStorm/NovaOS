@@ -1,0 +1,11 @@
+{
+  "base": "4b648031698f6855ee6caa88458ef1f2d27b9ed5",
+  "decision": "Aucune nouvelle modification du noyau avant d\u00e9cision MOE",
+  "sha256": {
+    "novaOS/kernel/src/sched/process/ipc/pipe.rs": "95434f9e1b026f75292c860f80cbaf44901ab02aed9f13f58ef9e0ccd0b0b98a",
+    "novaOS/kernel/src/sched/process/ipc/probes/contract.rs": "a46eab7711af14447001d63cf1b8253bb443fc57c7249f3adf5bf020db7ec378",
+    "novaOS/kernel/src/sched/process/ipc/probes/pipe.rs": "7e21ea382bce511f806075f8ea14eefacf80e1cd10ccb4a5e839eb5a9745d76c",
+    "novaOS/kernel/src/sched/process/ipc/traffic.rs": "1614e7948e33ac5bc1bf059d7cfce8b69751dcca920627bb3b4407ac0db15b2c",
+    "novaOS/kernel/src/sched/process/syscall.rs": "40afb74e1fc1a497753e547adcbfb557d416a099df1262dcfe97e548e8573a04"
+  }
+}

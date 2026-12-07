@@ -1,0 +1,165 @@
+{
+  "base": "4b648031698f6855ee6caa88458ef1f2d27b9ed5",
+  "files": [
+    {
+      "path": "components/exec-client/Cargo.lock",
+      "reason": "Dépendance locale nova-system requise par la base actualisée"
+    },
+    {
+      "path": "components/exec-client/src/io.rs",
+      "reason": "Launch::read_stdin_partial, with_input_partial et aiguillage privé input ; méthodes historiques conservées"
+    },
+    {
+      "path": "components/libraries/documentation.rs",
+      "reason": "Catalogue OD et Page::render/version pour FR/EN"
+    },
+    {
+      "path": "components/libraries/lib.rs",
+      "reason": "Réexport du module od_documentation"
+    },
+    {
+      "path": "components/libraries/od_documentation.rs",
+      "reason": "Consultation pure réutilisant le parseur et les documents OD"
+    },
+    {
+      "path": "components/libraries/process.rs",
+      "reason": "Façade pipe_read_partial avec validation de capacité et de réponse, sans repli"
+    },
+    {
+      "path": "components/od/src/args.rs",
+      "reason": "Adaptation crate:: vers super:: pour réutiliser le module dans le catalogue, sans changement algorithmique"
+    },
+    {
+      "path": "components/od/src/engine.rs",
+      "reason": "Adaptation crate:: vers super:: pour réutiliser le module dans le catalogue, sans changement algorithmique"
+    },
+    {
+      "path": "components/od/src/float.rs",
+      "reason": "Adaptation crate:: vers super:: pour réutiliser le module dans le catalogue, sans changement algorithmique"
+    },
+    {
+      "path": "components/shell/doc_options.rs",
+      "reason": "answer : consultations OD avec priorités et statuts propres"
+    },
+    {
+      "path": "components/shell/script.rs",
+      "reason": "Engine : consultations OD avant sélection de capacités et accès P9"
+    },
+    {
+      "path": "livraison-od-0240/LOT-PARTAGE.en.md",
+      "reason": "Justification technique FR/EN et limites d’intégration MOE"
+    },
+    {
+      "path": "livraison-od-0240/LOT-PARTAGE.md",
+      "reason": "Justification technique FR/EN et limites d’intégration MOE"
+    },
+    {
+      "path": "livraison-od-0240/build-loader-lab.sh",
+      "reason": "Construction du chargeur QEMU sous verrou"
+    },
+    {
+      "path": "livraison-od-0240/fichiers-lot-partage.json",
+      "reason": "Inventaire exhaustif du présent commit partagé et justification par fichier"
+    },
+    {
+      "path": "livraison-od-0240/loader-lab.py",
+      "reason": "Réemploi de correctifs existants sur copie Limine de laboratoire"
+    },
+    {
+      "path": "livraison-od-0240/noyau-gele.json",
+      "reason": "Empreintes des cinq sources noyau gelées"
+    },
+    {
+      "path": "livraison-od-0240/qemu-lab.py",
+      "reason": "Images jetables, paramètres et contrôle des magasins firmware"
+    },
+    {
+      "path": "livraison-od-0240/qualification-docs.py",
+      "reason": "Quatre profils documentaires, contrôle zéro écriture P9"
+    },
+    {
+      "path": "livraison-od-0240/qualification-shared.py",
+      "reason": "Suite IPC native deux ISA et géométries mémoire"
+    },
+    {
+      "path": "livraison-od-0240/tests-shared.sh",
+      "reason": "Orchestration des non-régressions hôte sous verrou"
+    },
+    {
+      "path": "novaOS/abi/generated/nova_abi.h",
+      "reason": "Déclaration ou génération du nouveau sélecteur IPC_PIPE_READ=0x1003c ; ABI v1 existante préservée"
+    },
+    {
+      "path": "novaOS/abi/native.rs",
+      "reason": "Déclaration ou génération du nouveau sélecteur IPC_PIPE_READ=0x1003c ; ABI v1 existante préservée"
+    },
+    {
+      "path": "novaOS/abi/native.rs.in",
+      "reason": "Déclaration ou génération du nouveau sélecteur IPC_PIPE_READ=0x1003c ; ABI v1 existante préservée"
+    },
+    {
+      "path": "novaOS/abi/syscalls.toml",
+      "reason": "Déclaration ou génération du nouveau sélecteur IPC_PIPE_READ=0x1003c ; ABI v1 existante préservée"
+    },
+    {
+      "path": "novaOS/docs/api-publiques/registre.csv",
+      "reason": "Documentation et registre de l’extension proposée, qualification non définitive"
+    },
+    {
+      "path": "novaOS/docs/ipc-pipes-partiels.en.md",
+      "reason": "Documentation et registre de l’extension proposée, qualification non définitive"
+    },
+    {
+      "path": "novaOS/docs/ipc-pipes-partiels.fr.md",
+      "reason": "Documentation et registre de l’extension proposée, qualification non définitive"
+    },
+    {
+      "path": "novaOS/docs/registre-abi.md",
+      "reason": "Documentation et registre de l’extension proposée, qualification non définitive"
+    },
+    {
+      "path": "novaOS/kernel/src/sched/process/ipc/pipe.rs",
+      "reason": "Pipe.remainder : suffixe d’offre synchrone"
+    },
+    {
+      "path": "novaOS/kernel/src/sched/process/ipc/probes/contract.rs",
+      "reason": "formats : préserver le sélecteur réservé 0x1002b"
+    },
+    {
+      "path": "novaOS/kernel/src/sched/process/ipc/probes/pipe.rs",
+      "reason": "lifecycle, dword, partial_wire, read_prefix, partial : sondes natives positives/négatives"
+    },
+    {
+      "path": "novaOS/kernel/src/sched/process/ipc/traffic.rs",
+      "reason": "Head, next_rank, head, check_wait, deliver, start_call : admission bornée et conservation ordonnée"
+    },
+    {
+      "path": "novaOS/kernel/src/sched/process/syscall.rs",
+      "reason": "call : dispatch IPC_PIPE_READ"
+    },
+    {
+      "path": "novaOS/tests/abi_registre.py",
+      "reason": "Non-régression des anciens appels, réservations et dispositions binaires"
+    },
+    {
+      "path": "novaOS/tests/documentation_catalogue.rs",
+      "reason": "Catalogue, priorités OD, deux langues, absence de rôle statique"
+    },
+    {
+      "path": "novaOS/tests/ipc.py",
+      "reason": "Remplacer le seul contrôle mémoire inadapté aux grandes RAM par check_memory"
+    },
+    {
+      "path": "novaOS/tests/ipc_memory.py",
+      "reason": "Contrôle exact de restitution et des acquisitions, séparation de la pagination initiale"
+    },
+    {
+      "path": "novaOS/tests/ipc_memory_test.py",
+      "reason": "Contre-exemples permanents de fuite, comptabilité, données manquantes et quotas"
+    },
+    {
+      "path": "novaOS/tests/pipe_partial_client.rs",
+      "reason": "Façade réelle : capacités, sentinelles, réponses invalides, ancien contrat"
+    }
+  ]
+}

@@ -58,6 +58,8 @@ pub const IPC_RECEIVE: u64 = 0x10025;
 pub const IPC_GIVE: u64 = 0x10026;
 pub const IPC_NOTIFY: u64 = 0x10027;
 pub const IPC_CANCEL: u64 = 0x10028;
+/// Lecture bornée de flux uniquement ; ReceiveV1.options porte la capacité 1..128.
+pub const IPC_PIPE_READ: u64 = 0x1003c;
 pub const IPC_BOOTSTRAP: u64 = 0x10029;
 /// Copie bornée sur un canal de lot configuré explicitement au lancement.
 pub const IPC_PUT: u64 = 0x1002c;

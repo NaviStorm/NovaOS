@@ -21,6 +21,12 @@ impl Launch<'_> {
         }
         process::pipe_read(self.stdin, buf)
     }
+    /// Consomme au plus buf.len() octets ; le suffixe reste dans le canal.
+    /// Extension explicite : read_stdin garde le contrat historique de trame entière.
+    pub fn read_stdin_partial(&self, buf: &mut [u8]) -> rt::Result<usize> {
+        if self.stdin == 0 { return Err(rt::DENIED); }
+        process::pipe_read_partial(self.stdin, buf)
+    }
     pub fn write_stdout(&self, buf: &[u8]) -> rt::Result<()> {
         write(self.stdout, buf)
     }
@@ -35,8 +41,24 @@ impl Launch<'_> {
         path: &[u8],
         use_input: impl FnOnce(&mut dyn FnMut(&mut [u8]) -> rt::Result<usize>) -> rt::Result<T>,
     ) -> rt::Result<T> {
+        self.input(path, false, use_input)
+    }
+
+    /// Même autorité de fichiers ; stdin utilise la réception bornée additionnelle.
+    pub fn with_input_partial<T>(
+        &self,
+        path: &[u8],
+        use_input: impl FnOnce(&mut dyn FnMut(&mut [u8]) -> rt::Result<usize>) -> rt::Result<T>,
+    ) -> rt::Result<T> {
+        self.input(path, true, use_input)
+    }
+
+    fn input<T>(
+        &self, path: &[u8], partial: bool,
+        use_input: impl FnOnce(&mut dyn FnMut(&mut [u8]) -> rt::Result<usize>) -> rt::Result<T>,
+    ) -> rt::Result<T> {
         if path == b"-" {
-            return use_input(&mut |buf| self.read_stdin(buf));
+            return use_input(&mut |buf| if partial { self.read_stdin_partial(buf) } else { self.read_stdin(buf) });
         }
         if self.files.0 == 0 {
             return Err(rt::DENIED);

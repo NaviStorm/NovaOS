@@ -8,6 +8,7 @@ import time
 from pathlib import Path
 
 from demarrage import BUILD, ROOT, scenario_vm
+from ipc_memory import check_memory
 
 
 def fields(line):
@@ -109,9 +110,7 @@ def campaign(arch, mode="test", seconds=0, ram=256):
                 if mode == "test":
                     covered = {t for name in cases for t in name.split("/")}
                     assert covered == ({f"T{i:02}" for i in range(1, 19)} - {"T09", "T17"}) | {"lots", "pipe"}
-                    assert phases["ipc_repos"] == phases["ipc_detruits"] == phases["ipc_reprise"]
-                    assert phases["ipc_repos"]["ipc"] == 0 and phases["ipc_repos"]["retenu"] <= 2048
-                    assert phases["ipc_saturation"]["ipc"] + 3 <= 128
+                    check_memory(phases, ram)
                     result.update(cas_ns=cases, phases=phases)
                 result["secondes"] = round(now-start, 3)
                 return
