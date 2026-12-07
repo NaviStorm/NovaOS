@@ -82,3 +82,10 @@ Les cas dont stdout et stderr tiennent chacun dans cette borne peuvent être
 comparés intégralement. Les diagnostics plus longs et l’aide complète ne sont
 pas qualifiés octet par octet par ce témoin. Les pages man et la route publique
 ARC-026 restent des réserves séparées, même si --version réussit dans l’ELF.
+
+Le corpus supplémentaire conserve le préfixe textuel de 12 octets et ajoute
+les motifs IEEE de zéro signé, infinis, NaN, sous-normaux et valeurs maximales,
+puis les entiers signés/non signés. Il reste dans le seul objet attesté par
+NXScope1 ; aucun second objet ni droit supplémentaire n’est autorisé.
+Son empreinte figure dans les nouveaux manifestes et rapports. Les preuves
+cbf4fdf du corpus antérieur ne sont pas transférées à ce nouveau jeu.

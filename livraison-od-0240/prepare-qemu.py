@@ -13,7 +13,7 @@ with exclusive('signature et fixtures OD'):
  build=runpy.run_path(str(root/'novaOS/user/novaauth/service/paquet_lab.py'))['build']
  dest=pathlib.Path(sys.argv[1]);dest.mkdir(parents=True,exist_ok=False)
  (dest/'distribution.pub').write_bytes(public[-32:]);(dest/'distribution.spki').write_bytes(public)
- (dest/'signing-tool.json').write_text(json.dumps({'openssl_version':subprocess.check_output([openssl,'version'],text=True).strip(),'authority_spki_sha256':hashlib.sha256(public).hexdigest(),'source_commit':subprocess.check_output(['git','rev-parse','HEAD'],cwd=root,text=True).strip()},indent=2)+'\n')
+ (dest/'signing-tool.json').write_text(json.dumps({'openssl_version':subprocess.check_output([openssl,'version'],text=True).strip(),'authority_spki_sha256':hashlib.sha256(public).hexdigest(),'input_sha256':hashlib.sha256((root/'livraison-od-0240/corpus-native.bin').read_bytes()).hexdigest(),'source_commit':subprocess.check_output(['git','rev-parse','HEAD'],cwd=root,text=True).strip()},indent=2)+'\n')
  for arch,target in [('aarch64','aarch64-unknown-none-softfloat'),('x86_64','x86_64-unknown-none')]:
   elf=root/'build/od-native'/target/'release/od'
   stamp=json.loads(elf.with_suffix('.build.json').read_text());assert stamp['binary_sha256']==hashlib.sha256(elf.read_bytes()).hexdigest()

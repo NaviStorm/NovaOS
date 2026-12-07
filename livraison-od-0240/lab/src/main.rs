@@ -57,7 +57,7 @@ fn main() {
         .unwrap()
         .id;
     volume
-        .prepare_write_id(data, 0, b"A\tB\tC\nD\tE\tF\n")
+        .prepare_write_id(data, 0, include_bytes!("../../corpus-native.bin"))
         .unwrap()
         .commit()
         .unwrap();

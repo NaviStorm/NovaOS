@@ -8,13 +8,16 @@ from paquet_qemu import Serial,prepare_vm,digest
 base=root.parent/'preuves-lancement-generique-elf/bail-novaauth-n13nye5a/final'
 reference=json.loads((root/'novaOS/docs/validation/bail-elf-0240.json').read_text())
 fixtures=pathlib.Path(sys.argv[1]);proof=pathlib.Path(sys.argv[2]);proof.mkdir(parents=True,exist_ok=False)
-data=b'A\tB\tC\nD\tE\tF\n'
-cases=[(['-An','-tx1'],False),(['-An','-tfD','-N8'],False),(['-An','-tfH','-N4'],False),(['-An','-tfB','-N4'],False),(['--endian=big','-An','-tu2','-N4'],False),(['-An','-tx1'],True),(['-An','-tx1','-N4'],True),(['-An','-tc','-N4'],False),(['-N0'],False),(['-An','-S0','-N1'],False),(['-An','-v','-w4','-tx1'],False),(['-j99'],False)]
+data=(root/'livraison-od-0240/corpus-native.bin').read_bytes()
+cases=[(['-An','-tx1','-N12'],False),(['-An','-tfD','-N8'],False),(['-An','-tfH','-N4'],False),(['-An','-tfB','-N4'],False),(['--endian=big','-An','-tu2','-N4'],False),(['-An','-tx1','-N12'],True),(['-An','-tx1','-N4'],True),(['-An','-tc','-N4'],False),(['-N0'],False),(['-An','-S1','-N2'],False),(['-An','-v','-w4','-tx1','-N12'],False),(['-j999'],False)]
 # Chaque format et chaque alias est réellement exécuté dans chaque invité.
 formats=['a','c']+[k+n for k in 'doux' for n in ['1','2','4','8','C','S','I','L']]+['f','f2','f4','f8','fH','fB','fF','fD','fL']
 cases += [(['-An','-N2','-t'+fmt],False) for fmt in formats]
 cases += [(['-N2','-'+alias],False) for alias in 'abcdiefilosxDFHILOXBh']
-cases += [(['--address-radix=x','--skip-bytes=1','--read-bytes=2','--format=x1','--width=8','--output-duplicates'],False),(['--strings=0','--read-bytes=1'],False),(['--traditional','-An','-N1','-tx1','-tc','@input','+0','+20'],False),(['-An','-j11','-N2','-tx1','@input','@input'],False),(['-Nbad'],False),(['-w0'],False),(['--version'],False)]
+cases += [(['--address-radix=x','--skip-bytes=1','--read-bytes=2','--format=x1','--width=8','--output-duplicates'],False),(['--strings=1','--read-bytes=2'],False),(['--traditional','-An','-N1','-tx1','-tc','@input','+0','+20'],False),(['-An','-j'+str(len(data)-1),'-N2','-tx1','@input','@input'],False),(['-Nbad'],False),(['-w0'],False),(['--version'],False)]
+for fmt,start,size in [('fD',12,8),('fH',76,2),('fB',92,2)]:
+ cases += [(['-An','-j'+str(start+i*size),'-N'+str(size),'-t'+fmt],False) for i in range(8)]
+cases += [(['-An','-j68','-N8','-td8'],False),(['-An','-j68','-N8','-tu8'],False),(['-An','-j68','-N8','-td1'],False),(['-An','-j68','-N4','-tc'],False)]
 # Éliminer uniquement les commandes strictement identiques, pas leurs résultats.
 cases=list(dict.fromkeys((tuple(a),p) for a,p in cases))
 with exclusive('oracles GNU OD pour les invités'):
@@ -25,7 +28,7 @@ with exclusive('oracles GNU OD pour les invités'):
  for args,pipe in cases:
   if args==('--version',):
    oracles.append((0,b'od (NovaOS) 0.24.0\nMIT License. Written by NovaOS contributors.\n',b''));continue
-  p=subprocess.run([str(oracle),*[str(oracle_input) if a=='@input' else a for a in args]],input=data,capture_output=True,env=dict(os.environ,LC_ALL='C'))
+  p=subprocess.run([str(oracle),*[str(oracle_input) if a=='@input' else a for a in args]],input=data,capture_output=True,timeout=5,env=dict(os.environ,LC_ALL='C'))
   assert len(p.stdout)<=64 and len(p.stderr)<=64
   oracles.append((p.returncode,p.stdout,p.stderr))
  (proof/'oracles.json').write_text(json.dumps([{'args':a,'pipe':p,'reference':'Nova identity' if a==('--version',) else 'GNU 9.12','stdout':o[1].hex(),'stderr':o[2].hex(),'status':o[0]}for (a,p),o in zip(cases,oracles)],indent=2)+'\n')
@@ -33,7 +36,7 @@ for arch in ['aarch64','x86_64']:
  for sector in [512,4096]:
   # Chaque profil reprend une genèse fictive ; jamais une image personnelle.
   iso=base/f'bail-{arch}.iso'
-  dest=proof/f'{arch}-{sector}';record={'source_commit':subprocess.check_output(['git','rev-parse','HEAD'],cwd=root,text=True).strip(),'source_status':subprocess.check_output(['git','status','--short'],cwd=root,text=True),'qemu_version':subprocess.check_output(['qemu-system-'+arch,'--version'],text=True).splitlines()[0],'architecture':arch,'sector':sector,'iso':str(iso),'package_sha256':digest(fixtures/(arch+'.nxp')),'tests':[],'success':False}
+  dest=proof/f'{arch}-{sector}';record={'source_commit':subprocess.check_output(['git','rev-parse','HEAD'],cwd=root,text=True).strip(),'source_status':subprocess.check_output(['git','status','--short'],cwd=root,text=True),'qemu_version':subprocess.check_output(['qemu-system-'+arch,'--version'],text=True).splitlines()[0],'architecture':arch,'sector':sector,'input_sha256':hashlib.sha256(data).hexdigest(),'iso':str(iso),'package_sha256':digest(fixtures/(arch+'.nxp')),'tests':[],'success':False}
   with exclusive(f'QEMU OD {arch} P9/{sector}'):
    record['iso_sha256']=digest(iso)
    assert record['iso_sha256']==reference['isos'][arch]['sha256'],'ISO différente du profil qualifié'

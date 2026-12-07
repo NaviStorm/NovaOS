@@ -20,13 +20,13 @@ ci-dessous restent distinctes de cette revue.
 | -t, --format | a/c/d/o/u/x/f, tailles, z, répétitions | Tailles, mélanges, EOF partiels | Types étendus x86_64 non implémentés |
 | -v, --output-duplicates | Suppression ou conservation | Zéros répétés, tous formats, mélanges | Corpus fini reproductible |
 | -w, --width | Valeur attachée/longue, valeur absente 32 | Multiples, zéro, largeur énorme, précédence fichier/saut | Allocation extrême refusée avec diagnostic |
-| -S, --strings | NUL ou fin de limite explicite | Longue/courte, minimum zéro, limites, allocation extrême | Mémoire proportionnelle à la chaîne |
+| -S, --strings | NUL ou fin de limite explicite | Longue/courte, minimum zéro, limites, allocation extrême | Mémoire proportionnelle à la chaîne ; boucle GNU avec -S0 et limite finie, voir DIVERGENCE-LECTURE.md |
 | --endian | little/big, argument séparé, préfixes | Mélanges, préfixes, séparé, invalides et octets non UTF-8 | Aucune divergence observée |
 | --traditional | Offset et étiquette | Offsets/étiquettes, -An, débordement et sortie partielle | Corpus fini reproductible |
 | --help, --version | Textes originaux bilingues, identité Nova | BCP47, identité, diagnostic préalable, erreurs de sortie | Route documentaire native partagée absente |
-| --, -, fichiers multiples | Flux et opérandes en octets sur macOS | Fichiers absents/refusés, pipes, stdin partagé, erreurs injectées | Sémantique native distincte documentée |
+| --, -, fichiers multiples | Flux et opérandes en octets sur macOS | Fichiers absents/refusés, pipes, stdin partagé, erreurs injectées | Divergence GNU après erreur de lecture ; voir DIVERGENCE-LECTURE.md |
 | POSIXLY_CORRECT | Arrêt au premier opérande sur macOS | Arrêt au premier opérande vérifié sur Mac | Propagation native du drapeau à qualifier |
-| Diagnostics/statuts | Erreurs communes, stderr, échec 1 | 300 mélanges négatifs, sorties exactes, injections actives | Corpus fini, erreurs de capacités propres à NovaOS |
+| Diagnostics/statuts | Erreurs communes, stderr, échec 1 | 300 mélanges négatifs, sorties exactes, injections actives | Divergence GNU conservée ; erreurs de capacités propres à NovaOS |
 
 Le corpus contient des comparaisons exactes, sans normalisation de stdout/stderr.
 Une copie intacte de god nommée od permet de comparer les diagnostics sous le

@@ -29,19 +29,19 @@ else:
   io_reports=sorted((ROOT/'build').glob('od-io-*/results.json'));io_report=json.loads(io_reports[-1].read_text());assert io_report['binary_sha256']==sha(binaries[0])
   if sys.argv[1]=='archive':assert not io_report['failures']
   out=ROOT/'build'/('od-archive-'+str(time.time_ns()));out.mkdir()
-  selected=[ROOT/name for name in sources()]
+  selected=[ROOT/name for name in sources()]+[ROOT/'livraison-od-0240/corpus-native.bin']
   selected+=list((ROOT/'livraison-od-0240/lab/src').glob('*.rs'))+list((ROOT/'livraison-od-0240/lab').glob('Cargo.*'))
   selected+=list((ROOT/'livraison-od-0240/notices').glob('*'))+[ROOT/'components/LICENSE',ROOT/'novaOS/LICENSE',ROOT/'novaFS/LICENSE']+list((ROOT/'livraison-od-0240').glob('*.json'))+list((ROOT/'livraison-od-0240').glob('*.sha256'))
   selected+=[b.with_suffix('.build.json') for b in binaries]
   selected+=list((ROOT/'livraison-od-0240').glob('*.md'))+list((ROOT/'livraison-od-0240').glob('*.py'))+list((ROOT/'livraison-od-0240').glob('*.sh'))+list((ROOT/'livraison-od-0240').glob('*.c'))+list((ROOT/'livraison-od-0240').glob('*.1'))+binaries+[reports[-1]]
   # Preuves fictives uniquement : jamais oracle GPL, clé privée, ISO ou image P9.
-  for pattern in ['od-tests*','od-io-*','od-gnu-read-error-*']:
+  for pattern in ['od-tests*','od-io-*','od-gnu-read-error-*','od-gnu-strings-*']:
    for folder in (ROOT/'build').glob(pattern):selected += [p for p in folder.iterdir() if p.is_file() and p.name != "od"]
   for folder in (ROOT/'build').glob('od-benchmark*'):
    selected += list(folder.glob('*.json')) + list(folder.glob('*.time')) + list(folder.glob('activity-*.txt'))
   for folder in (ROOT/'build').glob('od-qemu-*'):
    if 'fixtures' in folder.name:continue
-   selected += list(folder.glob('oracles.json')) + list(folder.glob('*/results.json')) + list(folder.glob('*/invite.serial'))
+   selected += list(folder.glob('oracles.json')) + list(folder.glob('verification.json')) + list(folder.glob('*/results.json')) + list(folder.glob('*/invite.serial'))
   for folder in (ROOT/'build').glob('od-qemu-fixtures-*'):
    selected += [p for p in folder.iterdir() if p.is_file() and p.suffix in ('.json','.spki','.pub','.manifest','.signature','.nxp')]
   oracle_sha=sha(pathlib.Path("/opt/homebrew/bin/god"))

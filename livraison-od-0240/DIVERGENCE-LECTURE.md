@@ -30,3 +30,29 @@ Son résultat doit être consigné séparément ; aucun résultat n’est présu
 
 Cette divergence empêche de déclarer la compatibilité exacte complète.
 Les autres développements, mesures et archives continuent indépendamment.
+
+## Confirmation expérimentale
+
+`build/od-gnu-read-error-1795293914999020000` contient les trois exécutions et
+la trace d’interposition active. Le remplissage A5 des nouvelles allocations
+change la seconde ligne GNU : ses huit mots deviennent `122645` (A5A5), alors
+que cette valeur n’existe pas dans l’entrée. Le statut reste 1 et la première
+ligne reste celle du fichier. La variation de sortie est donc observée, pas
+seulement inférée du source. Aucune donnée non initialisée n’est lue dans Nova
+pour reproduire ce comportement ; la divergence reste comptée comme échec.
+
+## Chaînes de longueur zéro avec une limite finie
+
+Un autre cas a été découvert pendant la préparation des témoins invités :
+`-An -S0 -N1` sur le corpus fictif de 108 octets. GNU émet la chaîne initiale
+puis des lignes vides sans progresser. L’oracle du premier essai a été arrêté
+explicitement ; aucun invité n’avait encore été lancé dans ce répertoire.
+Le banc `gnu-strings-limit.py` conserve un rejeu borné à deux secondes, sortie
+vers /dev/null, et la comparaison de terminaison avec Nova.
+
+Dans `src/od.c`, `dump_strings`, lorsque string_min vaut zéro et address atteint
+end_offset, la condition d’arrêt externe reste fausse, la boucle de lecture
+n’avance plus et la ligne vide est répétée. Nova termine à la limite demandée.
+Cette divergence reste déclarée ; reproduire cette boucle illimitée n’est pas
+présenté comme un correctif. La matrice invitée utilise séparément `-S1 -N2`
+et `--strings=1 --read-bytes=2`, avec un délai maximal des témoins GNU.

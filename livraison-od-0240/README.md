@@ -4,7 +4,8 @@ Worktree : `/Users/thierry/SynologyDrive/Personnel/StudioProjects/OS-worktrees/o
 Branche : `codex/od-natif-0240`. Base distante vérifiée :
 `a3efdbb70d652f2687e7bbf31e27872fbe05c3a1`. Le checkout principal est préservé.
 Les résultats et réserves sont dans [AVANCEMENT.md](AVANCEMENT.md),
-[MATRICE.md](MATRICE.md) et [PROFIL-NATIF.md](PROFIL-NATIF.md).
+[MATRICE.md](MATRICE.md), [PROFIL-NATIF.md](PROFIL-NATIF.md) et
+[DIVERGENCE-LECTURE.md](DIVERGENCE-LECTURE.md).
 
 ## Construction et utilisation sur le Mac
 

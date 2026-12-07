@@ -7,10 +7,10 @@ Le moteur, le parseur et la conversion flottante autonome sont originaux MIT ; l
 Les tailles de long et long double sont pour l’instant celles de macOS ARM64.
 Ne pas transposer ces tailles silencieusement au profil x86_64.
 
-Le dernier banc exécuté comprend 1 282 comparaisons exactes avec GNU,
+Le premier banc historique décrit ici comprend 1 282 comparaisons exactes avec GNU,
 avec graine 2700240. Il couvre les formats entiers, caractères, flottants
 IEEE demi/simple/double et bfloat16, formats combinés, endian, largeurs,
-chaînes, offsets historiques et plusieurs erreurs. Dernier passage : 1 282/1 282, dans build/od-tests-1795280023466521000/results.json, après 855d1be (sources non commitées).
+chaînes, offsets historiques et plusieurs erreurs. Passage historique : 1 282/1 282, dans build/od-tests-1795280023466521000/results.json, après 855d1be (sources non commitées).
 Les 32 contrôles E/S, locales et documentation réussissent également :
 build/od-io-1795280030390494000/results.json. Ce nombre ne prouve pas l’exhaustivité.
 Les preuves locales sont dans des répertoires build/od-tests horodatés ;
@@ -33,7 +33,7 @@ Mesures brutes et journaux `/usr/bin/time -l` : build/od-benchmark.
 Après réduction des allocations flottantes, le rejeu a été refusé à cause
 de la charge externe. Les résultats ci-dessus ne qualifient pas le code
 modifié. Corpus supplémentaires, dispersion/p95 et mesure soutenue restent
-nécessaires. Le seuil global n’est pas atteint.
+nécessaires. À cette date historique, le seuil global n’était pas atteint ; voir la requalification finale plus bas.
 
 ## Travaux restants avant la requalification du 21 novembre
 
@@ -119,3 +119,25 @@ pour fD (ratio 0,349567), et 0,336725 / 0,641301 s pour x1 (ratio 0,525066).
 Ces résultats ne sont pas attribués à la correction ultérieure d’indentation.
 Le rejeu complet inclut désormais caractères et chaînes, en plus des nombres,
 et conserve toutes les mesures défavorables précédentes.
+
+## Performances du binaire d17b80f8 (sources identiques à 76ff8b9)
+
+| Octets / lignes | Traitement | Nova s | GNU s | Ratio | Verdict ≤ 1,10 |
+|---:|---|---:|---:|---:|---|
+| 128 / 9 | -t x1, file | 0.002196141 | 0.002113208 | 1.039245 | réussi |
+| 1048576 / 65537 | -t x1, file | 0.047832333 | 0.086189583 | 0.554967 | réussi |
+| 1048576 / 65537 | -t fD, file | 0.048721542 | 0.135170042 | 0.360446 | réussi |
+| 1048576 / 65537 | -v -t o2, file | 0.033331958 | 0.049871375 | 0.668359 | réussi |
+| 1048576 / 65537 | -t c, file | 0.050770166 | 0.101016625 | 0.502592 | réussi |
+| 1048576 / 13107 | -S 3, file | 0.007433666 | 0.007666625 | 0.969614 | réussi |
+| 8388608 / 524289 | -t fD, file | 0.391126500 | 1.098072833 | 0.356194 | réussi |
+| 8388608 / 524289 | -t x1, file | 0.351841000 | 0.637942084 | 0.551525 | réussi |
+| 8388608 / 524289 | -t fD, pipe | 0.390533667 | 1.107600500 | 0.352594 | réussi |
+| 8388608 / 524289 | -t x1, pipe | 0.351546250 | 0.635921042 | 0.552814 | réussi |
+
+Les dix charges passent. Preuves brutes : build/od-benchmark-1795293915314437000.
+Les conditions enregistrées satisfont les seuils de charge moyenne et de CPU
+libre avant/après ; le verrou commun couvre toute la campagne. Le script ajoute
+également un relevé ciblé des compilateurs/QEMU externes pour les prochains
+rejeux ; ce relevé ne fait pas partie de cette campagne déjà lancée.
+La mesure historique fD 1,188 et celle du démarrage 1,100497 restent conservées.
