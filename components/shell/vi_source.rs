@@ -59,6 +59,46 @@ impl Source {
     }
 }
 impl Pages {
+    pub fn can_compose(&self, original: usize, replacement: usize, credit: usize) -> bool {
+        self.len <= credit
+            && self
+                .len
+                .checked_sub(original)
+                .and_then(|n| n.checked_add(replacement))
+                .is_some_and(|n| n <= credit)
+    }
+    /// Compact splice over the already read, revision-bound first window.
+    pub fn edit(
+        &mut self,
+        fs: &mut Client,
+        offset: usize,
+        data: &[u8],
+    ) -> rt::Result<Option<w::Frame>> {
+        if offset > w::READ_WINDOW || self.conflict {
+            return Ok(None);
+        }
+        self.slice(fs, 0)?;
+        let Some(old) = self.bytes.get(..offset) else {
+            return Ok(None);
+        };
+        let (prefix, end, changed) = wire::splice(old, data);
+        if changed.len() > 128 - w::EDIT_BODY {
+            return Ok(None);
+        }
+        let mut q = w::frame(w::PUBLISH_TEXT, 1, 1);
+        for (at, val) in [
+            (24, self.id),
+            (32, self.rev),
+            (40, self.len as u64),
+            (48, prefix as u64),
+            (56, end as u64),
+        ] {
+            w::set(&mut q, at, val);
+        }
+        w::size(&mut q, changed.len());
+        q[w::EDIT_BODY..w::EDIT_BODY + changed.len()].copy_from_slice(changed);
+        Ok(Some(q))
+    }
     pub fn handle(&self) -> u64 {
         self.h
     }

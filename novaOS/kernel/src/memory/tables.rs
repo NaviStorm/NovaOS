@@ -7,9 +7,9 @@ pub struct AddressSpace {
     user: bool,
 }
 
-fn indices(va: u64) -> [usize; 4] {
-    [39, 30, 21, 12].map(|shift| ((va >> shift) & 511) as usize)
-}
+#[path="heritage.rs"]
+mod heritage;
+use heritage::indices;
 
 impl Frames {
     fn entry(&self, table: u64, slot: usize) -> u64 {
@@ -26,26 +26,36 @@ impl Frames {
 
     /// Lit les attributs matériels hérités, y compris ceux des grands blocs.
     pub(super) fn inherited(&self, root: u64, va: u64) -> Result<(u64, u64)> {
-        let mut table = root;
-        for (level, slot) in indices(va).into_iter().enumerate() {
-            if !self.covers(table, EntryType::BOOTLOADER_RECLAIMABLE) {
+        self.inherited_when(root, va, |_, _| true)
+    }
+
+    fn inherited_when(
+        &self, root: u64, va: u64, accepte: impl FnMut(u64, bool) -> bool,
+    ) -> Result<(u64, u64)> {
+        heritage::traduire(root,va,|table,slot| {
+            if !self.covers(table,EntryType::BOOTLOADER_RECLAIMABLE) {
                 return Err(Error::BootTable);
             }
-            let entry = self.entry(table, slot);
-            if entry & 1 == 0 {
-                return Err(Error::Missing);
-            }
-            if paging::is_leaf(entry, level) {
-                let mask = (1 << (39 - level * 9)) - 1;
-                return Ok((
-                    (entry & PHYS_MASK & !mask) | (va & mask),
-                    paging::cache(entry, level),
-                ));
-            }
-            table = entry & PHYS_MASK;
-        }
-        Err(Error::BootTable)
+            Ok(self.entry(table,slot))
+        },accepte)
     }
+}
+
+#[cfg(all(target_arch = "x86_64", feature = "live-video-6a"))]
+pub(crate) fn surface_heritee(info: crate::boot::MemoryInfo, va: u64, pa: u64, taille: usize) -> Option<()> {
+    let frames = Frames::new(info).ok()?;
+    let root = paging::root().ok()?;
+    for ajout in (0..taille).step_by(PAGE as usize) {
+        let mut user = true;
+        let (adresse, _) = frames.inherited_when(root, va + ajout as u64, |pte, feuille| {
+            user &= pte & 4 != 0;
+            pte & 2 != 0 && (!feuille || !user)
+        }).ok()?;
+        if adresse != pa + ajout as u64 {
+            return None;
+        }
+    }
+    Some(())
 }
 
 impl AddressSpace {
@@ -170,6 +180,30 @@ impl AddressSpace {
         } else {
             Ok(desc)
         }
+    }
+
+    /// L'espace actif du BSP est construit par NovaOS en feuilles de 4 Kio.
+    /// Vérifier aussi les alias en dehors du HHDM avant de changer de type PAT.
+    #[cfg(all(target_arch = "x86_64", feature = "live-admission-a8"))]
+    pub(super) fn verifier_sans_alias(&self, frames: &Frames, page: u64) -> Result<()> {
+        fn parcourir(frames:&Frames, table:u64, niveau:usize, page:u64) -> Result<()> {
+            if !frames.managed(table) || table==page {return Err(Error::Reserved)}
+            for slot in 0..512 {
+                let e=frames.entry(table,slot);
+                if e==0 {continue}
+                let base=e & PHYS_MASK;
+                if e&1 == 0 {return Err(Error::Geometry)}
+                if niveau==3 {
+                    if base==page {return Err(Error::Occupied)}
+                } else {
+                    if !paging::matches(e,paging::table(base)) {return Err(Error::Geometry)}
+                    parcourir(frames,base,niveau+1,page)?;
+                }
+            }
+            Ok(())
+        }
+        if self.user || paging::racine_lecture_seule() != self.root {return Err(Error::Mode)}
+        parcourir(frames,self.root,0,page)
     }
 
     pub(super) fn direct_alias(&self, frames: &Frames, pa: u64) -> Result<DirectAlias> {

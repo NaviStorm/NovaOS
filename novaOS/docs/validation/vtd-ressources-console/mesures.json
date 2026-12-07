@@ -1,0 +1,395 @@
+{
+  "image": "5abd30d5642146e9cebed5d372f562ec8c47e6257ad88d8cac5eb892e4497046",
+  "ouvertures": 84,
+  "essais": {
+    "mmio-final-mono-bar": {
+      "cas": "mono",
+      "largeur": 2048,
+      "hauteur": 2048,
+      "echelle": 1,
+      "lignes": 42,
+      "pixels": 4194304,
+      "divergents": 0,
+      "memoire": "Console RAM UTF-8 1998/2048 octets"
+    },
+    "mmio-final-duo-bar": {
+      "cas": "duo",
+      "largeur": 2048,
+      "hauteur": 2048,
+      "echelle": 1,
+      "lignes": 42,
+      "pixels": 4194304,
+      "divergents": 0,
+      "memoire": "Console RAM UTF-8 1998/2048 octets"
+    },
+    "mmio-final-quad-bar": {
+      "cas": "quad",
+      "largeur": 2048,
+      "hauteur": 2048,
+      "echelle": 1,
+      "lignes": 42,
+      "pixels": 4194304,
+      "divergents": 0,
+      "memoire": "Console RAM UTF-8 1998/2048 octets"
+    },
+    "mmio-final-discontinu-bar": {
+      "cas": "discontinu",
+      "largeur": 2048,
+      "hauteur": 2048,
+      "echelle": 1,
+      "lignes": 42,
+      "pixels": 4194304,
+      "divergents": 0,
+      "memoire": "Console RAM UTF-8 1998/2048 octets"
+    },
+    "mmio-final-nouveau-irq0-bar": {
+      "cas": "nouveau-irq0",
+      "largeur": 2048,
+      "hauteur": 2048,
+      "echelle": 1,
+      "lignes": 42,
+      "pixels": 4194304,
+      "divergents": 0,
+      "memoire": "Console RAM UTF-8 1999/2048 octets"
+    },
+    "mmio-final-efi-inactif-bar": {
+      "cas": "efi-inactif",
+      "largeur": 2048,
+      "hauteur": 2048,
+      "echelle": 1,
+      "lignes": 42,
+      "pixels": 4194304,
+      "divergents": 0,
+      "memoire": "Console RAM UTF-8 1999/2048 octets"
+    },
+    "mmio-temoin-quad-bar": {
+      "cas": "quad",
+      "largeur": 2048,
+      "hauteur": 2048,
+      "echelle": 1,
+      "lignes": 46,
+      "pixels": 4194304,
+      "divergents": 0,
+      "memoire": "Console RAM UTF-8 2149/4096 octets"
+    },
+    "mmio-final-mono-v640x480": {
+      "cas": "mono",
+      "largeur": 640,
+      "hauteur": 480,
+      "echelle": 1,
+      "lignes": 42,
+      "pixels": 307200,
+      "divergents": 0,
+      "memoire": "Console RAM UTF-8 1994/2048 octets"
+    },
+    "mmio-final-mono-v800x480": {
+      "cas": "mono",
+      "largeur": 800,
+      "hauteur": 480,
+      "echelle": 1,
+      "lignes": 42,
+      "pixels": 384000,
+      "divergents": 0,
+      "memoire": "Console RAM UTF-8 1995/2048 octets"
+    },
+    "mmio-final-mono-v800x600": {
+      "cas": "mono",
+      "largeur": 800,
+      "hauteur": 600,
+      "echelle": 1,
+      "lignes": 42,
+      "pixels": 480000,
+      "divergents": 0,
+      "memoire": "Console RAM UTF-8 1995/2048 octets"
+    },
+    "mmio-final-mono-v832x624": {
+      "cas": "mono",
+      "largeur": 832,
+      "hauteur": 624,
+      "echelle": 1,
+      "lignes": 42,
+      "pixels": 519168,
+      "divergents": 0,
+      "memoire": "Console RAM UTF-8 1995/2048 octets"
+    },
+    "mmio-final-mono-v960x640": {
+      "cas": "mono",
+      "largeur": 960,
+      "hauteur": 640,
+      "echelle": 1,
+      "lignes": 42,
+      "pixels": 614400,
+      "divergents": 0,
+      "memoire": "Console RAM UTF-8 1995/2048 octets"
+    },
+    "mmio-final-mono-v1024x600": {
+      "cas": "mono",
+      "largeur": 1024,
+      "hauteur": 600,
+      "echelle": 1,
+      "lignes": 42,
+      "pixels": 614400,
+      "divergents": 0,
+      "memoire": "Console RAM UTF-8 1996/2048 octets"
+    },
+    "mmio-final-mono-v1024x768": {
+      "cas": "mono",
+      "largeur": 1024,
+      "hauteur": 768,
+      "echelle": 1,
+      "lignes": 42,
+      "pixels": 786432,
+      "divergents": 0,
+      "memoire": "Console RAM UTF-8 1996/2048 octets"
+    },
+    "mmio-final-mono-v1152x864": {
+      "cas": "mono",
+      "largeur": 1152,
+      "hauteur": 864,
+      "echelle": 1,
+      "lignes": 42,
+      "pixels": 995328,
+      "divergents": 0,
+      "memoire": "Console RAM UTF-8 1997/2048 octets"
+    },
+    "mmio-final-mono-v1152x870": {
+      "cas": "mono",
+      "largeur": 1152,
+      "hauteur": 870,
+      "echelle": 1,
+      "lignes": 42,
+      "pixels": 1002240,
+      "divergents": 0,
+      "memoire": "Console RAM UTF-8 1997/2048 octets"
+    },
+    "mmio-final-mono-v1280x720": {
+      "cas": "mono",
+      "largeur": 1280,
+      "hauteur": 720,
+      "echelle": 1,
+      "lignes": 42,
+      "pixels": 921600,
+      "divergents": 0,
+      "memoire": "Console RAM UTF-8 1996/2048 octets"
+    },
+    "mmio-final-mono-v1280x760": {
+      "cas": "mono",
+      "largeur": 1280,
+      "hauteur": 760,
+      "echelle": 1,
+      "lignes": 42,
+      "pixels": 972800,
+      "divergents": 0,
+      "memoire": "Console RAM UTF-8 1996/2048 octets"
+    },
+    "mmio-final-mono-v1280x768": {
+      "cas": "mono",
+      "largeur": 1280,
+      "hauteur": 768,
+      "echelle": 1,
+      "lignes": 42,
+      "pixels": 983040,
+      "divergents": 0,
+      "memoire": "Console RAM UTF-8 1996/2048 octets"
+    },
+    "mmio-final-mono-v1280x800": {
+      "cas": "mono",
+      "largeur": 1280,
+      "hauteur": 800,
+      "echelle": 1,
+      "lignes": 42,
+      "pixels": 1024000,
+      "divergents": 0,
+      "memoire": "Console RAM UTF-8 1997/2048 octets"
+    },
+    "mmio-final-mono-v1280x960": {
+      "cas": "mono",
+      "largeur": 1280,
+      "hauteur": 960,
+      "echelle": 1,
+      "lignes": 42,
+      "pixels": 1228800,
+      "divergents": 0,
+      "memoire": "Console RAM UTF-8 1997/2048 octets"
+    },
+    "mmio-final-mono-v1280x1024": {
+      "cas": "mono",
+      "largeur": 1280,
+      "hauteur": 1024,
+      "echelle": 1,
+      "lignes": 42,
+      "pixels": 1310720,
+      "divergents": 0,
+      "memoire": "Console RAM UTF-8 1998/2048 octets"
+    },
+    "mmio-final-mono-v1360x768": {
+      "cas": "mono",
+      "largeur": 1360,
+      "hauteur": 768,
+      "echelle": 1,
+      "lignes": 42,
+      "pixels": 1044480,
+      "divergents": 0,
+      "memoire": "Console RAM UTF-8 1996/2048 octets"
+    },
+    "mmio-final-mono-v1366x768": {
+      "largeur": 1360,
+      "hauteur": 768,
+      "echelle": 1,
+      "lignes": 42,
+      "pixels": 1044480,
+      "divergents": 68865,
+      "memoire": "Console RAM UTF-8 1996/2048 octets"
+    },
+    "mmio-final-mono-v1400x1050": {
+      "cas": "mono",
+      "largeur": 1400,
+      "hauteur": 1050,
+      "echelle": 1,
+      "lignes": 42,
+      "pixels": 1470000,
+      "divergents": 0,
+      "memoire": "Console RAM UTF-8 1998/2048 octets"
+    },
+    "mmio-final-mono-v1440x900": {
+      "cas": "mono",
+      "largeur": 1440,
+      "hauteur": 900,
+      "echelle": 1,
+      "lignes": 42,
+      "pixels": 1296000,
+      "divergents": 0,
+      "memoire": "Console RAM UTF-8 1997/2048 octets"
+    },
+    "mmio-final-mono-v1600x900": {
+      "cas": "mono",
+      "largeur": 1600,
+      "hauteur": 900,
+      "echelle": 1,
+      "lignes": 42,
+      "pixels": 1440000,
+      "divergents": 0,
+      "memoire": "Console RAM UTF-8 1997/2048 octets"
+    },
+    "mmio-final-mono-v1600x1200": {
+      "cas": "mono",
+      "largeur": 1600,
+      "hauteur": 1200,
+      "echelle": 1,
+      "lignes": 42,
+      "pixels": 1920000,
+      "divergents": 0,
+      "memoire": "Console RAM UTF-8 1998/2048 octets"
+    },
+    "mmio-final-mono-v1680x1050": {
+      "cas": "mono",
+      "largeur": 1680,
+      "hauteur": 1050,
+      "echelle": 1,
+      "lignes": 42,
+      "pixels": 1764000,
+      "divergents": 0,
+      "memoire": "Console RAM UTF-8 1998/2048 octets"
+    },
+    "mmio-final-mono-v1920x1080": {
+      "cas": "mono",
+      "largeur": 1920,
+      "hauteur": 1080,
+      "echelle": 1,
+      "lignes": 42,
+      "pixels": 2073600,
+      "divergents": 0,
+      "memoire": "Console RAM UTF-8 1998/2048 octets"
+    },
+    "mmio-final-mono-v1920x1200": {
+      "cas": "mono",
+      "largeur": 1920,
+      "hauteur": 1200,
+      "echelle": 1,
+      "lignes": 42,
+      "pixels": 2304000,
+      "divergents": 0,
+      "memoire": "Console RAM UTF-8 1998/2048 octets"
+    },
+    "mmio-final-mono-v1920x1440": {
+      "cas": "mono",
+      "largeur": 1920,
+      "hauteur": 1440,
+      "echelle": 1,
+      "lignes": 42,
+      "pixels": 2764800,
+      "divergents": 0,
+      "memoire": "Console RAM UTF-8 1998/2048 octets"
+    },
+    "mmio-final-mono-v2000x2000": {
+      "cas": "mono",
+      "largeur": 2000,
+      "hauteur": 2000,
+      "echelle": 1,
+      "lignes": 42,
+      "pixels": 4000000,
+      "divergents": 0,
+      "memoire": "Console RAM UTF-8 1998/2048 octets"
+    },
+    "mmio-final-mono-v2048x1536": {
+      "cas": "mono",
+      "largeur": 2048,
+      "hauteur": 1536,
+      "echelle": 1,
+      "lignes": 42,
+      "pixels": 3145728,
+      "divergents": 0,
+      "memoire": "Console RAM UTF-8 1998/2048 octets"
+    },
+    "mmio-final-mono-v2048x2048": {
+      "cas": "mono",
+      "largeur": 2048,
+      "hauteur": 2048,
+      "echelle": 1,
+      "lignes": 42,
+      "pixels": 4194304,
+      "divergents": 0,
+      "memoire": "Console RAM UTF-8 1998/2048 octets"
+    },
+    "mmio-final-mono-v2560x1440": {
+      "cas": "mono",
+      "largeur": 2560,
+      "hauteur": 1440,
+      "echelle": 1,
+      "lignes": 42,
+      "pixels": 3686400,
+      "divergents": 0,
+      "memoire": "Console RAM UTF-8 1998/2048 octets"
+    },
+    "mmio-final-mono-v2560x1600": {
+      "cas": "mono",
+      "largeur": 2560,
+      "hauteur": 1600,
+      "echelle": 1,
+      "lignes": 42,
+      "pixels": 4096000,
+      "divergents": 0,
+      "memoire": "Console RAM UTF-8 1998/2048 octets"
+    },
+    "mmio-final-mono-v3840x2160": {
+      "cas": "mono",
+      "largeur": 2048,
+      "hauteur": 2048,
+      "echelle": 1,
+      "lignes": 42,
+      "pixels": 4194304,
+      "divergents": 0,
+      "memoire": "Console RAM UTF-8 1998/2048 octets"
+    },
+    "mmio-final-mono-bochs1366": {
+      "cas": "mono",
+      "largeur": 1366,
+      "hauteur": 768,
+      "echelle": 1,
+      "lignes": 42,
+      "pixels": 1049088,
+      "divergents": 0,
+      "memoire": "Console RAM UTF-8 1996/2048 octets"
+    }
+  }
+}

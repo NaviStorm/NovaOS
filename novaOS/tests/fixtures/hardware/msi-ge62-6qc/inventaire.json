@@ -1,0 +1,279 @@
+{
+  "schema": 1,
+  "origine": "observation Windows, projection publique",
+  "date_utc": "2026-12-01",
+  "modele": "GE62 6QC",
+  "bios": "E16J5IMS.11D",
+  "secure_boot_windows": "inactif",
+  "processeurs": [
+    {
+      "coeurs": 4,
+      "logiques": 4
+    }
+  ],
+  "tables": [
+    {
+      "signature": "DMAR",
+      "revision": 1,
+      "longueur": 168
+    },
+    {
+      "signature": "MCFG",
+      "revision": 1,
+      "longueur": 60
+    },
+    {
+      "signature": "APIC",
+      "revision": 3,
+      "longueur": 132
+    },
+    {
+      "signature": "HPET",
+      "revision": 1,
+      "longueur": 56
+    }
+  ],
+  "dmar": {
+    "largeur": 39,
+    "drapeaux": 3,
+    "structures": [
+      {
+        "offset": 48,
+        "type": 0,
+        "segment": 0,
+        "defaut": false,
+        "portees": [
+          {
+            "type": 1,
+            "bus": 0,
+            "enumeration": 0,
+            "chemin": [
+              "02.0"
+            ]
+          }
+        ]
+      },
+      {
+        "offset": 72,
+        "type": 0,
+        "segment": 0,
+        "defaut": true,
+        "portees": [
+          {
+            "type": 3,
+            "bus": 240,
+            "enumeration": 2,
+            "chemin": [
+              "1f.0"
+            ]
+          },
+          {
+            "type": 4,
+            "bus": 0,
+            "enumeration": 0,
+            "chemin": [
+              "1f.0"
+            ]
+          }
+        ]
+      },
+      {
+        "offset": 104,
+        "type": 1,
+        "segment": 0,
+        "defaut": false,
+        "portees": [
+          {
+            "type": 1,
+            "bus": 0,
+            "enumeration": 0,
+            "chemin": [
+              "14.0"
+            ]
+          }
+        ]
+      },
+      {
+        "offset": 136,
+        "type": 1,
+        "segment": 0,
+        "defaut": false,
+        "portees": [
+          {
+            "type": 1,
+            "bus": 0,
+            "enumeration": 0,
+            "chemin": [
+              "02.0"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "pci": [
+    {
+      "adresse": "0000:00:00.0",
+      "parent_pci": null,
+      "classe": "060000",
+      "vendeur": "8086",
+      "produit": "1910",
+      "sous_systeme": "115A1462",
+      "revision": "07",
+      "role": "Pont_autre"
+    },
+    {
+      "adresse": "0000:00:01.0",
+      "parent_pci": null,
+      "classe": "060400",
+      "vendeur": "8086",
+      "produit": "1901",
+      "sous_systeme": "115A1462",
+      "revision": "07",
+      "role": "Pont_PCI"
+    },
+    {
+      "adresse": "0000:00:02.0",
+      "parent_pci": null,
+      "classe": "030000",
+      "vendeur": "8086",
+      "produit": "191B",
+      "sous_systeme": "115A1462",
+      "revision": "06",
+      "role": "GPU"
+    },
+    {
+      "adresse": "0000:00:14.0",
+      "parent_pci": null,
+      "classe": "0C0330",
+      "vendeur": "8086",
+      "produit": "A12F",
+      "sous_systeme": "115A1462",
+      "revision": "31",
+      "role": "Controleur_USB"
+    },
+    {
+      "adresse": "0000:00:14.2",
+      "parent_pci": null,
+      "classe": "118000",
+      "vendeur": "8086",
+      "produit": "A131",
+      "sous_systeme": "115A1462",
+      "revision": "31",
+      "role": "Autre"
+    },
+    {
+      "adresse": "0000:00:16.0",
+      "parent_pci": null,
+      "classe": "078000",
+      "vendeur": "8086",
+      "produit": "A13A",
+      "sous_systeme": "115A1462",
+      "revision": "31",
+      "role": "Autre"
+    },
+    {
+      "adresse": "0000:00:17.0",
+      "parent_pci": null,
+      "classe": "010601",
+      "vendeur": "8086",
+      "produit": "A103",
+      "sous_systeme": "115A1462",
+      "revision": "31",
+      "role": "SATA"
+    },
+    {
+      "adresse": "0000:00:1c.0",
+      "parent_pci": null,
+      "classe": "060400",
+      "vendeur": "8086",
+      "produit": "A110",
+      "sous_systeme": "115A1462",
+      "revision": "F1",
+      "role": "Pont_PCI"
+    },
+    {
+      "adresse": "0000:00:1c.3",
+      "parent_pci": null,
+      "classe": "060400",
+      "vendeur": "8086",
+      "produit": "A113",
+      "sous_systeme": "115A1462",
+      "revision": "F1",
+      "role": "Pont_PCI"
+    },
+    {
+      "adresse": "0000:00:1f.0",
+      "parent_pci": null,
+      "classe": "060100",
+      "vendeur": "8086",
+      "produit": "A14E",
+      "sous_systeme": "115A1462",
+      "revision": "31",
+      "role": "Pont_autre"
+    },
+    {
+      "adresse": "0000:00:1f.2",
+      "parent_pci": null,
+      "classe": "058000",
+      "vendeur": "8086",
+      "produit": "A121",
+      "sous_systeme": "115A1462",
+      "revision": "31",
+      "role": "Autre"
+    },
+    {
+      "adresse": "0000:00:1f.3",
+      "parent_pci": null,
+      "classe": "040300",
+      "vendeur": "8086",
+      "produit": "A170",
+      "sous_systeme": "115A1462",
+      "revision": "31",
+      "role": "Autre"
+    },
+    {
+      "adresse": "0000:00:1f.4",
+      "parent_pci": null,
+      "classe": "0C0500",
+      "vendeur": "8086",
+      "produit": "A123",
+      "sous_systeme": "115A1462",
+      "revision": "31",
+      "role": "Autre"
+    },
+    {
+      "adresse": "0000:01:00.0",
+      "parent_pci": "0000:00:01.0",
+      "classe": "030200",
+      "vendeur": "10DE",
+      "produit": "139B",
+      "sous_systeme": "115A1462",
+      "revision": "A2",
+      "role": "GPU"
+    },
+    {
+      "adresse": "0000:02:00.0",
+      "parent_pci": "0000:00:1c.0",
+      "classe": "028000",
+      "vendeur": "8086",
+      "produit": "3165",
+      "sous_systeme": "40108086",
+      "revision": "81",
+      "role": "Wi-Fi"
+    },
+    {
+      "adresse": "0000:03:00.0",
+      "parent_pci": "0000:00:1c.3",
+      "classe": "020000",
+      "vendeur": "1969",
+      "produit": "E0A1",
+      "sous_systeme": "115A1462",
+      "revision": "10",
+      "role": "Ethernet"
+    }
+  ],
+  "fenetres_ponts": null,
+  "alias_dma": null,
+  "domaines_dma": null
+}

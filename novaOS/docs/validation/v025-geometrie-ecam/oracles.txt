@@ -1,0 +1,21 @@
+test_capture_destination (test_geometrie.Geometrie.test_capture_destination) ... ok
+test_geometrie_absente_sur_une_entree (test_geometrie.Geometrie.test_geometrie_absente_sur_une_entree) ... ok
+test_compteur_ou_lien_incoherent (test_mmio.PreuvesMMIO.test_compteur_ou_lien_incoherent) ... ok
+test_console_exige_deux_lectures_et_un_refus (test_mmio.PreuvesMMIO.test_console_exige_deux_lectures_et_un_refus) ... ok
+test_mauvaise_provenance (test_mmio.PreuvesMMIO.test_mauvaise_provenance) ... ok
+test_premiere_observation_incomplete (test_mmio.PreuvesMMIO.test_premiere_observation_incomplete) ... ok
+test_registre_contredit_ou_facultatif (test_mmio.PreuvesMMIO.test_registre_contredit_ou_facultatif) ... ok
+test_domaines (test_multidomaines.Relecture.test_domaines) ... ok
+test_invalidation_globale (test_multidomaines.Relecture.test_invalidation_globale) ... ok
+test_reemploi_anticipe (test_multidomaines.Relecture.test_reemploi_anticipe) ... ok
+test_reponse_du_pair_absente (test_multidomaines.Relecture.test_reponse_du_pair_absente) ... ok
+test_voisin_sans_progression (test_multidomaines.Relecture.test_voisin_sans_progression) ... ok
+test_refus_contradictions (test_preuves.Relecture.test_refus_contradictions) ... ok
+test_chaine_des_ouvertures_ovmf (test_remise.RelectureRemise.test_chaine_des_ouvertures_ovmf) ... ok
+test_modification_voisin_et_registre (test_remise.RelectureRemise.test_modification_voisin_et_registre) ... ok
+test_reponse_d_une_autre_incarnation (test_remise.RelectureRemise.test_reponse_d_une_autre_incarnation) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.067s
+
+OK

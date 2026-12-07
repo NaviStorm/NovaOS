@@ -7,7 +7,11 @@ pub(crate) fn request(input: u64, output: u64, last: u64, resident: bool) -> Res
             Err(TIMED_OUT) if resident => continue,
             r => r?,
         };
-        if m.kind == 1 && m.tag > last && m.len == 128 && wire::syntax(&m.payload) {
+        if m.kind == 1
+            && m.tag > last
+            && m.len == 128
+            && (wire::syntax(&m.payload) || (resident && wire::stream_shape(&m.payload)))
+        {
             return Ok(m);
         }
         send(output, m.tag, &[BAD_ARGUMENT as u8])?;

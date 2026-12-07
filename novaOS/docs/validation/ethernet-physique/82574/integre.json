@@ -1,0 +1,60 @@
+{
+  "base": "48f4367cefcf1d483a1f46a85c1c5d679702f85c",
+  "qemu": "QEMU emulator version 11.1.3",
+  "elf": "8a25e4d10449d9bc859250b39cf89ac0233e01b1157212aa0eb760da7c562723",
+  "noyau_banc": "ee9cc4f70ed628ad7a20b839ef73d1cfad8168a5042a4cdeb72a5ff64ddfaa8d",
+  "canari_sha256": "bb9f8df61474d25e71fa00722318cd387396ca1736605e1248821cc0de3d3af8",
+  "debut_attente": "2026-11-30T20:14:46.764006+00:00",
+  "acquisition": "2026-11-30T20:14:46.764448+00:00",
+  "attente_s": 0.0004503339951043017,
+  "tx": 36,
+  "rx": 36,
+  "octets_tx": 28332,
+  "messages_prives": 221,
+  "temps_courtier_s": 0.8506,
+  "relectures_vtd": [
+    [
+      0,
+      0,
+      258
+    ],
+    [
+      0,
+      0,
+      258
+    ],
+    [
+      36,
+      36,
+      258
+    ]
+  ],
+  "sata_domaine": 2,
+  "sata_feuilles": 0,
+  "sata_tables_avant": "a0318163ea8f42ca31f215a0567afbaf1eefa7013f2711e0a8fb2ebea32f0b17",
+  "sata_tables_apres": "a0318163ea8f42ca31f215a0567afbaf1eefa7013f2711e0a8fb2ebea32f0b17",
+  "permission_pages": {
+    "R": 128,
+    "W": 128,
+    "RW": 2
+  },
+  "pages_dma_retenues": 258,
+  "rx_encore_postes": 8,
+  "interne_delta": {
+    "rd_bytes": 0,
+    "wr_bytes": 0,
+    "flush": 0
+  },
+  "journal": [
+    "Ethernet PCI montage profil=3 boite=true racines=[0, 4, 0, 2] pages_IPC=11",
+    "Ethernet PCI issues modele/pilote/port/client=[Exit(0), Exit(0), Exit(0), Exit(0)]",
+    "Ethernet PCI valide profil=3 boite=true trames=36 restitution_CPU=OK",
+    "Ethernet PCI qualification Ring3 terminee"
+  ],
+  "pcap_sha256": "1d51b0f11e4494691ae91e332be310493158bc160a6e09bdf038437ec70c9f95",
+  "intx": {
+    "niveau_1": 18,
+    "niveau_0": 76
+  },
+  "liberation": "2026-11-30T20:14:52.458607+00:00"
+}

@@ -22,6 +22,7 @@ pub(crate) use sync::Mutex;
 pub const HZ: u32 = 250;
 const MAX: usize = 32;
 const IDLE: usize = 0;
+const MAIN: usize = 1;
 const NONE: usize = usize::MAX;
 
 // Sûreté : symbole unique, compteur atomique lu aussi par les sondes assembleur.
@@ -115,6 +116,14 @@ struct Stats {
     event_waits: u64,
 }
 struct Core {
+    #[cfg(feature = "input-6d-lab")]
+    input_display: Option<(process::Pid, crate::console::InputEcho)>,
+    #[cfg(feature = "nsh-hid-6e")]
+    input_shell: Option<process::Pid>,
+    #[cfg(feature = "nsh-hid-6e")]
+    input_peak_pages: usize,
+    #[cfg(feature = "nsh-hid-6e")]
+    input_last_pages: usize,
     #[cfg(feature = "ipc-equite-lab")]
     equite: equite::Mesures,
     kernel_space: SpaceId,
@@ -468,6 +477,8 @@ fn dispatch_measured(why: Reason, masked_since: u64) {
 pub(crate) fn tick(user: bool) {
     crate::smp::check_stop();
     smp_probe::pulse();
+    #[cfg(all(target_arch = "x86_64", feature = "live-smp-6b"))]
+    crate::live_smp::watchdog(user);
     let irq = Guard::new();
     assert!(!irq.was_enabled(), "tick hors interruption");
     #[cfg(feature = "materiel-lab")]
@@ -560,7 +571,22 @@ impl core::fmt::Debug for Error {
     }
 }
 fn create(slot: usize, entry: fn(), priority: Priority, cpu_mask: u64) -> Result<Id, Error> {
-    let stack = Stack::allocate(slot).map_err(Error::Memory)?;
+    create_with_stack(slot, entry, priority, cpu_mask, false)
+}
+
+#[cfg(all(target_arch = "x86_64", feature = "collecte-pci"))]
+pub(crate) fn check_optical_stack() -> usize {
+    with(|s| {
+        let id = s.current();
+        assert_eq!(id, MAIN);
+        let stack = &s.thread_mut(id).stack;
+        stack.check(context::sp());
+        stack.top - stack.low
+    })
+}
+
+fn create_with_stack(slot: usize, entry: fn(), priority: Priority, cpu_mask: u64, optical: bool) -> Result<Id, Error> {
+    let stack = Stack::allocate(slot, optical).map_err(Error::Memory)?;
     // Sûreté : pile vide appartenant exclusivement au nouveau slot.
     let saved = unsafe { context::initial(stack.top, trampoline) };
     Ok(with(|s| {
@@ -618,6 +644,8 @@ pub fn live(id: Id) -> bool {
 extern "C" fn trampoline() -> ! {
     let cpu = crate::smp::index();
     let entry = with(|s| s.thread(s.current()).entry);
+    #[cfg(all(target_arch = "x86_64", feature = "live-smp-6b"))]
+    crate::live_smp::scheduled(cpu);
     crate::smp::ONLINE.fetch_or(1 << cpu, Ordering::Release);
     context::enable();
     entry();
@@ -675,6 +703,14 @@ pub fn start(main: fn(), kernel_space: SpaceId) -> ! {
     // Sûreté : initialisation unique sur la pile d’amorçage, IRQ masquées.
     unsafe {
         CORE.0.get().write(Some(Core {
+            #[cfg(feature = "input-6d-lab")]
+            input_display: None,
+            #[cfg(feature = "nsh-hid-6e")]
+            input_shell: None,
+            #[cfg(feature = "nsh-hid-6e")]
+            input_peak_pages: 0,
+            #[cfg(feature = "nsh-hid-6e")]
+            input_last_pages: 0,
             #[cfg(feature = "ipc-equite-lab")]
             equite: equite::Mesures::new(),
             kernel_space,
@@ -692,7 +728,13 @@ pub fn start(main: fn(), kernel_space: SpaceId) -> ! {
         }));
     }
     create(IDLE, idle, Priority::Idle, 1).expect("pile idle");
-    create(1, main, Priority::Normal, 1).expect("pile principale");
+    // Décision avant retrait des réponses Limine. Aucune lecture tardive
+    // de la ligne de commande, même si le numéro de fil est réutilisé.
+    #[cfg(all(target_arch = "x86_64", feature = "collecte-pci"))]
+    let optical = !crate::boot::sans_collecte() && !crate::boot::qr_brut();
+    #[cfg(not(all(target_arch = "x86_64", feature = "collecte-pci")))]
+    let optical = false;
+    create_with_stack(MAIN, main, Priority::Normal, 1, optical).expect("pile principale");
     let first = with(|s| {
         let i = s.ready.pop().unwrap();
         s.currents[0] = i;

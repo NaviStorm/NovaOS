@@ -1,0 +1,26 @@
+{
+  "actif": "3bad78d35034a2883042a65f02fcc1777567040ffd028d48bb8a931c41d9240f",
+  "base": "61d670d58c987299f46c60a3a77d2fa420d4f82d",
+  "comparaison_octet_par_octet": true,
+  "main": "7d7e9ea8f082063edc24b8f81582d37e91229f7a",
+  "outils": [
+    "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+    "QEMU emulator version 11.1.4",
+    "QEMU emulator version 11.1.4"
+  ],
+  "passif": {
+    "archive": {
+      "octets": 4005560320,
+      "sha256": "fa8940c9962d0048f68580106bce46b9dea74eece9cefec3d86a1b502ecde441"
+    },
+    "q35": {
+      "octets": 4005560320,
+      "sha256": "fa8940c9962d0048f68580106bce46b9dea74eece9cefec3d86a1b502ecde441"
+    },
+    "reconstruction": {
+      "octets": 4005560320,
+      "sha256": "fa8940c9962d0048f68580106bce46b9dea74eece9cefec3d86a1b502ecde441"
+    }
+  },
+  "source": "507b8760bab9d5ff0b9803e0e964b64aec4f73d6"
+}

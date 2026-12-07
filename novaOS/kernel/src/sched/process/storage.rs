@@ -167,6 +167,7 @@ pub(crate) fn test() {
 }
 
 const RELAY: &[u8] = include_bytes!(concat!(env!("OUT_DIR"), "/storage-relay.bin"));
+const STREAM_DISK: &[u8] = include_bytes!(concat!(env!("OUT_DIR"), "/storage-stream_disk.bin"));
 const DISK: &[u8] = include_bytes!(concat!(env!("OUT_DIR"), "/storage-disk.bin"));
 const REQUESTER: &[u8] = include_bytes!(concat!(env!("OUT_DIR"), "/storage-requester.bin"));
 pub(crate) fn qualify_transport(delayed: bool) {
@@ -253,6 +254,42 @@ pub(crate) fn qualify_transport(delayed: bool) {
 
 const MEDIA: &[u8] = include_bytes!(concat!(env!("OUT_DIR"), "/storage-media.bin"));
 const CONTROL: &[u8] = include_bytes!(concat!(env!("OUT_DIR"), "/storage-control.bin"));
+#[cfg(feature = "nsh-novafs-6f")]
+pub(super) fn focused_group(
+    key: u64,
+    frames: &[u64; 24],
+) -> Result<([Child; 4], Option<[Child; 2]>), u64> {
+    let shell = include_bytes!(concat!(env!("OUT_DIR"), "/nsh.elf"));
+    #[cfg(feature = "novafs-transactions-t3-probe")]
+    {
+        let peer = include_bytes!(concat!(env!("OUT_DIR"), "/t3-reader.elf"));
+        let [r, fs, d, sh, reader, alias] = ipc::publish_block_group(
+            [
+                (RELAY, 15),
+                (MEDIA, 1),
+                (STREAM_DISK, 0),
+                (shell, 0),
+                (peer, 0),
+                (shell, 0),
+            ],
+            key,
+            41,
+            None,
+            frames,
+        )?;
+        Ok(([r, fs, d, sh], Some([reader, alias])))
+    }
+    #[cfg(not(feature = "novafs-transactions-t3-probe"))]
+    ipc::publish_block_group(
+        [(RELAY, 15), (MEDIA, 1), (STREAM_DISK, 0), (shell, 0)],
+        key,
+        41,
+        None,
+        frames,
+    )
+    .map(|group| (group, None))
+}
+
 const FILE_CLIENT: &[u8] = include_bytes!(concat!(env!("OUT_DIR"), "/storage-fileclient.bin"));
 // Les versions historiques du relais, du pilote et de nsh gardent leur
 // configuration. Seul NovaFS reçoit le sélecteur distinct de format.
@@ -268,6 +305,10 @@ pub(crate) fn volume(mode: u64) -> bool {
     volume_avec(mode, None)
 }
 pub(crate) fn volume_avec(mode: u64, session: Option<(u64, [u8; 16])>) -> bool {
+    volume_detail(mode,session,false)
+}
+
+pub(crate) fn volume_detail(mode: u64, session: Option<(u64, [u8; 16])>, _profil_reseau:bool) -> bool {
     use crate::hardware::block;
     // Deux jalons bornés avant l'exécution du gestionnaire et du service P9.
     let start_ms = ticks().saturating_mul(1000) / u64::from(HZ);
@@ -310,7 +351,14 @@ pub(crate) fn volume_avec(mode: u64, session: Option<(u64, [u8; 16])>) -> bool {
     let members = [
         (RELAY, 15),
         (MEDIA, 1),
-        (DISK, 0),
+        (
+            if matches!(mode, 41 | 42) {
+                STREAM_DISK
+            } else {
+                DISK
+            },
+            0,
+        ),
         (
             if probe == Some(b"tmp-contention".as_slice()) {
                 FILE_CLIENT
@@ -352,6 +400,12 @@ pub(crate) fn volume_avec(mode: u64, session: Option<(u64, [u8; 16])>) -> bool {
         "BLOC chaine novaFS={} bloc={} pilote={} client={} generation={key}",
         service.0.number, relay.0.number, driver.0.number, app.0.number
     ));
+    #[cfg(all(target_arch="aarch64", feature="net-arm-mesure"))]
+    if _profil_reseau {
+        let racines=with(|s|[relay.0,service.0,driver.0,app.0].map(|p|s.ipc.racines_pilotes(p)));
+        hal::log(format_args!("NET ARM racines relais novafs pilote client {racines:?}"));
+        assert!(racines.into_iter().all(|n|n<=4));
+    }
     if measure_session {
         measure("bloc_publie")
     }

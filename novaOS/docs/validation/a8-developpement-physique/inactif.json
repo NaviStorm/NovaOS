@@ -1,0 +1,508 @@
+{
+  "adresse_noyau": 18446744071562446256,
+  "banque": {
+    "apres": {
+      "autres_variables": [
+        "Attempt 1",
+        "Attempt 2",
+        "Attempt 3",
+        "Attempt 4",
+        "Attempt 5",
+        "Attempt 6",
+        "Attempt 7",
+        "Attempt 8",
+        "Boot0000",
+        "Boot0001",
+        "Boot0002",
+        "BootOrder",
+        "ConIn",
+        "ConOut",
+        "ErrOut",
+        "InitialAttemptOrder",
+        "Key0000",
+        "Key0001",
+        "Lang",
+        "LimineLastBootedEntry",
+        "MTC",
+        "MemoryTypeInformation",
+        "PlatformLang",
+        "Timeout",
+        "VarErrorFlag",
+        "VendorKeysNv",
+        "certdb"
+      ],
+      "bases": {
+        "CustomMode": {
+          "donnees": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+          "metadonnees": "7efde6b4c79948d341109d1e0eda4fdd813511e0efa0b5cbcf9ccc561994294c"
+        },
+        "KEK": {
+          "donnees": "f7b69ebd6b7ea5e08747a80187e97bebc6a6aceb5e82999b637fd6b8b707d5b3",
+          "metadonnees": "a072fdf2f1d48279c96f55ec17ee76135a4677ea7f64605de4c12dd1ec3677b2"
+        },
+        "PK": {
+          "donnees": "469735e2a7d596eef588ccf67214e12fe606d2691571d3e525d77cbe1db056dd",
+          "metadonnees": "9a660fcdcd7bff84c8a9296a978fbc0c289b65d4c20479bb2a43f3704a2b3aeb"
+        },
+        "SecureBootEnable": {
+          "donnees": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+          "metadonnees": "4dea9df1030cf9e3c5458ae7231ccdb363758a08bbd1b4af6521a3e1cd3f773d"
+        },
+        "db": {
+          "donnees": "aae9caa1cc6862699cd06fae9bcd11d8e987e86dd190888bf9eca9b72c1460cb",
+          "metadonnees": "958ff5f12017c30f0c52aac9bd6961444f1d8da0ebd7026e4c1310240a799b3e"
+        },
+        "dbx": {
+          "donnees": "857a88a42c81314554bbc397ec3ce5f6249db5e27c887d3d476635e12443260f",
+          "metadonnees": "92856a78a514cfd1c485a8025951f3736bd47fd67ed866d21f445c0eb27dae9f"
+        }
+      },
+      "fichier": "55dff490dca7ce7be68a49d1665a8f06da05c68578596e46e88554c597ebd972",
+      "metadonnees_firmware": {
+        "VendorKeysNv": "01",
+        "certdb": "04000000"
+      }
+    },
+    "avant": {
+      "autres_variables": [
+        "Attempt 1",
+        "Attempt 2",
+        "Attempt 3",
+        "Attempt 4",
+        "Attempt 5",
+        "Attempt 6",
+        "Attempt 7",
+        "Attempt 8",
+        "Boot0000",
+        "Boot0001",
+        "Boot0002",
+        "BootOrder",
+        "ConIn",
+        "ConOut",
+        "ErrOut",
+        "InitialAttemptOrder",
+        "Key0000",
+        "Key0001",
+        "Lang",
+        "LimineLastBootedEntry",
+        "MTC",
+        "MemoryTypeInformation",
+        "PlatformLang",
+        "Timeout",
+        "VarErrorFlag",
+        "VendorKeysNv",
+        "certdb"
+      ],
+      "bases": {
+        "CustomMode": {
+          "donnees": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+          "metadonnees": "7efde6b4c79948d341109d1e0eda4fdd813511e0efa0b5cbcf9ccc561994294c"
+        },
+        "KEK": {
+          "donnees": "f7b69ebd6b7ea5e08747a80187e97bebc6a6aceb5e82999b637fd6b8b707d5b3",
+          "metadonnees": "a072fdf2f1d48279c96f55ec17ee76135a4677ea7f64605de4c12dd1ec3677b2"
+        },
+        "PK": {
+          "donnees": "469735e2a7d596eef588ccf67214e12fe606d2691571d3e525d77cbe1db056dd",
+          "metadonnees": "9a660fcdcd7bff84c8a9296a978fbc0c289b65d4c20479bb2a43f3704a2b3aeb"
+        },
+        "SecureBootEnable": {
+          "donnees": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+          "metadonnees": "4dea9df1030cf9e3c5458ae7231ccdb363758a08bbd1b4af6521a3e1cd3f773d"
+        },
+        "db": {
+          "donnees": "aae9caa1cc6862699cd06fae9bcd11d8e987e86dd190888bf9eca9b72c1460cb",
+          "metadonnees": "958ff5f12017c30f0c52aac9bd6961444f1d8da0ebd7026e4c1310240a799b3e"
+        },
+        "dbx": {
+          "donnees": "857a88a42c81314554bbc397ec3ce5f6249db5e27c887d3d476635e12443260f",
+          "metadonnees": "92856a78a514cfd1c485a8025951f3736bd47fd67ed866d21f445c0eb27dae9f"
+        }
+      },
+      "fichier": "7f51acacc2314a79447c7499fc447452408f6a422a503002f41bf3b5e31e1070",
+      "metadonnees_firmware": {
+        "VendorKeysNv": "01",
+        "certdb": "04000000"
+      }
+    },
+    "entree_efi": {
+      "autres_variables": [
+        "Attempt 1",
+        "Attempt 2",
+        "Attempt 3",
+        "Attempt 4",
+        "Attempt 5",
+        "Attempt 6",
+        "Attempt 7",
+        "Attempt 8",
+        "Boot0000",
+        "Boot0001",
+        "Boot0002",
+        "BootOrder",
+        "ConIn",
+        "ConOut",
+        "ErrOut",
+        "InitialAttemptOrder",
+        "Key0000",
+        "Key0001",
+        "Lang",
+        "LimineLastBootedEntry",
+        "MTC",
+        "MemoryTypeInformation",
+        "PlatformLang",
+        "Timeout",
+        "VarErrorFlag",
+        "VendorKeysNv",
+        "certdb"
+      ],
+      "bases": {
+        "CustomMode": {
+          "donnees": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+          "metadonnees": "7efde6b4c79948d341109d1e0eda4fdd813511e0efa0b5cbcf9ccc561994294c"
+        },
+        "KEK": {
+          "donnees": "f7b69ebd6b7ea5e08747a80187e97bebc6a6aceb5e82999b637fd6b8b707d5b3",
+          "metadonnees": "a072fdf2f1d48279c96f55ec17ee76135a4677ea7f64605de4c12dd1ec3677b2"
+        },
+        "PK": {
+          "donnees": "469735e2a7d596eef588ccf67214e12fe606d2691571d3e525d77cbe1db056dd",
+          "metadonnees": "9a660fcdcd7bff84c8a9296a978fbc0c289b65d4c20479bb2a43f3704a2b3aeb"
+        },
+        "SecureBootEnable": {
+          "donnees": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+          "metadonnees": "4dea9df1030cf9e3c5458ae7231ccdb363758a08bbd1b4af6521a3e1cd3f773d"
+        },
+        "db": {
+          "donnees": "aae9caa1cc6862699cd06fae9bcd11d8e987e86dd190888bf9eca9b72c1460cb",
+          "metadonnees": "958ff5f12017c30f0c52aac9bd6961444f1d8da0ebd7026e4c1310240a799b3e"
+        },
+        "dbx": {
+          "donnees": "857a88a42c81314554bbc397ec3ce5f6249db5e27c887d3d476635e12443260f",
+          "metadonnees": "92856a78a514cfd1c485a8025951f3736bd47fd67ed866d21f445c0eb27dae9f"
+        }
+      },
+      "fichier": "55dff490dca7ce7be68a49d1665a8f06da05c68578596e46e88554c597ebd972",
+      "metadonnees_firmware": {
+        "VendorKeysNv": "01",
+        "certdb": "04000000"
+      }
+    }
+  },
+  "ebs": 334416238,
+  "entree": 295944192,
+  "evenements": {
+    "pci_cfg_write": 2
+  },
+  "firmware": "32807682a9e5c0e2d192ecb6077941d4be8bcfa6b9cd6e60830c3a9f48c0555a",
+  "gestionnaire": {
+    "code_octets": 146852,
+    "cpl": 3,
+    "elf_sha256": "05af82114e881e2662d0915594c04368b4e3b4482b0b1e32ee9d0190251b496c",
+    "entree": 16777216,
+    "texte_sha256": "03339e4e4617bf5767dd1421d9a97db7e6e12c82423d86604030e9dd5ddec7f3"
+  },
+  "halt": true,
+  "image": "fc1bbe42a3b14d71c9a4c66056065a439d72555a76f1efe072ebc1ea5b81da58",
+  "journal": [
+    "A8 Secure Boot inactif | origine USB UEFI | confiance reduite",
+    "A8 Modele SMBIOS : Q35 temoin passif",
+    "A8 CPU QEMU TCG CPU version 2.5+ [00000663]",
+    "A8 RAM utilisable (carte Limine) : 252 Mio",
+    "A8 VT-d : 1 DRHD declares | droits effectifs inconnus",
+    "PROC pid=1 niveau=Ring3 pc=0x1001cd0 sortie=5644770891729469440",
+    "A8 PCI 0000:00:00.0 8086:29c0 aucun",
+    "PROC pid=2 niveau=Ring3 pc=0x1001cd0 sortie=5644770891729469440",
+    "A8 PCI 0000:00:01.0 1234:1111 aucun",
+    "PROC pid=3 niveau=Ring3 pc=0x1001cd0 sortie=5644770891729469440",
+    "A8 PCI 0000:00:02.0 1b36:000d aucun",
+    "PROC pid=4 niveau=Ring3 pc=0x1001cd0 sortie=5644770891729469443",
+    "A8 PCI 0000:00:03.0 8086:10d3 e1000e 82574L",
+    "A8 VT-d : unite candidate partagee avec le stockage",
+    "PROC pid=5 niveau=Ring3 pc=0x10031ab sortie=0",
+    "PROC pid=6 niveau=Ring3 pc=0x1001cd0 sortie=5644770891729469440",
+    "A8 PCI 0000:00:04.0 8086:100e aucun",
+    "PROC pid=7 niveau=Ring3 pc=0x1001cd0 sortie=5644770891729469440",
+    "A8 PCI 0000:00:1f.0 8086:2918 aucun",
+    "PROC pid=8 niveau=Ring3 pc=0x1001cd0 sortie=5644770891729469440",
+    "A8 PCI 0000:00:1f.2 8086:2922 aucun",
+    "PROC pid=9 niveau=Ring3 pc=0x1001cd0 sortie=5644770891729469440",
+    "A8 PCI 0000:00:1f.3 8086:2930 aucun",
+    "PROC pid=10 niveau=Ring3 pc=0x1001cd0 sortie=5644770891729469444",
+    "A8 ACPI IOAPIC : selectionne",
+    "PROC pid=11 niveau=Ring3 pc=0x1001cd0 sortie=5644770891729469445",
+    "A8 ACPI HPET : conflit",
+    "A8 Pilotes Ethernet identifies en Ring 3 : 1 | actifs : 0",
+    "A8 Q35 temoin passif | CPU 00000663 | 252 Mio | Secure Boot inactif",
+    "A8 Activation refusee : domaine, IRQ, PHY et drainage non prouves",
+    "A8 Developpement | confiance reduite | composants verifies",
+    "A8 VERDICT PASSIF OK | arret local | A8 ferme"
+  ],
+  "octets_pcap": [
+    24,
+    24
+  ],
+  "pages_noyau": {
+    "cr3": 4096,
+    "groupes": {
+      "code": 229,
+      "constantes": 1245,
+      "donnees": 18,
+      "requetes": 1
+    },
+    "nxe": true,
+    "tables": [
+      4096,
+      1179648,
+      1183744,
+      1187840,
+      1191936,
+      1196032
+    ],
+    "wp": true
+  },
+  "pci": {
+    "0000:00:00.0": {
+      "classe_revision": 100663296,
+      "cmd": 7,
+      "header": 0,
+      "ident": 700481670
+    },
+    "0000:00:01.0": {
+      "classe_revision": 50331650,
+      "cmd": 7,
+      "header": 0,
+      "ident": 286331444
+    },
+    "0000:00:02.0": {
+      "classe_revision": 201535489,
+      "cmd": 7,
+      "header": 0,
+      "ident": 858934
+    },
+    "0000:00:03.0": {
+      "classe_revision": 33554432,
+      "cmd": 7,
+      "header": 0,
+      "ident": 282296454
+    },
+    "0000:00:04.0": {
+      "classe_revision": 33554435,
+      "cmd": 7,
+      "header": 0,
+      "ident": 269385862
+    },
+    "0000:00:1f.0": {
+      "classe_revision": 100728834,
+      "cmd": 7,
+      "header": 128,
+      "ident": 689471622
+    },
+    "0000:00:1f.2": {
+      "classe_revision": 17170690,
+      "cmd": 7,
+      "header": 128,
+      "ident": 690126982
+    },
+    "0000:00:1f.3": {
+      "classe_revision": 201654274,
+      "cmd": 7,
+      "header": 128,
+      "ident": 691044486
+    }
+  },
+  "pci_inchange": true,
+  "pilote": {
+    "code_octets": 21877,
+    "cpl": 3,
+    "elf_sha256": "6b85d58517ec33939965bb7562e63229ce27f837dcfd953254c44e4bbc855a90",
+    "entree": 16777216,
+    "texte_sha256": "5365175b67003fd0c79381c6e0644a2213d7a88679e8bcc5b6353c33c0f968fe"
+  },
+  "pixels": [
+    "Secure Boot inactif | origine USB UEFI | confiance reduite",
+    "Modele SMBIOS : Q35 temoin passif",
+    "CPU QEMU TCG CPU version 2.5+ [00000663]",
+    "RAM utilisable (carte Limine) : 252 Mio",
+    "VT-d : 1 DRHD declares | droits effectifs inconnus",
+    "PCI 0000:00:00.0 8086:29c0 aucun",
+    "PCI 0000:00:01.0 1234:1111 aucun",
+    "PCI 0000:00:02.0 1b36:000d aucun",
+    "PCI 0000:00:03.0 8086:10d3 e1000e 82574L",
+    "VT-d : unite candidate partagee avec le stockage",
+    "PCI 0000:00:04.0 8086:100e aucun",
+    "PCI 0000:00:1f.0 8086:2918 aucun",
+    "PCI 0000:00:1f.2 8086:2922 aucun",
+    "PCI 0000:00:1f.3 8086:2930 aucun",
+    "ACPI IOAPIC : selectionne",
+    "ACPI HPET : conflit",
+    "Pilotes Ethernet identifies en Ring 3 : 1 | actifs : 0",
+    "Q35 temoin passif | CPU 00000663 | 252 Mio | Secure Boot inactif",
+    "Activation refusee : domaine, IRQ, PHY et drainage non prouves",
+    "Developpement | confiance reduite | composants verifies",
+    "VERDICT PASSIF OK | arret local | A8 ferme"
+  ],
+  "profil": "inactif",
+  "sata": {
+    "arret": {
+      "failed_flush_operations": 0,
+      "failed_rd_operations": 0,
+      "failed_unmap_operations": 0,
+      "failed_wr_operations": 0,
+      "failed_zone_append_operations": 0,
+      "flush_operations": 0,
+      "invalid_flush_operations": 0,
+      "invalid_rd_operations": 0,
+      "invalid_unmap_operations": 0,
+      "invalid_wr_operations": 0,
+      "invalid_zone_append_operations": 0,
+      "rd_bytes": 4608,
+      "rd_operations": 6,
+      "unmap_bytes": 0,
+      "unmap_operations": 0,
+      "wr_bytes": 0,
+      "wr_operations": 0,
+      "zone_append_bytes": 0,
+      "zone_append_operations": 0
+    },
+    "efi": {
+      "failed_flush_operations": 0,
+      "failed_rd_operations": 0,
+      "failed_unmap_operations": 0,
+      "failed_wr_operations": 0,
+      "failed_zone_append_operations": 0,
+      "flush_operations": 0,
+      "invalid_flush_operations": 0,
+      "invalid_rd_operations": 0,
+      "invalid_unmap_operations": 0,
+      "invalid_wr_operations": 0,
+      "invalid_zone_append_operations": 0,
+      "rd_bytes": 4608,
+      "rd_operations": 6,
+      "unmap_bytes": 0,
+      "unmap_operations": 0,
+      "wr_bytes": 0,
+      "wr_operations": 0,
+      "zone_append_bytes": 0,
+      "zone_append_operations": 0
+    },
+    "exit_boot_services": {
+      "failed_flush_operations": 0,
+      "failed_rd_operations": 0,
+      "failed_unmap_operations": 0,
+      "failed_wr_operations": 0,
+      "failed_zone_append_operations": 0,
+      "flush_operations": 0,
+      "invalid_flush_operations": 0,
+      "invalid_rd_operations": 0,
+      "invalid_unmap_operations": 0,
+      "invalid_wr_operations": 0,
+      "invalid_zone_append_operations": 0,
+      "rd_bytes": 4608,
+      "rd_operations": 6,
+      "unmap_bytes": 0,
+      "unmap_operations": 0,
+      "wr_bytes": 0,
+      "wr_operations": 0,
+      "zone_append_bytes": 0,
+      "zone_append_operations": 0
+    },
+    "noyau": {
+      "failed_flush_operations": 0,
+      "failed_rd_operations": 0,
+      "failed_unmap_operations": 0,
+      "failed_wr_operations": 0,
+      "failed_zone_append_operations": 0,
+      "flush_operations": 0,
+      "invalid_flush_operations": 0,
+      "invalid_rd_operations": 0,
+      "invalid_unmap_operations": 0,
+      "invalid_wr_operations": 0,
+      "invalid_zone_append_operations": 0,
+      "rd_bytes": 4608,
+      "rd_operations": 6,
+      "unmap_bytes": 0,
+      "unmap_operations": 0,
+      "wr_bytes": 0,
+      "wr_operations": 0,
+      "zone_append_bytes": 0,
+      "zone_append_operations": 0
+    },
+    "pilote": {
+      "failed_flush_operations": 0,
+      "failed_rd_operations": 0,
+      "failed_unmap_operations": 0,
+      "failed_wr_operations": 0,
+      "failed_zone_append_operations": 0,
+      "flush_operations": 0,
+      "invalid_flush_operations": 0,
+      "invalid_rd_operations": 0,
+      "invalid_unmap_operations": 0,
+      "invalid_wr_operations": 0,
+      "invalid_zone_append_operations": 0,
+      "rd_bytes": 4608,
+      "rd_operations": 6,
+      "unmap_bytes": 0,
+      "unmap_operations": 0,
+      "wr_bytes": 0,
+      "wr_operations": 0,
+      "zone_append_bytes": 0,
+      "zone_append_operations": 0
+    },
+    "reset": {
+      "failed_flush_operations": 0,
+      "failed_rd_operations": 0,
+      "failed_unmap_operations": 0,
+      "failed_wr_operations": 0,
+      "failed_zone_append_operations": 0,
+      "flush_operations": 0,
+      "invalid_flush_operations": 0,
+      "invalid_rd_operations": 0,
+      "invalid_unmap_operations": 0,
+      "invalid_wr_operations": 0,
+      "invalid_zone_append_operations": 0,
+      "rd_bytes": 0,
+      "rd_operations": 0,
+      "unmap_bytes": 0,
+      "unmap_operations": 0,
+      "wr_bytes": 0,
+      "wr_operations": 0,
+      "zone_append_bytes": 0,
+      "zone_append_operations": 0
+    }
+  },
+  "sha256_ppm": "09cb292a33404cddeb2ee3b6dabcb04b2ad6595892fb898718fc28a99cb6a25f",
+  "sha256_sata": "bb9f8df61474d25e71fa00722318cd387396ca1736605e1248821cc0de3d3af8",
+  "support_octets": 4005560320,
+  "surveillance_set_variable": {
+    "adresse": 330033759,
+    "appels": 0,
+    "fin": "HLT"
+  },
+  "traces_cumulatives": {
+    "appel_ebs": [],
+    "arret": [
+      "pci_cfg_write qemu-xhci 00:02.0 @0x4 <- 0x7",
+      "pci_cfg_write qemu-xhci 00:02.0 @0x4 <- 0x7"
+    ],
+    "efi": [],
+    "noyau": [
+      "pci_cfg_write qemu-xhci 00:02.0 @0x4 <- 0x7",
+      "pci_cfg_write qemu-xhci 00:02.0 @0x4 <- 0x7"
+    ],
+    "retour_ebs": [
+      "pci_cfg_write qemu-xhci 00:02.0 @0x4 <- 0x7",
+      "pci_cfg_write qemu-xhci 00:02.0 @0x4 <- 0x7"
+    ]
+  },
+  "verrou_libere": true,
+  "vtd": {
+    "0xfed90000": {
+      "cap": 9282482383832942214,
+      "ecap": 3906,
+      "gsts": 0,
+      "rtaddr": 0,
+      "ver": 16
+    }
+  },
+  "zero_ecriture_pci_vtd_sata": false
+}

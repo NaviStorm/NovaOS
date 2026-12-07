@@ -1,0 +1,56 @@
+# NovaOS v0.25.0 — Passive MMIO ownership and PCIe inspection
+
+**Recommended decision.** Accept the passive reader and the 82574L port observation within their qualified laboratory profiles. The common image reads extended PCIe configuration on Q35. The kernel also reads a VT-d register window missing from the EFI map when a second source establishes ownership. Ordinary Q35 supplies no such source for its DRHD. A separate witness binary supplied the independent evidence in that test. The physical machines still need an attributable register read. **A8 for active physical Ethernet remains closed.** [Français](README.md) · [Linux/BSD/firmware comparison](comparaison.md) · [Reproduction and operator procedure](reproduire.md)
+
+## Delivery
+
+| Artifact | Bytes | SHA-256 |
+|---|---:|---|
+| Common x86_64 image, GPT and two FAT32 volumes | 4,005,560,320 | `6bdb117dafd0018bf9360e2a94dcea44380ba32ad7dfa801c38a942b1a60fd10` |
+| First EFI program | 315,392 | `1bfa1ccf799fa09a53064ce6a2a69bbd74cbe34a144ddb837479de4c69e56837` |
+| Embedded kernel | 5,535,392 | `dc9d2084f9d551380cbabdfe72c875103b868b8a3b9965a9c6a9e14d224b4288` |
+| Compact distribution before gzip | 71,303,168 | `69fd1de6aed6b2877bdbf402b911a017b55d66f7329e5f3fde33708301f7575d` |
+| FlatView laboratory witness | 4,005,560,320 | `951033b1306ed5226a69f8617f0533a5e803eeb82652e02e2172869c4c7468c1` |
+
+Two builds from the final source tree matched byte for byte. A third check reconstructed the full image from the published compact distribution. The candidate filename under OS-archives includes `6bdb117dafd0`. After adding the terminal profile, the source rebuild identified intermediate image `09ae4fd52366…` as obsolete. Its runs are excluded from the final matrix. Prior archived releases remain available. [Compact distribution](novaos-passif-6bdb117dafd0-68mio.img.gz) · [Checksums](SHA256SUMS)
+
+## How a read is admitted
+
+1. Before ExitBootServices, the EFI program copies root bridge windows, forwarding windows and configured BAR resources. It also queries PI DXE resources where available. The optional bounded `NVMMIO01` extension is discarded on contradiction, truncation or enabled option ROM. Collection does not size or reprogram BARs.
+2. After EBS the BSP verifies a unique DRHD, checked extent arithmetic and conflicts with EFI, Limine, allocated PI resources, DMAR reservations, MCFG, HPET/APIC and PCI. An attributable UC EFI MMIO range, a free PI MMIO extent containing one distinct DRHD per page, or a matching enabled and stable host bridge decoder is necessary. A hole in the EFI map, a generic PCI window or a DMAR entry alone grants no permission.
+3. For PCIe, the kernel matches PCIEXBAR with MCFG, then rechecks bridge identity, class and registers. Current decoder support covers segment zero, starting at bus zero, on Intel host bridges `29c0`, `1910` and `9a14`. Each BDF's identity is checked before and after the access. The extended capability reader distinguishes absence, unreadable data, malformed links, unsupported versions and unstable reads. An unrecognized capability length stays unknown. The existing resolver assesses aliases and groups.
+4. Only the BSP is online when it holds the memory lock and reserves one temporary supervisor page. It walks the active CPU root, rejects existing aliases and unknown table geometry, verifies UC/read-only/NX permissions, reads, removes the mapping and invalidates the TLB entry. This CPU reservation confers no ownership of DMA domains, inherited tables, PCI configuration or the PHY. Platform information comes from available firmware protocols. A general AML interpreter for arbitrary `_CRS` resources is outside this implementation.
+
+The two common VT-d MCHBAR registers are selected by host bridge family. A conflicting reservation prevents access to the MCHBAR itself. The additional Dynabook iTBT units may still lack an attributable decoder. Unsupported register formats remain closed. [CPU reservation](../../../kernel/src/memory/mmio_passif.rs) · [Firmware resources](../../../boot/preparation-a8/ressources_mmio.h) · [Capability reader](../../../boot/preparation-a8/ecam_passif.rs)
+
+## New observations
+
+| Profile | Measured result |
+|---|---|
+| Ordinary Q35, release image | Five kernel boots, 1/2/4/6/8 vCPUs, xAPIC/x2APIC, SMT, sparse APIC IDs and masked IRQ0 coverage. The kernel reads extended configuration for RIDs `0010` and `0018` after EBS. QMP confirms ACS absent and ATS/PRI/PASID 0/0. RID `0018` also reports an unrelated capability with unknown size. The guest refuses the DRHD with a specific ownership reason. |
+| Q35 FlatView witness, 4 vCPUs | Before the first instruction QMP finds one decoder on the full CPU page, with 560 decoded bytes. Each boot checks this extent again. Guest and QMP agree on VER `10`, CAP `80d2008c222f0686`, ECAP `0f42`, zero GSTS/FSTS, zero RTADDR/IQA. IRTA is inapplicable according to ECAP. The guest neither follows inherited table pointers nor acknowledges fault status. |
+| Q35, 82574L with interrupt remapping | Cold VER `10`, CAP `80d2008c222f0606`, ECAP `f00f4a`, zero GSTS/FSTS and unprogrammed root, queue and IRTA. With the laboratory domain installed, GSTS is `c7000000`, FSTS remains zero and all three structures are programmed. QMP confirms the guest report. |
+| Isolated Ethernet and shell | The Ring 3 driver, service and client exchange two 60-byte ICMPv4 frames with the peer. The second profile adds the real `nsh` ELF as a fourth process. `netctl port` displays `net1 link at open 1000 Mb/s full-duplex \| RX 1 TX 1`. Reconfiguring the address returns DENIED (5), another read returns identical counters, and `exit` succeeds. The service rejects a stale generation. PCAP confirms the frames, QMP checks MAC status, tables and block counters. The CPU reuses eight domain/ring pages after each verified removal. |
+| Empty QTest root port | On `1b36:000c` with the CPU halted, no downstream endpoint, active DMA or disk, ACS capability `005f` and control `0000 → 001f → 0000` were observed. PCIEXBAR restoration was also checked. This qualifies the register transition. Traffic containment between endpoints still needs separate evidence. |
+| Display and protected storage | The five CPU profiles, the EFI-entry observation and the witness produce seven framebuffer comparisons with zero divergent pixels. The instrumented boot already had six SATA reads / 4,608 bytes at EFI entry. Counters stay unchanged through halt. Passive captures contain no frames. No SetVariable was observed inside the monitored interval. OVMF writes the existing xHCI PCI value twice at EBS, so the raw zero-PCI-writes criterion is false for that interval. |
+| Hosts and OVMF | Each Darwin host architecture (native ARM64 and x86_64 under Rosetta) passed 59 Rust tests: 7 MMIO/ECAM, 3 register, 7 handoff, 33 resolver and 9 network tests, plus the EFI C assertions. The 48-selector ABI generator passed. The one inactive 5M copy has 32 openings including development runs. PK, KEK, db and dbx were checked before and after each boot, the original was verified, the copy deleted and the lock released. |
+
+The presentation uses link speed and duplex sampled at open and current completed RX/TX counts for the incarnation. The qualified 82574L lease admits one RX and one TX descriptor. ARP, NDP, IPv6, UDP and TCP retain their historical VirtIO qualification. Their operation over the 82574L, ALX or I219 backend was not qualified. Applications hold no direct MMIO, IRQ or DMA rights. [Network contract](../../architecture-ethernet/reseau-configurable.en.md) · [Shell transcript](nsh-serie.log.gz) · [Captures, pixels and evidence](preuves.zip)
+
+## Physical observations and outstanding conditions
+
+| Computer and prior operator observation | Missing evidence |
+|---|---|
+| MSI GE62 6QC, 4/4 xAPIC, two DRHDs missing from EFI, two RMRRs, unreadable extended config and an HPET/PCI collision. | Attribute register windows, separately resolve the alias collision and establish the isolation group. For ALX B0 establish BAR and PHY ownership, MDIO arbitration, individual reset scope, RX/TX stop and posted transaction completion. |
+| Dynabook TECRA A50-J, 8/8 x2APIC, four missing DRHDs, one RMRR, invalid chain on `00:07.0/.1`, ACS `001f/0000` on `00:1c.0` and `00:1d.0`. | Attribute all four units and aliases. The two ports advertise five required ACS controls and enable none. The model rejects isolation. For I219-V13 TGP establish PCH firmware arbitration, MAC/PHY ownership, reset scope and ring completion. |
+| Both computers, inherited Ethernet and storage BME, no driver activated. | Establish ownership of IRQs, domains and buffers, drainage and revocation per family and a new independent I/O during removal on the relevant USB/SATA/NVMe neighbours. |
+
+The expected source for the previous physical observations was `10d55bfeaf0c55da56a8704b335757e7a875cb8889f167eccc65c0383e5853d7`. The operator has yet to confirm full written-media hashes and return to Windows for those runs. There are no physical readings from the new candidate. [Physical register](../qualifications-demarrage.md) · [Hardware fixture replay](../ethernet-vtd-physique/README.en.md)
+
+**Regression coverage.** The ArmVirt kernel was cross-built. GICv2 rendezvous for 1/2/4/8 CPUs use replayed historical evidence. Prior handoff evidence was checked offline, including fresh VirtIO reads during independent removal and refusals for AHCI, NVMe and xHCI. The present Q35 runs provide fresh SMP and removal evidence. Physical claims remain limited to the operator's observations. [ArmVirt](../correction-regression-dynabook/README.en.md) · [Multi-domain handoff](../vtd-remise-materielle/README.en.md)
+
+**Next decision.** The new evidence sources and independent ECAM reader justify considering one explicitly authorized passive observation on each target. First confirm media identity, profile and Windows recovery conditions. A successful read of a single bridge or DRHD cannot authorize Ethernet activation. Effective and safe Ethernet on both physical computers remains an outstanding v0.25.0 requirement.
+
+**Additional replays.** Replaying the same public fixtures on both Darwin host architectures finds 2 DRHDs and 16 PCI functions on MSI and 4 and 21 on Dynabook. Both groups remain blocked on aliases. The 18 archived configurable-network boots were verified offline, including routed packet captures through tcpdump. Fourteen Python replay tests cover substituted provenance, a contradictory register, a missing first measurement, a spurious IRTA, an inconsistent port counter and a missing shell refusal. The kernel checks the temporary CPU window's permissions while mapped. The campaign did not capture its PTE independently within that interval. [Topology replay](rejeu-topologies.txt) · [Historical VirtIO evidence](../reseau-configurable/README.en.md)
+
+**Test harness incident.** Line editing redraws the prompt during input. An early harness mistook that redraw for command completion and interrupted the negative configuration scenario. The final driver waits for the full denial followed by the prompt, reads both counters again and requires process exit. A negative replay removes the denial from the archived transcript and checks that verification fails. The interrupted run remains accounted for in the firmware-store chain.

@@ -1,0 +1,129 @@
+{
+  "image": {
+    "blake2b": "c2568482c4a0e42087eaa36a21bf4aa3f80d6b487c721ebc2cbb5dc78bb92519a1c86358ad22f46632ff05b5d6bbc86d03c5d069c486ce4a98922e1325c971b9",
+    "emplacements": 8,
+    "fichiers": {
+      "BOOTX64.EFI": "df56dfae63ca090a6a55db69b5bcb5c9b89b3bdd7820f4c989eab3d105b690c2",
+      "NOVAOS.ELF": "02c0b1d1f8e024de9828598a9f8e2951bebde501254f54966c9ec51d18608a21",
+      "TIERS.TXT": "04d3bdcb05196a1a8c8870b6df496c949e4104b16efac0658b1b36f5d7286924",
+      "limine.conf": "01cd1f76fbe5ad742fcbcf04e3f2354ee28b9db08db79fcad360ffefdcb22bdf"
+    },
+    "licences": "cb3cccc75709db3704a1e401a96c4243d142d3afb77b220f4faad2703df156a3",
+    "modes": [
+      "smp-test sans-qr",
+      "smp-test",
+      "smp-test qr-brut"
+    ],
+    "octets": 4005560320,
+    "sha256": "965e8fccad6bb2cd871bb3cbdbc8c305162d7c0501d70cc99bf3aec3765ad50b",
+    "volumes": {
+      "NOVALOGS": [
+        35651584,
+        34603008
+      ],
+      "NOVAOS": [
+        1048576,
+        34603008
+      ]
+    }
+  },
+  "q35_archive": {
+    "huit": {
+      "apic": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "cpu": "A8 CPU en ligne 00ff / 8 | x2APIC etape 5 erreur 0 IRQ 2",
+      "retraits": "A8 Retraits verifies RO/NX/UC 738 | retrait incertain 0"
+    },
+    "mono": {
+      "apic": [
+        0
+      ],
+      "cpu": "A8 CPU en ligne 0001 / 1 | xAPIC etape 5 erreur 0 IRQ 2",
+      "retraits": "A8 Retraits verifies RO/NX/UC 738 | retrait incertain 0"
+    },
+    "qr": {
+      "apic": [
+        0,
+        1
+      ],
+      "cpu": "A8 CPU en ligne 0003 / 2 | xAPIC etape 5 erreur 0 IRQ 2",
+      "retraits": "A8 Retraits verifies RO/NX/UC 738 | retrait incertain 0"
+    },
+    "qr_brut": {
+      "apic": [
+        0,
+        1
+      ],
+      "cpu": "A8 CPU en ligne 0003 / 2 | xAPIC etape 5 erreur 0 IRQ 2",
+      "retraits": "A8 Retraits verifies RO/NX/UC 738 | retrait incertain 0"
+    },
+    "qr_fragment": {
+      "apic": [
+        0,
+        2,
+        4,
+        6
+      ],
+      "cpu": "A8 CPU en ligne 000f / 4 | xAPIC etape 5 erreur 0 IRQ 2",
+      "retraits": "A8 Retraits verifies RO/NX/UC 738 | retrait incertain 0"
+    },
+    "qr_haut": {
+      "apic": [
+        0,
+        1
+      ],
+      "cpu": "A8 CPU en ligne 0003 / 2 | xAPIC etape 5 erreur 0 IRQ 2",
+      "retraits": "A8 Retraits verifies RO/NX/UC 738 | retrait incertain 0"
+    },
+    "six": {
+      "apic": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        6
+      ],
+      "cpu": "A8 CPU en ligne 003f / 6 | xAPIC etape 5 erreur 0 IRQ 2",
+      "retraits": "A8 Retraits verifies RO/NX/UC 738 | retrait incertain 0"
+    },
+    "standard": {
+      "apic": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "cpu": "A8 CPU en ligne 000f / 4 | xAPIC etape 5 erreur 0 IRQ 2",
+      "retraits": "A8 Retraits verifies RO/NX/UC 738 | retrait incertain 0"
+    },
+    "standard_fragment": {
+      "apic": [
+        0,
+        2,
+        4,
+        6
+      ],
+      "cpu": "A8 CPU en ligne 000f / 4 | xAPIC etape 5 erreur 0 IRQ 2",
+      "retraits": "A8 Retraits verifies RO/NX/UC 738 | retrait incertain 0"
+    },
+    "standard_haut": {
+      "apic": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "cpu": "A8 CPU en ligne 000f / 4 | xAPIC etape 5 erreur 0 IRQ 2",
+      "retraits": "A8 Retraits verifies RO/NX/UC 738 | retrait incertain 0"
+    }
+  }
+}

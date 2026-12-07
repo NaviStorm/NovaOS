@@ -76,6 +76,10 @@ struct ReadWindow {
     bytes: Vec<u8>,
 }
 struct Pending {
+    #[cfg(feature = "transactions-t3")]
+    holder: (u64, bool, Option<u64>),
+    #[cfg(feature = "transactions-t3")]
+    grace: u64,
     file: u64,
     offset: u64,
     size: usize,
@@ -90,6 +94,8 @@ struct PathInput {
 struct Client {
     id: u64,
     mounted: bool,
+    #[cfg(feature = "transactions-t3")]
+    tx_negotiated: bool,
     closed: bool,
     scoped: bool,
     private_root: Option<u64>,
@@ -107,6 +113,8 @@ impl Client {
         Self {
             id,
             mounted: false,
+            #[cfg(feature = "transactions-t3")]
+            tx_negotiated: false,
             closed: false,
             scoped: false,
             private_root: None,
@@ -137,6 +145,8 @@ struct Session<'a, 'b> {
     pending: Option<Pending>,
     failed: Option<u64>,
     temporary: temporary::Views,
+    #[cfg(feature = "transactions-t3")]
+    tx: transactions::Transactions,
     cache: Option<cache_store::Store>,
     configuration: configuration::State,
     journal: journal::State,
@@ -223,6 +233,12 @@ impl Session<'_, '_> {
         if self.writable && fs.atime_policy().is_some() {
             self.clock.sample()?;
             fs.set_clock(self.clock.clone());
+            if self.temporary.enabled {
+                fs.reserve_directory_admission();
+            }
+            if matches!(rt::config(1), 41 | 42) {
+                fs.set_staging_budget(w::EDIT_CREDIT);
+            }
         }
         self.fs = Some(fs);
         Ok(())
@@ -293,6 +309,22 @@ impl Session<'_, '_> {
                 return Err(w::BUSY);
             }
             self.mount_volume()?;
+            #[cfg(feature = "transactions-t3-death")]
+            if self.writable && client.id >> 63 == 1 && !client.scoped
+                && client.private_root.is_none() && rt::config(19) == 0x54335055
+            {
+                // The isolated publication witness receives one pre-opened object.
+                // Ordinary handles use keys below 2^63. The mount remains read-only.
+                let witness = self.fs.as_ref().ok_or(rt::CLOSED)?.stat("/peerpub").map_err(error)?;
+                shape(witness.kind == Kind::File)?;
+                client.handles.try_reserve(1).map_err(|_| rt::NO_MEMORY)?;
+                client.handles.push(File {
+                    key: u64::MAX,
+                    id: witness.id,
+                    kind: Kind::File,
+                    rights: w::WRITABLE,
+                });
+            }
             client.cwd = (self.fs.as_ref().unwrap().root_id(), client.rights);
             client.mounted = true;
             w::set(a, 8, client.id);
@@ -547,6 +579,10 @@ impl Session<'_, '_> {
                                 .try_reserve_exact(total as usize)
                                 .map_err(|_| rt::NO_MEMORY)?;
                             self.pending = Some(Pending {
+                                #[cfg(feature = "transactions-t3")]
+                                holder: (client.id, client.scoped, client.private_root),
+                                #[cfg(feature = "transactions-t3")]
+                                grace: crate::transactions::Limits::default().rounds / 2,
                                 file: handle,
                                 offset,
                                 size: total as usize,
@@ -636,6 +672,8 @@ mod journal_store;
 mod journal;
 mod temporary;
 mod tmp_store;
+#[cfg(feature = "transactions-t3")]
+mod transactions;
 
 use crate::runtime::bulk;
 impl Session<'_, '_> {
@@ -712,6 +750,8 @@ pub(crate) fn serve(dev: &IpcDevice<'_>, sector: u32, writable: bool) -> rt::Res
         cache: None,
         configuration: configuration::State::default(),
         journal: journal::State::default(),
+        #[cfg(feature = "transactions-t3")]
+        tx: transactions::Transactions::default(),
         temporary: temporary::Views::new(matches!(rt::config(1), 41 | 42)),
     };
     let cli = matches!(rt::config(1), 41 | 42 | 73 | 74);
@@ -722,10 +762,21 @@ pub(crate) fn serve(dev: &IpcDevice<'_>, sector: u32, writable: bool) -> rt::Res
         }
     }
     let pid = rt::value(rt::call(rt::PROCESS_ID, 0, 0, 0))?;
+    fn probe_owner(key: u64) -> rt::Result<()> {
+        #[cfg(feature = "transactions-t3")]
+        {
+            transactions::live_owner(key).and(Err(rt::WOULD_BLOCK))
+        }
+        #[cfg(not(feature = "transactions-t3"))]
+        rt::receive_for(key, 0).map(|_| ())
+    }
     let pair = rt::config(6) != 0;
     let mut clients = [
         Client::new(pid, if writable { w::DIR_ALL } else { w::DIR_RO }),
-        Client::new(pid | (1 << 63), w::DIR_RO),
+        Client::new(
+            pid | (1 << 63),
+            w::DIR_RO,
+        ),
     ];
     let ports = [
         (rt::config(4), rt::config(5)),
@@ -733,8 +784,36 @@ pub(crate) fn serve(dev: &IpcDevice<'_>, sector: u32, writable: bool) -> rt::Res
     ];
     let mut last = [0; 2];
     let mut lane = 0;
-    let mut admission = delegated::Ports::default();
+    let mut admissions: [delegated::Ports; 2] = Default::default();
+    #[cfg(feature = "transactions-t3")]
+    let mut foreground: Option<delegated::Foreground> = None;
     loop {
+        #[cfg(feature = "transactions-t3")]
+        let delegated_active = {
+            if let Some(job) = &mut foreground {
+                job.advance(&mut s, &clients)?;
+                if job.closing && !s.tx.pending() {
+                    job.grant.retire(&mut s)?;
+                    foreground = None;
+                }
+            }
+            foreground.is_some()
+        };
+        #[cfg(not(feature = "transactions-t3"))]
+        let delegated_active = false;
+        #[cfg(feature = "transactions-t3")]
+        {
+            if s.tx.draining() {
+                for client in &mut clients {
+                    Pending::expire(&mut s.pending, client);
+                }
+                if let Some(job) = &mut foreground {
+                    job.grant.expire(&mut s.pending)
+                }
+                s.temporary.expire_staging();
+            }
+            s.tx.legacy(s.pending.is_some() || s.temporary.any_pending());
+        }
         let i = lane;
         if pair {
             lane ^= 1;
@@ -746,28 +825,77 @@ pub(crate) fn serve(dev: &IpcDevice<'_>, sector: u32, writable: bool) -> rt::Res
             let [peer, c] = &mut clients;
             (c, Some(&*peer))
         };
+        let admission = &mut admissions[i];
         if client.closed {
             continue;
         }
-        let tmp_busy = s.serve_private(ports[i].0)?;
-        let timeout = if tmp_busy { 0 } else if pair { 1 } else if rt::config(14) != 0 || rt::config(16) != 0 { 8 } else { 15000 };
-        let m = match rt::receive_options(ports[i].0, timeout, u32::from(cli)) {
-            Err(rt::WOULD_BLOCK) if tmp_busy => continue,
-            Err(rt::TIMED_OUT) if cli => continue,
-            Err(rt::TIMED_OUT) if pair => match rt::receive_for(rt::config(8 + i), 0) {
+        #[cfg(feature = "transactions-t3")]
+        s.tx.advance();
+        #[cfg(feature = "transactions-t3")]
+        let guarded = s.tx.pending();
+        #[cfg(not(feature = "transactions-t3"))]
+        let guarded = false;
+        let tmp_busy = if !guarded {
+            s.serve_private(ports[i].0)?
+        } else {
+            #[cfg(feature = "transactions-t3")]
+            {
+                s.tx.draining() && s.serve_tmp(ports[i].0)?
+            }
+            #[cfg(not(feature = "transactions-t3"))]
+            {
+                false
+            }
+        };
+        let timeout = if tmp_busy || delegated_active {
+            0
+        } else if pair {
+            1
+        } else if rt::config(14) != 0 || rt::config(16) != 0 {
+            8
+        } else {
+            15000
+        };
+        #[cfg(feature = "transactions-t3")]
+        let timeout = if s.tx.watching() {
+            timeout.min(1)
+        } else {
+            timeout
+        };
+        let message = rt::receive_options(ports[i].0, timeout, u32::from(cli));
+        let supervised = cfg!(feature = "transactions-t3") && rt::config(8 + i) != 0;
+        #[cfg(feature = "transactions-t3")]
+        let message = if supervised && (message.is_ok() || matches!(message, Err(rt::WOULD_BLOCK))) {
+            match transactions::live_owner(rt::config(8+i)) {
+                Ok(()) => message,
+                Err(rt::REVOKED) => Err(rt::TIMED_OUT),
+                Err(e) => return Err(e),
+            }
+        } else { message };
+        let m = match message {
+            Err(rt::WOULD_BLOCK) if tmp_busy || delegated_active => continue,
+            Err(rt::TIMED_OUT) if cli && !supervised && (!pair || !cfg!(feature = "transactions-t3")) => continue,
+            Err(rt::TIMED_OUT) if pair || supervised => match probe_owner(rt::config(8 + i)) {
                 Err(rt::WOULD_BLOCK) => continue,
                 Err(rt::DENIED | rt::CLOSED | rt::REVOKED) => {
-                    if s.pending
+                    #[cfg(feature="transactions-t3")]
+                    let own_stage=s.pending.as_ref().is_some_and(|p|p.owned_by(client));
+                    #[cfg(not(feature="transactions-t3"))]
+                    let own_stage=true;
+                    if own_stage && s.pending
                         .as_ref()
                         .is_some_and(|p| client.handle(p.file).is_ok())
                     {
                         s.pending = None;
                     }
                     rt::value(rt::call(rt::IPC_CLOSE, ports[i].0, 0, 0))?;
+                    #[cfg(feature = "transactions-t3")]
+                    s.tx.closed(client.id);
                     client.closed = true;
+                    *admission = Default::default();
                     client.handles.clear();
                     client.paths = Default::default();
-                    if other.is_some_and(|c| c.closed) {
+                    if other.is_none_or(|c| c.closed) {
                         if let Some(fs) = s.fs.take() {
                             fs.unmount().map_err(error)?;
                         }
@@ -793,8 +921,32 @@ pub(crate) fn serve(dev: &IpcDevice<'_>, sector: u32, writable: bool) -> rt::Res
             Err(rt::BAD_ARGUMENT)
         } else {
             last[i] = m.tag;
-            if cli && m.payload[1] == w::DELEGATE {
-                delegated::prepare(&s, client, &m.payload, &mut admission).map(|g| grant = Some(g))
+            #[cfg(feature = "transactions-t3")]
+            let extension = (m.payload[1] == crate::tx_wire::OP).then(|| {
+                s.transaction(
+                    client,
+                    other,
+                    foreground.as_ref().map(|f| &f.grant),
+                    &m.payload,
+                    &mut a,
+                )
+            });
+            #[cfg(not(feature = "transactions-t3"))]
+            let extension: Option<rt::Result<()>> = None;
+            #[cfg(feature = "transactions-t3")]
+            let implicit_blocked = s.legacy_reply_blocked(client, &m.payload);
+            #[cfg(not(feature = "transactions-t3"))]
+            let implicit_blocked = false;
+            if let Some(result) = extension {
+                result
+            } else if (implicit_blocked && m.payload[1] != w::INFO)
+                || (delegated_active && !matches!(m.payload[1], w::INFO | w::STAT))
+            {
+                // Close, atime, delegation and private housekeeping can also publish.
+                // A legacy operation is admitted here as a conservative whole-lineage request.
+                Err(w::BUSY)
+            } else if cli && m.payload[1] == w::DELEGATE {
+                delegated::prepare(&s, client, &m.payload, admission).map(|g| grant = Some(g))
             } else if cli && m.payload[1] == w::STAGE {
                 selected::stage(&s, client, &m.payload)
             } else if cli && m.payload[1] == w::READ_PAGE {
@@ -815,9 +967,25 @@ pub(crate) fn serve(dev: &IpcDevice<'_>, sector: u32, writable: bool) -> rt::Res
             && rt::bulk::features(ports[i].1, rt::SEND)? & rt::IPC_FEATURE_PAGE != 0
         {
             w::set(&mut a, 16, w::PAGE_FEATURE);
+            if s.writable && matches!(rt::config(1), 41 | 42) {
+                w::set(&mut a, 24, w::COMPOSE_FEATURE);
+                w::set(&mut a, 32, w::EDIT_CREDIT as u64);
+            }
         }
         if let Err(e) = r {
+            if m.payload[1] == w::DELEGATE {
+                *admission = Default::default();
+            }
             a = w::frame(m.payload[1], 0, 0);
+            #[cfg(feature = "transactions-t3")]
+            if m.payload[1] == crate::tx_wire::OP {
+                a = crate::tx_wire::frame(
+                    client.id,
+                    m.payload[40..72].try_into().unwrap(),
+                    w::word(&m.payload, 16),
+                    m.payload[2],
+                );
+            }
             a[3] = e as u8;
             #[cfg(feature = "nvme-lab")]
             if matches!(rt::config(1), 1000..=1002) && matches!(e, w::IO | w::UNCERTAIN)
@@ -836,12 +1004,34 @@ pub(crate) fn serve(dev: &IpcDevice<'_>, sector: u32, writable: bool) -> rt::Res
             if !s.temporary.enabled {
                 rt::value(rt::call(rt::IPC_CLOSE, ports[i].0, 0, 0))?;
             }
+            #[cfg(feature = "transactions-t3")]
+            s.tx.closed(client.id);
             client.closed = true;
             client.handles.clear();
             client.paths = Default::default();
         }
-        if let Err(e) = rt::send(ports[i].1, m.tag, &a) {
-            if !pair
+        #[cfg(feature = "transactions-t3")]
+        let async_reply = m.payload[1] == crate::tx_wire::OP
+            || guarded
+            || delegated_active
+            || client.tx_negotiated;
+        #[cfg(not(feature = "transactions-t3"))]
+        let async_reply = false;
+        let sent = if async_reply {
+            rt::send_frame(ports[i].1, m.tag, &a, 0, false)
+        } else {
+            rt::send(ports[i].1, m.tag, &a)
+        };
+        if let Err(e) = sent {
+            if async_reply
+                && matches!(
+                    e,
+                    rt::WOULD_BLOCK | rt::TIMED_OUT | rt::CLOSED | rt::REVOKED | rt::DENIED
+                )
+            {
+                // A lost reply cannot resurrect a closed client or orphan a new delegate.
+                grant = None;
+            } else if !pair
                 || !matches!(
                     rt::receive_for(rt::config(8 + i), 0),
                     Err(rt::DENIED | rt::CLOSED | rt::REVOKED)
@@ -850,25 +1040,16 @@ pub(crate) fn serve(dev: &IpcDevice<'_>, sector: u32, writable: bool) -> rt::Res
                 return Err(e);
             }
         }
+        #[cfg(feature = "transactions-t3")]
+        if let Some(g) = grant {
+            foreground = Some(delegated::Foreground::new(i, g));
+        }
+        #[cfg(not(feature = "transactions-t3"))]
         if let Some(mut g) = grant {
             let result = g.serve(&mut s, client);
-            // L'admission a exigé un écrivain au repos. Seul le fils actif
-            // a pu préparer des octets pendant cette délégation.
-            s.pending = None;
-            if let Some((parent, name, id)) = g.abandoned_copy()
-                && s.failed.is_none()
-            {
-                let fs = s.fs.as_mut().ok_or(rt::CLOSED)?;
-                if let Err(e) = selected::discard(fs, parent, &name, id) {
-                    let status = namespace::error(e);
-                    if matches!(status, w::UNCERTAIN | w::IO | w::CORRUPT) {
-                        s.failed = Some(status);
-                    }
-                    result?;
-                    return Err(status);
-                }
-            }
+            let cleanup = g.retire(&mut s);
             result?;
+            cleanup?;
         }
         if done && other.is_none_or(|c| c.closed) {
             if s.temporary.enabled {

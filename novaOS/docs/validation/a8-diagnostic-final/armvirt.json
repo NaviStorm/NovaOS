@@ -1,0 +1,61 @@
+{
+  "arch": "arm",
+  "cas": "reseau",
+  "succes": true,
+  "qemu": {
+    "qemu": {
+      "micro": 12,
+      "minor": 0,
+      "major": 10
+    },
+    "package": ""
+  },
+  "elf": "70479e4854791796c74b2f552365f8788168fb8765b7c109a0c2d02cacc3581b",
+  "elf_relu_esp": "70479e4854791796c74b2f552365f8788168fb8765b7c109a0c2d02cacc3581b",
+  "distribution": "5930b0d6cb3d1e2307f8f630fefa52af8e76967f4f13a4c34674be8b94205f9c",
+  "firmware": "921f2295821511fc113eece78bd757f4014b193a7113e047594551557d991805",
+  "sha256_lanceur": "dca26f27dac0bd028d153d31bc9da7ec0eb2467c222bc98924562f5b9eabf988",
+  "commit_sources": "5879dc09b7844eecaacf4886bc1d34745e4e9045",
+  "sources_suivies_modifiees": true,
+  "cpu_qemu": {
+    "utilisateur_s": 0.726074,
+    "systeme_s": 0.13301100000000002,
+    "reel_s": 5.786039416998392
+  },
+  "trames_invite_vers_pair": 20,
+  "trames_pair_vers_invite": 32,
+  "domaines": {
+    "compteurs": {
+      "attach_2": 1,
+      "map_2": 818,
+      "traductions_2": 6400,
+      "unmap_done_2": 818,
+      "detach_2": 1,
+      "attach_1": 2,
+      "map_1": 14,
+      "traductions_1": 3771,
+      "attach_3": 2,
+      "map_3": 45,
+      "unmap_done_3": 45,
+      "unmap_done_1": 14,
+      "detach_1": 2,
+      "detach_3": 2,
+      "traductions_3": 449
+    },
+    "slots_retenus": [],
+    "domaines_finaux": {}
+  },
+  "volume_relu_identique": true,
+  "fermeture": {
+    "credits": 8,
+    "rx": 30,
+    "rendus": 30,
+    "tx_complets": 20
+  },
+  "aller_retour_pair_ns": [
+    2120417,
+    1883708,
+    1764750,
+    1723791
+  ]
+}

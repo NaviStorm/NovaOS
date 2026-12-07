@@ -122,10 +122,17 @@ pub(crate) fn validate<V: View, W: View>(
 
 /// Visite les LBA de payloads d'un arbre d'extents déjà admis par le montage.
 pub(crate) fn data_pages(v: &impl View, mut visit: impl FnMut(u64) -> Result<()>) -> Result<()> {
+    data_references(v, |r| visit(r.block))
+}
+
+pub(crate) fn data_references(
+    v: &impl View,
+    mut visit: impl FnMut(crate::Ref) -> Result<()>,
+) -> Result<()> {
     walk(v, Family::Extents, |_, value| {
         let run = Run::decode(value, v.manifest().blocks, generation(v)?)?;
         for index in 0..run.hashes.len() {
-            visit(run.reference(index).block)?;
+            visit(run.reference(index))?;
         }
         Ok(())
     })

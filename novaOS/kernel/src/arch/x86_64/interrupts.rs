@@ -187,6 +187,10 @@ pub(super) fn install() {
     {
         table.0[0x53] = Gate::new(vtd_fault_entry as *const () as usize, cs);
     }
+    #[cfg(feature = "nsh-novafs-6f1")]
+    {table.0[crate::hardware::block::shared::HID_VECTOR as usize]=Gate::new(shared_hid_entry as *const () as usize, cs);}
+    #[cfg(feature="vtd-natif-q35")]
+    { table.0[crate::hardware::physical_dma::VECTEUR_ETHERNET as usize]=Gate::new(ethernet_native_entry as *const () as usize,cs); }
     table.0[0x51] = Gate::new(disk_entry as *const () as usize, cs);
     table.0[0xff] = Gate::new(spurious_master as *const () as usize, cs);
     table.0[0x27] = Gate::new(spurious_master as *const () as usize, cs);
@@ -258,6 +262,8 @@ extern "C" fn page_fault(address: u64, error: u64, pc: u64, cs: u64) -> ! {
             "Ring3",
         );
     }
+    #[cfg(feature = "live-admission-a8")]
+    crate::live_video::origine_inventaire(format_args!("#PF PC {pc:016x}"));
     crate::smp::shutdown(
         "exception",
         format_args!(
@@ -289,6 +295,11 @@ macro_rules! irq_entry {
     };
 }
 extern "C" fn disk_irq() {
+    #[cfg(feature="vtd-natif-q35")]
+    if crate::hardware::block::temoin_vtd::interruption() {
+        super::lapic::eoi_stockage_natif();
+        return;
+    }
     crate::hardware::block::interrupt();
     crate::hardware::block::eoi();
 }
@@ -306,6 +317,8 @@ extern "C" fn orphan_irq() {
 }
 irq_entry!(orphan_entry, orphan_irq);
 irq_entry!(disk_entry, disk_irq);
+#[cfg(feature = "nsh-novafs-6f1")]
+irq_entry!(shared_hid_entry, crate::hardware::block::shared::hid_interrupt);
 #[cfg(feature = "vtd-lab")]
 irq_entry!(vtd_fault_entry, crate::hardware::vtd_lab::fault_irq);
 irq_entry!(timer_entry, super::timer::tick);
@@ -340,6 +353,8 @@ extern "C" fn exception(vector: u64, code: u64, pc: u64, cs: u64) -> ! {
             "Ring3",
         );
     }
+    #[cfg(feature = "live-admission-a8")]
+    crate::live_video::origine_inventaire(format_args!("Vect {vector} PC {pc:016x}"));
     if vector == 7 {
         crate::smp::shutdown("exception", format_args!("FPU/SIMD interdit : #NM"));
     } else {
@@ -478,3 +493,6 @@ irq_entry!(local_tick_entry, super::lapic::tick);
 irq_entry!(local_ipi_entry, super::lapic::ipi);
 
 irq_entry!(wake_entry, super::lapic::wake);
+
+#[cfg(feature="vtd-natif-q35")]
+irq_entry!(ethernet_native_entry, super::lapic::ethernet);

@@ -2,6 +2,8 @@
 
 NovaFS est distribué sous la Mozilla Public License 2.0. [Licence de NovaFS](LICENSE)
 
+L’audit des transactions natives recense les garanties P9 et propose à la MOE les réservations obligatoires, le commit multifichier et le traitement des résultats indéterminés. [Rapport](docs/transactions-natives/README.md) · [Contrats proposés FR](docs/transactions-natives/api.fr.md) · [Proposed API EN](docs/transactions-natives/api.en.md) · [Moteur multifichier T2](docs/transactions-natives/t2/README.md) · [English T2 report](docs/transactions-natives/t2/report.en.md)
+
 La v0.9.13 introduit quatre dates UTC par fichier et répertoire. La migration explicite crée une image P9 distincte, conserve les dates historiques inconnues et réchiffre chaque lignée protégée avec de nouvelles clés. Un reçu relie les deux pools et les vues partagées. [Format, migration, résultats et commandes](docs/novafs-p9-timestamps.md)
 
 La v0.9.12 ajoute `novafs scrub` pour les images P0, P5, P6 et P7. Sur P7, `--repair` peut reconstruire une attestation depuis sa réplique authentifiée et produire une nouvelle image. [Périmètre, résultats et commandes](docs/novafs-p8-scrub.md)
@@ -62,7 +64,7 @@ L’outil accepte 133 à 32 768 blocs pour une image formatée, des secteurs l
 
 ## Moteur et pannes
 
-- `Engine::format`, `mount`, `unmount` et `salvage` travaillent sur un périphérique possédé exclusivement. Une transaction réserve au plus 64 blocs CoW, y compris les index et le manifeste. La réserve de 128 blocs limite les allocations ordinaires. `unlink` retire le nom, puis `collect` rend les extents par lots récupérables après coupure.
+- `Engine::format`, `mount`, `unmount` et `salvage` travaillent sur un périphérique possédé exclusivement. Le plan implicite ordinaire réserve au plus 64 blocs CoW, index et manifeste compris. Les plans privés extensibles du [profil T5](docs/transactions-natives/t5/README.md) accueillent une transaction de 4 Mio sous crédit de mémoire. La réserve de 128 blocs limite les allocations ordinaires. `unlink` retire le nom, puis `collect` rend les extents par lots récupérables après coupure.
 - L’ordre de publication est écritures des dépendances, flush F1, écriture de l’ancre alternée, flush F2, puis retour du succès. Une erreur avant l’ancre interrompt le montage courant. Une erreur à la publication transporte la phase, sa cause et le caractère indéterminé du résultat. Le remontage RW valide les deux générations et stabilise la tête retenue avant de rendre l’écrivain.
 - Les opérations ordinaires utilisent des références (bloc, naissance, SHA-256) et un cache de lecture à seconde chance, de 256 pages par défaut. `reclaim_cache` restitue le contenu et l’index. `verify` contourne ce cache, relit le support et compare la tête à celle observée par l’instance en mémoire. Après un défaut d’intégrité, rouvrir une nouvelle instance pour poursuivre un diagnostic indépendant.
 - Le banc conserve ses reçus hors du support simulé. Un nouveau montage sans reçu externe peut accepter une paire ancienne mais parfaitement cohérente. La lecture en RO ne transforme pas une telle observation en preuve de fraîcheur.

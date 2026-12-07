@@ -1,0 +1,3 @@
+provider,edition,module,basis,expected,extracted,matched,missing,additional,percent
+nova-sdk,0.2.0,x86_64,rustdoc all-items index / public item declaration pages; methods and fields extra,97,173,97,0,76,100.00
+nova-sdk,0.2.0,aarch64,rustdoc all-items index / public item declaration pages; methods and fields extra,97,173,97,0,76,100.00

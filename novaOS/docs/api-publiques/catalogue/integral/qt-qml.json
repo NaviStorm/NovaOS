@@ -1,0 +1,2027 @@
+{
+  "failures": {
+    "Qt/labs/StyleKit/impl": "unidentified-or-internal-module",
+    "Qt5Compat/GraphicalEffects/private": "unidentified-or-internal-module",
+    "QtGraphs2D/impl": "unidentified-or-internal-module",
+    "QtQuick/Controls/Basic/impl": "unidentified-or-internal-module",
+    "QtQuick/Controls/FluentWinUI3/impl": "unidentified-or-internal-module",
+    "QtQuick/Controls/Fusion/impl": "unidentified-or-internal-module",
+    "QtQuick/Controls/Imagine/impl": "unidentified-or-internal-module",
+    "QtQuick/Controls/Material/impl": "unidentified-or-internal-module",
+    "QtQuick/Controls/Universal/impl": "unidentified-or-internal-module",
+    "QtQuick/Controls/iOS/impl": "unidentified-or-internal-module",
+    "QtQuick/Controls/impl": "unidentified-or-internal-module",
+    "QtQuick/Controls/macOS/impl": "unidentified-or-internal-module",
+    "QtQuick/NativeStyle/controls": "unidentified-or-internal-module",
+    "QtQuick/NativeStyle/util": "unidentified-or-internal-module",
+    "QtQuick3D/Helpers/impl": "unidentified-or-internal-module"
+  },
+  "fields": [
+    "id",
+    "name",
+    "kind",
+    "declaration",
+    "facts"
+  ],
+  "inputs": {
+    "QML": {
+      "errors": [],
+      "typefiles": [
+        "plugins.qmltypes"
+      ]
+    },
+    "QmlTime": {
+      "errors": [],
+      "typefiles": [
+        "qmltime.qmltypes"
+      ]
+    },
+    "Qt/labs/StyleKit": {
+      "errors": [],
+      "typefiles": [
+        "plugins.qmltypes"
+      ]
+    },
+    "Qt/labs/StyleKit/impl": "unidentified-or-internal-module",
+    "Qt/labs/animation": {
+      "errors": [],
+      "typefiles": [
+        "plugins.qmltypes"
+      ]
+    },
+    "Qt/labs/folderlistmodel": {
+      "errors": [],
+      "typefiles": [
+        "plugins.qmltypes"
+      ]
+    },
+    "Qt/labs/lottieqt": {
+      "errors": [],
+      "typefiles": [
+        "Lottie.qmltypes"
+      ]
+    },
+    "Qt/labs/lottieqt/VectorImageHelpers": {
+      "errors": [],
+      "typefiles": [
+        "plugins.qmltypes"
+      ]
+    },
+    "Qt/labs/platform": {
+      "errors": [],
+      "typefiles": [
+        "plugins.qmltypes"
+      ]
+    },
+    "Qt/labs/qmlmodels": {
+      "errors": [],
+      "typefiles": [
+        "plugins.qmltypes"
+      ]
+    },
+    "Qt/labs/settings": {
+      "errors": [],
+      "typefiles": [
+        "plugins.qmltypes"
+      ]
+    },
+    "Qt/labs/sharedimage": {
+      "errors": [],
+      "typefiles": [
+        "plugins.qmltypes"
+      ]
+    },
+    "Qt/labs/synchronizer": {
+      "errors": [],
+      "typefiles": [
+        "plugins.qmltypes"
+      ]
+    },
+    "Qt/labs/wavefrontmesh": {
+      "errors": [],
+      "typefiles": [
+        "plugins.qmltypes"
+      ]
+    },
+    "Qt/test/controls": {
+      "errors": [],
+      "typefiles": [
+        "QuickControlsTestUtilsPrivate.qmltypes"
+      ]
+    },
+    "Qt3D/Animation": {
+      "errors": [],
+      "typefiles": [
+        "plugins.qmltypes"
+      ]
+    },
+    "Qt3D/Core": {
+      "errors": [],
+      "typefiles": [
+        "plugins.qmltypes"
+      ]
+    },
+    "Qt3D/Extras": {
+      "errors": [],
+      "typefiles": [
+        "plugins.qmltypes"
+      ]
+    },
+    "Qt3D/Input": {
+      "errors": [],
+      "typefiles": [
+        "plugins.qmltypes"
+      ]
+    },
+    "Qt3D/Logic": {
+      "errors": [],
+      "typefiles": [
+        "plugins.qmltypes"
+      ]
+    },
+    "Qt3D/Render": {
+      "errors": [],
+      "typefiles": [
+        "plugins.qmltypes"
+      ]
+    },
+    "Qt5Compat/GraphicalEffects": {
+      "errors": [],
+      "typefiles": [
+        "qtgraphicaleffectsplugin.qmltypes"
+      ]
+    },
+    "Qt5Compat/GraphicalEffects/private": "unidentified-or-internal-module",
+    "QtCanvas2D": {
+      "errors": [],
+      "typefiles": [
+        "plugins.qmltypes"
+      ]
+    },
+    "QtCharts": {
+      "errors": [],
+      "typefiles": [
+        "plugins.qmltypes"
+      ]
+    },
+    "QtCore": {
+      "errors": [],
+      "typefiles": [
+        "plugins.qmltypes"
+      ]
+    },
+    "QtDataVisualization": {
+      "errors": [],
+      "typefiles": [
+        "plugins.qmltypes"
+      ]
+    },
+    "QtGraphs": {
+      "errors": [],
+      "typefiles": [
+        "Graphs.qmltypes"
+      ]
+    },
+    "QtGraphs2D/impl": "unidentified-or-internal-module",
+    "QtGrpc": {
+      "errors": [],
+      "typefiles": [
+        "plugins.qmltypes"
+      ]
+    },
+    "QtLocation": {
+      "errors": [],
+      "typefiles": [
+        "plugins.qmltypes"
+      ]
+    },
+    "QtMultimedia": {
+      "errors": [],
+      "typefiles": [
+        "plugins.qmltypes"
+      ]
+    },
+    "QtNetwork": {
+      "errors": [],
+      "typefiles": [
+        "plugins.qmltypes"
+      ]
+    },
+    "QtPositioning": {
+      "errors": [],
+      "typefiles": [
+        "plugins.qmltypes"
+      ]
+    },
+    "QtProtobuf": {
+      "errors": [],
+      "typefiles": [
+        "plugins.qmltypes"
+      ]
+    },
+    "QtQml": {
+      "errors": [],
+      "typefiles": [
+        "plugins.qmltypes"
+      ]
+    },
+    "QtQml/DesignSupport": {
+      "errors": [],
+      "typefiles": [
+        "plugins.qmltypes"
+      ]
+    },
+    "QtQml/Models": {
+      "errors": [],
+      "typefiles": [
+        "plugins.qmltypes"
+      ]
+    },
+    "QtQml/StateMachine": {
+      "errors": [],
+      "typefiles": [
+        "plugins.qmltypes"
+      ]
+    },
+    "QtQml/WorkerScript": {
+      "errors": [],
+      "typefiles": [
+        "plugins.qmltypes"
+      ]
+    },
+    "QtQml/XmlListModel": {
+      "errors": [],
+      "typefiles": [
+        "plugins.qmltypes"
+      ]
+    },
+    "QtQuick": {
+      "errors": [],
+      "typefiles": [
+        "plugins.qmltypes"
+      ]
+    },
+    "QtQuick/Controls": {
+      "errors": [],
+      "typefiles": [
+        "plugins.qmltypes"
+      ]
+    },
+    "QtQuick/Controls/Basic": {
+      "errors": [],
+      "typefiles": [
+        "plugins.qmltypes"
+      ]
+    },
+    "QtQuick/Controls/Basic/impl": "unidentified-or-internal-module",
+    "QtQuick/Controls/FluentWinUI3": {
+      "errors": [],
+      "typefiles": [
+        "plugins.qmltypes"
+      ]
+    },
+    "QtQuick/Controls/FluentWinUI3/impl": "unidentified-or-internal-module",
+    "QtQuick/Controls/Fusion": {
+      "errors": [],
+      "typefiles": [
+        "plugins.qmltypes"
+      ]
+    },
+    "QtQuick/Controls/Fusion/impl": "unidentified-or-internal-module",
+    "QtQuick/Controls/Imagine": {
+      "errors": [],
+      "typefiles": [
+        "plugins.qmltypes"
+      ]
+    },
+    "QtQuick/Controls/Imagine/impl": "unidentified-or-internal-module",
+    "QtQuick/Controls/Material": {
+      "errors": [],
+      "typefiles": [
+        "plugins.qmltypes"
+      ]
+    },
+    "QtQuick/Controls/Material/impl": "unidentified-or-internal-module",
+    "QtQuick/Controls/Native": {
+      "errors": [],
+      "typefiles": [
+        "QuickControls2Native.qmltypes"
+      ]
+    },
+    "QtQuick/Controls/Universal": {
+      "errors": [],
+      "typefiles": [
+        "plugins.qmltypes"
+      ]
+    },
+    "QtQuick/Controls/Universal/impl": "unidentified-or-internal-module",
+    "QtQuick/Controls/iOS": {
+      "errors": [],
+      "typefiles": [
+        "plugins.qmltypes"
+      ]
+    },
+    "QtQuick/Controls/iOS/impl": "unidentified-or-internal-module",
+    "QtQuick/Controls/impl": "unidentified-or-internal-module",
+    "QtQuick/Controls/macOS": {
+      "errors": [],
+      "typefiles": [
+        "QuickControls2Macos.qmltypes"
+      ]
+    },
+    "QtQuick/Controls/macOS/impl": "unidentified-or-internal-module",
+    "QtQuick/Dialogs": {
+      "errors": [],
+      "typefiles": [
+        "plugins.qmltypes"
+      ]
+    },
+    "QtQuick/Dialogs/quickimpl": {
+      "errors": [],
+      "typefiles": [
+        "plugins.qmltypes"
+      ]
+    },
+    "QtQuick/Effects": {
+      "errors": [],
+      "typefiles": [
+        "plugins.qmltypes"
+      ]
+    },
+    "QtQuick/Layouts": {
+      "errors": [],
+      "typefiles": [
+        "plugins.qmltypes"
+      ]
+    },
+    "QtQuick/LocalStorage": {
+      "errors": [],
+      "typefiles": [
+        "plugins.qmltypes"
+      ]
+    },
+    "QtQuick/NativeStyle": {
+      "errors": [],
+      "typefiles": [
+        "plugins.qmltypes"
+      ]
+    },
+    "QtQuick/NativeStyle/controls": "unidentified-or-internal-module",
+    "QtQuick/NativeStyle/util": "unidentified-or-internal-module",
+    "QtQuick/Particles": {
+      "errors": [],
+      "typefiles": [
+        "plugins.qmltypes"
+      ]
+    },
+    "QtQuick/Pdf": {
+      "errors": [],
+      "typefiles": [
+        "plugins.qmltypes"
+      ]
+    },
+    "QtQuick/Scene2D": {
+      "errors": [],
+      "typefiles": [
+        "plugins.qmltypes"
+      ]
+    },
+    "QtQuick/Scene3D": {
+      "errors": [],
+      "typefiles": [
+        "plugins.qmltypes"
+      ]
+    },
+    "QtQuick/Shapes": {
+      "errors": [],
+      "typefiles": [
+        "plugins.qmltypes"
+      ]
+    },
+    "QtQuick/Shapes/DesignHelpers": {
+      "errors": [],
+      "typefiles": [
+        "plugins.qmltypes"
+      ]
+    },
+    "QtQuick/Templates": {
+      "errors": [],
+      "typefiles": [
+        "plugins.qmltypes"
+      ]
+    },
+    "QtQuick/Timeline": {
+      "errors": [],
+      "typefiles": [
+        "plugins.qmltypes"
+      ]
+    },
+    "QtQuick/Timeline/BlendTrees": {
+      "errors": [],
+      "typefiles": [
+        "plugins.qmltypes"
+      ]
+    },
+    "QtQuick/VectorImage": {
+      "errors": [],
+      "typefiles": [
+        "plugins.qmltypes"
+      ]
+    },
+    "QtQuick/VectorImage/Helpers": {
+      "errors": [],
+      "typefiles": [
+        "plugins.qmltypes"
+      ]
+    },
+    "QtQuick/VirtualKeyboard": {
+      "errors": [],
+      "typefiles": [
+        "VirtualKeyboardQml.qmltypes"
+      ]
+    },
+    "QtQuick/VirtualKeyboard/Components": {
+      "errors": [],
+      "typefiles": [
+        "qtvkbcomponentsplugin.qmltypes"
+      ]
+    },
+    "QtQuick/VirtualKeyboard/Core": {
+      "errors": [],
+      "typefiles": [
+        "plugins.qmltypes"
+      ]
+    },
+    "QtQuick/VirtualKeyboard/Layouts": {
+      "errors": [],
+      "typefiles": [
+        "qtvkblayoutsplugin.qmltypes"
+      ]
+    },
+    "QtQuick/VirtualKeyboard/Plugins": {
+      "errors": [],
+      "typefiles": [
+        "qtvkbpluginsplugin.qmltypes"
+      ]
+    },
+    "QtQuick/VirtualKeyboard/Plugins/Hangul": {
+      "errors": [],
+      "typefiles": [
+        "plugins.qmltypes"
+      ]
+    },
+    "QtQuick/VirtualKeyboard/Plugins/Hunspell": {
+      "errors": [],
+      "typefiles": [
+        "plugins.qmltypes"
+      ]
+    },
+    "QtQuick/VirtualKeyboard/Plugins/OpenWNN": {
+      "errors": [],
+      "typefiles": [
+        "plugins.qmltypes"
+      ]
+    },
+    "QtQuick/VirtualKeyboard/Plugins/Pinyin": {
+      "errors": [],
+      "typefiles": [
+        "plugins.qmltypes"
+      ]
+    },
+    "QtQuick/VirtualKeyboard/Plugins/TCIme": {
+      "errors": [],
+      "typefiles": [
+        "plugins.qmltypes"
+      ]
+    },
+    "QtQuick/VirtualKeyboard/Plugins/Thai": {
+      "errors": [],
+      "typefiles": [
+        "plugins.qmltypes"
+      ]
+    },
+    "QtQuick/VirtualKeyboard/Settings": {
+      "errors": [],
+      "typefiles": [
+        "plugins.qmltypes"
+      ]
+    },
+    "QtQuick/VirtualKeyboard/Styles": {
+      "errors": [],
+      "typefiles": [
+        "plugins.qmltypes"
+      ]
+    },
+    "QtQuick/VirtualKeyboard/Styles/Builtin": {
+      "errors": [],
+      "typefiles": [
+        "plugins.qmltypes"
+      ]
+    },
+    "QtQuick/Window": {
+      "errors": [],
+      "typefiles": [
+        "quickwindow.qmltypes"
+      ]
+    },
+    "QtQuick/tooling": {
+      "errors": [],
+      "typefiles": [
+        "quicktooling.qmltypes"
+      ]
+    },
+    "QtQuick3D": {
+      "errors": [],
+      "typefiles": [
+        "Quick3D.qmltypes"
+      ]
+    },
+    "QtQuick3D/AssetUtils": {
+      "errors": [],
+      "typefiles": [
+        "plugins.qmltypes"
+      ]
+    },
+    "QtQuick3D/Effects": {
+      "errors": [],
+      "typefiles": [
+        "Quick3DEffects.qmltypes"
+      ]
+    },
+    "QtQuick3D/Helpers": {
+      "errors": [],
+      "typefiles": [
+        "plugins.qmltypes"
+      ]
+    },
+    "QtQuick3D/Helpers/impl": "unidentified-or-internal-module",
+    "QtQuick3D/MaterialEditor": {
+      "errors": [],
+      "typefiles": [
+        "plugins.qmltypes"
+      ]
+    },
+    "QtQuick3D/ParticleEffects": {
+      "errors": [],
+      "typefiles": [
+        "Quick3DParticleEffects.qmltypes"
+      ]
+    },
+    "QtQuick3D/Particles3D": {
+      "errors": [],
+      "typefiles": [
+        "plugins.qmltypes"
+      ]
+    },
+    "QtQuick3D/Physics": {
+      "errors": [],
+      "typefiles": [
+        "plugins.qmltypes"
+      ]
+    },
+    "QtQuick3D/Physics/Helpers": {
+      "errors": [],
+      "typefiles": [
+        "plugins.qmltypes"
+      ]
+    },
+    "QtQuick3D/SpatialAudio": {
+      "errors": [],
+      "typefiles": [
+        "plugins.qmltypes"
+      ]
+    },
+    "QtQuick3D/Xr": {
+      "errors": [],
+      "typefiles": [
+        "plugins.qmltypes"
+      ]
+    },
+    "QtQuick3D/lightmapviewer": {
+      "errors": [],
+      "typefiles": [
+        "lightmapviewer.qmltypes"
+      ]
+    },
+    "QtRemoteObjects": {
+      "errors": [],
+      "typefiles": [
+        "plugins.qmltypes"
+      ]
+    },
+    "QtScxml": {
+      "errors": [],
+      "typefiles": [
+        "plugins.qmltypes"
+      ]
+    },
+    "QtSensors": {
+      "errors": [],
+      "typefiles": [
+        "plugins.qmltypes"
+      ]
+    },
+    "QtTest": {
+      "errors": [],
+      "typefiles": [
+        "plugins.qmltypes"
+      ]
+    },
+    "QtTextToSpeech": {
+      "errors": [],
+      "typefiles": [
+        "plugins.qmltypes"
+      ]
+    },
+    "QtWebChannel": {
+      "errors": [],
+      "typefiles": [
+        "plugins.qmltypes"
+      ]
+    },
+    "QtWebEngine": {
+      "errors": [],
+      "typefiles": [
+        "plugins.qmltypes"
+      ]
+    },
+    "QtWebEngine/ControlsDelegates": {
+      "errors": [],
+      "typefiles": [
+        "WebEngineQuickDelegatesQml.qmltypes"
+      ]
+    },
+    "QtWebSockets": {
+      "errors": [],
+      "typefiles": [
+        "plugins.qmltypes"
+      ]
+    },
+    "QtWebView": {
+      "errors": [],
+      "typefiles": [
+        "plugins.qmltypes"
+      ]
+    }
+  },
+  "modules": [
+    {
+      "architecture": "QML tooling",
+      "edition": "6.12.0",
+      "evidence": "9b200b8e6f66c4eb6a02a88d5483389ce1652640aed2e5405ec9fe0eaa84c611",
+      "expected": 157,
+      "module": "QML",
+      "provider": "Qt QML",
+      "reference": "https://doc.qt.io/qt-6/qtqml-index.html",
+      "repeated": 0,
+      "sha256": "e217e9c821e14c62adb09c50a435ba69b3c14f60c27f165b3db6b76df21261f6",
+      "skipped": {
+        "divergent-redeclaration": 1
+      },
+      "unique": 156
+    },
+    {
+      "architecture": "QML tooling",
+      "edition": "6.12.0",
+      "evidence": "024926f3c8843da76c709bfdb95311f614b37227260c726d85a769c6cf719820",
+      "expected": 2,
+      "module": "QmlTime",
+      "provider": "Qt QML",
+      "reference": "https://doc.qt.io/qt-6/qtqml-index.html",
+      "repeated": 0,
+      "sha256": "300d8cf308748da505da10fcf27aa48fde33d6062ecd093f7128c8adae0c333a",
+      "skipped": {},
+      "unique": 2
+    },
+    {
+      "architecture": "QML tooling",
+      "edition": "6.12.0",
+      "evidence": "16b4158405873e7a4cade57a49b41042eaa998a9d856282aa037228597a69f27",
+      "expected": 448,
+      "module": "Qt.labs.StyleKit",
+      "provider": "Qt QML",
+      "reference": "https://doc.qt.io/qt-6/qtqml-index.html",
+      "repeated": 0,
+      "sha256": "2fa47eea753e5ed578cec190e506718acfd2f66c8637e349d49ce18319147700",
+      "skipped": {},
+      "unique": 448
+    },
+    {
+      "architecture": "QML tooling",
+      "edition": "6.12.0",
+      "evidence": "60b59d54f80365522aff1fff8b0ca5e39e96a0c9a1449e52508b3fab2b5051e8",
+      "expected": 26,
+      "module": "Qt.labs.animation",
+      "provider": "Qt QML",
+      "reference": "https://doc.qt.io/qt-6/qtqml-index.html",
+      "repeated": 0,
+      "sha256": "497483c02a84b87f67ed16669a1aa10ed43548274853238754eea745907ce244",
+      "skipped": {},
+      "unique": 26
+    },
+    {
+      "architecture": "QML tooling",
+      "edition": "6.12.0",
+      "evidence": "505c9567340aa9be61efb1437e8c73409d6c89183554881f81b7a0bb2cb5c0d1",
+      "expected": 46,
+      "module": "Qt.labs.folderlistmodel",
+      "provider": "Qt QML",
+      "reference": "https://doc.qt.io/qt-6/qtqml-index.html",
+      "repeated": 0,
+      "sha256": "8a8acb25ca07c088e7078c40b9799b6ea04ae38a8c8c6390822fccb8e34edcf0",
+      "skipped": {},
+      "unique": 46
+    },
+    {
+      "architecture": "QML tooling",
+      "edition": "6.12.0",
+      "evidence": "a8a7aacbc82e009d5e44b800c48aa1c27d16918eb58a621b8337a087eb4fefb3",
+      "expected": 57,
+      "module": "Qt.labs.lottieqt",
+      "provider": "Qt QML",
+      "reference": "https://doc.qt.io/qt-6/qtqml-index.html",
+      "repeated": 0,
+      "sha256": "714c74f088d751a824b80ea6d6144629d378e1f7092885bd4da0c6fc8c9905b8",
+      "skipped": {},
+      "unique": 57
+    },
+    {
+      "architecture": "QML tooling",
+      "edition": "6.12.0",
+      "evidence": "7e98633ae65aaa2ff77ffe488d950415ddeecb5c28a9677a8e04ec2cf8b668ce",
+      "expected": 3,
+      "module": "Qt.labs.lottieqt.VectorImageHelpers",
+      "provider": "Qt QML",
+      "reference": "https://doc.qt.io/qt-6/qtqml-index.html",
+      "repeated": 0,
+      "sha256": "d8c6604e4b30952a41e1a9aae00c465be9ded42a26a771b13fecf3f80f78de41",
+      "skipped": {},
+      "unique": 3
+    },
+    {
+      "architecture": "QML tooling",
+      "edition": "6.12.0",
+      "evidence": "16beebdf88d8e1b77d7d77c707bf17e616042161b599baf6c3a287b7375a284a",
+      "expected": 229,
+      "module": "Qt.labs.platform",
+      "provider": "Qt QML",
+      "reference": "https://doc.qt.io/qt-6/qtqml-index.html",
+      "repeated": 0,
+      "sha256": "6d3868317c5411b2c1a029e41c8ecd6a24e1176dfde27380feccb029253bd137",
+      "skipped": {},
+      "unique": 229
+    },
+    {
+      "architecture": "QML tooling",
+      "edition": "6.12.0",
+      "evidence": "3adc4d5c79392ff716fe96ad5c11704013baba0d96dd6f33d0cee2060f182325",
+      "expected": 70,
+      "module": "Qt.labs.qmlmodels",
+      "provider": "Qt QML",
+      "reference": "https://doc.qt.io/qt-6/qtqml-index.html",
+      "repeated": 0,
+      "sha256": "885a84302ce33d3ef50d31b1a55c78bb2c00b8cd426f9352a3da7d53f2373ead",
+      "skipped": {},
+      "unique": 70
+    },
+    {
+      "architecture": "QML tooling",
+      "edition": "6.12.0",
+      "evidence": "9bf3355c9c89f68689bedea1890671ca736f529273f190568d3f5b771125e7a9",
+      "expected": 8,
+      "module": "Qt.labs.settings",
+      "provider": "Qt QML",
+      "reference": "https://doc.qt.io/qt-6/qtqml-index.html",
+      "repeated": 0,
+      "sha256": "779ef47d8a03c610507da21ba174e3be49fa12d871c79b840f39c8c83dfa4ebc",
+      "skipped": {},
+      "unique": 8
+    },
+    {
+      "architecture": "QML tooling",
+      "edition": "6.12.0",
+      "evidence": "d88d288f3b9fc22d4d5510e41cc22414c365aab1bbb6e72b86fef07a338c5c20",
+      "expected": 0,
+      "module": "Qt.labs.sharedimage",
+      "provider": "Qt QML",
+      "reference": "https://doc.qt.io/qt-6/qtqml-index.html",
+      "repeated": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "skipped": {},
+      "unique": 0
+    },
+    {
+      "architecture": "QML tooling",
+      "edition": "6.12.0",
+      "evidence": "52168c324a14d0e837c4e2cb6fa57f45b295cfeca9e6af1d4066a6780447f280",
+      "expected": 11,
+      "module": "Qt.labs.synchronizer",
+      "provider": "Qt QML",
+      "reference": "https://doc.qt.io/qt-6/qtqml-index.html",
+      "repeated": 0,
+      "sha256": "db78f4ca871e4ad3e641338d1699f6378fb85c17f58fc0234231ad470c02c322",
+      "skipped": {},
+      "unique": 11
+    },
+    {
+      "architecture": "QML tooling",
+      "edition": "6.12.0",
+      "evidence": "9010582837686aaece7de7b27ecd0e96baba034bb622837ac49474227f639b7f",
+      "expected": 11,
+      "module": "Qt.labs.wavefrontmesh",
+      "provider": "Qt QML",
+      "reference": "https://doc.qt.io/qt-6/qtqml-index.html",
+      "repeated": 0,
+      "sha256": "08260cdc6cd12629bfc5faac124548f3b7ce92a8349ba1f3618bd2a69289cf1f",
+      "skipped": {},
+      "unique": 11
+    },
+    {
+      "architecture": "QML tooling",
+      "edition": "6.12.0",
+      "evidence": "76171428f3521684a80601bcd118a47ec4d37fe0e21b157190db5116bcbb5293",
+      "expected": 11,
+      "module": "Qt.test.controls",
+      "provider": "Qt QML",
+      "reference": "https://doc.qt.io/qt-6/qtqml-index.html",
+      "repeated": 0,
+      "sha256": "6b7f2fba44ffc68692327c2e3683d8044c76b47b7fd6173a5504e572f83df0e8",
+      "skipped": {},
+      "unique": 11
+    },
+    {
+      "architecture": "QML tooling",
+      "edition": "6.12.0",
+      "evidence": "82aec26f43322aee5cb33db3dff52ee75230d326f128f214b9af329d725546e7",
+      "expected": 181,
+      "module": "Qt3D.Animation",
+      "provider": "Qt QML",
+      "reference": "https://doc.qt.io/qt-6/qtqml-index.html",
+      "repeated": 0,
+      "sha256": "23c05c27abb19469d8faae19334b8e24af9194598995139dcfc6bc8257f5d06e",
+      "skipped": {},
+      "unique": 181
+    },
+    {
+      "architecture": "QML tooling",
+      "edition": "6.12.0",
+      "evidence": "c63df7929ca3cc4c4dc1d5aebe04a98bf538f0c437c8762053824e4e94a73056",
+      "expected": 280,
+      "module": "Qt3D.Core",
+      "provider": "Qt QML",
+      "reference": "https://doc.qt.io/qt-6/qtqml-index.html",
+      "repeated": 0,
+      "sha256": "feb34d5ea8ff0ad26ce52b387ddfde3cb06bc4402d532da56e3ee7f04b619b4b",
+      "skipped": {},
+      "unique": 280
+    },
+    {
+      "architecture": "QML tooling",
+      "edition": "6.12.0",
+      "evidence": "aed7986eba656ffbdf195e62caee1eac2d6d623cfc900fab7ecad3df44954126",
+      "expected": 637,
+      "module": "Qt3D.Extras",
+      "provider": "Qt QML",
+      "reference": "https://doc.qt.io/qt-6/qtqml-index.html",
+      "repeated": 0,
+      "sha256": "1ffb9dbcd3ffc99714c54c6e736fcc866ff2f0207478b564a981320a765bce83",
+      "skipped": {},
+      "unique": 637
+    },
+    {
+      "architecture": "QML tooling",
+      "edition": "6.12.0",
+      "evidence": "a564801481af8359afab2b1c5925a95d4b1392fe757f5d9081d3e84369f100a2",
+      "expected": 178,
+      "module": "Qt3D.Input",
+      "provider": "Qt QML",
+      "reference": "https://doc.qt.io/qt-6/qtqml-index.html",
+      "repeated": 0,
+      "sha256": "9db4297ad12e77258fdd941abb0cfd4a4e4a11f0e670f5c9725069b26f9e3ba0",
+      "skipped": {},
+      "unique": 178
+    },
+    {
+      "architecture": "QML tooling",
+      "edition": "6.12.0",
+      "evidence": "ac0ce96da7c5a9b34448a0d18c22b500c65b7cca0b42639e8f9b6c0eb9936bd9",
+      "expected": 2,
+      "module": "Qt3D.Logic",
+      "provider": "Qt QML",
+      "reference": "https://doc.qt.io/qt-6/qtqml-index.html",
+      "repeated": 0,
+      "sha256": "c03da69d858395aca48b3e529d077a3daf7c21ac81f862af4afcf4a18f7c0947",
+      "skipped": {},
+      "unique": 2
+    },
+    {
+      "architecture": "QML tooling",
+      "edition": "6.12.0",
+      "evidence": "38bc78a3ad2444258313408a78529cc74f3b3ad35f7f992ed5e2599ac118e24c",
+      "expected": 928,
+      "module": "Qt3D.Render",
+      "provider": "Qt QML",
+      "reference": "https://doc.qt.io/qt-6/qtqml-index.html",
+      "repeated": 0,
+      "sha256": "c93881ec0b56c009a6814008646202b97815f11df3d61cb1d63afac2c75535de",
+      "skipped": {},
+      "unique": 928
+    },
+    {
+      "architecture": "QML tooling",
+      "edition": "6.12.0",
+      "evidence": "ebfb4bb1cba7cb58ed148dfa6203b364ac96fe4a62576bd07c12a98308bddf2f",
+      "expected": 25,
+      "module": "Qt5Compat.GraphicalEffects",
+      "provider": "Qt QML",
+      "reference": "https://doc.qt.io/qt-6/qtqml-index.html",
+      "repeated": 0,
+      "sha256": "72f067733f12b7efe01941aaa77ff5e2ac4faa7f98df4c8e75faeae02eead36c",
+      "skipped": {},
+      "unique": 25
+    },
+    {
+      "architecture": "QML tooling",
+      "edition": "6.12.0",
+      "evidence": "c4a088476efbbdf900b6c186503f279627c99e9b0b0a5f05d2d83ab1c1cb7e11",
+      "expected": 35,
+      "module": "QtCanvas2D",
+      "provider": "Qt QML",
+      "reference": "https://doc.qt.io/qt-6/qtqml-index.html",
+      "repeated": 0,
+      "sha256": "33554fc48613659cd692f096bf0d6eb756c920097fdfb2a3347530053a48f546",
+      "skipped": {},
+      "unique": 35
+    },
+    {
+      "architecture": "QML tooling",
+      "edition": "6.12.0",
+      "evidence": "244571a3b6483c449392f2967618d13b3dd84264208972ae24d935a9fb2101b8",
+      "expected": 806,
+      "module": "QtCharts",
+      "provider": "Qt QML",
+      "reference": "https://doc.qt.io/qt-6/qtqml-index.html",
+      "repeated": 0,
+      "sha256": "2bdb36ee5090db860b906093333fd64515e13cc39ea4e9b9d4f1f8ce894eb543",
+      "skipped": {},
+      "unique": 806
+    },
+    {
+      "architecture": "QML tooling",
+      "edition": "6.12.0",
+      "evidence": "5c00b914124235a6360f65192db7e4fd14746a60f3bb08dbc566b70ba47b1196",
+      "expected": 69,
+      "module": "QtCore",
+      "provider": "Qt QML",
+      "reference": "https://doc.qt.io/qt-6/qtqml-index.html",
+      "repeated": 0,
+      "sha256": "196f70d473662c8923d0f7a9dc36d4eae8ddbeedf00ab4cede943157e930ac8c",
+      "skipped": {},
+      "unique": 69
+    },
+    {
+      "architecture": "QML tooling",
+      "edition": "6.12.0",
+      "evidence": "950f29595715d9b3e5befef2ffca20aa82d2b20627a90eb6fb60c4c9e3611bc4",
+      "expected": 729,
+      "module": "QtDataVisualization",
+      "provider": "Qt QML",
+      "reference": "https://doc.qt.io/qt-6/qtqml-index.html",
+      "repeated": 0,
+      "sha256": "03ebd22de05f869a317ef06e519a3d96b166085ebe67bcf8e451164ffd278a4e",
+      "skipped": {},
+      "unique": 729
+    },
+    {
+      "architecture": "QML tooling",
+      "edition": "6.12.0",
+      "evidence": "200ab60b1d4f70d76f7c4708f61b4da00aea1a76e2fda2ee5d813e904d6720bf",
+      "expected": 1561,
+      "module": "QtGraphs",
+      "provider": "Qt QML",
+      "reference": "https://doc.qt.io/qt-6/qtqml-index.html",
+      "repeated": 0,
+      "sha256": "672c92ac76e609b1376d8cefa040ac96fff8fca4638803c5dff63490571f85be",
+      "skipped": {
+        "divergent-redeclaration": 2
+      },
+      "unique": 1559
+    },
+    {
+      "architecture": "QML tooling",
+      "edition": "6.12.0",
+      "evidence": "d1711268b2e50677fce7ed50aa0cbada9cb027f473536cdeeb5a036157631e68",
+      "expected": 30,
+      "module": "QtGrpc",
+      "provider": "Qt QML",
+      "reference": "https://doc.qt.io/qt-6/qtqml-index.html",
+      "repeated": 0,
+      "sha256": "71dff7382557c416aa514e5aca7ac5a0e9e5c1de657c51fb11a5d86c680dacc5",
+      "skipped": {},
+      "unique": 30
+    },
+    {
+      "architecture": "QML tooling",
+      "edition": "6.12.0",
+      "evidence": "82b12a92e5e5f4d5dc5a6de2a3f982e37935d12e9092e84b8b31fda18a545409",
+      "expected": 561,
+      "module": "QtLocation",
+      "provider": "Qt QML",
+      "reference": "https://doc.qt.io/qt-6/qtqml-index.html",
+      "repeated": 0,
+      "sha256": "141638538bb02198614ffbe92fd9e88c5f074573d2f214b460db6921a5722425",
+      "skipped": {},
+      "unique": 561
+    },
+    {
+      "architecture": "QML tooling",
+      "edition": "6.12.0",
+      "evidence": "7d21f4513d554a617aec3d133e94063f48fd79f63438adf75908711968d51830",
+      "expected": 279,
+      "module": "QtMultimedia",
+      "provider": "Qt QML",
+      "reference": "https://doc.qt.io/qt-6/qtqml-index.html",
+      "repeated": 0,
+      "sha256": "c8d6dd6e3036b727e584baf5780488163b010a7cd94e2dcf1838bfd778919be2",
+      "skipped": {},
+      "unique": 279
+    },
+    {
+      "architecture": "QML tooling",
+      "edition": "6.12.0",
+      "evidence": "fa106fe9c9de3fe88363b3854ead17717c6410b5dc6407c63453293aab6511f7",
+      "expected": 60,
+      "module": "QtNetwork",
+      "provider": "Qt QML",
+      "reference": "https://doc.qt.io/qt-6/qtqml-index.html",
+      "repeated": 0,
+      "sha256": "4db4ad95dc929399f29195a24fb4e2a12ed816b30837737f533553d376bb58ef",
+      "skipped": {},
+      "unique": 60
+    },
+    {
+      "architecture": "QML tooling",
+      "edition": "6.12.0",
+      "evidence": "267da89f1b6cd88ff8628b3dde51921340afe37fe7485b68756b7c97ff693a44",
+      "expected": 236,
+      "module": "QtPositioning",
+      "provider": "Qt QML",
+      "reference": "https://doc.qt.io/qt-6/qtqml-index.html",
+      "repeated": 0,
+      "sha256": "5b5d8bc4e9b3005cef06f3841205816ff4c6dd45edf52f582a71747d53854230",
+      "skipped": {},
+      "unique": 236
+    },
+    {
+      "architecture": "QML tooling",
+      "edition": "6.12.0",
+      "evidence": "0491cf6b5c2aa85d355c83dd958dccd03ea85f0a488653f567e6613111630aaf",
+      "expected": 0,
+      "module": "QtProtobuf",
+      "provider": "Qt QML",
+      "reference": "https://doc.qt.io/qt-6/qtqml-index.html",
+      "repeated": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "skipped": {},
+      "unique": 0
+    },
+    {
+      "architecture": "QML tooling",
+      "edition": "6.12.0",
+      "evidence": "170e3a6a42e4e6e02197956562db3f7c012ddff4e13358127784a94944e07f4d",
+      "expected": 41,
+      "module": "QtQml",
+      "provider": "Qt QML",
+      "reference": "https://doc.qt.io/qt-6/qtqml-index.html",
+      "repeated": 0,
+      "sha256": "b05d9f83bba9f0ab2e9adc10fba070b4985a5f45c1702d1a294eec151ce8c4dc",
+      "skipped": {},
+      "unique": 41
+    },
+    {
+      "architecture": "QML tooling",
+      "edition": "6.12.0",
+      "evidence": "2451109b19837db49064cfe1de93d344d4ff002ab7a30a4d8f99bbda12b246cd",
+      "expected": 19,
+      "module": "QtQml.DesignSupport",
+      "provider": "Qt QML",
+      "reference": "https://doc.qt.io/qt-6/qtqml-index.html",
+      "repeated": 0,
+      "sha256": "5602a39c63f4f06eb9f0714489e5b843818948b0508db83a9a808cf0c3944632",
+      "skipped": {},
+      "unique": 19
+    },
+    {
+      "architecture": "QML tooling",
+      "edition": "6.12.0",
+      "evidence": "c4ae258020a7d55f597dd7aec07fe1f283d1718413968a3971c8ac6451bbe323",
+      "expected": 301,
+      "module": "QtQml.Models",
+      "provider": "Qt QML",
+      "reference": "https://doc.qt.io/qt-6/qtqml-index.html",
+      "repeated": 0,
+      "sha256": "3cbb1f6f723beb14c40468573f883a0356512d0560bcf559cbed45d976bdf3d6",
+      "skipped": {},
+      "unique": 301
+    },
+    {
+      "architecture": "QML tooling",
+      "edition": "6.12.0",
+      "evidence": "b74c8f10396d43c5e3557853778e020bdb4cabcfa85a81c57c2433493c83dd47",
+      "expected": 50,
+      "module": "QtQml.StateMachine",
+      "provider": "Qt QML",
+      "reference": "https://doc.qt.io/qt-6/qtqml-index.html",
+      "repeated": 0,
+      "sha256": "70360764f5bf555db9bb5af6131fac58c632a56b45cba21a0793fb85686414c6",
+      "skipped": {},
+      "unique": 50
+    },
+    {
+      "architecture": "QML tooling",
+      "edition": "6.12.0",
+      "evidence": "53d5cd787e0e586441c722952819939f96e51c11efa3d611bcba04b5738d763c",
+      "expected": 7,
+      "module": "QtQml.WorkerScript",
+      "provider": "Qt QML",
+      "reference": "https://doc.qt.io/qt-6/qtqml-index.html",
+      "repeated": 0,
+      "sha256": "be65b1f539c338c5c645bf1035ddeb4b3a648733ca000bef01442d9d1987081b",
+      "skipped": {},
+      "unique": 7
+    },
+    {
+      "architecture": "QML tooling",
+      "edition": "6.12.0",
+      "evidence": "4ffe033a32b4dc0483571ef612a04dfc2b2201595409cca86682ea483d94c97f",
+      "expected": 27,
+      "module": "QtQml.XmlListModel",
+      "provider": "Qt QML",
+      "reference": "https://doc.qt.io/qt-6/qtqml-index.html",
+      "repeated": 0,
+      "sha256": "ebc272722eecfdca29ca176cb1cd26cf8b2628aa2419654c9bd9fd231c90e2f4",
+      "skipped": {},
+      "unique": 27
+    },
+    {
+      "architecture": "QML tooling",
+      "edition": "6.12.0",
+      "evidence": "610de65aa1b665f3d01a33981676a0ab8e4acd9831784f37c3dfdfef8102ccd1",
+      "expected": 2732,
+      "module": "QtQuick",
+      "provider": "Qt QML",
+      "reference": "https://doc.qt.io/qt-6/qtqml-index.html",
+      "repeated": 21,
+      "sha256": "42bf092919f74133afd241ef01fff2ac5bda8d5e88dd0fe3cc2281bcf01c8cc9",
+      "skipped": {},
+      "unique": 2711
+    },
+    {
+      "architecture": "QML tooling",
+      "edition": "6.12.0",
+      "evidence": "c3162aa29191ed6aeac4b68b6fb1599c98e18976968a54004044316e8f451ea2",
+      "expected": 0,
+      "module": "QtQuick.Controls",
+      "provider": "Qt QML",
+      "reference": "https://doc.qt.io/qt-6/qtqml-index.html",
+      "repeated": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "skipped": {},
+      "unique": 0
+    },
+    {
+      "architecture": "QML tooling",
+      "edition": "6.12.0",
+      "evidence": "4604dd90f9878d364180b3b5dd6f09e30d39d18b93e547c2020409e17a9b93c3",
+      "expected": 85,
+      "module": "QtQuick.Controls.Basic",
+      "provider": "Qt QML",
+      "reference": "https://doc.qt.io/qt-6/qtqml-index.html",
+      "repeated": 0,
+      "sha256": "aaf2807671b4724d729eef206b953454c7a6165327b4b9c160cdfd487aeacd05",
+      "skipped": {},
+      "unique": 85
+    },
+    {
+      "architecture": "QML tooling",
+      "edition": "6.12.0",
+      "evidence": "bc114242590e72c4e82028a9ff0f620a515408d48aef308d6f4ef7993f048cd8",
+      "expected": 42,
+      "module": "QtQuick.Controls.FluentWinUI3",
+      "provider": "Qt QML",
+      "reference": "https://doc.qt.io/qt-6/qtqml-index.html",
+      "repeated": 0,
+      "sha256": "146b7d21abd07512e0b8c75e9c0f9613790b63ca71af67328e31af8e46e09b6d",
+      "skipped": {},
+      "unique": 42
+    },
+    {
+      "architecture": "QML tooling",
+      "edition": "6.12.0",
+      "evidence": "e6cb3ab10a6dd5b042708dfad082447151cb34e1d0e70dd4652e3227b8745a23",
+      "expected": 79,
+      "module": "QtQuick.Controls.Fusion",
+      "provider": "Qt QML",
+      "reference": "https://doc.qt.io/qt-6/qtqml-index.html",
+      "repeated": 0,
+      "sha256": "63bf1e19fb9cfb23a848506c094e68cb1cbe002ab5997e397583e9bd22c017cb",
+      "skipped": {},
+      "unique": 79
+    },
+    {
+      "architecture": "QML tooling",
+      "edition": "6.12.0",
+      "evidence": "f5988e79ae3fbaeaf65e5c7a677d3aa661c6a8610723ee750a83af8cbaba70e3",
+      "expected": 60,
+      "module": "QtQuick.Controls.Imagine",
+      "provider": "Qt QML",
+      "reference": "https://doc.qt.io/qt-6/qtqml-index.html",
+      "repeated": 0,
+      "sha256": "a83235fa3fc34d0e3233c9d2c1a4540c2a7d7dd3febb844eacb9e85738aef3b5",
+      "skipped": {},
+      "unique": 60
+    },
+    {
+      "architecture": "QML tooling",
+      "edition": "6.12.0",
+      "evidence": "4cdeb484965ba0435f2ff4cccaf3901d36470a70390e97dc35ae987dac7a2f59",
+      "expected": 151,
+      "module": "QtQuick.Controls.Material",
+      "provider": "Qt QML",
+      "reference": "https://doc.qt.io/qt-6/qtqml-index.html",
+      "repeated": 0,
+      "sha256": "43c2c13dfc86de28e8b6d0fef0f1cce84a358b4435b612013d4c7c6aa4ce595f",
+      "skipped": {},
+      "unique": 151
+    },
+    {
+      "architecture": "QML tooling",
+      "edition": "6.12.0",
+      "evidence": "7b1ce926b84979a807f35b434b26e6fc39a10e115b875d2c8199eb644493e0d5",
+      "expected": 0,
+      "module": "QtQuick.Controls.Native",
+      "provider": "Qt QML",
+      "reference": "https://doc.qt.io/qt-6/qtqml-index.html",
+      "repeated": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "skipped": {},
+      "unique": 0
+    },
+    {
+      "architecture": "QML tooling",
+      "edition": "6.12.0",
+      "evidence": "323037687c09884a06f540487fec3008193d363cdd84b4bb5718f15d4bf64add",
+      "expected": 92,
+      "module": "QtQuick.Controls.Universal",
+      "provider": "Qt QML",
+      "reference": "https://doc.qt.io/qt-6/qtqml-index.html",
+      "repeated": 0,
+      "sha256": "0c4c9b35c5fad62025b3aa8b8864aa5fd3930b607618e313067229ba8224eef5",
+      "skipped": {},
+      "unique": 92
+    },
+    {
+      "architecture": "QML tooling",
+      "edition": "6.12.0",
+      "evidence": "0d8f4079333e5cd127b4430855129d8c7e5f28783ffe267d929ff730a160ffeb",
+      "expected": 50,
+      "module": "QtQuick.Controls.iOS",
+      "provider": "Qt QML",
+      "reference": "https://doc.qt.io/qt-6/qtqml-index.html",
+      "repeated": 0,
+      "sha256": "aedeeb809ea8d5a4ece2f19a6ab6a05d5ca228d414f1736799d40d019fa3e908",
+      "skipped": {},
+      "unique": 50
+    },
+    {
+      "architecture": "QML tooling",
+      "edition": "6.12.0",
+      "evidence": "0939945a5f2c9dc4cebdfd173678234d6e1fb93dedc55f1d413cba160e236d5a",
+      "expected": 34,
+      "module": "QtQuick.Controls.macOS",
+      "provider": "Qt QML",
+      "reference": "https://doc.qt.io/qt-6/qtqml-index.html",
+      "repeated": 0,
+      "sha256": "6115748ed7c6a4fc770a65beca74eb105adcf5bfae88c8979970a8cc561a78b0",
+      "skipped": {},
+      "unique": 34
+    },
+    {
+      "architecture": "QML tooling",
+      "edition": "6.12.0",
+      "evidence": "ffde580ad55e88cbd92af220c9f77e89ead50a63d8ba055e674a7cc539f4cdf4",
+      "expected": 59,
+      "module": "QtQuick.Dialogs",
+      "provider": "Qt QML",
+      "reference": "https://doc.qt.io/qt-6/qtqml-index.html",
+      "repeated": 0,
+      "sha256": "f42065fb628ad7c102ce3c0620e57b15b0cae4408a0e46673a35f51f7ac0fa38",
+      "skipped": {},
+      "unique": 59
+    },
+    {
+      "architecture": "QML tooling",
+      "edition": "6.12.0",
+      "evidence": "ad36b3400e242d5c7b39681530367809f61b85182f71182d7caef02a5586ce74",
+      "expected": 135,
+      "module": "QtQuick.Dialogs.quickimpl",
+      "provider": "Qt QML",
+      "reference": "https://doc.qt.io/qt-6/qtqml-index.html",
+      "repeated": 0,
+      "sha256": "ddcbac30eea02e6a661923e3cde8d7da87440ed7677129ee03219a2107fd3f18",
+      "skipped": {},
+      "unique": 135
+    },
+    {
+      "architecture": "QML tooling",
+      "edition": "6.12.0",
+      "evidence": "4745c8e6245a37a8ff63382e3334efca3cc72f7a846cfe29c465776784479e6b",
+      "expected": 86,
+      "module": "QtQuick.Effects",
+      "provider": "Qt QML",
+      "reference": "https://doc.qt.io/qt-6/qtqml-index.html",
+      "repeated": 0,
+      "sha256": "514556e8df48224026cd15bf84091c4ecb0e666dbc0ebd1dd26fc329c7186abd",
+      "skipped": {},
+      "unique": 86
+    },
+    {
+      "architecture": "QML tooling",
+      "edition": "6.12.0",
+      "evidence": "998202776ed933e1f71f2f11c35a32b506574a0aecc6bb318cfcf782e02ce545",
+      "expected": 89,
+      "module": "QtQuick.Layouts",
+      "provider": "Qt QML",
+      "reference": "https://doc.qt.io/qt-6/qtqml-index.html",
+      "repeated": 0,
+      "sha256": "3402d9f82cf1fda32c6935d55f204c2d293f7b245128b9999780589db4757b03",
+      "skipped": {},
+      "unique": 89
+    },
+    {
+      "architecture": "QML tooling",
+      "edition": "6.12.0",
+      "evidence": "707b496fabb9e3e751a2f3d66ac669cf83477d9d33afda023959415bc7979623",
+      "expected": 2,
+      "module": "QtQuick.LocalStorage",
+      "provider": "Qt QML",
+      "reference": "https://doc.qt.io/qt-6/qtqml-index.html",
+      "repeated": 0,
+      "sha256": "3cfcc98303b68253539b9bd14a94969ee557d285c03c2e5ab0ab979f59c0aa78",
+      "skipped": {},
+      "unique": 2
+    },
+    {
+      "architecture": "QML tooling",
+      "edition": "6.12.0",
+      "evidence": "d67f8f1bc7f8394800486fd0496305d49f70e7e869251d995ccb3e8c9e5ec32d",
+      "expected": 81,
+      "module": "QtQuick.NativeStyle",
+      "provider": "Qt QML",
+      "reference": "https://doc.qt.io/qt-6/qtqml-index.html",
+      "repeated": 0,
+      "sha256": "c75367ff948025f7be14d2b55fd3bd6a5522f52383521b022a9c1d75abcf9f24",
+      "skipped": {},
+      "unique": 81
+    },
+    {
+      "architecture": "QML tooling",
+      "edition": "6.12.0",
+      "evidence": "cf6c550afda930c3eff41f4b5bca4d069a4e092432c7f2a3510c7896252f97dc",
+      "expected": 410,
+      "module": "QtQuick.Particles",
+      "provider": "Qt QML",
+      "reference": "https://doc.qt.io/qt-6/qtqml-index.html",
+      "repeated": 0,
+      "sha256": "89c668ddbefb35a569d3bef29746e57dd7aa7fe1cd86c1d0aad0e572cc71aae5",
+      "skipped": {},
+      "unique": 410
+    },
+    {
+      "architecture": "QML tooling",
+      "edition": "6.140.0",
+      "evidence": "167673e74135deec739cb14e1e052be0b9676c619e89a1992b57607eee8d6fea",
+      "expected": 78,
+      "module": "QtQuick.Pdf",
+      "provider": "Qt QML",
+      "reference": "https://doc.qt.io/qt-6/qtqml-index.html",
+      "repeated": 0,
+      "sha256": "aea67278c7449e2cbe994c488f2b242c4ac0d40d00da60d06bc686993769d042",
+      "skipped": {},
+      "unique": 78
+    },
+    {
+      "architecture": "QML tooling",
+      "edition": "6.12.0",
+      "evidence": "456054a6072c60f0b4c860baff39c89793c6e3a697330be6904b79bdec451373",
+      "expected": 14,
+      "module": "QtQuick.Scene2D",
+      "provider": "Qt QML",
+      "reference": "https://doc.qt.io/qt-6/qtqml-index.html",
+      "repeated": 0,
+      "sha256": "1e1bd27c89405322de2cc69858a4672904e6f98eb94c8dd5d9213046a2149e2c",
+      "skipped": {},
+      "unique": 14
+    },
+    {
+      "architecture": "QML tooling",
+      "edition": "6.12.0",
+      "evidence": "a7fca6e9f604eec8c75fff6779c3622b79a57f47dd7f7c38fa8e2314c5146df8",
+      "expected": 23,
+      "module": "QtQuick.Scene3D",
+      "provider": "Qt QML",
+      "reference": "https://doc.qt.io/qt-6/qtqml-index.html",
+      "repeated": 0,
+      "sha256": "8ee55c3b427f63f199c02f56635fa2dbc6e5aac50b2aef9d7214d2bb5d1a69b6",
+      "skipped": {},
+      "unique": 23
+    },
+    {
+      "architecture": "QML tooling",
+      "edition": "6.12.0",
+      "evidence": "46ed8c0d9dc6c0856a28b7c0fc0dc942fc2bb31d00d9bb57b93defb0575c0a0f",
+      "expected": 106,
+      "module": "QtQuick.Shapes",
+      "provider": "Qt QML",
+      "reference": "https://doc.qt.io/qt-6/qtqml-index.html",
+      "repeated": 0,
+      "sha256": "44278febb54ede6ff69dd464d745f9b47bc6dff2d65ce12b511d351f13b58e36",
+      "skipped": {},
+      "unique": 106
+    },
+    {
+      "architecture": "QML tooling",
+      "edition": "6.12.0",
+      "evidence": "5ae64b91c6957375b53aa9e5e5890ef1ffbeb0fbb60e38580af16e5aa830006d",
+      "expected": 141,
+      "module": "QtQuick.Shapes.DesignHelpers",
+      "provider": "Qt QML",
+      "reference": "https://doc.qt.io/qt-6/qtqml-index.html",
+      "repeated": 0,
+      "sha256": "746790cad4c6a1d5b8b9dcfa7221d05623641a4ca588931f339ea809f7c05f1e",
+      "skipped": {},
+      "unique": 141
+    },
+    {
+      "architecture": "QML tooling",
+      "edition": "6.12.0",
+      "evidence": "548db996c76dd481f362f4223f02d21515c96cc835981940f1199378c27218bd",
+      "expected": 1254,
+      "module": "QtQuick.Templates",
+      "provider": "Qt QML",
+      "reference": "https://doc.qt.io/qt-6/qtqml-index.html",
+      "repeated": 0,
+      "sha256": "a1571f91b9703b19f8ddb9b3833c238a9d5128fa1a9d2035fd1143ff0702d4c0",
+      "skipped": {},
+      "unique": 1254
+    },
+    {
+      "architecture": "QML tooling",
+      "edition": "6.12.0",
+      "evidence": "7690bbaeaa24d9f0fcb2279a51dd906cec71b36cddb4080cc8f48b5c7afe5f09",
+      "expected": 30,
+      "module": "QtQuick.Timeline",
+      "provider": "Qt QML",
+      "reference": "https://doc.qt.io/qt-6/qtqml-index.html",
+      "repeated": 0,
+      "sha256": "3243061d01751f554e63d3de42003587af3211e885af9e8c9c2fec05f50c51d4",
+      "skipped": {},
+      "unique": 30
+    },
+    {
+      "architecture": "QML tooling",
+      "edition": "6.12.0",
+      "evidence": "1f3f157a03645f005c9ecee11220be62ff1fbaa8b67fb6b604164698c783eb3d",
+      "expected": 20,
+      "module": "QtQuick.Timeline.BlendTrees",
+      "provider": "Qt QML",
+      "reference": "https://doc.qt.io/qt-6/qtqml-index.html",
+      "repeated": 0,
+      "sha256": "3fb56b4f8bed605490000120b59aec076af32f06d450a13084bbfe86b31f8ef3",
+      "skipped": {},
+      "unique": 20
+    },
+    {
+      "architecture": "QML tooling",
+      "edition": "6.12.0",
+      "evidence": "9ed767d34301c0e05162ca2114725239c0e8d462f9079e2c77e843cf7245770f",
+      "expected": 23,
+      "module": "QtQuick.VectorImage",
+      "provider": "Qt QML",
+      "reference": "https://doc.qt.io/qt-6/qtqml-index.html",
+      "repeated": 0,
+      "sha256": "cd770503590ed810ee0abbc1c737df63d6e027f8717a083634de52a7078eb7c6",
+      "skipped": {},
+      "unique": 23
+    },
+    {
+      "architecture": "QML tooling",
+      "edition": "6.12.0",
+      "evidence": "820c8ba614a17b163c1943ec5d227379d0f0eaaef87e60833e259e21af94c2af",
+      "expected": 16,
+      "module": "QtQuick.VectorImage.Helpers",
+      "provider": "Qt QML",
+      "reference": "https://doc.qt.io/qt-6/qtqml-index.html",
+      "repeated": 0,
+      "sha256": "b30ad08358300ffbf04ce097cb5bfcf3cc3512bd1d88938b8efae28868a8e409",
+      "skipped": {},
+      "unique": 16
+    },
+    {
+      "architecture": "QML tooling",
+      "edition": "6.12.0",
+      "evidence": "cce57c2c183ca97e7006c6421f6f47c8ee96a7dab3a73a3cd76b89dad7699102",
+      "expected": 3,
+      "module": "QtQuick.VirtualKeyboard",
+      "provider": "Qt QML",
+      "reference": "https://doc.qt.io/qt-6/qtqml-index.html",
+      "repeated": 0,
+      "sha256": "5947dc9c0b6e9bd8f51f89b388714b2bf06694ef7f023f7ab025ff221268fc7e",
+      "skipped": {},
+      "unique": 3
+    },
+    {
+      "architecture": "QML tooling",
+      "edition": "6.12.0",
+      "evidence": "4a16a6e39db716fdb737c93d1a28dbd05ebf5c044286b5c88df1b6a7ea0c14f9",
+      "expected": 31,
+      "module": "QtQuick.VirtualKeyboard.Components",
+      "provider": "Qt QML",
+      "reference": "https://doc.qt.io/qt-6/qtqml-index.html",
+      "repeated": 0,
+      "sha256": "b6c0ac91c4dd41134e5e13a25db95c3437658649dd6c05045f84a785c9c045b5",
+      "skipped": {},
+      "unique": 31
+    },
+    {
+      "architecture": "QML tooling",
+      "edition": "6.12.0",
+      "evidence": "94b372c2f2ca16ce5fe261de3c342edc9933d445bec8343931c4a3dfd7ce91f7",
+      "expected": 201,
+      "module": "QtQuick.VirtualKeyboard.Core",
+      "provider": "Qt QML",
+      "reference": "https://doc.qt.io/qt-6/qtqml-index.html",
+      "repeated": 0,
+      "sha256": "9be9aa812d8eeb5f82a8f5e1d97ca60437ba59395fd3b59e42af5643bed79ee1",
+      "skipped": {},
+      "unique": 201
+    },
+    {
+      "architecture": "QML tooling",
+      "edition": "6.12.0",
+      "evidence": "1e95748f0ce5fc2a6ea667cffaf88bd9b5ee98c3d485ec047f632e9a88409d79",
+      "expected": 0,
+      "module": "QtQuick.VirtualKeyboard.Layouts",
+      "provider": "Qt QML",
+      "reference": "https://doc.qt.io/qt-6/qtqml-index.html",
+      "repeated": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "skipped": {},
+      "unique": 0
+    },
+    {
+      "architecture": "QML tooling",
+      "edition": "6.12.0",
+      "evidence": "85d27f4516e682e462cad2bdff5d862671d80d634191709612b5f40083d94856",
+      "expected": 0,
+      "module": "QtQuick.VirtualKeyboard.Plugins",
+      "provider": "Qt QML",
+      "reference": "https://doc.qt.io/qt-6/qtqml-index.html",
+      "repeated": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "skipped": {},
+      "unique": 0
+    },
+    {
+      "architecture": "QML tooling",
+      "edition": "6.12.0",
+      "evidence": "ff8a6df89cdd898a5b41e09db5a024e27de6523e077895a1ff08c39eecc2b57f",
+      "expected": 1,
+      "module": "QtQuick.VirtualKeyboard.Plugins.Hangul",
+      "provider": "Qt QML",
+      "reference": "https://doc.qt.io/qt-6/qtqml-index.html",
+      "repeated": 0,
+      "sha256": "015ec5b065cfac0d4d7d3e3460da6a16a37a5e8e7c1397bcaf8e6d237c2b8eef",
+      "skipped": {},
+      "unique": 1
+    },
+    {
+      "architecture": "QML tooling",
+      "edition": "6.12.0",
+      "evidence": "89a811698f15910987eaa70d0e8952207138147849a75940c4008d99ed795941",
+      "expected": 1,
+      "module": "QtQuick.VirtualKeyboard.Plugins.Hunspell",
+      "provider": "Qt QML",
+      "reference": "https://doc.qt.io/qt-6/qtqml-index.html",
+      "repeated": 0,
+      "sha256": "941340ff38145261875450387d68f3c7a5b78dc15c72ada9b2ad42d03071f44c",
+      "skipped": {},
+      "unique": 1
+    },
+    {
+      "architecture": "QML tooling",
+      "edition": "6.12.0",
+      "evidence": "40e716cefdf75e4c44a8b5475eba47341cbdc972d0bbbf23f75e5ce8e1d1a381",
+      "expected": 1,
+      "module": "QtQuick.VirtualKeyboard.Plugins.OpenWNN",
+      "provider": "Qt QML",
+      "reference": "https://doc.qt.io/qt-6/qtqml-index.html",
+      "repeated": 0,
+      "sha256": "31c42c8e145a08ddcff07107e7ad958e414b67c98ade3e896c06646977b0d25a",
+      "skipped": {},
+      "unique": 1
+    },
+    {
+      "architecture": "QML tooling",
+      "edition": "6.12.0",
+      "evidence": "47e6cf16ea4870b3099864157f263f2738b84376546d6844eb70ca80d45d5723",
+      "expected": 1,
+      "module": "QtQuick.VirtualKeyboard.Plugins.Pinyin",
+      "provider": "Qt QML",
+      "reference": "https://doc.qt.io/qt-6/qtqml-index.html",
+      "repeated": 0,
+      "sha256": "525b2c0fb38516e3e3ee11540295fcf8599246e4d648b03966e3995d3722595c",
+      "skipped": {},
+      "unique": 1
+    },
+    {
+      "architecture": "QML tooling",
+      "edition": "6.12.0",
+      "evidence": "dd6bb8ea690874f3b7f07db9ca6e8fcbdae4382eff08a9711cb23ce225d231db",
+      "expected": 3,
+      "module": "QtQuick.VirtualKeyboard.Plugins.TCIme",
+      "provider": "Qt QML",
+      "reference": "https://doc.qt.io/qt-6/qtqml-index.html",
+      "repeated": 0,
+      "sha256": "9f8f213fc27c531010f8639f7ce223919cad2d2941437a00d45fcb56a567c093",
+      "skipped": {},
+      "unique": 3
+    },
+    {
+      "architecture": "QML tooling",
+      "edition": "6.12.0",
+      "evidence": "5317540771cba0d95c43d27cc44f8adccba34fa398c10b15125e98cf8ea44d36",
+      "expected": 1,
+      "module": "QtQuick.VirtualKeyboard.Plugins.Thai",
+      "provider": "Qt QML",
+      "reference": "https://doc.qt.io/qt-6/qtqml-index.html",
+      "repeated": 0,
+      "sha256": "f7bd2b356d19a255866ef1453accb54b139c5dbfed1287acdd0322a1cefb52a8",
+      "skipped": {},
+      "unique": 1
+    },
+    {
+      "architecture": "QML tooling",
+      "edition": "6.12.0",
+      "evidence": "400fc10367fe42c9753fa27c0ea77ec98f2cd8767ce567d5980dedffe97a955d",
+      "expected": 41,
+      "module": "QtQuick.VirtualKeyboard.Settings",
+      "provider": "Qt QML",
+      "reference": "https://doc.qt.io/qt-6/qtqml-index.html",
+      "repeated": 0,
+      "sha256": "79afdd9814857eec41fb451a95b673fddebf6a7bba0dc3ec973e96100ef8d4bb",
+      "skipped": {},
+      "unique": 41
+    },
+    {
+      "architecture": "QML tooling",
+      "edition": "6.12.0",
+      "evidence": "bf2422c8879bab0a9b27af4650ec1c799a0e61c548fbd59f0db2a88e0ab634d7",
+      "expected": 7,
+      "module": "QtQuick.VirtualKeyboard.Styles",
+      "provider": "Qt QML",
+      "reference": "https://doc.qt.io/qt-6/qtqml-index.html",
+      "repeated": 0,
+      "sha256": "008c5d9e422e6600100d38d543d19784cc9ab3f68fc8da573f858efd6f6d154a",
+      "skipped": {},
+      "unique": 7
+    },
+    {
+      "architecture": "QML tooling",
+      "edition": "6.12.0",
+      "evidence": "e09ce9564fec61fc21e43063b268f2fe0b4042aff3b7c08a1411bcd78fac279b",
+      "expected": 0,
+      "module": "QtQuick.VirtualKeyboard.Styles.Builtin",
+      "provider": "Qt QML",
+      "reference": "https://doc.qt.io/qt-6/qtqml-index.html",
+      "repeated": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "skipped": {},
+      "unique": 0
+    },
+    {
+      "architecture": "QML tooling",
+      "edition": "6.12.0",
+      "evidence": "99b23975b9092da8ecb867fe784156350808535a5c3dd1692b5a9bc7cdb4986a",
+      "expected": 0,
+      "module": "QtQuick.Window",
+      "provider": "Qt QML",
+      "reference": "https://doc.qt.io/qt-6/qtqml-index.html",
+      "repeated": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "skipped": {},
+      "unique": 0
+    },
+    {
+      "architecture": "QML tooling",
+      "edition": "6.12.0",
+      "evidence": "311ed1008d8f7ff67d5a8957e949c90bf75599f0ed767f7eff9cecdb0f2fb9ab",
+      "expected": 8,
+      "module": "QtQuick.tooling",
+      "provider": "Qt QML",
+      "reference": "https://doc.qt.io/qt-6/qtqml-index.html",
+      "repeated": 0,
+      "sha256": "aac147cfa9e5bda0310040451c106acadcc44845d81753981c82d0b67b409d33",
+      "skipped": {},
+      "unique": 8
+    },
+    {
+      "architecture": "QML tooling",
+      "edition": "6.12.0",
+      "evidence": "2f9a772561fea85bc8bba39b55be119015cdcbd877538e7cd75c8d6ad3210aaa",
+      "expected": 1634,
+      "module": "QtQuick3D",
+      "provider": "Qt QML",
+      "reference": "https://doc.qt.io/qt-6/qtqml-index.html",
+      "repeated": 0,
+      "sha256": "63dee0ab2ec62e695716ea0f2ed53e2f132eb12896942672b6bdbf2f18032d0e",
+      "skipped": {},
+      "unique": 1634
+    },
+    {
+      "architecture": "QML tooling",
+      "edition": "6.12.0",
+      "evidence": "74f6a2c3a78c7a9fc6dc2231effc5c878e5c03614f711ab081b5e0dd764f9d4c",
+      "expected": 17,
+      "module": "QtQuick3D.AssetUtils",
+      "provider": "Qt QML",
+      "reference": "https://doc.qt.io/qt-6/qtqml-index.html",
+      "repeated": 0,
+      "sha256": "2c1a07ef64aac2a49a79d225041a55ced43080d434af54a58c1d3af3649ca4b4",
+      "skipped": {},
+      "unique": 17
+    },
+    {
+      "architecture": "QML tooling",
+      "edition": "6.12.0",
+      "evidence": "d8b26f5869b9e4097a4167346d01bd4cf6fe34bade469caf8fd94142293ee8eb",
+      "expected": 21,
+      "module": "QtQuick3D.Effects",
+      "provider": "Qt QML",
+      "reference": "https://doc.qt.io/qt-6/qtqml-index.html",
+      "repeated": 0,
+      "sha256": "edbb56e569e62400df017578ae718aa2d61f186e6f29e3255f422b3f117a28e1",
+      "skipped": {},
+      "unique": 21
+    },
+    {
+      "architecture": "QML tooling",
+      "edition": "6.12.0",
+      "evidence": "538c3201d50f1a8b1b6e640d498fdb3e5ca76db12613075d70a5045d9009aa95",
+      "expected": 355,
+      "module": "QtQuick3D.Helpers",
+      "provider": "Qt QML",
+      "reference": "https://doc.qt.io/qt-6/qtqml-index.html",
+      "repeated": 0,
+      "sha256": "a648ba1d7279d27504ac0b569cfd643f33e16028e20e52440d2aca16d4cc23c2",
+      "skipped": {},
+      "unique": 355
+    },
+    {
+      "architecture": "QML tooling",
+      "edition": "6.12.0",
+      "evidence": "b62357d87489b60481b93e02e4ffb041e5216a7e0fee939bf35ee41fe9609507",
+      "expected": 67,
+      "module": "QtQuick3D.MaterialEditor",
+      "provider": "Qt QML",
+      "reference": "https://doc.qt.io/qt-6/qtqml-index.html",
+      "repeated": 0,
+      "sha256": "b3c48755643983ba344dc246347c6e5ddd7d8850a7cceb5afad90248eecf858b",
+      "skipped": {},
+      "unique": 67
+    },
+    {
+      "architecture": "QML tooling",
+      "edition": "6.12.0",
+      "evidence": "7b3f38c8397646f57b96cec9f5c45da1fe37c8380c705f28cabda81b19b2daf5",
+      "expected": 0,
+      "module": "QtQuick3D.ParticleEffects",
+      "provider": "Qt QML",
+      "reference": "https://doc.qt.io/qt-6/qtqml-index.html",
+      "repeated": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "skipped": {},
+      "unique": 0
+    },
+    {
+      "architecture": "QML tooling",
+      "edition": "6.12.0",
+      "evidence": "37feeaaedb99a78e95ac5bb215f1e16a127e3c598f1667fde02d6e6766be81da",
+      "expected": 444,
+      "module": "QtQuick3D.Particles3D",
+      "provider": "Qt QML",
+      "reference": "https://doc.qt.io/qt-6/qtqml-index.html",
+      "repeated": 0,
+      "sha256": "766be10c6e04850d0fe6b4f419f752e16137a7711937259b48ed4f00cf6630a5",
+      "skipped": {},
+      "unique": 444
+    },
+    {
+      "architecture": "QML tooling",
+      "edition": "6.12.0",
+      "evidence": "3906a637ead597deda9e3cb3963b8a76f53d13c6de5121b31087fcebbad716b4",
+      "expected": 213,
+      "module": "QtQuick3D.Physics",
+      "provider": "Qt QML",
+      "reference": "https://doc.qt.io/qt-6/qtqml-index.html",
+      "repeated": 0,
+      "sha256": "20c7f8933ba32f89e333a4bbac4d50deafd5601f98a9e41e8befcf01a42b9fb3",
+      "skipped": {},
+      "unique": 213
+    },
+    {
+      "architecture": "QML tooling",
+      "edition": "6.12.0",
+      "evidence": "72123d5a3792d8fc619d36e517111d6efaa94c7fe2fcd7d46d98c66310de5e51",
+      "expected": 15,
+      "module": "QtQuick3D.Physics.Helpers",
+      "provider": "Qt QML",
+      "reference": "https://doc.qt.io/qt-6/qtqml-index.html",
+      "repeated": 0,
+      "sha256": "6b29a1b21d9467044a470a0397224dc76eb626149da626c9944c625b0d305683",
+      "skipped": {},
+      "unique": 15
+    },
+    {
+      "architecture": "QML tooling",
+      "edition": "6.12.0",
+      "evidence": "867b44ca71aba5133a0e12af49e6434b54fe03d8bd96345efb77f6a030a88122",
+      "expected": 81,
+      "module": "QtQuick3D.SpatialAudio",
+      "provider": "Qt QML",
+      "reference": "https://doc.qt.io/qt-6/qtqml-index.html",
+      "repeated": 0,
+      "sha256": "7040ff4eaad2c0f76a57750bb8f76ea5dcab48695e0363cb3e49d027c1064a35",
+      "skipped": {},
+      "unique": 81
+    },
+    {
+      "architecture": "QML tooling",
+      "edition": "6.12.0",
+      "evidence": "17b05d4900297d90e1a9f69218f62a15a32d5470a5b5fefc16a06fc4a0751e24",
+      "expected": 213,
+      "module": "QtQuick3D.Xr",
+      "provider": "Qt QML",
+      "reference": "https://doc.qt.io/qt-6/qtqml-index.html",
+      "repeated": 0,
+      "sha256": "46481d5cffe085630220a80822767b0f228addebc313dd733980793d79a76da7",
+      "skipped": {},
+      "unique": 213
+    },
+    {
+      "architecture": "QML tooling",
+      "edition": "6.12.0",
+      "evidence": "7a6a55dd55d2018d5038f1fc3ffd9deafdfee65625efa730db5ac3726b20c400",
+      "expected": 13,
+      "module": "QtQuick3D.lightmapviewer",
+      "provider": "Qt QML",
+      "reference": "https://doc.qt.io/qt-6/qtqml-index.html",
+      "repeated": 0,
+      "sha256": "f220b86730deafb57a05b0a5caec991a11d1a16106986ee137c8dbe2d7db0479",
+      "skipped": {},
+      "unique": 13
+    },
+    {
+      "architecture": "QML tooling",
+      "edition": "6.12.0",
+      "evidence": "29f071d3e025eb245c0ef748f4fa784f525d722946717cd2df091c5166c206e4",
+      "expected": 20,
+      "module": "QtRemoteObjects",
+      "provider": "Qt QML",
+      "reference": "https://doc.qt.io/qt-6/qtqml-index.html",
+      "repeated": 0,
+      "sha256": "104efe94f4bb0e9961aec8a8fcc4d3e27852001172973d89bf91af6c89c3624d",
+      "skipped": {},
+      "unique": 20
+    },
+    {
+      "architecture": "QML tooling",
+      "edition": "6.12.0",
+      "evidence": "eac070a8280c0d7081bf05704e7509c2fb0e89958f3993981c6bc33347fbcf43",
+      "expected": 56,
+      "module": "QtScxml",
+      "provider": "Qt QML",
+      "reference": "https://doc.qt.io/qt-6/qtqml-index.html",
+      "repeated": 0,
+      "sha256": "a3bff9131e2339a3d1a291bc3968387c5d042629c592db5bd287cd8414517ecb",
+      "skipped": {},
+      "unique": 56
+    },
+    {
+      "architecture": "QML tooling",
+      "edition": "6.12.0",
+      "evidence": "b92b30dc9304f59010853ca6dbaada5bd4fe915cabbba252f3d9a7bff621f3da",
+      "expected": 167,
+      "module": "QtSensors",
+      "provider": "Qt QML",
+      "reference": "https://doc.qt.io/qt-6/qtqml-index.html",
+      "repeated": 0,
+      "sha256": "b11006d6798ee00412f5934559406f5bfdc032765b8d8146af507e70b917c381",
+      "skipped": {},
+      "unique": 167
+    },
+    {
+      "architecture": "QML tooling",
+      "edition": "6.12.0",
+      "evidence": "8d6f3639ad926f2167e29c180aaed784919d7534ae99e59a968ec9ffe51bf3da",
+      "expected": 94,
+      "module": "QtTest",
+      "provider": "Qt QML",
+      "reference": "https://doc.qt.io/qt-6/qtqml-index.html",
+      "repeated": 0,
+      "sha256": "14ba3a2a2b26adda57b77fab524d8bd9081a6d8181086d915c11ddca46dd4455",
+      "skipped": {},
+      "unique": 94
+    },
+    {
+      "architecture": "QML tooling",
+      "edition": "6.12.0",
+      "evidence": "02ad683aff92a92e7e32b17b4ca69b9a3aa93fa99db6c5677585da961bf379a5",
+      "expected": 27,
+      "module": "QtTextToSpeech",
+      "provider": "Qt QML",
+      "reference": "https://doc.qt.io/qt-6/qtqml-index.html",
+      "repeated": 0,
+      "sha256": "1f3063d2ad5a41d25281dbb9024cfcbc96691c0d068bd9ce1b3218f319e20123",
+      "skipped": {},
+      "unique": 27
+    },
+    {
+      "architecture": "QML tooling",
+      "edition": "6.12.0",
+      "evidence": "a54b2d572fdd17d10d8fe6cf7ae6a16e7ff2a5bb8652728eaad72e7b52817af5",
+      "expected": 7,
+      "module": "QtWebChannel",
+      "provider": "Qt QML",
+      "reference": "https://doc.qt.io/qt-6/qtqml-index.html",
+      "repeated": 0,
+      "sha256": "2e0a8f2b52782af54ae986d425f6ee2e7752d7506631ff4c1b6387991913db42",
+      "skipped": {},
+      "unique": 7
+    },
+    {
+      "architecture": "QML tooling",
+      "edition": "6.140.0",
+      "evidence": "661abfbcb52749754f71bfd59b62e5aacdb3c74ca5362005aa2053cd77e5bff4",
+      "expected": 532,
+      "module": "QtWebEngine",
+      "provider": "Qt QML",
+      "reference": "https://doc.qt.io/qt-6/qtqml-index.html",
+      "repeated": 0,
+      "sha256": "da84ad6a52ca59176fa0a3d314d7966bedbaa20a15e67d8297e869602d3f46f4",
+      "skipped": {},
+      "unique": 532
+    },
+    {
+      "architecture": "QML tooling",
+      "edition": "6.140.0",
+      "evidence": "aea8e308f3dd6f7b4091c13fbeac1dd8cfc8fa2fc979cbba19c511e36265c134",
+      "expected": 14,
+      "module": "QtWebEngine.ControlsDelegates",
+      "provider": "Qt QML",
+      "reference": "https://doc.qt.io/qt-6/qtqml-index.html",
+      "repeated": 0,
+      "sha256": "b4de329ef86956de42df8c9aa5e6aac3b00e665547168b17eff5243a4226bde1",
+      "skipped": {},
+      "unique": 14
+    },
+    {
+      "architecture": "QML tooling",
+      "edition": "6.12.0",
+      "evidence": "aa8a4507ef65e5bd2c34c7c63ee852110a790daf5722c04d9651ed2e9bae9283",
+      "expected": 41,
+      "module": "QtWebSockets",
+      "provider": "Qt QML",
+      "reference": "https://doc.qt.io/qt-6/qtqml-index.html",
+      "repeated": 0,
+      "sha256": "f4c504e09aac4657ceaa4100dcc079878ea121fe0ec6cf541f6d1c188934a068",
+      "skipped": {},
+      "unique": 41
+    },
+    {
+      "architecture": "QML tooling",
+      "edition": "6.12.0",
+      "evidence": "6f2dadcee119ca4ec3a9cca7aa83bdc4ab11ffd47cbcad9339f79a4cee01ac19",
+      "expected": 46,
+      "module": "QtWebView",
+      "provider": "Qt QML",
+      "reference": "https://doc.qt.io/qt-6/qtqml-index.html",
+      "repeated": 0,
+      "sha256": "d49905b076200bf47b84bca73e8214733e4afcba4581fc19b793803923b59c3b",
+      "skipped": {},
+      "unique": 46
+    }
+  ],
+  "schema": 1,
+  "scope": "published module identifiers, named exports and declared QML members; internal module names excluded"
+}

@@ -1,0 +1,6 @@
+apm_io_write write addr=0x1 val=0x00
+apm_io_write write addr=0x0 val=0x00
+apm_io_write write addr=0x1 val=0x00
+apm_io_write write addr=0x0 val=0x00
+apm_io_write write addr=0x1 val=0x00
+apm_io_write write addr=0x0 val=0x00

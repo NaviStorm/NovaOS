@@ -1,0 +1,10 @@
+Fixture commune SHA-256 3c45ce15586664f728fa24a636e055ec7207ad034b331d9c7cde0190fa1319f2
+35f5155e67b4aaf8cafcc6b280d8259fbd6787c6
+dernier=255 pont admis
+simulation PCIEXBAR=c0000000 MCFG=0..255 DRHD=4 retraits=2426
+dernier=88 refus=MCFG ne couvre pas PCIEXBAR retraits=0
+candidat
+dernier=255 pont admis
+simulation PCIEXBAR=c0000000 MCFG=0..255 DRHD=4 retraits=2426
+dernier=88 pont admis
+simulation PCIEXBAR=c0000000 MCFG=0..88 DRHD=4 retraits=2426

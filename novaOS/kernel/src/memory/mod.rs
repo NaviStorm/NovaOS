@@ -3,6 +3,8 @@ pub(crate) mod firmware;
 mod frames;
 mod probes;
 mod tables;
+#[cfg(all(target_arch = "x86_64", feature = "live-video-6a"))]
+pub(crate) use tables::surface_heritee;
 pub(crate) mod user;
 
 use crate::{
@@ -34,6 +36,18 @@ pub enum Error {
     Verification,
 }
 pub type Result<T> = core::result::Result<T, Error>;
+
+/// Première opération refusée pendant la construction de la racine du BSP.
+#[derive(Debug)]
+pub struct InitFailure {
+    pub stage: &'static str,
+    pub address: u64,
+    pub error: Error,
+}
+
+fn at(stage: &'static str, address: u64) -> impl FnOnce(Error) -> InitFailure {
+    move |error| InitFailure { stage, address, error }
+}
 
 struct Image {
     start: u64,
@@ -143,6 +157,10 @@ impl Memory {
     pub(crate) fn release_kernel_frame(&mut self, frame: KernelFrame) {
         self.frames.release(frame.physical);
     }
+    #[cfg(gestionnaire_dynamique)]
+    pub(crate) fn cycle_minimum(&mut self, open:bool)->Option<u64> {
+        if open {self.frames.cycle_minimum.replace(self.frames.available)} else {self.frames.cycle_minimum.take()}
+    }
     pub(crate) fn begin_frame_sample(&mut self) {
         assert!(self.frames.sample.is_none());
         self.frames.sample = Some(FrameSample {
@@ -160,48 +178,54 @@ impl Memory {
     /// # Safety
     /// Une seule prise de contrôle, au démarrage sur le BSP, avant tout autre
     /// usage des cadres USABLE. La carte et le HHDM proviennent du Limine actif.
-    pub unsafe fn init(info: MemoryInfo) -> Result<Self> {
-        let inherited = paging::root()?;
-        let image = Image::new(&info)?;
+    pub unsafe fn init(info: MemoryInfo) -> core::result::Result<Self, InitFailure> {
+        let inherited = paging::root().map_err(at("racine", 0))?;
+        let image = Image::new(&info).map_err(at("image ELF", info.physical_base))?;
         let entries = info.entries;
-        let mut frames = Frames::new(info)?;
-        let space = AddressSpace::new(&mut frames)?;
-        let (_, cache) = frames.inherited(inherited, image.start)?;
-        for e in entries
-            .iter()
-            .copied()
-            .filter(|e| mapped(e.entry_type) && e.length != 0)
-        {
+        let mut frames = Frames::new(info).map_err(at("carte Limine", 0))?;
+        let space = AddressSpace::new(&mut frames).map_err(at("cadre racine", 0))?;
+        let (_, cache) = frames.inherited(inherited, image.start).map_err(at("texte herite", image.start))?;
+        let mut regions = entries.iter().copied().peekable();
+        while let Some(e) = regions.next() {
+            if !mapped(e.entry_type) || e.length == 0 { continue; }
+            // Deux descriptions contiguës du même type peuvent partager une
+            // page arrondie. Un trou ou un changement de type reste une frontière.
+            let mut limit = e.base + e.length; // validé par Frames::new
+            while let Some(next) = regions.next_if(|next| {
+                next.entry_type == e.entry_type && next.base == limit
+            }) {
+                limit += next.length;
+            }
             let start = e.base & !(PAGE - 1);
-            let end = (e.base + e.length).next_multiple_of(PAGE);
+            let end = limit.next_multiple_of(PAGE);
             for pa in (start..end).step_by(PAGE as usize) {
-                let va = frames.info.offset.checked_add(pa).ok_or(Error::Geometry)?;
+                let va = frames.info.offset.checked_add(pa).ok_or_else(|| at("adresse HHDM", pa)(Error::Geometry))?;
                 if !paging::kernel_address(va) || check_page(va).is_ok() {
-                    return Err(Error::Geometry);
+                    return Err(at("adresse HHDM", pa)(Error::Geometry));
                 }
-                let (old_pa, attr) = frames.inherited(inherited, va)?;
+                let (old_pa, attr) = frames.inherited(inherited, va).map_err(at("HHDM herite", va))?;
                 if old_pa != pa {
-                    return Err(Error::Geometry);
+                    return Err(at("alias HHDM", pa)(Error::Geometry));
                 }
                 let access = if (image.physical..image.pa(image.data)).contains(&pa) {
                     Access::ReadOnly
                 } else {
                     Access::ReadWrite
                 };
-                space.insert(&mut frames, va, paging::leaf(pa, access, attr))?;
+                space.insert(&mut frames, va, paging::leaf(pa, access, attr)).map_err(at("insertion HHDM", pa))?;
             }
         }
         for va in (image.start..image.end).step_by(PAGE as usize) {
             let pa = image.pa(va);
             if !frames.covers(pa, EntryType::EXECUTABLE_AND_MODULES)
-                || frames.inherited(inherited, va)? != (pa, cache)
+                || frames.inherited(inherited, va).map_err(at("ELF herite", va))? != (pa, cache)
             {
-                return Err(Error::Geometry);
+                return Err(at("couverture ELF", pa)(Error::Geometry));
             }
-            space.insert(&mut frames, va, paging::leaf(pa, image.access(va), cache))?;
+            space.insert(&mut frames, va, paging::leaf(pa, image.access(va), cache)).map_err(at("insertion ELF", pa))?;
         }
-        paging::map_devices(&space, &mut frames)?;
-        paging::activate(&space, &mut frames)?;
+        paging::map_devices(&space, &mut frames).map_err(at("branche IO", 0))?;
+        paging::activate(&space, &mut frames).map_err(at("activation", space.root))?;
         let mem = Self {
             #[cfg(feature = "materiel-lab")]
             lab_mapping: user::LabMapping::default(),
@@ -214,7 +238,7 @@ impl Memory {
             cache,
             image,
         };
-        mem.verify()?;
+        mem.verify().map_err(at("verification", 0))?;
         log(format_args!(
             "MMU : sections et alias verifies, {} pages libres.",
             mem.frames.available
@@ -335,6 +359,7 @@ pub(crate) struct Resident {
     pub ipc: usize,
     pub user: usize,
     pub user_stacks: usize,
+    pub elf_headers: usize,
     pub processes: usize,
     pub process_bytes: usize,
     pub tcb_bytes: usize,
@@ -370,10 +395,10 @@ impl Memory {
         let counted = self.frames.tables
             + self.dma_frames
             + self.staging.resident()
-            + (r.ipc + r.stacks + r.user + r.user_stacks + r.heap + r.buddy) as u64;
+            + (r.ipc + r.stacks + r.user + r.user_stacks + r.elf_headers + r.heap + r.buddy) as u64;
         assert_eq!(used, counted, "cadres sans attribution dans le bilan");
         log(format_args!(
-            "RAM phase={phase} image={image} tables={} kpile={} upile={} heap={} buddy={} ipc={} utilisateur={} processus={} meta_octets={} meta_actifs={} tcb_octets={} heap_va={} libres={} cache={} chargeur={loader} restitue={released} extra_elf={exec_extra} video={video} ram_video={ram_video} resident={} retenu={} dma={} elf_preparation={}",
+            "RAM phase={phase} image={image} tables={} kpile={} upile={} heap={} buddy={} ipc={} utilisateur={} processus={} meta_octets={} meta_actifs={} tcb_octets={} heap_va={} libres={} cache={} chargeur={loader} restitue={released} extra_elf={exec_extra} video={video} ram_video={ram_video} resident={} retenu={} dma={} elf_preparation={} elf_entetes={}",
             self.frames.tables,
             r.stacks,
             r.user_stacks,
@@ -391,7 +416,7 @@ impl Memory {
             used + image,
             used + image + loader + exec_extra + ram_video,
             self.dma_frames,
-            self.staging.resident()
+            self.staging.resident(), r.elf_headers
         ));
     }
 }
@@ -468,7 +493,7 @@ pub(crate) fn pin_dma() -> Result<(u64, usize)> {
     })
 }
 
-#[cfg(all(target_arch = "x86_64", feature = "vtd-lab"))]
+#[cfg(any(all(target_arch = "x86_64", any(feature = "vtd-lab", feature = "vtd-natif-q35")), all(target_arch = "aarch64", feature = "net-arm-lab")))]
 pub(crate) fn pinned_dma_frames() -> u64 {
     crate::heap::with_pages(|m| Ok(m.dma_frames)).expect("compteur de cadres DMA")
 }
@@ -498,6 +523,39 @@ pub(crate) const IO_BASE: u64 = 0xffff_c900_0000_0000;
 
 /// Fenêtre superviseur Device/UC dans l'arène dédiée du transport QEMU.
 pub(crate) fn map_io(pa: u64, va: u64) -> Result<()> {
+    map_io_acces(pa, va, Access::ReadWrite)
+}
+
+#[cfg(any(
+    all(target_arch = "x86_64", feature = "live-logs-6c-qemu"),
+    feature = "input-6d-xhci"
+))]
+pub(crate) fn observer_io(pa: u64, va: u64) -> Result<()> {
+    map_io_acces(pa, va, Access::ReadOnly)
+}
+
+/// Vérifier une feuille préexistante du courtier sans créer de mapping.
+/// La garde externe interdit son remplacement pendant toute la séquence.
+#[cfg(target_arch = "x86_64")]
+pub(crate) fn vue_io_exacte(pa: u64, va: usize) -> bool {
+    let va = va as u64;
+    if (pa | va) % PAGE != 0
+        || pa > frames::PHYS_MASK
+        || !(IO_BASE..IO_BASE + 0x100_0000).contains(&va)
+    {
+        return false;
+    }
+    crate::heap::with_pages(|m| {
+        let desc = paging::leaf(pa, Access::ReadWrite, paging::device_cache()?);
+        if !paging::matches(m.space.descriptor(&m.frames, va)?, desc) {
+            return Err(Error::Occupied);
+        }
+        Ok(())
+    })
+    .is_ok()
+}
+
+fn map_io_acces(pa: u64, va: u64, acces: Access) -> Result<()> {
     if (pa | va) % PAGE != 0
         || pa > frames::PHYS_MASK
         || !(IO_BASE..IO_BASE + 0x100_0000).contains(&va)
@@ -511,7 +569,7 @@ pub(crate) fn map_io(pa: u64, va: u64) -> Result<()> {
         {
             return Err(Error::Reserved);
         }
-        let desc = paging::leaf(pa, Access::ReadWrite, paging::device_cache()?);
+        let desc = paging::leaf(pa, acces, paging::device_cache()?);
         match m.space.descriptor(&m.frames, va) {
             Ok(old) if paging::matches(old, desc) => return Ok(()),
             Ok(_) => return Err(Error::Occupied),

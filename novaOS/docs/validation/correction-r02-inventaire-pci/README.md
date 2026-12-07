@@ -1,0 +1,35 @@
+# R02 au démarrage et diagnostic des ressources PCI
+
+Le candidat passif commun mesure **4 005 560 320 octets**. Son SHA-256 intégral est `2d20959e0038442ab5c37fc4ec473f4c308cce63911856c19884dce1d1a29ae0`. L’archive locale est `OS-archives/correction-r02-inventaire-pci/novaos-passif-4005560320.img` à côté du dépôt. Deux générations de l’image depuis les mêmes quatre fichiers ont été comparées intégralement. A8 réseau physique reste fermé.
+
+## R02 et les deux entrées
+
+Dans `nova_start`, le BSP a publié « Topologie Limine » avant d’appeler `Memory::init`. Le refus R02 indique une erreur renvoyée par cette fonction. Une erreur de lecture de la remise elle-même produit R01. L’ordonnanceur et les processeurs secondaires de NovaOS démarrent plus tard. Les compteurs physiques 04/01/00 et la liste APIC observée sont compatibles avec un arrêt à ce point.
+
+Les deux entrées chargent le même ELF avec la même empreinte BLAKE2b. La ligne standard ajoute `sans-qr`. Avant ExitBootServices, le mode QR alloue le tampon de trace EFI, relit les descriptions PCI et alloue une remise supplémentaire avec Limine. L’inventaire et ses exclusions restent obligatoires pour les deux entrées. L’affichage temporisé des QR intervient après l’initialisation mémoire.
+
+Sur l’ancien candidat Q35 à 384 Mio et APIC 0/2/4/6, les deux modes atteignent le verdict sans injection. Les deux cartes réelles comportent 40 entrées. Seules les entrées 21 et 22 changent : le mode QR déplace 8 192 octets de RAM utilisable vers la mémoire récupérable du chargeur. L’entrée exécutable reste identique (base 0xCD17000, longueur 6 254 592).
+
+**Défaut reproduit.** Le banc scinde une entrée existante de type 6 (exécutable/modules) à l’octet 4 224, 128 octets après la première page. Il conserve le type, l’ordre, la couverture et chaque octet physique. L’ancien noyau arrondissait chaque intervalle séparément. La seconde insertion dans le HHDM trouvait une feuille déjà occupée et produisait `Occupied`, puis R02. Le contrôle ultérieur de couverture de l’image exigeait également qu’une page tienne dans une seule entrée. Le noyau regroupe désormais les intervalles contigus de même type avant arrondi et vérifie la couverture complète de la page. Les permissions héritées, l’identité physique et la vérification des alias de l’ELF restent contrôlées. La spécification autorise des entrées exécutable/modules non alignées. [Protocole Limine, Memory Map](https://github.com/limine-bootloader/limine-protocol/blob/trunk/PROTOCOL.md#memory-map-feature)
+
+**Limite physique.** La photographie MSI de l’ancien candidat donne R02 mais aucune erreur interne ni carte Limine. La causalité démontrée sous Q35 concerne la fragmentation injectée. La raison de la différence standard/QR du démarrage physique reste ouverte. Le nouvel écran de refus indique l’étape, l’erreur Rust et l’adresse concernée quand elle existe. Pour une validation MOE ultérieure, photographier ensemble ces lignes et le verdict du même démarrage. Standard puis QR sur le même support permettent de comparer les résultats.
+
+## Refus PCI physiques
+
+| Observation | Identification et portée |
+|---|---|
+| MSI, pont 8086:1910 rév. 07, PCIEXBAR E0000001, MCHBAR FED10001 | 00:1f.4 est le SMBus Intel Sunrise Point-H, 8086:A123, classe 0C0500. Windows lui attribue DF32A000–DF32A0FF et les ports F040–F05F. Le refus à l’étape 18 concerne la carte globale GCD. Le chargeur laissait le BDF et le détail 0424 de la dernière itération BAR dans le rapport. 0424 encode l’index 4 et l’offset 24 hexadécimal. Il n’identifie aucun descripteur GCD. |
+| Dynabook, pont 8086:9A14 rév. 01, PCIEXBAR C0000001, MCHBAR FEDC0001 | 00:1f.5 est le contrôleur SPI intégré Intel, 8086:A0A4, classe 0C8000. Windows décrit FE010000–FE010FFF. L’étape 16, détail 0010, correspond au BAR0 à l’offset 10 hexadécimal. La cause 8 est émise quand l’analyse atteint End Tag sans ressource mémoire attendue. Windows décrit sa propre allocation à un autre instant. |
+
+Les anciens préfixes EFI MSI (17/25 pages) et Dynabook (23/30) ne contiennent pas le BDF recherché sur la machine correspondante. Les deux identifications se recoupent avec les tables Linux `drivers/i2c/busses/i2c-i801.c` et `drivers/spi/spi-intel-pci.c`. Aucun registre SPI, flash ou SMBus n’a été sondé. Une ressource chipset fixe déclarée par Windows ne suffit pas à autoriser une lecture MMIO au démarrage.
+
+Le chargeur rafraîchit la carte EFI après les opérations de pools PCI et avant validation de la table DXE. La photographie GCD indique une portée globale et le sous-contrôle. Les codes 1 à 5 désignent respectivement doublon/table nulle, en-tête ou CRC, point d’entrée illisible, échec de GetMemorySpaceMap, tableau inaccessible. Les codes 6 à 10 indiquent type, longueur nulle, ordre/chevauchement, débordement, puis échec de rafraîchissement. Pour le code 2, A indique les octets accessibles, B la signature et C la taille/CRC si l’en-tête est lisible. Pour les codes 6–9, A et B sont base et longueur, C contient index et type. Pour le BAR, la photographie publie haut:bas et les deux premiers octets du descripteur si accessibles. L’annexe d’erreur ne peut produire aucune plage MMIO. L’attribution physique reste refusée tant que ces preuves sont incomplètes.
+
+## Qualification
+
+- Q35, même image dans les deux menus. Standard et QR atteignent le verdict passif, y compris avec la coupure synthétique et les APIC 0/2/4/6. Essais de 1, 2, 4, 6 et 8 vCPU. À 6 vCPU, identifiants 0/1/2/4/5/6. À 8, x2APIC observé. Les autres cas nominaux utilisent xAPIC. Les compteurs QMP USB, SATA et NVMe sont identiques entre entrée noyau et verdict, les écritures sont nulles sur tout le démarrage surveillé. Les empreintes des trois supports sont contrôlées. Les captures terminales nominales sont comparées aux pixels de la police 8 × 8 et les pages QR sont capturées.
+- À 192 Mio, Limine s’arrête par manque de mémoire dans son allocateur haut pendant le chargement ELF, avant `nova_start`. L’essai mono a été repris à 384 Mio. Ce refus du chargeur est consigné séparément.
+- ArmVirt/GICv2, 1/2/4/8 vCPU. Vérification du GIC compilé et exposé, progression des tâches, stationnement des AP et rendez-vous. Copies de variables contrôlées et retirées, empreintes des originaux vérifiées sous le verrou commun.
+- Tests des descripteurs EFI en C et 29 tests Rust sur chaque architecture hôte (8 remise, 2 photographie, 14 MMIO, 5 registres). `make -C novaOS abi-check` et comptage des 48 sélecteurs. Aucun essai physique.
+
+La documentation opérateur de l’image passive précédente s’applique aux menus. Utiliser exclusivement l’empreinte ci-dessus pour ce candidat. Pour la reproduction Q35, reprendre la procédure précédente dans un nouveau répertoire privé OS-build et ajouter `--r02` à l’appel de `qualifier_photo.py`. Le candidat historique vérifié est une entrée en lecture seule du banc. Le banc injecte la fragmentation dans la RAM d’une VM arrêtée à l’entrée noyau. Voir les traces et les cartes associées dans ce dossier. [Procédure de construction](../vtd-collecte-decodeurs-physiques/reproduire.md)

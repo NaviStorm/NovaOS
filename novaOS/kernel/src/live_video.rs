@@ -1,0 +1,294 @@
+//! Diagnostic local du profil Live. Le journal reste lisible même sans surface.
+use crate::{boot, hardware::framebuffer::Screen};
+use core::{
+    cell::UnsafeCell,
+    sync::atomic::{AtomicBool, AtomicU64, Ordering},
+};
+use crate::hardware::framebuffer::Police;
+
+pub const ENTREE: u64 = 1;
+pub const MEMOIRE: u64 = 2;
+pub const ORDONNANCEUR: u64 = 4;
+pub const SMP: u64 = 8;
+const TERMINE: u64 = 16;
+const SANS_ECRAN: u64 = 256;
+const LARGEUR: usize = 256;
+const HAUTEUR: usize = if cfg!(feature = "live-logs-6c") { 379 } else if cfg!(feature = "live-apic-6b1") { 366 } else if cfg!(feature = "live-smp-6b") { 232 } else { 88 };
+
+// Bits 0..4 : jalons, bit 8 : sans vidéo, bits 16..23 : premier refus.
+#[unsafe(no_mangle)]
+static NOVA6A_JOURNAL: AtomicU64 = AtomicU64::new(0);
+// Historique borné append-only. Un enregistrement reste disponible après l'arrêt.
+#[unsafe(no_mangle)]
+static NOVA6A_EVENEMENTS: [AtomicU64; 8] = [const { AtomicU64::new(0) }; 8];
+fn consigner(code: u64) {
+    #[cfg(feature = "live-logs-6c")]
+    crate::live_logs::event(crate::live_logs::JALON, [code, 0, 0, 0]);
+    for cellule in &NOVA6A_EVENEMENTS {
+        if cellule
+            .compare_exchange(0, code, Ordering::Release, Ordering::Relaxed)
+            .is_ok()
+        {
+            break;
+        }
+    }
+}
+
+struct Affichage(UnsafeCell<Option<Screen>>);
+// Sûreté : chaque accès à la surface est exclusif, y compris en cas de panique.
+unsafe impl Sync for Affichage {}
+static ECRAN: Affichage = Affichage(UnsafeCell::new(None));
+static OCCUPE: AtomicBool = AtomicBool::new(false);
+
+fn surface(f: impl FnOnce(&mut Option<Screen>)) {
+    let _irq = crate::hal::interrupts::Guard::new();
+    if OCCUPE
+        .compare_exchange(false, true, Ordering::Acquire, Ordering::Relaxed)
+        .is_ok()
+    {
+        // Sûreté : le verrou est détenu et aucun callback ne conserve cette référence.
+        f(unsafe { &mut *ECRAN.0.get() });
+        OCCUPE.store(false, Ordering::Release);
+    }
+}
+
+fn ligne(ecran: &mut Screen, index: usize, texte: &[u8]) {
+    let mut police = ecran.police();
+    let lignes = HAUTEUR.div_ceil(13).max(6);
+    if lignes * police.ligne() > ecran.height || 32 * police.colonne() > ecran.width {
+        police = Police::petite();
+    }
+    let fond = ecran.rgb(5, 12, 22);
+    let encre = ecran.rgb(255, 255, 255);
+    if index == 0 {
+        ecran.fill(0, 0, ecran.width, ecran.height, fond);
+    }
+    let pas = police.ligne().min(ecran.height / lignes);
+    let y = pas * index;
+    if pas < 16 || ecran.width < 32 * police.colonne() {
+        // Secours compact sur une surface trop basse pour la matrice 8x16.
+        if index * 13 + 8 > ecran.height {
+            return;
+        }
+        ecran.fill(0, index * 13, ecran.width, 8, fond);
+        for (i, &ch) in texte.iter().take(ecran.width / 8).enumerate() {
+            for (j, &bits) in font8x8::legacy::BASIC_LEGACY[usize::from(ch.min(127))]
+                .iter()
+                .enumerate()
+            {
+                for x in 0..8 {
+                    if bits & (1 << x) != 0 {
+                        ecran.fill(i * 8 + x, index * 13 + j, 1, 1, encre);
+                    }
+                }
+            }
+        }
+        return;
+    }
+    if y + pas > ecran.height {
+        return;
+    }
+    ecran.fill(0, y, ecran.width, pas, fond);
+    for (i, &ch) in texte.iter().enumerate() {
+        police.tracer(ecran, (i + 1) * police.colonne(), y, char::from(ch), encre);
+    }
+}
+
+#[cfg(feature = "live-smp-6b")]
+fn format_ligne(s: &mut Screen, index: usize, args: core::fmt::Arguments<'_>) {
+    use core::fmt::Write;
+    struct Texte { octets: [u8; 31], n: usize }
+    impl Write for Texte {
+        fn write_str(&mut self, txt: &str) -> core::fmt::Result {
+            let fin = self.n + txt.len();
+            let dst = self.octets.get_mut(self.n..fin).ok_or(core::fmt::Error)?;
+            dst.copy_from_slice(txt.as_bytes());
+            self.n = fin;
+            Ok(())
+        }
+    }
+    let mut t = Texte { octets: [0; 31], n: 0 };
+    if t.write_fmt(args).is_ok() { ligne(s, index, &t.octets[..t.n]); }
+}
+
+#[cfg(feature = "live-smp-6b")]
+pub(crate) fn ids_apic() {
+    surface(|slot| {
+        if let Some(s) = slot {
+            for cpu in (0..crate::smp::count()).step_by(2) {
+                let id = crate::smp::hardware(cpu);
+                if cpu + 1 < crate::smp::count() {
+                    format_ligne(s, 9 + cpu / 2, format_args!("APIC {cpu:02}: {id:08x} {:08x}", crate::smp::hardware(cpu + 1)));
+                } else {
+                    format_ligne(s, 9 + cpu / 2, format_args!("APIC {cpu:02}: {id:08x}"));
+                }
+            }
+        }
+    });
+}
+
+#[cfg(feature = "live-smp-6b")]
+pub(crate) fn details(stage: &str, started: u64, scheduled: u64, arrived: u64, done: u64) {
+    surface(|slot| {
+        if let Some(s) = slot {
+            format_ligne(s, 6, format_args!("CPU {:02} partis {:02} sched {:02}", crate::smp::count(), started.count_ones(), scheduled.count_ones()));
+            format_ligne(s, 7, format_args!("RDV {arrived:04x} finis {done:04x}"));
+            format_ligne(s, 8, format_args!("Etape {stage}"));
+        }
+    });
+}
+
+#[cfg(feature = "live-apic-6b1")]
+pub(crate) fn calibration(lignes: &[core::fmt::Arguments<'_>]) {
+    surface(|slot| {
+        if let Some(s) = slot {
+            for (i, &args) in lignes.iter().enumerate() { format_ligne(s, 17 + i, args); }
+        }
+    });
+}
+
+pub fn debut() {
+    let video = boot::surface_live(true).filter(|s| s.width >= LARGEUR && s.height >= HAUTEUR);
+    if video.is_none() {
+        consigner(SANS_ECRAN);
+        NOVA6A_JOURNAL.fetch_or(SANS_ECRAN, Ordering::Release);
+    }
+    surface(|slot| {
+        *slot = video;
+        if let Some(s) = slot {
+            ligne(s, 0, b"NovaOS - Diagnostic noyau");
+            #[cfg(feature = "live-logs-6c")]
+            ligne(s, 28, b"Journal RAM - USB sans bail");
+        }
+    });
+    jalon(ENTREE);
+}
+
+#[cfg(feature = "live-logs-6c-qemu")]
+pub(crate) fn persistance(texte:&[u8]) {
+    surface(|slot| if let Some(s)=slot {ligne(s,28,texte);});
+}
+
+pub fn jalon(bit: u64) {
+    let mut smp = *b"4  SMP verifie - 00 CPU";
+    let mut evenement = bit;
+    let (i, texte): (_, &[u8]) = match bit {
+        ENTREE => (1, b"1  Entree noyau"),
+        MEMOIRE => (2, b"2  Memoire initialisee"),
+        ORDONNANCEUR => (3, b"3  Ordonnanceur actif"),
+        SMP => {
+            let n = crate::smp::count() as u8;
+            let p = b"4  SMP verifie - ".len();
+            smp[p] = b'0' + n / 10;
+            smp[p + 1] = b'0' + n % 10;
+            evenement |= u64::from(n) << 16;
+            (4, &smp)
+        }
+        _ => return,
+    };
+    consigner(evenement);
+    NOVA6A_JOURNAL.fetch_or(bit, Ordering::Release);
+    surface(|slot| {
+        if let Some(s) = slot {
+            ligne(s, i, texte);
+        }
+    });
+}
+
+#[cfg(feature = "live-smp-6b")]
+pub(crate) fn detail_memoire(e: &crate::memory::InitFailure) {
+    surface(|slot| {
+        if let Some(s) = slot {
+            format_ligne(s, 1, format_args!("R02 {}", e.stage));
+            format_ligne(s, 2, format_args!("{:?} {:016x}", e.error, e.address));
+        }
+    });
+}
+
+pub fn refus(code: u8) {
+    let premier = NOVA6A_JOURNAL.fetch_update(Ordering::AcqRel, Ordering::Acquire, |etat| {
+        (etat >> 16 == 0).then_some(etat | (u64::from(code) << 16))
+    });
+    if premier.is_ok() {
+        consigner(0x200 | u64::from(code));
+    }
+    let code = (NOVA6A_JOURNAL.load(Ordering::Acquire) >> 16) as u8;
+    let motif: &[u8] = match code {
+        1 => b"REFUS R01 - relais memoire",
+        2 => b"REFUS R02 - memoire noyau",
+        3 => b"REFUS R03 - profil de boot",
+        4 => b"REFUS R04 - avant ordonnanceur",
+        5 => b"REFUS R05 - execution ou SMP",
+        _ => b"REFUS R06 - ecran indisponible",
+    };
+    surface(|slot| {
+        if let Some(s) = slot {
+            ligne(s, 5, motif);
+        }
+    });
+}
+
+#[cfg(feature = "live-admission-a8")]
+pub(crate) fn cause_inventaire(motif: &str, retrait: u64, cycles: u64) {
+    // Lignes du calibrage, encore libres avant le lancement des AP.
+    surface(|slot| {
+        if let Some(s) = slot {
+            format_ligne(s, 17, format_args!("Cause {motif}"));
+            format_ligne(s, 18, format_args!("Retrait {retrait}"));
+            format_ligne(s, 19, format_args!("Cycles BSP {cycles}"));
+        }
+    });
+}
+
+#[cfg(feature = "live-admission-a8")]
+pub(crate) fn origine_inventaire(args: core::fmt::Arguments<'_>) {
+    if crate::live_smp::inventaire::en_cours() {
+        surface(|slot| {
+            if let Some(s) = slot {
+                format_ligne(s, 20, args);
+            }
+        });
+    }
+}
+
+pub fn panique() {
+    let etat = NOVA6A_JOURNAL.load(Ordering::Acquire);
+    if etat >> 16 == 0 {
+        refus(if etat & ORDONNANCEUR == 0 { 4 } else { 5 });
+    }
+}
+
+pub fn terminer(normal: bool) {
+    let j = NOVA6A_JOURNAL.load(Ordering::Acquire);
+    if j >> 16 == 0 {
+        if !normal || j & 15 != 15 {
+            refus(if j & ORDONNANCEUR == 0 { 4 } else { 5 });
+        } else if j & SANS_ECRAN != 0 {
+            refus(6);
+        } else {
+            surface(|slot| {
+                if let Some(s) = slot {
+                    ligne(s, 5, b"VERDICT OK - arret local");
+                }
+            });
+        }
+    }
+    consigner(TERMINE);
+    let fin = NOVA6A_JOURNAL.fetch_or(TERMINE, Ordering::AcqRel) | TERMINE;
+    #[cfg(feature = "live-logs-6c-qemu")]
+    #[cfg(not(feature = "novalogs-diagnostic-q35"))]
+    crate::live_usb::terminer(fin);
+    if let Some(ecrire) = crate::arch::DIAGNOSTIC {
+        ecrire(format_args!(
+            "NOVA6A journal={fin:#x} refus=R{:02}",
+            fin >> 16
+        ));
+    }
+}
+
+#[cfg(feature = "live-admission-a8")]
+pub(crate) fn prendre_surface() -> Option<Screen> {
+    let mut sortie = None;
+    surface(|slot| sortie = slot.take());
+    sortie
+}

@@ -40,6 +40,12 @@ impl Views {
         self.open.iter().any(|v| v.pending.is_some())
     }
 
+    #[cfg(feature = "transactions-t3")]
+    pub(super) fn expire_staging(&mut self) {
+        for entry in &mut self.open {
+            Pending::expire(&mut entry.pending, &mut entry.client);
+        }
+    }
     fn find(&self, owner: &[u8; 32]) -> Option<usize> {
         self.open.iter().position(|entry| entry.owner == *owner)
     }
@@ -97,7 +103,15 @@ impl Session<'_, '_> {
                 store
             }
         };
-        let root = store.create(fs, owner).map_err(namespace::error)?;
+        let root = store.create(fs, owner).map_err(|error| {
+            let reason: &[u8] = match &error {
+                Error::NoSpace => b"TMP FULL budget admission CoW",
+                Error::QuotaExceeded => b"TMP FULL quota logique",
+                _ => return namespace::error(error),
+            };
+            log(reason);
+            namespace::error(error)
+        })?;
         let mut client = Client::new(1, w::DIR_ALL);
         client.mounted = true;
         client.private_root = Some(root);
@@ -121,8 +135,16 @@ impl Session<'_, '_> {
         let entry = self.temporary.open.swap_remove(i);
         let root = entry.root;
         drop(entry);
-        self.temporary.retired.push(Retired { owner, root, failure: None });
-        if self.pending.is_some() {
+        self.temporary.retired.push(Retired {
+            owner,
+            root,
+            failure: None,
+        });
+        #[cfg(feature = "transactions-t3")]
+        let guarded = self.tx.pending();
+        #[cfg(not(feature = "transactions-t3"))]
+        let guarded = false;
+        if self.pending.is_some() || guarded {
             log(b"TMP retrait physique differe ecrivain P9");
             Ok(())
         } else {
@@ -194,7 +216,15 @@ impl Session<'_, '_> {
         // Un WRITE préparé dans une vue n’est jamais acquitté, abandonné ni
         // synchronisé au nom d'une autre vue ou de la session historique.
         core::mem::swap(&mut self.pending, &mut entry.pending);
-        let result = self.dispatch(&mut entry.client, None, q, a);
+        #[cfg(feature = "transactions-t3")]
+        let blocked = self.legacy_reply_blocked(&entry.client, q);
+        #[cfg(not(feature = "transactions-t3"))]
+        let blocked = false;
+        let result = if blocked {
+            Err(w::BUSY)
+        } else {
+            self.dispatch(&mut entry.client, None, q, a)
+        };
         core::mem::swap(&mut self.pending, &mut entry.pending);
         self.temporary.open.push(entry);
         result
@@ -206,8 +236,17 @@ impl Session<'_, '_> {
         if !self.temporary.enabled {
             return Ok(false);
         }
-        while self.pending.is_none() {
-            let Some(i) = self.temporary.retired.iter().position(|r| r.failure.is_none()) else {
+        #[cfg(feature = "transactions-t3")]
+        let guarded = self.tx.pending();
+        #[cfg(not(feature = "transactions-t3"))]
+        let guarded = false;
+        while !guarded && self.pending.is_none() {
+            let Some(i) = self
+                .temporary
+                .retired
+                .iter()
+                .position(|r| r.failure.is_none())
+            else {
                 break;
             };
             if let Err(e @ (w::UNCERTAIN | w::IO | w::CORRUPT)) = self.drain_one_tmp(i) {
@@ -235,6 +274,7 @@ impl Session<'_, '_> {
                 Err(e)
             } else {
                 match kind {
+                    wire::CREATE if guarded => Err(w::BUSY),
                     wire::CREATE => self.create_tmp(owner),
                     wire::IO => self.private_request(owner, q, &mut a),
                     _ => Err(rt::BAD_ARGUMENT),

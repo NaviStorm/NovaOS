@@ -3,7 +3,7 @@
 set -eu
 [ "$#" -eq 1 ] || { echo "Usage : $0 chemin/BOOTAA64.EFI" >&2; exit 2; }
 racine=$(CDPATH='' cd -- "$(dirname -- "$0")/.." && pwd)
-cible="$racine/build/relais-bootid"
+cible=${NOVA_RELAIS_TARGET_DIR:-"$racine/build/relais-bootid"}
 RUSTC=$(rustup which --toolchain stable rustc)
 export RUSTC
 rustup run stable cargo build --manifest-path "$racine/boot/relais-bootid/Cargo.toml" --locked \

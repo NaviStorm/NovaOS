@@ -7,6 +7,11 @@ pub mod runtime;
 fn allocation_probe() {}
 pub mod command;
 pub mod console;
+#[cfg(feature = "nsh-hid-6e")]
+pub mod focused_input;
+#[cfg(feature = "nsh-hid-6e")]
+mod terminal_decode;
+pub mod terminal_key;
 #[path = "../../novaOS/user/storage/fileapi.rs"]
 pub mod fileapi;
 pub mod process;

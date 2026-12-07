@@ -103,8 +103,12 @@ fn wait(key: u64, out: u64, len: u64) -> Result<u64, u64> {
 /// Les deux portes appellent cette fonction sur la pile privée, IRQ masquées.
 /// Le contexte entier est sauvegardé avant de permettre une préemption.
 pub(crate) fn call(id: u64, args: [u64; 3], pc: u64, sp: u64, level: &'static str) -> Reply {
+    #[cfg(feature = "ethernet-2b-course")]
+    ipc::course::entry(id, args[0]);
     threads::stop_if_dying();
     let (exec, stack, secondary) = with(|s| {
+        #[cfg(all(feature="ethernet-v1-port",any(all(target_arch="x86_64",feature="net-q35-lab"),all(target_arch="aarch64",feature="net-arm-lab"))))]
+        net_preparation::port_v1::compter(caller(s).number,id,args,s.stats.wakes);
         let space = s.processes.get(caller(s)).space.as_ref().unwrap();
         let exec = space.executable(pc);
         let member = s.thread(s.current()).user.as_ref().unwrap();
@@ -147,6 +151,8 @@ pub(crate) fn call(id: u64, args: [u64; 3], pc: u64, sp: u64, level: &'static st
             ipc::instance_call(id, a, b, c)
         }
         THREAD_CREATE..=THREAD_NOTIFY => threads::call(id, args, pc, level),
+        #[cfg(feature = "ethernet-2b-lab")]
+        IPC_PUT | IPC_TAKE if ipc::mediation_measured() => ipc::timed_transfer(id, a, b, c),
         IPC_PUT | IPC_TAKE => ipc::transfer(id, a, b, c),
         IPC_CREATE..=IPC_BOOTSTRAP => ipc::call(id, args),
         crate::hardware::block::wire::PAGE_PORTAL => device_page(a, b, c),
@@ -161,6 +167,13 @@ pub(crate) fn call(id: u64, args: [u64; 3], pc: u64, sp: u64, level: &'static st
                     BAD_ARGUMENT
                 }
             })?;
+            #[cfg(feature = "nsh-hid-6e")]
+            if s.input_shell == Some(pid) && b != a {
+                let (data, stack) = space.page_counts();
+                let pages = data + stack;
+                s.input_peak_pages = s.input_peak_pages.max(pages);
+                s.input_last_pages = pages;
+            }
             if b < a {
                 threads::invalidate_range(s, pid, b, a);
             }
@@ -190,7 +203,13 @@ pub(crate) fn call(id: u64, args: [u64; 3], pc: u64, sp: u64, level: &'static st
     };
     hal::interrupts::mask();
     threads::stop_if_dying();
-    with(|s| s.thread_mut(s.current()).in_syscall = false);
+    with(|s| {
+        #[cfg(all(feature="ethernet-v1-port",any(all(target_arch="x86_64",feature="net-q35-lab"),all(target_arch="aarch64",feature="net-arm-lab"))))]
+        if net_preparation::port_v1::profil_3b::detail::ACTIF {
+            net_preparation::port_v1::profil_3b::detail::sortir(caller(s).number);
+        }
+        s.thread_mut(s.current()).in_syscall = false;
+    });
     #[cfg(feature = "materiel-lab")]
     super::stop_if_requested();
     match result {
@@ -244,6 +263,30 @@ fn device_page(key: u64, desc: u64, addr: u64) -> Result<u64, u64> {
 fn device(key: u64, addr: u64, size: u64) -> Result<u64, u64> {
     use crate::hardware::block;
     let pid = with(|s| caller(s));
+    #[cfg(all(target_arch="x86_64",feature="vtd-natif-q35"))]
+    if crate::hardware::physical_dma::reconnait_ethernet(pid.number,key) {
+        if !crate::hardware::physical_dma::titulaire_ethernet(pid.number,key) {return Err(REVOKED);}
+        let grand=crate::hardware::physical_dma::banc_q35::suite_ip() && size==1560;
+        if (!grand && size!=128) || addr%8!=0 {return Err(BAD_ARGUMENT);}
+        let mut copie=[0u8;1560];
+        let wire=&mut copie[..size as usize];
+        let valide=with(|s| {
+            let espace=s.processes.get(pid).space.as_ref().unwrap();
+            heap::with_pages(|m| Ok(espace.writable(m,addr,wire.len()) && espace.copy_from_user(m,addr,wire))).unwrap()
+        });
+        if !valide {return Err(BAD_ADDRESS);}
+        let fermeture=wire[0]==4;
+        crate::hardware::physical_dma::commande_ethernet(pid.number,key,wire).map_err(|e|match e {
+            crate::hardware::physical_dma::Error::Denied=>DENIED,_=>REFUSED
+        })?;
+        // La fermeture a consommé le droit ; aucune donnée de réponse à copier.
+        if fermeture {return Ok(128);}
+        if !crate::hardware::physical_dma::titulaire_ethernet(pid.number,key) {return Err(REVOKED);}
+        return with(|s| {
+            let espace=s.processes.get(pid).space.as_ref().ok_or(REVOKED)?;
+            heap::with_pages(|m| Ok(espace.copy_to_user(m,addr,wire))).unwrap().then_some(size).ok_or(BAD_ADDRESS)
+        });
+    }
     if !block::admit(pid.number, key) {
         return Err(DENIED);
     }
@@ -397,6 +440,25 @@ fn console_io(port: u64, address: u64, len: u64) -> Result<u64, u64> {
     use crate::terminal::*;
     let right = u8::try_from(port).map_err(|_| BAD_ARGUMENT)?;
     if right == SCREEN {
+        // Focus grants presentation only. READ_TIMED would disclose UART input.
+        #[cfg(feature = "nsh-hid-6e")]
+        if with(|s| s.input_shell == Some(caller(s))) {
+            if len != 0 || !matches!(address, FRESH_LINE | CLEAR_SCREEN | ERASE_EOL) {
+                return Err(DENIED);
+            }
+            let _guard = Guard::new();
+            with(|s| {
+                if let Some((_, display)) = s.input_display.as_mut() {
+                    match address {
+                        CLEAR_SCREEN => display.clear(),
+                        ERASE_EOL => display.erase_tail(),
+                        FRESH_LINE if LINE_OPEN.load(Ordering::Relaxed) => display.write("\n"),
+                        _ => (),
+                    }
+                }
+            });
+            return present(address, len);
+        }
         let owner = INPUT | OUTPUT | EDIT;
         if with(|s| s.processes.get(caller(s)).terminal & owner != owner) {
             return Err(DENIED);
@@ -446,6 +508,12 @@ fn console_io(port: u64, address: u64, len: u64) -> Result<u64, u64> {
             1 => "\x08",
             _ => return Err(BAD_ARGUMENT),
         };
+        #[cfg(feature = "nsh-hid-6e")]
+        with(|s| {
+            if s.input_shell == Some(pid) && let Some((_, display)) = s.input_display.as_mut() {
+                display.move_column(address == 0);
+            }
+        });
         crate::arch::serial::output(text).map_err(|_| REFUSED)?;
         return Ok(0);
     }
@@ -474,6 +542,22 @@ fn console_io(port: u64, address: u64, len: u64) -> Result<u64, u64> {
         return Err(BAD_ARGUMENT);
     }
     let _guard = Guard::new();
+    #[cfg(feature = "input-6d-lab")]
+    if right == OUTPUT || right == ERROR {
+        with(|s| {
+            #[cfg(feature = "nsh-hid-6e")]
+            let document = s.input_shell.is_some_and(|owner|
+                s.processes.slots.get(owner.slot).and_then(Option::as_ref)
+                    .filter(|p| p.pid == owner).and_then(|p| p.wait_right)
+                    .is_some_and(|right| right.target == pid));
+            #[cfg(not(feature = "nsh-hid-6e"))]
+            let document = false;
+            if let Some((owner, display)) = s.input_display.as_mut()
+                && (*owner == pid || document) {
+                display.write(text);
+            }
+        });
+    }
     if color {
         crate::arch::serial::output("\x1b[34m").map_err(|_| REFUSED)?;
     }

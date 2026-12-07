@@ -1,0 +1,203 @@
+{
+  "durable_save_reference": {
+    "aarch64": {
+      "asynchronous": {
+        "deposit": 58,
+        "eof": 0,
+        "notification": 0
+      },
+      "at_most_64_round_trips": false,
+      "bytes": 4194304,
+      "child_cpu_s_entire_run": 9.462,
+      "editor_resident_kib_open_navigation_save": [
+        352,
+        416,
+        480
+      ],
+      "logical_MiB_s": 3.4192,
+      "metered_guest_save_ms": 1116.053,
+      "operations": {
+        "flush": 134,
+        "read": 1240,
+        "write": 1445
+      },
+      "profile": "UART/P9 durable editor save, 4 MiB, 4096-byte sectors",
+      "round_trips": {
+        "block_driver": 2819,
+        "editor_shell": 36,
+        "fs_block": 2819,
+        "shell_fs": 122
+      },
+      "save_wall_ms": 1169.859,
+      "time_under_1s": false,
+      "with_acknowledged_gifts": 5798
+    },
+    "x86_64": {
+      "asynchronous": {
+        "deposit": 62,
+        "eof": 0,
+        "notification": 0
+      },
+      "at_most_64_round_trips": false,
+      "bytes": 4194304,
+      "child_cpu_s_entire_run": 7.889,
+      "editor_resident_kib_open_navigation_save": [
+        352,
+        416,
+        480
+      ],
+      "logical_MiB_s": 3.8725,
+      "metered_guest_save_ms": 1116.516,
+      "operations": {
+        "flush": 134,
+        "read": 1240,
+        "write": 1445
+      },
+      "profile": "UART/P9 durable editor save, 4 MiB, 4096-byte sectors",
+      "round_trips": {
+        "block_driver": 2819,
+        "editor_shell": 36,
+        "fs_block": 2819,
+        "shell_fs": 122
+      },
+      "save_wall_ms": 1032.936,
+      "time_under_1s": false,
+      "with_acknowledged_gifts": 5798
+    }
+  },
+  "native_or_framed_exclusive": {
+    "framed-x86_64-large-4096": {
+      "child_cpu_s": 23.7308,
+      "enter_prompt_max_ms": 12728.447,
+      "enter_prompt_p50_ms": 4.673,
+      "enter_prompt_p95_ms": 12728.447,
+      "guest": [
+        "NOVA6F pages relais/fs/disque=[(2, 1), (68, 64), (2, 1)] cadres_prives=16",
+        "INPUT6D pages driver=(4, 64) session=(64, 64) probe=(3, 64)",
+        "NSH6E pages peak=144 last=144",
+        "INPUT6D ticks=5171 idle=54 preemptions=5115 wakes=371334 hz=250"
+      ],
+      "large_io": [
+        {
+          "bytes": 4194304,
+          "command": "wc -c /f4194304",
+          "device_delta": {
+            "flush_operations": 8,
+            "flush_total_time_ns": 768000,
+            "rd_bytes": 4313088,
+            "rd_operations": 1053,
+            "rd_total_time_ns": 19601000,
+            "wr_bytes": 86016,
+            "wr_operations": 21,
+            "wr_total_time_ns": 302000
+          },
+          "elapsed_ms": 7070.241,
+          "logical_MiB_s": 0.5658
+        },
+        {
+          "bytes": 4194304,
+          "command": "cp /f4194304 copy",
+          "device_delta": {
+            "flush_operations": 1034,
+            "flush_total_time_ns": 71559000,
+            "rd_bytes": 10612736,
+            "rd_operations": 2591,
+            "rd_total_time_ns": 38449000,
+            "wr_bytes": 17031168,
+            "wr_operations": 4158,
+            "wr_total_time_ns": 69531000
+          },
+          "elapsed_ms": 12728.447,
+          "logical_MiB_s": 0.3143
+        }
+      ],
+      "sample": 4
+    },
+    "framed-x86_64-stat-latency-4096": {
+      "df_ms": {
+        "max": 13.344,
+        "n": 64,
+        "p50": 6.952,
+        "p95": 10.515
+      },
+      "enter_prompt_max_ms": 13.344,
+      "enter_prompt_p50_ms": 6.952,
+      "enter_prompt_p95_ms": 10.515,
+      "guest": [
+        "NOVA6F pages relais/fs/disque=[(2, 1), (68, 64), (2, 1)] cadres_prives=16",
+        "INPUT6D pages driver=(4, 64) session=(64, 64) probe=(3, 64)",
+        "NSH6E pages peak=144 last=144",
+        "INPUT6D ticks=727 idle=650 preemptions=75 wakes=1871 hz=250"
+      ],
+      "large_io": [],
+      "sample": 67
+    },
+    "native-aarch64-large-4096": {
+      "child_cpu_s": 28.4413,
+      "enter_prompt_max_ms": 15414.033,
+      "enter_prompt_p50_ms": 9.952,
+      "enter_prompt_p95_ms": 15414.033,
+      "guest": [
+        "NOVA6F pages relais/fs/disque=[(2, 1), (63, 64), (2, 1)] cadres_prives=16",
+        "INPUT6D pages driver=(4, 64) session=(59, 64) probe=(3, 64)",
+        "NSH6E pages peak=139 last=139",
+        "INPUT6D ticks=5489 idle=354 preemptions=5135 wakes=371687 hz=250"
+      ],
+      "large_io": [
+        {
+          "bytes": 4194304,
+          "command": "wc -c /f4194304",
+          "device_delta": {
+            "flush_operations": 8,
+            "flush_total_time_ns": 750000,
+            "rd_bytes": 4313088,
+            "rd_operations": 1053,
+            "rd_total_time_ns": 21934000,
+            "wr_bytes": 86016,
+            "wr_operations": 21,
+            "wr_total_time_ns": 364000
+          },
+          "elapsed_ms": 8880.354,
+          "logical_MiB_s": 0.4504
+        },
+        {
+          "bytes": 4194304,
+          "command": "cp /f4194304 copy",
+          "device_delta": {
+            "flush_operations": 1034,
+            "flush_total_time_ns": 73005000,
+            "rd_bytes": 10612736,
+            "rd_operations": 2591,
+            "rd_total_time_ns": 46391000,
+            "wr_bytes": 17031168,
+            "wr_operations": 4158,
+            "wr_total_time_ns": 80115000
+          },
+          "elapsed_ms": 15414.033,
+          "logical_MiB_s": 0.2595
+        }
+      ],
+      "sample": 4
+    },
+    "native-aarch64-stat-latency-4096": {
+      "child_cpu_s": 2.8813,
+      "df_ms": {
+        "max": 17.071,
+        "n": 64,
+        "p50": 12.162,
+        "p95": 16.43
+      },
+      "enter_prompt_max_ms": 17.071,
+      "enter_prompt_p50_ms": 12.162,
+      "enter_prompt_p95_ms": 16.43,
+      "guest": [
+        "NOVA6F pages relais/fs/disque=[(2, 1), (63, 64), (2, 1)] cadres_prives=16",
+        "INPUT6D pages driver=(4, 64) session=(59, 64) probe=(3, 64)",
+        "NSH6E pages peak=139 last=139",
+        "INPUT6D ticks=1208 idle=1140 preemptions=68 wakes=3075 hz=250"
+      ],
+      "large_io": [],
+      "sample": 67
+    }
+  }
+}

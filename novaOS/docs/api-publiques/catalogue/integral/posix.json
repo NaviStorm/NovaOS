@@ -1,0 +1,130 @@
+{
+  "fields": [
+    "id",
+    "name",
+    "kind",
+    "declaration",
+    "facts"
+  ],
+  "modules": [
+    {
+      "architecture": "standard",
+      "edition": "2003",
+      "evidence": "9a832c25e9ec6693f5189e5c005f323d7fc76c7f49d4575009062daf23630ec1",
+      "expected": 1124,
+      "module": "functions",
+      "provider": "POSIX man-pages",
+      "reference": "https://www.kernel.org/pub/linux/docs/man-pages/man-pages-posix/man-pages-posix-2003-a.tar.xz",
+      "repeated": 0,
+      "sha256": "3f51d22070d8982d0d7fb7a584b897f72de52350a0633ac163826e5adf939071",
+      "skipped": {},
+      "unique": 1124
+    },
+    {
+      "architecture": "standard",
+      "edition": "2013",
+      "evidence": "19633a5c75ff7deab35b1d2c3d5b7748e7bd4ef4ab598b647bb7e7f60b90a808",
+      "expected": 882,
+      "module": "functions",
+      "provider": "POSIX man-pages",
+      "reference": "https://www.kernel.org/pub/linux/docs/man-pages/man-pages-posix/man-pages-posix-2013-a.tar.xz",
+      "repeated": 0,
+      "sha256": "6a079da931d590d784c78756132ac100716928bcc13062dd368a01c8b1bdbea5",
+      "skipped": {},
+      "unique": 882
+    },
+    {
+      "architecture": "standard",
+      "edition": "2017",
+      "evidence": "ce67bb25b5048b20dad772e405a83f4bc70faf051afa289361c81f9660318bc3",
+      "expected": 882,
+      "module": "functions",
+      "provider": "POSIX man-pages",
+      "reference": "https://www.kernel.org/pub/linux/docs/man-pages/man-pages-posix/man-pages-posix-2017-a.tar.xz",
+      "repeated": 0,
+      "sha256": "6a079da931d590d784c78756132ac100716928bcc13062dd368a01c8b1bdbea5",
+      "skipped": {},
+      "unique": 882
+    },
+    {
+      "architecture": "standard",
+      "edition": "2003",
+      "evidence": "9a832c25e9ec6693f5189e5c005f323d7fc76c7f49d4575009062daf23630ec1",
+      "expected": 101,
+      "module": "headers",
+      "provider": "POSIX man-pages",
+      "reference": "https://www.kernel.org/pub/linux/docs/man-pages/man-pages-posix/man-pages-posix-2003-a.tar.xz",
+      "repeated": 0,
+      "sha256": "f07a41cd252a70952552ef2d85fb6a9339bb2b6577e2de4a3ac76dc57be291ac",
+      "skipped": {},
+      "unique": 101
+    },
+    {
+      "architecture": "standard",
+      "edition": "2013",
+      "evidence": "19633a5c75ff7deab35b1d2c3d5b7748e7bd4ef4ab598b647bb7e7f60b90a808",
+      "expected": 82,
+      "module": "headers",
+      "provider": "POSIX man-pages",
+      "reference": "https://www.kernel.org/pub/linux/docs/man-pages/man-pages-posix/man-pages-posix-2013-a.tar.xz",
+      "repeated": 0,
+      "sha256": "874572825cc830eaaeedc853053f8b247c083356b534f27623fb79deeec95941",
+      "skipped": {},
+      "unique": 82
+    },
+    {
+      "architecture": "standard",
+      "edition": "2017",
+      "evidence": "ce67bb25b5048b20dad772e405a83f4bc70faf051afa289361c81f9660318bc3",
+      "expected": 82,
+      "module": "headers",
+      "provider": "POSIX man-pages",
+      "reference": "https://www.kernel.org/pub/linux/docs/man-pages/man-pages-posix/man-pages-posix-2017-a.tar.xz",
+      "repeated": 0,
+      "sha256": "874572825cc830eaaeedc853053f8b247c083356b534f27623fb79deeec95941",
+      "skipped": {},
+      "unique": 82
+    },
+    {
+      "architecture": "standard",
+      "edition": "2003",
+      "evidence": "9a832c25e9ec6693f5189e5c005f323d7fc76c7f49d4575009062daf23630ec1",
+      "expected": 175,
+      "module": "utilities",
+      "provider": "POSIX man-pages",
+      "reference": "https://www.kernel.org/pub/linux/docs/man-pages/man-pages-posix/man-pages-posix-2003-a.tar.xz",
+      "repeated": 0,
+      "sha256": "a9ce770acf48a9ea1f5036705ee05da53e8fc870ebc05d43ca5bf798f969535b",
+      "skipped": {},
+      "unique": 175
+    },
+    {
+      "architecture": "standard",
+      "edition": "2013",
+      "evidence": "19633a5c75ff7deab35b1d2c3d5b7748e7bd4ef4ab598b647bb7e7f60b90a808",
+      "expected": 175,
+      "module": "utilities",
+      "provider": "POSIX man-pages",
+      "reference": "https://www.kernel.org/pub/linux/docs/man-pages/man-pages-posix/man-pages-posix-2013-a.tar.xz",
+      "repeated": 0,
+      "sha256": "a9ce770acf48a9ea1f5036705ee05da53e8fc870ebc05d43ca5bf798f969535b",
+      "skipped": {},
+      "unique": 175
+    },
+    {
+      "architecture": "standard",
+      "edition": "2017",
+      "evidence": "ce67bb25b5048b20dad772e405a83f4bc70faf051afa289361c81f9660318bc3",
+      "expected": 175,
+      "module": "utilities",
+      "provider": "POSIX man-pages",
+      "reference": "https://www.kernel.org/pub/linux/docs/man-pages/man-pages-posix/man-pages-posix-2017-a.tar.xz",
+      "repeated": 0,
+      "sha256": "a9ce770acf48a9ea1f5036705ee05da53e8fc870ebc05d43ca5bf798f969535b",
+      "skipped": {},
+      "unique": 175
+    }
+  ],
+  "schema": 1,
+  "scope": "bibliographic names of every published 0p, 1p, 3p entry; normalized page names including aliases"
+}

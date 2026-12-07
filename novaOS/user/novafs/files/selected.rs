@@ -4,7 +4,7 @@ use super::*;
 
 pub(super) struct Target {
     scope: u8,
-    id: u64,
+    pub(super) id: u64,
     name: String,
     kind: Kind,
     basename: String,
@@ -194,6 +194,60 @@ pub(super) fn execute(
 ) -> rt::Result<()> {
     let op = q[1];
     let key = w::word(q, 16);
+    if op == w::PUBLISH_TEXT {
+        if !matches!(rt::config(1), 41 | 42) {
+            return Err(w::UNSUPPORTED);
+        }
+        #[cfg(feature = "transactions-t3")]
+        if s.tx.pending() {
+            return Err(w::BUSY);
+        }
+        let [dest, src] = targets else {
+            return Err(rt::DENIED);
+        };
+        let h = c.handle(c.copy_source.ok_or(rt::DENIED)?)?;
+        if key != 1
+            || dest.scope != w::SELECT_NEW
+            || src.scope != w::SELECT_FILE
+            || h.id != src.id
+            || h.rights & w::READABLE == 0
+            || !s.writable
+        {
+            return Err(rt::DENIED);
+        }
+        if c.copy.is_some() || s.pending.is_some() {
+            return Err(w::BUSY);
+        }
+        let n = w::length(q);
+        shape(
+            q[2] == 0
+                && q[3] == 0
+                && q[6..8] == [0; 2]
+                && n <= 128 - w::EDIT_BODY
+                && q[w::EDIT_BODY + n..].iter().all(|&b| b == 0),
+        )?;
+        let fs = s.fs.as_mut().ok_or(rt::CLOSED)?;
+        let st = fs.stat_id(src.id).map_err(error)?;
+        if st.id != w::word(q, 24) || st.revision != w::word(q, 32) || st.size != w::word(q, 40) {
+            return Err(rt::REVOKED);
+        }
+        let pos = usize::try_from(w::word(q, 48)).map_err(|_| rt::LIMIT)?;
+        let end = usize::try_from(w::word(q, 56)).map_err(|_| rt::LIMIT)?;
+        if fs.atime_policy().is_some() {
+            s.clock.sample()?;
+        }
+        s.dev.start_probe();
+        fs.publish_text_copy(
+            dest.id,
+            &dest.name,
+            st,
+            pos..end,
+            &q[w::EDIT_BODY..w::EDIT_BODY + n],
+            w::EDIT_CREDIT,
+        )
+        .map_err(error)?;
+        return Ok(());
+    }
     if op == w::COPY_RANGE {
         return copy_range(s, c, q, a);
     }

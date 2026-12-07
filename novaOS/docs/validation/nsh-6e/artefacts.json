@@ -1,0 +1,86 @@
+{
+  "aarch64-input-hid-nsh-us.iso": {
+    "bytes": 8998912,
+    "sha256": "284c2f0af4340cb938a720f99c2ea643e22b595ee28a912a8156cd8e4db1a6a8"
+  },
+  "aarch64-input-usb-fr.iso": {
+    "bytes": 8998912,
+    "sha256": "c3b3a85b41969afe47d840a16212002c8083ba2b15e612d3f8aa41afa5f260dc"
+  },
+  "aarch64-input-usb-nsh-fr.iso": {
+    "bytes": 8998912,
+    "sha256": "0ceef51c22d6bac77e9f296e315ac476e781aac71fe2287074ea802b101f8af6"
+  },
+  "aarch64-input-usb-nsh-us.iso": {
+    "bytes": 8998912,
+    "sha256": "c917fa0b87284d3927796d5b2cb3b7106ca64ebdfce381d1df8bd6ed2d1bc78c"
+  },
+  "actors/aarch64/input-driver.bin": {
+    "bytes": 13080,
+    "sha256": "538cd0392710b1eacba4346bb05b854a19a05e75477e3f07efdce867dfd80054"
+  },
+  "actors/aarch64/input-session.bin": {
+    "bytes": 9192,
+    "sha256": "fdd1d8ad611b9356bbd7e03cd51c352d875cf2ce8e0addfa72b3f39f4457ada3"
+  },
+  "actors/aarch64/ls.elf": {
+    "bytes": 91464,
+    "sha256": "cf28fdf0318a50505e515d0b0b4535bdf19f584d514595b0d40eaa527eaec441"
+  },
+  "actors/aarch64/nsh.elf": {
+    "bytes": 238992,
+    "sha256": "40b01bd1593898c3aa02143f482b7e3a0a836475f6a6cb967d0885fe03cf2750"
+  },
+  "actors/x86_64/input-driver.bin": {
+    "bytes": 13512,
+    "sha256": "83057e87d9215cd88ffbd0ef69b7c0b2d5274afbed28b0e672a9b7ae82219a1c"
+  },
+  "actors/x86_64/input-session.bin": {
+    "bytes": 9320,
+    "sha256": "8a6f65797b0a5d1564d8cd2832745178147967870f8c42e6886c7fb3b4c9af1e"
+  },
+  "actors/x86_64/ls.elf": {
+    "bytes": 95560,
+    "sha256": "c07c7e17f5830faf45dfb4c8f93b7f7043f60678ffe79c6d6985654c5bb674fd"
+  },
+  "actors/x86_64/nsh.elf": {
+    "bytes": 255376,
+    "sha256": "fc9fc4b42c16cf18e08a0958b1b276bef19e002d46968da9be8ef9342ea554e6"
+  },
+  "cargo/aarch64-unknown-none-softfloat/release/novaos": {
+    "bytes": 5208424,
+    "sha256": "0e5d55780d45b69d53259a199d7df93c1864b14afad56376ad0b395e0366ca8b"
+  },
+  "cargo/x86_64-unknown-none/release/novaos": {
+    "bytes": 5421784,
+    "sha256": "52ede0175598f2204262b11d56091849de2da431d60d0ffa506855600cdd48b6"
+  },
+  "pio/input-usb-nsh-fr.fat": {
+    "bytes": 35651584,
+    "sha256": "b4f6edd6e9f2ecf583bc75572d3dc1d2da89cdee0d25f642ff11cc67c67c6918"
+  },
+  "pio/input-usb-nsh-us.fat": {
+    "bytes": 35651584,
+    "sha256": "0f755ee0370262385233d1df105c7f546b233f79079a6774c7665ce729bd548f"
+  },
+  "regression/6b1-reg.iso": {
+    "bytes": 9664512,
+    "sha256": "fe6df08438e4b36336eac62a0036fd8c1ba14e45cd579bce707976cc29627ddd"
+  },
+  "regression/6c-reg.iso": {
+    "bytes": 9082880,
+    "sha256": "542b66ba0548b896d6e15fc83f4fe55734f2626d28ab9478ea6e83b27e50ebd5"
+  },
+  "regression/aarch64/ordinary-kernel.elf": {
+    "bytes": 4897920,
+    "sha256": "e3762a078894c31c8e588a6993966b532f9a41f0c8af0005145178cb0da129b2"
+  },
+  "regression/x86_64/ordinary-kernel.elf": {
+    "bytes": 4995976,
+    "sha256": "3e8c7835c4b7726c697d36ca10203fa5064082653bc04b29a82d07d2cd3eb9dc"
+  },
+  "x86_64-input-hid-nsh-us.iso": {
+    "bytes": 9232384,
+    "sha256": "b4e60c9d9f2e21882d1c6057780ac2aeec34b60bd8387d653bfe151fc7a80c39"
+  }
+}

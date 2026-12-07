@@ -1,0 +1,274 @@
+{
+  "efi": "534af5bff075acdf191d0306d1ccb8da2503341fc04439745b1c757f47770039",
+  "image": "298759e59200a6e616203918eadbba65a03a8436f1c9051e95658f779f62403d",
+  "magasin_5o_gz": "0489d119f99ab2929228d82fdebccfe56e26b3ed700bf07b9bf65f479e6436b9",
+  "qemu": "QEMU emulator version 11.1.3",
+  "firmware": "32807682a9e5c0e2d192ecb6077941d4be8bcfa6b9cd6e60830c3a9f48c0555a",
+  "comparaison": {
+    "original": "bf41a49e08223f8e0a0192371d8fb79602faf56e4c0a58a5ad79624a54f2ed8f",
+    "copie": "a29c97e41192096dec7d225b35136b18acdd0358346d21c887240923e4990911",
+    "variables": {
+      "CustomMode": {
+        "avant": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+        "apres": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+        "attributs": 3,
+        "horodatage_avant": "None",
+        "horodatage_apres": "None"
+      },
+      "KEK": {
+        "avant": "f7b69ebd6b7ea5e08747a80187e97bebc6a6aceb5e82999b637fd6b8b707d5b3",
+        "apres": "f7b69ebd6b7ea5e08747a80187e97bebc6a6aceb5e82999b637fd6b8b707d5b3",
+        "attributs": 39,
+        "horodatage_avant": "2026-11-26 23:36:10+00:00",
+        "horodatage_apres": "2026-11-26 23:36:10+00:00"
+      },
+      "PK": {
+        "avant": "469735e2a7d596eef588ccf67214e12fe606d2691571d3e525d77cbe1db056dd",
+        "apres": "469735e2a7d596eef588ccf67214e12fe606d2691571d3e525d77cbe1db056dd",
+        "attributs": 39,
+        "horodatage_avant": "2026-11-26 23:36:10+00:00",
+        "horodatage_apres": "2026-11-26 23:36:10+00:00"
+      },
+      "SecureBootEnable": {
+        "avant": "4bf5122f344554c53bde2ebb8cd2b7e3d1600ad631c385a5d7cce23c7785459a",
+        "apres": "4bf5122f344554c53bde2ebb8cd2b7e3d1600ad631c385a5d7cce23c7785459a",
+        "attributs": 3,
+        "horodatage_avant": "None",
+        "horodatage_apres": "None"
+      },
+      "db": {
+        "avant": "b6a0a349a7e8814472b65723189b62fd4b6ac41a892ed44c0e701ffe81ed93af",
+        "apres": "1aa003ee3c09da279ad2684bdb10e4b3cd99be41ac8d4af7c76360cc6d7cd077",
+        "attributs": 39,
+        "horodatage_avant": "2026-11-26 23:36:10+00:00",
+        "horodatage_apres": "2026-11-26 23:36:10+00:00"
+      },
+      "dbx": {
+        "avant": "857a88a42c81314554bbc397ec3ce5f6249db5e27c887d3d476635e12443260f",
+        "apres": "857a88a42c81314554bbc397ec3ce5f6249db5e27c887d3d476635e12443260f",
+        "attributs": 39,
+        "horodatage_avant": "2026-11-27 23:36:10.386433+00:00",
+        "horodatage_apres": "2026-11-27 23:36:10.386433+00:00"
+      }
+    },
+    "ajouts": [
+      "db41cef3751a9e5aa95be7c6fbc09192b0ed4ddea72f684a0f0809d2136f5ff8"
+    ],
+    "taille": 540672,
+    "octets_differents": 189
+  },
+  "substitution": {
+    "offset": 266404,
+    "sha256": "a1789cc5adb5e65ad952ad36321b65ef2c9bd47aceb0c74b0ea5c4054f215c70",
+    "authenticode": "bc32fa166ec4b446d6830766ecc6e23126a28ea85f2a1b72d197f2f8f5733012"
+  },
+  "debut_attente": "2026-11-30T20:23:50.316078+00:00",
+  "acquisition": "2026-11-30T20:23:50.316489+00:00",
+  "attente_s": 0.00041725000482983887,
+  "original": {
+    "refus_ovmf": true,
+    "repli_sata": true,
+    "aucune_option": true,
+    "avant": {
+      "unmap_operations": 0,
+      "failed_zone_append_operations": 0,
+      "failed_wr_operations": 0,
+      "failed_rd_operations": 0,
+      "wr_bytes": 0,
+      "failed_unmap_operations": 0,
+      "failed_flush_operations": 0,
+      "invalid_unmap_operations": 0,
+      "flush_operations": 0,
+      "wr_operations": 0,
+      "unmap_bytes": 0,
+      "rd_bytes": 0,
+      "invalid_flush_operations": 0,
+      "zone_append_operations": 0,
+      "rd_operations": 0,
+      "zone_append_bytes": 0,
+      "invalid_zone_append_operations": 0,
+      "invalid_wr_operations": 0,
+      "invalid_rd_operations": 0
+    },
+    "apres": {
+      "unmap_operations": 0,
+      "failed_zone_append_operations": 0,
+      "failed_wr_operations": 0,
+      "failed_rd_operations": 0,
+      "wr_bytes": 0,
+      "failed_unmap_operations": 0,
+      "failed_flush_operations": 0,
+      "invalid_unmap_operations": 0,
+      "flush_operations": 0,
+      "wr_operations": 0,
+      "unmap_bytes": 0,
+      "rd_bytes": 46592,
+      "invalid_flush_operations": 0,
+      "zone_append_operations": 0,
+      "rd_operations": 58,
+      "zone_append_bytes": 0,
+      "invalid_zone_append_operations": 0,
+      "invalid_wr_operations": 0,
+      "invalid_rd_operations": 0
+    },
+    "disque_intact": true
+  },
+  "admission": {
+    "journal": [
+      "NovaOS | STANDARD | Diagnostic UEFI x86_64",
+      "NovaOS: Secure Boot actif - EFI admis par la politique UEFI",
+      "Protection DMA avant chargement : INDETERMINEE",
+      "Catalogue de laboratoire : signatures des manifestes et ELF verifiees",
+      "Origine : USB declare par UEFI | sans attestation du media",
+      "CPU AuthenticAMD signature 00000663 | RAM UEFI 62 Mio, libres 4 Mio",
+      "Ethernet 8086:10d3 rev 00 | e1000e 82574L ELF verifie, laboratoire | activation refusee",
+      "ACPI 7 tables | CPU actifs MADT 2 | PCIe 1 fenetres, 7 fonctions",
+      "VT-d : 1 DRHD declares | traduction et droits effectifs indetermines",
+      "PCI 0000:00:00.0 id=29c08086 classe=060000 BME=1 DRHD=Some(fed90000) pilote=aucun",
+      "Graphique 1234:1111 sur 0000:00:01.0",
+      "PCI 0000:00:01.0 id=11111234 classe=030000 BME=1 DRHD=Some(fed90000) pilote=aucun",
+      "USB 1b36:000d sur 0000:00:02.0",
+      "PCI 0000:00:02.0 id=000d1b36 classe=0c0330 BME=1 DRHD=Some(fed90000) pilote=aucun",
+      "Reseau 8086:10d3 sur 0000:00:03.0",
+      "PCI 0000:00:03.0 id=10d38086 classe=020000 BME=1 DRHD=Some(fed90000) pilote=aucun",
+      "PCI 0000:00:1f.0 id=29188086 classe=060100 BME=1 DRHD=Some(fed90000) pilote=aucun",
+      "Stockage 8086:2922 sur 0000:00:1f.2",
+      "PCI 0000:00:1f.2 id=29228086 classe=010601 BME=1 DRHD=Some(fed90000) pilote=aucun",
+      "PCI 0000:00:1f.3 id=29308086 classe=0c0500 BME=1 DRHD=Some(fed90000) pilote=aucun",
+      "Pilote compatible : ioapic (catalogue de laboratoire)",
+      "Controleurs : USB 1 | reseau 1 | graphique 1 | stockage 1 | autres 3",
+      "Pilotes selectionnes 1 | conflits 1 | activations 0",
+      "Isolation pour activation : NON ETABLIE | aucun peripherique active",
+      "Inventaire termine | journal en RAM | arret local"
+    ],
+    "entree": {
+      "unmap_operations": 0,
+      "failed_zone_append_operations": 0,
+      "failed_wr_operations": 0,
+      "failed_rd_operations": 0,
+      "wr_bytes": 0,
+      "failed_unmap_operations": 0,
+      "failed_flush_operations": 0,
+      "invalid_unmap_operations": 0,
+      "flush_operations": 0,
+      "wr_operations": 0,
+      "unmap_bytes": 0,
+      "rd_bytes": 4608,
+      "invalid_flush_operations": 0,
+      "zone_append_operations": 0,
+      "rd_operations": 6,
+      "zone_append_bytes": 0,
+      "invalid_zone_append_operations": 0,
+      "invalid_wr_operations": 0,
+      "invalid_rd_operations": 0
+    },
+    "fin": {
+      "unmap_operations": 0,
+      "failed_zone_append_operations": 0,
+      "failed_wr_operations": 0,
+      "failed_rd_operations": 0,
+      "wr_bytes": 0,
+      "failed_unmap_operations": 0,
+      "failed_flush_operations": 0,
+      "invalid_unmap_operations": 0,
+      "flush_operations": 0,
+      "wr_operations": 0,
+      "unmap_bytes": 0,
+      "rd_bytes": 4608,
+      "invalid_flush_operations": 0,
+      "zone_append_operations": 0,
+      "rd_operations": 6,
+      "zone_append_bytes": 0,
+      "invalid_zone_append_operations": 0,
+      "invalid_wr_operations": 0,
+      "invalid_rd_operations": 0
+    },
+    "trace": {
+      "apm_io_write": 6,
+      "pci_cfg_write": 0,
+      "vtd_reg_write": 0,
+      "ide_bus_exec_cmd": 0,
+      "ahci_cmd_done": 0,
+      "usb_msd_cmd_submit": 0,
+      "e1000e_tx_descr": 0,
+      "e1000e_rx_descr": 0
+    },
+    "arret": true,
+    "disque_intact": true
+  },
+  "refus_substitution": {
+    "refus_ovmf": true,
+    "repli_sata": true,
+    "aucune_option": true,
+    "avant": {
+      "unmap_operations": 0,
+      "failed_zone_append_operations": 0,
+      "failed_wr_operations": 0,
+      "failed_rd_operations": 0,
+      "wr_bytes": 0,
+      "failed_unmap_operations": 0,
+      "failed_flush_operations": 0,
+      "invalid_unmap_operations": 0,
+      "flush_operations": 0,
+      "wr_operations": 0,
+      "unmap_bytes": 0,
+      "rd_bytes": 0,
+      "invalid_flush_operations": 0,
+      "zone_append_operations": 0,
+      "rd_operations": 0,
+      "zone_append_bytes": 0,
+      "invalid_zone_append_operations": 0,
+      "invalid_wr_operations": 0,
+      "invalid_rd_operations": 0
+    },
+    "apres": {
+      "unmap_operations": 0,
+      "failed_zone_append_operations": 0,
+      "failed_wr_operations": 0,
+      "failed_rd_operations": 0,
+      "wr_bytes": 0,
+      "failed_unmap_operations": 0,
+      "failed_flush_operations": 0,
+      "invalid_unmap_operations": 0,
+      "flush_operations": 0,
+      "wr_operations": 0,
+      "unmap_bytes": 0,
+      "rd_bytes": 46592,
+      "invalid_flush_operations": 0,
+      "zone_append_operations": 0,
+      "rd_operations": 58,
+      "zone_append_bytes": 0,
+      "invalid_zone_append_operations": 0,
+      "invalid_wr_operations": 0,
+      "invalid_rd_operations": 0
+    },
+    "disque_intact": true
+  },
+  "apres_arret": {
+    "initial": {
+      "PK": true,
+      "KEK": true,
+      "dbx": true,
+      "db": true
+    },
+    "calibration": {
+      "PK": true,
+      "KEK": true,
+      "dbx": true,
+      "db": true
+    },
+    "autorise": {
+      "PK": true,
+      "KEK": true,
+      "dbx": true,
+      "db": true
+    },
+    "modifie": {
+      "PK": true,
+      "KEK": true,
+      "dbx": true,
+      "db": true
+    }
+  },
+  "liberation": "2026-11-30T20:23:59.489797+00:00"
+}

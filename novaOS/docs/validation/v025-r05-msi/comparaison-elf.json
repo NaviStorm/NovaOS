@@ -1,0 +1,20 @@
+{
+  "images": [
+    {
+      "image": "99d5bb00ac1f64477361832bb35184ab43d71b2a44c2608300f2918a3f339549",
+      "noyau": "8871f6abaaa56b1fd1866aa06179e33144b6ebf7192d9306b841fa5feaedaf05",
+      "texte": "9408a72c7996e6ccc18877d8f646dda7d1a9d5c1d6d32ed9668804d2d19f3915",
+      "reconstruction": "76c604dcedeaf8448409877d9e81d14d9d58490ef1bcf6f208622ce14a4f61bb",
+      "efi": "c6072a51c5bc26c7d453e95fe8f584d46b75f7d000a0272e94523ecb8d35c24f"
+    },
+    {
+      "image": "668323329c3b28e3a227fbe0ffd3bd964879ffcc1df4cbb04507f69f785f9135",
+      "noyau": "814245db737e6d0f5fac56dc246123c666567f1443270a2241e15ad99718d62f",
+      "texte": "b1e64df620167b8eda38926f5ea33595cc959c1f2582ca9bdd5f11bd09e5fb95",
+      "reconstruction": "814245db737e6d0f5fac56dc246123c666567f1443270a2241e15ad99718d62f",
+      "efi": "d0e9d26fcee7f18e1b5564e13bb598cbcd8ed59759f0a1bb94f8d980bbcaa36a"
+    }
+  ],
+  "occurrences_elf_communes": 35,
+  "occurrences_differentes_dans_reconstruction": 14
+}

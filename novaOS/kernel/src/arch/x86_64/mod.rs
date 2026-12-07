@@ -1,7 +1,13 @@
 pub(crate) mod context;
 mod interrupts;
-mod keyboard;
+pub(crate) mod keyboard;
 mod lapic;
+#[cfg(feature="vtd-natif-q35")]
+pub(crate) use lapic::{mode_irq_ethernet, vecteur_vide, vecteur_local_vide};
+#[cfg(any(feature = "live-logs-6c-qemu", feature = "live-admission-a8"))]
+pub(crate) use lapic::releve_journal;
+#[cfg(feature = "live-apic-6b1")]
+pub(crate) use lapic::prepare as prepare_boot_timer;
 pub(crate) mod paging;
 mod ports;
 pub(crate) mod rtc;

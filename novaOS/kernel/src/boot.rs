@@ -49,6 +49,18 @@ macro_rules! request {
     };
 }
 
+// Limine 10.8.5 désactive les remappeurs x86 avant le saut si cette requête
+// manque. La crate 0.5 ne déclare pas encore ce type. Le dernier mot est la
+// réponse écrite par le chargeur. Son acquittement ne prouve pas l'isolation.
+#[cfg(all(target_arch = "x86_64", any(feature = "live-logs-6c", feature = "input-6d-xhci", feature = "live-admission-a8")))]
+#[used]
+#[unsafe(no_mangle)]
+#[unsafe(link_section = ".limine_requests")]
+static mut NOVA6C_KEEP_IOMMU: [u64; 6] = [
+    0xc7b1dd30df4c8b88, 0x0a82e883a194f07b,
+    0x8ebaabe51f490179, 0x2aa86a59ffb4ab0f, 0, 0,
+];
+
 request!(RSDP: limine::request::RsdpRequest = limine::request::RsdpRequest::new());
 #[cfg(target_arch = "aarch64")]
 request!(DTB: limine::request::DeviceTreeBlobRequest = limine::request::DeviceTreeBlobRequest::new());
@@ -57,8 +69,24 @@ request!(DTB: limine::request::DeviceTreeBlobRequest = limine::request::DeviceTr
 request!(EFI_TYPE: limine::request::FirmwareTypeRequest = limine::request::FirmwareTypeRequest::new());
 #[cfg(target_arch = "aarch64")]
 request!(EFI_SYSTEM: limine::request::EfiSystemTableRequest = limine::request::EfiSystemTableRequest::new());
-#[cfg(target_arch = "aarch64")]
+#[cfg(any(target_arch = "aarch64", all(target_arch = "x86_64", feature = "live-admission-a8")))]
 request!(EFI_MAP: limine::request::EfiMemoryMapRequest = limine::request::EfiMemoryMapRequest::new());
+
+#[cfg(all(target_arch = "x86_64", feature = "live-admission-a8"))]
+pub(crate) fn carte_mmio_a8() -> Result<(alloc::vec::Vec<u8>, usize), &'static str> {
+    let info = memory()?;
+    let map = EFI_MAP.get_response().ok_or("carte EFI absente")?;
+    let size = usize::try_from(map.memmap_size()).map_err(|_| "taille carte EFI")?;
+    let stride = usize::try_from(map.desc_size()).map_err(|_| "taille carte EFI")?;
+    if BASE.loaded_revision() != Some(3) || map.desc_version() != 1 ||
+        !(40..=256).contains(&stride) || !(stride..=64 * 1024).contains(&size)
+        || stride % 8 != 0 || size % stride != 0 { return Err("format carte EFI"); }
+    let pa = (map.memmap() as u64).checked_sub(info.offset).ok_or("adresse carte EFI")?;
+    let mut copy = alloc::vec::Vec::new();
+    copy.try_reserve_exact(size).map_err(|_| "taille carte EFI")?;
+    copy.resize(size, 0);
+    crate::memory::firmware::copier_remise(pa, &mut copy).then_some((copy, stride)).ok_or("provenance carte EFI Limine")
+}
 
 #[cfg(target_arch = "aarch64")]
 pub(crate) fn efi_tables() -> Option<(u64, &'static limine::response::EfiMemoryMapResponse)> {
@@ -93,6 +121,9 @@ request!(MAP: MemoryMapRequest = MemoryMapRequest::new());
 request!(HHDM: HhdmRequest = HhdmRequest::new());
 request!(IMAGE: ExecutableAddressRequest = ExecutableAddressRequest::new());
 request!(MODE: PagingModeRequest = PagingModeRequest::new().with_max_mode(Mode::FOUR_LEVEL));
+#[cfg(all(target_arch = "x86_64", any(feature = "live-smp-6b", feature = "vtd-natif-q35")))]
+request!(MP: limine::request::MpRequest = limine::request::MpRequest::new().with_flags(limine::mp::RequestFlags::X2APIC));
+#[cfg(not(all(target_arch = "x86_64", any(feature = "live-smp-6b", feature = "vtd-natif-q35"))))]
 request!(MP: limine::request::MpRequest = limine::request::MpRequest::new());
 pub(crate) fn processors() -> Option<&'static limine::response::MpResponse> {
     assert!(!RETIRED.load(core::sync::atomic::Ordering::Acquire));
@@ -106,6 +137,46 @@ pub struct MemoryInfo {
     pub offset: u64,
     pub physical_base: u64,
     pub virtual_base: u64,
+}
+
+#[cfg(all(target_arch = "x86_64", feature = "live-video-6a"))]
+pub(crate) fn surface_live(heritee: bool) -> Option<crate::hardware::framebuffer::Screen> {
+    use limine::memory_map::EntryType;
+    if RETIRED.load(core::sync::atomic::Ordering::Acquire) || BASE.loaded_revision() != Some(3) {
+        return None;
+    }
+    let fb = framebuffer().ok()?;
+    let s = crate::hardware::framebuffer::Screen::from_limine(&fb).ok()?;
+    let (base, bytes) = s.span();
+    let offset = HHDM.get_response()?.offset();
+    let pa = (base as u64).checked_sub(offset)?;
+    let fin = pa.checked_add(bytes as u64)?;
+    let map = MAP.get_response()?.entries();
+    if offset < 0xffff800000000000 || base % 4096 != 0
+        || (!cfg!(feature="live-admission-a8") && bytes > 128 * 1024 * 1024)
+        || map.len() > 4096
+    {
+        return None;
+    }
+    let mut couvert = false;
+    for e in map {
+        let end = e.base.checked_add(e.length)?;
+        if e.base < fin && pa < end {
+            if couvert || e.entry_type != EntryType::FRAMEBUFFER || e.base > pa || end < fin {
+                return None;
+            }
+            couvert = true;
+        }
+    }
+    if !couvert {
+        return None;
+    }
+    if heritee {
+        // Ce parcours lit seulement la carte et le HHDM. L'image peut manquer au relais.
+        let info = MemoryInfo { entries: map, offset, physical_base: 0, virtual_base: 0 };
+        crate::memory::surface_heritee(info, base as u64, pa, bytes)?;
+    }
+    Some(s)
 }
 
 pub fn memory() -> Result<MemoryInfo, &'static str> {
@@ -131,11 +202,29 @@ pub fn memory() -> Result<MemoryInfo, &'static str> {
     })
 }
 
-pub fn scenario() -> &'static [u8] {
+fn ligne_amorcage() -> &'static [u8] {
     assert!(!RETIRED.load(core::sync::atomic::Ordering::Acquire));
     CMDLINE
         .get_response()
         .map_or(&[], |r| r.cmdline().to_bytes())
+}
+
+#[cfg(all(target_arch = "x86_64", feature = "collecte-pci"))]
+pub(crate) fn sans_collecte() -> bool {
+    ligne_amorcage() == b"smp-test sans-qr"
+}
+
+#[cfg(all(target_arch = "x86_64", feature = "collecte-pci"))]
+pub(crate) fn qr_brut() -> bool {
+    ligne_amorcage() == b"smp-test qr-brut"
+}
+
+pub fn scenario() -> &'static [u8] {
+    #[cfg(all(target_arch = "x86_64", feature = "collecte-pci"))]
+    if sans_collecte() || qr_brut() {
+        return b"smp-test";
+    }
+    ligne_amorcage()
 }
 
 static RETIRED: core::sync::atomic::AtomicBool = core::sync::atomic::AtomicBool::new(false);
@@ -147,7 +236,87 @@ pub(crate) fn handoff() -> (
     Result<crate::hardware::framebuffer::Screen, &'static str>,
 ) {
     let args = scenario().to_vec();
+    #[cfg(all(target_arch = "x86_64", feature = "live-video-6a"))]
+    let screen = surface_live(false).ok_or("Surface Live indisponible.");
+    #[cfg(not(all(target_arch = "x86_64", feature = "live-video-6a")))]
     let screen = framebuffer().and_then(|f| crate::hardware::framebuffer::Screen::from_limine(&f));
     RETIRED.store(true, core::sync::atomic::Ordering::Release);
     (args, screen)
+}
+
+#[cfg(all(target_arch = "x86_64", feature = "live-admission-a8"))]
+pub(crate) fn inventaire_a8() -> Option<alloc::vec::Vec<u8>> {
+    #[used]
+    #[unsafe(link_section = ".limine_requests")]
+    static mut REQUETE: [u64; 6] = [
+        0xc7b1dd30df4c8b88, 0x0a82e883a194f07b,
+        0x5cb79cd754046d65, 0x82744d08107e721b, 0, 0,
+    ];
+    let info = memory().ok()?;
+    // La réponse Limine est une adresse HHDM. Copier via le mappeur RO/NX de la HAL.
+    let va = unsafe { core::ptr::read_volatile((&raw const REQUETE).cast::<u64>().add(5)) };
+    let pa = va.checked_sub(info.offset)?;
+    let mut hdr=[0u8; 84];
+    if pa==0 || !crate::memory::firmware::copier_remise(pa,&mut hdr) {return None;}
+    let n=if hdr.starts_with(b"NVPCIR02") {
+        let n=u32::from_le_bytes(hdr[80..84].try_into().ok()?) as usize;
+        (136..=crate::admission_a8::rapport::BUDGET).contains(&n).then_some(n)?
+    } else {4096};
+    let mut copie=alloc::vec::Vec::new();
+    copie.try_reserve_exact(n).ok()?;
+    copie.resize(n,0);
+    (crate::memory::firmware::copier_remise(pa,&mut copie) && copie[..84]==hdr).then_some(copie)
+}
+
+
+#[cfg(all(target_arch = "x86_64", feature = "collecte-pci"))]
+pub(crate) fn collecte_pci() -> Option<alloc::vec::Vec<u8>> {
+    #[used]
+    #[unsafe(link_section = ".limine_requests")]
+    static mut REQUEST: [u64; 6] = [
+        0xc7b1dd30df4c8b88, 0x0a82e883a194f07b,
+        0x06cdd9c3d026ab7a, 0x9ab44f4174a8f930, 0, 0,
+    ];
+    let va = unsafe { core::ptr::read_volatile((&raw const REQUEST).cast::<u64>().add(5)) };
+    let pa = va.checked_sub(memory().ok()?.offset)?;
+    let mut hdr = [0;16];
+    if pa==0 || !crate::memory::firmware::copier_remise(pa,&mut hdr) || &hdr[..8]!=b"NVPCID01" {
+        return None;
+    }
+    let n=u32::from_le_bytes(hdr[8..12].try_into().ok()?) as usize;
+    if !(16..=(1<<20)+16).contains(&n) { return None; }
+    let mut data=alloc::vec::Vec::new();
+    data.try_reserve_exact(n).ok()?;
+    data.resize(n,0);
+    (crate::memory::firmware::copier_remise(pa,&mut data) && data[..16]==hdr).then_some(data)
+}
+
+
+#[cfg(all(target_arch = "x86_64", feature = "novalogs-usb-natif"))]
+pub(crate) fn origine_usb() -> Result<crate::admission_a8::usb::Origine, &'static str> {
+    use crate::admission_a8::usb::{OCTETS_BAR, Origine, taille_remise};
+    #[used]
+    #[unsafe(link_section = ".limine_requests")]
+    static mut REQUEST: [u64; 6] = [
+        0xc7b1dd30df4c8b88, 0x0a82e883a194f07b,
+        0x9b54b760e71fa025, 0xb473d20fc5378e69, 1, 0,
+    ];
+    let va = unsafe { core::ptr::read_volatile((&raw const REQUEST).cast::<u64>().add(5)) };
+    let pa = va.checked_sub(memory()?.offset).filter(|p| *p != 0).ok_or("remise USB absente")?;
+    let mut hdr = [0; OCTETS_BAR];
+    if !crate::memory::firmware::copier_remise(pa,&mut hdr) { return Err("entete USB inaccessible"); }
+    let taille = taille_remise(&hdr)?;
+    let tampon = || -> Result<_, &'static str> {
+        let mut v = alloc::vec::Vec::new();
+        v.try_reserve_exact(taille).map_err(|_| "memoire remise USB")?;
+        v.resize(taille,0);
+        Ok(v)
+    };
+    let mut copie = tampon()?;
+    let mut verification = tampon()?;
+    if !crate::memory::firmware::copier_remise(pa, &mut copie)
+        || !crate::memory::firmware::copier_remise(pa, &mut verification) || copie != verification || copie[..OCTETS_BAR] != hdr {
+        return Err("remise USB instable ou inaccessible");
+    }
+    Origine::lire(&copie)
 }

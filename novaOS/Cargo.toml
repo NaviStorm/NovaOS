@@ -1,5 +1,6 @@
 [workspace]
 members = ["kernel", "libs/nova-system"]
+exclude = ["boot/diagnostic-5u"]
 resolver = "3"
 
 [profile.dev]

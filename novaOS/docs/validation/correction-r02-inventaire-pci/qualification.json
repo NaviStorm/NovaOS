@@ -1,0 +1,377 @@
+{
+  "armvirt": {
+    "arm-smp-1": {
+      "code_lecture_seule": true,
+      "cpu": 1,
+      "lignes": [
+        [
+          "0",
+          "0",
+          "34"
+        ]
+      ],
+      "rendezvous": 1,
+      "sha256": [
+        "47765fe344818cbc464b1c14ae658fb4b854f5c2ceffa982411731eb4865594d",
+        "b3b855c5a80310168051164986855692d1bdb06e67619856177965cd87c6774f",
+        "5841f82f691919ef27cd083438fdd7ac1a3aba2a61be5144445aba9ae8cb35f9"
+      ]
+    },
+    "arm-smp-2": {
+      "code_lecture_seule": true,
+      "cpu": 2,
+      "lignes": [
+        [
+          "0",
+          "0",
+          "40"
+        ],
+        [
+          "1",
+          "1",
+          "40"
+        ]
+      ],
+      "rendezvous": 3,
+      "sha256": [
+        "47765fe344818cbc464b1c14ae658fb4b854f5c2ceffa982411731eb4865594d",
+        "b3b855c5a80310168051164986855692d1bdb06e67619856177965cd87c6774f",
+        "5841f82f691919ef27cd083438fdd7ac1a3aba2a61be5144445aba9ae8cb35f9"
+      ]
+    },
+    "arm-smp-4": {
+      "code_lecture_seule": true,
+      "cpu": 4,
+      "lignes": [
+        [
+          "0",
+          "0",
+          "52"
+        ],
+        [
+          "1",
+          "1",
+          "52"
+        ],
+        [
+          "2",
+          "2",
+          "52"
+        ],
+        [
+          "3",
+          "3",
+          "52"
+        ]
+      ],
+      "rendezvous": 15,
+      "sha256": [
+        "47765fe344818cbc464b1c14ae658fb4b854f5c2ceffa982411731eb4865594d",
+        "b3b855c5a80310168051164986855692d1bdb06e67619856177965cd87c6774f",
+        "5841f82f691919ef27cd083438fdd7ac1a3aba2a61be5144445aba9ae8cb35f9"
+      ]
+    },
+    "arm-smp-8": {
+      "code_lecture_seule": true,
+      "cpu": 8,
+      "lignes": [
+        [
+          "0",
+          "0",
+          "87"
+        ],
+        [
+          "1",
+          "1",
+          "96"
+        ],
+        [
+          "2",
+          "2",
+          "96"
+        ],
+        [
+          "3",
+          "3",
+          "97"
+        ],
+        [
+          "4",
+          "4",
+          "95"
+        ],
+        [
+          "5",
+          "5",
+          "95"
+        ],
+        [
+          "6",
+          "6",
+          "97"
+        ],
+        [
+          "7",
+          "7",
+          "97"
+        ]
+      ],
+      "rendezvous": 255,
+      "sha256": [
+        "47765fe344818cbc464b1c14ae658fb4b854f5c2ceffa982411731eb4865594d",
+        "b3b855c5a80310168051164986855692d1bdb06e67619856177965cd87c6774f",
+        "5841f82f691919ef27cd083438fdd7ac1a3aba2a61be5144445aba9ae8cb35f9"
+      ]
+    }
+  },
+  "base": "d668cb727ac98b6ce7a206372007510cee0bb70f",
+  "hotes": {
+    "mmio-arm64": 14,
+    "mmio-x86_64": 14,
+    "photo-arm64": 2,
+    "photo-x86_64": 2,
+    "registres-arm64": 5,
+    "registres-x86_64": 5,
+    "remise-arm64": 8,
+    "remise-x86_64": 8
+  },
+  "q35": {
+    "ancien_fragment": {
+      "fixture": {
+        "base": 215052288,
+        "coupure": 4224,
+        "entrees_avant": 40,
+        "longueur": 6254592,
+        "type": 6
+      },
+      "image": "f34db95b5f12cfc2575754a67d04a03c6bdf2c0786aec31b0d91667cd78a4025"
+    },
+    "ancien_standard": {
+      "apics": [
+        0,
+        2,
+        4,
+        6
+      ],
+      "cpu": 4,
+      "fixture": null,
+      "image": "f34db95b5f12cfc2575754a67d04a03c6bdf2c0786aec31b0d91667cd78a4025",
+      "lapic": [
+        "SMP LAPIC xAPIC"
+      ],
+      "pixels": {
+        "divergents": 0,
+        "echelle": 1,
+        "hauteur": 2048,
+        "largeur": 2048,
+        "lignes": 65,
+        "pixels": 4194304
+      },
+      "ram": 384,
+      "topologie": "1,maxcpus=8,sockets=1,cores=4,threads=2"
+    },
+    "huit": {
+      "apics": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "cpu": 8,
+      "fixture": null,
+      "image": "2d20959e0038442ab5c37fc4ec473f4c308cce63911856c19884dce1d1a29ae0",
+      "lapic": [
+        "SMP LAPIC x2APIC"
+      ],
+      "pixels": {
+        "divergents": 0,
+        "echelle": 1,
+        "hauteur": 2048,
+        "largeur": 2048,
+        "lignes": 65,
+        "pixels": 4194304
+      },
+      "ram": 640,
+      "topologie": "8,sockets=1,cores=4,threads=2"
+    },
+    "mono": {
+      "apics": [
+        0
+      ],
+      "cpu": 1,
+      "fixture": null,
+      "image": "2d20959e0038442ab5c37fc4ec473f4c308cce63911856c19884dce1d1a29ae0",
+      "lapic": [
+        "SMP LAPIC xAPIC"
+      ],
+      "pixels": {
+        "divergents": 0,
+        "echelle": 1,
+        "hauteur": 2048,
+        "largeur": 2048,
+        "lignes": 65,
+        "pixels": 4194304
+      },
+      "ram": 384,
+      "topologie": "1"
+    },
+    "qr": {
+      "cpu": 2,
+      "fixture": null,
+      "image": "2d20959e0038442ab5c37fc4ec473f4c308cce63911856c19884dce1d1a29ae0",
+      "lapic": [
+        "SMP LAPIC xAPIC"
+      ],
+      "pixels": {
+        "divergents": 0,
+        "echelle": 1,
+        "hauteur": 2048,
+        "largeur": 2048,
+        "lignes": 66,
+        "pixels": 4194304
+      },
+      "ram": 384,
+      "topologie": "2"
+    },
+    "qr_ancien": {
+      "apics": [
+        0,
+        2,
+        4,
+        6
+      ],
+      "cpu": 4,
+      "fixture": null,
+      "image": "f34db95b5f12cfc2575754a67d04a03c6bdf2c0786aec31b0d91667cd78a4025",
+      "lapic": [
+        "SMP LAPIC xAPIC"
+      ],
+      "pixels": {
+        "divergents": 0,
+        "echelle": 1,
+        "hauteur": 2048,
+        "largeur": 2048,
+        "lignes": 66,
+        "pixels": 4194304
+      },
+      "ram": 384,
+      "topologie": "1,maxcpus=8,sockets=1,cores=4,threads=2"
+    },
+    "qr_fragment": {
+      "apics": [
+        0,
+        2,
+        4,
+        6
+      ],
+      "cpu": 4,
+      "fixture": {
+        "base": 214953984,
+        "coupure": 4224,
+        "entrees_avant": 40,
+        "longueur": 6303744,
+        "type": 6
+      },
+      "image": "2d20959e0038442ab5c37fc4ec473f4c308cce63911856c19884dce1d1a29ae0",
+      "lapic": [
+        "SMP LAPIC xAPIC"
+      ],
+      "pixels": {
+        "divergents": 0,
+        "echelle": 1,
+        "hauteur": 2048,
+        "largeur": 2048,
+        "lignes": 66,
+        "pixels": 4194304
+      },
+      "ram": 384,
+      "topologie": "1,maxcpus=8,sockets=1,cores=4,threads=2"
+    },
+    "six": {
+      "apics": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        6
+      ],
+      "cpu": 6,
+      "fixture": null,
+      "image": "2d20959e0038442ab5c37fc4ec473f4c308cce63911856c19884dce1d1a29ae0",
+      "lapic": [
+        "SMP LAPIC xAPIC"
+      ],
+      "pixels": {
+        "divergents": 0,
+        "echelle": 1,
+        "hauteur": 2048,
+        "largeur": 2048,
+        "lignes": 65,
+        "pixels": 4194304
+      },
+      "ram": 512,
+      "topologie": "6,sockets=2,cores=3,threads=1"
+    },
+    "standard": {
+      "cpu": 4,
+      "fixture": null,
+      "image": "2d20959e0038442ab5c37fc4ec473f4c308cce63911856c19884dce1d1a29ae0",
+      "lapic": [
+        "SMP LAPIC xAPIC"
+      ],
+      "pixels": {
+        "divergents": 0,
+        "echelle": 1,
+        "hauteur": 2048,
+        "largeur": 2048,
+        "lignes": 65,
+        "pixels": 4194304
+      },
+      "ram": 384,
+      "topologie": "4"
+    },
+    "standard_fragment": {
+      "apics": [
+        0,
+        2,
+        4,
+        6
+      ],
+      "cpu": 4,
+      "fixture": {
+        "base": 214953984,
+        "coupure": 4224,
+        "entrees_avant": 40,
+        "longueur": 6303744,
+        "type": 6
+      },
+      "image": "2d20959e0038442ab5c37fc4ec473f4c308cce63911856c19884dce1d1a29ae0",
+      "lapic": [
+        "SMP LAPIC xAPIC"
+      ],
+      "pixels": {
+        "divergents": 0,
+        "echelle": 1,
+        "hauteur": 2048,
+        "largeur": 2048,
+        "lignes": 65,
+        "pixels": 4194304
+      },
+      "ram": 384,
+      "topologie": "1,maxcpus=8,sockets=1,cores=4,threads=2"
+    }
+  },
+  "sha256": "2d20959e0038442ab5c37fc4ec473f4c308cce63911856c19884dce1d1a29ae0",
+  "stage": {
+    "BOOTX64.EFI": "84dbbfd2d74f3d6b0d66bebfbf0ee79ff9eccd7e6beca99ebeb52ab82e308f2c",
+    "NOVAOS.ELF": "e7ef1fd0f8b39ab34cf89bfb26e5a27abab7c4234b37fce09a107e9fe1b38709",
+    "TIERS.TXT": "761c68d05daaeb98fa8eda7cb8f77f19a62210eeee63238fc008a2d29702a822",
+    "limine.conf": "31fa895079b72a8af238df1c1ba59039c60a2ee2b7d0c0656a1c035e1a8c93ab"
+  },
+  "taille": 4005560320
+}

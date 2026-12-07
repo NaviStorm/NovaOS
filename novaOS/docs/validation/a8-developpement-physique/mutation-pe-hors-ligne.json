@@ -1,0 +1,12 @@
+{
+  "type": "comparaison Authenticode en RAM",
+  "pe": "372dd3c3eb63966c2fa853c8542dd5fdc06e257dbb5273d60fee1fbe9af8473b",
+  "table_certificats_octets": 0,
+  "offset_fichier": 4096,
+  "operation": "XOR 1 dans .text",
+  "admis": "6105e61053e93632094bfd1bc89d6bce9e251db3bc928377c9d34e5c4793e473",
+  "altere": "8cb82e4f070e2308239227449f70403f992cdebfa80d92dd8aecac8cedeb970c",
+  "empreintes_presentes_db_originale": 0,
+  "ajout_unique_applicable_a_la_mutation": false,
+  "nouveau_demarrage_de_refus": false
+}

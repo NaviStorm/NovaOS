@@ -1,0 +1,631 @@
+{
+  "cas": {
+    "clone": {
+      "image": "a4fac80fe582fa03aca297258e08340f3ee31c232d87878dca4802ca73686964",
+      "statut_ebs": 0,
+      "signature_5q": true,
+      "nova_start": true,
+      "refus_geometrie": null,
+      "autorite_6c": {
+        "admis": false,
+        "cas": "clone",
+        "liberation": [
+          13866238887481166,
+          2393,
+          2393,
+          145120,
+          1,
+          512
+        ],
+        "zones": []
+      },
+      "canaris_intacts": true,
+      "ecritures_natives": 0,
+      "compteurs_fin": {
+        "clone6c": {
+          "flush_operations": 0,
+          "rd_bytes": 0,
+          "rd_operations": 0,
+          "unmap_operations": 0,
+          "wr_bytes": 0,
+          "wr_operations": 0
+        },
+        "interne": {
+          "flush_operations": 0,
+          "rd_bytes": 0,
+          "rd_operations": 0,
+          "unmap_operations": 0,
+          "wr_bytes": 0,
+          "wr_operations": 0
+        },
+        "sata6c": {
+          "flush_operations": 0,
+          "rd_bytes": 0,
+          "rd_operations": 0,
+          "unmap_operations": 0,
+          "wr_bytes": 0,
+          "wr_operations": 0
+        },
+        "usb5n": {
+          "flush_operations": 0,
+          "rd_bytes": 42419200,
+          "rd_operations": 790,
+          "unmap_operations": 0,
+          "wr_bytes": 0,
+          "wr_operations": 0
+        }
+      },
+      "compteurs_avant_retrait": null,
+      "historique_avant": [
+        [
+          "libre",
+          "8a4809d22cb917b7b84c6486b6085980042b6b2e3b7e354a31b12245388d2c34"
+        ],
+        [
+          "libre",
+          "8a4809d22cb917b7b84c6486b6085980042b6b2e3b7e354a31b12245388d2c34"
+        ],
+        [
+          "libre",
+          "8a4809d22cb917b7b84c6486b6085980042b6b2e3b7e354a31b12245388d2c34"
+        ],
+        [
+          "libre",
+          "8a4809d22cb917b7b84c6486b6085980042b6b2e3b7e354a31b12245388d2c34"
+        ],
+        [
+          "libre",
+          "8a4809d22cb917b7b84c6486b6085980042b6b2e3b7e354a31b12245388d2c34"
+        ],
+        [
+          "libre",
+          "8a4809d22cb917b7b84c6486b6085980042b6b2e3b7e354a31b12245388d2c34"
+        ],
+        [
+          "libre",
+          "8a4809d22cb917b7b84c6486b6085980042b6b2e3b7e354a31b12245388d2c34"
+        ],
+        [
+          "libre",
+          "8a4809d22cb917b7b84c6486b6085980042b6b2e3b7e354a31b12245388d2c34"
+        ]
+      ],
+      "historique_apres": [
+        [
+          "libre",
+          "8a4809d22cb917b7b84c6486b6085980042b6b2e3b7e354a31b12245388d2c34"
+        ],
+        [
+          "libre",
+          "8a4809d22cb917b7b84c6486b6085980042b6b2e3b7e354a31b12245388d2c34"
+        ],
+        [
+          "libre",
+          "8a4809d22cb917b7b84c6486b6085980042b6b2e3b7e354a31b12245388d2c34"
+        ],
+        [
+          "libre",
+          "8a4809d22cb917b7b84c6486b6085980042b6b2e3b7e354a31b12245388d2c34"
+        ],
+        [
+          "libre",
+          "8a4809d22cb917b7b84c6486b6085980042b6b2e3b7e354a31b12245388d2c34"
+        ],
+        [
+          "libre",
+          "8a4809d22cb917b7b84c6486b6085980042b6b2e3b7e354a31b12245388d2c34"
+        ],
+        [
+          "libre",
+          "8a4809d22cb917b7b84c6486b6085980042b6b2e3b7e354a31b12245388d2c34"
+        ],
+        [
+          "libre",
+          "8a4809d22cb917b7b84c6486b6085980042b6b2e3b7e354a31b12245388d2c34"
+        ]
+      ],
+      "journal_natif": {
+        "ecritures": [],
+        "etat_hist": [
+          "libre",
+          "libre",
+          "libre",
+          "libre",
+          "libre",
+          "libre",
+          "libre",
+          "libre"
+        ],
+        "octets_usb": 0,
+        "refus": [],
+        "secteur_hors_zone_modifie": false,
+        "serie": [],
+        "synchronisations": 0
+      },
+      "tables_admission": "c9a58837ce66bfee5dc912b345bdd920b7f74f301da88b02d0d0430903ac6eaf",
+      "tables_sha256": "c9a58837ce66bfee5dc912b345bdd920b7f74f301da88b02d0d0430903ac6eaf",
+      "flash_avant": "8c09b326b45951f539619b4d0f33e5e8fdbafa1cca9b173468f9df7e4a7725e0",
+      "flash_apres": "bf488b1e36dcc42746d600aa4f04aca79b43745e130b658e3ea0c7ebe278950c",
+      "bases_verifiees": [
+        "PK",
+        "KEK",
+        "db",
+        "dbx",
+        "SecureBootEnable",
+        "CustomMode"
+      ]
+    },
+    "fat-corrompue": {
+      "image": "fb898a917bd289f456eab0dbde2e54fd748b725820ff7b528264bcbcbaea753d",
+      "statut_ebs": 0,
+      "signature_5q": true,
+      "nova_start": true,
+      "refus_geometrie": "M\u00e9tadonn\u00e9es FAT inattendues",
+      "autorite_6c": {
+        "admis": false,
+        "cas": "fat-corrompue",
+        "liberation": [
+          13866238887481166,
+          2393,
+          2393,
+          145120,
+          1,
+          512
+        ],
+        "zones": []
+      },
+      "canaris_intacts": true,
+      "ecritures_natives": 0,
+      "compteurs_fin": {
+        "interne": {
+          "flush_operations": 0,
+          "rd_bytes": 0,
+          "rd_operations": 0,
+          "unmap_operations": 0,
+          "wr_bytes": 0,
+          "wr_operations": 0
+        },
+        "sata6c": {
+          "flush_operations": 0,
+          "rd_bytes": 0,
+          "rd_operations": 0,
+          "unmap_operations": 0,
+          "wr_bytes": 0,
+          "wr_operations": 0
+        },
+        "usb5n": {
+          "flush_operations": 0,
+          "rd_bytes": 42419200,
+          "rd_operations": 790,
+          "unmap_operations": 0,
+          "wr_bytes": 0,
+          "wr_operations": 0
+        }
+      },
+      "compteurs_avant_retrait": null,
+      "historique_avant": [],
+      "historique_apres": [],
+      "journal_natif": {
+        "ecritures": [],
+        "etat_hist": [],
+        "octets_usb": 0,
+        "refus": [],
+        "secteur_hors_zone_modifie": false,
+        "serie": [],
+        "synchronisations": 0
+      },
+      "tables_admission": "c9a58837ce66bfee5dc912b345bdd920b7f74f301da88b02d0d0430903ac6eaf",
+      "tables_sha256": "c9a58837ce66bfee5dc912b345bdd920b7f74f301da88b02d0d0430903ac6eaf",
+      "flash_avant": "4d2fd5e1d1aebef203564f017450d6b704a988493da903fb411979f328bcae82",
+      "flash_apres": "7ed52086a9fdf20c422ffe37c1fc6695a59e5dc28c27dac8a82ea3f386c8699c",
+      "bases_verifiees": [
+        "PK",
+        "KEK",
+        "db",
+        "dbx",
+        "SecureBootEnable",
+        "CustomMode"
+      ]
+    },
+    "lecture-seule": {
+      "image": "a4fac80fe582fa03aca297258e08340f3ee31c232d87878dca4802ca73686964",
+      "statut_ebs": 0,
+      "signature_5q": true,
+      "nova_start": true,
+      "refus_geometrie": null,
+      "autorite_6c": {
+        "admis": false,
+        "cas": "lecture-seule",
+        "liberation": [
+          13866238887481166,
+          2393,
+          2393,
+          145120,
+          1,
+          512
+        ],
+        "zones": []
+      },
+      "canaris_intacts": true,
+      "ecritures_natives": 0,
+      "compteurs_fin": {
+        "interne": {
+          "flush_operations": 0,
+          "rd_bytes": 0,
+          "rd_operations": 0,
+          "unmap_operations": 0,
+          "wr_bytes": 0,
+          "wr_operations": 0
+        },
+        "sata6c": {
+          "flush_operations": 0,
+          "rd_bytes": 0,
+          "rd_operations": 0,
+          "unmap_operations": 0,
+          "wr_bytes": 0,
+          "wr_operations": 0
+        },
+        "usb5n": {
+          "flush_operations": 0,
+          "rd_bytes": 42419200,
+          "rd_operations": 790,
+          "unmap_operations": 0,
+          "wr_bytes": 0,
+          "wr_operations": 0
+        }
+      },
+      "compteurs_avant_retrait": null,
+      "historique_avant": [
+        [
+          "libre",
+          "8a4809d22cb917b7b84c6486b6085980042b6b2e3b7e354a31b12245388d2c34"
+        ],
+        [
+          "libre",
+          "8a4809d22cb917b7b84c6486b6085980042b6b2e3b7e354a31b12245388d2c34"
+        ],
+        [
+          "libre",
+          "8a4809d22cb917b7b84c6486b6085980042b6b2e3b7e354a31b12245388d2c34"
+        ],
+        [
+          "libre",
+          "8a4809d22cb917b7b84c6486b6085980042b6b2e3b7e354a31b12245388d2c34"
+        ],
+        [
+          "libre",
+          "8a4809d22cb917b7b84c6486b6085980042b6b2e3b7e354a31b12245388d2c34"
+        ],
+        [
+          "libre",
+          "8a4809d22cb917b7b84c6486b6085980042b6b2e3b7e354a31b12245388d2c34"
+        ],
+        [
+          "libre",
+          "8a4809d22cb917b7b84c6486b6085980042b6b2e3b7e354a31b12245388d2c34"
+        ],
+        [
+          "libre",
+          "8a4809d22cb917b7b84c6486b6085980042b6b2e3b7e354a31b12245388d2c34"
+        ]
+      ],
+      "historique_apres": [
+        [
+          "libre",
+          "8a4809d22cb917b7b84c6486b6085980042b6b2e3b7e354a31b12245388d2c34"
+        ],
+        [
+          "libre",
+          "8a4809d22cb917b7b84c6486b6085980042b6b2e3b7e354a31b12245388d2c34"
+        ],
+        [
+          "libre",
+          "8a4809d22cb917b7b84c6486b6085980042b6b2e3b7e354a31b12245388d2c34"
+        ],
+        [
+          "libre",
+          "8a4809d22cb917b7b84c6486b6085980042b6b2e3b7e354a31b12245388d2c34"
+        ],
+        [
+          "libre",
+          "8a4809d22cb917b7b84c6486b6085980042b6b2e3b7e354a31b12245388d2c34"
+        ],
+        [
+          "libre",
+          "8a4809d22cb917b7b84c6486b6085980042b6b2e3b7e354a31b12245388d2c34"
+        ],
+        [
+          "libre",
+          "8a4809d22cb917b7b84c6486b6085980042b6b2e3b7e354a31b12245388d2c34"
+        ],
+        [
+          "libre",
+          "8a4809d22cb917b7b84c6486b6085980042b6b2e3b7e354a31b12245388d2c34"
+        ]
+      ],
+      "journal_natif": {
+        "ecritures": [],
+        "etat_hist": [
+          "libre",
+          "libre",
+          "libre",
+          "libre",
+          "libre",
+          "libre",
+          "libre",
+          "libre"
+        ],
+        "octets_usb": 0,
+        "refus": [],
+        "secteur_hors_zone_modifie": false,
+        "serie": [],
+        "synchronisations": 0
+      },
+      "tables_admission": "c9a58837ce66bfee5dc912b345bdd920b7f74f301da88b02d0d0430903ac6eaf",
+      "tables_sha256": "c9a58837ce66bfee5dc912b345bdd920b7f74f301da88b02d0d0430903ac6eaf",
+      "flash_avant": "54785945986aeda03bb0948c9fec6671f661a6e97c399ff3cc27de462d1f3c81",
+      "flash_apres": "d552f36aa8a370055e81ac986168e906765d8794be4d0a0823620940d0fb435f",
+      "bases_verifiees": [
+        "PK",
+        "KEK",
+        "db",
+        "dbx",
+        "SecureBootEnable",
+        "CustomMode"
+      ]
+    },
+    "partition-absente": {
+      "image": "9ec0d70491ddd0ba337829085f1395cd105da2942182f96b50102e346fc695ab",
+      "statut_ebs": 0,
+      "signature_5q": true,
+      "nova_start": true,
+      "refus_geometrie": "Partition ambigu\u00eb",
+      "autorite_6c": {
+        "admis": false,
+        "cas": "partition-absente",
+        "liberation": [
+          13866238887481166,
+          2366,
+          2366,
+          144688,
+          1,
+          512
+        ],
+        "zones": []
+      },
+      "canaris_intacts": true,
+      "ecritures_natives": 0,
+      "compteurs_fin": {
+        "interne": {
+          "flush_operations": 0,
+          "rd_bytes": 0,
+          "rd_operations": 0,
+          "unmap_operations": 0,
+          "wr_bytes": 0,
+          "wr_operations": 0
+        },
+        "sata6c": {
+          "flush_operations": 0,
+          "rd_bytes": 0,
+          "rd_operations": 0,
+          "unmap_operations": 0,
+          "wr_bytes": 0,
+          "wr_operations": 0
+        },
+        "usb5n": {
+          "flush_operations": 0,
+          "rd_bytes": 42348544,
+          "rd_operations": 781,
+          "unmap_operations": 0,
+          "wr_bytes": 0,
+          "wr_operations": 0
+        }
+      },
+      "compteurs_avant_retrait": null,
+      "historique_avant": [],
+      "historique_apres": [],
+      "journal_natif": {
+        "ecritures": [],
+        "etat_hist": [],
+        "octets_usb": 0,
+        "refus": [],
+        "secteur_hors_zone_modifie": false,
+        "serie": [],
+        "synchronisations": 0
+      },
+      "tables_admission": "c9a58837ce66bfee5dc912b345bdd920b7f74f301da88b02d0d0430903ac6eaf",
+      "tables_sha256": "c9a58837ce66bfee5dc912b345bdd920b7f74f301da88b02d0d0430903ac6eaf",
+      "flash_avant": "d552f36aa8a370055e81ac986168e906765d8794be4d0a0823620940d0fb435f",
+      "flash_apres": "4d2fd5e1d1aebef203564f017450d6b704a988493da903fb411979f328bcae82",
+      "bases_verifiees": [
+        "PK",
+        "KEK",
+        "db",
+        "dbx",
+        "SecureBootEnable",
+        "CustomMode"
+      ]
+    },
+    "substitution": {
+      "image": "a4fac80fe582fa03aca297258e08340f3ee31c232d87878dca4802ca73686964",
+      "statut_ebs": 0,
+      "signature_5q": true,
+      "nova_start": true,
+      "refus_geometrie": null,
+      "autorite_6c": {
+        "admis": false,
+        "cas": "substitution",
+        "liberation": [
+          13866238887481166,
+          2393,
+          2393,
+          145120,
+          1,
+          512
+        ],
+        "zones": []
+      },
+      "canaris_intacts": true,
+      "ecritures_natives": 0,
+      "compteurs_fin": {
+        "clone6c": {
+          "flush_operations": 0,
+          "rd_bytes": 0,
+          "rd_operations": 0,
+          "unmap_operations": 0,
+          "wr_bytes": 0,
+          "wr_operations": 0
+        },
+        "interne": {
+          "flush_operations": 0,
+          "rd_bytes": 0,
+          "rd_operations": 0,
+          "unmap_operations": 0,
+          "wr_bytes": 0,
+          "wr_operations": 0
+        },
+        "sata6c": {
+          "flush_operations": 0,
+          "rd_bytes": 0,
+          "rd_operations": 0,
+          "unmap_operations": 0,
+          "wr_bytes": 0,
+          "wr_operations": 0
+        }
+      },
+      "compteurs_avant_retrait": {
+        "clone6c": {
+          "flush_operations": 0,
+          "rd_bytes": 0,
+          "rd_operations": 0,
+          "unmap_operations": 0,
+          "wr_bytes": 0,
+          "wr_operations": 0
+        },
+        "interne": {
+          "flush_operations": 0,
+          "rd_bytes": 0,
+          "rd_operations": 0,
+          "unmap_operations": 0,
+          "wr_bytes": 0,
+          "wr_operations": 0
+        },
+        "sata6c": {
+          "flush_operations": 0,
+          "rd_bytes": 0,
+          "rd_operations": 0,
+          "unmap_operations": 0,
+          "wr_bytes": 0,
+          "wr_operations": 0
+        },
+        "usb5n": {
+          "flush_operations": 0,
+          "rd_bytes": 42419200,
+          "rd_operations": 790,
+          "unmap_operations": 0,
+          "wr_bytes": 0,
+          "wr_operations": 0
+        }
+      },
+      "historique_avant": [
+        [
+          "libre",
+          "8a4809d22cb917b7b84c6486b6085980042b6b2e3b7e354a31b12245388d2c34"
+        ],
+        [
+          "libre",
+          "8a4809d22cb917b7b84c6486b6085980042b6b2e3b7e354a31b12245388d2c34"
+        ],
+        [
+          "libre",
+          "8a4809d22cb917b7b84c6486b6085980042b6b2e3b7e354a31b12245388d2c34"
+        ],
+        [
+          "libre",
+          "8a4809d22cb917b7b84c6486b6085980042b6b2e3b7e354a31b12245388d2c34"
+        ],
+        [
+          "libre",
+          "8a4809d22cb917b7b84c6486b6085980042b6b2e3b7e354a31b12245388d2c34"
+        ],
+        [
+          "libre",
+          "8a4809d22cb917b7b84c6486b6085980042b6b2e3b7e354a31b12245388d2c34"
+        ],
+        [
+          "libre",
+          "8a4809d22cb917b7b84c6486b6085980042b6b2e3b7e354a31b12245388d2c34"
+        ],
+        [
+          "libre",
+          "8a4809d22cb917b7b84c6486b6085980042b6b2e3b7e354a31b12245388d2c34"
+        ]
+      ],
+      "historique_apres": [
+        [
+          "libre",
+          "8a4809d22cb917b7b84c6486b6085980042b6b2e3b7e354a31b12245388d2c34"
+        ],
+        [
+          "libre",
+          "8a4809d22cb917b7b84c6486b6085980042b6b2e3b7e354a31b12245388d2c34"
+        ],
+        [
+          "libre",
+          "8a4809d22cb917b7b84c6486b6085980042b6b2e3b7e354a31b12245388d2c34"
+        ],
+        [
+          "libre",
+          "8a4809d22cb917b7b84c6486b6085980042b6b2e3b7e354a31b12245388d2c34"
+        ],
+        [
+          "libre",
+          "8a4809d22cb917b7b84c6486b6085980042b6b2e3b7e354a31b12245388d2c34"
+        ],
+        [
+          "libre",
+          "8a4809d22cb917b7b84c6486b6085980042b6b2e3b7e354a31b12245388d2c34"
+        ],
+        [
+          "libre",
+          "8a4809d22cb917b7b84c6486b6085980042b6b2e3b7e354a31b12245388d2c34"
+        ],
+        [
+          "libre",
+          "8a4809d22cb917b7b84c6486b6085980042b6b2e3b7e354a31b12245388d2c34"
+        ]
+      ],
+      "journal_natif": {
+        "ecritures": [],
+        "etat_hist": [
+          "libre",
+          "libre",
+          "libre",
+          "libre",
+          "libre",
+          "libre",
+          "libre",
+          "libre"
+        ],
+        "octets_usb": 0,
+        "refus": [],
+        "secteur_hors_zone_modifie": false,
+        "serie": [],
+        "synchronisations": 0
+      },
+      "tables_admission": "c9a58837ce66bfee5dc912b345bdd920b7f74f301da88b02d0d0430903ac6eaf",
+      "tables_sha256": "c9a58837ce66bfee5dc912b345bdd920b7f74f301da88b02d0d0430903ac6eaf",
+      "flash_avant": "bf488b1e36dcc42746d600aa4f04aca79b43745e130b658e3ea0c7ebe278950c",
+      "flash_apres": "54785945986aeda03bb0948c9fec6671f661a6e97c399ff3cc27de462d1f3c81",
+      "bases_verifiees": [
+        "PK",
+        "KEK",
+        "db",
+        "dbx",
+        "SecureBootEnable",
+        "CustomMode"
+      ]
+    }
+  },
+  "original_apres": "8c09b326b45951f539619b4d0f33e5e8fdbafa1cca9b173468f9df7e4a7725e0"
+}

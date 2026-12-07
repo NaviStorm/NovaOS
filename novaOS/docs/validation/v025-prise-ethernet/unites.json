@@ -1,0 +1,82 @@
+[
+  {
+    "source": 5722,
+    "sha256": "51852d0969e4bc7638b5bfef829b0efea2ca77e36d55fadb69b5447a48605ba7",
+    "bdf": "0000:03:00.0",
+    "id": "e0a11969",
+    "classe_revision": "02000010",
+    "commande": "0007",
+    "unites": [
+      {
+        "base": "00000000fed90000",
+        "fonctions": 1,
+        "ethernet": false,
+        "VER": "10",
+        "CAP": "1c0000c40660462",
+        "ECAP": "7e3ff0505e",
+        "GSTS": "0",
+        "FSTS": "0"
+      },
+      {
+        "base": "00000000fed91000",
+        "fonctions": 15,
+        "ethernet": true,
+        "VER": "10",
+        "CAP": "d2008c40660462",
+        "ECAP": "f050da",
+        "GSTS": "0",
+        "FSTS": "0"
+      }
+    ]
+  },
+  {
+    "source": 5725,
+    "sha256": "52a257efaa4d2d2f01caa119df223ada261858c8585bbb3dbe38238eee3b0d7f",
+    "bdf": "0000:00:1f.6",
+    "id": "15fc8086",
+    "classe_revision": "02000020",
+    "commande": "0006",
+    "unites": [
+      {
+        "base": "00000000fed90000",
+        "fonctions": 1,
+        "ethernet": false,
+        "VER": "40",
+        "CAP": "1c0000c40660462",
+        "ECAP": "29a00f0505e",
+        "GSTS": "40000000",
+        "FSTS": "0"
+      },
+      {
+        "base": "00000000fed84000",
+        "fonctions": 1,
+        "ethernet": false,
+        "VER": "10",
+        "CAP": "d2008c40660462",
+        "ECAP": "f050da",
+        "GSTS": "40000000",
+        "FSTS": "0"
+      },
+      {
+        "base": "00000000fed85000",
+        "fonctions": 1,
+        "ethernet": false,
+        "VER": "10",
+        "CAP": "d2008c40660462",
+        "ECAP": "f050da",
+        "GSTS": "40000000",
+        "FSTS": "0"
+      },
+      {
+        "base": "00000000fed91000",
+        "fonctions": 18,
+        "ethernet": true,
+        "VER": "10",
+        "CAP": "d2008c40660462",
+        "ECAP": "f050da",
+        "GSTS": "40000000",
+        "FSTS": "0"
+      }
+    ]
+  }
+]

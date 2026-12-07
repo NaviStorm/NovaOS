@@ -1,0 +1,69 @@
+c1f699460c04dcf08ce728532286f43fff9b9577ec4feb8b399cee04f230bd85 14968 64d121956f7781fca216ff7b2a8fd815eadf698e051f4034da87806bf46b5f46
+..s.....
+----------------------------------------------------------------------
+Ran 8 tests in 0.002s
+
+OK (skipped=1)
+....
+----------------------------------------------------------------------
+Ran 4 tests in 0.003s
+
+OK
+.................
+----------------------------------------------------------------------
+Ran 17 tests in 0.022s
+
+OK
+CRC de la table des partitions refus
+GPT secondaire refus
+signature secteur FAT32 refus
+FAT première copie refus
+FAT deuxième copie refus
+NOVALOGS absente, GPT cohérente refus
+6 anomalies refusées
+CRC de la table des partitions refus
+GPT secondaire refus
+signature secteur FAT32 refus
+FAT première copie refus
+FAT deuxième copie refus
+NOVALOGS absente, GPT cohérente refus
+6 anomalies refusées
+arm64
+EFI arm64 OK
+annexe_optique-arm64.log:test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+heritage-arm64.log:test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+mmio-arm64.log:test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+parcours_natif-arm64.log:test result: ok. 29 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.42s
+photo-arm64.log:test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+registres-arm64.log:test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+releve-arm64.log:test result: ok. 29 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.82s
+remise-arm64.log:test result: ok. 23 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+x86_64
+EFI x86_64 OK
+annexe_optique-x86_64.log:test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+heritage-x86_64.log:test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+mmio-x86_64.log:test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+parcours_natif-x86_64.log:test result: ok. 29 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.58s
+photo-x86_64.log:test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+registres-x86_64.log:test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+releve-x86_64.log:test result: ok. 29 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.30s
+remise-x86_64.log:test result: ok. 23 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+python3 scripts/generate_abi.py --check
+48 selecteurs
+NOVA_ANNEXE arm64
+........
+----------------------------------------------------------------------
+Ran 8 tests in 0.002s
+
+OK
+NOVA_ANNEXE x86_64
+........
+----------------------------------------------------------------------
+Ran 8 tests in 0.002s
+
+OK
+.........................
+----------------------------------------------------------------------
+Ran 25 tests in 0.087s
+
+OK

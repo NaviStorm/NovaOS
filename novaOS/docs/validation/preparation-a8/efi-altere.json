@@ -1,0 +1,41 @@
+{
+  "authenticode_altere": "7907074db17f4c58496ebf2c810e69d07427fc90f070db26bc8056006cda7610",
+  "hlt": true,
+  "sata": {
+    "failed_flush_operations": 0,
+    "failed_rd_operations": 0,
+    "failed_unmap_operations": 0,
+    "failed_wr_operations": 0,
+    "failed_zone_append_operations": 0,
+    "flush_operations": 0,
+    "invalid_flush_operations": 0,
+    "invalid_rd_operations": 0,
+    "invalid_unmap_operations": 0,
+    "invalid_wr_operations": 0,
+    "invalid_zone_append_operations": 0,
+    "rd_bytes": 46592,
+    "rd_operations": 58,
+    "unmap_bytes": 0,
+    "unmap_operations": 0,
+    "wr_bytes": 0,
+    "wr_operations": 0,
+    "zone_append_bytes": 0,
+    "zone_append_operations": 0
+  },
+  "sata_sha256": "bb9f8df61474d25e71fa00722318cd387396ca1736605e1248821cc0de3d3af8",
+  "serie": [
+    "BdsDxe: loading Boot0001 \"UEFI QEMU QEMU USB HARDDRIVE 1-0000:00:02.0-1\" from PciRoot(0x0)/Pci(0x2,0x0)/USB(0x0,0x0)",
+    "BdsDxe: failed to load Boot0001 \"UEFI QEMU QEMU USB HARDDRIVE 1-0000:00:02.0-1\" from PciRoot(0x0)/Pci(0x2,0x0)/USB(0x0,0x0): Access Denied",
+    "BdsDxe: failed to load Boot0002 \"UEFI QEMU HARDDISK QM00001 \" from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x0,0xFFFF,0x0): Not Found",
+    "BdsDxe: No bootable option or device was found.",
+    "BdsDxe: Press any key to enter the Boot Manager Menu."
+  ],
+  "sha256_efi_altere": "640d74a889c45fd4c7d20de699082f2295a2ef1b5ca67a5a5286d669b5edbaa3",
+  "sha256_support": "8239ca6a6d1e3ecd1d120186a5a0337debd0f183716f84ad4d4cf1f0134438b1",
+  "variables_preservees": {
+    "KEK": true,
+    "PK": true,
+    "db": true,
+    "dbx": true
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "abi": "c8136f19642fc100961a727255e778593da8996768262d5ad830df523d351a2e",
+  "actif_campagne": "1d304c019af6493d96071ede3fd4b26f9066a6bbefebd272da3d63e734bee729",
+  "actif_par_essai": {
+    "dmafaute": "1d304c019af6493d96071ede3fd4b26f9066a6bbefebd272da3d63e734bee729",
+    "icmp": "1d304c019af6493d96071ede3fd4b26f9066a6bbefebd272da3d63e734bee729",
+    "irqinattendue": "1d304c019af6493d96071ede3fd4b26f9066a6bbefebd272da3d63e734bee729",
+    "msix": "1d304c019af6493d96071ede3fd4b26f9066a6bbefebd272da3d63e734bee729",
+    "multifaute": "1d304c019af6493d96071ede3fd4b26f9066a6bbefebd272da3d63e734bee729",
+    "multiicmp": "1d304c019af6493d96071ede3fd4b26f9066a6bbefebd272da3d63e734bee729",
+    "nvme": "1d304c019af6493d96071ede3fd4b26f9066a6bbefebd272da3d63e734bee729",
+    "piloteperdu": "1d304c019af6493d96071ede3fd4b26f9066a6bbefebd272da3d63e734bee729",
+    "prolonge": "1d304c019af6493d96071ede3fd4b26f9066a6bbefebd272da3d63e734bee729",
+    "sata": "1d304c019af6493d96071ede3fd4b26f9066a6bbefebd272da3d63e734bee729",
+    "suite": "1d304c019af6493d96071ede3fd4b26f9066a6bbefebd272da3d63e734bee729",
+    "udp4": "1d304c019af6493d96071ede3fd4b26f9066a6bbefebd272da3d63e734bee729",
+    "xhci": "1d304c019af6493d96071ede3fd4b26f9066a6bbefebd272da3d63e734bee729"
+  },
+  "actif_reconstruit": "1d304c019af6493d96071ede3fd4b26f9066a6bbefebd272da3d63e734bee729",
+  "base": "05fcadaa11474f43954bbcfbf7c67c2c33f7fd98",
+  "comparaison_integrale": true,
+  "image": "6a218e65fe3d397339b0d3c24440b5efb0980474d53e92fcc873d40f1d530006",
+  "outils": {
+    "llvm-objcopy": "llvm-objcopy, compatible with GNU objcopy",
+    "qemu-system-aarch64": "QEMU emulator version 11.1.4",
+    "qemu-system-x86_64": "QEMU emulator version 11.1.4",
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25) (Homebrew)"
+  },
+  "pilotes": {
+    "alx": "10773018011fbbd9f9d0af4e8a246c07fab461f215e3b4872b32337062b7e586",
+    "e1000e": "2886b6b7748373cafed0f1a6dc94d83e5852f54bde41d4206406c4d6bda4fa81"
+  },
+  "sources": "b88e4675f8a248401091325a826bb256fd554bba",
+  "taille": 4005560320,
+  "usage": "laboratoire uniquement / lab only"
+}

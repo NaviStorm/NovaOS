@@ -1,0 +1,211 @@
+{
+  "sdk": "27.2",
+  "clang": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
+  "rust": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+  "results": [
+    {
+      "source": "serveur.c",
+      "sha256": "b609fc3311e792847bffec570f6092bf298b25f8c609b8f91b7fab45b7022a88",
+      "arch": "arm64",
+      "direct": [
+        {
+          "id": "posix.socketpair",
+          "import": "_socketpair"
+        },
+        {
+          "id": "posix.send",
+          "import": "_send"
+        },
+        {
+          "id": "posix.recv",
+          "import": "_recv"
+        },
+        {
+          "id": "posix.shutdown",
+          "import": "_shutdown"
+        },
+        {
+          "id": "posix.close",
+          "import": "_close"
+        },
+        {
+          "id": "posix.pthread_create",
+          "import": "_pthread_create"
+        },
+        {
+          "id": "posix.pthread_join",
+          "import": "_pthread_join"
+        },
+        {
+          "id": "posix.clock_gettime",
+          "import": "_clock_gettime"
+        }
+      ],
+      "language_apis": [],
+      "exit": 0,
+      "refusal": null
+    },
+    {
+      "source": "objet.cpp",
+      "sha256": "34fb01b588abb7b5209f8982a70786032d763154fc14a81ca67645c5e2231721",
+      "arch": "arm64",
+      "direct": [
+        {
+          "id": "posix.openat",
+          "import": "_openat"
+        },
+        {
+          "id": "posix.close",
+          "import": "_close"
+        },
+        {
+          "id": "posix.fstat",
+          "import": "_fstat"
+        },
+        {
+          "id": "posix.pread",
+          "import": "_pread"
+        },
+        {
+          "id": "posix.mmap",
+          "import": "_mmap"
+        },
+        {
+          "id": "posix.munmap",
+          "import": "_munmap"
+        }
+      ],
+      "language_apis": [
+        "std::string_view"
+      ],
+      "exit": 0,
+      "refusal": 2
+    },
+    {
+      "source": "atelier.rs",
+      "sha256": "02ac900e022d4d69e8e47660f82a256dd650e421a383a48eb106128e95b33c46",
+      "arch": "arm64",
+      "direct": [
+        {
+          "id": "posix.fsync",
+          "import": "_fsync"
+        },
+        {
+          "id": "posix.getuid",
+          "import": "_getuid"
+        }
+      ],
+      "language_apis": [
+        "File::options",
+        "Read::read_exact",
+        "Seek::rewind",
+        "Write::write_all",
+        "std::thread::spawn"
+      ],
+      "exit": 0,
+      "refusal": 1
+    },
+    {
+      "source": "serveur.c",
+      "sha256": "b609fc3311e792847bffec570f6092bf298b25f8c609b8f91b7fab45b7022a88",
+      "arch": "x86_64",
+      "direct": [
+        {
+          "id": "posix.socketpair",
+          "import": "_socketpair"
+        },
+        {
+          "id": "posix.send",
+          "import": "_send"
+        },
+        {
+          "id": "posix.recv",
+          "import": "_recv"
+        },
+        {
+          "id": "posix.shutdown",
+          "import": "_shutdown"
+        },
+        {
+          "id": "posix.close",
+          "import": "_close"
+        },
+        {
+          "id": "posix.pthread_create",
+          "import": "_pthread_create"
+        },
+        {
+          "id": "posix.pthread_join",
+          "import": "_pthread_join"
+        },
+        {
+          "id": "posix.clock_gettime",
+          "import": "_clock_gettime"
+        }
+      ],
+      "language_apis": [],
+      "exit": 0,
+      "refusal": null
+    },
+    {
+      "source": "objet.cpp",
+      "sha256": "34fb01b588abb7b5209f8982a70786032d763154fc14a81ca67645c5e2231721",
+      "arch": "x86_64",
+      "direct": [
+        {
+          "id": "posix.openat",
+          "import": "_openat"
+        },
+        {
+          "id": "posix.close",
+          "import": "_close"
+        },
+        {
+          "id": "posix.fstat",
+          "import": "_fstat$INODE64"
+        },
+        {
+          "id": "posix.pread",
+          "import": "_pread"
+        },
+        {
+          "id": "posix.mmap",
+          "import": "_mmap"
+        },
+        {
+          "id": "posix.munmap",
+          "import": "_munmap"
+        }
+      ],
+      "language_apis": [
+        "std::string_view"
+      ],
+      "exit": 0,
+      "refusal": 2
+    },
+    {
+      "source": "atelier.rs",
+      "sha256": "02ac900e022d4d69e8e47660f82a256dd650e421a383a48eb106128e95b33c46",
+      "arch": "x86_64",
+      "direct": [
+        {
+          "id": "posix.fsync",
+          "import": "_fsync"
+        },
+        {
+          "id": "posix.getuid",
+          "import": "_getuid"
+        }
+      ],
+      "language_apis": [
+        "File::options",
+        "Read::read_exact",
+        "Seek::rewind",
+        "Write::write_all",
+        "std::thread::spawn"
+      ],
+      "exit": 0,
+      "refusal": 1
+    }
+  ]
+}

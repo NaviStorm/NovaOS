@@ -1,0 +1,201 @@
+[
+  {
+    "cas": "gpt",
+    "ecritures": [],
+    "refus_gardien": [
+      [
+        512,
+        512
+      ]
+    ],
+    "fsync": 0,
+    "relues": [],
+    "etat": "libre",
+    "avant": "51e61496ee8627f0c745cc27269521ad8184f8e9d19f20fec1ff51de8d5c0ef9",
+    "apres": "51e61496ee8627f0c745cc27269521ad8184f8e9d19f20fec1ff51de8d5c0ef9",
+    "boot1": "709ad8ebdb6c74bc7cf441a7ca9d608ed989dd82cb99a564ba75f3b6f5a72a2b"
+  },
+  {
+    "cas": "rapport-precedent",
+    "ecritures": [],
+    "refus_gardien": [
+      [
+        36201472,
+        512
+      ]
+    ],
+    "fsync": 0,
+    "relues": [],
+    "etat": "libre",
+    "avant": "51e61496ee8627f0c745cc27269521ad8184f8e9d19f20fec1ff51de8d5c0ef9",
+    "apres": "51e61496ee8627f0c745cc27269521ad8184f8e9d19f20fec1ff51de8d5c0ef9",
+    "boot1": "709ad8ebdb6c74bc7cf441a7ca9d608ed989dd82cb99a564ba75f3b6f5a72a2b"
+  },
+  {
+    "cas": "autre-boot",
+    "ecritures": [],
+    "refus_gardien": [
+      [
+        38502400,
+        512
+      ]
+    ],
+    "fsync": 0,
+    "relues": [],
+    "etat": "libre",
+    "avant": "51e61496ee8627f0c745cc27269521ad8184f8e9d19f20fec1ff51de8d5c0ef9",
+    "apres": "51e61496ee8627f0c745cc27269521ad8184f8e9d19f20fec1ff51de8d5c0ef9",
+    "boot1": "709ad8ebdb6c74bc7cf441a7ca9d608ed989dd82cb99a564ba75f3b6f5a72a2b"
+  },
+  {
+    "cas": "lecture-seule",
+    "ecritures": [],
+    "refus_gardien": [],
+    "fsync": 0,
+    "relues": [],
+    "etat": "libre",
+    "avant": "51e61496ee8627f0c745cc27269521ad8184f8e9d19f20fec1ff51de8d5c0ef9",
+    "apres": "51e61496ee8627f0c745cc27269521ad8184f8e9d19f20fec1ff51de8d5c0ef9",
+    "boot1": "709ad8ebdb6c74bc7cf441a7ca9d608ed989dd82cb99a564ba75f3b6f5a72a2b"
+  },
+  {
+    "cas": "expire",
+    "ecritures": [],
+    "refus_gardien": [
+      [
+        37351936,
+        512
+      ]
+    ],
+    "fsync": 0,
+    "relues": [],
+    "etat": "libre",
+    "avant": "51e61496ee8627f0c745cc27269521ad8184f8e9d19f20fec1ff51de8d5c0ef9",
+    "apres": "51e61496ee8627f0c745cc27269521ad8184f8e9d19f20fec1ff51de8d5c0ef9",
+    "boot1": "709ad8ebdb6c74bc7cf441a7ca9d608ed989dd82cb99a564ba75f3b6f5a72a2b"
+  },
+  {
+    "cas": "revoque",
+    "ecritures": [],
+    "refus_gardien": [
+      [
+        37351936,
+        512
+      ]
+    ],
+    "fsync": 0,
+    "relues": [],
+    "etat": "libre",
+    "avant": "51e61496ee8627f0c745cc27269521ad8184f8e9d19f20fec1ff51de8d5c0ef9",
+    "apres": "51e61496ee8627f0c745cc27269521ad8184f8e9d19f20fec1ff51de8d5c0ef9",
+    "boot1": "709ad8ebdb6c74bc7cf441a7ca9d608ed989dd82cb99a564ba75f3b6f5a72a2b"
+  },
+  {
+    "cas": "echec-flush",
+    "ecritures": [
+      [
+        72953,
+        1
+      ]
+    ],
+    "refus_gardien": [
+      [
+        0,
+        0
+      ],
+      [
+        37351936,
+        512
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "fsync": 0,
+    "relues": [],
+    "etat": "interrompu",
+    "avant": "51e61496ee8627f0c745cc27269521ad8184f8e9d19f20fec1ff51de8d5c0ef9",
+    "apres": "ddcd7703b8975d5b409c62e02225f7c13692583098021ca582cf80cc7c063216",
+    "boot1": "709ad8ebdb6c74bc7cf441a7ca9d608ed989dd82cb99a564ba75f3b6f5a72a2b"
+  },
+  {
+    "cas": "echec-relecture",
+    "ecritures": [
+      [
+        72953,
+        1
+      ]
+    ],
+    "refus_gardien": [
+      [
+        37351936,
+        512
+      ]
+    ],
+    "fsync": 1,
+    "relues": [],
+    "etat": "interrompu",
+    "avant": "51e61496ee8627f0c745cc27269521ad8184f8e9d19f20fec1ff51de8d5c0ef9",
+    "apres": "ddcd7703b8975d5b409c62e02225f7c13692583098021ca582cf80cc7c063216",
+    "boot1": "709ad8ebdb6c74bc7cf441a7ca9d608ed989dd82cb99a564ba75f3b6f5a72a2b"
+  },
+  {
+    "cas": "arret-client",
+    "ecritures": [
+      [
+        72953,
+        1
+      ]
+    ],
+    "refus_gardien": [],
+    "fsync": 1,
+    "relues": [],
+    "etat": "interrompu",
+    "avant": "51e61496ee8627f0c745cc27269521ad8184f8e9d19f20fec1ff51de8d5c0ef9",
+    "apres": "ddcd7703b8975d5b409c62e02225f7c13692583098021ca582cf80cc7c063216",
+    "boot1": "709ad8ebdb6c74bc7cf441a7ca9d608ed989dd82cb99a564ba75f3b6f5a72a2b"
+  },
+  {
+    "cas": "perte-pilote",
+    "ecritures": [
+      [
+        72953,
+        1
+      ]
+    ],
+    "refus_gardien": [
+      [
+        37352448,
+        512
+      ]
+    ],
+    "fsync": 1,
+    "relues": [
+      [
+        72953,
+        1
+      ]
+    ],
+    "etat": "interrompu",
+    "avant": "51e61496ee8627f0c745cc27269521ad8184f8e9d19f20fec1ff51de8d5c0ef9",
+    "apres": "ddcd7703b8975d5b409c62e02225f7c13692583098021ca582cf80cc7c063216",
+    "boot1": "709ad8ebdb6c74bc7cf441a7ca9d608ed989dd82cb99a564ba75f3b6f5a72a2b"
+  },
+  {
+    "cas": "marqueur-premature",
+    "ecritures": [],
+    "refus_gardien": [
+      [
+        38501376,
+        512
+      ]
+    ],
+    "fsync": 0,
+    "relues": [],
+    "etat": "libre",
+    "avant": "51e61496ee8627f0c745cc27269521ad8184f8e9d19f20fec1ff51de8d5c0ef9",
+    "apres": "51e61496ee8627f0c745cc27269521ad8184f8e9d19f20fec1ff51de8d5c0ef9",
+    "boot1": "709ad8ebdb6c74bc7cf441a7ca9d608ed989dd82cb99a564ba75f3b6f5a72a2b"
+  }
+]

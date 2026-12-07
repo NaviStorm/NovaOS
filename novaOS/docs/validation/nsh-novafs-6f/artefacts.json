@@ -1,0 +1,260 @@
+{
+  "artifacts": {
+    "actors/aarch64/cat.elf": {
+      "bytes": 66888,
+      "sha256": "42060afd7a8887986e095d20d030e9d5f62bdc3ef6a526ba68bbd3ce211abf89"
+    },
+    "actors/aarch64/cp.elf": {
+      "bytes": 70984,
+      "sha256": "837751ecf3ebeb8920c1fc94d30ef3aafb83c9b7415d2b9dee00452ea4cd3e00"
+    },
+    "actors/aarch64/head.elf": {
+      "bytes": 66888,
+      "sha256": "03bf21ede12663bf67f726223442d4dd14187c73dfaca4378f51576a205c6546"
+    },
+    "actors/aarch64/input-driver.bin": {
+      "bytes": 13080,
+      "sha256": "5c0adfab33ee25698da5bea209b666f99d8029c51bc46b629726aae6928e9433"
+    },
+    "actors/aarch64/input-session.bin": {
+      "bytes": 9192,
+      "sha256": "fdd1d8ad611b9356bbd7e03cd51c352d875cf2ce8e0addfa72b3f39f4457ada3"
+    },
+    "actors/aarch64/ls.elf": {
+      "bytes": 95560,
+      "sha256": "b5b90a1b3fc08ae8fb3041575c5e9fcbbf7b1856924d485976bc3a7c9a6254d3"
+    },
+    "actors/aarch64/mkdir.elf": {
+      "bytes": 62792,
+      "sha256": "9c4eec781129e096c72c52c604f9081c993848b878c2f15510641c1960e4c8f9"
+    },
+    "actors/aarch64/more.elf": {
+      "bytes": 70984,
+      "sha256": "b22ed9be3a0908aa6171d92a5a8b978e06b9d4eef68504985d96fc86cd66895f"
+    },
+    "actors/aarch64/mv.elf": {
+      "bytes": 62792,
+      "sha256": "aac935568734bf7b8ded5b1a11b4f7074567fe9b9f69feaa04effc2ee1ed4030"
+    },
+    "actors/aarch64/nsh.elf": {
+      "bytes": 238992,
+      "sha256": "1b020b1d2b603fb75bbf295aebb70d9950ee4b6caee033ce5d540e82c6fca4af"
+    },
+    "actors/aarch64/probe.elf": {
+      "bytes": 21832,
+      "sha256": "a11e35d4c67b7781293000ad8710a13c7b3b1697a28b05d178d22a6ec4305329"
+    },
+    "actors/aarch64/pwd.elf": {
+      "bytes": 66888,
+      "sha256": "7b68ab8bed308409e353d13608a440715e61adced632d4befb22789d6df4c22e"
+    },
+    "actors/aarch64/rm.elf": {
+      "bytes": 75080,
+      "sha256": "bfb44bbdace689308507d25916e6e44a965d56c3c58a9fcc48e427dc1b2b1648"
+    },
+    "actors/aarch64/rmdir.elf": {
+      "bytes": 62792,
+      "sha256": "1edf334b32172b0d78bfb50058806db43502852ccab6adae8775a6e584a92fed"
+    },
+    "actors/aarch64/shell.elf": {
+      "bytes": 238992,
+      "sha256": "1b020b1d2b603fb75bbf295aebb70d9950ee4b6caee033ce5d540e82c6fca4af"
+    },
+    "actors/aarch64/storage-disk.bin": {
+      "bytes": 3772,
+      "sha256": "4dc034e35599e4101cf2a1d12b0aa418bc94ffe8aa4c2fee707a5d18a8be424e"
+    },
+    "actors/aarch64/storage-media.bin": {
+      "bytes": 247192,
+      "sha256": "1937054e4c156871ed5d3e9df000b0e17279ecf2366d41778482e0a828cc76b6"
+    },
+    "actors/aarch64/storage-relay.bin": {
+      "bytes": 2480,
+      "sha256": "8955c4018a9dd8ae37edad5458bbf45ff5a55e68cba1c7cb5c519ea2c93c40f1"
+    },
+    "actors/aarch64/tail.elf": {
+      "bytes": 66888,
+      "sha256": "a9a68ccdb22b63104193c1de41da2445b7b9915e4d810c73f9e41d29ab256c36"
+    },
+    "actors/aarch64/touch.elf": {
+      "bytes": 62792,
+      "sha256": "0f12412b243d3cc8e7791deabc33cae59ed986517a03458d6b28bd2bf3035749"
+    },
+    "actors/aarch64/vi.elf": {
+      "bytes": 95560,
+      "sha256": "6e21c6aac03caddf84779674324554dc15b48b3425d7ead6b3af70f2ed6ae5c7"
+    },
+    "actors/aarch64/wc.elf": {
+      "bytes": 75080,
+      "sha256": "4145600ead864aa08c5c8ec074605f0f559bf3ea1b3cb6f9f78f82b6329ec087"
+    },
+    "actors/x86_64/cat.elf": {
+      "bytes": 66888,
+      "sha256": "d02507afdf6fe83206aa78704c5708192a24e0f034ae982fdb7f57105df04795"
+    },
+    "actors/x86_64/cp.elf": {
+      "bytes": 70984,
+      "sha256": "e6472b4b6ad88d6a1abcac1c5ce315784098d22d47f8695f7f466ab57ffd74ce"
+    },
+    "actors/x86_64/head.elf": {
+      "bytes": 70984,
+      "sha256": "f73f89e35d294e959e7c7c56bd269bcd0b2db5270f470bed905137a1bfbac82f"
+    },
+    "actors/x86_64/input-driver.bin": {
+      "bytes": 13512,
+      "sha256": "1dbcce794107f4f556ef7b7101c88f96cddf601bcf9f3589de0b98254ff76c9e"
+    },
+    "actors/x86_64/input-session.bin": {
+      "bytes": 9320,
+      "sha256": "8a6f65797b0a5d1564d8cd2832745178147967870f8c42e6886c7fb3b4c9af1e"
+    },
+    "actors/x86_64/ls.elf": {
+      "bytes": 95560,
+      "sha256": "3919da8f25cbed53edaacab650e35cf808efd10ee1089bcccc947d227156cc0c"
+    },
+    "actors/x86_64/mkdir.elf": {
+      "bytes": 62792,
+      "sha256": "9625a8163f9e5834ccacb0a55bec8005cd4a04733d95f5a67a242cdabcc4c87d"
+    },
+    "actors/x86_64/more.elf": {
+      "bytes": 70984,
+      "sha256": "b6f62e8bcd94140c7d08b62fca2f3f0f601f7d6c86f100ee3be48910ce52a987"
+    },
+    "actors/x86_64/mv.elf": {
+      "bytes": 66888,
+      "sha256": "77388bcdb609483411ea859f28f84ba7dbf1edf2feb2086f0e9b137ac18f974d"
+    },
+    "actors/x86_64/nsh.elf": {
+      "bytes": 259472,
+      "sha256": "a1f5703b54efe7440a1153a37ea2d8a14b6a460ad922c675a45209d5b4da1cac"
+    },
+    "actors/x86_64/probe.elf": {
+      "bytes": 21832,
+      "sha256": "0d0a2e57c758367b4d9f452a566499657eed821f6a99e88a2fff4d2afec8db19"
+    },
+    "actors/x86_64/pwd.elf": {
+      "bytes": 66888,
+      "sha256": "d7aea28530a642d91231eaac57d304da5d7509cf15e388518eca84e05a564b66"
+    },
+    "actors/x86_64/rm.elf": {
+      "bytes": 75080,
+      "sha256": "621f396f86c89f2afc6e1363ae3b4991d2434ca5eb98f6dd56a91c7f2411be89"
+    },
+    "actors/x86_64/rmdir.elf": {
+      "bytes": 66888,
+      "sha256": "9d7ee6981221d08b08afc0f1fb8840df364bfc9ebb9aadd1c7112f6eb0384adc"
+    },
+    "actors/x86_64/shell.elf": {
+      "bytes": 259472,
+      "sha256": "a1f5703b54efe7440a1153a37ea2d8a14b6a460ad922c675a45209d5b4da1cac"
+    },
+    "actors/x86_64/storage-disk.bin": {
+      "bytes": 3336,
+      "sha256": "61e96d1eff1477e62da4484a20834867f1c30c1bebe8dd6f200c2ea6b5b23861"
+    },
+    "actors/x86_64/storage-media.bin": {
+      "bytes": 267672,
+      "sha256": "19c20a48b8aefda4168e6c0a936982992323460f369dd1cc02e3dea4f4f2b86d"
+    },
+    "actors/x86_64/storage-relay.bin": {
+      "bytes": 2560,
+      "sha256": "1d12ef0c9ce73e53b36de086d6d52f66bbab359ef79387fba28c0213c5050597"
+    },
+    "actors/x86_64/tail.elf": {
+      "bytes": 66888,
+      "sha256": "870e6d000ae3053f38fa9b9abc7afa8138e061e94c21f464e04e01c7c9c8d894"
+    },
+    "actors/x86_64/touch.elf": {
+      "bytes": 62792,
+      "sha256": "9bf0e824911cd803632e51c1c691a692099d4736ca4935e41d84aa81295472f2"
+    },
+    "actors/x86_64/vi.elf": {
+      "bytes": 95560,
+      "sha256": "7b5d3b82963e3fd26e68a3864fef63aeb39a3be7b6aee08b26537e9f2824cdaa"
+    },
+    "actors/x86_64/wc.elf": {
+      "bytes": 75080,
+      "sha256": "918d1f7d0d958803289d523cc2fc5b1fde72de4c7b742ba0316fc11b13d257c1"
+    },
+    "images/aarch64-input-hid-nsh-6f-us.iso": {
+      "bytes": 10018816,
+      "sha256": "d1ded9909f0ab93a470c58259353ea2a3835be56b8704febbb47a61cb7064a9b"
+    },
+    "images/aarch64-input-hid-us.iso": {
+      "bytes": 10018816,
+      "sha256": "6602b87b40863a36531795d08452cc5f7cddadf9dc71e3d37985ab6a3416808f"
+    },
+    "images/aarch64-input-usb-fr.iso": {
+      "bytes": 10018816,
+      "sha256": "dad0325f26f394fa30e1fa9f0f4e8d515adc890550f3e99ecb8a1a781f59a1aa"
+    },
+    "images/aarch64-input-usb-nsh-6f-us.iso": {
+      "bytes": 10018816,
+      "sha256": "557f727060e8508c61507acc26e4c511d225ece7d4540f4b5effba2168dd1512"
+    },
+    "images/aarch64-input-usb-nsh-us.iso": {
+      "bytes": 10018816,
+      "sha256": "157ac2e0bd52bc198f19c4cbd234abaf98d9127483b82787b07c8713ba6ce101"
+    },
+    "images/aarch64-input-usb-us.iso": {
+      "bytes": 10018816,
+      "sha256": "f5d7822ae82b15efbd0aa97ec16b373d3f6470881ecf048245cbab4472a33934"
+    },
+    "images/q35-input-usb-nsh-6f-us.fat": {
+      "bytes": 35651584,
+      "sha256": "a79fa7bf37535867c2e7860d9d640999d04cfedc208029d621ea8d3f37e11b31"
+    },
+    "images/x86_64-input-hid-nsh-6f-us.iso": {
+      "bytes": 10151936,
+      "sha256": "b32f345a7df39c8b5923e95e8441699792bb973e0b6d4379667d397fe39544ce"
+    },
+    "images/x86_64-input-hid-us.iso": {
+      "bytes": 10151936,
+      "sha256": "7cbb3394f2fdb0bdaeae5623ebbc86179eab10de2cfd86e0291a0c9fea122f40"
+    },
+    "images/x86_64-input-usb-fr.iso": {
+      "bytes": 10151936,
+      "sha256": "92b0a160041cb8ed372a3d909163bfade84ce5a5ccc53fcd77a0238df9957683"
+    },
+    "images/x86_64-input-usb-nsh-6f-us.iso": {
+      "bytes": 10151936,
+      "sha256": "b0336e92ec20cbee0ec49efdba556b818483030cdba30d905681508f3a18dadb"
+    },
+    "images/x86_64-input-usb-nsh-us.iso": {
+      "bytes": 10151936,
+      "sha256": "481963b9d77c705410644a10e1cc8c673d8ac37b0d2b38c1c85e9bc8482ab696"
+    },
+    "images/x86_64-input-usb-us.iso": {
+      "bytes": 10151936,
+      "sha256": "f6f4bf968ed4b1adbf0b112fe378220b5bd54a5cc52f07b963d18d7ecf6000ae"
+    },
+    "kernels/aarch64/candidate.elf": {
+      "bytes": 6228408,
+      "sha256": "757d7503681af6ddf895fafa8a805215e22b374711585968423789e5d1ef5b57"
+    },
+    "kernels/aarch64/metered.elf": {
+      "bytes": 5753224,
+      "sha256": "d7b4aed5845cf7668dd0becc3805b793c88fbbcbd1d9533208a237c8a622225d"
+    },
+    "kernels/aarch64/ordinary.elf": {
+      "bytes": 4897984,
+      "sha256": "63e2d8dcce31681145534f9fbe8e8f6b8cdac617ca81788882b83c3d98efd304"
+    },
+    "kernels/x86_64/candidate.elf": {
+      "bytes": 6341504,
+      "sha256": "83969d600b1278f22a039d08f16be6392af9c4c2f981a9a5c06fb83340e76f5b"
+    },
+    "kernels/x86_64/metered.elf": {
+      "bytes": 5111536,
+      "sha256": "116f3966eaad7f65480eed6b025bc4e9e6a1135776aa7097f2a2905d13a5ca1c"
+    },
+    "kernels/x86_64/ordinary.elf": {
+      "bytes": 4996064,
+      "sha256": "e272d59f9c48f54408e92b0266b020a5e782eed524cc64fe877a6f710239d44d"
+    }
+  },
+  "bytes": 210119797,
+  "file": "qualification-6f.tar.gz",
+  "sha256": "5e1249aa2ed3560758c1136a3127286e129555d0b3f1bb78dd7544824e94ae27",
+  "verified_members": 648
+}

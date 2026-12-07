@@ -1,0 +1,12 @@
+{
+  "allocation_supprimee_kio": 2149508,
+  "consommateurs_du_chantier": 0,
+  "disponible_apres_nettoyage_kio": 543682712,
+  "disponible_avant_nettoyage_kio": 541676048,
+  "dossier_temporaire_absent": true,
+  "empreinte_archive_5o": "0489d119f99ab2929228d82fdebccfe56e26b3ed700bf07b9bf65f479e6436b9",
+  "fichier_kingston_alloue_octets": 9027584,
+  "magasins_fd_de_travail_restants_supprimes": 3,
+  "temporaires": "OS-build/preparation-a8",
+  "verrou_qemu_libere": true
+}

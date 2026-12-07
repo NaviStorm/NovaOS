@@ -1,0 +1,23 @@
+{
+  "pci": "8086:10d3 rev00",
+  "mode": "QTest/TCG",
+  "pages_rw": 2,
+  "pages_r": 128,
+  "pages_w": 128,
+  "domaines": 1,
+  "phy": "0x1410cb1",
+  "reset_mac": true,
+  "tx": 114,
+  "rx": 114,
+  "icr": "0x80000083",
+  "lectures": 0,
+  "ecritures": 0,
+  "pages_restituees": 0,
+  "canari_sha256": "bb9f8df61474d25e71fa00722318cd387396ca1736605e1248821cc0de3d3af8",
+  "intx": [
+    "e1000e_irq_legacy_notify IRQ line state: 1",
+    "e1000e_irq_legacy_notify IRQ line state: 1",
+    "e1000e_irq_legacy_notify IRQ line state: 0"
+  ],
+  "pcap_sha256": "9d43b5f2dcd09f0cf944053693b807c4b81fef79db4752eb889ed2ecb30054b4"
+}

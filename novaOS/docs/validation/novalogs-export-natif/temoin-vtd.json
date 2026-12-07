@@ -1,0 +1,689 @@
+{
+  "image": "a4fac80fe582fa03aca297258e08340f3ee31c232d87878dca4802ca73686964",
+  "firmware": "a4132996f10655e34692e520873bd6062512e01f3664527e6c1cdb52bac10f2a",
+  "signature_5q": true,
+  "entree_efi": true,
+  "nova_start": true,
+  "statut_ebs": 0,
+  "keep_iommu_acquitte": true,
+  "rids": {
+    "nic": 16,
+    "sonde": 8,
+    "stock": 24,
+    "xhci": 32
+  },
+  "implantation_vtd": {
+    "pages_tables": 15745023,
+    "racine": 4294967296,
+    "unite": 4275634176
+  },
+  "prets": [
+    {
+      "droits": 1,
+      "gpa": 4295098368,
+      "iova": 131072,
+      "octets": 520,
+      "pages": 1,
+      "role": 1,
+      "seq": 1,
+      "usage": "DCBAA"
+    },
+    {
+      "droits": 1,
+      "gpa": 4295102464,
+      "iova": 135168,
+      "octets": 4096,
+      "pages": 1,
+      "role": 4,
+      "seq": 2,
+      "usage": "commandes/transferts"
+    },
+    {
+      "droits": 2,
+      "gpa": 4295106560,
+      "iova": 139264,
+      "octets": 8192,
+      "pages": 2,
+      "role": 2,
+      "seq": 3,
+      "usage": "\u00e9v\u00e9nements"
+    },
+    {
+      "droits": 1,
+      "gpa": 4295114752,
+      "iova": 147456,
+      "octets": 16,
+      "pages": 1,
+      "role": 3,
+      "seq": 4,
+      "usage": "ERST"
+    },
+    {
+      "droits": 1,
+      "gpa": 4295118848,
+      "iova": 151552,
+      "octets": 1056,
+      "pages": 1,
+      "role": 5,
+      "seq": 5,
+      "usage": "contexte entr\u00e9e"
+    },
+    {
+      "droits": 1,
+      "gpa": 4295122944,
+      "iova": 155648,
+      "octets": 4096,
+      "pages": 1,
+      "role": 4,
+      "seq": 6,
+      "usage": "commandes/transferts"
+    },
+    {
+      "droits": 3,
+      "gpa": 4295127040,
+      "iova": 159744,
+      "octets": 1024,
+      "pages": 1,
+      "role": 6,
+      "seq": 7,
+      "usage": "contexte sortie"
+    },
+    {
+      "droits": 2,
+      "gpa": 4295229440,
+      "iova": 262144,
+      "octets": 4096,
+      "pages": 1,
+      "role": 7,
+      "seq": 8,
+      "usage": "USB IN"
+    },
+    {
+      "droits": 1,
+      "gpa": 4295131136,
+      "iova": 163840,
+      "octets": 4096,
+      "pages": 1,
+      "role": 4,
+      "seq": 9,
+      "usage": "commandes/transferts"
+    },
+    {
+      "droits": 1,
+      "gpa": 4295135232,
+      "iova": 167936,
+      "octets": 4096,
+      "pages": 1,
+      "role": 4,
+      "seq": 10,
+      "usage": "commandes/transferts"
+    },
+    {
+      "droits": 1,
+      "gpa": 4295294976,
+      "iova": 327680,
+      "octets": 4096,
+      "pages": 1,
+      "role": 8,
+      "seq": 11,
+      "usage": "USB OUT"
+    },
+    {
+      "droits": 2,
+      "gpa": 4295233536,
+      "iova": 266240,
+      "octets": 12288,
+      "pages": 3,
+      "role": 7,
+      "seq": 12,
+      "usage": "USB IN"
+    },
+    {
+      "droits": 2,
+      "gpa": 4295245824,
+      "iova": 278528,
+      "octets": 49152,
+      "pages": 12,
+      "role": 7,
+      "seq": 13,
+      "usage": "USB IN"
+    }
+  ],
+  "remise_firmware": [
+    13866238887481166,
+    2393,
+    2393,
+    145120,
+    1,
+    512
+  ],
+  "autorite_6c": {
+    "admis": false,
+    "cas": "absent",
+    "liberation": [
+      13866238887481166,
+      2393,
+      2393,
+      145120,
+      1,
+      512
+    ],
+    "zones": []
+  },
+  "canaris_intacts": true,
+  "tes": true,
+  "journal_natif": {
+    "ecritures": [],
+    "etat_hist": [
+      "libre",
+      "libre",
+      "libre",
+      "libre",
+      "libre",
+      "libre",
+      "libre",
+      "libre"
+    ],
+    "octets_usb": 0,
+    "refus": [],
+    "secteur_hors_zone_modifie": false,
+    "serie": [],
+    "synchronisations": 0
+  },
+  "transferts_observes": {
+    "adresses": [
+      [
+        1,
+        "1"
+      ]
+    ],
+    "anomalies": 0,
+    "asyncs": 304,
+    "luns": [
+      0
+    ],
+    "maximum": 1,
+    "termines": 2394,
+    "trb_normaux": 0,
+    "vols": []
+  },
+  "tables_admission": "c9a58837ce66bfee5dc912b345bdd920b7f74f301da88b02d0d0430903ac6eaf",
+  "tables_sha256": "c9a58837ce66bfee5dc912b345bdd920b7f74f301da88b02d0d0430903ac6eaf",
+  "etapes": {
+    "avant_ebs": {
+      "soumises": 2393,
+      "achevees": 2393,
+      "compteurs": {
+        "interne": {
+          "flush_operations": 0,
+          "rd_bytes": 0,
+          "rd_operations": 0,
+          "unmap_operations": 0,
+          "wr_bytes": 0,
+          "wr_operations": 0
+        },
+        "sata6c": {
+          "flush_operations": 0,
+          "rd_bytes": 0,
+          "rd_operations": 0,
+          "unmap_operations": 0,
+          "wr_bytes": 0,
+          "wr_operations": 0
+        },
+        "usb5n": {
+          "flush_operations": 0,
+          "rd_bytes": 42419200,
+          "rd_operations": 790,
+          "unmap_operations": 0,
+          "wr_bytes": 0,
+          "wr_operations": 0
+        }
+      },
+      "controleur": {
+        "actif": true,
+        "arrete": false,
+        "bar": 824633737216,
+        "bar_octets": 16384,
+        "bme": true,
+        "crcr": 135169,
+        "decode": true,
+        "doorbell": 8192,
+        "etat_commande_visible": false,
+        "evenements": [
+          {
+            "base": 139264,
+            "cycle": 0,
+            "erdp": 145120,
+            "index": 366,
+            "places": 512,
+            "type": 32
+          }
+        ],
+        "nb_slots": 64,
+        "op": 64,
+        "ports": [
+          1
+        ],
+        "runtime": 4096,
+        "slots": [
+          {
+            "adresse": 1,
+            "endpoints": [
+              {
+                "dci": 1,
+                "dcs": 1,
+                "dequeue": 156016,
+                "etat": 1,
+                "prochain_cycle": 0,
+                "prochain_type": 0,
+                "type": 4
+              },
+              {
+                "dci": 3,
+                "dcs": 1,
+                "dequeue": 164800,
+                "etat": 1,
+                "prochain_cycle": 0,
+                "prochain_type": 0,
+                "type": 6
+              },
+              {
+                "dci": 4,
+                "dcs": 0,
+                "dequeue": 168432,
+                "etat": 1,
+                "prochain_cycle": 1,
+                "prochain_type": 0,
+                "type": 2
+              }
+            ],
+            "etat": 3,
+            "port": 1,
+            "route": 0,
+            "slot": 1
+          }
+        ]
+      }
+    },
+    "demande_native": {
+      "soumises": 2393,
+      "achevees": 2393,
+      "compteurs": {
+        "interne": {
+          "flush_operations": 0,
+          "rd_bytes": 0,
+          "rd_operations": 0,
+          "unmap_operations": 0,
+          "wr_bytes": 0,
+          "wr_operations": 0
+        },
+        "sata6c": {
+          "flush_operations": 0,
+          "rd_bytes": 0,
+          "rd_operations": 0,
+          "unmap_operations": 0,
+          "wr_bytes": 0,
+          "wr_operations": 0
+        },
+        "usb5n": {
+          "flush_operations": 0,
+          "rd_bytes": 42419200,
+          "rd_operations": 790,
+          "unmap_operations": 0,
+          "wr_bytes": 0,
+          "wr_operations": 0
+        }
+      },
+      "controleur": {
+        "actif": false,
+        "arrete": true,
+        "bar": 824633737216,
+        "bar_octets": 16384,
+        "bme": true,
+        "crcr": 135169,
+        "decode": true,
+        "doorbell": 8192,
+        "etat_commande_visible": false,
+        "evenements": [
+          {
+            "base": 139264,
+            "cycle": 0,
+            "erdp": 145120,
+            "index": 366,
+            "places": 512,
+            "type": 32
+          }
+        ],
+        "nb_slots": 64,
+        "op": 64,
+        "ports": [
+          1
+        ],
+        "runtime": 4096,
+        "slots": [
+          {
+            "adresse": 1,
+            "endpoints": [
+              {
+                "dci": 1,
+                "dcs": 1,
+                "dequeue": 156016,
+                "etat": 1,
+                "prochain_cycle": 0,
+                "prochain_type": 0,
+                "type": 4
+              },
+              {
+                "dci": 3,
+                "dcs": 1,
+                "dequeue": 164800,
+                "etat": 1,
+                "prochain_cycle": 0,
+                "prochain_type": 0,
+                "type": 6
+              },
+              {
+                "dci": 4,
+                "dcs": 0,
+                "dequeue": 168432,
+                "etat": 1,
+                "prochain_cycle": 1,
+                "prochain_type": 0,
+                "type": 2
+              }
+            ],
+            "etat": 3,
+            "port": 1,
+            "route": 0,
+            "slot": 1
+          }
+        ]
+      }
+    },
+    "nova_start": {
+      "soumises": 2393,
+      "achevees": 2393,
+      "compteurs": {
+        "interne": {
+          "flush_operations": 0,
+          "rd_bytes": 0,
+          "rd_operations": 0,
+          "unmap_operations": 0,
+          "wr_bytes": 0,
+          "wr_operations": 0
+        },
+        "sata6c": {
+          "flush_operations": 0,
+          "rd_bytes": 0,
+          "rd_operations": 0,
+          "unmap_operations": 0,
+          "wr_bytes": 0,
+          "wr_operations": 0
+        },
+        "usb5n": {
+          "flush_operations": 0,
+          "rd_bytes": 42419200,
+          "rd_operations": 790,
+          "unmap_operations": 0,
+          "wr_bytes": 0,
+          "wr_operations": 0
+        }
+      },
+      "controleur": {
+        "actif": false,
+        "arrete": true,
+        "bar": 824633737216,
+        "bar_octets": 16384,
+        "bme": true,
+        "crcr": 135169,
+        "decode": true,
+        "doorbell": 8192,
+        "etat_commande_visible": false,
+        "evenements": [
+          {
+            "base": 139264,
+            "cycle": 0,
+            "erdp": 145120,
+            "index": 366,
+            "places": 512,
+            "type": 32
+          }
+        ],
+        "nb_slots": 64,
+        "op": 64,
+        "ports": [
+          1
+        ],
+        "runtime": 4096,
+        "slots": [
+          {
+            "adresse": 1,
+            "endpoints": [
+              {
+                "dci": 1,
+                "dcs": 1,
+                "dequeue": 156016,
+                "etat": 1,
+                "prochain_cycle": 0,
+                "prochain_type": 0,
+                "type": 4
+              },
+              {
+                "dci": 3,
+                "dcs": 1,
+                "dequeue": 164800,
+                "etat": 1,
+                "prochain_cycle": 0,
+                "prochain_type": 0,
+                "type": 6
+              },
+              {
+                "dci": 4,
+                "dcs": 0,
+                "dequeue": 168432,
+                "etat": 1,
+                "prochain_cycle": 1,
+                "prochain_type": 0,
+                "type": 2
+              }
+            ],
+            "etat": 3,
+            "port": 1,
+            "route": 0,
+            "slot": 1
+          }
+        ]
+      }
+    },
+    "premier_efi": {
+      "soumises": 1685,
+      "achevees": 1685,
+      "compteurs": {
+        "interne": {
+          "flush_operations": 0,
+          "rd_bytes": 0,
+          "rd_operations": 0,
+          "unmap_operations": 0,
+          "wr_bytes": 0,
+          "wr_operations": 0
+        },
+        "sata6c": {
+          "flush_operations": 0,
+          "rd_bytes": 0,
+          "rd_operations": 0,
+          "unmap_operations": 0,
+          "wr_bytes": 0,
+          "wr_operations": 0
+        },
+        "usb5n": {
+          "flush_operations": 0,
+          "rd_bytes": 34714624,
+          "rd_operations": 554,
+          "unmap_operations": 0,
+          "wr_bytes": 0,
+          "wr_operations": 0
+        }
+      },
+      "controleur": {
+        "actif": true,
+        "arrete": false,
+        "bar": 824633737216,
+        "bar_octets": 16384,
+        "bme": true,
+        "crcr": 135169,
+        "decode": true,
+        "doorbell": 8192,
+        "etat_commande_visible": false,
+        "evenements": [
+          {
+            "base": 139264,
+            "cycle": 1,
+            "erdp": 141984,
+            "index": 170,
+            "places": 512,
+            "type": 32
+          }
+        ],
+        "nb_slots": 64,
+        "op": 64,
+        "ports": [
+          1
+        ],
+        "runtime": 4096,
+        "slots": [
+          {
+            "adresse": 1,
+            "endpoints": [
+              {
+                "dci": 1,
+                "dcs": 1,
+                "dequeue": 156016,
+                "etat": 1,
+                "prochain_cycle": 0,
+                "prochain_type": 0,
+                "type": 4
+              },
+              {
+                "dci": 3,
+                "dcs": 1,
+                "dequeue": 165408,
+                "etat": 1,
+                "prochain_cycle": 0,
+                "prochain_type": 0,
+                "type": 6
+              },
+              {
+                "dci": 4,
+                "dcs": 1,
+                "dequeue": 168736,
+                "etat": 1,
+                "prochain_cycle": 0,
+                "prochain_type": 0,
+                "type": 2
+              }
+            ],
+            "etat": 3,
+            "port": 1,
+            "route": 0,
+            "slot": 1
+          }
+        ]
+      }
+    },
+    "retour_ebs": {
+      "soumises": 2393,
+      "achevees": 2393,
+      "compteurs": {
+        "interne": {
+          "flush_operations": 0,
+          "rd_bytes": 0,
+          "rd_operations": 0,
+          "unmap_operations": 0,
+          "wr_bytes": 0,
+          "wr_operations": 0
+        },
+        "sata6c": {
+          "flush_operations": 0,
+          "rd_bytes": 0,
+          "rd_operations": 0,
+          "unmap_operations": 0,
+          "wr_bytes": 0,
+          "wr_operations": 0
+        },
+        "usb5n": {
+          "flush_operations": 0,
+          "rd_bytes": 42419200,
+          "rd_operations": 790,
+          "unmap_operations": 0,
+          "wr_bytes": 0,
+          "wr_operations": 0
+        }
+      },
+      "controleur": {
+        "actif": false,
+        "arrete": true,
+        "bar": 824633737216,
+        "bar_octets": 16384,
+        "bme": true,
+        "crcr": 135169,
+        "decode": true,
+        "doorbell": 8192,
+        "etat_commande_visible": false,
+        "evenements": [
+          {
+            "base": 139264,
+            "cycle": 0,
+            "erdp": 145120,
+            "index": 366,
+            "places": 512,
+            "type": 32
+          }
+        ],
+        "nb_slots": 64,
+        "op": 64,
+        "ports": [
+          1
+        ],
+        "runtime": 4096,
+        "slots": [
+          {
+            "adresse": 1,
+            "endpoints": [
+              {
+                "dci": 1,
+                "dcs": 1,
+                "dequeue": 156016,
+                "etat": 1,
+                "prochain_cycle": 0,
+                "prochain_type": 0,
+                "type": 4
+              },
+              {
+                "dci": 3,
+                "dcs": 1,
+                "dequeue": 164800,
+                "etat": 1,
+                "prochain_cycle": 0,
+                "prochain_type": 0,
+                "type": 6
+              },
+              {
+                "dci": 4,
+                "dcs": 0,
+                "dequeue": 168432,
+                "etat": 1,
+                "prochain_cycle": 1,
+                "prochain_type": 0,
+                "type": 2
+              }
+            ],
+            "etat": 3,
+            "port": 1,
+            "route": 0,
+            "slot": 1
+          }
+        ]
+      }
+    }
+  }
+}

@@ -4,6 +4,7 @@ use crate::{Error, Result, file_client::Client, ipc::Endpoint, protocol};
 
 pub struct Session {
     client: Client,
+    channel: Option<crate::file_client::transactions::Channel>,
     _requests: Endpoint,
     _replies: Endpoint,
 }
@@ -13,6 +14,7 @@ impl Session {
     pub fn delegated(requests: Endpoint, replies: Endpoint) -> Self {
         Self {
             client: Client::scoped_ports((requests.raw(), replies.raw())),
+            channel: None,
             _requests: requests,
             _replies: replies,
         }
@@ -115,3 +117,6 @@ impl Drop for Directory<'_> {
         }
     }
 }
+
+mod transactions;
+pub use transactions::{Ticket, TransactionHandle, Transactions, transaction_wire};

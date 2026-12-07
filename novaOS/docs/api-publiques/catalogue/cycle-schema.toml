@@ -1,0 +1,40 @@
+schema = 1
+encoding = "UTF-8"
+observation_identity = ["provider","edition","module","id","architecture"]
+stable_identity = "id"
+edition_tables = ["observations.csv","winmd.csv","sdk-apple.csv","sdk-apple-<version>.csv","historique-natif.csv","sdk-nova.csv","udp-v1.csv","tcp-v1.csv"]
+manual_seed = "entrees.csv"
+curated_events = "evenements.json"
+native_delivery_ledger = "cycles-natifs.json"
+integrity_manifest = "empreintes.json"
+missing_csv = ""
+missing_json = "null"
+date_format = "YYYY-MM-DD"
+withdrawn_entries = "retain"
+deprecation_calendar_months = 24
+first_binary_baseline = "0.30.0"
+binary_architectures = ["aarch64","x86_64"]
+
+[fields]
+introduced = ["Version d’introduction publiée sur l’axe déclaré", "Published introduction on the stated version axis"]
+first_available = ["Première disponibilité effective explicitement étayée", "First effective availability with direct supporting evidence"]
+stabilized = ["Version de stabilisation, y compris les branches parallèles nommées", "Stabilization version, including explicitly named parallel release lines"]
+deprecated = ["Version de dépréciation et portée de l’objet", "Deprecation version at the scope of this entry"]
+deprecated_date = ["Date d’annonce attestée", "Evidenced announcement date"]
+removal_planned = ["Version cible du retrait annoncé", "Announced target withdrawal version"]
+removed = ["Version de retrait effectivement documentée", "Documented effective removal version"]
+replacement = ["Identifiant de remplacement", "Replacement ID"]
+planned_target = ["Jalon natif de la feuille de route", "Native roadmap target"]
+declaration = ["Signature, schéma ou valeur observée", "Observed signature, schema or value"]
+behavior_digest = ["Empreinte de la section documentaire normalisée, changement à examiner", "Digest of normalized documentary material, a change to review"]
+limits = ["Contraintes ou historique du contrat", "Constraints or contract history"]
+architecture = ["ISA étayée dans la portée indiquée", "ISA evidenced within the stated scope"]
+platform = ["Plateforme du fournisseur résolue à la lecture", "Supplier platform joined on read"]
+version_axes = ["edition_axis et lifecycle_axis distinguent SDK, système, norme et branche", "edition_axis and lifecycle_axis distinguish SDK, system, standard and release branch"]
+reference = ["Référence primaire du fait", "Primary reference for the fact"]
+evidence = ["Entrées verrouillées, archive ou objet Git", "Pinned inputs, archive or Git object"]
+
+[consumers]
+local_and_portal = ["history","editions","list","platform","opset","diff"]
+display = ["id","platform","edition_axis","edition","lifecycle_axis","status","qualification","introduced","first_available","stabilized","deprecated","deprecated_date","removal_planned","removed","replacement","planned_target","architecture","availability","declaration","limits","behavior_digest","reference","evidence"]
+events = ["event","axis","edition","previous","date","version","replacement","platform","architectures","fr","en","reference","evidence"]

@@ -1,0 +1,142 @@
+{
+  "dynabook-tecra-a50-j": {
+    "dmar_sha256": "c16000efc2ce07d70e3084b9cf63fc9687827bb4f8f607de2659d8c983ef9ccb",
+    "drhd": [
+      {
+        "base": "0xfed90000",
+        "defaut": false,
+        "portees": [
+          {
+            "bus": 0,
+            "chemin": "0200",
+            "type": 1
+          }
+        ],
+        "segment": 0
+      },
+      {
+        "base": "0xfed84000",
+        "defaut": false,
+        "portees": [
+          {
+            "bus": 0,
+            "chemin": "0700",
+            "type": 2
+          }
+        ],
+        "segment": 0
+      },
+      {
+        "base": "0xfed85000",
+        "defaut": false,
+        "portees": [
+          {
+            "bus": 0,
+            "chemin": "0701",
+            "type": 2
+          }
+        ],
+        "segment": 0
+      },
+      {
+        "base": "0xfed91000",
+        "defaut": true,
+        "portees": [
+          {
+            "bus": 0,
+            "chemin": "1e07",
+            "type": 3
+          },
+          {
+            "bus": 0,
+            "chemin": "1e06",
+            "type": 4
+          }
+        ],
+        "segment": 0
+      }
+    ],
+    "mcfg": [
+      {
+        "base": "0xc0000000",
+        "dernier": 88,
+        "premier": 0,
+        "segment": 0
+      }
+    ],
+    "mchbar": "0xfedc0001",
+    "pciexbar": "0xc0000001",
+    "pont": {
+      "DEV": "9A14",
+      "REV": "01",
+      "VEN": "8086"
+    },
+    "prefixe": {
+      "octets_annonces": 14266,
+      "octets_prefixe": 11040,
+      "pages_attendues": 30,
+      "pages_uniques": 23,
+      "sha256_prefixe": "2081860ed30bbb5fabd46046d0e43715d3dedd35c313d2f00e924f064ac7d610"
+    },
+    "registres_vtd_lus": 0,
+    "vtbar_lus": 0
+  },
+  "msi-ge62-6qc": {
+    "dmar_sha256": "9fe721e1eee06627f2d7aa39f14c756736d6c7d8f76399f017f26509e49664f2",
+    "drhd": [
+      {
+        "base": "0xfed90000",
+        "defaut": false,
+        "portees": [
+          {
+            "bus": 0,
+            "chemin": "0200",
+            "type": 1
+          }
+        ],
+        "segment": 0
+      },
+      {
+        "base": "0xfed91000",
+        "defaut": true,
+        "portees": [
+          {
+            "bus": 240,
+            "chemin": "1f00",
+            "type": 3
+          },
+          {
+            "bus": 0,
+            "chemin": "1f00",
+            "type": 4
+          }
+        ],
+        "segment": 0
+      }
+    ],
+    "mcfg": [
+      {
+        "base": "0xe0000000",
+        "dernier": 255,
+        "premier": 0,
+        "segment": 0
+      }
+    ],
+    "mchbar": "0xfed10001",
+    "pciexbar": "0xe0000001",
+    "pont": {
+      "DEV": "1910",
+      "REV": "07",
+      "VEN": "8086"
+    },
+    "prefixe": {
+      "octets_annonces": 12000,
+      "octets_prefixe": 8160,
+      "pages_attendues": 25,
+      "pages_uniques": 17,
+      "sha256_prefixe": "c40071b0d0d107c6951316f303acbf182dc729d97973755b298f3ac270887f42"
+    },
+    "registres_vtd_lus": 0,
+    "vtbar_lus": 0
+  }
+}

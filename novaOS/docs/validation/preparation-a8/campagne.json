@@ -1,0 +1,12 @@
+{
+  "image": "e42c560e8a8ed844f6b1d842a8e485ff8687f79d5ee48cc68cccfc77f41c146e",
+  "magasins_jetables_supprimes": true,
+  "ovmf": "32807682a9e5c0e2d192ecb6077941d4be8bcfa6b9cd6e60830c3a9f48c0555a",
+  "qemu": "QEMU emulator version 11.1.3",
+  "verrou": {
+    "acquisition": "2026-11-30T21:09:25.941647+00:00",
+    "attente_s": 0.0004979169971193187,
+    "debut_attente": "2026-11-30T21:09:25.941159+00:00",
+    "liberation": "2026-11-30T21:09:44.469145+00:00"
+  }
+}

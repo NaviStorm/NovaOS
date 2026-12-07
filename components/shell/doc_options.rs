@@ -1,15 +1,21 @@
 //! Traitement local avant la résolution des chemins et le choix des capacités.
 use nova_cli::{command::Program, console, documentation, options, runtime as rt, tty};
 
-fn invalid(option: &str) -> rt::Result<Option<u64>> {
+fn invalid(option: &str, lang: documentation::Language, focused: bool) -> rt::Result<Option<u64>> {
+    if focused {
+        // A rejected value may be confidential, including on a hidden continuation.
+        console::write(tty::ERROR, lang.select("invalid argument\n", "argument invalide\n"))?;
+        return Ok(Some(rt::BAD_ARGUMENT));
+    }
     console::printable(
         tty::ERROR,
-        &alloc::format!("argument invalide, option ou valeur non prise en charge : {option}\n"),
+        &alloc::format!("{} {option}\n", lang.select("invalid argument, unsupported option or value:", "argument invalide, option ou valeur non prise en charge :")),
     )?;
     Ok(Some(rt::BAD_ARGUMENT))
 }
 
-pub fn answer(name: &str, args: &[&str], lang: documentation::Language) -> rt::Result<Option<u64>> {
+pub fn answer(name: &str, args: &[&str], lang: documentation::Language, focused: bool) -> rt::Result<Option<u64>> {
+    let error_language = if focused { lang } else { documentation::Language::French };
     let Some(page) = documentation::lookup(name) else {
         return Ok(None);
     };
@@ -18,7 +24,7 @@ pub fn answer(name: &str, args: &[&str], lang: documentation::Language) -> rt::R
     let (help, version, topic) = if let Some(p) = Program::named(name, false) {
         let parsed = match options::parse(p, args) {
             Ok(o) => o,
-            Err(_) => return invalid(options::invalid_option(p, args).unwrap_or(name)),
+            Err(_) => return invalid(options::invalid_option(p, args).unwrap_or(name), error_language, focused),
         };
         (parsed.help, parsed.version, &args[..0])
     } else {
@@ -67,7 +73,7 @@ pub fn answer(name: &str, args: &[&str], lang: documentation::Language) -> rt::R
                 && !matches!(arg, "--help" | "--version")
                 && !journal_option
             {
-                return invalid(arg);
+                return invalid(arg, error_language, focused);
             }
         }
         let alias = matches!(name, "service" | "journal") && args == ["help"];
@@ -87,7 +93,7 @@ pub fn answer(name: &str, args: &[&str], lang: documentation::Language) -> rt::R
     };
     let text = if help {
         let Some(text) = page.render(topic, false, lang) else {
-            return invalid("sous-commande inconnue");
+            return invalid(error_language.select("unknown subcommand", "sous-commande inconnue"), error_language, focused);
         };
         text
     } else if version {

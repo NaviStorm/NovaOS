@@ -1,0 +1,54 @@
+[
+  {
+    "commit": "82d6cee6619d1c14ea9eaf438542e2122908de58",
+    "algorithm": "ML-KEM-768",
+    "cycles": {
+      "Graviton3": {
+        "keypair": 30520,
+        "encaps": 32855,
+        "decaps": 41563
+      },
+      "Graviton3 (no-opt)": {
+        "keypair": 64618,
+        "encaps": 72161,
+        "decaps": 87796
+      },
+      "Intel Xeon 6 (c8i)": {
+        "keypair": 17482,
+        "encaps": 18780,
+        "decaps": 25257
+      },
+      "Intel Xeon 6 (c8i) (no-opt)": {
+        "keypair": 50960,
+        "encaps": 59946,
+        "decaps": 73215
+      }
+    }
+  },
+  {
+    "commit": "9c64c0f20528aa0393b374c0ed4e992aadf52219",
+    "algorithm": "ML-DSA-65",
+    "cycles": {
+      "Graviton3": {
+        "keypair": 118132,
+        "sign": 337535,
+        "verify": 116504
+      },
+      "Graviton3 (no-opt)": {
+        "keypair": 247781,
+        "sign": 797620,
+        "verify": 244698
+      },
+      "Intel Xeon 6 (c8i)": {
+        "keypair": 62576,
+        "sign": 203507,
+        "verify": 65232
+      },
+      "Intel Xeon 6 (c8i) (no-opt)": {
+        "keypair": 168189,
+        "sign": 589662,
+        "verify": 171786
+      }
+    }
+  }
+]

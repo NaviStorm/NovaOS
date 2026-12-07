@@ -22,6 +22,19 @@ pub const VIEW: u8 = 9;
 pub const LOCATE: u8 = 10;
 pub const CLEAR_TAIL: u8 = 11;
 pub const VERIFY: u8 = 12;
+pub const PATCH_PREFIX: u8 = 13;
+pub const FEATURES: u8 = 14;
+/// Changed range between equal prefixes and equal suffixes, in bytes.
+pub fn splice<'a>(old: &[u8], new: &'a [u8]) -> (usize, usize, &'a [u8]) {
+    let start = old.iter().zip(new).take_while(|(a, b)| a == b).count();
+    let tail = old[start..]
+        .iter()
+        .rev()
+        .zip(new[start..].iter().rev())
+        .take_while(|(a, b)| a == b)
+        .count();
+    (start, old.len() - tail, &new[start..new.len() - tail])
+}
 
 /// Un caractère UTF-8 ou un CRLF incomplet sera relu avec la page suivante.
 pub fn text_prefix(bytes: &[u8], last: bool) -> rt::Result<&str> {
@@ -40,6 +53,8 @@ pub fn text_prefix(bytes: &[u8], last: bool) -> rt::Result<&str> {
 }
 pub struct Link {
     pub suffix: Option<usize>,
+    pub original: alloc::vec::Vec<u8>,
+    pub delta_supported: bool,
     channels: (u64, u64),
     tag: u64,
 }
@@ -49,6 +64,8 @@ impl Link {
             channels: rt::channels()?,
             tag: 0,
             suffix: None,
+            original: alloc::vec::Vec::new(),
+            delta_supported: false,
         })
     }
     pub fn ask(&mut self, op: u8, bytes: &[u8]) -> rt::Result<rt::ReceiveV1> {

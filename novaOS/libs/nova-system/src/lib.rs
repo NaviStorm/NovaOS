@@ -24,10 +24,18 @@ mod gate {
 }
 
 pub mod files;
+#[cfg(feature = "transactions-t3-ffi")]
+mod transactions_ffi;
 pub mod ipc;
 pub mod process;
 pub mod sync;
 pub mod thread;
+pub mod udp;
+pub mod tcp;
+#[cfg(feature="network-v1")]
+pub mod network;
+#[cfg(any(feature="udp-v1-ffi",feature="tcp-v1-ffi"))]
+mod socket_ffi;
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 pub struct Error(pub u64);

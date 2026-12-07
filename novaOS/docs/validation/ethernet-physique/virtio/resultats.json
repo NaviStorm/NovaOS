@@ -1,0 +1,674 @@
+{
+  "base": "2fa57e6163e54c33b7d4ce8cd44f68442841ae60",
+  "membres_sha256": {
+    "auto-shell/arm/campagne.json": "e21dc6a200fe808b36e716c172b4c8183c4f544eca2de102abc785857a364b06",
+    "auto-shell/arm/construction.json": "8baea181050604193311b98ea1c96143b05735fa34c98cd4c5a18fae031957eb",
+    "auto-shell/arm/fin.json": "85f6a4ca7572b4cb6497341c4afe81b5319bb5d8cef4baf5ad4de18e392680e5",
+    "auto-shell/arm/pair.pcap.gz": "8cde47bf371338ea43199e76fed0cb2b477bfe2384a12cf1784b430fef5bb4a2",
+    "auto-shell/arm/qemu.trace": "bb5229c2569c859401939daa08dd5e18b7b3db5805c6852e9f384183670c239a",
+    "auto-shell/arm/reset.json": "270e94a66447313e9b12e8a4cade5cae2688b24c156c407b4b6d2eb3e5cd1aee",
+    "auto-shell/arm/serie.log": "a9f0ad2a8416448cf37b600cb77e8cbb92dfac7b7086aaf230bd2df62fa48176",
+    "auto-shell/q35/campagne.json": "1a126131282424a05987c42bc12ea658de211cce08f300436a69199f28d33600",
+    "auto-shell/q35/construction.json": "85ed422b88cc98aa9d317241781513e148312850fe77ee433dc643f25c282915",
+    "auto-shell/q35/fin.json": "d7c03c462c1352ee281d670c531a5d6e244dd0ac9307bbdf61ef60684203228e",
+    "auto-shell/q35/pair.pcap.gz": "ddf9eced44eb5814c6e4e7c434b3e0219c94d40d39b05a8e9e5e5bbc00826e1c",
+    "auto-shell/q35/qemu.trace": "ae17819e08cec5f9c63b4919ad8ddd609751962afafba193b69b44f933cf9f69",
+    "auto-shell/q35/reset.json": "dbde09bd6b93898255dafe676e95f7fe559b018e54b04a188a879351202ffeed",
+    "auto-shell/q35/serie.log": "6cf3a0ff480abb37dea9dd4a0644ffc0b17819c604b3a934b181f38be9abbdb8",
+    "auto-shell/q35/tables.json": "740e34e1f2f97a9e84737d23f1816f6e281ad20491ac64d2172f44b809d5d6aa",
+    "config-shell/arm/campagne.json": "c47d6b01fd9b80c1250226fed35831074096c248044e0efa3e8663131d31399b",
+    "config-shell/arm/construction.json": "f6f24ffa28448aaca955d8c7feb4dfd5822b356288c80876c10790315adabcec",
+    "config-shell/arm/fin.json": "85f6a4ca7572b4cb6497341c4afe81b5319bb5d8cef4baf5ad4de18e392680e5",
+    "config-shell/arm/pair.pcap.gz": "e2dd9d498de027d50878ca32947bbd400b7b89094bddfbe45aed23d966637152",
+    "config-shell/arm/qemu.trace": "7a6bdd7ec0c9b6429cca35880976e959ef573abfe7eb26ed1567a5a864032702",
+    "config-shell/arm/reset.json": "270e94a66447313e9b12e8a4cade5cae2688b24c156c407b4b6d2eb3e5cd1aee",
+    "config-shell/arm/serie.log": "c9cd0bdc5fe3a5dfabbdc4ee494c6d0683fd56eaf315ec1c7394690167d81eba",
+    "config-shell/q35/campagne.json": "b22c118a18e63547e775f3d8fb60cd381ce12426cf918b5828e75715fd3117d3",
+    "config-shell/q35/construction.json": "528b1242982b8844bf7e7c77eca88cf8566a21901c8f8d5c1fe415824e39302a",
+    "config-shell/q35/fin.json": "d7c03c462c1352ee281d670c531a5d6e244dd0ac9307bbdf61ef60684203228e",
+    "config-shell/q35/pair.pcap.gz": "1c02fec7f87bb15abf1759f2ead15cc4611d39d7bf66a5fbf2e1b383182d1573",
+    "config-shell/q35/qemu.trace": "3fb17794adf8842502220744a9f96ce87eaf1daa427a55e088c9a0ea493f3f72",
+    "config-shell/q35/reset.json": "dbde09bd6b93898255dafe676e95f7fe559b018e54b04a188a879351202ffeed",
+    "config-shell/q35/serie.log": "fb0171bdd3f7f390254aa5b2b85d7af37d569c6a5582726888ee7235e166b125",
+    "config-shell/q35/tables.json": "740e34e1f2f97a9e84737d23f1816f6e281ad20491ac64d2172f44b809d5d6aa",
+    "hotes/aarch64.log": "f8a8646fb633c01ccb00c6f188b0383beb4609a8b089cfa3da390b0c14f7c9d0",
+    "hotes/x86_64.log": "339a4ee8d06219b4e17da0534e0e0a47b944300ae7f83660e7ca293d29cf965b",
+    "reseau/arm/campagne.json": "a4bfbd8a90c22923260f7cb9efc1ca13c1ab5483c4056a1eadfb58bf59404b93",
+    "reseau/arm/construction.json": "a808949fb35fb12cec59711609c7b9e8b62c03ffa71167d87df245a9eb266b98",
+    "reseau/arm/echo.json": "b3621371102265a39a16810352e3af74712a39ca9f7dc6cefa49f7006f3cabeb",
+    "reseau/arm/fin.json": "85f6a4ca7572b4cb6497341c4afe81b5319bb5d8cef4baf5ad4de18e392680e5",
+    "reseau/arm/pair.pcap.gz": "69bfe91db70d1f6aecc41bf185023555ca03ac9e729ce9df971435f48eb7771b",
+    "reseau/arm/qemu.trace": "fff83a230814a813cfad5b6040424f566a219c5e9e51972384772527afdb41c8",
+    "reseau/arm/reset.json": "270e94a66447313e9b12e8a4cade5cae2688b24c156c407b4b6d2eb3e5cd1aee",
+    "reseau/arm/serie.log": "ceef01701411e9f12284a2471e92668b6abccd4eed9a0eae94f67cf81bbc57a3",
+    "reseau/q35/campagne.json": "4f39812241fb8b5629ffbc2fe226577159e71edbb136c352075aa9a87ffce720",
+    "reseau/q35/construction.json": "4b0abc1e3d73b7c3ec6b9d2ab32ea2584c3e4406aa634995797a31d9677b93aa",
+    "reseau/q35/echo.json": "9a3e2a648c37047d58f0768ef2f2687700160577c6ec9309261e5b0e56b99858",
+    "reseau/q35/fin.json": "d7c03c462c1352ee281d670c531a5d6e244dd0ac9307bbdf61ef60684203228e",
+    "reseau/q35/pair.pcap.gz": "b9fcd77b5274d6910b0529240bb6b44c2430f873dfae994a6811b59a32455337",
+    "reseau/q35/qemu.trace": "cc5fb280db9ee6e9588151e12174e1ba5cb0c5057ad8e599a8b66de53703eb0e",
+    "reseau/q35/reset.json": "dbde09bd6b93898255dafe676e95f7fe559b018e54b04a188a879351202ffeed",
+    "reseau/q35/serie.log": "7362f7a0b77df6e47d6e637e2829b398bf75cc58c3d0e76103903466586b0b5f",
+    "reseau/q35/tables.json": "22ef45869a480e303f229a4bcd8bd1987f1c674dc2a7a3957d11381c4e08f6a7",
+    "sdk/aarch64.log": "9e2036045168d64685ce711e8c40478100cf08ee1e5a71a2a1ae1eadd782e182",
+    "sdk/x86_64.log": "2c2cb014603c972c9a49c12349570705e26cd621306fe82a6f89204cce594a43",
+    "sources-sur-base.json": "fbdacf531e05d6e4ca1c7cfe8cf59580fdcf7ff410c2a6df5c5aae48db7fcbf2",
+    "tcp4/arm/campagne.json": "e009db24141112d50f78aeb54ca09f79302ace5c3ee574427d722a222966cb40",
+    "tcp4/arm/construction.json": "6eb0e2a6c5eea7111f33678046cf0bd7e87efa1260bc41cb8d985ba756aa32d3",
+    "tcp4/arm/fin.json": "85f6a4ca7572b4cb6497341c4afe81b5319bb5d8cef4baf5ad4de18e392680e5",
+    "tcp4/arm/pair.pcap.gz": "0704f41a5d74cb9ea1df0bf09e16d7d76be06de4ba78b99726630bcb58262ddc",
+    "tcp4/arm/qemu.trace": "56394478ba2d1420f12f0efdc166d81d96c7aa959bbf0223604a012d73f441a9",
+    "tcp4/arm/reset.json": "270e94a66447313e9b12e8a4cade5cae2688b24c156c407b4b6d2eb3e5cd1aee",
+    "tcp4/arm/serie.log": "99622564850139a6d98a7f18e793b6569258f71648f67d1a62e82a3f921fa0ac",
+    "tcp4/arm/tcp.json": "8e16c64788688d0d7bba244399367f2f91440d525361cca17fe51f8c48ababca",
+    "tcp4/q35/campagne.json": "8e465e1efa4016261f5314778777678eab1e18cf8cc07be6188f1ee4675b54dc",
+    "tcp4/q35/construction.json": "990ce9c42e2d665b6babc9d78e4d8446bb4452a054fc03fcec7e76d2cef7286e",
+    "tcp4/q35/fin.json": "d7c03c462c1352ee281d670c531a5d6e244dd0ac9307bbdf61ef60684203228e",
+    "tcp4/q35/pair.pcap.gz": "8be64f3812d071d9ebee6e44a8d92f435e4fbd57bd202998e83a35de811138b1",
+    "tcp4/q35/qemu.trace": "6633f628d0fd025b57e7fe3602389fc5c4deb34c5e04bb1c2af76092ac2c2b5c",
+    "tcp4/q35/reset.json": "dbde09bd6b93898255dafe676e95f7fe559b018e54b04a188a879351202ffeed",
+    "tcp4/q35/serie.log": "afccd261e8ef2d952a83d5a4fa22935c0051e4fb1ebace0f177daf5820379b6e",
+    "tcp4/q35/tables.json": "740e34e1f2f97a9e84737d23f1816f6e281ad20491ac64d2172f44b809d5d6aa",
+    "tcp4/q35/tcp.json": "084c55604389dc514bb1ebeb37a941cd06793c83deb07b95d178f0502bd05b1e",
+    "udp/arm/campagne.json": "6ab2ea0b4f81c141da8df0e54837ecf84ebe5396830a28c61b6cf6d127d9a407",
+    "udp/arm/construction.json": "d2327d0beb601a4fed670c77c86e7059079000fa8c5251f0ccac17206d8c5e24",
+    "udp/arm/fin.json": "85f6a4ca7572b4cb6497341c4afe81b5319bb5d8cef4baf5ad4de18e392680e5",
+    "udp/arm/pair.pcap.gz": "2939b4625491d01615079b4c07bf2d5f94fa898a624a3c503096dc914581acbc",
+    "udp/arm/qemu.trace": "0bcb958ca9cfe7253c0e5f60aa6d6e609356b039e36c156c853293d7dbd0ecb3",
+    "udp/arm/reset.json": "270e94a66447313e9b12e8a4cade5cae2688b24c156c407b4b6d2eb3e5cd1aee",
+    "udp/arm/serie.log": "cfafd72aa57871f93a2a8c99c0634455ae7fc35bfb457cf39b05bf117016c2d2",
+    "udp/arm/udp.json": "2ca6851a3bd49db1e1d14e73368bfb969821e167cbe5943a5e54ef8c95b8fb21",
+    "udp/q35/campagne.json": "a15faed2343c6b4ef344016bb7f32e49b07e88ef0336f973c71c6d59417108a6",
+    "udp/q35/construction.json": "f50707fef2ca62af3bd0de23b7bed7d899167aea560574bca8ec734f8c01cd95",
+    "udp/q35/fin.json": "d7c03c462c1352ee281d670c531a5d6e244dd0ac9307bbdf61ef60684203228e",
+    "udp/q35/pair.pcap.gz": "792d0c456ce0ba7fdedeabae90191c381f00d6fa2e6a6965048d297e3d103cfb",
+    "udp/q35/qemu.trace": "b011466c3ac618ae4cdf9e15696f4a1024f042428f943a6bbabaa5f207122c81",
+    "udp/q35/reset.json": "dbde09bd6b93898255dafe676e95f7fe559b018e54b04a188a879351202ffeed",
+    "udp/q35/serie.log": "8333763d6b3a1d984542a5e22abb63bc601d0f283642f67f55e0214af76a74cc",
+    "udp/q35/tables.json": "740e34e1f2f97a9e84737d23f1816f6e281ad20491ac64d2172f44b809d5d6aa",
+    "udp/q35/udp.json": "af3d8b3ea5d27eaccc68d8c37f19e1b6e3365f860ed0e89c8800c33e33836e08"
+  },
+  "profils": {
+    "auto-shell/arm": {
+      "capture": {
+        "dhcp": {
+          "annonce6_xid_non_associe": 1,
+          "dhcp4_1": 5,
+          "dhcp4_2": 3,
+          "dhcp4_3": 7,
+          "dhcp4_5": 3,
+          "dhcp4_7": 1,
+          "dhcp6_1": 5,
+          "dhcp6_2": 3,
+          "dhcp6_3": 2,
+          "dhcp6_5": 3,
+          "dhcp6_6": 2,
+          "dhcp6_7": 4,
+          "dhcp6_8": 1,
+          "dns_xid_non_associe": 3,
+          "offre4_refusee": 1,
+          "rebind4": 2,
+          "renew4": 3
+        },
+        "dns_questions": {
+          "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa 1 192.0.2.2": 1,
+          "alias.test 1 192.0.2.2": 1,
+          "failover.test 28 192.0.2.2": 1,
+          "failover.test 28 2001:db8:1::2": 1,
+          "missing.test 1 192.0.2.2": 1,
+          "node.test 1 192.0.2.2": 2,
+          "node.test 1 2001:db8:1::2": 1,
+          "node.test 28 2001:db8:1::2": 1,
+          "second.test 28 192.0.2.2": 1,
+          "short.test 1 192.0.2.2": 2,
+          "timeout.test 1 192.0.2.2": 1,
+          "timeout.test 1 2001:db8:1::2": 1,
+          "truncated.test 1 192.0.2.2": 1
+        },
+        "latences_pair_us": [
+          33,
+          46,
+          50,
+          59,
+          50,
+          58,
+          39,
+          42,
+          44,
+          17,
+          35,
+          36
+        ],
+        "reponses_dns_associees": 12
+      },
+      "commandes": 47,
+      "credits": 8,
+      "invalides": 5,
+      "ipc": {
+        "app_A": [
+          92,
+          92,
+          0,
+          0,
+          0,
+          0
+        ],
+        "app_B": [
+          5,
+          7,
+          0,
+          0,
+          0,
+          0
+        ],
+        "ethernet": [
+          10125,
+          14931,
+          62,
+          62,
+          0,
+          0
+        ],
+        "ip": [
+          5217,
+          14774,
+          41,
+          21,
+          1,
+          2
+        ],
+        "pilote": [
+          10122,
+          5046,
+          21,
+          41,
+          0,
+          0
+        ]
+      },
+      "memoire_sessions": 18680,
+      "requetes_app": 98,
+      "rx": 28,
+      "slots_retenus": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        12,
+        13
+      ],
+      "stockage": {
+        "ecritures": 0,
+        "lectures": 513,
+        "octets_ecrits": 0,
+        "volume_relu_identique": true
+      },
+      "tx": 41
+    },
+    "auto-shell/q35": {
+      "capture": {
+        "dhcp": {
+          "annonce6_xid_non_associe": 1,
+          "dhcp4_1": 5,
+          "dhcp4_2": 3,
+          "dhcp4_3": 7,
+          "dhcp4_5": 3,
+          "dhcp4_7": 1,
+          "dhcp6_1": 5,
+          "dhcp6_2": 3,
+          "dhcp6_3": 2,
+          "dhcp6_5": 3,
+          "dhcp6_6": 2,
+          "dhcp6_7": 4,
+          "dhcp6_8": 1,
+          "dns_xid_non_associe": 3,
+          "offre4_refusee": 1,
+          "rebind4": 2,
+          "renew4": 3
+        },
+        "dns_questions": {
+          "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa 1 192.0.2.2": 1,
+          "alias.test 1 192.0.2.2": 1,
+          "failover.test 28 192.0.2.2": 1,
+          "failover.test 28 2001:db8:1::2": 1,
+          "missing.test 1 192.0.2.2": 1,
+          "node.test 1 192.0.2.2": 2,
+          "node.test 1 2001:db8:1::2": 1,
+          "node.test 28 2001:db8:1::2": 1,
+          "second.test 28 192.0.2.2": 1,
+          "short.test 1 192.0.2.2": 2,
+          "timeout.test 1 192.0.2.2": 1,
+          "timeout.test 1 2001:db8:1::2": 1,
+          "truncated.test 1 192.0.2.2": 1
+        },
+        "latences_pair_us": [
+          31,
+          32,
+          52,
+          68,
+          57,
+          64,
+          40,
+          40,
+          30,
+          13,
+          38,
+          38
+        ],
+        "reponses_dns_associees": 12
+      },
+      "commandes": 47,
+      "credits": 8,
+      "invalides": 5,
+      "ipc": {
+        "app_A": [
+          92,
+          92,
+          0,
+          0,
+          0,
+          0
+        ],
+        "app_B": [
+          5,
+          7,
+          0,
+          0,
+          0,
+          0
+        ],
+        "ethernet": [
+          12571,
+          18599,
+          62,
+          62,
+          0,
+          0
+        ],
+        "ip": [
+          6440,
+          18443,
+          41,
+          21,
+          1,
+          2
+        ],
+        "pilote": [
+          12568,
+          6270,
+          21,
+          41,
+          2,
+          0
+        ]
+      },
+      "memoire_sessions": 18680,
+      "requetes_app": 98,
+      "rx": 28,
+      "slots_retenus": [],
+      "stockage": {
+        "ecritures": 0,
+        "intact": true,
+        "lectures": 0,
+        "octets_ecrits": 0,
+        "sha256_apres": "76ee60c983f4a37f6434b9742fe7f2358f31d5f018e467b669cacf8f32a6b2fa",
+        "sha256_avant": "76ee60c983f4a37f6434b9742fe7f2358f31d5f018e467b669cacf8f32a6b2fa"
+      },
+      "tx": 41
+    },
+    "config-shell/arm": {
+      "commandes": [
+        "netctl show",
+        "netctl address set 192.0.2.4/29",
+        "netctl address set 2001:db8:1::4/125",
+        "netctl route add 198.51.100.0/24 via 192.0.2.3",
+        "netctl route add 2001:db8:2::/64 via 2001:db8:1::3",
+        "netctl route show",
+        "netctl show",
+        "netctl route del 198.51.100.0/24",
+        "netctl --help",
+        "netctl --version",
+        "exit"
+      ],
+      "fermeture": [
+        8,
+        0,
+        0,
+        0
+      ],
+      "invalides": 0,
+      "ipc": {
+        "app_A": [
+          34,
+          34,
+          0,
+          0,
+          0,
+          0
+        ],
+        "app_B": [
+          2,
+          4,
+          0,
+          0,
+          0,
+          0
+        ],
+        "ethernet": [
+          544,
+          765,
+          0,
+          0,
+          0,
+          0
+        ],
+        "ip": [
+          314,
+          767,
+          0,
+          0,
+          1,
+          2
+        ],
+        "pilote": [
+          534,
+          266,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "requetes_app": 37,
+      "segments_rx": 0,
+      "slots_quarantaine": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "stockage": {
+        "ecritures": 0,
+        "lectures": 448,
+        "octets_ecrits": 0,
+        "volume_relu_identique": true
+      }
+    },
+    "config-shell/q35": {
+      "commandes": [
+        "netctl show",
+        "netctl address set 192.0.2.4/29",
+        "netctl address set 2001:db8:1::4/125",
+        "netctl route add 198.51.100.0/24 via 192.0.2.3",
+        "netctl route add 2001:db8:2::/64 via 2001:db8:1::3",
+        "netctl route show",
+        "netctl show",
+        "netctl route del 198.51.100.0/24",
+        "netctl --help",
+        "netctl --version",
+        "exit"
+      ],
+      "fermeture": [
+        8,
+        0,
+        0,
+        0
+      ],
+      "invalides": 0,
+      "ipc": {
+        "app_A": [
+          34,
+          34,
+          0,
+          0,
+          0,
+          0
+        ],
+        "app_B": [
+          2,
+          4,
+          0,
+          0,
+          0,
+          0
+        ],
+        "ethernet": [
+          669,
+          951,
+          0,
+          0,
+          4,
+          0
+        ],
+        "ip": [
+          377,
+          953,
+          0,
+          0,
+          1,
+          2
+        ],
+        "pilote": [
+          658,
+          328,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "requetes_app": 37,
+      "segments_rx": 0,
+      "stockage": {
+        "ecritures": 0,
+        "intact": true,
+        "lectures": 0,
+        "octets_ecrits": 0,
+        "sha256_apres": "76ee60c983f4a37f6434b9742fe7f2358f31d5f018e467b669cacf8f32a6b2fa",
+        "sha256_avant": "76ee60c983f4a37f6434b9742fe7f2358f31d5f018e467b669cacf8f32a6b2fa"
+      }
+    },
+    "reseau/arm": {
+      "fermeture": [
+        8,
+        30,
+        30,
+        20
+      ],
+      "stockage": {
+        "volume_relu_identique": true
+      }
+    },
+    "reseau/q35": {
+      "fermeture": [
+        8,
+        30,
+        30,
+        20
+      ],
+      "stockage": {
+        "ecritures": 0,
+        "intact": true,
+        "lectures": 0,
+        "octets_ecrits": 0,
+        "sha256_apres": "76ee60c983f4a37f6434b9742fe7f2358f31d5f018e467b669cacf8f32a6b2fa",
+        "sha256_avant": "76ee60c983f4a37f6434b9742fe7f2358f31d5f018e467b669cacf8f32a6b2fa"
+      }
+    },
+    "tcp4/arm": {
+      "fermeture": [
+        8,
+        87,
+        87,
+        99
+      ],
+      "invalides": 2,
+      "ipc": {
+        "app_A": [
+          74,
+          75,
+          0,
+          0,
+          0,
+          0
+        ],
+        "app_B": [
+          52,
+          54,
+          0,
+          0,
+          0,
+          0
+        ],
+        "ethernet": [
+          3193,
+          4443,
+          173,
+          173,
+          0,
+          0
+        ],
+        "ip": [
+          1864,
+          4099,
+          99,
+          74,
+          1,
+          2
+        ],
+        "pilote": [
+          3197,
+          1554,
+          74,
+          99,
+          0,
+          0
+        ]
+      },
+      "memoire_sessions": 5392,
+      "requetes_app": 128,
+      "segments_rx": 83,
+      "slots_quarantaine": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "stockage": {
+        "ecritures": 0,
+        "lectures": 525,
+        "octets_ecrits": 0,
+        "volume_relu_identique": true
+      }
+    },
+    "tcp4/q35": {
+      "fermeture": [
+        8,
+        87,
+        87,
+        99
+      ],
+      "invalides": 2,
+      "ipc": {
+        "app_A": [
+          74,
+          75,
+          0,
+          0,
+          0,
+          0
+        ],
+        "app_B": [
+          52,
+          54,
+          0,
+          0,
+          0,
+          0
+        ],
+        "ethernet": [
+          3397,
+          4749,
+          173,
+          173,
+          0,
+          0
+        ],
+        "ip": [
+          1966,
+          4405,
+          99,
+          74,
+          1,
+          2
+        ],
+        "pilote": [
+          3401,
+          1657,
+          74,
+          99,
+          2,
+          0
+        ]
+      },
+      "memoire_sessions": 5392,
+      "requetes_app": 128,
+      "segments_rx": 83,
+      "stockage": {
+        "ecritures": 0,
+        "intact": true,
+        "lectures": 0,
+        "octets_ecrits": 0,
+        "sha256_apres": "76ee60c983f4a37f6434b9742fe7f2358f31d5f018e467b669cacf8f32a6b2fa",
+        "sha256_avant": "76ee60c983f4a37f6434b9742fe7f2358f31d5f018e467b669cacf8f32a6b2fa"
+      }
+    },
+    "udp/arm": {
+      "fermeture": [
+        8,
+        16,
+        16,
+        9
+      ],
+      "stockage": {
+        "volume_relu_identique": true
+      }
+    },
+    "udp/q35": {
+      "fermeture": [
+        8,
+        16,
+        16,
+        9
+      ],
+      "stockage": {
+        "ecritures": 0,
+        "intact": true,
+        "lectures": 0,
+        "octets_ecrits": 0,
+        "sha256_apres": "76ee60c983f4a37f6434b9742fe7f2358f31d5f018e467b669cacf8f32a6b2fa",
+        "sha256_avant": "76ee60c983f4a37f6434b9742fe7f2358f31d5f018e467b669cacf8f32a6b2fa"
+      }
+    }
+  },
+  "tests_hotes_par_arch": 49
+}

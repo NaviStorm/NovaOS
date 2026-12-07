@@ -1,0 +1,536 @@
+{
+  "copie_supprimee": true,
+  "corrige-16384": {
+    "banque": {
+      "apres": {
+        "bases": {
+          "CustomMode": {
+            "donnees": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+            "metadonnees": "7efde6b4c79948d341109d1e0eda4fdd813511e0efa0b5cbcf9ccc561994294c"
+          },
+          "KEK": {
+            "donnees": "f7b69ebd6b7ea5e08747a80187e97bebc6a6aceb5e82999b637fd6b8b707d5b3",
+            "metadonnees": "a072fdf2f1d48279c96f55ec17ee76135a4677ea7f64605de4c12dd1ec3677b2"
+          },
+          "PK": {
+            "donnees": "469735e2a7d596eef588ccf67214e12fe606d2691571d3e525d77cbe1db056dd",
+            "metadonnees": "9a660fcdcd7bff84c8a9296a978fbc0c289b65d4c20479bb2a43f3704a2b3aeb"
+          },
+          "SecureBootEnable": {
+            "donnees": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+            "metadonnees": "4dea9df1030cf9e3c5458ae7231ccdb363758a08bbd1b4af6521a3e1cd3f773d"
+          },
+          "db": {
+            "donnees": "aae9caa1cc6862699cd06fae9bcd11d8e987e86dd190888bf9eca9b72c1460cb",
+            "metadonnees": "958ff5f12017c30f0c52aac9bd6961444f1d8da0ebd7026e4c1310240a799b3e"
+          },
+          "dbx": {
+            "donnees": "857a88a42c81314554bbc397ec3ce5f6249db5e27c887d3d476635e12443260f",
+            "metadonnees": "92856a78a514cfd1c485a8025951f3736bd47fd67ed866d21f445c0eb27dae9f"
+          }
+        },
+        "exceptions": {
+          "VendorKeysNv": "01",
+          "certdb": "04000000"
+        },
+        "fichier": "8520c2a9b5293cb26037505092e8bbabebfb2f063561210ccf81831869d82e77"
+      },
+      "avant": {
+        "bases": {
+          "CustomMode": {
+            "donnees": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+            "metadonnees": "7efde6b4c79948d341109d1e0eda4fdd813511e0efa0b5cbcf9ccc561994294c"
+          },
+          "KEK": {
+            "donnees": "f7b69ebd6b7ea5e08747a80187e97bebc6a6aceb5e82999b637fd6b8b707d5b3",
+            "metadonnees": "a072fdf2f1d48279c96f55ec17ee76135a4677ea7f64605de4c12dd1ec3677b2"
+          },
+          "PK": {
+            "donnees": "469735e2a7d596eef588ccf67214e12fe606d2691571d3e525d77cbe1db056dd",
+            "metadonnees": "9a660fcdcd7bff84c8a9296a978fbc0c289b65d4c20479bb2a43f3704a2b3aeb"
+          },
+          "SecureBootEnable": {
+            "donnees": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+            "metadonnees": "4dea9df1030cf9e3c5458ae7231ccdb363758a08bbd1b4af6521a3e1cd3f773d"
+          },
+          "db": {
+            "donnees": "aae9caa1cc6862699cd06fae9bcd11d8e987e86dd190888bf9eca9b72c1460cb",
+            "metadonnees": "958ff5f12017c30f0c52aac9bd6961444f1d8da0ebd7026e4c1310240a799b3e"
+          },
+          "dbx": {
+            "donnees": "857a88a42c81314554bbc397ec3ce5f6249db5e27c887d3d476635e12443260f",
+            "metadonnees": "92856a78a514cfd1c485a8025951f3736bd47fd67ed866d21f445c0eb27dae9f"
+          }
+        },
+        "exceptions": {
+          "VendorKeysNv": "01",
+          "certdb": "04000000"
+        },
+        "fichier": "4a4ee78f299b8e3f5b89a68b44ed046074f52599520fba49f04fbada20e6e666"
+      }
+    },
+    "capture": "310f0122d98e4de3da348eae90ce706aba6ab85e8bef5e221fb88ac4f9e3185a",
+    "entree": {
+      "interne": {
+        "flush_operations": 0,
+        "rd_bytes": 4608,
+        "wr_bytes": 0
+      },
+      "media1": {
+        "flush_operations": 0,
+        "rd_bytes": 7981056,
+        "wr_bytes": 0
+      },
+      "temoin_nvme": {
+        "flush_operations": 0,
+        "rd_bytes": 0,
+        "wr_bytes": 0
+      }
+    },
+    "image_laboratoire": "d88bdea245ff5b38daa627fcf9a10623daa000438b05681295934af372728c3a",
+    "lignes": [
+      "R05LAB debut=1 tsc=12593541000",
+      "R05LAB retraits=250 tsc=16430193000",
+      "R05LAB retraits=500 tsc=20275021000",
+      "R05LAB retraits=750 tsc=24115730000",
+      "R05LAB veto=Some(\"VSEC NVIDIA | effets et ressources GM107 non prouves\") retraits=989",
+      "R05LAB retraits=1000 tsc=27955605000",
+      "R05LAB retraits=1250 tsc=31790932000",
+      "R05LAB retraits=1500 tsc=35631354000",
+      "R05LAB retraits=1750 tsc=39473967000",
+      "R05LAB retraits=2000 tsc=43316367000",
+      "R05LAB retraits=2250 tsc=47154534000",
+      "R05LAB retraits=2500 tsc=50998262000",
+      "R05LAB retraits=2750 tsc=54846806000",
+      "R05LAB retraits=3000 tsc=58685428000",
+      "R05LAB retraits=3250 tsc=62530946000",
+      "R05LAB retraits=3500 tsc=66364733000",
+      "R05LAB retraits=3750 tsc=70212964000",
+      "R05LAB retraits=4000 tsc=74053238000",
+      "R05LAB retraits=4250 tsc=77892219000",
+      "R05LAB retraits=4500 tsc=81728814000",
+      "R05LAB retraits=4750 tsc=85562360000",
+      "R05LAB retraits=5000 tsc=89399247000",
+      "R05LAB fed91000 Ok(16)",
+      "R05LAB fed90000 Ok(16)",
+      "R05LAB fin=4999 tsc=89400076000",
+      "A8 CPU en ligne 000f / 4 | xAPIC etape 5 erreur 0 IRQ 2",
+      "A8 Avant APIC : ticks 5800 | capture 5799 ticks en 88145741 us",
+      "A8 R05 ancien seuil atteint sur IRQ | cycles 34371720000 | dernier retrait 2235",
+      "A8 Pilotes actifs 0 | DMA non attribue",
+      "A8 VERDICT PASSIF OK | arret local | A8 ferme"
+    ],
+    "noyau": "f2def732aa12c74d47bca233f794b74b3ce9aeba326b0d201dacc6d38f17d2da",
+    "ram_mio": 16384,
+    "serie_sha256": "476ef99a8762408034ccbc5d0ed99ae21c306b1b47bed4035083e6d558429230",
+    "sortie": {
+      "interne": {
+        "flush_operations": 0,
+        "rd_bytes": 4608,
+        "wr_bytes": 0
+      },
+      "media1": {
+        "flush_operations": 0,
+        "rd_bytes": 7981056,
+        "wr_bytes": 0
+      },
+      "temoin_nvme": {
+        "flush_operations": 0,
+        "rd_bytes": 0,
+        "wr_bytes": 0
+      }
+    },
+    "version": "corrige"
+  },
+  "court": {
+    "banque": {
+      "apres": {
+        "bases": {
+          "CustomMode": {
+            "donnees": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+            "metadonnees": "7efde6b4c79948d341109d1e0eda4fdd813511e0efa0b5cbcf9ccc561994294c"
+          },
+          "KEK": {
+            "donnees": "f7b69ebd6b7ea5e08747a80187e97bebc6a6aceb5e82999b637fd6b8b707d5b3",
+            "metadonnees": "a072fdf2f1d48279c96f55ec17ee76135a4677ea7f64605de4c12dd1ec3677b2"
+          },
+          "PK": {
+            "donnees": "469735e2a7d596eef588ccf67214e12fe606d2691571d3e525d77cbe1db056dd",
+            "metadonnees": "9a660fcdcd7bff84c8a9296a978fbc0c289b65d4c20479bb2a43f3704a2b3aeb"
+          },
+          "SecureBootEnable": {
+            "donnees": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+            "metadonnees": "4dea9df1030cf9e3c5458ae7231ccdb363758a08bbd1b4af6521a3e1cd3f773d"
+          },
+          "db": {
+            "donnees": "aae9caa1cc6862699cd06fae9bcd11d8e987e86dd190888bf9eca9b72c1460cb",
+            "metadonnees": "958ff5f12017c30f0c52aac9bd6961444f1d8da0ebd7026e4c1310240a799b3e"
+          },
+          "dbx": {
+            "donnees": "857a88a42c81314554bbc397ec3ce5f6249db5e27c887d3d476635e12443260f",
+            "metadonnees": "92856a78a514cfd1c485a8025951f3736bd47fd67ed866d21f445c0eb27dae9f"
+          }
+        },
+        "exceptions": {
+          "VendorKeysNv": "01",
+          "certdb": "04000000"
+        },
+        "fichier": "c0e2887c6b82c47a9da3190ea1adf35bd57379977ad981b706b7a599bb977a14"
+      },
+      "avant": {
+        "bases": {
+          "CustomMode": {
+            "donnees": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+            "metadonnees": "7efde6b4c79948d341109d1e0eda4fdd813511e0efa0b5cbcf9ccc561994294c"
+          },
+          "KEK": {
+            "donnees": "f7b69ebd6b7ea5e08747a80187e97bebc6a6aceb5e82999b637fd6b8b707d5b3",
+            "metadonnees": "a072fdf2f1d48279c96f55ec17ee76135a4677ea7f64605de4c12dd1ec3677b2"
+          },
+          "PK": {
+            "donnees": "469735e2a7d596eef588ccf67214e12fe606d2691571d3e525d77cbe1db056dd",
+            "metadonnees": "9a660fcdcd7bff84c8a9296a978fbc0c289b65d4c20479bb2a43f3704a2b3aeb"
+          },
+          "SecureBootEnable": {
+            "donnees": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+            "metadonnees": "4dea9df1030cf9e3c5458ae7231ccdb363758a08bbd1b4af6521a3e1cd3f773d"
+          },
+          "db": {
+            "donnees": "aae9caa1cc6862699cd06fae9bcd11d8e987e86dd190888bf9eca9b72c1460cb",
+            "metadonnees": "958ff5f12017c30f0c52aac9bd6961444f1d8da0ebd7026e4c1310240a799b3e"
+          },
+          "dbx": {
+            "donnees": "857a88a42c81314554bbc397ec3ce5f6249db5e27c887d3d476635e12443260f",
+            "metadonnees": "92856a78a514cfd1c485a8025951f3736bd47fd67ed866d21f445c0eb27dae9f"
+          }
+        },
+        "exceptions": {},
+        "fichier": "8c09b326b45951f539619b4d0f33e5e8fdbafa1cca9b173468f9df7e4a7725e0"
+      }
+    },
+    "capture": "49c5c41d9fa9234d0b7ced5c65fd12f384ac18105f6dcca6692122d4306c2e72",
+    "entree": {
+      "interne": {
+        "flush_operations": 0,
+        "rd_bytes": 4608,
+        "wr_bytes": 0
+      },
+      "media1": {
+        "flush_operations": 0,
+        "rd_bytes": 8243200,
+        "wr_bytes": 0
+      },
+      "temoin_nvme": {
+        "flush_operations": 0,
+        "rd_bytes": 0,
+        "wr_bytes": 0
+      }
+    },
+    "image_laboratoire": "9022a83f7bf8242368ffbaae57ace59adcade7f203b2a498f2604fda75288247",
+    "lignes": [
+      "R05LAB debut=1 tsc=10109502000",
+      "R05LAB retraits=250 tsc=10202633000",
+      "R05LAB retraits=500 tsc=10286162000",
+      "R05LAB retraits=750 tsc=10370104000",
+      "R05LAB veto=Some(\"VSEC NVIDIA | effets et ressources GM107 non prouves\") retraits=989",
+      "R05LAB retraits=1000 tsc=10456141000",
+      "R05LAB retraits=1250 tsc=10540593000",
+      "R05LAB retraits=1500 tsc=10625658000",
+      "R05LAB retraits=1750 tsc=10709582000",
+      "R05LAB retraits=2000 tsc=10795622000",
+      "R05LAB retraits=2250 tsc=10879747000",
+      "R05LAB retraits=2500 tsc=10963447000",
+      "R05LAB retraits=2750 tsc=11046949000",
+      "R05LAB retraits=3000 tsc=11131180000",
+      "R05LAB retraits=3250 tsc=11215985000",
+      "R05LAB retraits=3500 tsc=11299658000",
+      "R05LAB retraits=3750 tsc=11383577000",
+      "R05LAB retraits=4000 tsc=11467700000",
+      "R05LAB retraits=4250 tsc=11552336000",
+      "R05LAB retraits=4500 tsc=11636892000",
+      "R05LAB retraits=4750 tsc=11720834000",
+      "R05LAB retraits=5000 tsc=11804715000",
+      "R05LAB fed91000 Ok(16)",
+      "R05LAB fed90000 Ok(16)",
+      "R05LAB fin=4999 tsc=11805493000",
+      "A8 CPU en ligne 000f / 4 | xAPIC etape 5 erreur 0 IRQ 2",
+      "A8 Avant APIC : ticks 490 | capture 489 ticks en 1957328 us",
+      "A8 Pilotes actifs 0 | DMA non attribue",
+      "A8 VERDICT PASSIF OK | arret local | A8 ferme"
+    ],
+    "noyau": "8a4b6c45728d8d057cdfac361389452810ce2edb67ec998c5cd5c1dffb47e50b",
+    "ram_mio": 384,
+    "serie_sha256": "7944730ea963d83fc74af21977c61025e52c89174afe3c695fb2b8d91d5c573a",
+    "sortie": {
+      "interne": {
+        "flush_operations": 0,
+        "rd_bytes": 4608,
+        "wr_bytes": 0
+      },
+      "media1": {
+        "flush_operations": 0,
+        "rd_bytes": 8243200,
+        "wr_bytes": 0
+      },
+      "temoin_nvme": {
+        "flush_operations": 0,
+        "rd_bytes": 0,
+        "wr_bytes": 0
+      }
+    },
+    "version": "temoin"
+  },
+  "firmware": "32807682a9e5c0e2d192ecb6077941d4be8bcfa6b9cd6e60830c3a9f48c0555a",
+  "original": "8c09b326b45951f539619b4d0f33e5e8fdbafa1cca9b173468f9df7e4a7725e0",
+  "precedent-16384": {
+    "banque": {
+      "apres": {
+        "bases": {
+          "CustomMode": {
+            "donnees": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+            "metadonnees": "7efde6b4c79948d341109d1e0eda4fdd813511e0efa0b5cbcf9ccc561994294c"
+          },
+          "KEK": {
+            "donnees": "f7b69ebd6b7ea5e08747a80187e97bebc6a6aceb5e82999b637fd6b8b707d5b3",
+            "metadonnees": "a072fdf2f1d48279c96f55ec17ee76135a4677ea7f64605de4c12dd1ec3677b2"
+          },
+          "PK": {
+            "donnees": "469735e2a7d596eef588ccf67214e12fe606d2691571d3e525d77cbe1db056dd",
+            "metadonnees": "9a660fcdcd7bff84c8a9296a978fbc0c289b65d4c20479bb2a43f3704a2b3aeb"
+          },
+          "SecureBootEnable": {
+            "donnees": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+            "metadonnees": "4dea9df1030cf9e3c5458ae7231ccdb363758a08bbd1b4af6521a3e1cd3f773d"
+          },
+          "db": {
+            "donnees": "aae9caa1cc6862699cd06fae9bcd11d8e987e86dd190888bf9eca9b72c1460cb",
+            "metadonnees": "958ff5f12017c30f0c52aac9bd6961444f1d8da0ebd7026e4c1310240a799b3e"
+          },
+          "dbx": {
+            "donnees": "857a88a42c81314554bbc397ec3ce5f6249db5e27c887d3d476635e12443260f",
+            "metadonnees": "92856a78a514cfd1c485a8025951f3736bd47fd67ed866d21f445c0eb27dae9f"
+          }
+        },
+        "exceptions": {
+          "VendorKeysNv": "01",
+          "certdb": "04000000"
+        },
+        "fichier": "98918b322d0001fdb2ffe26e81fbdb4cfacde86a78909ea4f9c4c726052725ee"
+      },
+      "avant": {
+        "bases": {
+          "CustomMode": {
+            "donnees": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+            "metadonnees": "7efde6b4c79948d341109d1e0eda4fdd813511e0efa0b5cbcf9ccc561994294c"
+          },
+          "KEK": {
+            "donnees": "f7b69ebd6b7ea5e08747a80187e97bebc6a6aceb5e82999b637fd6b8b707d5b3",
+            "metadonnees": "a072fdf2f1d48279c96f55ec17ee76135a4677ea7f64605de4c12dd1ec3677b2"
+          },
+          "PK": {
+            "donnees": "469735e2a7d596eef588ccf67214e12fe606d2691571d3e525d77cbe1db056dd",
+            "metadonnees": "9a660fcdcd7bff84c8a9296a978fbc0c289b65d4c20479bb2a43f3704a2b3aeb"
+          },
+          "SecureBootEnable": {
+            "donnees": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+            "metadonnees": "4dea9df1030cf9e3c5458ae7231ccdb363758a08bbd1b4af6521a3e1cd3f773d"
+          },
+          "db": {
+            "donnees": "aae9caa1cc6862699cd06fae9bcd11d8e987e86dd190888bf9eca9b72c1460cb",
+            "metadonnees": "958ff5f12017c30f0c52aac9bd6961444f1d8da0ebd7026e4c1310240a799b3e"
+          },
+          "dbx": {
+            "donnees": "857a88a42c81314554bbc397ec3ce5f6249db5e27c887d3d476635e12443260f",
+            "metadonnees": "92856a78a514cfd1c485a8025951f3736bd47fd67ed866d21f445c0eb27dae9f"
+          }
+        },
+        "exceptions": {
+          "VendorKeysNv": "01",
+          "certdb": "04000000"
+        },
+        "fichier": "c0e2887c6b82c47a9da3190ea1adf35bd57379977ad981b706b7a599bb977a14"
+      }
+    },
+    "capture": "2e6ac52aa710a2174b33fd3938d85577bf2d931ef58ad4855a075fde1fd59e5f",
+    "entree": {
+      "interne": {
+        "flush_operations": 0,
+        "rd_bytes": 4608,
+        "wr_bytes": 0
+      },
+      "media1": {
+        "flush_operations": 0,
+        "rd_bytes": 8243200,
+        "wr_bytes": 0
+      },
+      "temoin_nvme": {
+        "flush_operations": 0,
+        "rd_bytes": 0,
+        "wr_bytes": 0
+      }
+    },
+    "image_laboratoire": "c58481507fc79373325ce9266174532077aa4432d8a03ce93dd817fbc19c6ef4",
+    "lignes": [
+      "R05LAB debut=1 tsc=11869168000",
+      "R05LAB retraits=250 tsc=15661501000",
+      "R05LAB retraits=500 tsc=19453937000",
+      "R05LAB retraits=750 tsc=23246156000",
+      "R05LAB veto=Some(\"VSEC NVIDIA | effets et ressources GM107 non prouves\") retraits=992",
+      "R05LAB fed91000 Err(\"VSEC NVIDIA | effets et ressources GM107 non prouves\")",
+      "R05LAB fed90000 Err(\"VSEC NVIDIA | effets et ressources GM107 non prouves\")",
+      "R05LAB fin=996 tsc=26999433000",
+      "A8 CPU en ligne 000f / 4 | xAPIC etape 5 erreur 0 IRQ 2",
+      "A8 Avant APIC : ticks 1754 | capture 1753 ticks en 26388988 us",
+      "A8 Pilotes actifs 0 | DMA non attribue",
+      "A8 VERDICT PASSIF OK | arret local | A8 ferme"
+    ],
+    "noyau": "3d7069ac115e375a26fedb2ed380bf48abea848b6371c1e0c114a77b94fe964e",
+    "ram_mio": 16384,
+    "serie_sha256": "df39268065644798d52471fa1d22376a9e48dee3e6f68740fbe58d84dd4f2a9d",
+    "sortie": {
+      "interne": {
+        "flush_operations": 0,
+        "rd_bytes": 4608,
+        "wr_bytes": 0
+      },
+      "media1": {
+        "flush_operations": 0,
+        "rd_bytes": 8243200,
+        "wr_bytes": 0
+      },
+      "temoin_nvme": {
+        "flush_operations": 0,
+        "rd_bytes": 0,
+        "wr_bytes": 0
+      }
+    },
+    "version": "precedent"
+  },
+  "serie_comparee_mio": 16384,
+  "temoin-16384": {
+    "banque": {
+      "apres": {
+        "bases": {
+          "CustomMode": {
+            "donnees": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+            "metadonnees": "7efde6b4c79948d341109d1e0eda4fdd813511e0efa0b5cbcf9ccc561994294c"
+          },
+          "KEK": {
+            "donnees": "f7b69ebd6b7ea5e08747a80187e97bebc6a6aceb5e82999b637fd6b8b707d5b3",
+            "metadonnees": "a072fdf2f1d48279c96f55ec17ee76135a4677ea7f64605de4c12dd1ec3677b2"
+          },
+          "PK": {
+            "donnees": "469735e2a7d596eef588ccf67214e12fe606d2691571d3e525d77cbe1db056dd",
+            "metadonnees": "9a660fcdcd7bff84c8a9296a978fbc0c289b65d4c20479bb2a43f3704a2b3aeb"
+          },
+          "SecureBootEnable": {
+            "donnees": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+            "metadonnees": "4dea9df1030cf9e3c5458ae7231ccdb363758a08bbd1b4af6521a3e1cd3f773d"
+          },
+          "db": {
+            "donnees": "aae9caa1cc6862699cd06fae9bcd11d8e987e86dd190888bf9eca9b72c1460cb",
+            "metadonnees": "958ff5f12017c30f0c52aac9bd6961444f1d8da0ebd7026e4c1310240a799b3e"
+          },
+          "dbx": {
+            "donnees": "857a88a42c81314554bbc397ec3ce5f6249db5e27c887d3d476635e12443260f",
+            "metadonnees": "92856a78a514cfd1c485a8025951f3736bd47fd67ed866d21f445c0eb27dae9f"
+          }
+        },
+        "exceptions": {
+          "VendorKeysNv": "01",
+          "certdb": "04000000"
+        },
+        "fichier": "4a4ee78f299b8e3f5b89a68b44ed046074f52599520fba49f04fbada20e6e666"
+      },
+      "avant": {
+        "bases": {
+          "CustomMode": {
+            "donnees": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+            "metadonnees": "7efde6b4c79948d341109d1e0eda4fdd813511e0efa0b5cbcf9ccc561994294c"
+          },
+          "KEK": {
+            "donnees": "f7b69ebd6b7ea5e08747a80187e97bebc6a6aceb5e82999b637fd6b8b707d5b3",
+            "metadonnees": "a072fdf2f1d48279c96f55ec17ee76135a4677ea7f64605de4c12dd1ec3677b2"
+          },
+          "PK": {
+            "donnees": "469735e2a7d596eef588ccf67214e12fe606d2691571d3e525d77cbe1db056dd",
+            "metadonnees": "9a660fcdcd7bff84c8a9296a978fbc0c289b65d4c20479bb2a43f3704a2b3aeb"
+          },
+          "SecureBootEnable": {
+            "donnees": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+            "metadonnees": "4dea9df1030cf9e3c5458ae7231ccdb363758a08bbd1b4af6521a3e1cd3f773d"
+          },
+          "db": {
+            "donnees": "aae9caa1cc6862699cd06fae9bcd11d8e987e86dd190888bf9eca9b72c1460cb",
+            "metadonnees": "958ff5f12017c30f0c52aac9bd6961444f1d8da0ebd7026e4c1310240a799b3e"
+          },
+          "dbx": {
+            "donnees": "857a88a42c81314554bbc397ec3ce5f6249db5e27c887d3d476635e12443260f",
+            "metadonnees": "92856a78a514cfd1c485a8025951f3736bd47fd67ed866d21f445c0eb27dae9f"
+          }
+        },
+        "exceptions": {
+          "VendorKeysNv": "01",
+          "certdb": "04000000"
+        },
+        "fichier": "98918b322d0001fdb2ffe26e81fbdb4cfacde86a78909ea4f9c4c726052725ee"
+      }
+    },
+    "capture": "cb028c545861d2a40cf8bbd867cf8050534c44e73e2ae19b153f8f52f261dbeb",
+    "entree": {
+      "interne": {
+        "flush_operations": 0,
+        "rd_bytes": 4608,
+        "wr_bytes": 0
+      },
+      "media1": {
+        "flush_operations": 0,
+        "rd_bytes": 8243200,
+        "wr_bytes": 0
+      },
+      "temoin_nvme": {
+        "flush_operations": 0,
+        "rd_bytes": 0,
+        "wr_bytes": 0
+      }
+    },
+    "image_laboratoire": "9022a83f7bf8242368ffbaae57ace59adcade7f203b2a498f2604fda75288247",
+    "lignes": [
+      "R05LAB debut=1 tsc=11837283000",
+      "R05LAB retraits=250 tsc=15759573000",
+      "R05LAB retraits=500 tsc=19688941000",
+      "R05LAB retraits=750 tsc=23619271000",
+      "R05LAB veto=Some(\"VSEC NVIDIA | effets et ressources GM107 non prouves\") retraits=989",
+      "R05LAB retraits=1000 tsc=27548958000",
+      "R05LAB retraits=1250 tsc=31478515000",
+      "R05LAB retraits=1500 tsc=35408886000",
+      "R05LAB retraits=1750 tsc=39336535000",
+      "R05LAB retraits=2000 tsc=43269041000",
+      "Etape SMP 2",
+      "SMP diagnostic cpu=0 sp=0xfffff0200001d0d0",
+      "SMP arret motif=delai SMP coordinateur=0 attendus=0xf en_ligne=0x1 ack=0x1 absents=0xe muets=0x0",
+      "NOVA6A journal=0x50017 refus=R05"
+    ],
+    "noyau": "8a4b6c45728d8d057cdfac361389452810ce2edb67ec998c5cd5c1dffb47e50b",
+    "ram_mio": 16384,
+    "serie_sha256": "0c67f34c4945db9d8482cfce89c5d087f3cce2f9dd4ed1e982c07c86b7bb0209",
+    "sortie": {
+      "interne": {
+        "flush_operations": 0,
+        "rd_bytes": 4608,
+        "wr_bytes": 0
+      },
+      "media1": {
+        "flush_operations": 0,
+        "rd_bytes": 8243200,
+        "wr_bytes": 0
+      },
+      "temoin_nvme": {
+        "flush_operations": 0,
+        "rd_bytes": 0,
+        "wr_bytes": 0
+      }
+    },
+    "version": "temoin"
+  }
+}

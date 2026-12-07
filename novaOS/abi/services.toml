@@ -7,7 +7,7 @@ groups = [
   ["user/novafs/files.rs#dispatch", "MOUNT INFO OPEN READ WRITE SYNC CLOSE"],
   ["user/novafs/files/namespace.rs#directory_request", "PATH_FRAGMENT DIR_OPEN LOOKUP_AT OPEN_AT READDIR MKDIR_AT RMDIR UNLINK_AT RENAME_AT STAT DIR_CLOSE CHDIR GETCWD"],
   ["user/novafs/files.rs#serve", "DELEGATE STAGE"],
-  ["user/novafs/files/selected.rs#execute", "CREATE_NEW MOVE_SELECTED TOUCH_SELECTED PUBLISH_COPY COPY_RANGE"],
+  ["user/novafs/files/selected.rs#execute", "CREATE_NEW MOVE_SELECTED TOUCH_SELECTED PUBLISH_COPY COPY_RANGE PUBLISH_TEXT"],
   ["user/novafs/files.rs#read_page", "READ_PAGE"],
 ]
 [fichiers.api]
@@ -31,7 +31,7 @@ groups = [["user/novafs/files/temporary.rs#serve_tmp", "CREATE REMOVE IO"]]
 
 [edition]
 source = "../components/libraries/vi_wire.rs"
-groups = [["../components/shell/vi.rs#reply", "INFO READ KEY BEGIN NAME TEXT SAVE FIN VIEW LOCATE CLEAR_TAIL VERIFY"]]
+groups = [["../components/shell/vi.rs#reply", "INFO READ KEY BEGIN NAME TEXT SAVE FIN VIEW LOCATE CLEAR_TAIL VERIFY PATCH_PREFIX FEATURES"]]
 
 [cache]
 source = "abi/cache.rs"
@@ -41,3 +41,73 @@ groups = [
   ["kernel/src/sched/process/cache.rs#control", "NEXT COMPLETE"],
   ["kernel/src/sched/process/cache.rs#probe", "TEST_WRITE_SENT TEST_PURGE_PENDING"],
 ]
+
+[datagrammes]
+source = "abi/udp.rs"
+sdk_module = "udp"
+groups = [["user/ethernet/udp_session.rs#operation", "CREATE BIND START_TX APPEND TRANSMIT READ SLICE CONSUME CLOSE REVOKE CAPS DISARM"]]
+[datagrammes.api]
+CREATE = "Session::create"
+BIND = "Session::bind"
+START_TX = "Session::send_to"
+APPEND = "Session::send_to"
+TRANSMIT = "Session::send_to"
+READ = "Session::recv_from"
+SLICE = "Session::recv_from"
+CONSUME = "Session::recv_from"
+DISARM = "Session::recv_from"
+CLOSE = "Session::close"
+REVOKE = "Session::revoke"
+CAPS = "Session::capabilities"
+
+[flux_tcp]
+source = "abi/tcp.rs"
+sdk_module = "tcp"
+groups = [["user/ethernet/tcp_session.rs#operate", "SOCKET BIND LISTEN ACCEPT CONNECT SEND RECV SHUTDOWN CLOSE STATUS REVOKE WAIT"]]
+[flux_tcp.api]
+SOCKET = "Session::socket"
+BIND = "Session::bind"
+LISTEN = "Session::listen"
+ACCEPT = "Session::accept"
+CONNECT = "Session::connect"
+SEND = "Session::send"
+RECV = "Session::recv"
+SHUTDOWN = "Session::shutdown"
+CLOSE = "Session::close"
+STATUS = "Session::status"
+REVOKE = "Session::revoke"
+WAIT = "Session::wait"
+
+[configuration_ip]
+source = "abi/net_config.rs"
+sdk_module = "network"
+groups = [["user/ethernet/config_hub.rs#configure", "BOUND_PORT"], ["user/ethernet/config_service.rs#apply", "DISCOVER INTERFACE4 INTERFACE6 ROUTE BEGIN ADDRESS INSTALL REMOVE COMMIT ABORT CLOSE"]]
+[configuration_ip.api]
+DISCOVER = "Session::request"
+INTERFACE4 = "Session::request"
+INTERFACE6 = "Session::request"
+ROUTE = "Session::request"
+BEGIN = "Session::request"
+ADDRESS = "Session::request"
+INSTALL = "Session::request"
+REMOVE = "Session::request"
+COMMIT = "Session::request"
+ABORT = "Session::request"
+BOUND_PORT = "Session::request"
+CLOSE = "Session::request"
+
+[reseau_automatique]
+source = "abi/net_auto.rs"
+sdk_module = "network"
+groups = [["user/ethernet/auto_service.rs#command", "LEASE RENEW RELEASE SERVERS SET PREFIX NAME_START NAME_MORE NAME_END"], ["user/ethernet/auto_service.rs#lookup", "LOOKUP"]]
+[reseau_automatique.api]
+LEASE = "Session::automatic"
+RENEW = "Session::automatic"
+RELEASE = "Session::automatic"
+SERVERS = "Session::automatic"
+SET = "Session::automatic"
+PREFIX = "Session::automatic"
+LOOKUP = "Session::resolve"
+NAME_START = "Session::resolve"
+NAME_MORE = "Session::resolve"
+NAME_END = "Session::resolve"

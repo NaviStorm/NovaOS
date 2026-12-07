@@ -1,6 +1,16 @@
-# Acceptation de la première stable serveur en mode texte
+# Acceptation du serveur de la première pré-stable autonome
+
+À la recette du candidat sur chaque ISA, ajouter les [portes transversales API/ABI, SDK et langues](../api-publiques/recette.md) et les [épreuves de garde et d’intégration de NovaKeyStore](../novakeystore/contrat.fr.md). Le dossier doit inclure anciens ELF exécutés sans reconstruction, refus de droits, retrait en vol et comportement des sauvegardes anciennes. Ces parcours restent à exécuter sur le candidat serveur.
+
+Pour chaque architecture candidate, conserver les empreintes du même support dans les deux modes. Vérifier l’affichage, le refus du PE invalide en mode actif, le refus des charges invalides dans les deux modes, la politique de repli et le caractère volontaire de l’enrôlement. En l’absence de preuve de propriété, de drainage et de protection des pages, exiger un arrêt sans activation ni réemploi. Associer chaque résultat à sa topologie et à son intervalle d’E/S. Pour le premier démarrage physique, conserver une décision A8 distincte. Seul le diagnostic QEMU x86_64 fait l’objet du [rapport 5H](../diagnostic-uefi-5h.md).
 
 **Les seize étapes sont bloquantes sur chacune des deux architectures.** Ce document traduit les parcours approuvés par la MOA au §16 du mandat du 15 novembre 2026 en épreuves reproductibles. Leur état initial est **non exécuté** dans les deux colonnes. Chaque verdict futur portera sur les binaires candidats identifiés et sur les usages serveur documentés. [Plateformes obligatoires](contrat-plateforme.md) · [Registre des décisions](decisions.md)
+
+## Revue de capacité
+
+Pour les ports témoins du serveur et du développement, exiger les versions et empreintes des sources, les symboles POSIX et extensions Linux requis, la recette de recompilation x86_64/AArch64, les refus de droits et les mesures comparées au natif. Documenter les changements nécessaires au port. Vérifier aussi le coût nul d’une couche inutilisée et le partage effectif du code en lecture seule. [Protocole comparatif](../api-publiques/catalogue/README.md)
+
+Chaque résultat associe image et profil, unités, bornes du matériel et des formats, plus grands cas réellement exécutés, quotas actifs, panne au dépassement et coût sur petite configuration. Un plafond temporaire doit avoir une justification et un jalon d’évolution. [Grille d’acceptation](../principes-extensibilite.md)
 
 ## Banc et données communes
 
@@ -37,7 +47,7 @@ La [supervision de phase 3](../services-phase3-v0.21.0.md) fournit un essai part
 
 La phase 1 de v0.22.0 ajoute à S07 un contrôle du démarrage automatique du service de stockage informatif 9. Après désactivation, le cache 10 garde sa politique et attend explicitement 9. La console conserve l’accès minimal à P9. La réactivation doit rétablir la réponse native et le démarrage du cache au boot suivant. Le verdict S07 demeure propre aux binaires candidats de v0.30.0. [Parcours, profils et résultats de phase 1](../services-configuration-v0.22.0.md)
 
-Pour S07 et S10, la phase 2 de v0.22.0 permet de retrouver les décisions du gestionnaire, le passage à READY et l’attente d’une dépendance, par BootID, sur P9. À la fin de la phase 2, le catalogue embarqué fixait les droits exacts accordés aux services. La phase 3 a ensuite qualifié le retrait individuel par configuration persistante. Pour la stable, rejouer ces contrôles avec les autorités définitives, la connexion distante, la tâche planifiée et les diagnostics du parcours complet. [Qualification de la journalisation](../journalisation-v0.22.0.md)
+Pour S07 et S10, la phase 2 de v0.22.0 permet de retrouver les décisions du gestionnaire, le passage à READY et l’attente d’une dépendance, par BootID, sur P9. À la fin de la phase 2, le catalogue embarqué fixait les droits exacts accordés aux services. La phase 3 a ensuite qualifié le retrait individuel par configuration persistante. Pour v0.30.0, rejouer ces contrôles avec les autorités définitives, la connexion distante, la tâche planifiée et les diagnostics du parcours complet. [Qualification de la journalisation](../journalisation-v0.22.0.md)
 
 Pour S03, S04 et S07, démarrer deux instances du même manifeste sur P9 et vérifier leur confinement par capacité. Contrôler un travailleur avec puis sans délégation, la destruction avec un handle ouvert et la reprise avec une nouvelle époque après coupure. Relire les objets publics avec un outil indépendant. Pour les bancs historiques sur P8, contrôler séparément l’absence d’écriture lors d’une lecture et le refus explicite de P8 par le lanceur P9. Les essais v0.21.0 portent sur deux profils invités QEMU. S03, S04 et S07 devront encore être exercés avec les identités utilisateur, les politiques et les binaires du candidat serveur v0.30.0. [Contrat du temporaire](../contrat-tmp-prive-v0.21.0.md) · [Résultats de la phase 2](../tmp-prive-phase2-v0.21.0.md)
 
@@ -64,7 +74,7 @@ L’absence d’une des trois interfaces sur une seule commande officiellement d
 
 ## Commande service dans nsh
 
-Qualifier ARC-025 avant la stable sur les candidats QEMU x86_64 et AArch64. Utiliser un volume P9 de test, le gestionnaire réel, une session ordinaire et une session de maintenance autorisée. Pour chaque profil, prendre comme référence les déclarations effectivement enregistrées par le gestionnaire et la table des noms de la révision testée. Conserver les arguments, la sortie et le code de retour. [Contrat et exemples](exigences-serveur.md#ergonomie-de-la-commande-service)
+Qualifier ARC-025 avant v0.30.0 sur les candidats QEMU x86_64 et AArch64. Utiliser un volume P9 de test, le gestionnaire réel, une session ordinaire et une session de maintenance autorisée. Pour chaque profil, prendre comme référence les déclarations effectivement enregistrées par le gestionnaire et la table des noms de la révision testée. Conserver les arguments, la sortie et le code de retour. [Contrat et exemples](exigences-serveur.md#ergonomie-de-la-commande-service)
 
 | Contrôle | Résultat attendu | QEMU x86_64 | QEMU AArch64 |
 |---|---|---|---|
@@ -80,7 +90,7 @@ Qualifier ARC-025 avant la stable sur les candidats QEMU x86_64 et AArch64. Util
 
 ## Crontab par utilisateur
 
-Cette recette complète S02, S03, S07 et S10 pour la stable v0.30.0. Sur **chacun** des invités QEMU, utiliser Alice et Boris, deux comptes distincts authentifiés dans `nsh`, sans rôle d’administrateur et sans délégation croisée. Chacun crée **exactement deux tâches**. Affecter à chaque tâche une échéance connue et un marqueur unique. Identifier séparément la version initiale et la version modifiée. Conserver au laboratoire l’oracle des échéances, des propriétaires, des marqueurs et des refus attendus. Les résultats ci-dessous restent à produire sur le candidat serveur. [Contrat de crontab](exigences-serveur.md#crontab-par-utilisateur) · [Décision ARC-024](decisions.md)
+Cette recette complète S02, S03, S07 et S10 pour la pré-stable v0.30.0. Sur **chacun** des invités QEMU, utiliser Alice et Boris, deux comptes distincts authentifiés dans `nsh`, sans rôle d’administrateur et sans délégation croisée. Chacun crée **exactement deux tâches**. Affecter à chaque tâche une échéance connue et un marqueur unique. Identifier séparément la version initiale et la version modifiée. Conserver au laboratoire l’oracle des échéances, des propriétaires, des marqueurs et des refus attendus. Les résultats ci-dessous restent à produire sur le candidat serveur. [Contrat de crontab](exigences-serveur.md#crontab-par-utilisateur) · [Décision ARC-024](decisions.md)
 
 | Contrôle | Action et résultat à observer dans chaque invité | QEMU x86_64 | QEMU AArch64 |
 |---|---|---|---|
@@ -103,7 +113,7 @@ Les quatre phases v0.21.0 figurent dans l’arbre de `main` au commit `4569a68`.
 
 ## Compilation native depuis nsh
 
-Le §15 du mandat de qualification finale v0.20.0 ajoute trois épreuves bloquantes pour la première stable serveur v0.30.0. Dans chaque invité, ouvrir une session `nsh` sur le candidat et partir des sources seules des trois programmes témoins. Exécuter les compilateurs, l’éditeur de liens et les outils de construction dans NovaOS avec les bibliothèques livrées. Lancer dans cette session chaque binaire obtenu. Consigner les versions des outils, les commandes de compilation et de liaison, l’empreinte du binaire et le résultat attendu et observé à l’exécution. [Décision ARC-022](decisions.md)
+Le §15 du mandat de qualification finale v0.20.0 ajoute trois épreuves bloquantes pour la pré-stable serveur v0.30.0. Dans chaque invité, ouvrir une session `nsh` sur le candidat et partir des sources seules des trois programmes témoins. Exécuter les compilateurs, l’éditeur de liens et les outils de construction dans NovaOS avec les bibliothèques livrées. Lancer dans cette session chaque binaire obtenu. Consigner les versions des outils, les commandes de compilation et de liaison, l’empreinte du binaire et le résultat attendu et observé à l’exécution. [Décision ARC-022](decisions.md)
 
 | Langage | Opérations à observer dans la session | QEMU x86_64 | QEMU AArch64 |
 |---|---|---|---|
@@ -111,9 +121,60 @@ Le §15 du mandat de qualification finale v0.20.0 ajoute trois épreuves bloquan
 | C | Compiler le source C en objet avec le compilateur C, lier l’objet avec les bibliothèques nécessaires, puis exécuter le programme produit. | Non exécuté | Non exécuté |
 | C++ | Compiler le source C++ en objet avec le compilateur C++, lier l’objet avec les bibliothèques nécessaires, puis exécuter le programme produit. | Non exécuté | Non exécuté |
 
+## Décision CPU pré-stable du 28 novembre 2026
+
+La MOA rend obligatoires la gestion générique des CPU modernes et hétérogènes sur x86_64 et AArch64, les trois politiques de placement et la qualification d’au moins 1 024 CPU logiques. La recette distingue chaque architecture, plateforme, mécanisme et niveau de preuve. Une configuration à quatre cœurs physiques ou seize vCPU couvre uniquement son profil. [Architecture CPU, jalons et recette](cpu-prestable.md)
+
+## Matrice réseau
+
+Le périmètre est imposé par la MOA le 27 novembre 2026. Les rôles ci-dessous désignent **NovaOS**. SSH, SFTP, NFSv4.1, NFSv4.2 et SMB 3.1.1 reprennent les directions prescrites. Les autres rôles constituent le profil minimal proposé à la MOA. Un rôle de client seul se teste face à un serveur de référence externe. Pour chaque double rôle, inverser NovaOS et le pair indépendant. Pour chaque ligne groupée, rendre un verdict par protocole, version et rôle sur **QEMU x86_64** et **QEMU AArch64**. Tous ces verdicts restent à produire.
+
+| Protocole ou fonction | Rôle NovaOS | Critère observable sur chaque invité |
+|---|---|---|
+| IPv4 et IPv6 | Hôte émetteur et récepteur | Joindre un pair sur le lien puis via la passerelle dans chaque famille. Retirer la route et constater une erreur bornée. |
+| ARP et NDP | Hôte demandeur et répondant | Résoudre l’adresse de lien du voisin IPv4 par ARP et IPv6 par NDP. Vérifier la réponse du voisin, son expiration et sa redécouverte. |
+| ICMP et ICMPv6 | Émetteur et récepteur de contrôle | Vérifier l’écho aller-retour et une destination inaccessible dans chaque famille. En IPv6, traiter une indication de paquet trop grand. |
+| TCP et UDP | Ouverture active/passive TCP, émission/réception UDP | Sous perte, TCP restitue tous les octets dans l’ordre. UDP préserve les limites de datagramme et rend visibles les pertes au banc. Après saturation et fermeture, récupérer les buffers. |
+| DHCP et DHCPv6 | Client de configuration dans chaque famille | Obtenir, renouveler puis laisser expirer deux baux distincts. Retirer les adresses expirées et retrouver une configuration valide après reconnexion. |
+| DNS | Client résolveur | Résoudre A et AAAA, traiter un nom absent, expirer une entrée selon son TTL et terminer sur indisponibilité du serveur. |
+| NTP | Client de synchronisation | Mesurer l’écart à la source admise, puis sa convergence au seuil retenu. Signaler la perte de synchronisation et préserver les délais monotones. |
+| Pare-feu IPv4 et IPv6 | Filtre local entrant et sortant avec suivi d’état | Refuser par défaut, autoriser le seul flux délégué, restreindre une session active puis redémarrer. Vérifier les règles atomiquement persistées, les compteurs et la console de secours. |
+| TLS 1.3 | Client et serveur | Négocier TLS 1.3 avec le pair identifié et comparer les données. Refuser certificat expiré, identité incorrecte et chaîne inconnue. |
+| SSH | Client et serveur | Ouvrir une session entrante puis sortante, vérifier la clé d’hôte, exercer sa rotation et refuser une clé inconnue selon la politique. Après révocation, contrôler la fermeture des canaux. |
+| SFTP | Client et sous-système serveur SSH | Lire et écrire sous une racine déléguée, comparer les octets et refuser un chemin extérieur ou une session révoquée. |
+| SCP | Client de copie et extrémité distante SSH | Imposer le protocole SCP sur SSH avec un pair indépendant, copier dans chaque direction, comparer les octets et refuser une destination interdite. Consigner le mode utilisé pour distinguer cette preuve de celle de SFTP. |
+| VLAN 802.1Q | Interface d’hôte émettrice et réceptrice | Vérifier le marquage sur le lien, l’échange dans le VLAN admis et l’absence de livraison vers le VLAN voisin. |
+| Bonding réseau | Hôte agrégeant deux interfaces | En mode proposé actif/secours, perdre puis rétablir le lien actif. Mesurer l’interruption et vérifier sur le pair la reprise du trafic sur le lien restant. |
+| mDNS et DNS-SD | Interrogateur/répondant mDNS, découverte/publication DNS-SD | Résoudre un nom local par mDNS, publier et découvrir une instance avec port et cible par DNS-SD, la retirer et vérifier la portée du lien. |
+| LDAP et LDAPS | Client d’annuaire | Interroger un annuaire de test par LDAP avec protection négociée puis par LDAPS. Vérifier la correspondance de principal et le refus de transmettre des secrets si la protection échoue. |
+| Kerberos | Client obtenant un ticket et service acceptant un ticket | Accéder à un service nommé avec un ticket de domaine, refuser un ticket expiré ou destiné à un autre service. Vérifier les droits actuels du principal dans NovaAuth. |
+| HTTP/1.1 et HTTP/2 | Client et serveur | Transférer et comparer un objet en imposant chaque version. Pour HTTP/2, achever deux flux concurrents sur la même connexion et vérifier la version observée. |
+| WebDAV | Client et serveur | Sur TLS, créer, énumérer, lire et retirer un objet fictif dans la collection déléguée. Un accès hors collection et une écriture après révocation échouent. |
+| QUIC et HTTP/3 | Client et serveur | Établir QUIC sur UDP avec TLS 1.3, exercer deux flux sous perte. Échanger ensuite un objet par HTTP/3 et vérifier le protocole négocié et son contenu. |
+| 802.1X | Demandeur sur port Ethernet | Avant authentification, le trafic de données reste bloqué. Après validation par l’authentificateur de référence, le trafic passe. Retirer l’identité et vérifier le refus à la réauthentification. |
+| WireGuard | Pair émetteur et récepteur | Échanger les paquets sur les préfixes autorisés. Refuser un pair inconnu. Retirer la clé puis vérifier que l’ancien pair perd l’accès. |
+| IPsec et IKEv2 | Extrémité IPsec, initiateur et répondant IKEv2 | Négocier les associations dans les deux sens, transférer sous ESP et renouveler les clés. À la rupture du tunnel, les flux protégés restent bloqués sur le chemin en clair. |
+| NFSv4.1 et NFSv4.2 | Client et serveur pour chacune des deux versions | Imposer successivement 4.1 puis 4.2 dans chaque rôle. Monter un export, vérifier lecture/écriture, verrou et reprise après coupure. Refuser accès hors export et réutilisation d’un droit retiré. |
+| SMB 3.1.1 | Client et serveur | Dans les deux rôles, négocier 3.1.1 avec Kerberos/Active Directory. Exiger la signature, refuser le pair qui l’écarte, puis imposer le chiffrement du partage et l’observer sur le lien. Vérifier ACL, copie et retrait d’accès. |
+| iSCSI | Initiateur et cible | Déléguer un seul LUN jetable. Écrire, synchroniser et relire les blocs, couper la session puis contrôler la reprise des écritures acquittées. Refuser un autre LUN et un initiateur révoqué. |
+| SNMPv3 | Agent supervisé | Depuis un gestionnaire externe, lire un compteur autorisé avec authentification et confidentialité. Rejeter une identité inconnue et une lecture hors vue. |
+| Syslog sur TLS | Émetteur et collecteur | Transmettre un événement témoin via TLS, le retrouver au collecteur avec son origine. Rejeter un pair non approuvé et mesurer le comportement de la file en cas de coupure. |
+| SMTP et IMAP | Client et serveur pour les deux protocoles | Soumettre et recevoir un message fictif par SMTP, le retrouver et le lire par IMAP. Vérifier la protection du transport avant authentification, le refus de relais non autorisé et l’isolation des boîtes. |
+| MQTT | Client éditeur/abonné et serveur de messages | Publier sous TLS dans un sujet délégué, vérifier réception et contenu chez l’abonné. Refuser publication et abonnement hors périmètre, puis retirer le droit sur une session active. |
+
+### Contrôles communs du réseau
+
+1. Sur installation neuve, constater l’absence de serveur activé, puis activer explicitement un seul service. Contrôler son processus utilisateur, ses capacités d’écoute, de connexion et d’accès aux données. Tenter une opération hors délégation et vérifier le refus.
+2. Avec deux identités fictives, exercer une opération admise, une interdite, puis une révocation pendant la session. Vérifier l’effet au point d’accès et les événements correspondants sans clé, secret ni contenu protégé dans le journal. Pour les services de fichiers, rejouer avec un objet surprotégé et un handle déjà ouvert.
+3. Arrêter puis relancer isolément le service avec une opération en vol. Vérifier le sort des opérations acquittées ou incertaines, le retrait des anciens droits, la continuité du noyau et d’un second service, puis la reprise autorisée.
+4. Pour **chaque exclusion** (Telnet, FTP non chiffré, SMBv1, NFSv2, NFSv3, SSL, TLS 1.0, TLS 1.1, SNMPv1, SNMPv2c, PPTP), proposer uniquement la variante interdite depuis le pair ou la demander au candidat. Provoquer aussi l’échec du mode admis lorsqu’il existe. Dans chaque rôle applicable, constater l’absence de session interdite, de repli automatique et de transfert de données ou d’identifiants.
+5. Archiver le SHA de l’image, l’ISA, les versions des pairs, la configuration, le rôle et la version négociée, les observations des deux extrémités, le modèle de panne et le verdict. Identifier les preuves d’interopérabilité séparément des essais entre deux invités NovaOS.
+
 ## Verdict de publication
 
-La publication exige **32 résultats favorables** pour le parcours S01 à S16 et **six résultats favorables** pour la compilation native (trois langages sur deux architectures). Chaque commande livrée doit satisfaire la recette universelle DOC-01 à DOC-08 sur les deux ISA. Les neuf contrôles par architecture spécifiques à `service` et à son manuel restent obligatoires. La recette de crontab exige également vingt verdicts favorables (dix contrôles sur chaque architecture) avant la publication de v0.30.0. Relier chaque résultat à l’image, au profil et à sa preuve. Une étape ou une épreuve de compilation manquante, interrompue ou en échec laisse le candidat non qualifié. Les fonctions obligatoires hors du parcours principal conservent leurs contrôles spécifiques, notamment le SDK et les threads, les commandes et la TUI, les quotas, la gestion applicative et la récupération. Vérifier que les guides permettent à un utilisateur et à un administrateur de reproduire les usages déclarés. [Contrat Rust et threads](contrat-rust-threads.md) · [Autorisations](contrat-autorisations.md) · [Limites de P9](dependances-p9.md)
+Joindre au dossier du même candidat la recette supplémentaire d’installation physique, de débogage, d’auto-compilation, de démarrage de l’image reconstruite et d’usage quotidien. Conserver les anciens ELF v0.30.0 par ISA pour la preuve de compatibilité ascendante des versions suivantes. Une preuve manquante est une porte ouverte. [Critères et risques](jalon-prestable.md)
+
+Chaque version et chaque rôle de la [matrice réseau](#matrice-réseau) doivent réussir sur les deux ISA, avec leurs contrôles communs. La publication exige **32 résultats favorables** pour le parcours S01 à S16 et **six résultats favorables** pour la compilation native (trois langages sur deux architectures). Chaque commande livrée doit satisfaire la recette universelle DOC-01 à DOC-08 sur les deux ISA. Les neuf contrôles par architecture spécifiques à `service` et à son manuel restent obligatoires. La recette de crontab exige également vingt verdicts favorables (dix contrôles sur chaque architecture) avant la publication de v0.30.0. Relier chaque résultat à l’image, au profil et à sa preuve. Une étape ou une épreuve de compilation manquante, interrompue ou en échec laisse le candidat non qualifié. Les fonctions obligatoires hors du parcours principal conservent leurs contrôles spécifiques, notamment le SDK et les threads, les commandes et la TUI, les quotas, la gestion applicative et la récupération. Vérifier que les guides permettent à un utilisateur et à un administrateur de reproduire les usages déclarés. [Contrat Rust et threads](contrat-rust-threads.md) · [Autorisations](contrat-autorisations.md) · [Limites de P9](dependances-p9.md)
 
 ## Qualification proportionnée au changement
 
@@ -127,7 +188,7 @@ La publication exige **32 résultats favorables** pour le parcours S01 à S16 et
 | Réseau | Tester formats et états des protocoles concernés, configuration persistante, isolement du service, refus des accès, expiration, limites des files et reprise après perte du lien. |
 | Avant fusion | Comparer le candidat et les profils à ceux des preuves existantes. Documenter quelles preuves restent applicables et rejouer les scénarios dont le chemin, le contrat, les paramètres ou le modèle de panne changent. Motiver chaque campagne longue et consigner ses résultats individuels. |
 
-Les rapports historiques d’installation, de SMP et de stockage restent des preuves pour leurs révisions et profils. La validation documentaire actuelle fixe le travail à fournir pour la stable. [Installation](../installer-v0.15.0.md) · [SMP](../fusion-smp-v0.17.0.md) · [NovaFS et récupération](../../../novaFS/docs/novafs-recovery.md)
+Les rapports historiques d’installation, de SMP et de stockage restent des preuves pour leurs révisions et profils. La validation documentaire actuelle fixe le travail à fournir pour la pré-stable. [Installation](../installer-v0.15.0.md) · [SMP](../fusion-smp-v0.17.0.md) · [NovaFS et récupération](../../../novaFS/docs/novafs-recovery.md)
 
 ## Résultats intermédiaires de v0.23.0, phase 1
 

@@ -1,0 +1,82 @@
+arm64
+running 1 test
+test inventaire_long_et_pannes_sans_prolongation ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+running 31 tests
+test canaux_tests::declaration_sans_suivi ... ok
+test canaux_tests::refus_vc_sans_lecture_de_cible ... VC negatif +100=10010002 cycle ou chevauchement PCIe
+test canaux_tests::registre_des_versions ... Catalogue PCIe 59 positions | 65536 masques de 16 bits | 35 couples diriges vers analyse | 1048541 refus sans lecture de corps
+test canaux_tests::ressources_et_negociation ... ok
+test canaux_tests::stabilite_geometrie_et_contenu ... ok
+test canaux_tests::tables_et_deplacements ... ok
+test canaux_tests::variantes_mfvc_et_fonction_zero ... ok
+test canaux_tests::voisins_bornes_et_versions ... ok
+test confinement::acs_decale_racine_et_collisions ... ok
+test confinement::perimetre_sans_acs_et_alias_transitifs ... ok
+test confinement_dpc::chaine_complete_et_interdictions ... ok
+test confinement_dpc::famille_intel_et_second_port ... DPC 9a25 flags=0142 +a00=0001001d +a04=00000020 | 19 variantes et contre-epreuves | aucune lecture du journal
+test confinement_dpc::nvidia_et_instabilite ... VSEC 139b rev a2 +600=9001000b +604=02410001 | refus | corps=0 suite=0 miroir=0
+test confinement_dpc::releves_et_portee ... DPC 9a23 +a00=0001001d +a04=00000020 taille brute=0 fin=1000 simulation port v2 sans FLIT | statut et journal non lus
+test confinement_dpc::tailles_et_support_flit ... DPC 128 combinaisons RP x support FLIT x taille | lecture limitee a en-tete et cap/ctrl
+test constructeurs::changement_de_chaque_mot_constructeur ... ok
+test constructeurs::dev_idle_identite_et_exclusion ... ok
+test constructeurs::dvsec_autorite_distincte_et_corps_opaque ... ok
+test constructeurs::lien_modifie_ne_conduit_pas_a_une_nouvelle_lecture ... ok
+test constructeurs::refus_profils_et_geometries ... VSEC negatif +0=a0f01234 VSEC 000b | profil constructeur inconnu
+test decodeurs_jusqu_aux_registres_sans_gcd ... simulation PCIEXBAR=e0000000 MCFG=0..255 DRHD=2 retraits=1302
+test inactives::assigne_secondaire_et_zero_nu ... ok
+test inactives::collisions_et_translations ... ok
+test inactives::matrice_mse_bme_titre ... matrice I2C CMD=0000 titre=false poursuite_CPU=false droit_ajoute=0
+test inactives::stabilite_et_lectures_bornees ... ok
+test populations::mots_fa8940c9 ... fa8940c9 | 37 fonctions | 678 mots disponibles | 34 locales | veto GM107 | 2 CTL ACS absents refuses
+test populations::populations_entieres ... simulation DRHD fed91000 Defaut VER=10 CAP=1234 ECAP=a GSTS=0 FSTS=0
+Rejeu IMG_5719/5720 DRHD fed91000 VER=10 CAP=d2008c40660462 ECAP=f050da
+Rejeu IMG_5719/5720 DRHD fed90000 VER=40 CAP=1c0000c40660462 ECAP=29a00f0505e
+Rejeu IMG_5719/5720 DRHD fed84000 VER=10 CAP=d2008c40660462 ECAP=f050da
+Rejeu IMG_5719/5720 DRHD fed85000 VER=10 CAP=d2008c40660462 ECAP=f050da
+test virtualisation::chaines_tronquees_et_decodeurs_opaques ... ok
+test virtualisation::instabilite_de_chaque_mot_vf ... ok
+test virtualisation::refus_vf_et_ressources_concurrentes ... SR-IOV negatif +320=00020010 version SR-IOV ou VF ReBAR inconnue
+test virtualisation::vf_inactives_avec_num_programme_et_bar64 ... ok
+test result: ok. 31 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.97s
+x86_64
+running 1 test
+test inventaire_long_et_pannes_sans_prolongation ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+running 31 tests
+test canaux_tests::declaration_sans_suivi ... ok
+test canaux_tests::refus_vc_sans_lecture_de_cible ... VC negatif +100=10010002 cycle ou chevauchement PCIe
+test canaux_tests::registre_des_versions ... Catalogue PCIe 59 positions | 65536 masques de 16 bits | 35 couples diriges vers analyse | 1048541 refus sans lecture de corps
+test canaux_tests::ressources_et_negociation ... ok
+test canaux_tests::stabilite_geometrie_et_contenu ... ok
+test canaux_tests::tables_et_deplacements ... ok
+test canaux_tests::variantes_mfvc_et_fonction_zero ... ok
+test canaux_tests::voisins_bornes_et_versions ... ok
+test confinement::acs_decale_racine_et_collisions ... ok
+test confinement::perimetre_sans_acs_et_alias_transitifs ... ok
+test confinement_dpc::chaine_complete_et_interdictions ... ok
+test confinement_dpc::famille_intel_et_second_port ... DPC 9a25 flags=0142 +a00=0001001d +a04=00000020 | 19 variantes et contre-epreuves | aucune lecture du journal
+test confinement_dpc::nvidia_et_instabilite ... VSEC 139b rev a2 +600=9001000b +604=02410001 | refus | corps=0 suite=0 miroir=0
+test confinement_dpc::releves_et_portee ... DPC 9a23 +a00=0001001d +a04=00000020 taille brute=0 fin=1000 simulation port v2 sans FLIT | statut et journal non lus
+test confinement_dpc::tailles_et_support_flit ... DPC 128 combinaisons RP x support FLIT x taille | lecture limitee a en-tete et cap/ctrl
+test constructeurs::changement_de_chaque_mot_constructeur ... ok
+test constructeurs::dev_idle_identite_et_exclusion ... ok
+test constructeurs::dvsec_autorite_distincte_et_corps_opaque ... ok
+test constructeurs::lien_modifie_ne_conduit_pas_a_une_nouvelle_lecture ... ok
+test constructeurs::refus_profils_et_geometries ... VSEC negatif +0=a0f01234 VSEC 000b | profil constructeur inconnu
+test decodeurs_jusqu_aux_registres_sans_gcd ... simulation PCIEXBAR=e0000000 MCFG=0..255 DRHD=2 retraits=1302
+test inactives::assigne_secondaire_et_zero_nu ... ok
+test inactives::collisions_et_translations ... ok
+test inactives::matrice_mse_bme_titre ... matrice I2C CMD=0000 titre=false poursuite_CPU=false droit_ajoute=0
+test inactives::stabilite_et_lectures_bornees ... ok
+test populations::mots_fa8940c9 ... fa8940c9 | 37 fonctions | 678 mots disponibles | 34 locales | veto GM107 | 2 CTL ACS absents refuses
+test populations::populations_entieres ... simulation DRHD fed91000 Defaut VER=10 CAP=1234 ECAP=a GSTS=0 FSTS=0
+Rejeu IMG_5719/5720 DRHD fed91000 VER=10 CAP=d2008c40660462 ECAP=f050da
+Rejeu IMG_5719/5720 DRHD fed90000 VER=40 CAP=1c0000c40660462 ECAP=29a00f0505e
+Rejeu IMG_5719/5720 DRHD fed84000 VER=10 CAP=d2008c40660462 ECAP=f050da
+Rejeu IMG_5719/5720 DRHD fed85000 VER=10 CAP=d2008c40660462 ECAP=f050da
+test virtualisation::chaines_tronquees_et_decodeurs_opaques ... ok
+test virtualisation::instabilite_de_chaque_mot_vf ... ok
+test virtualisation::refus_vf_et_ressources_concurrentes ... SR-IOV negatif +320=00020010 version SR-IOV ou VF ReBAR inconnue
+test virtualisation::vf_inactives_avec_num_programme_et_bar64 ... ok
+test result: ok. 31 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.68s

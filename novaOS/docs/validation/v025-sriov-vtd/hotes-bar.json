@@ -1,0 +1,488 @@
+{
+  "differentiel": [
+    "274f685d355df05b049acda218f7fb688557c4cf",
+    "synthetique multi=false +10=00000006 page_1=true type BAR ambigu",
+    "synthetique multi=false +24=00000004 page_1=true type BAR ambigu",
+    "synthetique multi=false +18=00100002 page_1=true type BAR ambigu",
+    "synthetique multi=true +10=00000006 page_1=true type BAR ambigu",
+    "synthetique multi=true +24=00000004 page_1=true type BAR ambigu",
+    "synthetique multi=true +18=00100002 page_1=true type BAR ambigu",
+    "candidat",
+    "synthetique multi=false +10=00000006 page_1=false OK",
+    "synthetique multi=false +24=00000004 page_1=false OK",
+    "synthetique multi=false +18=00100002 page_1=false OK",
+    "synthetique multi=true +10=00000006 page_1=true type memoire BAR reserve 11",
+    "synthetique multi=true +24=00000004 page_1=true BAR64 sans mot haut dans entete",
+    "synthetique multi=true +18=00100002 page_1=true BAR sous 1 Mio hors plage"
+  ],
+  "hotes": {
+    "aarch64": {
+      "dmar": [
+        "msi-ge62-6qc synthetique 0 avant REFUS Ambigu Structure { offset: 96, genre: 0, portee: Some(4) } ADMISSION refus Ambigu",
+        "msi-ge62-6qc synthetique 0 apres DRHD 2 16 PCI ADMISSION refus Ambigu groupe=Alias",
+        "msi-ge62-6qc synthetique 1 avant REFUS Ambigu Structure { offset: 96, genre: 0, portee: Some(4) } ADMISSION refus Ambigu",
+        "msi-ge62-6qc synthetique 1 apres DRHD 2 16 PCI ADMISSION refus Ambigu groupe=Alias",
+        "dynabook-tecra-a50-j synthetique 0 avant REFUS Table Entete ADMISSION refus Table",
+        "dynabook-tecra-a50-j synthetique 0 apres DRHD 4 21 PCI ADMISSION refus Alias groupe=Alias",
+        "dynabook-tecra-a50-j synthetique 1 avant REFUS Table Entete ADMISSION refus Table",
+        "dynabook-tecra-a50-j synthetique 1 apres DRHD 4 21 PCI ADMISSION refus Alias groupe=Alias"
+      ],
+      "modele": [
+        {
+          "doublons_en_transit": 1,
+          "graine": "4cdf1515be92efb9264cff6ade30cf94e53b0773ba3d0f38fe2c8949c3d2e9b5",
+          "mode": "tubes, horloges simulées DHCP puis RA et TCP",
+          "ms_ra_tcp_simulees": 159650,
+          "octets_v6": [
+            5443,
+            1523,
+            1403,
+            3050
+          ],
+          "pertes_simulees": [
+            7,
+            8,
+            19,
+            21
+          ],
+          "sha256": "62db3ce45f83e7e32f970d906b0098b44cfb3ccb52a8b098c7d4fb0579805fda",
+          "tours": [
+            96,
+            240,
+            72,
+            64,
+            128
+          ],
+          "trames_par_sens": [
+            723,
+            628
+          ]
+        },
+        {
+          "doublons_en_transit": 1,
+          "graine": "0ae79162c78df8936558299e6d7514acef94a4338eab5ae80a57fffd36389716",
+          "mode": "tubes, horloges simulées DHCP puis RA et TCP",
+          "ms_ra_tcp_simulees": 159650,
+          "octets_v6": [
+            5356,
+            1645,
+            1346,
+            3229
+          ],
+          "pertes_simulees": [
+            7,
+            8,
+            19,
+            21
+          ],
+          "sha256": "621f1020b6debb691263ef9705085a0be8276d7341fa5aebfea8e01f522e6ecc",
+          "tours": [
+            96,
+            240,
+            72,
+            64,
+            128
+          ],
+          "trames_par_sens": [
+            723,
+            628
+          ]
+        },
+        {
+          "doublons_en_transit": 1,
+          "graine": "67efed9db5905534fd5426d5dd4087a5342d06cfabfc9297a4942c6ca0487b71",
+          "mode": "tubes, horloges simulées DHCP puis RA et TCP",
+          "ms_ra_tcp_simulees": 159650,
+          "octets_v6": [
+            5643,
+            1536,
+            1389,
+            3073
+          ],
+          "pertes_simulees": [
+            7,
+            8,
+            19,
+            21
+          ],
+          "sha256": "94a644e19c6a243d70b0f7173570af8f8fe4ae0627b9ddc95269c77c37abf714",
+          "tours": [
+            96,
+            240,
+            72,
+            64,
+            128
+          ],
+          "trames_par_sens": [
+            723,
+            628
+          ]
+        }
+      ],
+      "pilotes": [
+        "running 14 tests",
+        "test alx_b0_520_tx_rx ... ok",
+        "test commandes_mdio_clauses_et_adresses_par_profil ... ok",
+        "test erreurs_rx_retrait_et_perte_de_recu ... ok",
+        "test identites_et_variantes ... ok",
+        "test intel_82574_520_tx_rx ... ok",
+        "test intel_tgp_520_tx_rx ... ok",
+        "test mappings_errones_et_saturation ... ok",
+        "test production_double_privee_et_perte_de_preuve ... ok",
+        "test programmation_unique_et_sens_des_commandes_mac ... ok",
+        "test refus_rejeu_apres_un_tour_et_writeback_etranger ... ok",
+        "test registres_station_phy_et_irq ... ok",
+        "test remise_et_retrait_lies_au_bail ... ok",
+        "test retour_mdio_lie_au_phy_a_la_commande_et_au_registre ... ok",
+        "test revision_propriete_phy_errata_et_repos ... ok",
+        "test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+      ],
+      "services": [
+        "running 16 tests",
+        "test address_change_retires_only_affected_transport_owner ... ok",
+        "test annonce_routeur_bornee_et_expiration ... ok",
+        "test attribution_renouvellement_expiration_et_recul_horloge_pci ... ok",
+        "test delegated_prefix_scope_and_lifetimes ... ok",
+        "test dhcp4_exact_fields_and_bounds ... ok",
+        "test dhcp6_nested_identity_and_nonrouting ... ok",
+        "test diffusion_t2_pci_uniquement_avec_ciaddr_et_options_du_bail ... ok",
+        "test dns_compression_matching_records_and_ttl ... ok",
+        "test filter_limits_sources_destinations_and_ports ... ok",
+        "test invalid_renewal_retains_last_valid_atomic_generation ... ok",
+        "test names_and_ipc_have_validated_bounds ... ok",
+        "test packet_truncation_and_udp_direction ... ok",
+        "test relais_t2_uniquement_et_identite_serveur ... ok",
+        "test rights_departure_and_long_names_stay_with_owner ... ok",
+        "test t2_sans_elargir_le_serveur_ni_prolonger_un_bail_expire ... ok",
+        "test unreachable_or_duplicate_dns_update_preserves_every_server ... ok",
+        "test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+        "running 9 tests",
+        "test abandon_et_fermeture_effacent_le_brouillon ... ok",
+        "test codage_canonique_et_taille_du_message ... ok",
+        "test droits_distincts_et_interface_inconnue ... ok",
+        "test filtrage_double_copie_adresses_ports_mac_et_integrite ... ok",
+        "test plage_de_ports_configurable_et_quarantaine ... ok",
+        "test port_materiel_format_et_service_sans_telemetrie ... ok",
+        "test prefixe_le_plus_long_et_adresses_non_admissibles ... ok",
+        "test profils_invalides_jamais_partiellement_appliques ... ok",
+        "test publication_atomique_et_generation_concurrente ... ok",
+        "test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+        "running 10 tests",
+        "test arithmetic_zero_is_transmitted_as_all_ones ... ok",
+        "test bounded_fifo_preserves_boundaries_order_and_peek ... ok",
+        "test bounded_wait_and_cancellation_preserve_unread_payload ... ok",
+        "test malformed_ipc_and_unknown_flags_fail_closed ... ok",
+        "test pci_82574_lie_les_deux_sens_au_defi_et_a_la_paire_de_ports ... ok",
+        "test receive_only_starts_discovery_without_a_transmit_right ... ok",
+        "test rights_and_handles_are_scoped_to_session ... ok",
+        "test segmented_send_never_publishes_an_incomplete_or_repeated_datagram ... ok",
+        "test stale_rpc_late_packet_and_revocation ... ok",
+        "test udp_mtu_checksums_ports_and_truncations ... ok",
+        "test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+        "running 15 tests",
+        "test bounded_windows_partial_ack_loss_and_fin ... ok",
+        "test close_with_unconsumed_input_sends_one_reset ... ok",
+        "test deny_wrong_port_and_missing_entropy ... ok",
+        "test ecoute_partagee_quota_expiration_reprise_et_revocation ... ok",
+        "test filter_limits_each_delegated_tuple_and_rejects_invalid_options ... ok",
+        "test fin_under_zero_window_probes_or_times_out ... ok",
+        "test handshake_retransmit_and_timeout ... ok",
+        "test ipc_types_cannot_be_confused ... ok",
+        "test lost_neighbor_times_out_only_its_connection_before_syn ... ok",
+        "test passive_backlog_isolation_revocation_and_entropy ... ok",
+        "test pending_wait_cannot_consume_an_accept_or_steal_a_later_reply ... ok",
+        "test reassemble_duplicates_and_wrap ... ok",
+        "test receive_window_full_accepts_no_new_bytes ... ok",
+        "test rst_is_sequence_checked_and_fin_can_arrive_first ... ok",
+        "test strict_wire_v4v6 ... ok",
+        "test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+        "running 7 tests",
+        "test concurrent_resolution_and_out_of_order_echo ... ok",
+        "test ipv4_demultiplex_after_header_validation ... ok",
+        "test mtu_and_output_bounds ... ok",
+        "test ndp_rejects_contradictions_even_with_valid_checksum ... ok",
+        "test prefixes_and_policy_are_per_interface ... ok",
+        "test quotas_time_and_revocation ... ok",
+        "test unsolicited_echo_respects_ingress_without_learning ... ok",
+        "test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+      ],
+      "tcp": [
+        "running 15 tests",
+        "test ecoute_partagee_quota_expiration_reprise_et_revocation ... ok",
+        "test lost_neighbor_times_out_only_its_connection_before_syn ... ok",
+        "test ipc_types_cannot_be_confused ... ok",
+        "test filter_limits_each_delegated_tuple_and_rejects_invalid_options ... ok",
+        "test bounded_windows_partial_ack_loss_and_fin ... ok",
+        "test deny_wrong_port_and_missing_entropy ... ok",
+        "test close_with_unconsumed_input_sends_one_reset ... ok",
+        "test fin_under_zero_window_probes_or_times_out ... ok",
+        "test handshake_retransmit_and_timeout ... ok",
+        "test passive_backlog_isolation_revocation_and_entropy ... ok",
+        "test pending_wait_cannot_consume_an_accept_or_steal_a_later_reply ... ok",
+        "test reassemble_duplicates_and_wrap ... ok",
+        "test receive_window_full_accepts_no_new_bytes ... ok",
+        "test rst_is_sequence_checked_and_fin_can_arrive_first ... ok",
+        "test strict_wire_v4v6 ... ok",
+        "test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+      ]
+    },
+    "x86_64": {
+      "dmar": [
+        "msi-ge62-6qc synthetique 0 avant REFUS Ambigu Structure { offset: 96, genre: 0, portee: Some(4) } ADMISSION refus Ambigu",
+        "msi-ge62-6qc synthetique 0 apres DRHD 2 16 PCI ADMISSION refus Ambigu groupe=Alias",
+        "msi-ge62-6qc synthetique 1 avant REFUS Ambigu Structure { offset: 96, genre: 0, portee: Some(4) } ADMISSION refus Ambigu",
+        "msi-ge62-6qc synthetique 1 apres DRHD 2 16 PCI ADMISSION refus Ambigu groupe=Alias",
+        "dynabook-tecra-a50-j synthetique 0 avant REFUS Table Entete ADMISSION refus Table",
+        "dynabook-tecra-a50-j synthetique 0 apres DRHD 4 21 PCI ADMISSION refus Alias groupe=Alias",
+        "dynabook-tecra-a50-j synthetique 1 avant REFUS Table Entete ADMISSION refus Table",
+        "dynabook-tecra-a50-j synthetique 1 apres DRHD 4 21 PCI ADMISSION refus Alias groupe=Alias"
+      ],
+      "modele": [
+        {
+          "doublons_en_transit": 1,
+          "graine": "4cdf1515be92efb9264cff6ade30cf94e53b0773ba3d0f38fe2c8949c3d2e9b5",
+          "mode": "tubes, horloges simulées DHCP puis RA et TCP",
+          "ms_ra_tcp_simulees": 159650,
+          "octets_v6": [
+            5443,
+            1523,
+            1403,
+            3050
+          ],
+          "pertes_simulees": [
+            7,
+            8,
+            19,
+            21
+          ],
+          "sha256": "62db3ce45f83e7e32f970d906b0098b44cfb3ccb52a8b098c7d4fb0579805fda",
+          "tours": [
+            96,
+            240,
+            72,
+            64,
+            128
+          ],
+          "trames_par_sens": [
+            723,
+            628
+          ]
+        },
+        {
+          "doublons_en_transit": 1,
+          "graine": "0ae79162c78df8936558299e6d7514acef94a4338eab5ae80a57fffd36389716",
+          "mode": "tubes, horloges simulées DHCP puis RA et TCP",
+          "ms_ra_tcp_simulees": 159650,
+          "octets_v6": [
+            5356,
+            1645,
+            1346,
+            3229
+          ],
+          "pertes_simulees": [
+            7,
+            8,
+            19,
+            21
+          ],
+          "sha256": "621f1020b6debb691263ef9705085a0be8276d7341fa5aebfea8e01f522e6ecc",
+          "tours": [
+            96,
+            240,
+            72,
+            64,
+            128
+          ],
+          "trames_par_sens": [
+            723,
+            628
+          ]
+        },
+        {
+          "doublons_en_transit": 1,
+          "graine": "67efed9db5905534fd5426d5dd4087a5342d06cfabfc9297a4942c6ca0487b71",
+          "mode": "tubes, horloges simulées DHCP puis RA et TCP",
+          "ms_ra_tcp_simulees": 159650,
+          "octets_v6": [
+            5643,
+            1536,
+            1389,
+            3073
+          ],
+          "pertes_simulees": [
+            7,
+            8,
+            19,
+            21
+          ],
+          "sha256": "94a644e19c6a243d70b0f7173570af8f8fe4ae0627b9ddc95269c77c37abf714",
+          "tours": [
+            96,
+            240,
+            72,
+            64,
+            128
+          ],
+          "trames_par_sens": [
+            723,
+            628
+          ]
+        }
+      ],
+      "pilotes": [
+        "running 14 tests",
+        "test alx_b0_520_tx_rx ... ok",
+        "test commandes_mdio_clauses_et_adresses_par_profil ... ok",
+        "test erreurs_rx_retrait_et_perte_de_recu ... ok",
+        "test identites_et_variantes ... ok",
+        "test intel_82574_520_tx_rx ... ok",
+        "test intel_tgp_520_tx_rx ... ok",
+        "test mappings_errones_et_saturation ... ok",
+        "test production_double_privee_et_perte_de_preuve ... ok",
+        "test programmation_unique_et_sens_des_commandes_mac ... ok",
+        "test refus_rejeu_apres_un_tour_et_writeback_etranger ... ok",
+        "test registres_station_phy_et_irq ... ok",
+        "test remise_et_retrait_lies_au_bail ... ok",
+        "test retour_mdio_lie_au_phy_a_la_commande_et_au_registre ... ok",
+        "test revision_propriete_phy_errata_et_repos ... ok",
+        "test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s"
+      ],
+      "services": [
+        "running 16 tests",
+        "test address_change_retires_only_affected_transport_owner ... ok",
+        "test annonce_routeur_bornee_et_expiration ... ok",
+        "test attribution_renouvellement_expiration_et_recul_horloge_pci ... ok",
+        "test delegated_prefix_scope_and_lifetimes ... ok",
+        "test dhcp4_exact_fields_and_bounds ... ok",
+        "test dhcp6_nested_identity_and_nonrouting ... ok",
+        "test diffusion_t2_pci_uniquement_avec_ciaddr_et_options_du_bail ... ok",
+        "test dns_compression_matching_records_and_ttl ... ok",
+        "test filter_limits_sources_destinations_and_ports ... ok",
+        "test invalid_renewal_retains_last_valid_atomic_generation ... ok",
+        "test names_and_ipc_have_validated_bounds ... ok",
+        "test packet_truncation_and_udp_direction ... ok",
+        "test relais_t2_uniquement_et_identite_serveur ... ok",
+        "test rights_departure_and_long_names_stay_with_owner ... ok",
+        "test t2_sans_elargir_le_serveur_ni_prolonger_un_bail_expire ... ok",
+        "test unreachable_or_duplicate_dns_update_preserves_every_server ... ok",
+        "test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+        "running 9 tests",
+        "test abandon_et_fermeture_effacent_le_brouillon ... ok",
+        "test codage_canonique_et_taille_du_message ... ok",
+        "test droits_distincts_et_interface_inconnue ... ok",
+        "test filtrage_double_copie_adresses_ports_mac_et_integrite ... ok",
+        "test plage_de_ports_configurable_et_quarantaine ... ok",
+        "test port_materiel_format_et_service_sans_telemetrie ... ok",
+        "test prefixe_le_plus_long_et_adresses_non_admissibles ... ok",
+        "test profils_invalides_jamais_partiellement_appliques ... ok",
+        "test publication_atomique_et_generation_concurrente ... ok",
+        "test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+        "running 10 tests",
+        "test arithmetic_zero_is_transmitted_as_all_ones ... ok",
+        "test bounded_fifo_preserves_boundaries_order_and_peek ... ok",
+        "test bounded_wait_and_cancellation_preserve_unread_payload ... ok",
+        "test malformed_ipc_and_unknown_flags_fail_closed ... ok",
+        "test pci_82574_lie_les_deux_sens_au_defi_et_a_la_paire_de_ports ... ok",
+        "test receive_only_starts_discovery_without_a_transmit_right ... ok",
+        "test rights_and_handles_are_scoped_to_session ... ok",
+        "test segmented_send_never_publishes_an_incomplete_or_repeated_datagram ... ok",
+        "test stale_rpc_late_packet_and_revocation ... ok",
+        "test udp_mtu_checksums_ports_and_truncations ... ok",
+        "test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+        "running 15 tests",
+        "test bounded_windows_partial_ack_loss_and_fin ... ok",
+        "test close_with_unconsumed_input_sends_one_reset ... ok",
+        "test deny_wrong_port_and_missing_entropy ... ok",
+        "test ecoute_partagee_quota_expiration_reprise_et_revocation ... ok",
+        "test filter_limits_each_delegated_tuple_and_rejects_invalid_options ... ok",
+        "test fin_under_zero_window_probes_or_times_out ... ok",
+        "test handshake_retransmit_and_timeout ... ok",
+        "test ipc_types_cannot_be_confused ... ok",
+        "test lost_neighbor_times_out_only_its_connection_before_syn ... ok",
+        "test passive_backlog_isolation_revocation_and_entropy ... ok",
+        "test pending_wait_cannot_consume_an_accept_or_steal_a_later_reply ... ok",
+        "test reassemble_duplicates_and_wrap ... ok",
+        "test receive_window_full_accepts_no_new_bytes ... ok",
+        "test rst_is_sequence_checked_and_fin_can_arrive_first ... ok",
+        "test strict_wire_v4v6 ... ok",
+        "test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+        "running 7 tests",
+        "test concurrent_resolution_and_out_of_order_echo ... ok",
+        "test ipv4_demultiplex_after_header_validation ... ok",
+        "test mtu_and_output_bounds ... ok",
+        "test ndp_rejects_contradictions_even_with_valid_checksum ... ok",
+        "test prefixes_and_policy_are_per_interface ... ok",
+        "test quotas_time_and_revocation ... ok",
+        "test unsolicited_echo_respects_ingress_without_learning ... ok",
+        "test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+      ],
+      "tcp": [
+        "running 15 tests",
+        "test bounded_windows_partial_ack_loss_and_fin ... ok",
+        "test close_with_unconsumed_input_sends_one_reset ... ok",
+        "test deny_wrong_port_and_missing_entropy ... ok",
+        "test ipc_types_cannot_be_confused ... ok",
+        "test fin_under_zero_window_probes_or_times_out ... ok",
+        "test handshake_retransmit_and_timeout ... ok",
+        "test filter_limits_each_delegated_tuple_and_rejects_invalid_options ... ok",
+        "test lost_neighbor_times_out_only_its_connection_before_syn ... ok",
+        "test ecoute_partagee_quota_expiration_reprise_et_revocation ... ok",
+        "test reassemble_duplicates_and_wrap ... ok",
+        "test rst_is_sequence_checked_and_fin_can_arrive_first ... ok",
+        "test passive_backlog_isolation_revocation_and_entropy ... ok",
+        "test pending_wait_cannot_consume_an_accept_or_steal_a_later_reply ... ok",
+        "test strict_wire_v4v6 ... ok",
+        "test receive_window_full_accepts_no_new_bytes ... ok",
+        "test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s"
+      ]
+    }
+  },
+  "oracles": [
+    "...................",
+    "----------------------------------------------------------------------",
+    "Ran 19 tests in 0.080s",
+    "",
+    "OK"
+  ],
+  "projections": [
+    "msi.pci 5959fd1b2fc938243a7c185c0a73ba73db27f9243259f70efb158ac1949e8e42",
+    "dynabook.pci 740121921ed280bf20e0a3d3c336e71c92491032bbfcf29ffd0edb6b1e204b81"
+  ],
+  "sources": {
+    "boot/preparation-a8/comparer_bar.py": "9e2467a1c65e87919838167159037973dc0cc30de2bfc36783e2d8ac36278d88",
+    "boot/preparation-a8/comparer_sriov.py": "5dd1f72ba0c8c8c8253f6a1efce30c78c38541c98805ead2623315a31263f4ad",
+    "boot/preparation-a8/origines_tests.rs": "1f2605978e496ab3a51ea59ece6ab00c2883f08e926343eebb951aa0d9c74045",
+    "boot/preparation-a8/rejeu_bar/dynabook.pci": "740121921ed280bf20e0a3d3c336e71c92491032bbfcf29ffd0edb6b1e204b81",
+    "boot/preparation-a8/rejeu_bar/msi.pci": "5959fd1b2fc938243a7c185c0a73ba73db27f9243259f70efb158ac1949e8e42",
+    "boot/preparation-a8/rejeu_bar/populations.rs": "7b895ee09eb8585a54f2969e4df9c715749a889030b6751d5e0bbd95d4e571eb",
+    "boot/preparation-a8/rejeu_bar/refus.rs": "5de4784f95ee5acdc1f89f096e133a4d9cf5582a24a1f43a36b963f3e25cfc72",
+    "boot/preparation-a8/rejeu_bar/virtualisation.rs": "cecd1bbc506ab6f3790bab1468d23af1aea49ec8734660550bea18f63e2f1520",
+    "boot/preparation-a8/ressources_natives.rs": "7a5c496f5f57d963b7033c2c62d573cbd0eb4962a70dbcb060184f9c00000014",
+    "boot/preparation-a8/sriov_passif.rs": "8c81825222f2b300e47bfcf24e853029aafc812e79759fc7868221eef3586458",
+    "docs/validation/v025-geometrie-ecam/ethernet.zip": "cf9307b645d67b55526f31bb9bd5aafe0ddc7c42104ff4086a405889dbf529b5",
+    "kernel/src/admission_a8.rs": "6e472b17addaaab3f13c383d020d84ee621b58e7047e1bd552b618c080266088",
+    "kernel/src/hardware/framebuffer/compacte.py": "5f5c5381e7c1bc833cd61b77257f5501e29347070e1a8e3071821facf5b26ed5",
+    "kernel/src/hardware/framebuffer/font.rs": "a78991039767428077c355733accd1cfbf60a1fbf28ffa93449948182f1b98be",
+    "kernel/src/hardware/framebuffer/spleen-10x20.bin": "baad4b0d2fa4c3868db60c8634e04f30e622aa75e49b6f3ac54683f5f6a906a9",
+    "kernel/src/memory/mmio_passif.rs": "ca86163c7398b1d791f05fcf542f78ff3874b5d408f9c16753c4579a99510db1",
+    "tests/console_rapport/tests.rs": "4720533daca211bec593cb19ad321afb65da9b13d24bb25ce768d427a024d65d",
+    "tests/ethernet_pci/courtier_invite.rs": "0555a01137e63494cf74e71115ae384b37cfe563cc620911e09d316c4b5d3285",
+    "tests/ethernet_pci/validation.rs": "c870337e5afe8cde790d24ebcc6ad7af967782ba4195d0da7271af358e61b9e3",
+    "tests/vtd_natif/liaison_longue.py": "46120f4d08fa56130ec11e8c1618f29217fcb1c9c66611c2b78a0dc49603f78d",
+    "tests/vtd_natif/modele_flux.py": "b31f88c02b5616c2d5f20a1b348b6a9dceed7c9c2873d57d4251d1847ed28d29",
+    "tests/vtd_natif/modele_flux.rs": "480f0677ee4df5e07f41e4731db5d3b7001ef2f917857fa82b1266eb40e37d78",
+    "user/ethernet-pci/producteur.rs": "e15084975058dc94c611b6f827098f4b964e490893dce03ef72f40b4d74cd3b8"
+  },
+  "sriov": [
+    "347973937893df88aa15a07e3b4381e91451c3b0",
+    "simulation illisible corps=false decodeur PCIe non borne",
+    "simulation inactif corps=false decodeur PCIe non borne",
+    "simulation arme corps=false decodeur PCIe non borne",
+    "simulation inconnu corps=false lecture PCI seule",
+    "candidat",
+    "simulation illisible corps=true SR-IOV illisible ou entete changee",
+    "simulation inactif corps=true lecture PCI seule",
+    "simulation arme corps=true VF MSE arme sans VF Enable",
+    "simulation inconnu corps=false capacite ou version PCIe non attribuee"
+  ]
+}

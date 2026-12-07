@@ -33,8 +33,22 @@ impl editor::Storage for wire::Link {
         for part in name.as_bytes().chunks(wire::CHUNK) {
             self.ask(wire::NAME, part)?;
         }
-        for part in text.chunks(wire::CHUNK) {
-            self.ask(wire::TEXT, part)?;
+        let delta = self
+            .suffix
+            .filter(|s| *s != 0 && *s == self.original.len())
+            .map(|_| wire::splice(&self.original, text));
+        if let Some((start, end, insert)) = delta
+            && insert.len() <= wire::CHUNK - 4
+        {
+            let mut f = [0; wire::CHUNK];
+            f[..2].copy_from_slice(&(start as u16).to_le_bytes());
+            f[2..4].copy_from_slice(&(end as u16).to_le_bytes());
+            f[4..4 + insert.len()].copy_from_slice(insert);
+            self.ask(wire::PATCH_PREFIX, &f[..4 + insert.len()])?;
+        } else {
+            for part in text.chunks(wire::CHUNK) {
+                self.ask(wire::TEXT, part)?;
+            }
         }
         self.ask(wire::SAVE, &[])?;
         Ok(())
@@ -61,6 +75,14 @@ fn session() -> rt::Result<()> {
         }
         let exists = r.payload[1] == 1;
         let len = wire::length(&r.payload[2..10])?;
+        if len > wire::EAGER {
+            link.delta_supported = match link.ask(wire::FEATURES, &[]) {
+                Ok(r) if r.len == 2 && r.payload[1] <= 1 => r.payload[1] == 1,
+                Err(rt::BAD_ARGUMENT) => false,
+                Ok(_) => return Err(rt::BAD_ARGUMENT),
+                Err(e) => return Err(e),
+            };
+        }
         let (text, mut tail) = paging::prefix(&mut link, len)?;
         let mut editor = editor::Editor::new(name, text, exists).map_err(|msg| {
             let _ = console::write(tty::ERROR, msg);

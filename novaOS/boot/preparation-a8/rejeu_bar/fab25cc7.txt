@@ -1,0 +1,8 @@
+# Image fab25cc799538383d247565a44d93d64ce562435a12bf805c097ec2265d23c43
+# Transcription MOA, deux écrans par machine. Mode de chaque photo non communiqué.
+# MOA transcript, two screens per machine. Per-photo menu selection not reported.
+# IMG pair | BDF | position | header | next DWORD | verified | uncertain | drivers | DRHD | refusal
+5681/5682 0000:01:00.0 600 9001000b 02410001 247 0 0 0/2 VSEC 000b | profil constructeur inconnu
+5679/5680 0000:00:07.0 a00 0001001d 00000020 55 0 0 0/4 DPC | journal RP non borne
+# MSI 10de:139b A2. Dynabook 8086:9a23 rev 01 from the earlier PCI/QR inventory.
+# PCIe flags, paths to these headers, all bodies and simulated VT-d replies are NOT observations.

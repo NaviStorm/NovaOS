@@ -1,5 +1,29 @@
 # Registre des décisions d’architecture
 
+**Cryptographie obligatoire avant v0.30.0 · décision MOA du 4 décembre 2026.** Qualifier l'agilité cryptographique, ML-KEM-768 avec X25519, ML-DSA-65, les signatures hybrides ML-DSA-65 et Ed25519 des exécutables et mises à jour, SSH et TLS 1.3 hybrides, les certificats post-quantiques et le refus des rétrogradations. Intégrer NovaAuth et NovaKeyStore, préserver FIDO2, PIV et YubiKey. Respecter FIPS 203, 204 et 205 selon la primitive. Employer des bibliothèques éprouvées. Vérifier les normes et registres SSH et TLS avant de figer les identifiants. Préparer la migration Secure Boot. Le Secure Boot entièrement post-quantique est reporté après v0.30.0. La refonte attend la validation MOE de l'audit. Ethernet PCIe reste prioritaire pour v0.25.0. [Audit FR](cryptographie/README.md) · [EN](cryptographie/README.en.md)
+
+## Rapprochement du 30 novembre 2026
+
+Le calendrier réseau approuvé le 27 novembre s’applique au périmètre pré-stable redéfini le 28. Les mentions de « première stable » dans les décisions antérieures conservent leur sens historique. La MOE a accepté l’intégration cumulative expérimentale de T6 dans `main`. La proposition du prochain lot réseau reste soumise à validation. [État et ordre de réalisation](priorites-apres-t6.md) · [Clôture T6](../../../novaFS/docs/transactions-natives/t6/README.md)
+
+## Décision en vigueur · v0.30.0 pré-stable autonome
+
+La MOA redéfinit le statut donné à v0.30.0 par ARC-004 et ARC-014, et complète les preuves de plateforme d’ARC-016 et de compilation d’ARC-022. Les autres obligations techniques approuvées gardent leurs échéances. La MOA décidera ultérieurement de la première stable sur les résultats de qualification et d’usage quotidien. Les entrées datées ci-dessous conservent l’historique de ces décisions. [Périmètre gelé, risques et dette](jalon-prestable.md)
+
+## Contrats transversaux et NovaKeyStore · 28 novembre 2026
+
+La MOA valide les trois bibliothèques de portage source et le catalogue public externe à toutes les couches. L’inventaire vise l’exhaustivité par édition et par fournisseur. Le périmètre obligatoire de compatibilité avant v0.30.0 est le sous-ensemble POSIX du serveur et de l’environnement de développement. Les autres ensembles suivent leurs fournisseurs et leurs qualifications. [Décision et recette bilingues](../api-publiques/catalogue/README.md)
+
+La MOA exige la compatibilité binaire stable dès v0.30.0, les trois SDK serveur, la parité française et anglaise et 24 mois minimum de dépréciation. NovaKeyStore devient le composant natif obligatoire de garde avant cette pré-stable, distinct de NovaAuth. La décision tranche le responsable de garde resté ouvert dans ARC-011/012. Les mécanismes de provisionnement, de fraîcheur durable et de récupération restent à qualifier. Les décisions réseau du 27 novembre restent applicables. [Contrat public](../api-publiques/contrat.fr.md) · [NovaKeyStore](../novakeystore/contrat.fr.md) · [Jalons réseau](https://github.com/NaviStorm/NovaOS/blob/39b4fd1a99b8591b317ac09a5633cd63ba524c6b/novaOS/docs/reconciliation-v0300/decisions.md#validation-des-jalons-réseau)
+
+## Décision permanente sur l’extensibilité
+
+La MOA impose l’absence de limites arbitraires pour toutes les ressources matérielles et logicielles, y compris NovaFS. Elle demande un audit progressif, des quotas explicites, des structures extensibles et une qualification du coût des petites machines. [Principes et critères de revue](../principes-extensibilite.md)
+
+## Décision CPU pré-stable du 28 novembre 2026
+
+La MOA rend obligatoires la gestion générique des CPU modernes et hétérogènes sur x86_64 et AArch64, les trois politiques de placement et la qualification d’au moins 1 024 CPU logiques. La recette distingue chaque architecture, plateforme, mécanisme et niveau de preuve. Une configuration à quatre cœurs physiques ou seize vCPU couvre uniquement son profil. [Architecture CPU, jalons et recette](cpu-prestable.md)
+
 ## Décisions en vigueur pour le serveur
 
 **Premier mandat serveur du 15 novembre 2026.** Le mandat « Validation MOA de la stable serveur v0.30.0 et préparation de v0.20.0 » a pour SHA-256 `b19f19a1154519412df599e3b8b787524e44611d1477185a04e0e68df3b78a48`. Il a fixé les conditions de la stable et autorisé la publication documentaire sur la branche de réconciliation. ARC-014 à ARC-019 en conservent l’état au moment de cette décision.
@@ -35,7 +59,7 @@
 | ARC-016 | Une preuve fonctionnelle doit être reproductible pour chaque architecture. Le NVMe Q35 et l’archive UTM ne qualifient pas le portable. | Deux verdicts de parcours serveur par étape. Qualifier le matériel réel séparément sur supports dédiés. | v0.30.0, étapes préparatoires | [Plateformes](contrat-plateforme.md) | Explicite au §5. |
 | ARC-017 | L’identité d’un compte, son mode de permission Unix éventuel et un rôle de maintenance ne confèrent aucun accès implicite à l’original. | Refus par défaut et aucun héritage automatique pour les enfants. Révoquer à la fin de session, conserver les protections à la restauration et étudier les clés, y compris leur perte. | Obligatoire pour v0.30.0 ; lots intermédiaires proposés | [Autorisations](contrat-autorisations.md) · [Dépendances P9](dependances-p9.md) | Explicite aux §§6–8 pour les garanties. Support des ACL, conception des clés et migration éventuelle restent à arbitrer. |
 | ARC-018 | Le SMP publié ne fournit pas à lui seul un runtime applicatif multithread. | Formaliser propriété des ressources, TLS, sortie, synchronisation et compatibilité sur les deux architectures. Conserver les interfaces publiées durant cette mission. | Après v0.19.0, v0.20.0 à préparer, v0.30.0 | [Contrat technique](contrat-rust-threads.md) | Explicite sur la préparation et les exigences de la stable. Le démarrage de l’implémentation attend validation. |
-| ARC-019 | Les créneaux graphiques antérieurement proposés sortent du périmètre. Il faut financer et qualifier les dépendances serveur. | Préserver les trois versions publiées et les reports de CPython et de l’hyperviseur. Toute modification future du périmètre stable revient à la MOA. | v0.20.0 à v0.29.0 proposés ; v0.30.0 approuvée comme cible | [Séquence et points d’arbitrage](proposition.md) | En attente pour les versions intermédiaires, leur charge et les mandats de réalisation. |
+| ARC-019 | Les créneaux graphiques antérieurement proposés sortent du périmètre. Il faut financer et qualifier les dépendances serveur. | Préserver les trois versions publiées et les reports de CPython et de l’hyperviseur. Toute modification future du périmètre stable revient à la MOA. | v0.20.0 à v0.29.0 proposés ; v0.30.0 approuvée comme cible | [Séquence et points d’arbitrage](proposition.md) | Répartition réseau v0.26.0–v0.29.x validée le 27 novembre 2026. Les charges et les mandats de réalisation restent à instruire. |
 | ARC-020 | Les usages d’administration et de développement natif doivent être nommés et vérifiables. | Vérifier l’arbre documentaire, préserver l’historique et confirmer le SHA de la fusion sur `origin/main`. Le contrat d’exécution reste propre à NovaOS. | Feuille de route v0.20.0–v0.30.0, stable serveur v0.30.0 | [Feuille de route](proposition.md) · [Acceptation serveur](acceptation-serveur.md) | Explicite aux §§1 et 3 pour la fusion documentaire et les exigences. |
 | ARC-021 | Le programme de référence doit créer deux threads qui partagent une zone autorisée, synchronisent leurs accès et vérifient les résultats après jonction. | Qualifier TLS, détachement, annulation, piles gardées, FPU/SIMD, révocation et restitution sous QEMU x86_64 et AArch64 à 1, 2 et 4 vCPU. Préserver les anciens appels et leurs droits. | v0.20.0, phase 1 sur `codex/rust-system-0200` | [Contrat technique](contrat-rust-threads.md) | Explicite aux §§4, 8–18 et 20. Toute fusion du code, rupture de compatibilité, extension des droits existants ou extension du périmètre requiert un nouvel arbitrage. |
 | ARC-022 | La compilation croisée depuis macOS est une étape intermédiaire. | Depuis `nsh`, compiler, lier et exécuter dans l’invité un programme par langage sur chaque architecture de référence. Le mandat v0.20.0 enregistre cette exigence pour la stable. | Première stable serveur v0.30.0, sans jalon intermédiaire attribué | [Exigences serveur](exigences-serveur.md) · [Épreuves par langage](acceptation-serveur.md#compilation-native-depuis-nsh) | Explicite au §15. Le développement de ces outils reste à mandater. |
@@ -44,9 +68,19 @@
 | ARC-025 | Le manifeste enregistré dans le gestionnaire détermine les services visibles. | Vérifier chaque entrée, y compris les ID de 1 à 8 réellement enregistrés. Comparer noms et numéros et conserver les contrôles de capacités. | Réaliser et qualifier avant la stable serveur v0.30.0. Ce complément documentaire ne conditionne pas la clôture v0.22.0. | [Contrat CLI](exigences-serveur.md#ergonomie-de-la-commande-service) · [Recette](acceptation-serveur.md#commande-service-dans-nsh) | Exigence approuvée, recette à exécuter. |
 | ARC-026 | Chaque aide et version est consultable sans droit métier et avant tout effet. Le numéro affiché provient du fournisseur réellement construit. | Exiger sortie correcte, code 0, absence d’effet et absence de demande de capacité métier. Une option inconnue échoue avant action. Pour une commande à chemins, `--` introduit les opérandes littéraux. Qualifier chaque interface sur les deux architectures. | Obligatoire avant v0.30.0. Audit documentaire de la couverture en v0.22.0, sans effet sur sa clôture. | [Contrat](exigences-serveur.md#documentation-universelle-des-commandes) · [Inventaire](inventaire-commandes.md) · [Recette](acceptation-serveur.md#documentation-de-toutes-les-commandes) | Le dispositif commun et son numéro intermédiaire sont proposés à la MOA/MOE. |
 
+### Décision réseau du 27 novembre 2026
+
+**Statut approuvé.** Le mandat MOA/MOE « Actualisation de la roadmap NovaOS v0.30.0 », §§3–6, rend obligatoires avant la première stable v0.30.0 les protocoles et fonctions de la [matrice réseau](acceptation-serveur.md#matrice-réseau), les deux rôles pour NFSv4.1, NFSv4.2 et SMB 3.1.1, les [contraintes architecturales et exclusions](exigences-serveur.md#périmètre-réseau-approuvé) et l’absence de repli automatique vers un protocole exclu. Cette décision étend ARC-014 et ARC-020. Les objectifs v0.25.0 et les obligations pré-stables antérieures restent en vigueur. Lors de cette première décision, la répartition des jalons et les rôles supplémentaires proposés restaient à arbitrer. Le mandat porte exclusivement sur la documentation.
+
+### Validation des jalons réseau
+
+**Décision MOA du 27 novembre 2026 — répartition validée.** La MOA ratifie, au titre d’ARC-019, l’affectation des lots réseau de v0.26.0 à v0.29.x soumise au commit `d1b61ea8f56e023d571b10b34ebb80cd836553f6`. Des sous-versions intermédiaires supplémentaires pourront être proposées si nécessaire. Toutes les exigences pré-stables antérieures, les nouveaux protocoles obligatoires et les exclusions sans repli automatique demeurent des conditions de la première stable v0.30.0.
+
+Les arbitrages techniques détaillés restent ouverts, notamment les rôles au-delà de ceux déjà prescrits, les profils d’interopérabilité et les seuils de recette. Les preuves de qualification restent à produire sur les deux architectures. [Tableau validé](proposition.md#jalons-réseau-validés) · [Arbitrages restants](arbitrages.md#arbitrages-réseau-restants)
+
 ### Effet sur les décisions antérieures
 
-ARC-001 à ARC-003 restent les publications de référence. ARC-014 précise le produit v0.30.0 d’ARC-004, et ARC-015 fixe le report de la GUI. ARC-005 (CPython et hyperviseur) et ARC-006 (P9) demeurent applicables. ARC-014 à ARC-016 remplacent le profil conjoint « VM et bureau » proposé en ARC-007. ARC-017 et ARC-018 tranchent les exigences de fond d’ARC-008 à ARC-010. Les mécanismes de persistance et de garde des clés d’ARC-011/012 restent à décider. ARC-019 remplace le calendrier proposé en ARC-013. [État du registre avant cette décision](https://github.com/NaviStorm/NovaOS/blob/29049a50758f73d472f03ad733bcb3eac74b5259/novaOS/docs/reconciliation-v0300/decisions.md)
+ARC-001 à ARC-003 restent les publications de référence. ARC-014 précise le produit v0.30.0 d’ARC-004, et ARC-015 fixe le report de la GUI. ARC-005 (CPython et hyperviseur) et ARC-006 (P9) demeurent applicables. ARC-014 à ARC-016 remplacent le profil conjoint « VM et bureau » proposé en ARC-007. ARC-017 et ARC-018 tranchent les exigences de fond d’ARC-008 à ARC-010. Lors de cette décision, la persistance et la garde des clés d’ARC-011/012 restaient ouvertes. La décision transversale du 28 novembre confie la garde à NovaKeyStore. Le mécanisme de persistance reste à qualifier. ARC-019 remplace le calendrier proposé en ARC-013. [État du registre avant cette décision](https://github.com/NaviStorm/NovaOS/blob/29049a50758f73d472f03ad733bcb3eac74b5259/novaOS/docs/reconciliation-v0300/decisions.md)
 
 ## Historique du premier mandat d’arbitrage
 
@@ -103,3 +137,33 @@ Le mandat du 16 novembre 2026 autorise le catalogue embarqué, le lecteur natif 
 Le complément MOA/MOE de phase 1 fixe le français pour une étiquette BCP 47 syntaxiquement valide de langue principale `fr` et l’anglais dans tous les autres cas. L’option 2 maintient l’aide publique sans écriture P9 et exige une preuve distincte de la langue reçue par un ELF autonome. [Contrat et qualification](../documentation-v0.23.0-phase1.md)
 
 Le correctif définitif du même mandat précise la politique NovaOS après l’analyse syntaxique. Une écriture, une région ou une variante explicite doit être enregistrée. Le script IANA `Zzzz` conserve le français, la variante inconnue `zzzzz` entraîne le repli anglais. [Recette dans les deux invités](../cloture-documentation-v0.23.0-phase1.md).
+
+<a id="decision-5h"></a>
+
+## Décision 5H du 27 novembre 2026 — Autorité de distribution NovaOS
+
+Décision validée par la MOA. NovaOS prend en charge Secure Boot actif et inactif. La distribution dépend de l’autorité indépendante NovaOS. Aucun certificat commercial, abonnement ou audit commercial n’est exigé. En mode actif, appliquer la politique UEFI du propriétaire et refuser une image non admise. Seul le propriétaire peut décider d’enrôler une clé. Le diagnostic ne change ni le mode ni les clés. Hors Secure Boot, annoncer la limite de confiance et maintenir les vérifications internes.
+
+Cette décision remplace l’obligation générale d’activation formulée en 5G et son orientation commerciale. Les observations 5E–5G gardent leur portée d’origine. La frontière d’E/S approuvée en 5G, la protection DMA dès le chargement et la fermeture d’A8 demeurent applicables. Une nouvelle opération matérielle exige toujours l’arbitrage A7 correspondant. [Qualification et arbitrages](../diagnostic-uefi-5h.md)
+
+<a id="decision-5i"></a>
+
+## Décision 5I — Délégation technique A7 au laboratoire
+
+Référence de départ `4489fce73d8fe66b3406679dbb6d564d05a6c54d`. Le mandat 5I de la MOA délègue les arbitrages techniques A7 à la MOE et approuve les trois extensions de 5H pour le développement et la qualification en laboratoire. La MOE fixe les périmètres suivants.
+
+| Extension A7 | Décision MOE et limite |
+|---|---|
+| Observation passive | Mise en œuvre en 5I. Lectures typées et bornées, contrôle de la provenance des pages et des fenêtres. La capture sur Q35 suspendu est qualifiée. L’intervalle EFI repris jusqu’à HLT conserve un contre-exemple MMIO. Aucune admission DMA sur cette preuve. |
+| Protection précoce | Autorisée pour un lot ultérieur en laboratoire. Exiger un propriétaire identifié, la protection de la RAM avant usage, la séparation des demandeurs réseau/stockage et le maintien des mappings du stockage. |
+| Drainage et restitution | Autorisés pour un lot distinct en laboratoire. Exiger un bail lié au titulaire, à l’incarnation et à la génération, la clôture ciblée des transactions et les reçus d’invalidation pour chaque page. Quarantaine si la preuve manque. |
+
+L’ABI et les droits des applications restent ceux de 5H. A8 est fermé. [Matrice, preuves et conditions de 5J](../diagnostic-uefi-5i.md)
+
+## Décision MOE 5W révisée du 28 novembre 2026 — Démarrage UEFI standard
+
+Le MSI GE62 6QC reste la première cible physique. Pour STANDARD, la MOE admet une protection DMA antérieure indéterminée pour le diagnostic passif, affichée comme telle. La vérification interne des composants signés demeure obligatoire. Une future activation DMA par NovaOS exige des protections établies et contrôlées. RENFORCÉ conserve les garanties 5I–5V et refuse les preuves manquantes. Le choix du profil est explicite. L’autorisation d’essai physique A8 reste fermée. [Décision, mesures et conditions opérateur](../diagnostic-uefi-5w.md)
+
+## Clôture A8 du 28 novembre 2026 — Premier diagnostic physique STANDARD
+
+La MOA confirme la réussite du seul démarrage STANDARD x86_64 sur le MSI GE62 6QC avec la clé Kingston et Secure Boot inactif, puis le retour à Windows. L’EFI a terminé son inventaire avec zéro activation et une attribution VT-d ambiguë. A8 est clôturé pour ce support et cet essai. Tout nouvel essai physique, toute préparation de clé réelle et le passage au noyau sur matériel requièrent un mandat distinct. [Résultat physique, provenance et limites](../diagnostic-uefi-5y.md) · [Registre des qualifications](../validation/qualifications-demarrage.md)

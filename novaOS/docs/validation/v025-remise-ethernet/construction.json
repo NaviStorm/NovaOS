@@ -1,0 +1,36 @@
+{
+  "abi": "c8136f19642fc100961a727255e778593da8996768262d5ad830df523d351a2e",
+  "actif_campagne": "7992ff84783234cbdb05282e9d5b4490f99e6554ec6fac74059d757f2517a82f",
+  "actif_par_essai": {
+    "dmafaute": "7992ff84783234cbdb05282e9d5b4490f99e6554ec6fac74059d757f2517a82f",
+    "icmp": "7992ff84783234cbdb05282e9d5b4490f99e6554ec6fac74059d757f2517a82f",
+    "irqinattendue": "7992ff84783234cbdb05282e9d5b4490f99e6554ec6fac74059d757f2517a82f",
+    "msix": "7992ff84783234cbdb05282e9d5b4490f99e6554ec6fac74059d757f2517a82f",
+    "multifaute": "7992ff84783234cbdb05282e9d5b4490f99e6554ec6fac74059d757f2517a82f",
+    "multiicmp": "7992ff84783234cbdb05282e9d5b4490f99e6554ec6fac74059d757f2517a82f",
+    "nvme": "7992ff84783234cbdb05282e9d5b4490f99e6554ec6fac74059d757f2517a82f",
+    "piloteperdu": "7992ff84783234cbdb05282e9d5b4490f99e6554ec6fac74059d757f2517a82f",
+    "prolonge": "7992ff84783234cbdb05282e9d5b4490f99e6554ec6fac74059d757f2517a82f",
+    "sata": "7992ff84783234cbdb05282e9d5b4490f99e6554ec6fac74059d757f2517a82f",
+    "suite": "7992ff84783234cbdb05282e9d5b4490f99e6554ec6fac74059d757f2517a82f",
+    "udp4": "7992ff84783234cbdb05282e9d5b4490f99e6554ec6fac74059d757f2517a82f",
+    "xhci": "7992ff84783234cbdb05282e9d5b4490f99e6554ec6fac74059d757f2517a82f"
+  },
+  "actif_reconstruit": "7992ff84783234cbdb05282e9d5b4490f99e6554ec6fac74059d757f2517a82f",
+  "base": "f4b80d766885fc37239760a6b58a28ffde3c5816",
+  "comparaison_integrale": true,
+  "image": "2ad2632e149232cf88723e0bd3e1388b7161437a272aba1d23af9283ff9dde7f",
+  "outils": {
+    "llvm-objcopy": "llvm-objcopy, compatible with GNU objcopy",
+    "qemu-system-aarch64": "QEMU emulator version 11.1.4",
+    "qemu-system-x86_64": "QEMU emulator version 11.1.4",
+    "rustc_path": "rustc 1.100.1 (20ddd0171 2026-11-25) (Homebrew)",
+    "rustc_stable_build": "rustc 1.99.1 (58cf8f9c3 2026-10-13)"
+  },
+  "pilotes": {
+    "alx": "10773018011fbbd9f9d0af4e8a246c07fab461f215e3b4872b32337062b7e586",
+    "e1000e": "2886b6b7748373cafed0f1a6dc94d83e5852f54bde41d4206406c4d6bda4fa81"
+  },
+  "sources": "3bb2224364962c7f1a8d4582821b1b1966d9cd10",
+  "taille": 4005560320
+}

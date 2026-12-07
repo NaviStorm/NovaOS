@@ -29,6 +29,8 @@ pub(crate) mod ipc;
 pub(crate) mod storage;
 pub(super) use abi_probe::idle_sample;
 pub(crate) use abi_probe::test as abi_test;
+#[cfg(any(all(target_arch="aarch64",feature="net-arm-lab"),all(target_arch="x86_64",feature="net-q35-lab",feature="net-ethernet-lab")))]
+pub(crate) mod net_preparation;
 pub(crate) mod syscall;
 pub(super) use demo::before_reap_probe;
 pub(crate) use demo::{boot_demo, test};
@@ -240,6 +242,29 @@ fn publish_image(
     app: u64,
     member: Option<Instance>,
 ) -> Result<Child, Error> {
+    publish_image_numerote(space, wait_on, app, member, #[cfg(any(all(feature="gestionnaire-4f", feature="net-q35-duo"),feature="vtd-natif-q35"))] None)
+}
+
+// Numéro consommé sous le verrou de la table. Ce jeton privé et non copiable
+// lie le bail du NIC à la future publication. Son abandon laisse un numéro libre
+// de tout processus, sans permettre sa réutilisation.
+#[cfg(any(all(feature="gestionnaire-4f", feature="net-q35-duo"),feature="vtd-natif-q35"))]
+struct NumeroReserve(u64);
+#[cfg(any(all(feature="gestionnaire-4f", feature="net-q35-duo"),feature="vtd-natif-q35"))]
+impl NumeroReserve {
+    fn reserver() -> Option<Self> {
+        with(|s| {
+            let n = s.processes.serial.checked_add(1).filter(|n| *n < 1 << 63)?;
+            s.processes.serial = n;
+            Some(Self(n))
+        })
+    }
+}
+
+fn publish_image_numerote(
+    space: UserSpace, wait_on: Option<Child>, app: u64, member: Option<Instance>,
+    #[cfg(any(all(feature="gestionnaire-4f", feature="net-q35-duo"),feature="vtd-natif-q35"))] titulaire: Option<NumeroReserve>,
+) -> Result<Child, Error> {
     reap();
     let Some((slot, proc_slot)) = with(|s| {
         if member.is_none() && !s.processes.instances.available() {
@@ -260,11 +285,15 @@ fn publish_image(
     let root = space.id();
     // Le masque IRQ reste en place de la réservation des slots à la publication
     // du couple PID/TCB. Le nouveau thread ne peut observer une racine par défaut.
+    let cpus = crate::smp::ONLINE.load(Ordering::Acquire);
+    // Le courtier 82574 purge l'IRR/ISR sur le CPU destinataire de son MSI.
+    #[cfg(all(target_arch="x86_64",feature="vtd-natif-q35"))]
+    let cpus = if titulaire.is_some() && crate::boot::scenario().starts_with(b"vtd-natif-") { 1 } else { cpus };
     if let Err(e) = create(
         slot,
         enter,
         Priority::Normal,
-        crate::smp::ONLINE.load(Ordering::Acquire),
+        cpus,
     ) {
         heap::with_pages(|m| {
             space.release(m);
@@ -279,16 +308,16 @@ fn publish_image(
         right
     });
     Ok(with(|s| {
-        s.processes.serial = s
-            .processes
-            .serial
-            .checked_add(1)
-            .filter(|n| *n < 1 << 63)
-            .expect("PID épuisés");
-        let pid = Pid {
-            slot: proc_slot,
-            number: s.processes.serial,
-        };
+        #[cfg(any(all(feature="gestionnaire-4f", feature="net-q35-duo"),feature="vtd-natif-q35"))]
+        let reserve = titulaire.map(|n| n.0);
+        #[cfg(not(any(all(feature="gestionnaire-4f", feature="net-q35-duo"),feature="vtd-natif-q35")))]
+        let reserve: Option<u64> = None;
+        let number = reserve.unwrap_or_else(|| {
+            s.processes.serial = s.processes.serial.checked_add(1)
+                .filter(|n| *n < 1 << 63).expect("PID épuisés");
+            s.processes.serial
+        });
+        let pid = Pid {slot: proc_slot, number};
         let main = threads::Member::new(space.main_thread(), space.entry(), 0, false);
         let instance = match member {
             Some(key) => {
@@ -378,6 +407,8 @@ pub(crate) fn finish(result: Outcome, pc: u64, level: &'static str) -> ! {
 // Seuls les processus d’une même incarnation sont concernés. La garde empêche
 // toute admission entre l’arrêt du principal et le retrait des droits.
 fn stop_process(s: &mut Core, pid: Pid, result: Outcome, entered: u64) {
+    #[cfg(all(target_arch="x86_64",feature="vtd-natif-q35"))]
+    crate::hardware::physical_dma::deces_ethernet(pid.number);
     let p = s.processes.get(pid);
     let key = p.instance;
     if p.principal {
@@ -509,6 +540,72 @@ pub(crate) fn device_manager(inventory: &[u8]) -> bool {
     }
 }
 
+#[cfg(all(target_arch="x86_64", feature="vtd-natif-q35"))]
+mod ethernet_82574;
+
+/// Le processus publié consomme le numéro déjà attribué à sa capacité.
+#[cfg(all(target_arch="x86_64", feature="vtd-natif-q35"))]
+pub(crate) fn executer_pilote_vtd(
+    installer: impl FnOnce(u64)->core::result::Result<u64,&'static str>
+) -> core::result::Result<u64,&'static str> {
+    let numero=NumeroReserve::reserver().ok_or("numero de processus")?;
+    let key=installer(numero.0)?;
+    let mut cfg=[0u8;40];
+    cfg[..8].copy_from_slice(b"NVTD8257");
+    cfg[8..16].copy_from_slice(&key.to_le_bytes());
+    cfg[16..32].copy_from_slice(&crate::boot_id::current().ok_or("epoque")?);
+    cfg[32..].copy_from_slice(&u64::from(matches!(crate::boot::scenario(),b"vtd-natif-piloteperdu"|b"vtd-natif-multi-piloteperdu")).to_le_bytes());
+    let espace=heap::with_pages(|m| UserSpace::new(m,include_bytes!(concat!(env!("OUT_DIR"),"/82574-natif.elf")),&cfg,None))
+        .map_err(|_|"espace Ring 3")?;
+    let groupe = {
+        let _g = Guard::new();
+        let pilote = publish_image_numerote(espace,None,iw::SYSTEM,None,Some(numero)).map_err(|_| "publication Ring 3")?;
+        if crate::hardware::physical_dma::banc_q35::port_ip() {
+            match ethernet_82574::connecter(&pilote) {
+                Ok(pair) => (pilote, Some(pair)),
+                Err(e) => { ipc::retire_unpublished(pilote); return Err(e); }
+            }
+        } else { (pilote, None) }
+    };
+    let (child, pair) = groupe;
+    if let Some((service, client, shell, serveur)) = pair {
+        let rc = client.join();
+        let rs = service.join();
+        if let Some(shell) = shell {
+            let resultat = shell.join();
+            let role=if crate::hardware::physical_dma::banc_q35::suite_ip() {"application SDK UDP"}else{"nsh"};
+            hal::log(format_args!("VTDM {role} {resultat:?}"));
+            if resultat != Outcome::Exit(0) { return Err("session applicative"); }
+        }
+        if let Some(p)=serveur {
+            let resultat=p.join();
+            hal::log(format_args!("VTDM serveur SDK TCP {resultat:?}"));
+            if resultat!=Outcome::Exit(0){return Err("serveur TCP");}
+        }
+        hal::log(format_args!("VTDM Ethernet v1 client={rc:?} service={rs:?}"));
+        if rc != Outcome::Exit(0) || rs != Outcome::Exit(0) {
+            let _ = child.join();
+            return Err("dialogue du port Ethernet");
+        }
+    }
+    match child.join() { Outcome::Exit(v)=>Ok(v), Outcome::Fault(_)=>Err("faute Ring 3") }
+}
+
+/// Exécute une image utilisateur du profil passif, sans création d'un handle matériel.
+#[cfg(all(target_arch = "x86_64", feature = "live-admission-a8"))]
+pub(crate) fn observer_pci(image: &'static [u8], mots: &[u64]) -> Option<u64> {
+    let mut config = [0; 96];
+    if mots.len() > config.len()/8 { return None; }
+    for (dst, mot) in config.chunks_exact_mut(8).zip(mots) {
+        dst.copy_from_slice(&mot.to_le_bytes());
+    }
+    let child = spawn_image(image, &config, None, None).ok()?;
+    match child.join() {
+        Outcome::Exit(code) => Some(code),
+        Outcome::Fault(_) => None,
+    }
+}
+
 impl Drop for Child {
     fn drop(&mut self) {
         with(|s| s.processes.release_observer(self.0));
@@ -538,6 +635,7 @@ fn measure(phase: &str) {
                         p.pid.number, data, stack
                     ));
                 }
+                r.elf_headers += space.installed_header_frames();
                 r.user += data;
                 r.user_stacks += stack;
             }
@@ -550,11 +648,21 @@ fn measure(phase: &str) {
 // utilisateur en progrès sur chaque PE avant de libérer les processus.
 pub(super) fn smp_users() {
     let n = crate::smp::count();
+    // Réserver un TCB idle par CPU et celui du coordinateur. Chaque CPU de
+    // chaque groupe conserve deux processus concurrents épinglés sur lui.
+    let par_groupe = (MAX - n - 1) / 2;
+    assert!(par_groupe > 0);
+    for base in (0..n).step_by(par_groupe) {
+        let largeur = (n - base).min(par_groupe);
+        smp_users_group(base, largeur);
+    }
+}
+
+fn smp_users_group(base: usize, largeur: usize) {
     let mut children = alloc::vec::Vec::new();
-    assert!(n <= 4, "sonde dimensionnée pour 1 à 4 CPU");
     // Deux calculs par CPU imposent une permutation, y compris sur les AP.
-    for i in 0..2 * n {
-        let child = demo::spawn_pinned(i % n, 27 + i as u64);
+    for i in 0..2 * largeur {
+        let child = demo::spawn_pinned(base + i % largeur, 27 + i as u64);
         children.push(child);
     }
     let start = ticks();
@@ -577,7 +685,7 @@ pub(super) fn smp_users() {
         sleep(1);
     }
     for (i, child) in children.into_iter().enumerate() {
-        let cpu = i % n;
+        let cpu = base + i % largeur;
         with(|s| {
             let p = s.processes.get(child.0);
             assert_eq!(p.preempted_on, 1 << cpu);

@@ -1,0 +1,84 @@
+--- a/common/protos/limine.c
++++ b/common/protos/limine.c
+@@ -37,0 +38 @@
++#include "nova_a8.h"
+@@ -925,0 +927,2 @@
++    extern char nova_efi_entry[] asm("_start");
++    print("NOVA8 EFI entree=%X\n", (uint64_t)nova_efi_entry);
+@@ -1465,0 +1469,13 @@
++FEAT_START
++    // Inventorier après la dernière sélection GOP et avant ExitBootServices.
++    struct limine_bootloader_info_request *nova_req = _get_request((uint64_t[4]){
++        LIMINE_COMMON_MAGIC, 0x5cb79cd754046d65, 0x82744d08107e721b});
++    if (!nova_req || nova_req->revision != 0) break;
++    struct limine_bootloader_info_request *collecte = _get_request((uint64_t[4]){
++        LIMINE_COMMON_MAGIC, 0x06cdd9c3d026ab7a, 0x9ab44f4174a8f930});
++    nova_trace_active = collecte && collecte->revision == 0 && strcmp(cmdline, "smp-test sans-qr") != 0;
++    struct nova_a8_rapport *rapport = nova_inventaire();
++    nova_req->response = reported_addr(rapport);
++    if (nova_trace_active)
++        collecte->response = reported_addr(nova_collecte(rapport));
++FEAT_END
+--- a/common/entry.s3.c
++++ b/common/entry.s3.c
+@@ -123 +123 @@
+-    init_bli();
++    /* Aucune variable BLI dans le diagnostic. */
+--- a/common/lib/misc.c
++++ b/common/lib/misc.c
+@@ -274 +274 @@
+-    bli_on_boot();
++    /* Aucun horodatage BLI en NVRAM avant ExitBootServices. */
+--- a/common/lib/panic.s2.c
++++ b/common/lib/panic.s2.c
+@@ -17,0 +18 @@
++    allow_menu = false;
+--- a/common/menu.c
++++ b/common/menu.c
+@@ -702,7 +701,0 @@
+-    uint64_t os_indications_supported;
+-    UINTN size = sizeof(os_indications_supported);
+-    EFI_GUID global_variable = EFI_GLOBAL_VARIABLE;
+-    EFI_STATUS status = gRT->GetVariable(L"OsIndicationsSupported", &global_variable, NULL, &size, &os_indications_supported);
+-    if (status == EFI_SUCCESS && size == sizeof(os_indications_supported)) {
+-        return (os_indications_supported & EFI_OS_INDICATIONS_BOOT_TO_FW_UI) != 0;
+-    }
+@@ -713,28 +706 @@
+-    reset_term();
+-    print("Rebooting to the firmware setup...\n");
+-
+-    uint64_t os_indications;
+-    UINTN size = sizeof(os_indications);
+-    EFI_GUID global_variable = EFI_GLOBAL_VARIABLE;
+-    EFI_STATUS status = gRT->GetVariable(L"OsIndications", &global_variable, NULL, &size, &os_indications);
+-    if (status != EFI_SUCCESS || size != sizeof(os_indications)) {
+-        if (status == EFI_NOT_FOUND) {
+-            os_indications = 0;
+-            goto not_found;
+-        }
+-
+-        panic(true, "Failed to get OsIndications variable, status=%X", status);
+-    }
+-
+-not_found:;
+-    uint64_t new_os_indications = os_indications | EFI_OS_INDICATIONS_BOOT_TO_FW_UI;
+-    status = gRT->SetVariable(L"OsIndications", &global_variable,
+-        EFI_VARIABLE_NON_VOLATILE | EFI_VARIABLE_BOOTSERVICE_ACCESS | EFI_VARIABLE_RUNTIME_ACCESS,
+-        sizeof(new_os_indications), &new_os_indications);
+-
+-    if (status != EFI_SUCCESS) {
+-        panic(true, "Failed to set OsIndications variable, status=%X", status);
+-    }
+-
+-    gRT->ResetSystem(EfiResetWarm, EFI_SUCCESS, 0, NULL);
+-    panic(true, "Failed to reboot to firmware UI");
++    panic(false, "NovaOS: firmware setup outside passive profile");
+@@ -1204,7 +1170,1 @@
+-#if defined (UEFI)
+-                gRT->SetVariable(L"LimineLastBootedEntry",
+-                                 &limine_efi_vendor_guid,
+-                                 EFI_VARIABLE_NON_VOLATILE | EFI_VARIABLE_BOOTSERVICE_ACCESS | EFI_VARIABLE_RUNTIME_ACCESS,
+-                                 sizeof(size_t),
+-                                 &selected_entry);
+-#endif
++                /* Diagnostic passif : aucune memorisation du dernier demarrage. */

@@ -1,0 +1,12 @@
+SHA-256 NOVAOS.ELF f9ce53482aaae3fd60542b47d5a6b8971d6c38431a67a61e8bac03e85078bb0e
+A8 NOVALOGS REFUS | bail post-EBS absent, expire ou retire | secours QR
+#PF adresse=0xfffff02000012618 pc=0xffffffff80054c6b code=0x2 cs=0x28 acces=ecriture cause=absente utilisateur=false
+SMP diagnostic cpu=0 sp=0xffffffff805e8950
+SMP arret motif=exception coordinateur=0 attendus=0x1 en_ligne=0x1 ack=0x1 absents=0x0 muets=0x0
+NOVA6A journal=0x50017 refus=R05
+
+ffffffff80054c50 <ruzstd::encoding::compress::<&[u8], &mut alloc::vec::Vec<u8>>>:
+ffffffff80054c5d: 49 81 eb 00 20 01 00 	subq	$0x12000, %r11          # imm = 0x12000
+ffffffff80054c64: 48 81 ec 00 10 00 00 	subq	$0x1000, %rsp           # imm = 0x1000
+ffffffff80054c6b: 48 c7 04 24 00 00 00 00      	movq	$0x0, (%rsp)
+ffffffff80054c78: 48 81 ec e8 09 00 00 	subq	$0x9e8, %rsp            # imm = 0x9E8

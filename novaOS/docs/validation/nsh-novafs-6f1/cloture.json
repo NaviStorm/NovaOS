@@ -1,0 +1,20 @@
+{
+  "archive_bytes": 16061407,
+  "archive_sha256": "63a7245f288493f1d3e0bf18eb10c7dddf434882b4d1961a0952fa5ce5d3daf8",
+  "empty_private_build": 0,
+  "free_after_cleanup": 350502156,
+  "free_before_cleanup": 349878012,
+  "free_delta_kib": 624144,
+  "incoming_scan": {
+    "changed_files": 289,
+    "literal_references": 0,
+    "other_worktrees": 121,
+    "source_and_config_blobs": 5501,
+    "unique_heads": 111
+  },
+  "reserve_kib": 31457280,
+  "tmp_allocated_before": 681668,
+  "unit": "KiB",
+  "utc": "2026-11-29T13:26:13.627936+00:00",
+  "verified_archive_members": 44
+}

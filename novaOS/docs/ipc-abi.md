@@ -2,6 +2,14 @@
 
 **NovaOS v0.8.0.** Le dispatcher commun traite les dix sélecteurs IPC sur les deux architectures. Leur première affectation figure dans le contrat `7ca2e89`. Les six sélecteurs publiés `0x10001` à `0x10006`, leurs arguments, leurs erreurs, `Reply` et `WaitInfo` conservent leur contrat. `process_wait` continue de consommer son droit de suivi spécialisé. [Constantes et types livrés](../abi/native.rs) · [Dispatch livré](../kernel/src/sched/process/syscall.rs) · [ABI native v1](abi.md)
 
+## Terminal interactif 6E
+
+Le profil `nsh-hid-6e` consomme `input.events` v1 avec les sélecteurs IPC existants. La racine RECEIVE appartient au titulaire du focus. Le pilote possède SEND vers cette racine et RECEIVE sur sa propre entrée brute. Un événement DATA porte huit octets et une génération non nulle. END termine le flux. DETACHED contient les quatre octets little endian de la génération. Un délai écoulé conserve le décodeur. Une désynchronisation, une génération étrangère ou la fermeture interdisent de réemployer la route. Le pilote et le shell n’obtiennent aucun handle de stockage. Les applications TUI peuvent réutiliser le décodeur indépendamment de l’interpréteur.
+
+The focused client owns the RECEIVE root. The driver holds SEND to that root and RECEIVE on its raw input. An eight-byte DATA event binds an edge, usage and modifiers to a nonzero generation. END closes the stream. DETACHED carries the four-byte little-endian generation. Timeouts preserve the decoder. Malformed records, foreign generations and closure retire the route. The driver and shell receive no storage handles. A TUI can use the same decoder without linking the shell.
+
+[Ouverture / Open](api-publiques/fiches/input/focus-open) · [Attente / Wait](api-publiques/fiches/input/focus-wait) · [Décodage / Decode](api-publiques/fiches/input/terminal-decode) · [Manuel](nsh-6e.md) · [Manual](nsh-6e.en.md)
+
 ## Porte et représentation
 
 | Cible | Instruction | Sélecteur u64 | a, b, c (u64) | statut, valeur (u64) |

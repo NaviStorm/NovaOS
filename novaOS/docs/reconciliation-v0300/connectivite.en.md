@@ -1,0 +1,42 @@
+# Mandatory connectivity before v0.30.0
+
+[Français](connectivite.md) · [Network milestones](proposition.md#jalons-réseau-validés) · [Exit criteria](jalon-prestable.en.md) · [Hardware and licences](../validation/v025-vsec-vtd/wifi.md)
+
+**Standing owner decision, 4 December 2026.** Native PCIe Ethernet qualification remains the priority for closing v0.25.0. Every row below is required before v0.30.0, even where wired service already works. This explicit addition to the frozen scope supersedes the conditional G10/H13 Wi-Fi priority. Prior server milestones remain in force. Planning grants no physical activation rights.
+
+| Dependency order | Shared work or family | Exit evidence |
+|---|---|---|
+| 1 · PCIe Ethernet | Attribute CPU, DMA and IRQ resources. Select the Ring 3 driver by capabilities. Share the Ethernet port. The 82574L works in Q35. ALX B0 and Intel TGP still need physical evidence. | On each authorised profile exchange traffic both ways, withdraw the driver, check invalidations, protected storage and safe reuse or quarantine. |
+| 2 · Shared services | Reuse IPv4/IPv6, ARP/NDP, DHCPv4/v6, DNS, TCP and UDP. Scope neighbours, addresses, leases, routes, DNS and firewall rules to each interface incarnation. | Operate two interfaces simultaneously. Check assignment, listening, inbound and outbound filtering, revocation and continuity of authorised traffic on the other link. Check default denial before exposure. |
+| 2 · USB bus | Native USB manager, isolated xHCI driver, dynamic discovery and automatic selection by configuration, interface, class and revision. Delegate only required endpoints and buffers. | Attach, detach during transfer, new incarnation, revocation and DMA/IRQ drainage. Isolate composite functions, keyboard and storage. Existing experimental leases stay narrow. |
+| 3 · USB-A **and** USB-C Ethernet | Select by descriptors regardless of connector. Study CDC ECM/NCM and vendor families such as RTL815x or AX88179. | Verify dual-stack traffic, disconnect and return on both connectors. Check identity, lengths and aggregation bounds before dispatch. |
+| 3 · PCIe **and** Intel CNVi Wi-Fi | Share bus checks and packet transport. Separate radio control, firmware loading, 802.11 association and WPA2/WPA3 authentication. | Exercise both hardware paths, WPA2 and WPA3 association, failed authentication, access point loss and return, and refusal of unauthorised downgrade. Cover PSK, SAE and required management frame protection for personal networks. Enterprise variants keep separate criteria. |
+| 3 · Android USB tethering | Detect NCM or RNDIS from the exposed function. Negotiate control, framing, link state and transfer bounds. Share NCM where compatible. | Start and stop sharing on the phone. Check NovaOS connectivity, reconnection and cleanup without ADB or phone storage access. |
+| 3 · iPhone USB tethering | Separate pairing control from network data. Study usbmux, trust negotiation with the device service and Apple Ethernet framing including NCM variants. | Consent on both devices, denial, changed identity, revocation and new pairing. Check traffic and loss of tethering. No implicit personal data access. |
+| 4 · Connection selection | Automatic policy using availability, priority and rights. Manual pinning and return to automatic selection. | Exercise wired, radio and shared links together. Explain selection. Test loss, return and oscillation. Check DNS, routes, firewall, quotas and rights at each transition. |
+
+USB and network policy can proceed independently after the shared foundations. The order creates no additional release number.
+
+## Selection, withdrawal and secrets
+
+Publish routes, source address selection, DNS and filtering as one generation. Invalidate stale caches and late responses. Explicit pinning or a single-interface delegation forbids moving traffic elsewhere without authority. Provide configurable preferences, damp oscillations and explain loss of connectivity. Reassess new connections. Report interrupted flows if their address or path disappears. Failover alone cannot guarantee TCP continuity.
+
+Userspace drivers share discovery, capabilities, port and IP services. The system retains IOMMU and interrupt authority. Stop admission before drainage, invalidation and release. Size resources by demand and rights. Refuse unknown variants or incomplete proof.
+
+Require explicit iPhone pairing consent, peer identity checks and separation by owner. Protect keys, secrets and trust records in NovaKeyStore under NovaAuth authority with purpose restrictions, memory and DMA protection, expiry and revocation. Exclude secrets and personal identifiers from logs. Local withdrawal stops local use. Document forgetting the host on the phone separately. USB identity alone cannot restore trust. No existing pairing record is imported.
+
+## Protocols, licensing and limits
+
+- [USB-IF CDC NCM 1.1](https://www.usb.org/sites/default/files/NCM11.pdf) describes transfer blocks and indices. Check ECM in the [USB-IF library](https://www.usb.org/documents). [Android tethering](https://source.android.com/docs/core/ota/modular-system/tethering) and [AOSP](https://android.googlesource.com/platform/packages/modules/Connectivity/+/refs/heads/main/Tethering/src/com/android/networkstack/tethering/Tethering.java) distinguish USB functions. Study [RNDIS USB mapping](https://learn.microsoft.com/en-us/windows-hardware/drivers/network/remote-ndis-to-usb-mapping) where required.
+- Apple documents [USB sharing](https://support.apple.com/en-gb/111785) and [physical trust](https://support.apple.com/guide/security/physical-pairing-model-security-secadb5b6434/web). [ipheth.c from line 221](https://github.com/torvalds/linux/blob/97d73c8251226cf27cc6656b4c542869bb8c69fa/drivers/net/usb/ipheth.c#L221) illustrates a receive variant. Check iOS version and carrier availability. [usbmuxd](https://github.com/libimobiledevice/usbmuxd), [libusbmuxd](https://github.com/libimobiledevice/libusbmuxd) and [libimobiledevice](https://github.com/libimobiledevice/libimobiledevice) are protocol references with component-specific licences. No dependency or code import. NovaOS interoperability awaits qualification.
+- [WPA Supplicant](https://w1.fi/wpa_supplicant/) illustrates association and authentication roles. See [Intel radio variants and binary distribution conditions](../validation/v025-vsec-vtd/wifi.md).
+- Distinguish onboard USB firmware from host-loaded files. Some RTL8153 revisions use `rtl_nic` files in [WHENCE](https://kernel.googlesource.com/pub/scm/linux/kernel/git/firmware/linux-firmware/+/a5539dc1c3c4c06eabdb815947b887674e9cf0cb/WHENCE). Verify each applicable Realtek notice, unmodified binary redistribution terms, acknowledgements and restrictions. No phone firmware for host distribution has been identified.
+- Before inclusion record source, version, exact licence, notices, digest, signing authority, supported hardware, update and revocation. Withhold redistribution if uncertain. Specification, code and binary licences are independent. No GPL code was imported into MIT NovaOS.
+
+Future evidence must identify versions, hardware, refusals, measurements and limits per profile. Physical tests require separate authority.
+
+## Adapter and phone firmware
+
+For RTL8153B the [reference driver](https://github.com/torvalds/linux/blob/97d73c8251226cf27cc6656b4c542869bb8c69fa/drivers/net/usb/r8152.c#L9909) (GPL-2.0-only, consulted) distinguishes revisions. The [manifest](https://kernel.googlesource.com/pub/scm/linux/kernel/git/firmware/linux-firmware.git/+/e2c1b151087b2983249e106868877bd19761b976/WHENCE) associates `rtl_nic/rtl8153b-2.fw`, for instance, with the [Realtek licence](https://kernel.googlesource.com/pub/scm/linux/kernel/git/iwlwifi/linux-firmware/+/3692c4d6e677837b58d81113873a86a9e18ec9b4/LICENCE.rtlwifi_firmware.txt). It allows unmodified binary redistribution with notice and disclaimer, subject to endorsement, reverse-engineering and patent restrictions. Verify the terms for the chosen release and whether the detected silicon requires loading. Do not extrapolate to other variants or ASIX. Deny activation if a required file lacks verified provenance.
+
+For CDC and tethering, first test the service exposed by resident firmware. The project does not redistribute iOS, Android or modem firmware. Identify compatible versions, interoperability rights and notices for selected components before distribution. The references imply no dependency choice. No third-party binary added.

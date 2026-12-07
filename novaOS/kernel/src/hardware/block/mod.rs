@@ -5,10 +5,20 @@ pub(super) mod io;
 mod lease;
 pub(crate) mod metrics;
 mod ownership;
+#[cfg(feature = "nsh-novafs-6f")]
+mod focus;
+#[cfg(feature = "nsh-novafs-6f")]
+pub(crate) use focus::{open_focus, close_focus};
+#[cfg(feature = "nsh-novafs-6f")]
+pub(crate) fn focus_permits(key: u64) -> bool { focus::permits(key) }
+#[cfg(all(target_arch = "x86_64", feature = "nsh-novafs-6f1"))]
+pub(crate) mod shared;
 mod pci;
 #[cfg(all(target_arch = "aarch64", feature = "dma-sequentiel"))]
 pub(crate) mod qualification;
 mod queue;
+#[cfg(all(target_arch="x86_64",feature="vtd-natif-q35"))]
+pub(crate) mod temoin_vtd;
 pub(crate) use lease::publication_unique;
 pub(crate) use lease::wire;
 pub(crate) use lease::{
@@ -18,7 +28,7 @@ pub(crate) use lease::{
 #[cfg(target_arch = "x86_64")]
 #[path = "vtd.rs"]
 mod domain;
-#[cfg(target_arch = "aarch64")]
+#[cfg(all(target_arch = "aarch64", not(feature = "net-arm-lab")))]
 #[path = "viommu.rs"]
 mod domain;
 
@@ -100,7 +110,7 @@ static LAPIC: AtomicU64 = AtomicU64::new(0);
 pub(crate) fn eoi() {
     let addr = LAPIC.load(Ordering::Acquire);
     if addr != 0 {
-        // Sûreté : fenêtre UC du LAPIC, une écriture alignée du BSP après une IRQ 0x51.
+        // Sûreté : fenêtre UC du LAPIC, une écriture alignée du BSP après une interruption locale routée.
         unsafe { ((addr + 0xb0) as *mut u32).write_volatile(0) }
     }
 }
@@ -460,3 +470,40 @@ impl Drop for Witness {
         unsafe { crate::memory::release_dma(self.0.pa) };
     }
 }
+
+#[cfg(all(target_arch = "aarch64", feature = "net-arm-lab"))]
+#[path = "viommu_partage.rs"]
+mod domain;
+
+#[cfg(all(target_arch = "aarch64", feature = "net-arm-lab"))]
+pub(crate) mod net_arm;
+#[cfg(all(target_arch="aarch64",feature="gestionnaire-4e1"))]
+pub(crate) fn carte_bail_nic(generation:u64,cadres:[u64;22])->Option<u64>{
+    domain::carte_bail(generation,cadres).ok()
+}
+#[cfg(feature = "gestionnaire-4f")]
+pub(crate) use super::net_q35::gestionnaire::{carte_bail_nic, verifier_port_selectionne};
+#[cfg(all(target_arch="aarch64",feature="gestionnaire-4d"))]
+pub(crate) fn verifier_port_selectionne(id:u64,sid:u64)->bool {net_arm::Preparation::correspond(id,sid)}
+
+
+#[cfg(all(
+    feature = "net-event-idx",
+    any(
+        all(target_arch = "aarch64", feature = "net-arm-lab"),
+        all(target_arch = "x86_64", feature = "net-q35-lab")
+    )
+))]
+pub(super) mod net_event;
+#[cfg(any(
+    all(target_arch = "aarch64", feature = "net-arm-lab"),
+    all(
+        target_arch = "x86_64",
+        feature = "net-q35-lab",
+        feature = "net-event-idx"
+    )
+))]
+mod net_files;
+
+#[cfg(all(feature="net-ethernet-lab",any(all(target_arch="aarch64",feature="net-arm-lab"),all(target_arch="x86_64",feature="net-q35-lab"))))]
+pub(super) mod net_trames;

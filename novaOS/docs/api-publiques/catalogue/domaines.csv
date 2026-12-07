@@ -1,0 +1,18 @@
+id,fr,en,os_examples,standard_or_library_examples,native_targets,state
+system,"Système, processus et ABI source","System, processes and source ABI",Linux UAPI; Mach; Win32,POSIX; glibc,NovaOS,scope-only
+storage,Stockage et fichiers,Storage and files,Linux openat/statx; macOS FileManager; Win32 file APIs,POSIX; SQLite,NovaOS;NovaFS,scope-only
+network,Réseau et protocoles,Networking and protocols,Linux Netlink; Network.framework; Winsock,POSIX sockets; libcurl,NovaOS,scope-only
+security,"Sécurité, identité et contrôle d’accès","Security, identity and access control",Linux credentials; Authorization Services; SSPI,OpenID Connect; Linux-PAM,NovaAuth;NovaOS,scope-only
+cryptography,Cryptographie et garde des clés,Cryptography and key custody,AF_ALG; Security.framework; CNG,PKCS #11; OpenSSL,NovaKeyStore;NovaAuth;NovaOS,scope-only
+gpu,GPU et accélération,GPU and acceleration,DRM/KMS; Metal; Direct3D,Vulkan,NovaGPU,scope-only
+graphics,Graphisme 2D/3D et composition,2D/3D graphics and composition,Core Graphics; Direct2D,OpenGL; Cairo; Wayland,NovaGPU;NovaWM,scope-only
+ui,"Interfaces, fenêtres, texte et entrées","UI, windows, text and input",AppKit; WinUI,Qt; GTK; Unicode,NovaWM;NovaUI,scope-only
+multimedia,Multimédia et synchronisation,Multimedia and synchronization,AVFoundation; Media Foundation,GStreamer; FFmpeg,future:media;NovaOS,scope-only
+audio,Audio et routage,Audio and routing,ALSA UAPI; Core Audio; WASAPI,PortAudio,future:audio;NovaOS,scope-only
+video,"Vidéo, capture et codecs","Video, capture and codecs",V4L2; VideoToolbox; Media Foundation,VA-API; FFmpeg,NovaGPU;future:media,scope-only
+ai,Intelligence artificielle et inférence,Artificial intelligence and inference,Core ML; DirectML,ONNX; ONNX Runtime,NovaGPU;future:ai,scope-only
+accessibility,Accessibilité et technologies d’assistance,Accessibility and assistive technologies,NSAccessibility; UI Automation,AT-SPI,NovaUI;NovaWM,scope-only
+printing,Impression et files,Printing and queues,PrintCore; Windows Print Spooler,IPP; CUPS,future:printing,scope-only
+devices,"Périphériques, capteurs et bus","Devices, sensors and buses",Linux ioctl; IOKit; Windows device interfaces,USB standards; libusb,NovaOS;future:device-services,scope-only
+virtualization,Virtualisation,Virtualization,KVM; Hypervisor.framework; Windows Hypervisor Platform,virtio,future:hypervisor;NovaOS,scope-only
+parallel,Calcul parallèle et tâches,Parallel compute and tasks,Metal compute; DirectCompute,OpenCL; OpenMP; MPI,NovaGPU;NovaOS,scope-only

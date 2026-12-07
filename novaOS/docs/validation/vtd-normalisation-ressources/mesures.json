@@ -1,0 +1,96 @@
+{
+  "image": "43e0dd72f4a46e1123e4cb74caf76813839e8e1d8728377ed43e03ccc76fd7a6",
+  "ouvertures": 13,
+  "resultats": {
+    "mmio-final-mono-livraison": {
+      "pixels": {
+        "cas": "mono",
+        "largeur": 2048,
+        "hauteur": 2048,
+        "echelle": 1,
+        "lignes": 43,
+        "pixels": 4194304,
+        "divergents": 0
+      },
+      "capture_us": 7715,
+      "ram": "Console RAM UTF-8 2091/4096 octets"
+    },
+    "mmio-final-quad-livraison": {
+      "pixels": {
+        "cas": "quad",
+        "largeur": 2048,
+        "hauteur": 2048,
+        "echelle": 1,
+        "lignes": 43,
+        "pixels": 4194304,
+        "divergents": 0
+      },
+      "capture_us": 8453,
+      "ram": "Console RAM UTF-8 2091/4096 octets"
+    },
+    "mmio-final-discontinu-livraison": {
+      "pixels": {
+        "cas": "discontinu",
+        "largeur": 2048,
+        "hauteur": 2048,
+        "echelle": 1,
+        "lignes": 43,
+        "pixels": 4194304,
+        "divergents": 0
+      },
+      "capture_us": 9087,
+      "ram": "Console RAM UTF-8 2091/4096 octets"
+    },
+    "mmio-final-nouveau-irq0-livraison": {
+      "pixels": {
+        "cas": "nouveau-irq0",
+        "largeur": 2048,
+        "hauteur": 2048,
+        "echelle": 1,
+        "lignes": 43,
+        "pixels": 4194304,
+        "divergents": 0
+      },
+      "capture_us": 9179,
+      "ram": "Console RAM UTF-8 2092/4096 octets"
+    },
+    "mmio-final-efi-inactif-livraison": {
+      "pixels": {
+        "cas": "efi-inactif",
+        "largeur": 2048,
+        "hauteur": 2048,
+        "echelle": 1,
+        "lignes": 43,
+        "pixels": 4194304,
+        "divergents": 0
+      },
+      "capture_us": 7904,
+      "ram": "Console RAM UTF-8 2092/4096 octets"
+    },
+    "mmio-temoin-quad-livraison": {
+      "pixels": {
+        "cas": "quad",
+        "largeur": 2048,
+        "hauteur": 2048,
+        "echelle": 1,
+        "lignes": 47,
+        "pixels": 4194304,
+        "divergents": 0
+      },
+      "capture_us": 9148,
+      "ram": "Console RAM UTF-8 2242/4096 octets"
+    },
+    "portnormalisation": {
+      "profil": "icmp",
+      "trames": 2,
+      "remappages": 3,
+      "reemploi_cpu": 8
+    },
+    "nshnormalisation": {
+      "profil": "icmp",
+      "trames": 2,
+      "remappages": 3,
+      "reemploi_cpu": 8
+    }
+  }
+}

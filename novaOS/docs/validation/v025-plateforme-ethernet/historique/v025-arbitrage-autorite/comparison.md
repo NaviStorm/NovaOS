@@ -1,0 +1,47 @@
+> [Original / original](https://github.com/NaviStorm/NovaOS/blob/4489e7b1ba67b9b61fd5ced264c0ab71a651b5c4/novaOS/docs/validation/v025-arbitrage-autorite/comparison.md). Archive documentaire. Commandes, empreintes et résultats se rapportent au dépôt source. Documentation snapshot. Commands, checksums and results refer to the source tree. A8 fermé / closed.
+
+# From UEFI exit to the first DMA domain
+
+[Decision](README.en.md) · [Français](comparaison.md) · [Files, lines and hashes](sources.md)
+
+Static study dated 6 December 2026. L, F, O and X refer to the pinned [source register](sources.md). Paths depend on configuration, boot type and individual unit capabilities. None of these systems was run here. Successful transmission under another OS reveals neither the effective policy nor past transactions.
+
+## What UEFI transfers
+
+[UEFI 2.10 §7.4.6](https://uefi.org/specs/UEFI/2.10/07_Services_Boot_Services.html) gives the loader responsibility for system management upon successful ExitBootServices (EBS) with the last valid map key. The loader passes responsibility to the kernel. Boot Services end, including access to PCI protocols through their handles. Runtime allocations, ACPI reservations and persistent agents still matter. The map does not describe all silicon programming rights. The [PI GCD](https://uefi.org/specs/PI/1.8/V2_Services_DXE_Services.html) records allocations by images. [ACPI §6.2.11](https://uefi.org/specs/ACPI/6.5/06_Device_Configuration.html) negotiates particular controls through _OSC according to UUID, revision and bits actually granted. None provides universal device drain, SMM surrender or interrupt route evidence.
+
+In the [Intel VT-d specification](https://cdrdv2-public.intel.com/831418/vt-directed-io-spec.pdf), see GCMD, GSTS, RTADDR, CAP, ECAP, invalidations, interrupt remapping and DMAR structures. RTPS reports completion of a root pointer load. Neither programmable RTADDR nor the internally loaded pointer identifies an owner. TES reports effective DMA translation on that unit. When clear, that translation offers no protection. Evaluate independent memory protection, QI, IR, compatibility interrupts and bypass paths separately. A status bit sampled before a command cannot acknowledge it.
+
+[Microsoft’s OEM DMA protection requirements](https://learn.microsoft.com/en-us/windows-hardware/design/device-experiences/oem-kernel-dma-protection) illustrate a platform contract. Responsibilities include pre-EBS isolation, clearing BME on selected ports, restoring power-on IOMMU state and restricting transitional DMA to reservations. Such rules can cover a class of platforms. Windows installation, a DMAR flag or an isolated TPM measurement cannot establish compliance, drainage or exclusive PHY control on either PC.
+
+## Linux x86, 7.4.0-rc2, local sources
+
+1. **L1–L2.** Depending on configuration and command line, the EFI stub requests disconnection of non-VGA functions off bus zero and clears BME on PCI bridges before the final map and EBS. Exceptions and failures matter. This does not directly cover integrated TGP on bus zero or establish completion on every engine.
+2. **L3–L5.** DMAR supplies DRHDs, scopes and residual segment coverage. The kernel maps reported registers. Interrupt setup can precede DMA setup. It handles IR tables, sources and queued invalidation separately. Outside crash capture it may disable and replace inherited interrupt remapping. QI handling can reuse a queue already initialized by the kernel or take over, with register invalidation where supported on DMA paths.
+3. **L4.** For managed units on normal boot, init_translation_status checks TES. RTPS alone does not trigger table adoption. With TES clear Linux prepares a new root even with RTPS set. With TES set outside kdump it disables inherited translation. The capture kernel may try copying active translations and fall back to disabling them on failure. This exceptional path provides no validation of untrusted OEM tables.
+4. **L4–L6.** After unit preparation Linux handles write buffers, programs RTADDR and SRTP, waits for RTPS and performs required invalidations (ESRTPS semantics depending on capability, context, mode-dependent PASID and IOTLB). It sets up fault handling, registers units and enables translation where needed. Policy selects translated or identity defaults. Reserved regions and direct RMRR mappings depend on scopes and exceptions. Drivers, IR configuration, strict or lazy invalidation and ignored units also affect actual protection.
+5. **L6–L8.** PCI grouping follows aliases, inseparable functions and bridges to a recognized ACS boundary. The Sunrise Point quirk handles control at +8 and can enable supported bits. Its check masks requirements according to capabilities. A group constrains independent assignment. It cannot silence an internal peer. An unbound device may retain BME or share a domain. Kernel drivers claim BARs, perform family-dependent resets and use the DMA API. See [ALX and TGP details](https://github.com/NaviStorm/NovaOS/blob/4489e7b1ba67b9b61fd5ced264c0ab71a651b5c4/novaOS/docs/validation/v025-remise-ethernet/linux.en.md).
+
+The kernel relies on platform descriptions, driver lifecycle and its authority to program units. An unknown VSEC is not a universal prerequisite to DMAR. The sequence does not establish freedom from hostile DMA between policies or from earlier outstanding storage commands.
+
+## FreeBSD x86, releng/14.3
+
+* **F1–F3.** The EFI loader finalizes the map and exits. Check hw.dmar.enable (initialized to zero here) before attributing driver properties to an installation. When selected, dmar_attach allocates a blank root page. dmar_load_root_entry_ptr programs its address and waits for RTPS. Global context and conditional IOTLB invalidation follow. Fault handling, QI and IR are initialized with a separate protected-region option. The RTPS set, TES clear case requires no grant from the previous pointer producer in this path.
+* **F2–F6.** Distinguish the compiled-out enable block from activation during context preparation and at the RMRR barrier. Reserved scopes are matched to devices with context preparation and required mappings. IRQ remapping depends on IR, settings and QI among other conditions. busdma identifies the requester presented by translating bridges and accounts for shared identities. Identity mappings are possible.
+* The kernel relies on its bus model, drivers and compatible platform behavior. Neither the software RMRR barrier nor RID calculation proves all inherited engines stopped or every P2P path cut. The examined path provides no general continuous migration of an unknown active root.
+
+**Critical transition difference.** In F2 and F4 the RMRR preparation and context creation paths can request removal of protected regions before enabling translation. If that protection was the only barrier this ordering would be insufficient for NovaOS. F7 also shows bus mastering removal when a present child is deleted and inhibition of new requests with idle wait handling on the function reset path. These are device lifecycle operations. They cannot establish platform drainage at EBS.
+
+## OpenBSD amd64
+
+**O1–O3.** The EFI loader exits with the map key. Crucially, the examined GENERIC declares acpidmar0 disabled. When used, the Intel iommu_init path prepares its own root, requests loading, waits for RTPS, optionally prepares QI and accounts for sampled control state. domain_load_map can enable translation on demand. Unit selection uses segment and scope or catch-all coverage. The driver associates SIDs, can share a domain under scarcity and reserves direct RMRR mappings. The IR block at this point is compiled out. Fault interrupts provide no MSI filtering proof. Resume takes a separate path. These passages establish neither a special dormant-root transfer protocol nor a global drain or equivalent of an ACS boundary on our bridges.
+
+**O4.** The D3 transition path can clear address decoding and BME. This depends on device power management. A domain shared under scarcity is incompatible with delegation to mutually isolated drivers if sharing exposes one driver's pages to another.
+
+## Published Intel XNU and IOPCIFamily
+
+**X1–X3.** XNU supplies IOMapper and IODMACommand abstractions. The Intel implementation appears separately in AppleVTD. unit_enable calls unit_quiesce even for a unit EFI left enabled. It switches off translation, IR and QI under an explicit assumption of no DMA in flight. Depending on the unit it loads its root, waits for status, invalidates, sets up the queue and interrupt table and enables selected mechanisms. A loaded inactive root triggers no special negotiation. The code handles reserved DMAR ranges through direct mappings, builds common contexts and also manages device spaces. It assumes a controlled Apple environment. These sources do not establish the complete boot.efi exit, behavior of persistent agents or a generic guarantee for a bridge lacking ACS. The two public repositories are not asserted to match a shipping binary pair. No inference about Apple Silicon follows.
+
+## Limits
+
+All four paths illustrate system installation of its own tables. None of the passages gives NovaOS transferable evidence of continuous protection against a hostile device, another privileged writer or pending storage command. This finding is scoped to these paths and configurations. The useful common principle is single system management authority with separate confinement evidence for each route.

@@ -1,0 +1,149 @@
+{
+  "cas": {
+    "recu-6c": {
+      "image": "a4fac80fe582fa03aca297258e08340f3ee31c232d87878dca4802ca73686964",
+      "constat": {
+        "temoin_recu": "recu-6c",
+        "point_post_ebs_atteint": true,
+        "cas": "absent",
+        "termine_firmware": 2393,
+        "pages_qr": 11,
+        "compteurs_avant": {
+          "interne": {
+            "rd_bytes": 0,
+            "wr_bytes": 0,
+            "rd_operations": 0,
+            "wr_operations": 0,
+            "flush_operations": 0,
+            "unmap_operations": 0
+          },
+          "usb5n": {
+            "rd_bytes": 0,
+            "wr_bytes": 0,
+            "rd_operations": 0,
+            "wr_operations": 0,
+            "flush_operations": 0,
+            "unmap_operations": 0
+          },
+          "sata6c": {
+            "rd_bytes": 0,
+            "wr_bytes": 0,
+            "rd_operations": 0,
+            "wr_operations": 0,
+            "flush_operations": 0,
+            "unmap_operations": 0
+          }
+        },
+        "compteurs_fin": {
+          "interne": {
+            "rd_bytes": 0,
+            "wr_bytes": 0,
+            "rd_operations": 0,
+            "wr_operations": 0,
+            "flush_operations": 0,
+            "unmap_operations": 0
+          },
+          "usb5n": {
+            "rd_bytes": 42419200,
+            "wr_bytes": 0,
+            "rd_operations": 790,
+            "wr_operations": 0,
+            "flush_operations": 0,
+            "unmap_operations": 0
+          },
+          "sata6c": {
+            "rd_bytes": 0,
+            "wr_bytes": 0,
+            "rd_operations": 0,
+            "wr_operations": 0,
+            "flush_operations": 0,
+            "unmap_operations": 0
+          }
+        },
+        "tables": "c9a58837ce66bfee5dc912b345bdd920b7f74f301da88b02d0d0430903ac6eaf",
+        "archive_6c_compatible": true
+      },
+      "bases_verifiees": [
+        "PK",
+        "KEK",
+        "db",
+        "dbx",
+        "SecureBootEnable",
+        "CustomMode"
+      ]
+    },
+    "signature-v2-invalide": {
+      "image": "a4fac80fe582fa03aca297258e08340f3ee31c232d87878dca4802ca73686964",
+      "constat": {
+        "temoin_recu": "signature-v2-invalide",
+        "point_post_ebs_atteint": true,
+        "cas": "absent",
+        "termine_firmware": 2393,
+        "pages_qr": 11,
+        "compteurs_avant": {
+          "interne": {
+            "rd_bytes": 0,
+            "wr_bytes": 0,
+            "rd_operations": 0,
+            "wr_operations": 0,
+            "flush_operations": 0,
+            "unmap_operations": 0
+          },
+          "usb5n": {
+            "rd_bytes": 0,
+            "wr_bytes": 0,
+            "rd_operations": 0,
+            "wr_operations": 0,
+            "flush_operations": 0,
+            "unmap_operations": 0
+          },
+          "sata6c": {
+            "rd_bytes": 0,
+            "wr_bytes": 0,
+            "rd_operations": 0,
+            "wr_operations": 0,
+            "flush_operations": 0,
+            "unmap_operations": 0
+          }
+        },
+        "compteurs_fin": {
+          "interne": {
+            "rd_bytes": 0,
+            "wr_bytes": 0,
+            "rd_operations": 0,
+            "wr_operations": 0,
+            "flush_operations": 0,
+            "unmap_operations": 0
+          },
+          "usb5n": {
+            "rd_bytes": 42419200,
+            "wr_bytes": 0,
+            "rd_operations": 790,
+            "wr_operations": 0,
+            "flush_operations": 0,
+            "unmap_operations": 0
+          },
+          "sata6c": {
+            "rd_bytes": 0,
+            "wr_bytes": 0,
+            "rd_operations": 0,
+            "wr_operations": 0,
+            "flush_operations": 0,
+            "unmap_operations": 0
+          }
+        },
+        "tables": "c9a58837ce66bfee5dc912b345bdd920b7f74f301da88b02d0d0430903ac6eaf",
+        "archive_6c_compatible": true
+      },
+      "bases_verifiees": [
+        "PK",
+        "KEK",
+        "db",
+        "dbx",
+        "SecureBootEnable",
+        "CustomMode"
+      ]
+    }
+  },
+  "original_apres": "8c09b326b45951f539619b4d0f33e5e8fdbafa1cca9b173468f9df7e4a7725e0"
+}

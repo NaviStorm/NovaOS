@@ -1,0 +1,29 @@
+{
+  "actif": "b3f79c0f24f4ada8970ffbc29e79bf0e95507162829f67c513f12cc124d84500",
+  "base": "ccd78628b0c2e969dd0606ac6e4ce4157172b581",
+  "comparaison_octet_par_octet": true,
+  "lecteur": "ed80beb326e16ebdcdc8265541e5635223b4dafe",
+  "main": "ffb8272289813a784238fc5f5bbea067f9d1795f",
+  "outils": [
+    "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+    "QEMU emulator version 11.1.4",
+    "QEMU emulator version 11.1.4"
+  ],
+  "outils_comparaison": "6b4215988d6dc68c2834f2f6ef14d441c3e9c229",
+  "passif": {
+    "archive": {
+      "octets": 4005560320,
+      "sha256": "668323329c3b28e3a227fbe0ffd3bd964879ffcc1df4cbb04507f69f785f9135"
+    },
+    "q35": {
+      "octets": 4005560320,
+      "sha256": "668323329c3b28e3a227fbe0ffd3bd964879ffcc1df4cbb04507f69f785f9135"
+    },
+    "reconstruction": {
+      "octets": 4005560320,
+      "sha256": "668323329c3b28e3a227fbe0ffd3bd964879ffcc1df4cbb04507f69f785f9135"
+    }
+  },
+  "retrait_usb": true,
+  "source": "5ed7763da0ae53bf3a82e5e6f6cda0a43cb09c06"
+}

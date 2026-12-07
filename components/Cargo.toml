@@ -5,6 +5,14 @@ edition = "2024"
 publish = false
 license = "MIT"
 
+[features]
+transactions-t3-death = ["transactions-t3-probe"]
+nsh-hid-6e = []
+nsh-novafs-6f = ["nsh-hid-6e"]
+transactions-t4-replay = ["nsh-novafs-6f"]
+transactions-t5-probe = ["transactions-t3-probe"]
+transactions-t3-probe = ["nsh-novafs-6f"]
+
 [workspace]
 
 [lib]
@@ -12,6 +20,7 @@ path = "libraries/lib.rs"
 test = false
 
 [dependencies]
+nova-system = { path = "../novaOS/libs/nova-system", features = ["network-v1"] }
 unicode-width = { version = "=0.2.2", default-features = false }
 dlmalloc = "0.2.14"
 spin = { version = "0.9.9", default-features = false, features = ["spin_mutex", "mutex"] }

@@ -1,0 +1,202 @@
+{
+  "candidat": "0d1b245bfd59998d99d16daa89219ca4416ad103",
+  "heic": {
+    "IMG_5735.HEIC": "acb0ab6ec97b7a99c094311587a1fc74df7ece57dc5306999e8a750907b8d8f1",
+    "IMG_5736.HEIC": "7c2e5a81b0ac61be3ee48e65daf23197d36779c06abf42fb99b2de6973f4878a",
+    "IMG_5737.HEIC": "26756402dd1fb392c7b9abd9254b0f3399e7086dfeb41e8a995717dc8b1759d3",
+    "IMG_5738.HEIC": "239732dabdfe8d791fe3a68261eb40d189f397abb86355b63f9337e8523c30fb",
+    "IMG_5739.HEIC": "a6d36370889ee37bb4199c299f45cd6d46edb800ab4c88967345ad2a8b17cf79",
+    "IMG_5740.HEIC": "3c09b026436b0efe07bd14a4055b745482dc7a9889748835d1bee5797f446b61"
+  },
+  "image_declaree": "965e8fccad6bb2cd871bb3cbdbc8c305162d7c0501d70cc99bf3aec3765ad50b",
+  "machines": {
+    "Dynabook": {
+      "activation": false,
+      "bdf": "0000:00:1f.6",
+      "brut_egal_decompresse": true,
+      "differences": [
+        "remise_ethernet"
+      ],
+      "drhd": {
+        "00000000fed84000": {
+          "CAP": "0xd2008c40660462",
+          "ECAP": "0xf050da",
+          "FSTS": "0x0",
+          "GSTS": "0x40000000",
+          "VER": "0x10"
+        },
+        "00000000fed85000": {
+          "CAP": "0xd2008c40660462",
+          "ECAP": "0xf050da",
+          "FSTS": "0x0",
+          "GSTS": "0x40000000",
+          "VER": "0x10"
+        },
+        "00000000fed90000": {
+          "CAP": "0x1c0000c40660462",
+          "ECAP": "0x29a00f0505e",
+          "FSTS": "0x0",
+          "GSTS": "0x40000000",
+          "VER": "0x40"
+        },
+        "00000000fed91000": {
+          "CAP": "0xd2008c40660462",
+          "ECAP": "0xf050da",
+          "FSTS": "0x0",
+          "GSTS": "0x40000000",
+          "VER": "0x10"
+        }
+      },
+      "enregistrements": 660,
+      "identique_au_precedent": false,
+      "incertain": false,
+      "lignes": [
+        "BAR0 PCI 84400000 CMD 0006 BME 1 INTxDisable 0",
+        "PI 6a000000+1a420000 type 3 titulaire 4097 attr 1 caps c300000000026001",
+        "BAR0 +20000",
+        "BAR0 refuse | delegation exclusive absente",
+        "DRHD fed91000 GSTS 40000000 RT true mode 0 IQ Some(false) IR Some(false) | heritage | titulaire inconnu, remplacement interdit",
+        "Alias/P2P, drainage et purge IRQ non prouves | racine preservee"
+      ],
+      "meme_prefixe_efi": true,
+      "pci": 21,
+      "precedent": "8e18d3b1f909de71c012ce5d9b1ee33e78ac859c3d0715823defb5aa749a2edd",
+      "retraits": 8860
+    },
+    "MSI": {
+      "activation": false,
+      "bdf": "0000:03:00.0",
+      "brut_egal_decompresse": true,
+      "differences": [],
+      "drhd": {
+        "00000000fed90000": {
+          "CAP": "0x1c0000c40660462",
+          "ECAP": "0x7e3ff0505e",
+          "FSTS": "0x0",
+          "GSTS": "0x0",
+          "VER": "0x10"
+        },
+        "00000000fed91000": {
+          "CAP": "0xd2008c40660462",
+          "ECAP": "0xf050da",
+          "FSTS": "0x0",
+          "GSTS": "0x0",
+          "VER": "0x10"
+        }
+      },
+      "enregistrements": 514,
+      "identique_au_precedent": true,
+      "incertain": false,
+      "lignes": [
+        "BAR0 PCI df100000 CMD 0007 BME 1 INTxDisable 0",
+        "Pont 00:1c.3 ACS CAP/CTL Some((f, 0)) | separation non prouvee",
+        "BAR0 refuse | VSEC NVIDIA | effets et ressources GM107 non prouves",
+        "DRHD fed91000 GSTS 00000000 RT false mode 0 IQ Some(false) IR Some(false) | absence de remise exclusive",
+        "Alias/P2P, drainage et purge IRQ non prouves | racine preservee"
+      ],
+      "meme_prefixe_efi": true,
+      "pci": 16,
+      "precedent": "3f7edcfead95ccf2adcff815226bb607e4474f0e4e259b36e0412f64733bf925",
+      "retraits": 4999
+    }
+  },
+  "qr": {
+    "5736": {
+      "codec": 1,
+      "octets": 20768,
+      "pages": [
+        "01cc73ec19f367566db0ecbee4845f7160ab4b1d2df21434e3313e7a6086f7ad",
+        "d5df63ed4a75bd7e375949799794e7f8c4d6f3a4f30af190d8cbefd164d5d642",
+        "380e5fadf8f859fbb2a812ab5e1152cd681d14731a0c08e32fcfc2ceddf6553c"
+      ],
+      "pas": 1800,
+      "sha256": "73e35283b168a5e75f555bc0070eade0e7d56d6a984c0dede63d3604a7c49e23",
+      "sha256_efi": "117316779a76cbe21c998091cf00b162ded3544222d73881899287dd19a4022f",
+      "sha256_flux": "84cfdb43a3ae0103be4c35704ad495f06cd4ed73b77e3695985c9a75dd5e786c",
+      "transport": 5168
+    },
+    "5737": {
+      "codec": 0,
+      "octets": 20768,
+      "pages": [
+        "f274e728bd4ef145f0c74806f1172768cd9ab4f38403ea814e811b76e04e4eaa",
+        "a4ccc6e00f4a740d9d0fe344e58b7b77feecf59a97350add43cbf1c0c20ea1d6",
+        "30e9011b4131a27824318a2b27351fb7b96fe83b5f848f6c85cf39cde88d9824",
+        "feecabc852f974a52680f58a34bb7ea0489cafde7c686f2b190bebc634855b28",
+        "463341a76118f7b87ff0263b9aa1867c7e588dce10d37789a04486f7d01c113a",
+        "c9c3ec3c9f30efffad8e04fcc0098d7c14ee6e00c3bf26e5de767a34b507af8f",
+        "cb91eb8c603691f0f7b4cd0dfdac372b88733efd522fb3c2da7047260d6ed0a4",
+        "e48b3f98fc9cf06641e53cb7a327c61c98a1c4d2aefab12f2e4bef45fdb94a76",
+        "f9bcf65297a9d210fc48ceb95b498d7459103fdae3d5a58348b5860344d7b617",
+        "97a936a6d8065e560d914e2dab37dc222828a5cead397ad76f48860e320f3656",
+        "f6989edd4049e71509b33f38a535d85bb25e5286a9a0b94b0902fe27a521a521",
+        "48cbdba6df95d65c890dfa89a43e7f4f75cbc47926a72942f8693f5f74c694b2",
+        "62c2c7d13deb1ddd7ccb2206c40af2a77608c2d10c2dce95ce2ea1d1935689e9",
+        "29baf992958b0715bfbe87d9c524da2d7b42ca8dbfdfe7d1b078585fdc84de74",
+        "815bcdddf5ac6abefc17fce51d782db3b27ea3d6c01703cb305328299950eccb",
+        "526c18f5c14b96bb1d2cae5e7738fdd028adc795e710216dfac0744a57ceb458",
+        "8bff5b5f66f90054b5da985c6025e04e96b272540f76f51c1dd495001b516422",
+        "1af5e3f005e4fd996b7fe072e7c1b411120130700985713e05ecf5d7b8bf19af",
+        "105ebbf782e7355c6aaffc854d97775f23305ac7eea1e845694eb21bbbd8b1af",
+        "836a4668aa150fd30268c4f37dfe1698c96f1608139c4a7fca6b29bb0ae47bd6",
+        "3fe9e23c17268e01195d55aaa2a60866bbbd5f33ce320e44363cf0441aa05bf3",
+        "d5c60478a8f1763a15fc28f899777595f0b3302d2095c8fd95c9fe4a460b7694",
+        "f41621096dceff2638a97b5eecec13b4846586dc179cec256f79e2b10daa8c15",
+        "528812f10582faf9b852325ddbab94feefd786a72575972f73a85e7e1d26e403",
+        "44884434ee8c843d117f2e10eadf0314e81f6715e39d90c00d9553afe7cf5643",
+        "b3aa54d12794404aabbc26ff822e1b873409568a0ac5d96651ce99ac20bf89ec"
+      ],
+      "pas": 800,
+      "sha256": "73e35283b168a5e75f555bc0070eade0e7d56d6a984c0dede63d3604a7c49e23",
+      "sha256_efi": "117316779a76cbe21c998091cf00b162ded3544222d73881899287dd19a4022f",
+      "sha256_flux": "73e35283b168a5e75f555bc0070eade0e7d56d6a984c0dede63d3604a7c49e23",
+      "transport": 20768
+    },
+    "5739": {
+      "codec": 1,
+      "octets": 16369,
+      "pages": [
+        "767b502756ea0f51490a4ed4b785db716fafb35141042391235b73340b8991e0",
+        "0dd1c79ac0e9f0bc2b001ef7db4109858bc60027dbed5f82e9e1fe248befc85e",
+        "931163247862c2712c18b1f57b55592b27a68315a804280c83783da979afd8c4"
+      ],
+      "pas": 1800,
+      "sha256": "3f7edcfead95ccf2adcff815226bb607e4474f0e4e259b36e0412f64733bf925",
+      "sha256_efi": "a03b03d3a78946963fa2af388c9c6284d437eba9b79b02107ea0ecb32b7e62da",
+      "sha256_flux": "779ae6fb55ff064faa8354ee82f9b147e5a41e269e5639d887a968103e30f7c3",
+      "transport": 4231
+    },
+    "5740": {
+      "codec": 0,
+      "octets": 16369,
+      "pages": [
+        "21c81cf78a881a47ac6590e9c2ac77e8507cddd67f119620c2910095bbaf9887",
+        "62de130462c07e69d7d6419cebf6598f58df320cb53702f2488164635fa5d1f4",
+        "6318688397d5aaf223663348091481363c7f8313b183e3ac54ad1bd43488310f",
+        "d2b3e39f62f1a3d7b1359f8365c0fd3cb27dbc5679c346a0f999d30d87231517",
+        "ab97680f9ee17fb81639e0ace795d69b3e4bbb141022c2e7bfe9c75a5607c0e9",
+        "81dfe627ffcdb4c57071238ff994e8b33cc9769080945eb40beebc54f2e33cb9",
+        "49d7c4f7842a727a1d716af2fb3bf4ce66cfb7ebc76c71039626351851bb0e4c",
+        "ecfc6cfef635ffde50db6d86aac0f0306560a9665e4c73abca202520ccce4d41",
+        "e4a282f6b2af5734d3cc8f377fef3ce2311d16972012bbf9c9a79bc777e12212",
+        "56af122580e746696ec788d8225a032825381d43028dd908771fa5546ed63307",
+        "af086f2819c6e8e760bdd6979e0cb7edff5aa9232c2ae78f0c3b8e7edd9c3d6b",
+        "de1af96489d78c0fa6c9c4ac21f52b930ee9d58b4326755c58cd2bc90022b582",
+        "2f42a009b316950df83177adc30dcefd670407f36d4d350fbbec522ebf6860e5",
+        "5fbbe36f8f4600bc5cd945e1d5cb5e736c0df706e629e70eec9363400b533355",
+        "62dba57b268ff5b6f3f82cd65cdbb5ba1da7987ae3265c4fbec3c63ccd4fa0e2",
+        "53273a7ff7099d63eb597372d40804a0671077e9a8b1ffdd1a50c634b7ba9745",
+        "d69c2e7d027d443bd8595f7bf493e0acc27da4bca9d833c6fd5af78fe0e0cb1c",
+        "cba4be6bead03642c8aadd489ce3379d513e729076dcff3a309ccd148b3c7e6e",
+        "4008380363f7170d2d21c2d62875d260aab05b87845b53b967d4b20dce09ce8b",
+        "5216ed278d201a663775dfdd7fa4dcc4297380923ab8228e293e2981ad4240c2",
+        "76f0844195051f96e929ea094f09dc8f8fd047963c56872af4becaa2be430962"
+      ],
+      "pas": 800,
+      "sha256": "3f7edcfead95ccf2adcff815226bb607e4474f0e4e259b36e0412f64733bf925",
+      "sha256_efi": "a03b03d3a78946963fa2af388c9c6284d437eba9b79b02107ea0ecb32b7e62da",
+      "sha256_flux": "3f7edcfead95ccf2adcff815226bb607e4474f0e4e259b36e0412f64733bf925",
+      "transport": 16369
+    }
+  }
+}

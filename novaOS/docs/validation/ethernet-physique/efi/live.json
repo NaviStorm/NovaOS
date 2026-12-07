@@ -1,0 +1,62 @@
+{
+  "image": "298759e59200a6e616203918eadbba65a03a8436f1c9051e95658f779f62403d",
+  "qemu": "QEMU emulator version 11.1.3",
+  "trace": {
+    "apm_io_write": 6,
+    "pci_cfg_write": 0,
+    "vtd_reg_write": 0,
+    "ide_bus_exec_cmd": 0,
+    "ahci_cmd_done": 0,
+    "usb_msd_cmd_submit": 0,
+    "e1000e_tx_descr": 0,
+    "e1000e_rx_descr": 0
+  },
+  "avant": {
+    "unmap_operations": 0,
+    "failed_zone_append_operations": 0,
+    "failed_wr_operations": 0,
+    "failed_rd_operations": 0,
+    "wr_bytes": 0,
+    "failed_unmap_operations": 0,
+    "failed_flush_operations": 0,
+    "invalid_unmap_operations": 0,
+    "flush_operations": 0,
+    "wr_operations": 0,
+    "unmap_bytes": 0,
+    "rd_bytes": 4608,
+    "invalid_flush_operations": 0,
+    "zone_append_operations": 0,
+    "rd_operations": 6,
+    "zone_append_bytes": 0,
+    "invalid_zone_append_operations": 0,
+    "invalid_wr_operations": 0,
+    "invalid_rd_operations": 0
+  },
+  "apres": {
+    "unmap_operations": 0,
+    "failed_zone_append_operations": 0,
+    "failed_wr_operations": 0,
+    "failed_rd_operations": 0,
+    "wr_bytes": 0,
+    "failed_unmap_operations": 0,
+    "failed_flush_operations": 0,
+    "invalid_unmap_operations": 0,
+    "flush_operations": 0,
+    "wr_operations": 0,
+    "unmap_bytes": 0,
+    "rd_bytes": 4608,
+    "invalid_flush_operations": 0,
+    "zone_append_operations": 0,
+    "rd_operations": 6,
+    "zone_append_bytes": 0,
+    "invalid_zone_append_operations": 0,
+    "invalid_wr_operations": 0,
+    "invalid_rd_operations": 0
+  },
+  "disque_intact": true,
+  "arret": true,
+  "diagnostic": [
+    "Ethernet 8086:10d3 rev 00 | e1000e 82574L ELF verifie, laboratoire | activation refusee",
+    "Inventaire termine | journal en RAM | arret local"
+  ]
+}

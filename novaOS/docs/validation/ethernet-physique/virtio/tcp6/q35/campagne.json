@@ -1,0 +1,90 @@
+{
+  "audit": "56db7d5c0d04490cd284b91567cbbd4736534266",
+  "arch": "q35",
+  "cas": "tcp6",
+  "elf": "b642d952c8113fbf4682b16195cba55d4666ec879e57a04f4e60fd92e283bb5c",
+  "modele": "dea251a3cbbaf2d9bb1110b5ebea82ea44ee818875f7bbe7e7419f8e542c90ef",
+  "succes": true,
+  "sha256_lanceur": "1264e9f6d723f09e1b3e7f29ba9ea5c15805ef60067b6e879cb7a3c58aa7cec2",
+  "commit_sources": "48f4367cefcf1d483a1f46a85c1c5d679702f85c",
+  "sources_suivies_modifiees": true,
+  "debut_attente": "2026-11-30T19:45:18.496529+00:00",
+  "acquisition": "2026-11-30T19:45:18.496885+00:00",
+  "attente_s": 0.0003639170026872307,
+  "entrees": {
+    "novaos.elf": "b642d952c8113fbf4682b16195cba55d4666ec879e57a04f4e60fd92e283bb5c",
+    "BOOTX64.EFI": "2dcc9defc90223cc35d474e7ab2acfe479bc69a86b65cefea1dc01aac627ffd7",
+    "limine.conf": "0f01a33e9d55b63fc20d2bb1267c79b646de1617572bacf6d5d31b9353925f59",
+    "support.raw": "0850cab94a4d15b7b9dd785262b41c71133158901e06b670e8b23b8cccaba19e",
+    "variables.fd": "25428fcdb1333b2b9ca2c635c6911344ff49bdaa1568c901f6327c355a8ad0de",
+    "OVMF_CODE.fd": "e3a7a2c7f9bddc1e11f774a50029b549a06c883a81d44d63bcd7d8457e4bda0f"
+  },
+  "qemu": {
+    "qemu": {
+      "micro": 3,
+      "minor": 1,
+      "major": 11
+    },
+    "package": ""
+  },
+  "temoin_q35": {
+    "sha256_avant": "76ee60c983f4a37f6434b9742fe7f2358f31d5f018e467b669cacf8f32a6b2fa",
+    "lectures": 0,
+    "ecritures": 0,
+    "octets_ecrits": 0,
+    "sha256_apres": "76ee60c983f4a37f6434b9742fe7f2358f31d5f018e467b669cacf8f32a6b2fa",
+    "intact": true
+  },
+  "preuve_qi": {
+    "racine": 1114112,
+    "queue": 1138688,
+    "statut": 1142784,
+    "iqh": 144,
+    "iqt": 144,
+    "cookie": 3,
+    "racine_vide": true,
+    "descripteurs": [
+      [
+        17,
+        0,
+        210,
+        0,
+        4294967333,
+        1142784
+      ],
+      [
+        17,
+        0,
+        210,
+        0,
+        8589934629,
+        1142784
+      ],
+      [
+        17,
+        0,
+        210,
+        0,
+        12884901925,
+        1142784
+      ]
+    ]
+  },
+  "cadres_vtd_controles": 3,
+  "cpu_qemu": {
+    "utilisateur_s": 7.51712,
+    "systeme_s": 0.16193999999999997,
+    "reel_s": 7.739297250001982
+  },
+  "trames_invite_vers_pair": 99,
+  "trames_pair_vers_invite": 87,
+  "octets_invite_vers_pair": 10370,
+  "erreur_pair": null,
+  "dma": {
+    "pages_touchees": 22,
+    "echantillons": 1707,
+    "attributions": 1,
+    "bme_final": false
+  },
+  "liberation": "2026-11-30T19:45:27.249468+00:00"
+}

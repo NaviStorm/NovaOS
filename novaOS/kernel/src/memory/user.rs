@@ -338,6 +338,32 @@ impl UserSpace {
         Ok(s)
     }
 
+    /// Le port 4D compare la vue CPU privée avant de rendre le processus exécutable.
+    #[cfg(gestionnaire_dynamique)]
+    pub(crate) fn verifier_image_chargee(&self,m:&mut Memory,objet:&SealedImage)->Result<(usize,usize)> {
+        let bytes=objet.bytes();
+        let elf=Elf::parse(bytes)?;
+        let mut tampon=[0u8;256];
+        let mut fichier=0;
+        let mut zeros=0;
+        for seg in elf.segments(){
+            let mut at=0;
+            let taille=(seg.end-seg.start) as usize;
+            while at<taille {
+                let n=(taille-at).min(tampon.len());
+                let src=seg.filesz.saturating_sub(at).min(n);
+                if !self.copy_from_user(m,seg.start+at as u64,&mut tampon[..n]) ||
+                    (src!=0 && tampon[..src]!=bytes[seg.offset+at..seg.offset+at+src]) ||
+                    tampon[src..n].iter().any(|&x|x!=0) {return Err(Error::Verification)}
+                at+=n; fichier+=src; zeros+=n-src;
+            }
+        }
+        Ok((fichier,zeros))
+    }
+
+    pub(crate) fn installed_header_frames(&self) -> usize {
+        usize::from(matches!(self.elf, Some(Layout::Installed { .. })))
+    }
     pub(crate) fn page_counts(&self) -> (usize, usize) {
         let tls_pages =
             usize::from(self.main_tls != 0) + self.thread_pages.iter().filter(|&&n| n != 0).count();
@@ -480,6 +506,8 @@ impl UserSpace {
             // destination noyau disjointe et bornée, verrou conservé.
             unsafe { paging::copy_user_bytes(ptr, out.as_mut_ptr().add(offset), n) };
             offset += n;
+            #[cfg(feature = "ethernet-2b-course")]
+            crate::sched::process::ipc::course::segment(false, va, out.len(), offset);
         }
         true
     }
@@ -494,6 +522,8 @@ impl UserSpace {
             // la première écriture. Les cadres restent possédés jusqu’au retour.
             unsafe { paging::copy_user_bytes(input.as_ptr().add(offset), ptr, n) };
             offset += n;
+            #[cfg(feature = "ethernet-2b-course")]
+            crate::sched::process::ipc::course::segment(true, va, input.len(), offset);
         }
         true
     }

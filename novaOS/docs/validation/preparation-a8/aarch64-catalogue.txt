@@ -1,0 +1,25 @@
+running 3 tests
+test console_absente_erreur_de_sortie_et_limite_utf16 ... ok
+test phase5h::tests::remapping_units_are_bounded_and_unambiguous ... ok
+test phase5h::tests::trust_states ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 6 tests
+test topologie5i::tests::groupes_candidats_stables_et_ponts_ambigus_refuses ... ok
+test topologie5i::tests::longueurs_adresses_et_budget_refuses ... ok
+test topologie5i::tests::priorite_explicite_rmrr_et_ambiguite ... ok
+test topologie5i::tests::scopes_traversent_les_ponts_sans_changer_de_segment ... ok
+test catalogue_signe_et_perimetre_reel_de_l_image ... ok
+test refus_de_substitution_des_manifeste_signature_paquet_et_elf ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 3 tests
+test classes_des_controleurs_et_fonction_inconnue ... ok
+test rejet_des_objets_internes_alteres ... ok
+test selection_du_catalogue_signe_et_refus_du_conflit ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s

@@ -17,8 +17,12 @@ def contents(n):
     return LINE * (n // len(LINE))
 
 
-def prepare(folder, sector):
+def prepare(folder, sector, *, extra_files=()):
     commands = []
+    for name, payload in extra_files:
+        if not re.fullmatch(r"/[a-z0-9]+", name) or not 0<len(payload)<=65536:
+            raise ValueError("invalid extra fixture file")
+        commands.extend((f"create {name}",f"write {name} 0 {payload.hex()}"))
     for size in SIZES:
         commands.append(f"create /f{size}")
         data = contents(size)

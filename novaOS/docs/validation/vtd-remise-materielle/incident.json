@@ -1,0 +1,13 @@
+{
+  "essai": "porticmp",
+  "image": "924e5a768ffd8935a71a1b43d9b6baf70f640685f03ba206e23d53e628be5c73",
+  "noyau": "c730113f090f23869ce9767cca3fc118f5af32360bf321624f6cfaeb8e58f917",
+  "extrait_serie": [
+    "PROC pid=2 niveau=Ring3 pc=0x10032c6 faute=#PF adresse=0x3ffffffed118 acces=ecriture cause=absente syndrome=0x6",
+    "VTDM quarantaine masque=true IEC=true restitution=0",
+    "VTDM pilote Ring3 resultat=Err(\"dialogue du port Ethernet\") retrait=false cadres=13 IQH=272 FSTS=0"
+  ],
+  "octets_pcap": 24,
+  "sha256_pcap": "653932defd05743054207942b60e946cfd591200e6ab808d058e382a8999d9fc",
+  "verrou_libere": true
+}

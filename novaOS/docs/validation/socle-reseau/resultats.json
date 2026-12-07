@@ -1,0 +1,1439 @@
+{
+  "base": "d50d39a1b998e41a5b8ee3397b9aee6e68d446e9",
+  "membres_sha256": {
+    "duo/q35/campagne.json": "df37d3ef4af3a35033f6ad2786a8994fe564e715e95b2991b5a3fac2165610d3",
+    "duo/q35/echo.json": "48f82027382c03f75be0297df0e88da60fd497de961df5b8564fa3e23e6e6fa7",
+    "duo/q35/fin.json": "80bee6b7e579da6ae76cb7d53341b2d8fb4a4fedff2093cd9f525b28f06ff76f",
+    "duo/q35/pair.pcap.gz": "1ce57ce5db05a1418191365a57ee31c96b2a6764204628822a1ad7bd31326448",
+    "duo/q35/qemu.trace": "ac7e64787b4b6fa3776668fecf82874e067bfc5cbb76a636790590dfc4280e25",
+    "duo/q35/reset.json": "59f7824f3504cf4d9524730ae710827710d94f8e1e2a8de447ad4c32a802150a",
+    "duo/q35/serie.log": "9fc85ef7cba71068256d4b2b9860d532ddc9f59b2da65a6ddc6d8052fe1597e2",
+    "duo/q35/sources.json": "54890279bc181738c5076fa64bd435cac500dd58b13750d80875590ab02788b8",
+    "historique-88b5/arm/campagne.json": "5998f225eabc3748e22b9f83b509e94c7d35d02f3ca1535770c2eb49af2f427c",
+    "historique-88b5/arm/construction.json": "923d5859b75e6b742eb4d8ce04dd4efcbe42a577689ebf5bcad0e8ce18998a87",
+    "historique-88b5/arm/fin.json": "85f6a4ca7572b4cb6497341c4afe81b5319bb5d8cef4baf5ad4de18e392680e5",
+    "historique-88b5/arm/pair.pcap.gz": "6044d7597814b51c72f000f176457a5fb3433f570069a4438316ea548a3c5e13",
+    "historique-88b5/arm/qemu.trace": "1af18484e68fa3ec395931d3b2ae0908d83df622d10464b9f93a92b7ebfe2197",
+    "historique-88b5/arm/reset.json": "270e94a66447313e9b12e8a4cade5cae2688b24c156c407b4b6d2eb3e5cd1aee",
+    "historique-88b5/arm/serie.log": "d893a5b0318782de74509ca43a8b52a98ae09df3260541a91628a6e9f254971e",
+    "historique-88b5/q35/campagne.json": "1cabaf08872d281483bf9da5461a4e4311709a7b01866b461e93d96fd61de2c6",
+    "historique-88b5/q35/construction.json": "66d7c1d4496aba54ce5348ae02fca9da4a6c18ba0e219f667ca0af730fd0f055",
+    "historique-88b5/q35/fin.json": "d7c03c462c1352ee281d670c531a5d6e244dd0ac9307bbdf61ef60684203228e",
+    "historique-88b5/q35/pair.pcap.gz": "45e05d399e267dfa3874b43eb91f0c9c7be4769bd76a806fed45f5c3e43b33c7",
+    "historique-88b5/q35/qemu.trace": "30b05d2781918a9ee51217b0c4e47f7be7079bce80b1255a6d3a31aac9a46d78",
+    "historique-88b5/q35/reset.json": "dbde09bd6b93898255dafe676e95f7fe559b018e54b04a188a879351202ffeed",
+    "historique-88b5/q35/serie.log": "74a0d1999440d04783bc149dd63d7a340b5f765e451479dc0356844b5dfbf2a0",
+    "historique-88b5/q35/tables.json": "22ef45869a480e303f229a4bcd8bd1987f1c674dc2a7a3957d11381c4e08f6a7",
+    "hotes/ipv4-aarch64.log": "abab5e8cecd4281b265c79697b52cbb0a2d6dd66acad17eb61fd34d26115f550",
+    "hotes/ipv4-x86_64.log": "8e3032c96885c859f3d3eb18d079b802e27b639fb443895798ef4d4ae47d0274",
+    "hotes/socle-aarch64.log": "5c1da0b91c270dada080a2b0289cf6b74fc19174b04c97db84017b287e71ae32",
+    "hotes/socle-x86_64.log": "1124db6abb4eeffe16dd5a35f4e7a15b378e477cd3775462bcf431a9e875ff0a",
+    "ipv4-data/arm/campagne.json": "2ae113d7ed40753c9ff61479ec019e19ec604a9a1d5437ee2498b8f44d4ab6df",
+    "ipv4-data/arm/construction.json": "c7303a5d7277e5673050bace13b9e232feddcff5a9cdf3d0407165007f4a5791",
+    "ipv4-data/arm/echo.json": "6596090fccb277ff69929d228dbf6e07ee293f7a69bfaea697f0f9de32272098",
+    "ipv4-data/arm/fin.json": "85f6a4ca7572b4cb6497341c4afe81b5319bb5d8cef4baf5ad4de18e392680e5",
+    "ipv4-data/arm/pair.pcap.gz": "a3c033537feeb0eb4c14bdd1933d20e8f2061f2912541cca27778ec353d05cff",
+    "ipv4-data/arm/qemu.trace": "457fd2bbe22679776f71572faba6a27c5f23c8999c49d1ff0e03354c85828af6",
+    "ipv4-data/arm/reset.json": "270e94a66447313e9b12e8a4cade5cae2688b24c156c407b4b6d2eb3e5cd1aee",
+    "ipv4-data/arm/serie.log": "4e8c6b996d90cb8f746957a0d36954439e36d165170c97c157db21265258a3a1",
+    "ipv4-data/q35/campagne.json": "9c0d7154324d99976a96462c24aab2e00d581ee570ec5b7610f44fbbcf6af84b",
+    "ipv4-data/q35/construction.json": "0e122b43f6947b9107a8cbfb91fe4e4f7814e8a14ea7a03fd6bce8f5ff0f0421",
+    "ipv4-data/q35/echo.json": "c1609c1db59c65e5776abc3a0eb0d20766db16e3e47cb0d3d4a83dc8e006985c",
+    "ipv4-data/q35/fin.json": "d7c03c462c1352ee281d670c531a5d6e244dd0ac9307bbdf61ef60684203228e",
+    "ipv4-data/q35/pair.pcap.gz": "8aa462bd897479abed090907af6b92c548649a91f34bf09196116553afadcf18",
+    "ipv4-data/q35/qemu.trace": "551f432bcdb40438dc999d8eb0ebe955d89ec620113e04ba94f0d8f2a050a441",
+    "ipv4-data/q35/reset.json": "dbde09bd6b93898255dafe676e95f7fe559b018e54b04a188a879351202ffeed",
+    "ipv4-data/q35/serie.log": "9fda0f403c751ba18c00533a0cea784d0c407947b9c55fa22f6c2a36b6ccd377",
+    "ipv4-data/q35/tables.json": "22ef45869a480e303f229a4bcd8bd1987f1c674dc2a7a3957d11381c4e08f6a7",
+    "ipv4-revocation/arm/campagne.json": "b4bee9e998a18790adcff16598f54c162663afe106440322cec9d7140764db05",
+    "ipv4-revocation/arm/construction.json": "98092d46db8a8e4412eaf4ff352d243263ddaa89fea1c51216acd49645141a65",
+    "ipv4-revocation/arm/echo.json": "25d986ca8582b230f8b64976449cfb956e05944101917bf266d149d120f957a0",
+    "ipv4-revocation/arm/fin.json": "85f6a4ca7572b4cb6497341c4afe81b5319bb5d8cef4baf5ad4de18e392680e5",
+    "ipv4-revocation/arm/pair.pcap.gz": "921ece418eb28fa5075c500a4c9e4c6aec281498528f7f04b4f4627e8d741801",
+    "ipv4-revocation/arm/qemu.trace": "59a21f9294480b97d3f19dcbbb8f089d8c8b3d197f89abb67728ec91fae2a856",
+    "ipv4-revocation/arm/reset.json": "270e94a66447313e9b12e8a4cade5cae2688b24c156c407b4b6d2eb3e5cd1aee",
+    "ipv4-revocation/arm/serie.log": "7508c85390a52ebe7c5763cf1a1c04cfdf161926d1eeaf17bdce26c167223722",
+    "ipv4-revocation/q35/campagne.json": "a9305a2c7d4cb6ac91ee75ca240642a02d76c82d61c2bc570fabf1193130ec25",
+    "ipv4-revocation/q35/construction.json": "e69a27acc0b57869f2819641b3ad90ffab9f64ce79920f0fb11fd2496248f696",
+    "ipv4-revocation/q35/echo.json": "0820200565bbd99f594a824a21c1f93488013d606b2708048ffdf740ef4952c9",
+    "ipv4-revocation/q35/fin.json": "d7c03c462c1352ee281d670c531a5d6e244dd0ac9307bbdf61ef60684203228e",
+    "ipv4-revocation/q35/pair.pcap.gz": "fcaa7c96143fd35384834070fe3bee66184be7f3ce84b32de27e5423911f0a55",
+    "ipv4-revocation/q35/qemu.trace": "b777ee18ed28b036eca93b6a00efad5b4baf7912245c92230539b9626412d0e0",
+    "ipv4-revocation/q35/reset.json": "dbde09bd6b93898255dafe676e95f7fe559b018e54b04a188a879351202ffeed",
+    "ipv4-revocation/q35/serie.log": "a2db08381505d02b2851a33911949e109b8ee290f7c668f6424cc4cc74c4ebd3",
+    "ipv4-revocation/q35/tables.json": "22ef45869a480e303f229a4bcd8bd1987f1c674dc2a7a3957d11381c4e08f6a7",
+    "ipv4/arm/campagne.json": "e0709470d894225e99f1f7ddf0f416b2b62f3d7eaf9458a725dbf2919ed4633c",
+    "ipv4/arm/construction.json": "31600be03b084ec62f1568eb82e0109f87eda891ddce980aa753496a7e0d33d4",
+    "ipv4/arm/echo.json": "aeac4811154c9565c0b4475e3e151bbc82d5a8eeaecb003fd7816579385f6db3",
+    "ipv4/arm/fin.json": "85f6a4ca7572b4cb6497341c4afe81b5319bb5d8cef4baf5ad4de18e392680e5",
+    "ipv4/arm/pair.pcap.gz": "02a4c3b90fc0898b97a5c5c4299263402cfa691ee519f04c3f1d0218951d7b30",
+    "ipv4/arm/qemu.trace": "6bd7ef49e046cea518be448051fb763767901dc23fe3e4c240262410982f61c3",
+    "ipv4/arm/reset.json": "270e94a66447313e9b12e8a4cade5cae2688b24c156c407b4b6d2eb3e5cd1aee",
+    "ipv4/arm/serie.log": "5866beaf641eb75ba19008bf3216a4dd6ac7ebe97d5f96036fd70e9b087f708d",
+    "ipv4/q35/campagne.json": "87c668a8d4104ab11288d1432630c7955625e690825a26d5fb56c4fc75fcc452",
+    "ipv4/q35/construction.json": "6897d52a55717583052d8fcbe900c736fbb4950cd0f75d5aa2e4477bbe7d7eaf",
+    "ipv4/q35/echo.json": "e4ed6233191b603a5a478bc0a38df2bdb359c18e826d85b43af061bd84c63e0c",
+    "ipv4/q35/fin.json": "d7c03c462c1352ee281d670c531a5d6e244dd0ac9307bbdf61ef60684203228e",
+    "ipv4/q35/pair.pcap.gz": "159f8a6184bd9e32d4bea12e215a9b622e96013a2523efe101adb4bbf5e7f61b",
+    "ipv4/q35/qemu.trace": "551f432bcdb40438dc999d8eb0ebe955d89ec620113e04ba94f0d8f2a050a441",
+    "ipv4/q35/reset.json": "dbde09bd6b93898255dafe676e95f7fe559b018e54b04a188a879351202ffeed",
+    "ipv4/q35/serie.log": "af8ff0277fc10f280da24f4ed72e7e4918350e72684de37a8dd6aee2b0aff4aa",
+    "ipv4/q35/tables.json": "22ef45869a480e303f229a4bcd8bd1987f1c674dc2a7a3957d11381c4e08f6a7",
+    "reseau-data/arm/campagne.json": "063b38af84747427471fb22e82890a007a002382b628130fd3a8f2c8adc70c7d",
+    "reseau-data/arm/construction.json": "8335284993c90f479e664440fd06585b4357281fc5ceede5cb6f97157c11921f",
+    "reseau-data/arm/echo.json": "0ba13468061e86dbff5fc42a3311bcc3fb1cef0fd71b7b167a46a8a84b88d7dc",
+    "reseau-data/arm/fin.json": "85f6a4ca7572b4cb6497341c4afe81b5319bb5d8cef4baf5ad4de18e392680e5",
+    "reseau-data/arm/pair.pcap.gz": "5dea5d9d2a8e2f177d638cb8ba47298369deffbec43a50eed8ad056eaf3cf67d",
+    "reseau-data/arm/qemu.trace": "a22a3f83bf4af426a27c810e6426b8271bea7ae99bf37db37c35eecec7250d26",
+    "reseau-data/arm/reset.json": "270e94a66447313e9b12e8a4cade5cae2688b24c156c407b4b6d2eb3e5cd1aee",
+    "reseau-data/arm/serie.log": "4db496d93a1651db05130abb5b255d5cf112328f8ccf6e9131dd41a1bfd187e8",
+    "reseau-data/q35/campagne.json": "a34cdfada8206445ca05603d036d552dee9fae31625e37770e747221dfe5e795",
+    "reseau-data/q35/construction.json": "0538f2a8e0917e105e922bc8d381b65f4a7e5ee9638bf8c00d2088bc09ea7022",
+    "reseau-data/q35/echo.json": "69f639c64bafbc38aa9cb18bdd4976404f2ebd76d5130753831da0836aace5df",
+    "reseau-data/q35/fin.json": "d7c03c462c1352ee281d670c531a5d6e244dd0ac9307bbdf61ef60684203228e",
+    "reseau-data/q35/pair.pcap.gz": "99a5cf1ed038a56ee72a123ed7f47466ac7c918008d581b2a97e77e10b3164ac",
+    "reseau-data/q35/qemu.trace": "cc5fb280db9ee6e9588151e12174e1ba5cb0c5057ad8e599a8b66de53703eb0e",
+    "reseau-data/q35/reset.json": "dbde09bd6b93898255dafe676e95f7fe559b018e54b04a188a879351202ffeed",
+    "reseau-data/q35/serie.log": "37609d1cc8438786fa46f751bfb587e2881aeaabe368c7929674e385b0fa9012",
+    "reseau-data/q35/tables.json": "22ef45869a480e303f229a4bcd8bd1987f1c674dc2a7a3957d11381c4e08f6a7",
+    "reseau-revocation/arm/campagne.json": "de966e477bf7ae7ab9d50bce3b38408a7d6d13aacd435e9853d38019f7c958a3",
+    "reseau-revocation/arm/construction.json": "a359adcfba70e7d627624f0e79d8ab1bda321be7e66f3683597f18c62b6e72a1",
+    "reseau-revocation/arm/echo.json": "8121531192b15ad874a6a0e8927378b9a54d061805b6797a04c70d2aba9cdf41",
+    "reseau-revocation/arm/fin.json": "85f6a4ca7572b4cb6497341c4afe81b5319bb5d8cef4baf5ad4de18e392680e5",
+    "reseau-revocation/arm/pair.pcap.gz": "0b1f351bedd99b5b0fdcfa3d1d52c98702ca2f43b23d3e6b67a473d2730893b7",
+    "reseau-revocation/arm/qemu.trace": "362a495edefcd231a93b7e2579657be4f9b6ff386dcff666d4c49d254e4b09d7",
+    "reseau-revocation/arm/reset.json": "270e94a66447313e9b12e8a4cade5cae2688b24c156c407b4b6d2eb3e5cd1aee",
+    "reseau-revocation/arm/serie.log": "7daaa5e77ebdec918077d595bd190276a6495905036d34bfcf7aed48a0280e8b",
+    "reseau-revocation/q35/campagne.json": "2b6941f67b9aadab66390a8a6c47484ec59373fb284535892a8f1c1c484dc6b5",
+    "reseau-revocation/q35/construction.json": "fcd97c54dc4cafc8431a38b3999bca4057b62559f2e27152259f6f8b85261ef5",
+    "reseau-revocation/q35/echo.json": "046954f443bc6d1151e0169c690007a8e5932e07ef64613291d72d66410e16bd",
+    "reseau-revocation/q35/fin.json": "d7c03c462c1352ee281d670c531a5d6e244dd0ac9307bbdf61ef60684203228e",
+    "reseau-revocation/q35/pair.pcap.gz": "20f547a67617a5a7736713e022dece32de12133c9ad9d94feadfe0a22d1c2534",
+    "reseau-revocation/q35/qemu.trace": "612d9622de6b27d49c5283316d0d4cc685f8d7fdfdb69e1b7a7a8523dcdc9110",
+    "reseau-revocation/q35/reset.json": "dbde09bd6b93898255dafe676e95f7fe559b018e54b04a188a879351202ffeed",
+    "reseau-revocation/q35/serie.log": "f1ee3e2d4c9ab55aef5f7b5453932a98e01711a01d348376e721b2f4f1611d15",
+    "reseau-revocation/q35/tables.json": "22ef45869a480e303f229a4bcd8bd1987f1c674dc2a7a3957d11381c4e08f6a7",
+    "reseau/arm/campagne.json": "28998adfb8e602a916d4bd43320ab911f693f80858fd0c6bab577f37db68e3c2",
+    "reseau/arm/construction.json": "cdae017e3b45e86fa04156ddd72f62ee9f05e67066a357a7cbccedaac16b99d4",
+    "reseau/arm/echo.json": "a6f6748b26c0c4a2e08ab9638685c4756de06d3d8ab764374cf40c90c5ab1cba",
+    "reseau/arm/fin.json": "85f6a4ca7572b4cb6497341c4afe81b5319bb5d8cef4baf5ad4de18e392680e5",
+    "reseau/arm/pair.pcap.gz": "2706a7f6f07b9be60e65a9fbcbc2784c91b1c2cf5958818d7c7dd63c122b49c5",
+    "reseau/arm/qemu.trace": "55b61e593c040a53296d9c96d6d20e32b463f09fca645104f7462ef06cd5e79d",
+    "reseau/arm/reset.json": "270e94a66447313e9b12e8a4cade5cae2688b24c156c407b4b6d2eb3e5cd1aee",
+    "reseau/arm/serie.log": "769c9eb29009c28f2f6f5b3aa83225809928d6a346839bdc1a744410a98824fe",
+    "reseau/q35/campagne.json": "3b63a3c520d425a68fb809de8644e81fbd1591e8d6024c4f0dd5b8d21ed33a0c",
+    "reseau/q35/construction.json": "1e583d4f1f307004ff589c41aee7ee50270af10cae3f8a0cc7bc59a1df5efaef",
+    "reseau/q35/echo.json": "c40d374b9ffce4015183e59eb4b16c30b270153549de1e51cf83c4b15a3707fb",
+    "reseau/q35/fin.json": "d7c03c462c1352ee281d670c531a5d6e244dd0ac9307bbdf61ef60684203228e",
+    "reseau/q35/pair.pcap.gz": "13ad9f095eff8a9c8b2c36fd73e05807db4b8efbbc7554c772ca9cdf172f8cf6",
+    "reseau/q35/qemu.trace": "cc5fb280db9ee6e9588151e12174e1ba5cb0c5057ad8e599a8b66de53703eb0e",
+    "reseau/q35/reset.json": "dbde09bd6b93898255dafe676e95f7fe559b018e54b04a188a879351202ffeed",
+    "reseau/q35/serie.log": "ce2844e4e62ffb15a2d4390c5208e637df017cd338d09e40695b086f3a72eab8",
+    "reseau/q35/tables.json": "22ef45869a480e303f229a4bcd8bd1987f1c674dc2a7a3957d11381c4e08f6a7"
+  },
+  "profils": {
+    "duo/q35": {
+      "elf": "b0ac856143c4771ba619ed746899b3f3f50a57af5bbf9b8e32d118272a502cc2",
+      "modele": "f46d87c83a72ddea961b2b02a357c66b34c8b424f5613658262567e516f79f99",
+      "p9_final": "5815b6e7e54fe6da87c16396504e6e91c67e8a2ececef2d805cc8ca7e55cd094",
+      "qemu": {
+        "package": "",
+        "qemu": {
+          "major": 11,
+          "micro": 3,
+          "minor": 1
+        }
+      },
+      "stockage": {
+        "bme": {
+          "48": [
+            412,
+            595
+          ],
+          "56": [
+            437,
+            504
+          ]
+        },
+        "io_apres_retrait_nic": 25,
+        "operations": 32,
+        "ordre": {
+          "confirmation_apres_f2": true,
+          "f1_cid": 32,
+          "f2_cid": 34
+        },
+        "p9": {
+          "ancres": {
+            "0": {
+              "generation": 4,
+              "manifeste_bloc": 15,
+              "sha256": "985d0813b3cf24cce01163b723737d0c1f3e752943bddc471865ca6d2afa64a6"
+            },
+            "1": {
+              "generation": 3,
+              "manifeste_bloc": 12,
+              "sha256": "0619aa0709d89e1de7f9258043f70b98db395308c2dff990bfe28d450238c2ff"
+            }
+          },
+          "etat": "nouveau",
+          "fichier": "/sortie",
+          "generation": 4,
+          "octets": 4231,
+          "sha256_fichier": "9d691dbec9d08e43fb398131d7e4a7f53c0086e2b9380a652f3ab68c558ad849",
+          "sha256_garde": "d1124c71bf8c8fd91f55ad7864154aef99cd64460d33ae2334435dd24010a6c6",
+          "sha256_p9": "dbfa4e21c6374cff9635e8c5656b4ed53967d3c9b180980f4105bc6b62a938ad",
+          "slot": 0
+        },
+        "racines": [
+          [
+            3,
+            3
+          ],
+          [
+            4,
+            4
+          ],
+          [
+            5,
+            4
+          ],
+          [
+            6,
+            2
+          ],
+          [
+            7,
+            1
+          ],
+          [
+            8,
+            4
+          ],
+          [
+            9,
+            0
+          ]
+        ],
+        "recouvrement": true,
+        "recus_sid": [
+          48,
+          56,
+          56,
+          48
+        ]
+      },
+      "succes": true
+    },
+    "historique-88b5/arm": {
+      "acteur_charge": {
+        "octets": 762176,
+        "segments": [
+          {
+            "cadres": 5,
+            "fichier": 18288,
+            "flags": 5,
+            "memoire": 18288
+          },
+          {
+            "cadres": 1,
+            "fichier": 1304,
+            "flags": 4,
+            "memoire": 1304
+          }
+        ],
+        "sha256": "40d486a8f14bde2e8686763bc87bb0105e3879aa3c9b569a233376cd616f14b8"
+      },
+      "domaines": {
+        "attach_1": 2,
+        "attach_2": 1,
+        "attach_3": 2,
+        "bme_firmware_sans_domaine": 1,
+        "bme_nic_confine": 3,
+        "detach_1": 2,
+        "detach_2": 1,
+        "detach_3": 2,
+        "map_1": 14,
+        "map_2": 818,
+        "map_3": 45,
+        "pic_pages_1": 7,
+        "pic_pages_2": 5,
+        "pic_pages_3": 22,
+        "traductions_1": 2443,
+        "traductions_2": 6400,
+        "traductions_3": 235,
+        "unmap_done_1": 14,
+        "unmap_done_2": 818,
+        "unmap_done_3": 45
+      },
+      "elf": "60c2630a9ee661b86a9e20f3da43e5dbc0fb7d0b13e581cc5ae45fcb56b1f766",
+      "modele": "539a6c4cefa699a730ddbabf8855aff3d77f2e79d0610fa864da3b98975c66d5",
+      "qemu": {
+        "package": "",
+        "qemu": {
+          "major": 10,
+          "micro": 12,
+          "minor": 0
+        }
+      },
+      "succes": true,
+      "transport_client": 3,
+      "volume_relu_identique": true
+    },
+    "historique-88b5/q35": {
+      "acteur_charge": {
+        "octets": 767800,
+        "segments": [
+          {
+            "cadres": 5,
+            "fichier": 18453,
+            "flags": 5,
+            "memoire": 18453
+          },
+          {
+            "cadres": 1,
+            "fichier": 1528,
+            "flags": 4,
+            "memoire": 1528
+          }
+        ],
+        "sha256": "0cbe131b44ee10c7678b3d74195834aab15042fc73889a9386010ce7e654b569"
+      },
+      "elf": "46ed82d0900b25a89cc6506b81edb087fbc4535622730afe722819d35882f929",
+      "modele": "dea251a3cbbaf2d9bb1110b5ebea82ea44ee818875f7bbe7e7419f8e542c90ef",
+      "qemu": {
+        "package": "",
+        "qemu": {
+          "major": 11,
+          "micro": 3,
+          "minor": 1
+        }
+      },
+      "succes": true,
+      "transport_client": 3
+    },
+    "ipv4-data/arm": {
+      "acteur_charge": {
+        "octets": 757232,
+        "segments": [
+          {
+            "cadres": 4,
+            "fichier": 15148,
+            "flags": 5,
+            "memoire": 15148
+          },
+          {
+            "cadres": 1,
+            "fichier": 1072,
+            "flags": 4,
+            "memoire": 1072
+          }
+        ],
+        "sha256": "7cbde455a3ee117a2167e1d0ad11af5ed716204139818daa1c0eebccf802e0b8"
+      },
+      "aller_retour_pair_ns": 23908792,
+      "domaines": {
+        "compteurs": {
+          "attach_1": 2,
+          "attach_2": 1,
+          "attach_3": 2,
+          "detach_1": 2,
+          "detach_2": 1,
+          "detach_3": 2,
+          "map_1": 14,
+          "map_2": 815,
+          "map_3": 45,
+          "traductions_1": 3771,
+          "traductions_2": 6376,
+          "traductions_3": 138,
+          "unmap_done_1": 14,
+          "unmap_done_2": 815,
+          "unmap_done_3": 45
+        },
+        "domaines_finaux": {},
+        "slots_retenus": []
+      },
+      "elf": "13f06e1f1a99e6d67f169a4add04efc4287dfc71b37b21f129dd8723f38a5dff",
+      "fermeture": {
+        "credits": 8,
+        "rendus": 14,
+        "rx": 14,
+        "tx_complets": 2
+      },
+      "ipc": {
+        "ethernet": [
+          110,
+          117,
+          0,
+          0,
+          4,
+          0
+        ],
+        "ipv4": [
+          55,
+          60,
+          0,
+          0,
+          3,
+          2
+        ],
+        "pilote": [
+          87,
+          50,
+          0,
+          0,
+          2,
+          1
+        ]
+      },
+      "modele": "539a6c4cefa699a730ddbabf8855aff3d77f2e79d0610fa864da3b98975c66d5",
+      "pages_4k_port": {
+        "ouverture": 297,
+        "publication": 298
+      },
+      "qemu": {
+        "package": "",
+        "qemu": {
+          "major": 10,
+          "micro": 12,
+          "minor": 0
+        }
+      },
+      "succes": true,
+      "trames_invite_vers_pair": 2,
+      "trames_pair_vers_invite": 16,
+      "transport_client": 1,
+      "volume_relu_identique": true
+    },
+    "ipv4-data/q35": {
+      "acteur_charge": {
+        "octets": 763288,
+        "segments": [
+          {
+            "cadres": 4,
+            "fichier": 14597,
+            "flags": 5,
+            "memoire": 14597
+          },
+          {
+            "cadres": 1,
+            "fichier": 1336,
+            "flags": 4,
+            "memoire": 1336
+          }
+        ],
+        "sha256": "d7758a69bcc3e19f62c5b8f76ff84c846095d8f26da4cb1a78b023efd6b20367"
+      },
+      "aller_retour_pair_ns": 12252375,
+      "elf": "5423df8f09f49e102bfc0ac13d60a86df93e725726fe4fbd295570794e8ad798",
+      "fermeture": {
+        "credits": 8,
+        "rendus": 14,
+        "rx": 14,
+        "tx_complets": 2
+      },
+      "ipc": {
+        "ethernet": [
+          110,
+          117,
+          0,
+          0,
+          4,
+          0
+        ],
+        "ipv4": [
+          55,
+          59,
+          0,
+          0,
+          1,
+          2
+        ],
+        "pilote": [
+          87,
+          49,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "modele": "dea251a3cbbaf2d9bb1110b5ebea82ea44ee818875f7bbe7e7419f8e542c90ef",
+      "pages_4k_port": {
+        "ouverture": 298,
+        "publication": 298
+      },
+      "qemu": {
+        "package": "",
+        "qemu": {
+          "major": 11,
+          "micro": 3,
+          "minor": 1
+        }
+      },
+      "succes": true,
+      "temoin_q35": {
+        "ecritures": 0,
+        "intact": true,
+        "lectures": 0,
+        "octets_ecrits": 0,
+        "sha256_apres": "76ee60c983f4a37f6434b9742fe7f2358f31d5f018e467b669cacf8f32a6b2fa",
+        "sha256_avant": "76ee60c983f4a37f6434b9742fe7f2358f31d5f018e467b669cacf8f32a6b2fa"
+      },
+      "trames_invite_vers_pair": 2,
+      "trames_pair_vers_invite": 16,
+      "transport_client": 1
+    },
+    "ipv4-revocation/arm": {
+      "acteur_charge": {
+        "octets": 757232,
+        "segments": [
+          {
+            "cadres": 4,
+            "fichier": 15148,
+            "flags": 5,
+            "memoire": 15148
+          },
+          {
+            "cadres": 1,
+            "fichier": 1072,
+            "flags": 4,
+            "memoire": 1072
+          }
+        ],
+        "sha256": "7cbde455a3ee117a2167e1d0ad11af5ed716204139818daa1c0eebccf802e0b8"
+      },
+      "domaines": {
+        "compteurs": {
+          "attach_1": 2,
+          "attach_2": 1,
+          "attach_3": 2,
+          "detach_1": 2,
+          "detach_2": 1,
+          "detach_3": 1,
+          "map_1": 14,
+          "map_2": 815,
+          "map_3": 45,
+          "traductions_1": 3776,
+          "traductions_2": 6376,
+          "traductions_3": 15,
+          "unmap_done_1": 14,
+          "unmap_done_2": 815,
+          "unmap_done_3": 31
+        },
+        "domaines_finaux": {
+          "56": 3
+        },
+        "slots_retenus": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ]
+      },
+      "elf": "405ebfbd46448d10fe808fc868c95d2c68984204ff377efb488c985b11812d78",
+      "ipc": {
+        "ethernet": [
+          23,
+          33,
+          1,
+          9,
+          0,
+          0
+        ],
+        "ipv4": [
+          29,
+          20,
+          9,
+          0,
+          1,
+          2
+        ],
+        "pilote": [
+          7,
+          2,
+          0,
+          1,
+          0,
+          0
+        ]
+      },
+      "modele": "539a6c4cefa699a730ddbabf8855aff3d77f2e79d0610fa864da3b98975c66d5",
+      "pages_4k_port": {
+        "ouverture": 300,
+        "publication": 300
+      },
+      "qemu": {
+        "package": "",
+        "qemu": {
+          "major": 10,
+          "micro": 12,
+          "minor": 0
+        }
+      },
+      "succes": true,
+      "trames_invite_vers_pair": 1,
+      "trames_pair_vers_invite": 0,
+      "transport_client": 3,
+      "volume_relu_identique": true
+    },
+    "ipv4-revocation/q35": {
+      "acteur_charge": {
+        "octets": 763288,
+        "segments": [
+          {
+            "cadres": 4,
+            "fichier": 14597,
+            "flags": 5,
+            "memoire": 14597
+          },
+          {
+            "cadres": 1,
+            "fichier": 1336,
+            "flags": 4,
+            "memoire": 1336
+          }
+        ],
+        "sha256": "d7758a69bcc3e19f62c5b8f76ff84c846095d8f26da4cb1a78b023efd6b20367"
+      },
+      "elf": "c8ddc1732f65da69f33c84b6dea12150a963f792f160c20ddd5fa768dbab79c9",
+      "ipc": {
+        "ethernet": [
+          23,
+          33,
+          1,
+          9,
+          0,
+          0
+        ],
+        "ipv4": [
+          29,
+          20,
+          9,
+          0,
+          1,
+          2
+        ],
+        "pilote": [
+          7,
+          3,
+          0,
+          1,
+          2,
+          0
+        ]
+      },
+      "modele": "dea251a3cbbaf2d9bb1110b5ebea82ea44ee818875f7bbe7e7419f8e542c90ef",
+      "pages_4k_port": {
+        "ouverture": 300,
+        "publication": 300
+      },
+      "qemu": {
+        "package": "",
+        "qemu": {
+          "major": 11,
+          "micro": 3,
+          "minor": 1
+        }
+      },
+      "succes": true,
+      "temoin_q35": {
+        "ecritures": 0,
+        "intact": true,
+        "lectures": 0,
+        "octets_ecrits": 0,
+        "sha256_apres": "76ee60c983f4a37f6434b9742fe7f2358f31d5f018e467b669cacf8f32a6b2fa",
+        "sha256_avant": "76ee60c983f4a37f6434b9742fe7f2358f31d5f018e467b669cacf8f32a6b2fa"
+      },
+      "trames_invite_vers_pair": 1,
+      "trames_pair_vers_invite": 0,
+      "transport_client": 3
+    },
+    "ipv4/arm": {
+      "acteur_charge": {
+        "octets": 757232,
+        "segments": [
+          {
+            "cadres": 4,
+            "fichier": 15148,
+            "flags": 5,
+            "memoire": 15148
+          },
+          {
+            "cadres": 1,
+            "fichier": 1072,
+            "flags": 4,
+            "memoire": 1072
+          }
+        ],
+        "sha256": "7cbde455a3ee117a2167e1d0ad11af5ed716204139818daa1c0eebccf802e0b8"
+      },
+      "aller_retour_pair_ns": 15276375,
+      "domaines": {
+        "compteurs": {
+          "attach_1": 2,
+          "attach_2": 1,
+          "attach_3": 2,
+          "detach_1": 2,
+          "detach_2": 1,
+          "detach_3": 2,
+          "map_1": 14,
+          "map_2": 815,
+          "map_3": 45,
+          "traductions_1": 3776,
+          "traductions_2": 6376,
+          "traductions_3": 138,
+          "unmap_done_1": 14,
+          "unmap_done_2": 815,
+          "unmap_done_3": 45
+        },
+        "domaines_finaux": {},
+        "slots_retenus": []
+      },
+      "elf": "011d9f16ee774556e8482bd039166548206d1652a2526b6415de45ba41874928",
+      "fermeture": {
+        "credits": 8,
+        "rendus": 14,
+        "rx": 14,
+        "tx_complets": 2
+      },
+      "ipc": {
+        "ethernet": [
+          43,
+          53,
+          5,
+          12,
+          0,
+          0
+        ],
+        "ipv4": [
+          39,
+          30,
+          9,
+          3,
+          1,
+          2
+        ],
+        "pilote": [
+          38,
+          12,
+          3,
+          2,
+          0,
+          0
+        ]
+      },
+      "modele": "539a6c4cefa699a730ddbabf8855aff3d77f2e79d0610fa864da3b98975c66d5",
+      "pages_4k_port": {
+        "ouverture": 300,
+        "publication": 300
+      },
+      "qemu": {
+        "package": "",
+        "qemu": {
+          "major": 10,
+          "micro": 12,
+          "minor": 0
+        }
+      },
+      "succes": true,
+      "trames_invite_vers_pair": 2,
+      "trames_pair_vers_invite": 16,
+      "transport_client": 3,
+      "volume_relu_identique": true
+    },
+    "ipv4/q35": {
+      "acteur_charge": {
+        "octets": 763288,
+        "segments": [
+          {
+            "cadres": 4,
+            "fichier": 14597,
+            "flags": 5,
+            "memoire": 14597
+          },
+          {
+            "cadres": 1,
+            "fichier": 1336,
+            "flags": 4,
+            "memoire": 1336
+          }
+        ],
+        "sha256": "d7758a69bcc3e19f62c5b8f76ff84c846095d8f26da4cb1a78b023efd6b20367"
+      },
+      "aller_retour_pair_ns": 6174833,
+      "elf": "301e7c928ee96fdb649930cb244068e3f8f8aa57af86fb6e8a4311287037cbc7",
+      "fermeture": {
+        "credits": 8,
+        "rendus": 14,
+        "rx": 14,
+        "tx_complets": 2
+      },
+      "ipc": {
+        "ethernet": [
+          44,
+          53,
+          5,
+          12,
+          4,
+          0
+        ],
+        "ipv4": [
+          40,
+          30,
+          9,
+          3,
+          1,
+          2
+        ],
+        "pilote": [
+          38,
+          12,
+          3,
+          2,
+          0,
+          0
+        ]
+      },
+      "modele": "dea251a3cbbaf2d9bb1110b5ebea82ea44ee818875f7bbe7e7419f8e542c90ef",
+      "pages_4k_port": {
+        "ouverture": 300,
+        "publication": 300
+      },
+      "qemu": {
+        "package": "",
+        "qemu": {
+          "major": 11,
+          "micro": 3,
+          "minor": 1
+        }
+      },
+      "succes": true,
+      "temoin_q35": {
+        "ecritures": 0,
+        "intact": true,
+        "lectures": 0,
+        "octets_ecrits": 0,
+        "sha256_apres": "76ee60c983f4a37f6434b9742fe7f2358f31d5f018e467b669cacf8f32a6b2fa",
+        "sha256_avant": "76ee60c983f4a37f6434b9742fe7f2358f31d5f018e467b669cacf8f32a6b2fa"
+      },
+      "trames_invite_vers_pair": 2,
+      "trames_pair_vers_invite": 16,
+      "transport_client": 3
+    },
+    "reseau-data/arm": {
+      "acteur_charge": {
+        "octets": 772688,
+        "segments": [
+          {
+            "cadres": 7,
+            "fichier": 27088,
+            "flags": 5,
+            "memoire": 27088
+          },
+          {
+            "cadres": 1,
+            "fichier": 1384,
+            "flags": 4,
+            "memoire": 1384
+          }
+        ],
+        "sha256": "1443634574de9572a5d25bcf9da188ac7877d4d616a077008cc940ea21c4b745"
+      },
+      "aller_retour_pair_ns": [
+        7721958,
+        7648583,
+        7560167,
+        7617416
+      ],
+      "domaines": {
+        "compteurs": {
+          "attach_1": 2,
+          "attach_2": 1,
+          "attach_3": 2,
+          "detach_1": 2,
+          "detach_2": 1,
+          "detach_3": 2,
+          "map_1": 14,
+          "map_2": 818,
+          "map_3": 45,
+          "traductions_1": 3776,
+          "traductions_2": 6400,
+          "traductions_3": 449,
+          "unmap_done_1": 14,
+          "unmap_done_2": 818,
+          "unmap_done_3": 45
+        },
+        "domaines_finaux": {},
+        "slots_retenus": []
+      },
+      "elf": "7a8b5738be9395de0d2d1483e98acbdb1c30363e869af923fb2f038a6d570e68",
+      "fermeture": {
+        "credits": 8,
+        "rendus": 30,
+        "rx": 30,
+        "tx_complets": 20
+      },
+      "ipc": {
+        "ethernet": [
+          442,
+          444,
+          0,
+          0,
+          4,
+          0
+        ],
+        "pilote": [
+          359,
+          236,
+          0,
+          0,
+          2,
+          1
+        ],
+        "reseau": [
+          198,
+          206,
+          0,
+          0,
+          3,
+          2
+        ]
+      },
+      "memoire_etat_reseau": {
+        "cache_octets": 1024,
+        "correlations_octets": 504,
+        "etat_octets": 96,
+        "requetes": 9,
+        "voisins": 32
+      },
+      "modele": "539a6c4cefa699a730ddbabf8855aff3d77f2e79d0610fa864da3b98975c66d5",
+      "pages_4k_port": {
+        "ouverture": 301,
+        "publication": 302
+      },
+      "qemu": {
+        "package": "",
+        "qemu": {
+          "major": 10,
+          "micro": 12,
+          "minor": 0
+        }
+      },
+      "reception_reseau": {
+        "correspondances": 8,
+        "invalides": 6,
+        "reponses": 4,
+        "sans_demande": 4
+      },
+      "succes": true,
+      "trames_invite_vers_pair": 20,
+      "trames_pair_vers_invite": 32,
+      "transport_client": 1,
+      "volume_relu_identique": true
+    },
+    "reseau-data/q35": {
+      "acteur_charge": {
+        "octets": 773896,
+        "segments": [
+          {
+            "cadres": 6,
+            "fichier": 22629,
+            "flags": 5,
+            "memoire": 22629
+          },
+          {
+            "cadres": 1,
+            "fichier": 1728,
+            "flags": 4,
+            "memoire": 1728
+          }
+        ],
+        "sha256": "a69e720da6390c7b5d9a1fd14adb04c2d64a038729eaa2084b52915913d12d84"
+      },
+      "aller_retour_pair_ns": [
+        4750709,
+        4903917,
+        4805167,
+        4934958
+      ],
+      "elf": "ef3417f48b134715843c4bea41e7a15a1461454f9237dd2da0a60c014d1299f7",
+      "fermeture": {
+        "credits": 8,
+        "rendus": 30,
+        "rx": 30,
+        "tx_complets": 20
+      },
+      "ipc": {
+        "ethernet": [
+          442,
+          444,
+          0,
+          0,
+          4,
+          0
+        ],
+        "pilote": [
+          359,
+          235,
+          0,
+          0,
+          0,
+          0
+        ],
+        "reseau": [
+          198,
+          205,
+          0,
+          0,
+          1,
+          2
+        ]
+      },
+      "memoire_etat_reseau": {
+        "cache_octets": 1024,
+        "correlations_octets": 504,
+        "etat_octets": 96,
+        "requetes": 9,
+        "voisins": 32
+      },
+      "modele": "dea251a3cbbaf2d9bb1110b5ebea82ea44ee818875f7bbe7e7419f8e542c90ef",
+      "pages_4k_port": {
+        "ouverture": 301,
+        "publication": 301
+      },
+      "qemu": {
+        "package": "",
+        "qemu": {
+          "major": 11,
+          "micro": 3,
+          "minor": 1
+        }
+      },
+      "reception_reseau": {
+        "correspondances": 8,
+        "invalides": 6,
+        "reponses": 4,
+        "sans_demande": 4
+      },
+      "succes": true,
+      "temoin_q35": {
+        "ecritures": 0,
+        "intact": true,
+        "lectures": 0,
+        "octets_ecrits": 0,
+        "sha256_apres": "76ee60c983f4a37f6434b9742fe7f2358f31d5f018e467b669cacf8f32a6b2fa",
+        "sha256_avant": "76ee60c983f4a37f6434b9742fe7f2358f31d5f018e467b669cacf8f32a6b2fa"
+      },
+      "trames_invite_vers_pair": 20,
+      "trames_pair_vers_invite": 32,
+      "transport_client": 1
+    },
+    "reseau-revocation/arm": {
+      "acteur_charge": {
+        "octets": 772688,
+        "segments": [
+          {
+            "cadres": 7,
+            "fichier": 27088,
+            "flags": 5,
+            "memoire": 27088
+          },
+          {
+            "cadres": 1,
+            "fichier": 1384,
+            "flags": 4,
+            "memoire": 1384
+          }
+        ],
+        "sha256": "1443634574de9572a5d25bcf9da188ac7877d4d616a077008cc940ea21c4b745"
+      },
+      "domaines": {
+        "compteurs": {
+          "attach_1": 2,
+          "attach_2": 1,
+          "attach_3": 2,
+          "detach_1": 2,
+          "detach_2": 1,
+          "detach_3": 1,
+          "map_1": 14,
+          "map_2": 818,
+          "map_3": 45,
+          "traductions_1": 3771,
+          "traductions_2": 6400,
+          "traductions_3": 33,
+          "unmap_done_1": 14,
+          "unmap_done_2": 818,
+          "unmap_done_3": 31
+        },
+        "domaines_finaux": {
+          "56": 3
+        },
+        "slots_retenus": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ]
+      },
+      "elf": "791e861bfd7c7b7f1cd0e568ac82c7abe7afad85dcc5a55977f42757cb6b5d6a",
+      "ipc": {
+        "ethernet": [
+          30,
+          35,
+          3,
+          6,
+          4,
+          0
+        ],
+        "pilote": [
+          16,
+          7,
+          1,
+          2,
+          2,
+          1
+        ],
+        "reseau": [
+          28,
+          23,
+          5,
+          1,
+          3,
+          2
+        ]
+      },
+      "memoire_etat_reseau": {
+        "cache_octets": 1024,
+        "correlations_octets": 504,
+        "etat_octets": 96,
+        "requetes": 9,
+        "voisins": 32
+      },
+      "modele": "539a6c4cefa699a730ddbabf8855aff3d77f2e79d0610fa864da3b98975c66d5",
+      "pages_4k_port": {
+        "ouverture": 303,
+        "publication": 304
+      },
+      "qemu": {
+        "package": "",
+        "qemu": {
+          "major": 10,
+          "micro": 12,
+          "minor": 0
+        }
+      },
+      "succes": true,
+      "trames_invite_vers_pair": 2,
+      "trames_pair_vers_invite": 1,
+      "transport_client": 3,
+      "volume_relu_identique": true
+    },
+    "reseau-revocation/q35": {
+      "acteur_charge": {
+        "octets": 773896,
+        "segments": [
+          {
+            "cadres": 6,
+            "fichier": 22629,
+            "flags": 5,
+            "memoire": 22629
+          },
+          {
+            "cadres": 1,
+            "fichier": 1728,
+            "flags": 4,
+            "memoire": 1728
+          }
+        ],
+        "sha256": "a69e720da6390c7b5d9a1fd14adb04c2d64a038729eaa2084b52915913d12d84"
+      },
+      "elf": "944c6d387ef7dd60bc8d4a39db7c28322a28a3ff35d7d0c1d3f3a9c7bafd8cb1",
+      "ipc": {
+        "ethernet": [
+          30,
+          35,
+          3,
+          6,
+          4,
+          0
+        ],
+        "pilote": [
+          16,
+          6,
+          1,
+          2,
+          0,
+          0
+        ],
+        "reseau": [
+          28,
+          22,
+          5,
+          1,
+          1,
+          2
+        ]
+      },
+      "memoire_etat_reseau": {
+        "cache_octets": 1024,
+        "correlations_octets": 504,
+        "etat_octets": 96,
+        "requetes": 9,
+        "voisins": 32
+      },
+      "modele": "dea251a3cbbaf2d9bb1110b5ebea82ea44ee818875f7bbe7e7419f8e542c90ef",
+      "pages_4k_port": {
+        "ouverture": 303,
+        "publication": 303
+      },
+      "qemu": {
+        "package": "",
+        "qemu": {
+          "major": 11,
+          "micro": 3,
+          "minor": 1
+        }
+      },
+      "succes": true,
+      "temoin_q35": {
+        "ecritures": 0,
+        "intact": true,
+        "lectures": 0,
+        "octets_ecrits": 0,
+        "sha256_apres": "76ee60c983f4a37f6434b9742fe7f2358f31d5f018e467b669cacf8f32a6b2fa",
+        "sha256_avant": "76ee60c983f4a37f6434b9742fe7f2358f31d5f018e467b669cacf8f32a6b2fa"
+      },
+      "trames_invite_vers_pair": 2,
+      "trames_pair_vers_invite": 1,
+      "transport_client": 3
+    },
+    "reseau/arm": {
+      "acteur_charge": {
+        "octets": 772688,
+        "segments": [
+          {
+            "cadres": 7,
+            "fichier": 27088,
+            "flags": 5,
+            "memoire": 27088
+          },
+          {
+            "cadres": 1,
+            "fichier": 1384,
+            "flags": 4,
+            "memoire": 1384
+          }
+        ],
+        "sha256": "1443634574de9572a5d25bcf9da188ac7877d4d616a077008cc940ea21c4b745"
+      },
+      "aller_retour_pair_ns": [
+        1928750,
+        1745750,
+        1928375,
+        1726875
+      ],
+      "domaines": {
+        "compteurs": {
+          "attach_1": 2,
+          "attach_2": 1,
+          "attach_3": 2,
+          "detach_1": 2,
+          "detach_2": 1,
+          "detach_3": 2,
+          "map_1": 14,
+          "map_2": 818,
+          "map_3": 45,
+          "traductions_1": 3771,
+          "traductions_2": 6400,
+          "traductions_3": 449,
+          "unmap_done_1": 14,
+          "unmap_done_2": 818,
+          "unmap_done_3": 45
+        },
+        "domaines_finaux": {},
+        "slots_retenus": []
+      },
+      "elf": "70479e4854791796c74b2f552365f8788168fb8765b7c109a0c2d02cacc3581b",
+      "fermeture": {
+        "credits": 8,
+        "rendus": 30,
+        "rx": 30,
+        "tx_complets": 20
+      },
+      "ipc": {
+        "ethernet": [
+          199,
+          222,
+          40,
+          42,
+          0,
+          0
+        ],
+        "pilote": [
+          197,
+          83,
+          20,
+          20,
+          0,
+          0
+        ],
+        "reseau": [
+          137,
+          115,
+          22,
+          20,
+          1,
+          2
+        ]
+      },
+      "memoire_etat_reseau": {
+        "cache_octets": 1024,
+        "correlations_octets": 504,
+        "etat_octets": 96,
+        "requetes": 9,
+        "voisins": 32
+      },
+      "modele": "539a6c4cefa699a730ddbabf8855aff3d77f2e79d0610fa864da3b98975c66d5",
+      "pages_4k_port": {
+        "ouverture": 304,
+        "publication": 304
+      },
+      "qemu": {
+        "package": "",
+        "qemu": {
+          "major": 10,
+          "micro": 12,
+          "minor": 0
+        }
+      },
+      "reception_reseau": {
+        "correspondances": 8,
+        "invalides": 6,
+        "reponses": 4,
+        "sans_demande": 4
+      },
+      "succes": true,
+      "trames_invite_vers_pair": 20,
+      "trames_pair_vers_invite": 32,
+      "transport_client": 3,
+      "volume_relu_identique": true
+    },
+    "reseau/q35": {
+      "acteur_charge": {
+        "octets": 773896,
+        "segments": [
+          {
+            "cadres": 6,
+            "fichier": 22629,
+            "flags": 5,
+            "memoire": 22629
+          },
+          {
+            "cadres": 1,
+            "fichier": 1728,
+            "flags": 4,
+            "memoire": 1728
+          }
+        ],
+        "sha256": "a69e720da6390c7b5d9a1fd14adb04c2d64a038729eaa2084b52915913d12d84"
+      },
+      "aller_retour_pair_ns": [
+        1349083,
+        1115625,
+        1297375,
+        956666
+      ],
+      "elf": "7e6a446ed5d99827f1c40deeea46345bd0ba3f16c27d4a36a292ac1204067dc4",
+      "fermeture": {
+        "credits": 8,
+        "rendus": 30,
+        "rx": 30,
+        "tx_complets": 20
+      },
+      "ipc": {
+        "ethernet": [
+          199,
+          222,
+          40,
+          42,
+          0,
+          0
+        ],
+        "pilote": [
+          197,
+          84,
+          20,
+          20,
+          2,
+          1
+        ],
+        "reseau": [
+          137,
+          115,
+          22,
+          20,
+          1,
+          2
+        ]
+      },
+      "memoire_etat_reseau": {
+        "cache_octets": 1024,
+        "correlations_octets": 504,
+        "etat_octets": 96,
+        "requetes": 9,
+        "voisins": 32
+      },
+      "modele": "dea251a3cbbaf2d9bb1110b5ebea82ea44ee818875f7bbe7e7419f8e542c90ef",
+      "pages_4k_port": {
+        "ouverture": 303,
+        "publication": 303
+      },
+      "qemu": {
+        "package": "",
+        "qemu": {
+          "major": 11,
+          "micro": 3,
+          "minor": 1
+        }
+      },
+      "reception_reseau": {
+        "correspondances": 8,
+        "invalides": 6,
+        "reponses": 4,
+        "sans_demande": 4
+      },
+      "succes": true,
+      "temoin_q35": {
+        "ecritures": 0,
+        "intact": true,
+        "lectures": 0,
+        "octets_ecrits": 0,
+        "sha256_apres": "76ee60c983f4a37f6434b9742fe7f2358f31d5f018e467b669cacf8f32a6b2fa",
+        "sha256_avant": "76ee60c983f4a37f6434b9742fe7f2358f31d5f018e467b669cacf8f32a6b2fa"
+      },
+      "trames_invite_vers_pair": 20,
+      "trames_pair_vers_invite": 32,
+      "transport_client": 3
+    }
+  }
+}

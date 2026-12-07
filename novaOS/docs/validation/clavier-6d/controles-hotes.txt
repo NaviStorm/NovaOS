@@ -1,0 +1,245 @@
+[delivery-host.log]
+
+running 12 tests
+test ambiguous_endpoint_and_interface_are_rejected ... ok
+test azerty_qwerty_modifiers_and_shortcuts ... ok
+test detach_releases_every_key_and_modifier ... ok
+test discover_by_interface_and_endpoint ... ok
+test down_up_modifiers_and_permutation ... ok
+test independent_devices_and_composition ... ok
+test malformed_atomic_and_rollover ... ok
+test measured_user_decode ... input6d clock=host_monotonic unit=ns down_up=20000 p50=83 p99=84 keyboard_bytes=32 composer_bytes=8 set2_bytes=40
+ok
+test repeat_clock_release_and_overflow ... ok
+test set2_break_repeat_right_alt ... ok
+test supported_usages_do_not_escape_tables ... ok
+test wire_generation_and_session_isolation ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 12 tests
+test ambiguous_endpoint_and_interface_are_rejected ... ok
+test azerty_qwerty_modifiers_and_shortcuts ... ok
+test detach_releases_every_key_and_modifier ... ok
+test discover_by_interface_and_endpoint ... ok
+test down_up_modifiers_and_permutation ... ok
+test independent_devices_and_composition ... ok
+test malformed_atomic_and_rollover ... ok
+test measured_user_decode ... input6d clock=host_monotonic unit=ns down_up=20000 p50=42 p99=84 keyboard_bytes=32 composer_bytes=8 set2_bytes=40
+ok
+test repeat_clock_release_and_overflow ... ok
+test set2_break_repeat_right_alt ... ok
+test supported_usages_do_not_escape_tables ... ok
+test wire_generation_and_session_isolation ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+198 fonctions, 17 domaines, 48 sélecteurs, 3 paire(s) de fiches FR/EN
+.........
+----------------------------------------------------------------------
+Ran 9 tests in 0.455s
+
+OK
+
+[tests_calcul-aarch64.log]
+
+running 3 tests
+test mesure::tests::coherence_symetrique ... ok
+test mesure::tests::debordement_et_division ... ok
+test mesure::tests::ratio_architectural ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+[test_courtier-aarch64.log]
+
+running 9 tests
+test bulk_refuse_troncature_d_adresse_et_recyclage_de_tag ... ok
+test bulk_ordonne_les_trois_commandes_et_lie_leurs_reponses ... ok
+test debordements_et_recouvrements ... ok
+test sequence_longueur_et_reservation ... ok
+test bulk_rejette_csw_incertains_et_relecture_divergente ... ok
+test depot_entier_sept_secteurs_et_canaris ... ok
+test effets_incertains_condamnent_la_reservation ... ok
+test refus_avant_admission ... ok
+test origine_changee_ou_isolement_perdu_avant_transfert ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+[limites6c-aarch64.log]
+..
+----------------------------------------------------------------------
+Ran 2 tests in 0.118s
+
+OK
+
+[relecture6c-aarch64.log]
+absent absent 0 écriture(s)
+capacite-exacte nominal 4 écriture(s)
+clone clone 0 écriture(s)
+coupure coupure 1 écriture(s)
+cpu-1 nominal 4 écriture(s)
+cpu-16 nominal 4 écriture(s)
+cpu-2 nominal 4 écriture(s)
+cpu-4 nominal 4 écriture(s)
+cpu-8 nominal 4 écriture(s)
+expire expire 0 écriture(s)
+fat-corrompue fat-corrompue 0 écriture(s)
+incoherent incoherent 0 écriture(s)
+lecture-seule lecture-seule 0 écriture(s)
+partition-absente partition-absente 0 écriture(s)
+refus-r05 nominal 4 écriture(s)
+rejeu rejeu 0 écriture(s)
+retrait-apres-bail retrait-apres-bail 0 écriture(s)
+serie-1 nominal 4 écriture(s)
+serie-2 coupure 1 écriture(s)
+serie-3 nominal 4 écriture(s)
+serie-4 nominal 4 écriture(s)
+serie-5 nominal 4 écriture(s)
+serie-6 nominal 4 écriture(s)
+serie-7 nominal 4 écriture(s)
+serie-8 nominal 4 écriture(s)
+serie-9 sature 0 écriture(s)
+signature signature 0 écriture(s)
+substitution substitution 0 écriture(s)
+28 démarrages vérifiés
+
+[tests_calcul-x86_64.log]
+
+running 3 tests
+test mesure::tests::coherence_symetrique ... ok
+test mesure::tests::debordement_et_division ... ok
+test mesure::tests::ratio_architectural ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+[test_courtier-x86_64.log]
+
+running 9 tests
+test bulk_refuse_troncature_d_adresse_et_recyclage_de_tag ... ok
+test bulk_ordonne_les_trois_commandes_et_lie_leurs_reponses ... ok
+test debordements_et_recouvrements ... ok
+test bulk_rejette_csw_incertains_et_relecture_divergente ... ok
+test origine_changee_ou_isolement_perdu_avant_transfert ... ok
+test effets_incertains_condamnent_la_reservation ... ok
+test depot_entier_sept_secteurs_et_canaris ... ok
+test refus_avant_admission ... ok
+test sequence_longueur_et_reservation ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+[limites6c-x86_64.log]
+..
+----------------------------------------------------------------------
+Ran 2 tests in 0.164s
+
+OK
+
+[relecture6c-x86_64.log]
+absent absent 0 écriture(s)
+capacite-exacte nominal 4 écriture(s)
+clone clone 0 écriture(s)
+coupure coupure 1 écriture(s)
+cpu-1 nominal 4 écriture(s)
+cpu-16 nominal 4 écriture(s)
+cpu-2 nominal 4 écriture(s)
+cpu-4 nominal 4 écriture(s)
+cpu-8 nominal 4 écriture(s)
+expire expire 0 écriture(s)
+fat-corrompue fat-corrompue 0 écriture(s)
+incoherent incoherent 0 écriture(s)
+lecture-seule lecture-seule 0 écriture(s)
+partition-absente partition-absente 0 écriture(s)
+refus-r05 nominal 4 écriture(s)
+rejeu rejeu 0 écriture(s)
+retrait-apres-bail retrait-apres-bail 0 écriture(s)
+serie-1 nominal 4 écriture(s)
+serie-2 coupure 1 écriture(s)
+serie-3 nominal 4 écriture(s)
+serie-4 nominal 4 écriture(s)
+serie-5 nominal 4 écriture(s)
+serie-6 nominal 4 écriture(s)
+serie-7 nominal 4 écriture(s)
+serie-8 nominal 4 écriture(s)
+serie-9 sature 0 écriture(s)
+signature signature 0 écriture(s)
+substitution substitution 0 écriture(s)
+28 démarrages vérifiés
+
+[relecture6b1-arm64.log]
+1: 1 CPU, A00, 374784 pixels, delta SATA nul
+2: 2 CPU, A00, 374784 pixels, delta SATA nul
+4-smt: 4 CPU, A00, 374784 pixels, delta SATA nul
+6-discontinus: 6 CPU, A00, 374784 pixels, delta SATA nul
+8-smt: 8 CPU, A00, 374784 pixels, delta SATA nul
+16: 16 CPU, A00, 93696 pixels, delta SATA nul
+panne-5: 2 CPU, A01, 374784 pixels, delta SATA nul
+panne-6: 2 CPU, A02, 374784 pixels, delta SATA nul
+panne-7: 2 CPU, A03, 374784 pixels, delta SATA nul
+panne-8: 2 CPU, A04, 374784 pixels, delta SATA nul
+panne-9: 2 CPU, A05, 374784 pixels, delta SATA nul
+panne-10: 2 CPU, A06, 374784 pixels, delta SATA nul
+panne-11: 2 CPU, A07, 374784 pixels, delta SATA nul
+panne-12: 2 CPU, A00, 374784 pixels, delta SATA nul
+panne-13: 2 CPU, A00, 374784 pixels, delta SATA nul
+15 scénarios, comparaison IRQ0 des deux images, 6 régressions SMP et registre ABI vérifiés
+
+[relecture6b1-x86_64.log]
+1: 1 CPU, A00, 374784 pixels, delta SATA nul
+2: 2 CPU, A00, 374784 pixels, delta SATA nul
+4-smt: 4 CPU, A00, 374784 pixels, delta SATA nul
+6-discontinus: 6 CPU, A00, 374784 pixels, delta SATA nul
+8-smt: 8 CPU, A00, 374784 pixels, delta SATA nul
+16: 16 CPU, A00, 93696 pixels, delta SATA nul
+panne-5: 2 CPU, A01, 374784 pixels, delta SATA nul
+panne-6: 2 CPU, A02, 374784 pixels, delta SATA nul
+panne-7: 2 CPU, A03, 374784 pixels, delta SATA nul
+panne-8: 2 CPU, A04, 374784 pixels, delta SATA nul
+panne-9: 2 CPU, A05, 374784 pixels, delta SATA nul
+panne-10: 2 CPU, A06, 374784 pixels, delta SATA nul
+panne-11: 2 CPU, A07, 374784 pixels, delta SATA nul
+panne-12: 2 CPU, A00, 374784 pixels, delta SATA nul
+panne-13: 2 CPU, A00, 374784 pixels, delta SATA nul
+15 scénarios, comparaison IRQ0 des deux images, 6 régressions SMP et registre ABI vérifiés
+
+[archives6b1.log]
+image.sha256: OK
+memoire.json: OK
+novaos-live-x86_64.img.gz: OK
+observations.tar.gz: OK
+refus-irq-locale.png: OK
+verdict-16cpu.png: OK
+
+[archives6c.log]
+campagne.json: OK
+comparaisons-secteurs.json: OK
+coupure.json: OK
+cpu-1.json: OK
+cpu-16.json: OK
+cpu-2.json: OK
+cpu-4-smt.json: OK
+cpu-8-smt.json: OK
+deconnexion.json: OK
+dernier.json: OK
+deux-medias.json: OK
+disque.json: OK
+ecran-nominal.png: OK
+ecran-sans-bail.png: OK
+exemples.zip: OK
+fat-corrompue.json: OK
+fichiers-natifs.zip: OK
+firmware.sha256: OK
+interruption-vm.json: OK
+lecteurs.json: OK
+lecture-seule.json: OK
+mesures.json: OK
+pannes.json: OK
+partition-absente.json: OK
+pixels.json: OK
+qualification-native.zip: OK
+r05.json: OK
+recus-natifs.zip: OK
+sature.json: OK
+substitution.json: OK
+transition.json: OK
+vtd.json: OK

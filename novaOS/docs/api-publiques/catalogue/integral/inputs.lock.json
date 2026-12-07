@@ -1,0 +1,132 @@
+{
+  "Windows.winmd": {
+    "bytes": 7321600,
+    "sha256": "c3088f561534e1d6f7318f81816c3e6feea554ccfd7065769df0e3dcf871bfe9",
+    "url": "https://raw.githubusercontent.com/microsoft/windows-rs/db06b51c2ebb743efb544d40e3064efa49f28d38/crates/libs/bindgen/default/Windows.winmd"
+  },
+  "cl-3.1.2.xml": {
+    "bytes": 533908,
+    "sha256": "c24f63ad9aa5776fe67808926ae85613248ebbeefa7373fceb406a0bd12ce016",
+    "url": "https://raw.githubusercontent.com/KhronosGroup/OpenCL-Docs/219be24fc8947c68ee45b4d25b55a92b8f799f29/xml/cl.xml"
+  },
+  "cl.xml": {
+    "bytes": 491897,
+    "sha256": "d14890689e43ab4165166232d097d6325db29ef24347ad7298590a4845e34294",
+    "url": "https://raw.githubusercontent.com/KhronosGroup/OpenCL-Docs/v3.0.16/xml/cl.xml"
+  },
+  "gl.xml": {
+    "bytes": 2774722,
+    "sha256": "b9ca2cfa5c676e901c20d34af3407f1687cde0f1336a5ff7a8974d04c7494ad3",
+    "url": "https://raw.githubusercontent.com/KhronosGroup/OpenGL-Registry/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml"
+  },
+  "glibc-2.40.tar.xz": {
+    "bytes": 18752204,
+    "sha256": "19a890175e9263d748f627993de6f4b1af9cd21e03f080e4bfb3a1fac10205a2",
+    "url": "https://ftp.gnu.org/gnu/glibc/glibc-2.40.tar.xz"
+  },
+  "glx.xml": {
+    "bytes": 115192,
+    "sha256": "e977a1518ad70bde5fd25bf29941361cc7ef76836e2611d8ddcd625b3209a598",
+    "url": "https://raw.githubusercontent.com/KhronosGroup/OpenGL-Registry/6af574a14089ccfee87efe230ebcdd8742859813/xml/glx.xml"
+  },
+  "libc6-dev_2.41-12+deb13u5_amd64.deb": {
+    "bytes": 1991168,
+    "sha256": "858f4d477cc39324f3c6582cdebcf38928fb385bb17b40518c77a7dccd296428",
+    "url": "https://deb.debian.org/debian/pool/main/g/glibc/libc6-dev_2.41-12+deb13u5_amd64.deb"
+  },
+  "libc6-dev_2.41-12+deb13u5_arm64.deb": {
+    "bytes": 1626676,
+    "sha256": "ff13ef61799ef4a9526a9e9568a8b91311f25f4211ea2ab1dd63028c000b0451",
+    "url": "https://deb.debian.org/debian/pool/main/g/glibc/libc6-dev_2.41-12+deb13u5_arm64.deb"
+  },
+  "libgtk-4-dev_4.18.6+ds-2_amd64.deb": {
+    "bytes": 996596,
+    "sha256": "a9db8c8376d44c85e33454f4f96a815da031af2bd78ebe2dbb1d9d974881cbf9",
+    "url": "https://deb.debian.org/debian/pool/main/g/gtk4/libgtk-4-dev_4.18.6+ds-2_amd64.deb"
+  },
+  "libgtk-4-dev_4.18.6+ds-2_arm64.deb": {
+    "bytes": 996636,
+    "sha256": "cfbe1832bc74406eb54614022735404c25e1acbaddeab6cb358838c24bd2225d",
+    "url": "https://deb.debian.org/debian/pool/main/g/gtk4/libgtk-4-dev_4.18.6+ds-2_arm64.deb"
+  },
+  "libsqlite3-dev_3.46.1-7+deb13u2_amd64.deb": {
+    "bytes": 1109400,
+    "sha256": "56e1945d52292b506c1f0bcb77543fea289ccee857c478dcddded40226e1594d",
+    "url": "https://deb.debian.org/debian/pool/main/s/sqlite3/libsqlite3-dev_3.46.1-7+deb13u2_amd64.deb"
+  },
+  "libsqlite3-dev_3.46.1-7+deb13u2_arm64.deb": {
+    "bytes": 1060688,
+    "sha256": "094aabe9e348895d14e1ec3d33fcb261df7722f33eca15c9318a4a880ea17a95",
+    "url": "https://deb.debian.org/debian/pool/main/s/sqlite3/libsqlite3-dev_3.46.1-7+deb13u2_arm64.deb"
+  },
+  "libssl-dev_3.5.9-1~deb13u1_amd64.deb": {
+    "bytes": 2975776,
+    "sha256": "9988be213bb31bb87b07a61e6e201b1b570b500a607e4449725442add3a4d3e8",
+    "url": "https://deb.debian.org/debian/pool/main/o/openssl/libssl-dev_3.5.9-1~deb13u1_amd64.deb"
+  },
+  "libssl-dev_3.5.9-1~deb13u1_arm64.deb": {
+    "bytes": 3406728,
+    "sha256": "465ce1c3fb062bdfda604213697a4edd2f2308c117c502351b6ab479623b8e21",
+    "url": "https://deb.debian.org/debian/pool/main/o/openssl/libssl-dev_3.5.9-1~deb13u1_arm64.deb"
+  },
+  "libuv1-dev_1.50.0-2_amd64.deb": {
+    "bytes": 189372,
+    "sha256": "a638490607f08b4369b2515c013ced6b33dabecbf985b0a1629d4ad53ec9c9d2",
+    "url": "https://deb.debian.org/debian/pool/main/libu/libuv1/libuv1-dev_1.50.0-2_amd64.deb"
+  },
+  "libuv1-dev_1.50.0-2_arm64.deb": {
+    "bytes": 186476,
+    "sha256": "200e87135257be04cd52abc47f0842e04a3551b2251fa1e52c2f0d3e6b07287b",
+    "url": "https://deb.debian.org/debian/pool/main/libu/libuv1/libuv1-dev_1.50.0-2_arm64.deb"
+  },
+  "linux-6.12.tar.xz": {
+    "bytes": 147906904,
+    "sha256": "b1a2562be56e42afb3f8489d4c2a7ac472ac23098f1ef1c1e40da601f54625eb",
+    "url": "https://cdn.kernel.org/pub/linux/kernel/v6.x/linux-6.12.tar.xz"
+  },
+  "linux-libc-dev_6.12.117-1_all.deb": {
+    "bytes": 3085840,
+    "sha256": "8b4848725a2705e5b1612f2135c44300716690ba762368ab87df127e9a5ed416",
+    "url": "https://deb.debian.org/debian/pool/main/l/linux/linux-libc-dev_6.12.117-1_all.deb"
+  },
+  "man-pages-posix-2003-a.tar.xz": {
+    "bytes": 893996,
+    "sha256": "9a832c25e9ec6693f5189e5c005f323d7fc76c7f49d4575009062daf23630ec1",
+    "url": "https://www.kernel.org/pub/linux/docs/man-pages/man-pages-posix/man-pages-posix-2003-a.tar.xz"
+  },
+  "man-pages-posix-2013-a.tar.xz": {
+    "bytes": 930736,
+    "sha256": "19633a5c75ff7deab35b1d2c3d5b7748e7bd4ef4ab598b647bb7e7f60b90a808",
+    "url": "https://www.kernel.org/pub/linux/docs/man-pages/man-pages-posix/man-pages-posix-2013-a.tar.xz"
+  },
+  "man-pages-posix-2017-a.tar.xz": {
+    "bytes": 935196,
+    "sha256": "ce67bb25b5048b20dad772e405a83f4bc70faf051afa289361c81f9660318bc3",
+    "url": "https://www.kernel.org/pub/linux/docs/man-pages/man-pages-posix/man-pages-posix-2017-a.tar.xz"
+  },
+  "musl.tar.gz": {
+    "bytes": 1080786,
+    "sha256": "a9a118bbe84d8764da0ea0d28b3ab3fae8477fc7e4085d90102b8596fc7c75e4",
+    "url": "https://musl.libc.org/releases/musl-1.2.5.tar.gz"
+  },
+  "vk-1.4.363.xml": {
+    "bytes": 3312019,
+    "sha256": "55ec60950cfb18c3575dcf5fd52741b2bb70eb1e466408f803a91049973ee6fb",
+    "url": "https://raw.githubusercontent.com/KhronosGroup/Vulkan-Headers/6802bb4733b63ed5efd3adb308a6c885ef180ea1/registry/vk.xml"
+  },
+  "vk.xml": {
+    "bytes": 2584678,
+    "sha256": "cdc584c44fec9c6643f79742a65aead63b8f9c51c395ac8c4b54dc60817ffd61",
+    "url": "https://raw.githubusercontent.com/KhronosGroup/Vulkan-Headers/v1.3.296/registry/vk.xml"
+  },
+  "wgl.xml": {
+    "bytes": 104356,
+    "sha256": "9172b2f34cff8eb19ee5c1651b040019c0290a7075679df3a6da2a5f6ffd1f73",
+    "url": "https://raw.githubusercontent.com/KhronosGroup/OpenGL-Registry/6af574a14089ccfee87efe230ebcdd8742859813/xml/wgl.xml"
+  },
+  "winmd-71.0.45-preview.nupkg": {
+    "bytes": 6669399,
+    "sha256": "c26f8ac7190dcd5599d074b534c5e2c1860cca84e107a63090ac22aceb7ad556",
+    "url": "https://api.nuget.org/v3-flatcontainer/microsoft.windows.sdk.win32metadata/71.0.45-preview/microsoft.windows.sdk.win32metadata.71.0.45-preview.nupkg"
+  }
+}

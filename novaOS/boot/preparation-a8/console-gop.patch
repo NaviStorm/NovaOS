@@ -1,0 +1,266 @@
+--- a/common/drivers/gop.c
++++ b/common/drivers/gop.c
+@@ -17 +17 @@
+-    while ((compound_mask & (1 << 31)) == 0) {
++    while ((compound_mask & (1u << 31)) == 0) {
+@@ -56,12 +56,3 @@
+-static bool mode_to_fb_info(struct fb_info *ret, EFI_GRAPHICS_OUTPUT_PROTOCOL *gop, size_t mode) {
+-    EFI_STATUS status;
+-
+-    EFI_GRAPHICS_OUTPUT_MODE_INFORMATION *mode_info;
+-    UINTN mode_info_size;
+-
+-    status = gop->QueryMode(gop, mode, &mode_info_size, &mode_info);
+-
+-    if (status) {
+-        return false;
+-    }
+-
++static bool decode_mode(struct fb_info *ret, const EFI_GRAPHICS_OUTPUT_MODE_INFORMATION *mode_info, size_t mode) {
++    if (!mode_info || !mode_info->HorizontalResolution || !mode_info->VerticalResolution)
++        return false;
+@@ -93,0 +85,3 @@
++            uint32_t r=mode_info->PixelInformation.RedMask, g=mode_info->PixelInformation.GreenMask;
++            uint32_t b=mode_info->PixelInformation.BlueMask, a=mode_info->PixelInformation.ReservedMask;
++            if ((r&g) || (r&b) || (g&b) || ((r|g|b)&a)) return false;
+@@ -112,0 +107,7 @@
++    if (ret->framebuffer_bpp!=32 || ret->red_mask_size!=8 || ret->green_mask_size!=8 ||
++        ret->blue_mask_size!=8 || (ret->red_mask_shift|ret->green_mask_shift|ret->blue_mask_shift)%8)
++        return false;
++    if (mode_info->PixelFormat==PixelBitMask &&
++        (mode_info->PixelInformation.RedMask!=(0xffu<<ret->red_mask_shift) ||
++         mode_info->PixelInformation.GreenMask!=(0xffu<<ret->green_mask_shift) ||
++         mode_info->PixelInformation.BlueMask!=(0xffu<<ret->blue_mask_shift))) return false;
+@@ -114 +115 @@
+-    ret->framebuffer_pitch = mode_info->PixelsPerScanLine * (ret->framebuffer_bpp / 8);
++    ret->framebuffer_pitch = (uint64_t)mode_info->PixelsPerScanLine * (ret->framebuffer_bpp / 8);
+@@ -122,0 +124,9 @@
++}
++
++static bool mode_to_fb_info(struct fb_info *ret, EFI_GRAPHICS_OUTPUT_PROTOCOL *gop, size_t mode) {
++    EFI_GRAPHICS_OUTPUT_MODE_INFORMATION *info=NULL;
++    UINTN n=0;
++    if (gop->QueryMode(gop,mode,&n,&info)) return false;
++    bool ok=info && n>=sizeof(*info) && decode_mode(ret,info,mode);
++    if (info) gBS->FreePool(info);
++    return ok;
+@@ -174,9 +184,11 @@
+-    // Recalculate pitch from gop->Mode->Info, as some firmware (e.g. Apple
+-    // Macs) report incorrect PixelsPerScanLine via QueryMode.
+-    ret->framebuffer_pitch = gop->Mode->Info->PixelsPerScanLine * (ret->framebuffer_bpp / 8);
+-
+-    if (!validate_pitch(ret, mode)) {
+-        return false;
+-    }
+-
+-    ret->framebuffer_addr = gop->Mode->FrameBufferBase;
++    if (!gop->Mode || gop->Mode->Mode!=mode || gop->Mode->SizeOfInfo<sizeof(*gop->Mode->Info) ||
++        !decode_mode(ret,gop->Mode->Info,mode)) return false;
++    if (width && (width!=ret->framebuffer_width || height!=ret->framebuffer_height)) return false;
++    ret->framebuffer_addr=gop->Mode->FrameBufferBase;
++    uint64_t pitch=ret->framebuffer_pitch, rows=ret->framebuffer_height;
++    if (!ret->framebuffer_addr || ret->framebuffer_addr%4 || rows>UINT64_MAX/pitch ||
++        rows*pitch>gop->Mode->FrameBufferSize || ret->framebuffer_addr>UINT64_MAX-rows*pitch) return false;
++    for (size_t i=0;i<fbs_count;i++) {
++        uint64_t end=fbs[i].framebuffer_addr+fbs[i].framebuffer_pitch*fbs[i].framebuffer_height;
++        if (ret->framebuffer_addr<end && fbs[i].framebuffer_addr<ret->framebuffer_addr+rows*pitch) return false;
++    }
+@@ -192,23 +204,17 @@
+-    struct fb_info *ret = ext_mem_alloc(modes_count * sizeof(struct fb_info));
+-
+-    size_t actual_count = 0;
+-    for (size_t i = 0; i < modes_count; i++) {
+-        if (mode_to_fb_info(&ret[actual_count], gop, i)) {
+-            actual_count++;
+-        }
+-    }
+-
+-    struct fb_info *tmp = ext_mem_alloc(actual_count * sizeof(struct fb_info));
+-    memcpy(tmp, ret, actual_count * sizeof(struct fb_info));
+-
+-    pmm_free(ret, modes_count * sizeof(struct fb_info));
+-    ret = tmp;
+-
+-    *count = actual_count;
+-    return ret;
+-}
+-
+-#define MAX_PRESET_MODES 128
+-no_unwind static int preset_modes[MAX_PRESET_MODES];
+-no_unwind static bool setmode_called[MAX_PRESET_MODES];
+-no_unwind static bool preset_modes_initialised = false;
++    struct fb_info m={0};
++    size_t accepted=0;
++    for (size_t i=0;i<modes_count;i++) {
++        if (mode_to_fb_info(&m,gop,i)) accepted++;
++    }
++    *count=0;
++    if (!accepted || accepted>SIZE_MAX/sizeof(m)) return NULL;
++    struct fb_info *list=ext_mem_alloc(accepted*sizeof(m));
++    for (size_t i=0;i<modes_count;i++) {
++        if (!mode_to_fb_info(&m,gop,i)) continue;
++        if (*count==accepted) {
++            pmm_free(list,accepted*sizeof(m)); *count=0; return NULL;
++        }
++        list[(*count)++]=m;
++    }
++    return list;
++}
+@@ -218,8 +223,0 @@
+-    if (preset_modes_initialised == false) {
+-        for (size_t i = 0; i < MAX_PRESET_MODES; i++) {
+-            preset_modes[i] = -1;
+-            setmode_called[i] = false;
+-        }
+-        preset_modes_initialised = true;
+-    }
+-
+@@ -251,0 +250 @@
++    if (handles_count>SIZE_MAX/sizeof(struct fb_info)) {pmm_free(handles,handles_size); *_fbs_count=0; return;}
+@@ -254,14 +252,0 @@
+-    const struct resolution fallback_resolutions[] = {
+-        { 0,    0,   0  },   // Overridden by EDID
+-        { 0,    0,   0  },   // Overridden by preset
+-        { 1024, 768, 32 },
+-        { 800,  600, 32 },
+-        { 640,  480, 32 },
+-        { 1024, 768, 24 },
+-        { 800,  600, 24 },
+-        { 640,  480, 24 },
+-        { 1024, 768, 16 },
+-        { 800,  600, 16 },
+-        { 640,  480, 16 }
+-    };
+-
+@@ -269 +254 @@
+-    for (size_t i = 0; i < handles_count && i < MAX_PRESET_MODES; i++) {
++    for (size_t i = 0; i < handles_count; i++) {
+@@ -271,5 +255,0 @@
+-
+-        uint64_t _target_width = target_width;
+-        uint64_t _target_height = target_height;
+-        uint64_t _target_bpp = target_bpp;
+-
+@@ -294 +274 @@
+-            setmode_called[i] = true;
++
+@@ -303,60 +283,34 @@
+-        if (preset_modes[i] == -1) {
+-            preset_modes[i] = gop->Mode->Mode;
+-        }
+-
+-        fb->edid = get_edid_info(handles[i]);
+-
+-        UINTN modes_count = gop->Mode->MaxMode;
+-
+-        size_t current_fallback = 0;
+-
+-        if (!_target_width || !_target_height || !_target_bpp) {
+-            goto fallback;
+-        } else {
+-            printv("gop: Requested resolution of %ux%ux%u\n",
+-                   _target_width, _target_height, _target_bpp);
+-        }
+-
+-retry:
+-        for (size_t j = 0; j < modes_count; j++) {
+-            if (try_mode(fb, gop, j, _target_width, _target_height, _target_bpp, *ret, fbs_count, &setmode_called[i])) {
+-                goto success;
+-            }
+-        }
+-
+-fallback:
+-        if (current_fallback == 0) {
+-            current_fallback++;
+-
+-            if (fb->edid != NULL) {
+-                uint64_t edid_width = (uint64_t)fb->edid->det_timing_desc1[2];
+-                         edid_width += ((uint64_t)fb->edid->det_timing_desc1[4] & 0xf0) << 4;
+-                uint64_t edid_height = (uint64_t)fb->edid->det_timing_desc1[5];
+-                         edid_height += ((uint64_t)fb->edid->det_timing_desc1[7] & 0xf0) << 4;
+-                if (edid_width >= mode_info->HorizontalResolution
+-                 && edid_height >= mode_info->VerticalResolution) {
+-                    _target_width = edid_width;
+-                    _target_height = edid_height;
+-                    _target_bpp = 32;
+-                    goto retry;
+-                }
+-            }
+-        }
+-
+-        if (current_fallback == 1) {
+-            current_fallback++;
+-
+-            if (try_mode(fb, gop, preset_modes[i], 0, 0, 0, *ret, fbs_count, &setmode_called[i])) {
+-                goto success;
+-            }
+-        }
+-
+-        if (current_fallback < SIZEOF_ARRAY(fallback_resolutions)) {
+-            _target_width = fallback_resolutions[current_fallback].width;
+-            _target_height = fallback_resolutions[current_fallback].height;
+-            _target_bpp = fallback_resolutions[current_fallback].bpp;
+-
+-            current_fallback++;
+-            goto retry;
+-        }
+-
++        gBS->FreePool(mode_info);
++        if (!gop->Mode || !gop->Mode->MaxMode) continue;
++        size_t active=gop->Mode->Mode, count=gop->Mode->MaxMode;
++        bool started=true;
++        fb->edid=get_edid_info(handles[i]);
++        uint64_t w=0,h=0;
++        if (fb->edid && (fb->edid->dpms_flags&2)) {
++            const uint8_t *d=fb->edid->det_timing_desc1;
++            if (d[0] || d[1]) {
++                w=d[2]+((uint64_t)(d[4]&0xf0)<<4);
++                h=d[5]+((uint64_t)(d[7]&0xf0)<<4);
++            }
++        }
++        size_t best=count;
++        uint64_t best_area=0;
++        for (size_t j=0;j<count;j++) {
++            struct fb_info m={0};
++            if (!mode_to_fb_info(&m,gop,j)) continue;
++            uint64_t area=m.framebuffer_width*m.framebuffer_height;
++            if (area>best_area || (area==best_area && j==active)) {
++                best=j; best_area=area;
++            }
++        }
++        // Native EDID, explicit request, largest compatible, original, remaining modes.
++        for (unsigned pass=0;pass<5;pass++) {
++            for (size_t j=0;j<count;j++) {
++                uint64_t x=0,y=0;
++                if (pass==0) { if (!w || !h) break; x=w; y=h; }
++                if (pass==1) { if (!target_width || !target_height || target_bpp!=32) break;
++                    x=target_width; y=target_height; }
++                if ((pass==2 && j!=best) || (pass==3 && j!=active)) continue;
++                if (try_mode(fb,gop,j,x,y,32,*ret,fbs_count,&started)) goto success;
++            }
++        }
+--- a/common/drivers/edid.c
++++ b/common/drivers/edid.c
+@@ -66 +66 @@
+-    if (edid->SizeOfEdid < sizeof(struct edid_info_struct))
++    if (!edid || !edid->Edid || edid->SizeOfEdid < 128)
+@@ -68,6 +68,13 @@
+-
+-    memcpy(buf, edid->Edid, sizeof(struct edid_info_struct));
+-
+-    for (size_t i = 0; i < sizeof(struct edid_info_struct); i++)
+-        if (((uint8_t *)buf)[i] != 0)
+-            goto success;
++    const uint8_t *raw = edid->Edid;
++    const uint8_t header[8] = {0,255,255,255,255,255,255,0};
++    size_t blocks = 1u + raw[126];
++    if (edid->SizeOfEdid != 128 * blocks || memcmp(raw, header, 8) ||
++        raw[18] != 1 || raw[19] > 4)
++        goto fail;
++    for (size_t block = 0; block < blocks; block++) {
++        uint8_t sum = 0;
++        for (size_t i = 0; i < 128; i++) sum += raw[128*block+i];
++        if (sum) goto fail;
++    }
++    memcpy(buf, raw, sizeof *buf);
++    goto success;

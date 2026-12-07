@@ -1,5 +1,7 @@
 # VFS — frontières de confiance et invariants vérifiables
 
+Pour la cible serveur v0.30.0, NovaKeyStore porte la garde centralisée des clés et secrets. NovaAuth identifie le principal. Le VFS conserve les autorisations par objet et par vue. Une sauvegarde ancienne d’une vue ou d’une politique ne vaut pas droit de déchiffrer après révocation. La preuve de fraîcheur et la récupération de la clé sont des obligations distinctes de la cohérence d’une image P9. [Contrat NovaKeyStore FR](../../novaOS/docs/novakeystore/contrat.fr.md) · [EN](../../novaOS/docs/novakeystore/contrat.en.md)
+
 Le modèle vise des processus mutuellement méfiants sur les machines mono-CPU x86_64 et AArch64 du commit `9cc2917`. Un client peut choisir tous les octets d’un message, deviner les numéros d’un autre client, remplir sa file, se taire après un commit ou provoquer sa propre faute. Le lanceur, le micro-noyau, le VFS, NovaFS et la chaîne bloc du volume privé font partie de la base de confiance. La politique protège le contenu d’un client contre un autre processus ordinaire. Un client autorisé à lire ses données peut les communiquer volontairement. [Menaces et garanties du transport](../../novaOS/docs/ipc-security.md) · [Sessions VFS proposées](vfs-architecture.md)
 
 ## Répartition de l’autorité

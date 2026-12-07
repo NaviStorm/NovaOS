@@ -1,0 +1,44 @@
+test_end_and_width (__main__.Geometry.test_end_and_width) ... ok
+test_intervals (__main__.Geometry.test_intervals) ... ok
+test_placement_against_enumeration (__main__.Geometry.test_placement_against_enumeration) ... ok
+test_pmr_truth_table (__main__.Geometry.test_pmr_truth_table) ... ok
+test_real_reservations_synthetic_targets (__main__.Geometry.test_real_reservations_synthetic_targets) ... ok
+test_small_space_byte_oracle (__main__.Geometry.test_small_space_byte_oracle) ... ok
+test_acs_mask_unreachable (__main__.Routes.test_acs_mask_unreachable) ... ok
+test_cut_oracle (__main__.Routes.test_cut_oracle) ... ok
+test_direct_paths_and_aliases (__main__.Routes.test_direct_paths_and_aliases) ... ok
+test_published_samples (__main__.Routes.test_published_samples) ... ok
+test_all_frame_barrier_histories (__main__.Transition.test_all_frame_barrier_histories) ... ok
+test_conditional_success (__main__.Transition.test_conditional_success) ... ok
+test_every_missing_obligation (__main__.Transition.test_every_missing_obligation) ... ok
+test_geometry_and_peers (__main__.Transition.test_geometry_and_peers) ... ok
+test_history_and_order (__main__.Transition.test_history_and_order) ... ok
+test_late_access_and_rights (__main__.Transition.test_late_access_and_rights) ... ok
+test_negative_controls_against_shortcuts (__main__.Transition.test_negative_controls_against_shortcuts) ... ok
+test_topology_change_and_failure (__main__.Transition.test_topology_change_and_failure) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.075s
+
+OK
+Placement cases: 5985
+Geometry cases: 5120
+Directed cut cases: 729
+Dynabook HAW=39 flags=05 opt_in=1
+  RMRR [64000000,68800000) SID=0010 bytes=75497472
+  fed84000 VER=10 CAP=d2008c40660462 ECAP=f050da GSTS=40000000
+  fed85000 VER=10 CAP=d2008c40660462 ECAP=f050da GSTS=40000000
+  fed90000 VER=40 CAP=1c0000c40660462 ECAP=29a00f0505e GSTS=40000000
+  fed91000 VER=10 CAP=d2008c40660462 ECAP=f050da GSTS=40000000
+  PMR,DR,DW,QI,IR advertised. ESRTPS,ADMS not advertised.
+  Historical sample only. PMEN, ranges and continuous protection UNKNOWN.
+MSI HAW=39 flags=03 opt_in=0
+  RMRR [7a284000,7a2a4000) SID=00a0 bytes=131072
+  RMRR [7b800000,80000000) SID=0010 bytes=75497472
+  fed90000 VER=10 CAP=1c0000c40660462 ECAP=7e3ff0505e GSTS=00000000
+  fed91000 VER=10 CAP=d2008c40660462 ECAP=f050da GSTS=00000000
+  PMR,DR,DW,QI,IR advertised. ESRTPS,ADMS not advertised.
+  Historical sample only. PMEN, ranges and continuous protection UNKNOWN.
+Private originals: not opened (public replay)
+Continuity traces: 256 eligible in model: 1
+Single missing interval obligations: 205

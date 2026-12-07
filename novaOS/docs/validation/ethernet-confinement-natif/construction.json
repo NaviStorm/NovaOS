@@ -1,0 +1,27 @@
+{
+  "alloue": 9207808,
+  "ancien": "a26ce854c69095daad097db70dae4615b6959baedc709abd7139b15bde7a2d1a",
+  "archive": "0bdca7a4cce88992f3adfc0a5cfca592f383172a8db3ef58856a904bdb06d139",
+  "armvirt_historique": {
+    "archive": "bec2480f68e2c532f019304f2ea402a4a746abee76fab09ab267ac497201c67f",
+    "elf": "1511d7c338f314a26a99a1bf11cd735066d54963bb2430af516a2c79f5a135d3",
+    "gic": 2,
+    "iso": "d9f23fd2bb595d068ed95a423f58a5bb456edd01d69585e1676123dc77f9670d"
+  },
+  "capacite": 4005560320,
+  "compact": "a7340c1de3967c13dea5a207a6c66fa351e239105decb48bc79b1cbbe8ff8ddc",
+  "constructions": [
+    "0bdca7a4cce88992f3adfc0a5cfca592f383172a8db3ef58856a904bdb06d139",
+    "0bdca7a4cce88992f3adfc0a5cfca592f383172a8db3ef58856a904bdb06d139"
+  ],
+  "empreinte_rom": "27df1816e31da365ae396dedf7576522d8b290946f9bab3e22863a9c9ec57014",
+  "esp": {
+    "BOOTX64.EFI": "87629ec0a8eb2af4622727100251566cfa0a8a290e8d8256f04ebcacded8a5b8",
+    "NOVAOS.ELF": "51556e20c82b23b5a02ad497d87ab2bf7c67cba927270471beb9b629c884dcea",
+    "TIERS.TXT": "0da4f91a7e65e967275efba21155ef2e275b54b2cc0bf0eb29df0e8431ad4e57",
+    "limine.conf": "a0f0c8ddf815c48548f66664bb3ad360de5848d4a3b3783a0d7af101e7e9ae64"
+  },
+  "limine": "10.8.5",
+  "qemu": "QEMU emulator version 11.1.3",
+  "restauration": "0bdca7a4cce88992f3adfc0a5cfca592f383172a8db3ef58856a904bdb06d139"
+}

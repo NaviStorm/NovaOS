@@ -1,0 +1,127 @@
+{
+  "historique": {
+    "duree_ms": 142270,
+    "livrees": 608,
+    "livres_sha256": "6b1bc87a982dea055ff88c48a61a7a689f978c6e64ded9f6d919bc44251dba3f",
+    "pendant_perte": true,
+    "pertes_tx_base_un": [
+      7,
+      8,
+      25
+    ],
+    "reprises_pcap": [
+      {
+        "delai_us": 2439556,
+        "livree": 160,
+        "perdue": 25
+      }
+    ],
+    "retransmission_ms": 2439,
+    "silence_ms": 124031,
+    "tours": [
+      96,
+      96,
+      96
+    ],
+    "trames": 930,
+    "tx": 611,
+    "vers_invite": 319
+  },
+  "prolonge": {
+    "doublons_en_transit": 0,
+    "duree_ms": 157306,
+    "graine": "f37c60a0f06c1161dab6036bb8591d611e478923fcba2c08fd5ed4e2ed181a4b",
+    "livrees": 1495,
+    "livres_sha256": "cfb858c5dab4af0ddf3b1b684156e244a1c48b5b5df0c5f5637d0ec35fcdfa00",
+    "octets_v6": [
+      5838,
+      1628,
+      1596,
+      2574
+    ],
+    "pertes_tx_base_un": [
+      7,
+      8,
+      30,
+      38
+    ],
+    "progression_pendant_pertes": true,
+    "reprises_ms": {
+      "4": 2862,
+      "6": 2676
+    },
+    "reprises_pcap": [
+      {
+        "delai_us": 2862941,
+        "livree": 224,
+        "perdue": 30
+      },
+      {
+        "delai_us": 2677210,
+        "livree": 225,
+        "perdue": 38
+      }
+    ],
+    "retrait_route": true,
+    "serveurs_t2": [
+      "192.0.2.5",
+      "fe80::5"
+    ],
+    "silence_ms": 124008,
+    "syn_quota": 2,
+    "tours": [
+      96,
+      240,
+      72,
+      64,
+      128
+    ],
+    "trames": 2141,
+    "tx": 1499,
+    "vers_invite": 642
+  },
+  "suite": {
+    "duree_ms": 142286,
+    "livrees": 608,
+    "livres_sha256": "1f553c5ad1e388ff09b2b97082e2d50d77b80bdd7514c0f9baeeb52d9edead78",
+    "pendant_perte": true,
+    "pertes_tx_base_un": [
+      7,
+      8,
+      25
+    ],
+    "reprises_pcap": [
+      {
+        "delai_us": 2432446,
+        "livree": 160,
+        "perdue": 25
+      }
+    ],
+    "retransmission_ms": 2432,
+    "silence_ms": 124033,
+    "tours": [
+      96,
+      96,
+      96
+    ],
+    "trames": 930,
+    "tx": 611,
+    "vers_invite": 319
+  },
+  "ventilation_candidat": {
+    "rx": 642,
+    "tx_hors_tcp6": 223,
+    "tx_tcp6_ack": 508,
+    "tx_tcp6_controle": 10,
+    "tx_tcp6_donnees": 506,
+    "tx_tcp6_fenetre": 252
+  },
+  "ventilation_parent": {
+    "rx": 642,
+    "tx_hors_tcp6": 222,
+    "tx_tcp6_ack": 508,
+    "tx_tcp6_controle": 10,
+    "tx_tcp6_donnees": 506,
+    "tx_tcp6_fenetre": 241
+  }
+}

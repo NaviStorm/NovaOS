@@ -123,3 +123,9 @@ pub const TEXT_RANGE: u8 = 1;
 
 pub const READ_PAGE: u8 = 28;
 pub const PAGE_FEATURE: u64 = 1;
+/// Atomic, create-only composition from the read-only source of a selected group.
+pub const PUBLISH_TEXT: u8 = 30;
+pub const COMPOSE_FEATURE: u64 = 1;
+pub const EDIT_BODY: usize = 64;
+/// Default negotiated credit for the edited text, charged in addition to CoW staging.
+pub const EDIT_CREDIT: usize = 8 << 20;

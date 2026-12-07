@@ -1,0 +1,9 @@
+{
+  "unite": "Kio",
+  "libre_avant_nettoyage": 542889276,
+  "libre_apres_nettoyage": 542916032,
+  "temporaire_alloue_avant": 26992,
+  "temporaire_present_apres": false,
+  "verrou_qemu_libere": true,
+  "vm_physiques": 0
+}

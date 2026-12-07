@@ -27,6 +27,8 @@ pub struct Frames {
     pub available: u64,
     pub initial: u64,
     pub(super) sample: Option<super::FrameSample>,
+    #[cfg(gestionnaire_dynamique)]
+    pub(super) cycle_minimum: Option<u64>,
     pub tables: u64,
     pub(super) map: alloc::vec::Vec<Entry>,
     pub(super) reclaimed: u64,
@@ -70,6 +72,8 @@ impl Frames {
             available,
             initial: available,
             sample: None,
+            #[cfg(gestionnaire_dynamique)]
+            cycle_minimum: None,
             tables: 0,
             map: alloc::vec::Vec::new(),
             reclaimed: 0,
@@ -99,13 +103,22 @@ impl Frames {
     }
 
     pub fn covers(&self, frame: u64, kind: EntryType) -> bool {
-        self.regions().any(|e| {
-            e.entry_type == kind
-                && frame >= e.base
-                && frame
-                    .checked_add(PAGE)
-                    .is_some_and(|end| end <= e.base + e.length)
-        })
+        let Some(end) = frame.checked_add(PAGE) else { return false; };
+        let mut covered = frame;
+        for e in self.regions() {
+            if e.entry_type != kind {
+                if covered != frame { return false; }
+                continue;
+            }
+            let Some(limit) = e.base.checked_add(e.length) else { return false; };
+            if e.base <= covered && covered < limit {
+                covered = limit;
+                if covered >= end { return true; }
+            } else if covered != frame {
+                return false;
+            }
+        }
+        false
     }
 
     pub fn direct(&self, frame: u64) -> *mut u64 {
@@ -153,6 +166,8 @@ impl Frames {
                 .write_bytes(0, PAGE as usize)
         };
         self.available -= 1;
+        #[cfg(gestionnaire_dynamique)]
+        if let Some(minimum)=&mut self.cycle_minimum { *minimum=(*minimum).min(self.available); }
         if let Some(sample) = &mut self.sample {
             sample.allocations += 1;
             sample.minimum_free = sample.minimum_free.min(self.available);

@@ -1,0 +1,1417 @@
+[
+  {
+    "case": "ab-ba",
+    "detail": "T0",
+    "expected": "wait-or-exit-with-grant",
+    "last_state": {
+      "inbox_full": false,
+      "queue": [
+        0,
+        1
+      ],
+      "slots": [
+        {
+          "credit": false,
+          "held": [
+            2,
+            0
+          ],
+          "live": true,
+          "retry": 0,
+          "stage": "Queue"
+        },
+        {
+          "credit": false,
+          "held": [
+            0,
+            0
+          ],
+          "live": true,
+          "retry": 0,
+          "stage": "Queue"
+        }
+      ]
+    },
+    "mutant": "partial",
+    "rule": "wait-or-exit-with-grant",
+    "trace": [
+      "partial:0"
+    ]
+  },
+  {
+    "case": "ab-ba",
+    "detail": "T0 -> T1 -> T0",
+    "expected": "wait-cycle",
+    "last_state": {
+      "inbox_full": false,
+      "queue": [
+        0,
+        1
+      ],
+      "slots": [
+        {
+          "credit": false,
+          "held": [
+            2,
+            0
+          ],
+          "live": true,
+          "retry": 0,
+          "stage": "Queue"
+        },
+        {
+          "credit": false,
+          "held": [
+            0,
+            2
+          ],
+          "live": true,
+          "retry": 0,
+          "stage": "Queue"
+        }
+      ]
+    },
+    "mutant": "cycle",
+    "rule": "wait-cycle",
+    "trace": [
+      "partial:0",
+      "partial:1"
+    ]
+  },
+  {
+    "case": "ring-three",
+    "detail": "T0 -> T1 -> T2 -> T0",
+    "expected": "wait-cycle",
+    "last_state": {
+      "inbox_full": false,
+      "queue": [
+        0,
+        1,
+        2
+      ],
+      "slots": [
+        {
+          "credit": false,
+          "held": [
+            2,
+            0,
+            0
+          ],
+          "live": true,
+          "retry": 0,
+          "stage": "Queue"
+        },
+        {
+          "credit": false,
+          "held": [
+            0,
+            2,
+            0
+          ],
+          "live": true,
+          "retry": 0,
+          "stage": "Queue"
+        },
+        {
+          "credit": false,
+          "held": [
+            0,
+            0,
+            2
+          ],
+          "live": true,
+          "retry": 0,
+          "stage": "Queue"
+        }
+      ]
+    },
+    "mutant": "cycle",
+    "rule": "wait-cycle",
+    "trace": [
+      "partial:0",
+      "partial:1",
+      "partial:2"
+    ]
+  },
+  {
+    "case": "two-upgrades",
+    "detail": "T0",
+    "expected": "wait-or-exit-with-grant",
+    "last_state": {
+      "inbox_full": false,
+      "queue": [
+        1,
+        0
+      ],
+      "slots": [
+        {
+          "credit": false,
+          "held": [
+            1,
+            0
+          ],
+          "live": true,
+          "retry": 1,
+          "stage": "Queue"
+        },
+        {
+          "credit": false,
+          "held": [
+            0,
+            0
+          ],
+          "live": true,
+          "retry": 0,
+          "stage": "Queue"
+        }
+      ]
+    },
+    "mutant": "upgrade",
+    "rule": "wait-or-exit-with-grant",
+    "trace": [
+      "grant:0",
+      "replan:0"
+    ]
+  },
+  {
+    "case": "readers-writer",
+    "detail": "(0, 1)",
+    "expected": "barged-ahead-of-waiter",
+    "last_state": {
+      "inbox_full": false,
+      "queue": [
+        0
+      ],
+      "slots": [
+        {
+          "credit": false,
+          "held": [
+            0,
+            0
+          ],
+          "live": true,
+          "retry": 0,
+          "stage": "Queue"
+        },
+        {
+          "credit": true,
+          "held": [
+            2,
+            0
+          ],
+          "live": true,
+          "retry": 0,
+          "stage": "Owned"
+        },
+        {
+          "credit": false,
+          "held": [
+            0,
+            0
+          ],
+          "live": true,
+          "retry": 0,
+          "stage": "New"
+        },
+        {
+          "credit": false,
+          "held": [
+            0,
+            0
+          ],
+          "live": true,
+          "retry": 0,
+          "stage": "New"
+        }
+      ]
+    },
+    "mutant": "barging",
+    "rule": "barged-ahead-of-waiter",
+    "trace": [
+      "arrive:0",
+      "arrive:1",
+      "grant:1"
+    ]
+  },
+  {
+    "case": "last-credit",
+    "detail": "(0, 1)",
+    "expected": "last-credit-barging",
+    "last_state": {
+      "inbox_full": false,
+      "queue": [
+        0
+      ],
+      "slots": [
+        {
+          "credit": false,
+          "held": [
+            0,
+            0
+          ],
+          "live": true,
+          "retry": 0,
+          "stage": "Queue"
+        },
+        {
+          "credit": true,
+          "held": [
+            0,
+            2
+          ],
+          "live": true,
+          "retry": 0,
+          "stage": "Owned"
+        }
+      ]
+    },
+    "mutant": "barging",
+    "rule": "last-credit-barging",
+    "trace": [
+      "grant:1"
+    ]
+  },
+  {
+    "case": "holder-lifecycle",
+    "detail": "T0",
+    "expected": "client-dependent-completion",
+    "last_state": {
+      "inbox_full": true,
+      "queue": [],
+      "slots": [
+        {
+          "credit": true,
+          "held": [
+            2,
+            0
+          ],
+          "live": true,
+          "retry": 0,
+          "stage": "AwaitClient"
+        },
+        {
+          "credit": false,
+          "held": [
+            0,
+            0
+          ],
+          "live": true,
+          "retry": 0,
+          "stage": "New"
+        }
+      ]
+    },
+    "mutant": "client-ack",
+    "rule": "client-dependent-completion",
+    "trace": [
+      "arrive:0",
+      "fill:reply",
+      "grant:0",
+      "submit:0",
+      "wait-client:0"
+    ]
+  },
+  {
+    "case": "tied-retry",
+    "detail": "reachable nonempty loop",
+    "expected": "progress-cycle",
+    "last_state": {
+      "disturbances": 0,
+      "head": 0,
+      "next_rank": 2,
+      "tickets": [
+        {
+          "base": 0,
+          "phase": "Private",
+          "rank": 0,
+          "retries": 0
+        },
+        {
+          "base": 0,
+          "phase": "Private",
+          "rank": 1,
+          "retries": 0
+        }
+      ]
+    },
+    "loop_start": 2,
+    "mutant": "symmetric-retry",
+    "rule": "progress-cycle",
+    "trace": [
+      "arrive:0",
+      "arrive:1",
+      "collide-together",
+      "resume-together"
+    ]
+  },
+  {
+    "case": "fair-retry",
+    "detail": "0",
+    "expected": "retry-lost-seniority",
+    "last_state": {
+      "disturbances": 1,
+      "head": 1,
+      "next_rank": 2,
+      "tickets": [
+        {
+          "base": -1,
+          "phase": "Retry",
+          "rank": 1,
+          "retries": 1
+        },
+        {
+          "base": -1,
+          "phase": "New",
+          "rank": -1,
+          "retries": 0
+        },
+        {
+          "base": -1,
+          "phase": "New",
+          "rank": -1,
+          "retries": 0
+        }
+      ]
+    },
+    "mutant": "new-retry-rank",
+    "rule": "retry-lost-seniority",
+    "trace": [
+      "arrive:0",
+      "advance-head",
+      "conflict:0"
+    ]
+  },
+  {
+    "case": "two-handles",
+    "detail": "(0, 1)",
+    "expected": "semantic-exclusion",
+    "last_state": {
+      "actors": [
+        {
+          "authority_live": true,
+          "before": [],
+          "phase": "Active",
+          "reads": []
+        },
+        {
+          "authority_live": true,
+          "before": [],
+          "phase": "Active",
+          "reads": []
+        }
+      ],
+      "head": 0,
+      "rows": [
+        [
+          1,
+          0,
+          "",
+          null,
+          0
+        ],
+        [
+          2,
+          1,
+          "d",
+          null,
+          0
+        ],
+        [
+          3,
+          1,
+          "e",
+          null,
+          0
+        ],
+        [
+          4,
+          2,
+          "a",
+          1,
+          0
+        ],
+        [
+          5,
+          3,
+          "b",
+          1,
+          0
+        ],
+        [
+          6,
+          2,
+          "sub",
+          null,
+          0
+        ],
+        [
+          7,
+          6,
+          "leaf",
+          1,
+          0
+        ]
+      ]
+    },
+    "mutant": "alias",
+    "rule": "semantic-exclusion",
+    "trace": [
+      "begin:0",
+      "begin:1",
+      "grant:0",
+      "grant:1"
+    ]
+  },
+  {
+    "case": "lost-update",
+    "detail": "(0, 1)",
+    "expected": "not-strictly-serializable",
+    "last_state": {
+      "actors": [
+        {
+          "authority_live": true,
+          "before": [],
+          "phase": "Committed",
+          "reads": [
+            1,
+            null
+          ]
+        },
+        {
+          "authority_live": true,
+          "before": [],
+          "phase": "Committed",
+          "reads": [
+            1,
+            null
+          ]
+        }
+      ],
+      "head": 1,
+      "rows": [
+        [
+          1,
+          0,
+          "",
+          null,
+          0
+        ],
+        [
+          2,
+          1,
+          "d",
+          null,
+          0
+        ],
+        [
+          3,
+          1,
+          "e",
+          null,
+          0
+        ],
+        [
+          4,
+          2,
+          "a",
+          2,
+          0
+        ],
+        [
+          5,
+          3,
+          "b",
+          1,
+          0
+        ],
+        [
+          6,
+          2,
+          "sub",
+          null,
+          0
+        ],
+        [
+          7,
+          6,
+          "leaf",
+          1,
+          0
+        ]
+      ]
+    },
+    "mutant": "unchecked",
+    "rule": "not-strictly-serializable",
+    "trace": [
+      "begin:0",
+      "apply:0",
+      "apply:0",
+      "begin:1",
+      "apply:1",
+      "apply:1",
+      "prepare:0",
+      "prepare:1",
+      "validate:0",
+      "submit:0",
+      "publish:0",
+      "validate:1",
+      "submit:1",
+      "publish:1"
+    ]
+  },
+  {
+    "case": "skew",
+    "detail": "(0, 1)",
+    "expected": "not-strictly-serializable",
+    "last_state": {
+      "actors": [
+        {
+          "authority_live": true,
+          "before": [],
+          "phase": "Committed",
+          "reads": [
+            1,
+            null
+          ]
+        },
+        {
+          "authority_live": true,
+          "before": [],
+          "phase": "Committed",
+          "reads": [
+            1,
+            null
+          ]
+        }
+      ],
+      "head": 2,
+      "rows": [
+        [
+          1,
+          0,
+          "",
+          null,
+          0
+        ],
+        [
+          2,
+          1,
+          "d",
+          null,
+          0
+        ],
+        [
+          3,
+          1,
+          "e",
+          null,
+          0
+        ],
+        [
+          4,
+          2,
+          "a",
+          0,
+          0
+        ],
+        [
+          5,
+          3,
+          "b",
+          0,
+          0
+        ],
+        [
+          6,
+          2,
+          "sub",
+          null,
+          0
+        ],
+        [
+          7,
+          6,
+          "leaf",
+          1,
+          0
+        ]
+      ]
+    },
+    "mutant": "unchecked",
+    "rule": "not-strictly-serializable",
+    "trace": [
+      "begin:0",
+      "apply:0",
+      "apply:0",
+      "begin:1",
+      "apply:1",
+      "apply:1",
+      "prepare:0",
+      "prepare:1",
+      "validate:0",
+      "submit:0",
+      "publish:0",
+      "validate:1",
+      "submit:1",
+      "publish:1"
+    ]
+  },
+  {
+    "case": "fractured-read",
+    "detail": "(0, 1)",
+    "expected": "not-strictly-serializable",
+    "last_state": {
+      "actors": [
+        {
+          "authority_live": true,
+          "before": [],
+          "phase": "Committed",
+          "reads": [
+            1,
+            2
+          ]
+        },
+        {
+          "authority_live": true,
+          "before": [],
+          "phase": "Committed",
+          "reads": [
+            null,
+            null
+          ]
+        }
+      ],
+      "head": 1,
+      "rows": [
+        [
+          1,
+          0,
+          "",
+          null,
+          0
+        ],
+        [
+          2,
+          1,
+          "d",
+          null,
+          0
+        ],
+        [
+          3,
+          1,
+          "e",
+          null,
+          0
+        ],
+        [
+          4,
+          2,
+          "a",
+          2,
+          0
+        ],
+        [
+          5,
+          3,
+          "b",
+          2,
+          0
+        ],
+        [
+          6,
+          2,
+          "sub",
+          null,
+          0
+        ],
+        [
+          7,
+          6,
+          "leaf",
+          1,
+          0
+        ]
+      ]
+    },
+    "mutant": "read-committed",
+    "rule": "not-strictly-serializable",
+    "trace": [
+      "begin:0",
+      "apply:0",
+      "begin:1",
+      "apply:1",
+      "apply:1",
+      "prepare:1",
+      "validate:1",
+      "submit:1",
+      "publish:1",
+      "apply:0",
+      "prepare:0",
+      "validate:0",
+      "submit:0",
+      "publish:0"
+    ]
+  },
+  {
+    "case": "phantom",
+    "detail": "(0, 1)",
+    "expected": "not-strictly-serializable",
+    "last_state": {
+      "actors": [
+        {
+          "authority_live": true,
+          "before": [],
+          "phase": "Committed",
+          "reads": [
+            [
+              "a",
+              "sub"
+            ],
+            [
+              "a",
+              "new",
+              "sub"
+            ]
+          ]
+        },
+        {
+          "authority_live": true,
+          "before": [],
+          "phase": "Committed",
+          "reads": [
+            null
+          ]
+        }
+      ],
+      "head": 1,
+      "rows": [
+        [
+          1,
+          0,
+          "",
+          null,
+          0
+        ],
+        [
+          2,
+          1,
+          "d",
+          null,
+          0
+        ],
+        [
+          3,
+          1,
+          "e",
+          null,
+          0
+        ],
+        [
+          4,
+          2,
+          "a",
+          1,
+          0
+        ],
+        [
+          5,
+          3,
+          "b",
+          1,
+          0
+        ],
+        [
+          6,
+          2,
+          "sub",
+          null,
+          0
+        ],
+        [
+          7,
+          6,
+          "leaf",
+          1,
+          0
+        ],
+        [
+          8,
+          2,
+          "new",
+          5,
+          0
+        ]
+      ]
+    },
+    "mutant": "read-committed",
+    "rule": "not-strictly-serializable",
+    "trace": [
+      "begin:0",
+      "apply:0",
+      "begin:1",
+      "apply:1",
+      "prepare:1",
+      "validate:1",
+      "submit:1",
+      "publish:1",
+      "apply:0",
+      "prepare:0",
+      "validate:0",
+      "submit:0",
+      "publish:0"
+    ]
+  },
+  {
+    "case": "negative-name",
+    "detail": "(0, 1)",
+    "expected": "not-strictly-serializable",
+    "last_state": {
+      "actors": [
+        {
+          "authority_live": true,
+          "before": [],
+          "phase": "Committed",
+          "reads": [
+            0,
+            8
+          ]
+        },
+        {
+          "authority_live": true,
+          "before": [],
+          "phase": "Committed",
+          "reads": [
+            null
+          ]
+        }
+      ],
+      "head": 1,
+      "rows": [
+        [
+          1,
+          0,
+          "",
+          null,
+          0
+        ],
+        [
+          2,
+          1,
+          "d",
+          null,
+          0
+        ],
+        [
+          3,
+          1,
+          "e",
+          null,
+          0
+        ],
+        [
+          4,
+          2,
+          "a",
+          1,
+          0
+        ],
+        [
+          5,
+          3,
+          "b",
+          1,
+          0
+        ],
+        [
+          6,
+          2,
+          "sub",
+          null,
+          0
+        ],
+        [
+          7,
+          6,
+          "leaf",
+          1,
+          0
+        ],
+        [
+          8,
+          2,
+          "new",
+          5,
+          0
+        ]
+      ]
+    },
+    "mutant": "read-committed",
+    "rule": "not-strictly-serializable",
+    "trace": [
+      "begin:0",
+      "apply:0",
+      "begin:1",
+      "apply:1",
+      "prepare:1",
+      "validate:1",
+      "submit:1",
+      "publish:1",
+      "apply:0",
+      "prepare:0",
+      "validate:0",
+      "submit:0",
+      "publish:0"
+    ]
+  },
+  {
+    "case": "real-time",
+    "detail": "(0, 1)",
+    "expected": "not-strictly-serializable",
+    "last_state": {
+      "actors": [
+        {
+          "authority_live": true,
+          "before": [],
+          "phase": "Committed",
+          "reads": [
+            null
+          ]
+        },
+        {
+          "authority_live": true,
+          "before": [
+            0
+          ],
+          "phase": "Committed",
+          "reads": [
+            1
+          ]
+        }
+      ],
+      "head": 1,
+      "rows": [
+        [
+          1,
+          0,
+          "",
+          null,
+          0
+        ],
+        [
+          2,
+          1,
+          "d",
+          null,
+          0
+        ],
+        [
+          3,
+          1,
+          "e",
+          null,
+          0
+        ],
+        [
+          4,
+          2,
+          "a",
+          2,
+          0
+        ],
+        [
+          5,
+          3,
+          "b",
+          1,
+          0
+        ],
+        [
+          6,
+          2,
+          "sub",
+          null,
+          0
+        ],
+        [
+          7,
+          6,
+          "leaf",
+          1,
+          0
+        ]
+      ]
+    },
+    "mutant": "stale-start",
+    "rule": "not-strictly-serializable",
+    "trace": [
+      "begin:0",
+      "apply:0",
+      "prepare:0",
+      "validate:0",
+      "submit:0",
+      "publish:0",
+      "begin:1",
+      "apply:1",
+      "prepare:1",
+      "validate:1",
+      "submit:1",
+      "publish:1"
+    ]
+  },
+  {
+    "case": "private",
+    "detail": "",
+    "expected": "private-visible",
+    "last_state": {
+      "actors": [
+        {
+          "authority_live": true,
+          "before": [],
+          "phase": "Active",
+          "reads": [
+            null
+          ]
+        },
+        {
+          "authority_live": true,
+          "before": [],
+          "phase": "New",
+          "reads": []
+        }
+      ],
+      "head": 0,
+      "rows": [
+        [
+          1,
+          0,
+          "",
+          null,
+          0
+        ],
+        [
+          2,
+          1,
+          "d",
+          null,
+          0
+        ],
+        [
+          3,
+          1,
+          "e",
+          null,
+          0
+        ],
+        [
+          4,
+          2,
+          "a",
+          2,
+          0
+        ],
+        [
+          5,
+          3,
+          "b",
+          1,
+          0
+        ],
+        [
+          6,
+          2,
+          "sub",
+          null,
+          0
+        ],
+        [
+          7,
+          6,
+          "leaf",
+          1,
+          0
+        ]
+      ]
+    },
+    "mutant": "dirty-visible",
+    "rule": "private-visible",
+    "trace": [
+      "begin:0",
+      "grant:0",
+      "apply:0"
+    ]
+  },
+  {
+    "case": "revoke",
+    "detail": "0",
+    "expected": "revoked-publisher",
+    "last_state": {
+      "actors": [
+        {
+          "authority_live": false,
+          "before": [],
+          "phase": "Publishing",
+          "reads": [
+            null
+          ]
+        },
+        {
+          "authority_live": true,
+          "before": [],
+          "phase": "New",
+          "reads": []
+        }
+      ],
+      "head": 0,
+      "rows": [
+        [
+          1,
+          0,
+          "",
+          null,
+          0
+        ],
+        [
+          2,
+          1,
+          "d",
+          null,
+          0
+        ],
+        [
+          3,
+          1,
+          "e",
+          null,
+          0
+        ],
+        [
+          4,
+          2,
+          "a",
+          1,
+          0
+        ],
+        [
+          5,
+          3,
+          "b",
+          1,
+          0
+        ],
+        [
+          6,
+          2,
+          "sub",
+          null,
+          0
+        ],
+        [
+          7,
+          6,
+          "leaf",
+          1,
+          0
+        ]
+      ]
+    },
+    "mutant": "stale-right",
+    "rule": "revoked-publisher",
+    "trace": [
+      "begin:0",
+      "apply:0",
+      "prepare:0",
+      "revoke:0",
+      "validate:0",
+      "submit:0"
+    ]
+  },
+  {
+    "case": "policy-incarnation",
+    "detail": "0",
+    "expected": "stale-policy-at-publication",
+    "last_state": {
+      "actors": [
+        {
+          "authority_live": true,
+          "before": [],
+          "phase": "Publishing",
+          "reads": [
+            null
+          ]
+        },
+        {
+          "authority_live": true,
+          "before": [],
+          "phase": "New",
+          "reads": []
+        }
+      ],
+      "head": 0,
+      "rows": [
+        [
+          1,
+          0,
+          "",
+          null,
+          0
+        ],
+        [
+          2,
+          1,
+          "d",
+          null,
+          0
+        ],
+        [
+          3,
+          1,
+          "e",
+          null,
+          0
+        ],
+        [
+          4,
+          2,
+          "a",
+          1,
+          0
+        ],
+        [
+          5,
+          3,
+          "b",
+          1,
+          0
+        ],
+        [
+          6,
+          2,
+          "sub",
+          null,
+          0
+        ],
+        [
+          7,
+          6,
+          "leaf",
+          1,
+          0
+        ]
+      ]
+    },
+    "mutant": "stale-policy",
+    "rule": "stale-policy-at-publication",
+    "trace": [
+      "begin:0",
+      "apply:0",
+      "prepare:0",
+      "validate:0",
+      "rotate:0",
+      "submit:0"
+    ]
+  },
+  {
+    "case": "recovery-absent",
+    "detail": "",
+    "expected": "success-before-durable-fence",
+    "last_state": {
+      "answer": "",
+      "attested_rw": false,
+      "delivery": "pending",
+      "f1": true,
+      "f2": false,
+      "frozen": false,
+      "head": "old",
+      "holder": true,
+      "phase": "Committed",
+      "quarantine": false,
+      "receipt": "Committed",
+      "restarted": false,
+      "restored": false,
+      "sent": true,
+      "step": "issued",
+      "witness": "absent"
+    },
+    "mutant": "early-ack",
+    "rule": "success-before-durable-fence",
+    "trace": [
+      "prepare",
+      "F1",
+      "anchor-submit",
+      "premature-success"
+    ]
+  },
+  {
+    "case": "recovery-absent",
+    "detail": "('old', 'Aborted')",
+    "expected": "invented-outcome",
+    "last_state": {
+      "answer": "Aborted",
+      "attested_rw": false,
+      "delivery": "pending",
+      "f1": false,
+      "f2": false,
+      "frozen": true,
+      "head": "old",
+      "holder": false,
+      "phase": "Indeterminate",
+      "quarantine": true,
+      "receipt": "",
+      "restarted": true,
+      "restored": false,
+      "sent": false,
+      "step": "reopened",
+      "witness": "absent"
+    },
+    "mutant": "missing-means-abort",
+    "rule": "invented-outcome",
+    "trace": [
+      "restart-old",
+      "query"
+    ]
+  },
+  {
+    "case": "recovery-offline",
+    "detail": "unavailable",
+    "expected": "unjustified-freshness",
+    "last_state": {
+      "answer": "",
+      "attested_rw": true,
+      "delivery": "pending",
+      "f1": false,
+      "f2": false,
+      "frozen": true,
+      "head": "old",
+      "holder": false,
+      "phase": "Indeterminate",
+      "quarantine": true,
+      "receipt": "",
+      "restarted": true,
+      "restored": true,
+      "sent": false,
+      "step": "reopened",
+      "witness": "unavailable"
+    },
+    "mutant": "trust-restore",
+    "rule": "unjustified-freshness",
+    "trace": [
+      "restart-old",
+      "restore-old-image"
+    ]
+  },
+  {
+    "case": "independent-lineage",
+    "detail": "",
+    "expected": "independent-lineage-stranded",
+    "last_state": [
+      "Frozen",
+      "Ready"
+    ],
+    "mutant": "global-freeze",
+    "rule": "independent-lineage-stranded",
+    "trace": [
+      "block-fault"
+    ]
+  }
+]

@@ -1,0 +1,23 @@
+{
+  "profile": "aarch64 input-usb-nsh-us",
+  "observed": "Timed out waiting for the ambiguous prefix he to list head and help after two Tab presses and releases.",
+  "input": [
+    "h",
+    "e",
+    "Tab down",
+    "Tab up",
+    "Tab down",
+    "Tab up"
+  ],
+  "no_match_timeout_s": 3,
+  "previous_shell_sha256": "af37770ee7b023cf29e78ccaba78c71a29df00d7e6eba51fe369afb05e00bc85",
+  "previous_iso_sha256": "69ed4ebd789e03338ffe7eca6f481a8a7d176339028df51549b216046b4e8287",
+  "correction": "The editor preserves its previous editing action across Key::Ignore.",
+  "regression_test": "scenarios.functional; surface.screen_test independently matches all eight output glyphs",
+  "second_observation": {
+    "profile": "Q35 x86_64 input-usb-nsh-us",
+    "previous_media_sha256": "d815096dff8159adfd8d083a29fceb2cc308b119325c2c01e9f89729c77e0cd4",
+    "previous_shell_sha256": "fe1e0062322a937bfdfb22285b21b4cdb8239f786a44a256d94b2508de1f2234",
+    "independent_observer": "QMP read of Limine framebuffer, no h glyph at column 0 row 1 after double Tab on old shell"
+  }
+}

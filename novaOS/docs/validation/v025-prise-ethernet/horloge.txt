@@ -1,0 +1,12 @@
+aarch64 court pas=1 retraits=996 cycles=996 lectures=0
+aarch64 court pas=7847535 retraits=996 cycles=7816144860 lectures=0
+aarch64 isole pas=1 retraits=4999 cycles=4999 lectures=2
+aarch64 isole pas=7847535 retraits=4379 cycles=34364355765 R05 delai SMP
+aarch64 corrige pas=1 retraits=4999 cycles=4999 lectures=2
+aarch64 corrige pas=7847535 retraits=4999 cycles=39229827465 lectures=2
+x86_64 court pas=1 retraits=996 cycles=996 lectures=0
+x86_64 court pas=7847535 retraits=996 cycles=7816144860 lectures=0
+x86_64 isole pas=1 retraits=4999 cycles=4999 lectures=2
+x86_64 isole pas=7847535 retraits=4379 cycles=34364355765 R05 delai SMP
+x86_64 corrige pas=1 retraits=4999 cycles=4999 lectures=2
+x86_64 corrige pas=7847535 retraits=4999 cycles=39229827465 lectures=2

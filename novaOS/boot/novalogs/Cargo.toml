@@ -1,0 +1,22 @@
+[package]
+name = "novalogs-qualification"
+version = "0.1.0"
+edition = "2024"
+publish = false
+license = "MIT"
+
+[workspace]
+
+[lib]
+path = "usb/lib.rs"
+
+[dependencies]
+sha2 = { version = "=0.10.9", default-features = false, features = ["force-soft"] }
+
+[[test]]
+name = "publication"
+path = "qualification.rs"
+
+[[test]]
+name = "origine_usb"
+path = "usb/tests.rs"
