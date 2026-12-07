@@ -12,6 +12,7 @@ extern ssize_t write_nocancel(int, const void *, size_t) __asm("_write$NOCANCEL"
 static ssize_t fault_common(writer original, int fd, const void *bytes, size_t length) {
     const char *mode = getenv("OD_TEST_WRITE_MODE");
     if (fd == STDOUT_FILENO && mode) {
+        if (!strcmp(mode, "eintr") && !rejected) { shortened++; rejected++; evidence(); errno=EINTR; return -1; }
         if (!strcmp(mode, "fail")) {
             if (transmitted >= 512) { rejected++; evidence(); errno = ENOSPC; return -1; }
             if (length > 512 - transmitted) length = 512 - transmitted;

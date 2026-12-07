@@ -56,6 +56,13 @@ pub fn printable_character(c: char) -> bool {
 // depuis le constructeur Mach-O, puis restituer uniquement les fermetures héritées.
 use std::sync::atomic::{AtomicU8, Ordering};
 static CLOSED_AT_ENTRY: AtomicU8 = AtomicU8::new(0);
+static PIPE_IGNORED_AT_ENTRY: AtomicU8 = AtomicU8::new(0);
+#[repr(C)]
+struct SignalAction { handler: usize, mask: u32, flags: i32 }
+pub fn restore_sigpipe() {
+    unsafe extern "C" { fn signal(sig: i32, handler: usize) -> usize; }
+    unsafe { signal(13, PIPE_IGNORED_AT_ENTRY.load(Ordering::Relaxed) as usize); }
+}
 unsafe extern "C" fn capture_standard_descriptors() {
     unsafe extern "C" { fn fcntl(fd: i32, command: i32, ...) -> i32; }
     let mut mask = 0;
@@ -63,6 +70,11 @@ unsafe extern "C" fn capture_standard_descriptors() {
         if unsafe { fcntl(fd, 1) } == -1 { mask |= 1 << fd; }
     }
     CLOSED_AT_ENTRY.store(mask, Ordering::Relaxed);
+    unsafe extern "C" { fn sigaction(sig: i32, new: *const SignalAction, old: *mut SignalAction) -> i32; }
+    let mut previous = SignalAction { handler: 0, mask: 0, flags: 0 };
+    if unsafe { sigaction(13, core::ptr::null(), &mut previous) } == 0 {
+        PIPE_IGNORED_AT_ENTRY.store(u8::from(previous.handler == 1), Ordering::Relaxed);
+    }
 }
 #[used]
 #[unsafe(link_section = "__DATA,__mod_init_func")]
@@ -79,9 +91,9 @@ pub fn descriptor_open(fd: i32) -> bool {
     unsafe extern "C" { fn fcntl(fd: i32, command: i32, ...) -> i32; }
     unsafe { fcntl(fd, 1) != -1 }
 }
-pub fn close_stdin() -> std::io::Result<()> {
+pub fn close_descriptor(fd: i32) -> std::io::Result<()> {
     unsafe extern "C" { fn close(fd: i32) -> i32; }
-    if unsafe { close(0) } == 0 { Ok(()) } else { Err(std::io::Error::last_os_error()) }
+    if unsafe { close(fd) } == 0 { Ok(()) } else { Err(std::io::Error::last_os_error()) }
 }
 /// std::io::Stdout peut absorber EBADF ; l'adaptateur doit conserver l'erreur Darwin.
 pub struct StandardOutput;
@@ -89,7 +101,14 @@ impl std::io::Write for StandardOutput {
     fn write(&mut self, bytes: &[u8]) -> std::io::Result<usize> {
         unsafe extern "C" { fn write(fd: i32, ptr: *const core::ffi::c_void, len: usize) -> isize; }
         let count = unsafe { write(1, bytes.as_ptr().cast(), bytes.len()) };
-        if count < 0 { Err(std::io::Error::last_os_error()) } else { Ok(count as usize) }
+        if count < 0 {
+            let error = std::io::Error::last_os_error();
+            // Darwin stdio signale EINTR : empêcher write_all de le réessayer
+            // silencieusement, tout en conservant le diagnostic du système.
+            if error.kind() == std::io::ErrorKind::Interrupted {
+                Err(std::io::Error::other(error))
+            } else { Err(error) }
+        } else { Ok(count as usize) }
     }
     fn flush(&mut self) -> std::io::Result<()> { Ok(()) }
 }

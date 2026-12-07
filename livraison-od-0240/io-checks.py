@@ -47,7 +47,7 @@ try:
     remaining=source.read(12)
    observed.append(([(p.returncode,p.stdout.hex(),p.stderr.hex()) for p in runs],remaining.hex()))
   rows.append({'io':'shared-stdin-'+kind,'pass':observed[0]==observed[1],'observed':observed})
- for mode in ['short','fail']:
+ for mode in ['short','fail','eintr']:
   observed=[];injected=[]
   for name,exe in [('nova',nova),('gnu',oracle)]:
    trace=proof/(name+'-'+mode+'.trace')
@@ -57,7 +57,7 @@ try:
    injected.append(stats)
    observed.append((p.returncode,p.stdout,p.stderr))
    (proof/(name+'-'+mode+'.stdout')).write_bytes(p.stdout);(proof/(name+'-'+mode+'.stderr')).write_bytes(p.stderr)
-  active=all(len(x)==3 and x[1]>0 and (mode!='fail' or x[2]>0) for x in injected)
+  active=all(len(x)==3 and x[1]>0 and (mode=='short' or x[2]>0) for x in injected)
   rows.append({'io':'injected-'+mode,'pass':active and observed[0]==observed[1],'injection_active':active,'counters':injected,'statuses':[x[0]for x in observed]})
  for mode in ['closed-consumer','file-size-limit']:
   observed=[]

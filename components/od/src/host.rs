@@ -65,7 +65,7 @@ fn run() -> Result<(), String> {
     let mut opened = false;
     let mut stdin_used = false;
     for file in files {
-        let mut input: Box<dyn Read> = if file == "-" {
+        let mut input: Box<dyn Input> = if file == "-" {
             stdin_used = true;
             if !platform::descriptor_open(0) {
                 Box::new(ClosedInput)
@@ -89,6 +89,11 @@ fn run() -> Result<(), String> {
                             if meta.is_file() && meta.len() > meta.blksize() {
                                 if skip > meta.len() {
                                     skip -= meta.len();
+                                    if let Err(e) = RegularInput(Some(f)).finish() {
+                                        let message = e.to_string();
+                                        file_error(&file.0, message.split(" (os error ").next().unwrap_or(&message));
+                                        failed = true;
+                                    }
                                     continue;
                                 }
                                 if f.seek(SeekFrom::Current(skip as i64)).is_ok() {
@@ -101,7 +106,7 @@ fn run() -> Result<(), String> {
                             }
                         }
                     }
-                    Box::new(f)
+                    Box::new(RegularInput(Some(f)))
                 }
                 Err(e) => {
                     let msg = e.to_string();
@@ -117,17 +122,18 @@ fn run() -> Result<(), String> {
             emit_warnings(&mut warnings);
             prepare_buffers(&c, strings, &mut pending, &mut stringbuf, &mut prepared)?;
         }
+        let mut input_failed = false;
         let mut buf = [0u8; 65536];
         loop {
             let wanted = skip.saturating_add(limit).min(buf.len() as u64) as usize;
             let count = match input.read(&mut buf[..wanted]) {
-                Err(e) if e.kind() == io::ErrorKind::Interrupted => continue,
                 Ok(n) => n,
                 Err(e) => {
                     let msg = e.to_string();
                     let reason = msg.split(" (os error ").next().unwrap_or(&msg);
                     file_error(if file == "-" { b"standard input" } else { &file.0 }, reason);
                     failed = true;
+                    input_failed = true;
                     break;
                 }
             };
@@ -210,6 +216,13 @@ fn run() -> Result<(), String> {
                 break;
             }
         }
+        if let Err(e) = input.finish() {
+            if !input_failed {
+                let message = e.to_string();
+                file_error(&file.0, message.split(" (os error ").next().unwrap_or(&message));
+                failed = true;
+            }
+        }
         if limit == 0 {
             break;
         }
@@ -242,7 +255,7 @@ fn run() -> Result<(), String> {
         finish_render(result, &text, &mut out)?;
         text.push('\n')
     }
-    if stdin_used && let Err(e) = platform::close_stdin() {
+    if stdin_used && let Err(e) = platform::close_descriptor(0) {
         let message = e.to_string();
         print_error(&format!("standard input: {}", message.split(" (os error ").next().unwrap_or(&message)));
         failed = true;
@@ -256,12 +269,12 @@ pub fn main() {
     platform::restore_standard_descriptors();
     unsafe extern "C" {
         fn setlocale(category: i32, value: *const std::ffi::c_char) -> *const std::ffi::c_char;
-        fn signal(sig: i32, handler: usize) -> usize;
     }
     unsafe {
         setlocale(0, c"".as_ptr());
-        signal(13, 0);
     }
+    platform::restore_sigpipe();
+    let mut failed = false;
     if let Err(e) = run() {
         if !e.is_empty() {
             print_error(&e);
@@ -269,11 +282,33 @@ pub fn main() {
         if args::usage_hint(&e) {
             eprintln!("Try 'od --help' for more information.");
         }
-        std::process::exit(1)
+        failed = true;
     }
+    // Les erreurs différées de fermeture doivent déterminer le statut final.
+    if let Err(e) = platform::close_descriptor(1) {
+        if e.raw_os_error() != Some(9) { print_error(&write_error(e)); failed = true; }
+    }
+    if let Err(e) = platform::close_descriptor(2) {
+        if e.raw_os_error() != Some(9) { failed = true; }
+    }
+    if failed { std::process::exit(1); }
 }
 
+trait Input: Read {
+    fn finish(&mut self) -> io::Result<()> { Ok(()) }
+}
+struct RegularInput(Option<File>);
+impl Read for RegularInput {
+    fn read(&mut self, buf: &mut [u8]) -> io::Result<usize> { self.0.as_mut().unwrap().read(buf) }
+}
+impl Input for RegularInput {
+    fn finish(&mut self) -> io::Result<()> {
+        use std::os::fd::IntoRawFd;
+        self.0.take().map_or(Ok(()), |file| platform::close_descriptor(file.into_raw_fd()))
+    }
+}
 struct ClosedInput;
+impl Input for ClosedInput {}
 impl Read for ClosedInput {
     fn read(&mut self, buf: &mut [u8]) -> io::Result<usize> {
         if buf.is_empty() { Ok(0) } else { Err(io::Error::from_raw_os_error(9)) }
@@ -281,6 +316,7 @@ impl Read for ClosedInput {
 }
 
 struct StandardInput(std::mem::ManuallyDrop<File>);
+impl Input for StandardInput {}
 impl Read for StandardInput {
     fn read(&mut self, buf: &mut [u8]) -> io::Result<usize> {
         self.0.read(buf)

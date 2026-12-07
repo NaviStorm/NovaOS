@@ -1,0 +1,27 @@
+{
+  "coreutils_version": "9.12",
+  "coreutils_commit": "c0f8514d989184921d9b12a4d103a7b23abc5af8",
+  "gnulib_gitlink": "106e9b2384d08a1696fcbd40cbab52237943f208",
+  "use": "Référence fonctionnelle uniquement ; aucune copie dans les composants MIT",
+  "retrieval_note": "Deux fichiers lus sur Savannah ; copies conservées via le miroir coreutils à la même révision après erreurs HTTP 502 de Savannah. OID des blobs relus.",
+  "files": [
+    {
+      "file": "close-stream.c",
+      "reference_origin": "https://git.savannah.gnu.org/cgit/gnulib.git/plain/lib/close-stream.c?id=106e9b2384d08a1696fcbd40cbab52237943f208",
+      "retrieved_from": "https://github.com/coreutils/gnulib/blob/106e9b2384d08a1696fcbd40cbab52237943f208/lib/close-stream.c",
+      "git_blob": "0dc79569029d58cfa20de9ff1184086651dd9f10",
+      "sha256": "254e9d2a26aae1816b6d355ff5f17c4cdae69dffdfc14fd7a91baf4ac370549c",
+      "license": "GPL-3.0-or-later",
+      "bytes": 3026
+    },
+    {
+      "file": "closeout.c",
+      "reference_origin": "https://git.savannah.gnu.org/cgit/gnulib.git/plain/lib/closeout.c?id=106e9b2384d08a1696fcbd40cbab52237943f208",
+      "retrieved_from": "https://github.com/coreutils/gnulib/blob/106e9b2384d08a1696fcbd40cbab52237943f208/lib/closeout.c",
+      "git_blob": "a41758e4b9712d0b1750037665d295484d82c923",
+      "sha256": "1d034ee9f8e07e295090f04ec3e41d0e37a7c9aac71b11cf6e172eb9d6ea65fc",
+      "license": "GPL-3.0-or-later",
+      "bytes": 4879
+    }
+  ]
+}
