@@ -13,7 +13,7 @@ import tempfile
 
 NOVA = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(NOVA / "tests"))
-from gestionnaire_4d.qualifier import BASE, PORT, elf, output, sha, write
+from gestionnaire_4d.qualifier import ARCHIVES, BASE, PORT, elf, output, sha, write
 from ethernet_v1.cycle_vie import nombre_cycles
 
 CAS = {key: "court" for key in (
@@ -186,7 +186,7 @@ def compresser_trace(trace):
 
 def demarrer(exe, revision, cas, dest):
     if not (dest/"campagne.json").exists():
-        outils = BASE/"archives-ethernet-phase3/reproduction-8bd3f9c"
+        outils = ARCHIVES/"archives-ethernet-phase3/reproduction-8bd3f9c"
         cmd = [sys.executable, "-B", PORT, "q35", CAS[cas], exe, dest, BASE/"pilote-virtio-net",
                BASE/"archives-virtio-net", outils/"limine-enroll", outils/"BOOTAA64.EFI",
                "--source-elf", revision, "--cycle-vie", "--delai", "1200" if cas == "endurance" else "300"]

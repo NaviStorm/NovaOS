@@ -29,3 +29,15 @@ def arbres(repertoire):
     if repertoire.parts[-2:] == ARCHIVE.parts:
         return (repertoire.parents[1] / "OS-worktrees").resolve(strict=True)
     return repertoire
+
+
+def repertoires_rejeu(depot):
+    """Localiser les témoins depuis OS, un ancien worktree ou un banc autonome."""
+    parent = Path(depot).resolve(strict=True).parent
+    arbres = parent / "OS-worktrees"
+    if not arbres.is_dir():
+        arbres = parent
+    archives = arbres.parent / ARCHIVE
+    if arbres.name == "OS-worktrees" and archives.is_dir():
+        return arbres, archives
+    return arbres, arbres

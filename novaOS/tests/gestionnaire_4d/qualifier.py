@@ -13,7 +13,10 @@ import sys
 
 NOVA = Path(__file__).resolve().parents[2]
 REPO = NOVA.parent
-BASE = REPO.parent
+sys.path.insert(0, str(NOVA / "tests"))
+from ethernet_v1.chemins_banc import repertoires_rejeu
+
+BASE, ARCHIVES = repertoires_rejeu(REPO)
 PORT = NOVA / "tests/ethernet_v1/port_qemu.py"
 ISA = "aarch64-unknown-none-softfloat"
 NEG = {"signature", "revision", "racines", "lancement","attribution","droits","cle-revoquee","distribution","deces-gestionnaire","reservation"}
@@ -53,7 +56,7 @@ def build(case, archive, *, reprise=None, revision=None):
     if case in MMIO:
         return build("reset-court", archive)
     if case=="temoin-3e":
-        path=BASE/"archives-ethernet-phase3e/images-qualifiees/echo1514-reset/arm.elf"
+        path=ARCHIVES/"archives-ethernet-phase3e/images-qualifiees/echo1514-reset/arm.elf"
         return path, json.loads(path.with_name("construction.json").read_text())["commit"]
     folder=archive/"images"/(reprise or case)
     ref=revision or output("git","rev-parse","HEAD")
@@ -144,14 +147,14 @@ def run(case, number, root):
         if report["elf"]!=sha(image): raise ValueError("preuve existante pour un autre ELF")
         observer(case,dest,report)
         return
-    files=BASE/"archives-ethernet-phase3/reproduction-8bd3f9c"
+    files=ARCHIVES/"archives-ethernet-phase3/reproduction-8bd3f9c"
     actual = "port" if case in NEG or case=="six-boites" else "echo1514-reset" if case in ("temoin-3e", STATIQUE) else case
     cmd=[sys.executable,"-B",PORT,"arm",actual,image,dest,BASE/"pilote-virtio-net",BASE/"archives-virtio-net",
          files/"limine-enroll",files/"BOOTAA64.EFI","--limine-arm",files/"limine-a72.EFI","--source-elf",ref,
          "--cycle-vie","--esp-verifiee","--delai", "600" if case=="cycles-256" else "120"]
     if case not in ("temoin-3e", STATIQUE): cmd+=["--gestionnaire-4d"]
     if case in MMIO:
-        cmd += ["--modele-recus", BASE/"archives-ethernet-phase3e/modele-mmio/construction.json"]
+        cmd += ["--modele-recus", ARCHIVES/"archives-ethernet-phase3e/modele-mmio/construction.json"]
         if case != "mmio-absent":
             cmd += ["--trace-registres"]
     if case=="six-boites": cmd+=["--six-boites-4d"]

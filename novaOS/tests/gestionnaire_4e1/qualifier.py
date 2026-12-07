@@ -11,7 +11,7 @@ import sys
 
 NOVA = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(NOVA / "tests"))
-from gestionnaire_4d.qualifier import BASE, PORT, REPO, build, output, sha, write
+from gestionnaire_4d.qualifier import ARCHIVES, BASE, PORT, REPO, build, output, sha, write
 
 CAS = dict.fromkeys(("avant-selection", "apres-selection", "reservation", "attribution",
                     "lanceur-avant", "lanceur-apres", "publication", "gestionnaire-actif",
@@ -123,7 +123,7 @@ def main():
             try:
                 image,_=build(CAS[scenario],archive,reprise=scenario,revision=ref)
                 if not rep.exists():
-                    files=BASE/"archives-ethernet-phase3/reproduction-8bd3f9c"
+                    files=ARCHIVES/"archives-ethernet-phase3/reproduction-8bd3f9c"
                     cmd=[sys.executable,"-B",PORT,"arm",CAS[scenario],image,rep,
                          BASE/"pilote-virtio-net",BASE/"archives-virtio-net",
                          files/"limine-enroll",files/"BOOTAA64.EFI","--limine-arm",files/"limine-a72.EFI",

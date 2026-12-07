@@ -6,7 +6,7 @@ import re
 import subprocess
 import sys
 
-from qualifier import BASE, PORT, output, sha
+from qualifier import ARCHIVES, BASE, PORT, output, sha
 from gestionnaire_4d.qualifier import build
 
 def main():
@@ -23,7 +23,7 @@ def main():
         raise ValueError("Image ARM archivée absente")
     exe,rev=build("echo1514-reset",a.archive,reprise="ethernet-4f",revision=rev)
     if a.compiler: return
-    outils=BASE/"archives-ethernet-phase3/reproduction-8bd3f9c"
+    outils=ARCHIVES/"archives-ethernet-phase3/reproduction-8bd3f9c"
     epoques=set()
     for n in range(1,4):
         dest=a.archive/"ethernet"/str(n)

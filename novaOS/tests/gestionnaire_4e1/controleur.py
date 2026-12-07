@@ -14,7 +14,7 @@ import tempfile
 
 NOVA=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(NOVA/"tests"))
-from gestionnaire_4d.qualifier import BASE, ISA, PORT, REPO, sha, write
+from gestionnaire_4d.qualifier import ARCHIVES, BASE, ISA, PORT, REPO, sha, write
 
 SOURCE="17bdcd7b0ff6ee112d1c34291ce9d2a7eee37d27"
 PATCH="21207c5f41fc4ffdb61fdd477cc1a8b359ad2bd3122b72bc4194204b8350c52c"
@@ -126,7 +126,7 @@ def main():
     racine=a.sortie.resolve()
     elf,ref=construire(racine/"image")
     if a.compiler:return
-    fichiers=BASE/"archives-ethernet-phase3/reproduction-8bd3f9c"
+    fichiers=ARCHIVES/"archives-ethernet-phase3/reproduction-8bd3f9c"
     for i in range(1,4):
         dest=racine/str(i)
         if not dest.exists():

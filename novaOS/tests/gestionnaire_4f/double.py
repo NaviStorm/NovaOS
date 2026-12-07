@@ -6,7 +6,7 @@ import re
 import subprocess
 import sys
 
-from qualifier import BASE, NOVA, output, sha, verifier_lancements, verifier_remplacements, write
+from qualifier import ARCHIVES, BASE, NOVA, output, sha, verifier_lancements, verifier_remplacements, write
 
 BANC = NOVA/"tests/ethernet_v1"
 
@@ -126,7 +126,7 @@ def main():
             if not (dest/"campagne.json").exists():
                 cmd=[sys.executable,"-B",BANC/"port_q35_stockage.py",cas,images/(cas+".elf"),dest,
                      BASE/"pilote-virtio-net",BASE/"archives-virtio-net",
-                     BASE/"archives-ethernet-phase3/reproduction-8bd3f9c/limine-enroll",
+                     ARCHIVES/"archives-ethernet-phase3/reproduction-8bd3f9c/limine-enroll",
                      BASE/"pilote-virtio-net/novaFS/target/aarch64-apple-darwin/release/novafs"]
                 if cas in ("duo-differe","duo-absent"): cmd.append("--instantane")
                 subprocess.run(cmd,check=True)

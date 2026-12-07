@@ -12,7 +12,7 @@ import subprocess
 import sys
 import tarfile
 
-from qualifier import BASE, CAS, NOVA, controler, elf, sha, write
+from qualifier import ARCHIVES, BASE, CAS, NOVA, controler, elf, sha, write
 from double import verifier as verifier_double
 from comparaison import verifier as verifier_ordre
 from ethernet_v1.performance_bilan import run as mesure
@@ -335,8 +335,8 @@ def main():
     for n,path in (("ethernet",a.arm/"images/ethernet-4f"),("deces-observe",a.arm_reprise/"images/deces-observe")):
         ajouter(f"images/arm/{n}/construction.json",path/"construction.json")
     archives = (
-        ("3c_temoin_de_3d", BASE/"archives-ethernet-phase3d/echo-temoin/echo1514/q35", 5),
-        ("3e", BASE/"archives-ethernet-phase3e/echo-3e/echo1514/q35", 3),
+        ("3c_temoin_de_3d", ARCHIVES/"archives-ethernet-phase3d/echo-temoin/echo1514/q35", 5),
+        ("3e", ARCHIVES/"archives-ethernet-phase3e/echo-3e/echo1514/q35", 3),
     )
     for nom, archive, nombre in archives:
         dossiers = [archive/str(n) for n in range(1, nombre + 1)]
