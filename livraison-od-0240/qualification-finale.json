@@ -1,0 +1,375 @@
+{
+  "scope": "OD Darwin et laboratoire natif qualifiés ; intégration ordinaire bloquée, lot IPC non approuvé",
+  "report_commit": "c8957b28f972aff5108b7544dae7166aa8c51ea6",
+  "macho_sha256": "ab7a5a4b7f9882cc1efc18fd3b0a00374edff2a8ea40689ee7e7357541c64b55",
+  "native": {
+    "scope": "Identité publique des paquets OD ; aucun secret",
+    "authority_spki_sha256": "08b2adf0c9455ae0aa2e1b1cd43f122e6ed1329849fef4878eb5524cee190b2c",
+    "packages": [
+      {
+        "architecture": "aarch64",
+        "source_commit": "4879391fc2c2d9a92cc7799194e716f6b6023df9",
+        "elf_path": "/Users/thierry/SynologyDrive/Personnel/StudioProjects/OS-build/od/od-native/aarch64-unknown-none-softfloat/release/od",
+        "elf_sha256": "bcb008a5b1b56c041f912e4ba9ec2946f727081981afd99a0a1c45e920e09414",
+        "packet_path": "/Users/thierry/SynologyDrive/Personnel/StudioProjects/OS-build/od/od-qemu-fixtures-4879391f/aarch64.nxp",
+        "packet_sha256": "7b5fdaac776dd0c37c0f30d66a529e630009fd004371a933ed2f1d4323f99e1f",
+        "manifest_sha256": "b704d0fd1070a70d66d76d7ea32912228b5cdff49d3decdec732714050949477",
+        "signature_sha256": "d8c4e2f42efadda5e31084e743254a0fd92fa01037eb49fa1cf31d1287167607",
+        "payload_is_exact_elf": true
+      },
+      {
+        "architecture": "x86_64",
+        "source_commit": "4879391fc2c2d9a92cc7799194e716f6b6023df9",
+        "elf_path": "/Users/thierry/SynologyDrive/Personnel/StudioProjects/OS-build/od/od-native/x86_64-unknown-none/release/od",
+        "elf_sha256": "b08f03b1c85180e5d795a3f218f07463beea4906a81c4079078a753ac0ecc63e",
+        "packet_path": "/Users/thierry/SynologyDrive/Personnel/StudioProjects/OS-build/od/od-qemu-fixtures-4879391f/x86_64.nxp",
+        "packet_sha256": "aabc5281a591f29f0cd79a76abc1d8a62f94f345e43c71e7b10a5cb9ed1490bf",
+        "manifest_sha256": "126b6f5b3d9318de53d42b52ef4af1e6c3519cbcab6e1f2d6aec703a37e478c0",
+        "signature_sha256": "ffd7fcfd7caa8c673c3bb664da2033b82c21ee4521fb10af9cc495627aebc404",
+        "payload_is_exact_elf": true
+      }
+    ],
+    "signature_check": "prepare-qemu.py exécute openssl pkeyutl -verify avec le SPKI public et refuse tout échec avant provisionnement",
+    "ordinary_integration": "en attente de décision MOE"
+  },
+  "tests": [
+    {
+      "suite": "Différentiel GNU",
+      "platform": "Darwin ARM64",
+      "executed": 1621,
+      "passed": 1621,
+      "strict_failures": 0,
+      "proof": {
+        "path": "od-tests-1796667854827336000/results.json",
+        "sha256": "1895245b45b5162afbef0e0467fad6e5ec8c0162a581178f4542dc7fa6785f92"
+      }
+    },
+    {
+      "suite": "Options et locales",
+      "platform": "Darwin ARM64",
+      "executed": 114,
+      "passed": 114,
+      "strict_failures": 0,
+      "proof": {
+        "path": "od-options-1796667853540578000/results.json",
+        "sha256": "538e202d6c7b0014f9d0974ffed562f5619918c407d16ee52b0f36d492b64780"
+      }
+    },
+    {
+      "suite": "E/S générales",
+      "platform": "Darwin ARM64",
+      "executed": 114,
+      "passed": 113,
+      "strict_failures": 1,
+      "proof": {
+        "path": "od-io-1796667862372471000/results.json",
+        "sha256": "82d1e0690742f2c927f908c9755f149e49dd35698af4d5fc6cfbd4fdd2174b17"
+      }
+    },
+    {
+      "suite": "Descripteurs hérités",
+      "platform": "Darwin ARM64",
+      "executed": 86,
+      "passed": 84,
+      "strict_failures": 2,
+      "proof": {
+        "path": "od-regressions-1796667863551963000/results.json",
+        "sha256": "c88815dc16d9d3aa11cf637c03002144f9f0949cc69847e4bb000212f4b1112c"
+      }
+    },
+    {
+      "suite": "Lectures injectées",
+      "platform": "Darwin ARM64",
+      "executed": 3,
+      "passed": 3,
+      "strict_failures": 0,
+      "proof": {
+        "path": "od-read-faults-1796667853095313000/results.json",
+        "sha256": "7ccbb1c8ad2462e3042ae37d6eff89313d3126ce04525b500540fedbc1d7d3ec"
+      }
+    },
+    {
+      "suite": "Fermetures injectées",
+      "platform": "Darwin ARM64",
+      "executed": 6,
+      "passed": 6,
+      "strict_failures": 0,
+      "proof": {
+        "path": "od-close-faults-1796667852394871000/results.json",
+        "sha256": "80447462c2bdd96a8d08d5074853e15680c976e974a0090232cc125ddf99589a"
+      }
+    },
+    {
+      "suite": "SIGPIPE hérité",
+      "platform": "Darwin ARM64",
+      "executed": 3,
+      "passed": 3,
+      "strict_failures": 0,
+      "proof": {
+        "path": "od-signals-1796667853447780000/results.json",
+        "sha256": "2160dc642171b1cbb09da6e120533484ac3b1f2a8e00d0131a03255d8c551f7c"
+      }
+    },
+    {
+      "suite": "QEMU formats",
+      "platform": "aarch64/P9-512",
+      "executed": 110,
+      "passed": 110,
+      "strict_failures": 0,
+      "proof": {
+        "path": "od-qemu-verification-final/verification-formats.json",
+        "sha256": "e53b39bc9d6d4b3f849b920fc8f09528f619db611c7fe8846e78a6f774fd96f1"
+      },
+      "distinct_boots": 1
+    },
+    {
+      "suite": "QEMU formats",
+      "platform": "aarch64/P9-4096",
+      "executed": 110,
+      "passed": 110,
+      "strict_failures": 0,
+      "proof": {
+        "path": "od-qemu-verification-final/verification-formats.json",
+        "sha256": "e53b39bc9d6d4b3f849b920fc8f09528f619db611c7fe8846e78a6f774fd96f1"
+      },
+      "distinct_boots": 2
+    },
+    {
+      "suite": "QEMU formats",
+      "platform": "x86_64/P9-512",
+      "executed": 110,
+      "passed": 110,
+      "strict_failures": 0,
+      "proof": {
+        "path": "od-qemu-verification-final/verification-formats.json",
+        "sha256": "e53b39bc9d6d4b3f849b920fc8f09528f619db611c7fe8846e78a6f774fd96f1"
+      },
+      "distinct_boots": 1
+    },
+    {
+      "suite": "QEMU formats",
+      "platform": "x86_64/P9-4096",
+      "executed": 110,
+      "passed": 110,
+      "strict_failures": 0,
+      "proof": {
+        "path": "od-qemu-verification-final/verification-formats.json",
+        "sha256": "e53b39bc9d6d4b3f849b920fc8f09528f619db611c7fe8846e78a6f774fd96f1"
+      },
+      "distinct_boots": 1
+    },
+    {
+      "suite": "QEMU pipes",
+      "platform": "aarch64/P9-512",
+      "executed": 7,
+      "passed": 7,
+      "strict_failures": 0,
+      "proof": {
+        "path": "od-qemu-verification-final/verification-pipes.json",
+        "sha256": "c16cb39caf42b04496945b1986d3cc17291bc94afef65722d3020f38418068cd"
+      },
+      "distinct_boots": 2
+    },
+    {
+      "suite": "QEMU pipes",
+      "platform": "aarch64/P9-4096",
+      "executed": 7,
+      "passed": 7,
+      "strict_failures": 0,
+      "proof": {
+        "path": "od-qemu-verification-final/verification-pipes.json",
+        "sha256": "c16cb39caf42b04496945b1986d3cc17291bc94afef65722d3020f38418068cd"
+      },
+      "distinct_boots": 2
+    },
+    {
+      "suite": "QEMU pipes",
+      "platform": "x86_64/P9-512",
+      "executed": 7,
+      "passed": 7,
+      "strict_failures": 0,
+      "proof": {
+        "path": "od-qemu-verification-final/verification-pipes.json",
+        "sha256": "c16cb39caf42b04496945b1986d3cc17291bc94afef65722d3020f38418068cd"
+      },
+      "distinct_boots": 2
+    },
+    {
+      "suite": "QEMU pipes",
+      "platform": "x86_64/P9-4096",
+      "executed": 7,
+      "passed": 7,
+      "strict_failures": 0,
+      "proof": {
+        "path": "od-qemu-verification-final/verification-pipes.json",
+        "sha256": "c16cb39caf42b04496945b1986d3cc17291bc94afef65722d3020f38418068cd"
+      },
+      "distinct_boots": 2
+    },
+    {
+      "suite": "Documentation native",
+      "platform": "aarch64/P9-4096",
+      "executed": 9,
+      "passed": 9,
+      "strict_failures": 0,
+      "proof": {
+        "path": "docs-1796667571645916000/aarch64/4096/result.json",
+        "sha256": "f2c57e475e9d3e2eae87eb5fd22937a6986d01189f37e2a4c060fa4bf8e18c2d"
+      }
+    },
+    {
+      "suite": "Documentation native",
+      "platform": "aarch64/P9-512",
+      "executed": 9,
+      "passed": 9,
+      "strict_failures": 0,
+      "proof": {
+        "path": "docs-1796667571645916000/aarch64/512/result.json",
+        "sha256": "22d4680f6a79348d9955aa19021b97bf8def5b6052f052c3ad096b85e97b56b7"
+      }
+    },
+    {
+      "suite": "Documentation native",
+      "platform": "x86_64/P9-4096",
+      "executed": 9,
+      "passed": 9,
+      "strict_failures": 0,
+      "proof": {
+        "path": "docs-1796667571645916000/x86_64/4096/result.json",
+        "sha256": "898443f628d9f986908fc03108fb40c2b45d46e1815a09956dee6133ea2f251a"
+      }
+    },
+    {
+      "suite": "Documentation native",
+      "platform": "x86_64/P9-512",
+      "executed": 9,
+      "passed": 9,
+      "strict_failures": 0,
+      "proof": {
+        "path": "docs-1796667571645916000/x86_64/512/result.json",
+        "sha256": "3f3846fb2eae2285a28a8d6e3f445d3d325b677230ad7ad5f6119fafbbb52c19"
+      }
+    }
+  ],
+  "main": [
+    {
+      "architecture": "aarch64",
+      "commit": "e13e51375bcefc0087fc3c4ce2d5f9cb3c6596d9",
+      "executed": false,
+      "proof": {
+        "path": "od-main-1796668033853505000/aarch64/results.json",
+        "sha256": "c857eb0f8dbe9432a70f4569baff199b7e1f3090682cd7788b464acdd3f67c2a"
+      }
+    },
+    {
+      "architecture": "x86_64",
+      "commit": "e13e51375bcefc0087fc3c4ce2d5f9cb3c6596d9",
+      "executed": false,
+      "proof": {
+        "path": "od-main-1796668033853505000/x86_64/results.json",
+        "sha256": "46cfb31b06c95d17c2b89db4b0dc7c61e103d19f7f0ad59cd0af9edc116fcbae"
+      }
+    }
+  ],
+  "performance": {
+    "path": "od-benchmark-1796667867841865000/results.json",
+    "sha256": "49fd09a00b834cc876f0059a25be82dc0d4103e2c31fa13bab751311694ec60c"
+  },
+  "proofs": [
+    {
+      "path": "od-tests-1796667854827336000/results.json",
+      "sha256": "1895245b45b5162afbef0e0467fad6e5ec8c0162a581178f4542dc7fa6785f92"
+    },
+    {
+      "path": "od-options-1796667853540578000/results.json",
+      "sha256": "538e202d6c7b0014f9d0974ffed562f5619918c407d16ee52b0f36d492b64780"
+    },
+    {
+      "path": "od-io-1796667862372471000/results.json",
+      "sha256": "82d1e0690742f2c927f908c9755f149e49dd35698af4d5fc6cfbd4fdd2174b17"
+    },
+    {
+      "path": "od-regressions-1796667863551963000/results.json",
+      "sha256": "c88815dc16d9d3aa11cf637c03002144f9f0949cc69847e4bb000212f4b1112c"
+    },
+    {
+      "path": "od-read-faults-1796667853095313000/results.json",
+      "sha256": "7ccbb1c8ad2462e3042ae37d6eff89313d3126ce04525b500540fedbc1d7d3ec"
+    },
+    {
+      "path": "od-close-faults-1796667852394871000/results.json",
+      "sha256": "80447462c2bdd96a8d08d5074853e15680c976e974a0090232cc125ddf99589a"
+    },
+    {
+      "path": "od-signals-1796667853447780000/results.json",
+      "sha256": "2160dc642171b1cbb09da6e120533484ac3b1f2a8e00d0131a03255d8c551f7c"
+    },
+    {
+      "path": "od-qemu-verification-final/verification-formats.json",
+      "sha256": "e53b39bc9d6d4b3f849b920fc8f09528f619db611c7fe8846e78a6f774fd96f1"
+    },
+    {
+      "path": "od-qemu-verification-final/verification-pipes.json",
+      "sha256": "c16cb39caf42b04496945b1986d3cc17291bc94afef65722d3020f38418068cd"
+    },
+    {
+      "path": "docs-1796667571645916000/aarch64/4096/result.json",
+      "sha256": "f2c57e475e9d3e2eae87eb5fd22937a6986d01189f37e2a4c060fa4bf8e18c2d"
+    },
+    {
+      "path": "docs-1796667571645916000/aarch64/512/result.json",
+      "sha256": "22d4680f6a79348d9955aa19021b97bf8def5b6052f052c3ad096b85e97b56b7"
+    },
+    {
+      "path": "docs-1796667571645916000/x86_64/4096/result.json",
+      "sha256": "898443f628d9f986908fc03108fb40c2b45d46e1815a09956dee6133ea2f251a"
+    },
+    {
+      "path": "docs-1796667571645916000/x86_64/512/result.json",
+      "sha256": "3f3846fb2eae2285a28a8d6e3f445d3d325b677230ad7ad5f6119fafbbb52c19"
+    },
+    {
+      "path": "od-main-1796668033853505000/aarch64/results.json",
+      "sha256": "c857eb0f8dbe9432a70f4569baff199b7e1f3090682cd7788b464acdd3f67c2a"
+    },
+    {
+      "path": "od-main-1796668033853505000/x86_64/results.json",
+      "sha256": "46cfb31b06c95d17c2b89db4b0dc7c61e103d19f7f0ad59cd0af9edc116fcbae"
+    },
+    {
+      "path": "od-benchmark-1796667867841865000/qualification.json",
+      "sha256": "a8f7c3fe1c58e70c950cfa501a8ab1034fbdb66741acd549537d094047cdf5c5"
+    },
+    {
+      "path": "od-benchmark-1796667867841865000/conditions.json",
+      "sha256": "74f3aa248b33ff2a2056d32c800c15fd4c6d39716f2d7f952afe0fc123809ae7"
+    },
+    {
+      "path": "od-benchmark-1796667867841865000/results.json",
+      "sha256": "49fd09a00b834cc876f0059a25be82dc0d4103e2c31fa13bab751311694ec60c"
+    }
+  ],
+  "laboratory_lease_counterexample": {
+    "proof": {
+      "path": "od-qemu-pipes-aarch64-1796668029729646000/aarch64-512/results.json",
+      "sha256": "fbcfc9fcf4a6e13b5d9ffbe998705f34339efebe1756ada08ac6dbb1b9e239f1"
+    },
+    "status": 5,
+    "od_process_status": 0,
+    "state": "échec conservé, bail expiré après douze ouvertures attestées"
+  },
+  "harness_failures": [
+    {
+      "path": "od-qemu-pipes-aarch64-1796667510586753000/aarch64-512/results.json",
+      "sha256": "76d546ee86732df75fb1f350077c78d63954d482744ae383462f875fd185707a"
+    },
+    {
+      "path": "od-qemu-pipes-single-aarch64-1796668323322660000/aarch64-512/results.json",
+      "sha256": "b05eead91f6830bdcb58e10c7b56cc91fd144c12d067d7f1b94d6dedc5103fef"
+    },
+    {
+      "path": "od-main-1796663879140006000/aarch64/results.json",
+      "sha256": "6829901b8b37ee7fb080ba8b81de1345e6ee4af1728dcdd27b12725cf44d0b1c"
+    }
+  ]
+}

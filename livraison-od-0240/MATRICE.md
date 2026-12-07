@@ -23,7 +23,7 @@ ci-dessous restent distinctes de cette revue.
 | -S, --strings | NUL ou fin de limite explicite | Longue/courte, minimum zéro, limites, allocation extrême | Mémoire proportionnelle à la chaîne ; boucle GNU avec -S0 et limite finie, voir DIVERGENCE-LECTURE.md |
 | --endian | little/big, argument séparé, préfixes | Mélanges, préfixes, séparé, invalides et octets non UTF-8 | Aucune divergence observée |
 | --traditional | Offset et étiquette | Offsets/étiquettes, -An, débordement et sortie partielle | Corpus fini reproductible |
-| --help, --version | Textes originaux bilingues, identité Nova | BCP47, identité, diagnostic préalable, erreurs de sortie | Route documentaire native partagée absente |
+| --help, --version | Textes originaux bilingues, identité Nova | BCP47, identité, diagnostic préalable, erreurs de sortie | Route documentaire partagée : 36/36 consultations sur quatre profils ; intégration MOE en attente |
 | --, -, fichiers multiples | Flux et opérandes en octets sur macOS | Fichiers absents/refusés, pipes, stdin partagé, erreurs injectées | Divergence GNU après erreur de lecture ; voir DIVERGENCE-LECTURE.md |
 | POSIXLY_CORRECT | Arrêt au premier opérande sur macOS | Arrêt au premier opérande vérifié sur Mac | Propagation native du drapeau à qualifier |
 | Diagnostics/statuts | Erreurs communes, stderr, échec 1 | 300 mélanges négatifs, sorties exactes, injections actives | Divergence GNU conservée ; erreurs de capacités propres à NovaOS |
@@ -33,7 +33,7 @@ Une copie intacte de god nommée od permet de comparer les diagnostics sous le
 même nom ; son contenu est vérifié avant la campagne. Aide et version sont des
 interfaces NovaOS distinctes : elles ne sont pas déclarées identiques à GNU.
 
-Les résultats horodatés sont dans build/od-tests-*/results.json. Chaque nouveau
+Les résultats horodatés sont dans OS-build/od/od-tests-*/results.json, puis conservés dans OS-archives/od. Chaque nouveau
 rapport contient le SHA-256 du binaire, HEAD et l’état du travail. Les échecs sont
 conservés avec leurs entrées et les deux sorties ; ils ne deviennent pas des
 réussites attendues pour rendre une campagne verte.
@@ -68,3 +68,5 @@ non UTF-8, le mode POSIX, les erreurs de fichiers, stdin partagé seekable et
 pipe, SIGPIPE, RLIMIT_FSIZE et la sélection documentaire BCP47.
 Les comptes et le statut de chaque campagne sont ceux des rapports horodatés ;
 la présence d’un scénario dans le script ne constitue pas une réussite.
+
+Les cas observés sont reliés explicitement dans [COUVERTURE-OPTIONS.md](COUVERTURE-OPTIONS.md) et [couverture-options.json](couverture-options.json). Le [rapport final](QUALIFICATION.md) distingue comparaisons strictes, sûreté indépendante, laboratoire et intégration ordinaire.

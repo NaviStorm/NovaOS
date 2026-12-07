@@ -1,0 +1,310 @@
+diff --git a/novaOS/kernel/src/sched/process/ipc/pipe.rs b/novaOS/kernel/src/sched/process/ipc/pipe.rs
+index acf0456d..6b51b18d 100644
+--- a/novaOS/kernel/src/sched/process/ipc/pipe.rs
++++ b/novaOS/kernel/src/sched/process/ipc/pipe.rs
+@@ -19,6 +19,7 @@ impl Role {
+ 
+ #[derive(Clone, Copy, Default)]
+ pub(super) struct Pipe {
++    pub(super) remainder: Option<Deposit>,
+     writer: Option<Pid>,
+     reader: Option<Pid>,
+     pub(super) writer_closed: bool,
+diff --git a/novaOS/kernel/src/sched/process/ipc/probes/contract.rs b/novaOS/kernel/src/sched/process/ipc/probes/contract.rs
+index 93ec1a79..53395944 100644
+--- a/novaOS/kernel/src/sched/process/ipc/probes/contract.rs
++++ b/novaOS/kernel/src/sched/process/ipc/probes/contract.rs
+@@ -72,6 +72,7 @@ pub(super) fn formats() {
+     }
+     assert_eq!(a.call(IPC_SEND, root, DESC, 159), Err(BAD_ARGUMENT));
+     assert_eq!(a.call(0x1002a, 0, 0, 0), Err(UNKNOWN_CALL));
++    assert_eq!(a.call(0x1002b, 0, 0, 0), Err(UNKNOWN_CALL));
+     assert_eq!(a.call(0x20020, 0, 0, 0), Err(BAD_VERSION));
+     stop(g, [a, b]);
+ }
+diff --git a/novaOS/kernel/src/sched/process/ipc/probes/pipe.rs b/novaOS/kernel/src/sched/process/ipc/probes/pipe.rs
+index 4d1e52f1..25aab1ff 100644
+--- a/novaOS/kernel/src/sched/process/ipc/probes/pipe.rs
++++ b/novaOS/kernel/src/sched/process/ipc/probes/pipe.rs
+@@ -57,6 +57,7 @@ pub(super) fn lifecycle() {
+         owner.call(IPC_CLOSE, control, 0, 0).unwrap();
+         hal::log(format_args!("IPC flux {action} OK"));
+     }
++    partial(owner, writer, reader);
+     let mut controls = [0; 3]; // Le quatrième endpoint du propriétaire sert au bootstrap.
+     for control in &mut controls {
+         *control = with(|s| s.ipc.pipe_open(owner.0, false)).unwrap();
+@@ -69,3 +70,106 @@ pub(super) fn lifecycle() {
+     assert_eq!(heap::audit(false), baseline);
+     hal::log(format_args!("IPC flux quota restitution OK"));
+ }
++
++fn dword(buf: &[u8], offset: usize) -> u32 {
++    u32::from_le_bytes(buf[offset..offset + 4].try_into().unwrap())
++}
++fn partial_wire(capacity: u32, timeout: u64) -> [u8; 184] {
++    let mut wire = receive_wire(timeout, false);
++    wire[16..20].copy_from_slice(&capacity.to_le_bytes());
++    wire
++}
++fn read_prefix(reader: Actor, rx: u64, capacity: u32, expected: &[u8]) {
++    reader.put(OUTPUT, &partial_wire(capacity, 0));
++    assert_eq!(reader.call(IPC_PIPE_READ, rx, OUTPUT, 184), Ok(1));
++    let out = reader.bytes::<184>(OUTPUT);
++    assert_eq!(dword(&out, 16), capacity);
++    assert_eq!(dword(&out, 28) as usize, expected.len());
++    assert_eq!(&out[56..56 + expected.len()], expected);
++    assert!(out[56 + expected.len()..].iter().all(|b| *b == 0));
++    assert_eq!(u64_at(&out, 32), 0);
++    assert_eq!(u64_at(&out, 40), 0);
++    assert_eq!(u64_at(&out, 48), 0);
++}
++fn partial(owner: Actor, writer: Actor, reader: Actor) {
++    for offered in [false, true] {
++        let (control, tx, rx) = with(|s| {
++            let d = &mut s.ipc;
++            let control = d.pipe_open(owner.0, false).unwrap();
++            let root = d.pipe_check(owner.0, control, None).unwrap();
++            let tx = d.attach_stream(root, writer.0, false, "sonde").unwrap();
++            let root = d.pipe_check(owner.0, control, Some(writer.0)).unwrap();
++            let rx = d.attach_stream(root, reader.0, true, "sonde").unwrap();
++            (control, tx, rx)
++        });
++        let bytes = send_wire(0, 128, 0);
++        writer.send(tx, 0, 128, if offered { 15000 } else { 0 });
++        if offered { writer.blocked(); } else { assert_eq!(writer.result(), Ok(128)); }
++        // Aucun descripteur invalide ne doit consommer le premier octet.
++        for capacity in [0, 129, 65537, u32::MAX] {
++            reader.put(OUTPUT, &partial_wire(capacity, 0));
++            assert_eq!(reader.call(IPC_PIPE_READ, rx, OUTPUT, 184), Err(BAD_ARGUMENT));
++        }
++        reader.put(OUTPUT, &partial_wire(1, 15001));
++        assert_eq!(reader.call(IPC_PIPE_READ, rx, OUTPUT, 184), Err(BAD_ARGUMENT));
++        reader.put(OUTPUT, &partial_wire(1, 0));
++        assert_eq!(reader.call(IPC_PIPE_READ, rx, OUTPUT, 183), Err(BAD_ARGUMENT));
++        assert_eq!(reader.call(IPC_PIPE_READ, rx, user::TOP, 184), Err(BAD_ADDRESS));
++        // IPC_RECEIVE garde ses options v1 : la nouvelle capacité n'y est pas admise.
++        reader.put(OUTPUT, &partial_wire(2, 0));
++        assert_eq!(reader.call(IPC_RECEIVE, rx, OUTPUT, 184), Err(BAD_ARGUMENT));
++        read_prefix(reader, rx, 1, &bytes[32..33]);
++        if offered { assert_eq!(writer.result(), Ok(128)); }
++        // Une annulation après admission ne retire pas le suffixe déjà détenu.
++        assert_eq!(owner.call(IPC_CANCEL, control, 0, 0), Ok(0));
++        writer.send(tx, 0, 7, 0);
++        assert_eq!(writer.result(), Ok(7));
++        read_prefix(reader, rx, 3, &bytes[33..36]);
++        // Client historique : la lecture intégrale voit le suffixe avant le dépôt suivant.
++        reader.recv(rx, 0, false);
++        assert_eq!(reader.result(), Ok(1));
++        let out = reader.bytes::<184>(OUTPUT);
++        assert_eq!(dword(&out, 28), 124);
++        assert_eq!(&out[56..180], &bytes[36..160]);
++        assert_eq!(&out[180..], &[0; 4]);
++        writer.call(IPC_CLOSE, tx, 0, 0).unwrap();
++        read_prefix(reader, rx, 128, &bytes[32..39]);
++        reader.put(OUTPUT, &partial_wire(128, 0));
++        assert_eq!(reader.call(IPC_PIPE_READ, rx, OUTPUT, 184), Ok(2));
++        let eof = reader.bytes::<184>(OUTPUT);
++        assert_eq!(dword(&eof, 28), 0);
++        assert_eq!(u64_at(&eof, 48), 1);
++        assert!(eof[56..].iter().all(|b| *b == 0));
++        owner.call(IPC_CLOSE, control, 0, 0).unwrap();
++        hal::log(format_args!("IPC flux partiel offre={} ordre=1 ancien=1 erreurs=1 eof=1 OK", u8::from(offered)));
++    }
++    // Une réception bloquée revalide aussi la page de sortie avant admission.
++    let (control, tx, rx) = with(|s| {
++        let d = &mut s.ipc;
++        let c = d.pipe_open(owner.0, false).unwrap();
++        let root = d.pipe_check(owner.0, c, None).unwrap();
++        let tx = d.attach_stream(root, writer.0, false, "sonde").unwrap();
++        let root = d.pipe_check(owner.0, c, Some(writer.0)).unwrap();
++        let rx = d.attach_stream(root, reader.0, true, "sonde").unwrap();
++        (c, tx, rx)
++    });
++    let addr = user::DATA + crate::memory::PAGE - 96;
++    reader.memory(|s, m| s.add_second_data(m).unwrap());
++    let sentinel = partial_wire(3, 15000);
++    reader.put(addr, &sentinel);
++    reader.start(IPC_PIPE_READ, rx, addr, 184);
++    reader.blocked();
++    reader.memory(|s, m| s.remove_second_data(m));
++    writer.send(tx, 0, 128, 0);
++    assert_eq!(writer.result(), Ok(128));
++    assert_eq!(reader.result(), Err(BAD_ADDRESS));
++    assert_eq!(reader.bytes::<96>(addr), sentinel[..96]);
++    read_prefix(reader, rx, 3, &send_wire(0, 128, 0)[32..35]);
++    assert_eq!(owner.call(IPC_REVOKE, control, 0, 0), Ok(2));
++    reader.put(OUTPUT, &partial_wire(128, 0));
++    assert_eq!(reader.call(IPC_PIPE_READ, rx, OUTPUT, 184), Err(DENIED));
++    owner.call(IPC_CLOSE, control, 0, 0).unwrap();
++    let ordinary = reader.boot();
++    assert_eq!(reader.call(IPC_PIPE_READ, ordinary, OUTPUT, 184), Err(DENIED));
++    hal::log(format_args!("IPC flux partiel atomicite=1 retrait=1 canal=1 OK"));
++}
+diff --git a/novaOS/kernel/src/sched/process/ipc/traffic.rs b/novaOS/kernel/src/sched/process/ipc/traffic.rs
+index 0dd482db..9db67fce 100644
+--- a/novaOS/kernel/src/sched/process/ipc/traffic.rs
++++ b/novaOS/kernel/src/sched/process/ipc/traffic.rs
+@@ -36,6 +36,7 @@ fn input<const N: usize>(
+ #[derive(Clone, Copy)]
+ enum Head {
+     Deposit,
++    Remainder,
+     Notification,
+     EndOfStream,
+     Offer(usize),
+@@ -46,6 +47,7 @@ impl Domain {
+         let e = self.ends.get_mut(ep.slot());
+         if e.sequence == u64::MAX
+             && e.len == 0
++            && e.pipe.is_none_or(|p| p.remainder.is_none())
+             && e.bits == 0
+             && !self.waits.ids().any(|i| {
+                 let w = self.waits.get(i);
+@@ -103,6 +105,11 @@ impl Domain {
+     fn head(&self, ep: Reference) -> Option<Head> {
+         let e = self.ends.get(ep.slot());
+         let mut first = (e.len != 0).then(|| (e.deposits[e.head].rank, Head::Deposit));
++        if let Some(tail) = e.pipe.and_then(|p| p.remainder)
++            && first.is_none_or(|(rank, _)| tail.rank < rank)
++        {
++            first = Some((tail.rank, Head::Remainder));
++        }
+         if e.bits != 0 && first.is_none_or(|(r, _)| e.notified < r) {
+             first = Some((e.notified, Head::Notification));
+         }
+@@ -178,6 +185,7 @@ impl Domain {
+         let ep = self.ends.get(n.endpoint.slot());
+         if ep.sequence == u64::MAX
+             && (ep.len != 0
++                || ep.pipe.is_some_and(|p| p.remainder.is_some())
+                 || ep.bits != 0
+                 || self.waits.ids().any(|i| {
+                     let w = self.waits.get(i);
+@@ -249,7 +257,9 @@ impl Domain {
+         out[..4].copy_from_slice(&VERSION.to_le_bytes());
+         out[4..8].copy_from_slice(&184u32.to_le_bytes());
+         out[8..16].copy_from_slice(&timeout.to_le_bytes());
+-        out[16..20].copy_from_slice(&options.to_le_bytes());
++        let prefix = options & 0x10000 != 0;
++        let capacity = options & 0xff;
++        out[16..20].copy_from_slice(&(if prefix { capacity } else { options }).to_le_bytes());
+         // Ce verrou couvre la revalidation, la copie et la publication logique.
+         // Le commit manipule exclusivement des slots déjà provisionnés.
+         heap::with_pages(|m| {
+@@ -263,6 +273,7 @@ impl Domain {
+                         let e = self.ends.get(ep.slot());
+                         (1u32, e.deposits[e.head].msg, 0, 0)
+                     }
++                    Head::Remainder => (1, self.ends.get(ep.slot()).pipe.unwrap().remainder.unwrap().msg, 0, 0),
+                     Head::EndOfStream => (2, Message::EMPTY, 1, 0),
+                     Head::Notification => (2, Message::EMPTY, self.ends.get(ep.slot()).bits, 0),
+                     Head::Offer(i) => match self.waits.get(i).op {
+@@ -311,6 +322,19 @@ impl Domain {
+                         _ => unreachable!(),
+                     },
+                 };
++                let original_len = msg.len;
++                let mut suffix = None;
++                let mut msg = msg;
++                if prefix && kind == 1 {
++                    if msg.tag != 0 || msg.len == 0 { return Err(BAD_ARGUMENT); }
++                    if capacity < msg.len {
++                        let mut tail = Message { len: msg.len - capacity, ..Message::EMPTY };
++                        tail.bytes[..tail.len as usize].copy_from_slice(&msg.bytes[capacity as usize..msg.len as usize]);
++                        msg.len = capacity;
++                        msg.bytes[capacity as usize..].fill(0);
++                        suffix = Some(tail);
++                    }
++                }
+                 out[24..28].copy_from_slice(&kind.to_le_bytes());
+                 out[28..32].copy_from_slice(&msg.len.to_le_bytes());
+                 out[32..40].copy_from_slice(&msg.tag.to_le_bytes());
+@@ -341,6 +365,7 @@ impl Domain {
+                         let e = self.ends.get(ep.slot());
+                         e.deposits[e.head].admitted
+                     }
++                    Head::Remainder => self.ends.get(ep.slot()).pipe.unwrap().remainder.unwrap().admitted,
+                     Head::EndOfStream => metrics::stamp(),
+                     Head::Notification => self.ends.get(ep.slot()).notified_at,
+                     Head::Offer(i) => self.metrics.admitted[i],
+@@ -348,13 +373,31 @@ impl Domain {
+                 match head {
+                     Head::Deposit => {
+                         let e = self.ends.get_mut(ep.slot());
+-                        e.deposits[e.head].msg = Message::EMPTY;
+-                        e.head = (e.head + 1) % 8;
+-                        e.len -= 1;
++                        if let Some(tail) = suffix {
++                            e.deposits[e.head].msg = tail;
++                        } else {
++                            e.deposits[e.head].msg = Message::EMPTY;
++                            e.head = (e.head + 1) % 8;
++                            e.len -= 1;
++                        }
++                    }
++                    Head::Remainder => {
++                        let pipe = self.ends.get_mut(ep.slot()).pipe.as_mut().unwrap();
++                        if let Some(tail) = suffix { pipe.remainder.as_mut().unwrap().msg = tail; }
++                        else { pipe.remainder = None; }
+                     }
+                     Head::EndOfStream => (),
+                     Head::Notification => self.ends.get_mut(ep.slot()).bits = 0,
+-                    Head::Offer(i) => self.complete(i, Ok(u64::from(msg.len))),
++                    Head::Offer(i) => {
++                        if let Some(tail) = suffix {
++                            let rank = self.waits.get(i).rank;
++                            let pipe = self.ends.get_mut(ep.slot()).pipe.as_mut().unwrap();
++                            assert!(pipe.remainder.is_none());
++                            pipe.remainder = Some(Deposit { admitted, rank, msg: tail });
++                        }
++                        // L'offre entière est admise : préfixe livré et suffixe détenu par le canal.
++                        self.complete(i, Ok(u64::from(original_len)));
++                    }
+                 }
+                 if install.is_some_and(|v| v.3) {
+                     self.sweep();
+@@ -393,7 +436,7 @@ impl Domain {
+             IPC_CLOSE => 0,
+             IPC_REVOKE | IPC_CANCEL => MANAGE,
+             IPC_SEND | IPC_NOTIFY => SEND,
+-            IPC_RECEIVE => RECEIVE,
++            IPC_RECEIVE | IPC_PIPE_READ => RECEIVE,
+             IPC_GIVE => SEND | GRANT,
+             _ => return Err(UNKNOWN_CALL),
+         };
+@@ -462,14 +505,19 @@ impl Domain {
+                 }
+                 len as u64
+             }
+-            IPC_RECEIVE => {
++            IPC_RECEIVE | IPC_PIPE_READ => {
++                if id == IPC_PIPE_READ && self.ends.get(ep.slot()).pipe.is_none() {
++                    return Err(DENIED);
++                }
+                 let buf = input::<24>(space, b, c, 184, true)?;
+                 let timeout = word(&buf, 8);
+                 let options = dword(&buf, 16);
+-                if options > 1 || dword(&buf, 20) != 0 || timeout > 15000 {
++                let valid = if id == IPC_PIPE_READ { (1..=128).contains(&options) } else { options <= 1 };
++                if !valid || dword(&buf, 20) != 0 || timeout > 15000 {
+                     return Err(BAD_ARGUMENT);
+                 }
+                 now.checked_add(timeout).ok_or(LIMIT)?;
++                let options = if id == IPC_PIPE_READ { options | 0x10000 } else { options };
+                 let op = Operation::Receive {
+                     address: b,
+                     options,
+diff --git a/novaOS/kernel/src/sched/process/syscall.rs b/novaOS/kernel/src/sched/process/syscall.rs
+index b480fcf4..3b96f77b 100644
+--- a/novaOS/kernel/src/sched/process/syscall.rs
++++ b/novaOS/kernel/src/sched/process/syscall.rs
+@@ -154,7 +154,7 @@ pub(crate) fn call(id: u64, args: [u64; 3], pc: u64, sp: u64, level: &'static st
+         #[cfg(feature = "ethernet-2b-lab")]
+         IPC_PUT | IPC_TAKE if ipc::mediation_measured() => ipc::timed_transfer(id, a, b, c),
+         IPC_PUT | IPC_TAKE => ipc::transfer(id, a, b, c),
+-        IPC_CREATE..=IPC_BOOTSTRAP => ipc::call(id, args),
++        IPC_CREATE..=IPC_BOOTSTRAP | IPC_PIPE_READ => ipc::call(id, args),
+         crate::hardware::block::wire::PAGE_PORTAL => device_page(a, b, c),
+         crate::hardware::block::PORTAL => device(a, b, c),
+         HEAP_RESIZE if c == 0 => with(|s| {

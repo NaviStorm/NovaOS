@@ -1,4 +1,8 @@
-# OD — développement en cours, incomplet
+# OD — historique des campagnes
+
+Les sections ci-dessous conservent les observations historiques, y compris les dépassements et interruptions. Elles ne décrivent pas toutes l’état courant. La reprise utilise le commit `76ff8b9b7a0173c1b5347fec52d3deabfe6a9891`, puis les commits de restauration ; elle ne repart pas de `855d1be`.
+
+La requalification macOS du mandat 73971 et ses mesures exactes figurent dans [PERFORMANCES.md](PERFORMANCES.md). Le [lot partagé](LOT-PARTAGE.md) est distinct et son intégration attend la MOE. Les anciens chemins `build/...` de ce journal sont historiques : les preuves restaurées se trouvent sous `OS-archives/od/reprise-20261207/build/`, et les nouvelles campagnes sous `OS-build/od/` avant archivage.
 
 Le Mach-O ARM64 est construit par `sh livraison-od-0240/build-od.sh` et se
 trouve dans `build/od-cargo/release/od`. Dépendance dynamique : libSystem

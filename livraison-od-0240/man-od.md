@@ -38,7 +38,8 @@ avec contrôle des débordements.
 Les offsets historiques sont octaux ; un point final choisit le décimal,
 et b multiplie par 512. `--traditional` autorise une étiquette de départ.
 `--` termine les options. Les préfixes non ambigus des options longues sont
-reconnus. L’aide et la version sont traitées avant les ouvertures métier.
+reconnus. `--help` affiche l’aide ; `--version` affiche la version et la licence.
+Ces options sont traitées avant les ouvertures métier.
 
 La langue documentaire suit BCP47 via la bibliothèque commune : français
 pour une langue principale fr valide, anglais sinon. La version et la licence

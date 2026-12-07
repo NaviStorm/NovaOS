@@ -1,91 +1,41 @@
-# Profil natif OD — qualification en cours
+# OD — profil natif et limites d’intégration
 
-Deux vrais ELF statiques ont été construits avec le script build-native-od.sh,
-les cibles Rust aarch64-unknown-none-softfloat et x86_64-unknown-none, le linker
-service.ld existant et le client nova-exec-client. Aucun rôle OD ajouté.
-Ces constructions ne constituent pas une exécution invitée.
+[English](PROFIL-NATIF.en.md). Le bilan de qualification distingue les vrais ELF exécutés, le noyau exact de main et le lot partagé proposé. Aucun nouveau rôle OD, changement NovaFS ou contournement de signature n’est introduit.
 
-Le parseur et le moteur sont partagés. La conversion flottante utilise core/alloc,
-sans snprintf ni bibliothèque Linux. La classification native des caractères
-est ASCII ; les autres locales ne sont pas annoncées comme qualifiées.
-Le profil de types reste celui du Mac ARM64 de référence. La taille et les
-valeurs étendues du long double GNU x86_64 ne sont pas prises en charge.
+## Exécutables et types
 
-Les droits sont ceux du bloc NXEXEC01. Les ouvertures passent par with_input,
-les sorties par write_stdout/write_stderr. Aide et version rendent leur texte
-avant toute ouverture de fichier métier. La preuve d’absence d’écriture P9
-reste à exercer dans l’invité ; elle n’est pas déduite de la seule lecture du code.
+Deux ELF statiques utilisent `nova-exec-client`, les cibles `aarch64-unknown-none-softfloat` et `x86_64-unknown-none`, et le linker `novaOS/user/novafs/service.ld`. Ils n’ont aucun segment PT_INTERP/PT_DYNAMIC ni segment simultanément inscriptible et exécutable. Le parseur, le moteur et la conversion flottante sont communs au Mach-O et aux ELF ; aucun exécutable Linux ni snprintf n’est nécessaire.
 
-## Préparation des essais
+Le profil numérique est explicitement celui de GNU 9.12 macOS ARM64 sur les deux ISA : C/S/I/L entiers de 1/2/4/8 octets ; fH et fB de 2, fF de 4, fD/fL de 8. Le long double étendu GNU x86_64 n’est pas annoncé ni approximé. Les formats indisponibles sont refusés. La classification native des octets est ASCII. Voir [MATRICE.md](MATRICE.md).
 
-Les scripts existants paquet_lab.py, paquet_qemu.py et flux_qemu.py permettent
-le provisionnement signé et les flux dans une copie de qualification.
-Les ISO et genèses de référence sont conservées dans OS-worktrees sous
-preuves-lancement-generique-elf. Leur service de fichiers est compilé avec
-NOVA_PACKAGE_PUBLIC : un paquet OD nouvellement construit nécessite une
-signature de l’autorité de test correspondante, ou une reconstruction du profil
-avec une nouvelle autorité fictive. Les anciens paquets CUT/cat/témoin et leurs
-signatures ne peuvent pas être réutilisés pour signer OD. Aucun contrôle
-cryptographique n’a été désactivé et aucune signature n’a été fabriquée.
+## Interfaces effectivement employées
 
-Les quatre profils AArch64/x86_64 × P9/512/P9/4096 ont chacun réussi
-huit exécutions OD (fichiers et pipes) sur les binaires cbf4fdf, avec arrêt SMP
-normal. La requalification des corrections ultérieures reste à consigner. Les preuves sont dans build/od-qemu-cbf4fdf-bail.
-Le manuel fourni n’est pas encore enregistré dans le catalogue natif.
+Le bloc NXEXEC01 porte les arguments et les droits délégués. Les fichiers passent par `Launch::with_input`, les sorties par `write_stdout` et `write_stderr`. Les ELF ne font aucun appel à `IPC_PIPE_READ=0x1003c` ni aux nouvelles façades partielles. Les signatures sont propres à OD et vérifiées avec la clé publique du laboratoire ; aucune signature CUT n’est réutilisée.
 
-## Granularité stdin native
+Le transport historique admet 32 arguments UTF-8 et 2 560 octets encodés. Il ne transmet pas les drapeaux LANG/POSIXLY_CORRECT que le client sait décoder : `exec_snapshot_lab.rs` initialise l’en-tête à zéro. Les consultations documentaires publiques ne dépendent pas de ce chemin métier.
 
-`components/libraries/process.rs:86` refuse un tampon de réception inférieur
-à PIPE_FRAME (128 octets). L’adaptateur OD reçoit donc une trame complète,
-puis applique -j/-N à ses octets. Le rendu respecte la limite ; la consommation
-physique de stdin peut dépasser -N jusqu’à la fin de cette trame. Le transport
-ne propose pas de remise en file du suffixe. L’équivalence byte-granulaire avec
-GNU sur ce point exige un arbitrage distinct de l’interface partagée. Cette
-limite n’est pas masquée et aucun changement du client commun n’est effectué.
+## stdin, limites et fermeture
 
-## Réserve ARC-026 précise
+Le client historique reçoit des messages entiers, jusqu’à 128 octets. OD demande donc au minimum 128 octets pour stdin puis applique -j/-N. Les sorties peuvent être exactes tout en consommant le suffixe inutilisé du dernier message. Un tampon local ne peut remettre ce suffixe dans le canal après la sortie du processus. Le pipe n’admet actuellement qu’un lecteur : la proposition partielle ne fournit pas, à elle seule, un descripteur partagé ou un transfert de lecteur.
 
-Le lecteur natif `components/shell/manual.rs:69` consulte exclusivement
-`documentation::lookup`, dont `components/libraries/documentation.rs:1128`
-recherche une page dans le tableau embarqué PAGES. OD n’y figure pas et aucun
-chargement d’une page fournie par un paquet installé n’est exposé ici.
-Le document original man-od.md est livré, mais `man od` ne peut pas être intégré
-par les seuls fichiers OD. Ajouter cette entrée ou un fournisseur dynamique
-modifierait le catalogue partagé, exclu du mandat actuel.
+Les tests complémentaires dépassent une trame (216, 324 et 1 296 octets), franchissent les frontières de lecture et vérifient les limites et EOF. Leur résultat effectif est celui du bilan, et non déduit du code du banc.
 
-La voie documentaire sans capacité métier du shell passe également par le
-catalogue et `executor::document`, avec des canaux métier nuls. L’ELF OD rend
-son aide avant ouverture métier ; cela ne prouve pas l’absence de mutations
-P9 du lanceur générique (les traces montrent la préparation et le retrait de
-TMP). La qualification ARC-026 ordinaire exige donc l’intégration de la route
-documentaire partagée, sans création d’un rôle statique OD. Elle reste ouverte.
+Une fermeture ou révocation native produit un code runtime, traduit par OD en échec 1. NovaOS n’implémente pas le signal POSIX SIGPIPE par cet appel. Les trois scénarios SIGPIPE réussis sur Darwin ne sont donc pas attribués à l’invité.
 
-Le client sait décoder les bits de présentation (UTF-8, français, compatibilité)
-dans NXEXEC01. Le constructeur de la configuration de ce profil, dans
-`novaOS/kernel/src/sched/process/ipc/exec_snapshot_lab.rs:166`, initialise
-l’en-tête à zéro et ne renseigne pas le mot 56–63 avant d’ajouter argv.
-La route observée ne transmet donc pas une sélection LANG française à OD.
-L’adaptateur consomme les champs disponibles, mais la preuve de propagation
-BCP47 dans le véritable lancement exige un raccord partagé distinct.
+## Niveaux de qualification
 
-## Erreurs de canaux et portée des preuves
+Le banc historique exécute les ELF OD signés depuis nsh dans des images P9 jetables. Son raccord générique signé est propre au laboratoire et distinct de nsh ordinaire. Le témoin NXFLUX donne un compte total et jusqu’à 64 octets par sortie : les cas sélectionnés tiennent intégralement dans cette borne et vérifient aussi stderr du producteur. Aucun préfixe n’est présenté comme la comparaison d’une sortie plus longue.
 
-Le client natif exprime une fermeture ou révocation de canal par un code
-`runtime` ; `guest::run` transforme un échec en statut 1. Il n’émet pas un
-signal POSIX SIGPIPE. La comparaison Darwin du consommateur fermé est donc
-une preuve macOS, pas une qualification de cette sémantique native.
-Les diagnostics natifs spécifiques aux capacités sont conservés ; ils ne sont
-pas présentés comme des errno POSIX simulés.
+Le noyau exact de main est examiné séparément, sans le lot `33bfa7c6` et sans correctif d’export. Son fournisseur d’admission et la résolution ordinaire des programmes ne sont pas assimilés au banc historique. Le rapport indique explicitement si une exécution OD y a réellement eu lieu.
 
-Le témoin NXFLUX du banc expose les 64 premiers octets et le compte total.
-Les cas dont stdout et stderr tiennent chacun dans cette borne peuvent être
-comparés intégralement. Les diagnostics plus longs et l’aide complète ne sont
-pas qualifiés octet par octet par ce témoin. Les pages man et la route publique
-ARC-026 restent des réserves séparées, même si --version réussit dans l’ELF.
+## Documentation ARC-026
 
-Le corpus supplémentaire conserve le préfixe textuel de 12 octets et ajoute
-les motifs IEEE de zéro signé, infinis, NaN, sous-normaux et valeurs maximales,
-puis les entiers signés/non signés. Il reste dans le seul objet attesté par
-NXScope1 ; aucun second objet ni droit supplémentaire n’est autorisé.
-Son empreinte figure dans les nouveaux manifestes et rapports. Les preuves
-cbf4fdf du corpus antérieur ne sont pas transférées à ce nouveau jeu.
+Le lot partagé ajoute OD au catalogue commun et route --help, --version et man avant toute capacité métier. Ses 36 consultations (FR, EN et repli anglais pour une étiquette invalide, sur quatre profils) ont réussi avec zéro écriture P9 mesurée. La validité de ces preuves est conservée tant que ces sources et ces noyaux restent identiques. Leur intégration dans main attend la MOE.
+
+L’ELF traite l’aide et la version avant d’ouvrir les fichiers métier. Cela ne prouve pas l’absence d’écriture TMP du lanceur historique ; cette propriété est démontrée par la route documentaire publique distincte. Les manuels MIT Markdown et roff FR/EN sont fournis, avec l’identité NovaOS réelle.
+
+## Dépendances obligatoires et améliorations facultatives
+
+La lecture partielle est une proposition facultative pour les ELF actuels. Un fournisseur autorisé du lancement générique signé et son raccord nsh sont en revanche nécessaires à une livraison ordinaire hors catalogue statique. La restitution d’un suffixe à un autre lecteur exige un contrat supplémentaire. Ces arbitrages ne sont pas résolus par une réussite du moteur ni par les mesures macOS. Voir [INTEGRATION.md](INTEGRATION.md) et [LOT-PARTAGE.md](LOT-PARTAGE.md).
+
+[Limite du bail sur douze ouvertures sous TCG](LIMITE-BAIL-LAB.md) : échec global 5 conservé, malgré la sortie OD correcte ; le profil à un fichier long est distinct.

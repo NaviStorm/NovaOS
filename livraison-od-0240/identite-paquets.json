@@ -1,0 +1,30 @@
+{
+  "scope": "Identité publique des paquets OD ; aucun secret",
+  "authority_spki_sha256": "08b2adf0c9455ae0aa2e1b1cd43f122e6ed1329849fef4878eb5524cee190b2c",
+  "packages": [
+    {
+      "architecture": "aarch64",
+      "source_commit": "4879391fc2c2d9a92cc7799194e716f6b6023df9",
+      "elf_path": "/Users/thierry/SynologyDrive/Personnel/StudioProjects/OS-build/od/od-native/aarch64-unknown-none-softfloat/release/od",
+      "elf_sha256": "bcb008a5b1b56c041f912e4ba9ec2946f727081981afd99a0a1c45e920e09414",
+      "packet_path": "/Users/thierry/SynologyDrive/Personnel/StudioProjects/OS-build/od/od-qemu-fixtures-4879391f/aarch64.nxp",
+      "packet_sha256": "7b5fdaac776dd0c37c0f30d66a529e630009fd004371a933ed2f1d4323f99e1f",
+      "manifest_sha256": "b704d0fd1070a70d66d76d7ea32912228b5cdff49d3decdec732714050949477",
+      "signature_sha256": "d8c4e2f42efadda5e31084e743254a0fd92fa01037eb49fa1cf31d1287167607",
+      "payload_is_exact_elf": true
+    },
+    {
+      "architecture": "x86_64",
+      "source_commit": "4879391fc2c2d9a92cc7799194e716f6b6023df9",
+      "elf_path": "/Users/thierry/SynologyDrive/Personnel/StudioProjects/OS-build/od/od-native/x86_64-unknown-none/release/od",
+      "elf_sha256": "b08f03b1c85180e5d795a3f218f07463beea4906a81c4079078a753ac0ecc63e",
+      "packet_path": "/Users/thierry/SynologyDrive/Personnel/StudioProjects/OS-build/od/od-qemu-fixtures-4879391f/x86_64.nxp",
+      "packet_sha256": "aabc5281a591f29f0cd79a76abc1d8a62f94f345e43c71e7b10a5cb9ed1490bf",
+      "manifest_sha256": "126b6f5b3d9318de53d42b52ef4af1e6c3519cbcab6e1f2d6aec703a37e478c0",
+      "signature_sha256": "ffd7fcfd7caa8c673c3bb664da2033b82c21ee4521fb10af9cc495627aebc404",
+      "payload_is_exact_elf": true
+    }
+  ],
+  "signature_check": "prepare-qemu.py exécute openssl pkeyutl -verify avec le SPKI public et refuse tout échec avant provisionnement",
+  "ordinary_integration": "en attente de décision MOE"
+}

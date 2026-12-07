@@ -38,3 +38,13 @@ ipc_memory_test.py vérifie les profils admis, les compteurs manquants, les erre
 ## Inventaire
 
 Voir fichiers-lot-partage.json pour la liste exhaustive du lot, les fonctions principales et la justification. Les sources de portage déjà présentes dans HEAD ne sont pas imputées à cette modification partagée. Les preuves doivent identifier le commit et les modifications locales ; un HEAD seul ne décrit pas une campagne sur un arbre modifié.
+
+## Justification du numéro 0x1003c et décision attendue
+
+Le sélecteur historique `IPC_RECEIVE=0x10025` traite `ReceiveV1.options` comme un drapeau limité à 0 ou 1. Réinterpréter ce même champ comme une longueur aurait changé un contrat existant : l'ancien `options=1` aurait pu devenir « lire un octet ». Le lot choisit donc un appel distinct, `IPC_PIPE_READ=0x1003c`, dans l'espace v1, sans réaffecter les réservations `0x1002a`, `0x1002b` et `0x1002e..0x1003a`. Le sélecteur `0x1003b` est déjà occupé par `IPC_FEATURES` depuis 0.16.6 ; `0x1003c` est le numéro libre suivant dans ce registre. Ce choix numérique évite une collision mais ne constitue pas une décision de stabilisation. Le test ajouté dans `probes/contract.rs` conserve explicitement le refus de `0x1002b`.
+
+Cela constitue bien **une extension ABI et un nouvel appel système**, même si la structure ReceiveV1, les anciens numéros, les droits et les conventions de retour sont préservés. Le numéro et les mentions de version présents dans ce commit sont une proposition gelée, pas une homologation de disponibilité. Le présent mandat ne les valide pas définitivement.
+
+Cette extension est **facultative pour les ELF OD livrés**, qui appellent `Launch::with_input` puis la réception historique. Elle vise une conservation du suffixe dans le canal, et non le calcul des formats ou l'affichage. Aucun appel de `with_input_partial` ou de `read_stdin_partial` n'est ajouté à OD. Le diff exact de cinq fichiers est fourni dans [diff-noyau-partage.patch](diff-noyau-partage.patch), extrait sans réécriture du commit `33bfa7c67cc805b56ccb81619774ee54005b2fcb` ; [INVENTAIRE-PARTAGE.md](INVENTAIRE-PARTAGE.md) détaille les 40 fichiers, noyau et hors noyau, et leurs fonctions.
+
+Une réserve indépendante subsiste pour le noyau **exact de main** : le raccord de lancement générique signé utilisé par le laboratoire est absent du chemin ordinaire. Le `Permit` de `ipc/exec.rs` y est produit par une fixture privée de qualification, pas par un fournisseur public d'admission utilisable par OD. Changer seulement OD ou nova-system ne peut créer ce droit. Ajouter un rôle statique OD est exclu. La disponibilité du fournisseur d'admission et du raccord nsh doit donc être arbitrée séparément ; le nouvel appel de lecture partielle ne résout pas ce blocage.

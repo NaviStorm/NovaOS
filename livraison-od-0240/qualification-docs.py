@@ -12,13 +12,13 @@ sys.path.insert(0,str(ROOT/'novaOS/user/novaauth/service'));from paquet_qemu imp
 out=BUILD/('docs-'+str(time.time_ns()));out.mkdir(mode=0o700)
 with exclusive('Documentation OD nsh ordinaire FR/EN quatre profils P9'):
  for arch,target in [('aarch64','aarch64-unknown-none-softfloat'),('x86_64','x86_64-unknown-none')]:
-  dest=out/arch;dest.mkdir(mode=0o700);kernel=BUILD/'kernel'/target/'release/novaos'
+  dest=out/arch;dest.mkdir(mode=0o700);kernel=__import__('pathlib').Path(os.environ.get('OD_DOC_KERNEL_DIR',str(BUILD/'kernel')))/target/'release/novaos'
   iso=lab.make_iso(arch,kernel,dest,'cli')
   try:
    with lab.firmware(arch,dest) as (code,bank,inspect,report):
     for sector in [512,4096]:
      run=dest/str(sector);run.mkdir();disk=run/'p9.raw';session_cli.fixture_p9(disk,sector)
-     row=dict(arch=arch,sector=sector,before=inspect(),tests=[],success=False,kernel_sha256=lab.digest(kernel));report['boots'].append(row)
+     row=dict(source_commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),manual_sha256={lang:lab.digest(ROOT/'livraison-od-0240'/name) for lang,name in [('fr','man-od.md'),('en','man-od.en.md')]},arch=arch,sector=sector,before=inspect(),tests=[],success=False,kernel_sha256=lab.digest(kernel));report['boots'].append(row)
      a,b=socket.socketpair();channel=a.makefile('rwb',buffering=0);monitor=SimpleNamespace(stdin=channel,stdout=channel)
      args=lab.command(arch,iso,code,bank,384,2)+bloc_qemu.command(arch,sector,disk)[2:]+['-serial','stdio','-chardev',f'socket,id=proof,fd={b.fileno()}','-mon','chardev=proof,mode=control'];row['command']=args
      with (run/'serial.log').open('wb') as trace,subprocess.Popen(args,stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,bufsize=0,pass_fds=(b.fileno(),)) as vm:

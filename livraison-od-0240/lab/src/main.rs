@@ -13,6 +13,9 @@ use std::{
 };
 fn main() {
     let a: Vec<_> = env::args().collect();
+    let repeat: usize = a.get(7).map(|s| s.parse().unwrap()).unwrap_or(1);
+    assert!(matches!(repeat, 1 | 12));
+    let input = include_bytes!("../../corpus-native.bin").repeat(repeat);
     let root = Path::new(&a[1]);
     let sector = a[2].parse().unwrap();
     let machine = if a[3] == "aarch64" {
@@ -57,10 +60,11 @@ fn main() {
         .unwrap()
         .id;
     volume
-        .prepare_write_id(data, 0, include_bytes!("../../corpus-native.bin"))
+        .prepare_write_id(data, 0, &input)
         .unwrap()
         .commit()
         .unwrap();
+    assert_eq!(volume.read_id(data, 0, input.len()).unwrap(), input);
     let owner = {
         let registry = Registry::open(&mut volume, &mut ledger, [7; 16]).unwrap();
         created_user(&registry.outcome([1; 16]).unwrap().unwrap())
