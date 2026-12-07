@@ -28,3 +28,15 @@ Le banc d'options utilise le même argv[0] `od` pour les deux exécutables, sans
 The resumed tests exposed an implicit EINTR read retry, ignored stdout/stderr/file close errors, and incorrect resetting of inherited ignored SIGPIPE. Injected write EINTR additionally exposed Write::write_all's implicit retry. The Darwin adapter now preserves inherited SIGPIPE, reports interrupted reads/writes, and checks explicit closes, including completely skipped files. It never retries close or emits a diagnostic to failed stderr. No kernel or engine source changed.
 
 The corrected binary passes 1621 differential cases, 114 option/locale cases, 3 injected reads, 5 close faults and 3 SIGPIPE states. Strict general I/O remains 113/114 and descriptor regressions 84/86 because of the independently demonstrated GNU read-error defect; Nova's safety assertions pass. Initial failures and exact output evidence remain available. The option harness supplies identical argv[0] to both executables and does not normalize output.
+
+## Dernier fichier entièrement sauté : diagnostic de fermeture
+
+Un sixième cas injecte EIO lors de la fermeture du seul fichier, entièrement sauté par `-j65537` sur 65 536 octets. L'adaptateur marquait trop tard la réussite de l'ouverture : après cette fermeture fautive, il omettait le diagnostic final de saut au-delà de l'entrée. Le marqueur est désormais posé immédiatement après File::open réussi. Le défaut appartient au chemin de fermeture explicite introduit par `f822babad664082f23507a4ef1a82b5f211d7821` ; le contre-exemple et ses deux sorties sont conservés dans `od-close-last-1796664503708888000`.
+
+Le Mach-O final `ab7a5a4b7f9882cc1efc18fd3b0a00374edff2a8ea40689ee7e7357541c64b55` réussit les six fermetures, trois lectures injectées, trois dispositions SIGPIPE, 114 options/locales et 1 621 comparaisons. Les écarts GNU connus restent 1/114 en E/S et 2/86 dans les régressions ; aucun nouvel écart. Dix charges de performance passent individuellement le plafond 1,10.
+
+## Entirely skipped final file (English)
+
+The sixth close-fault case injects EIO when closing the only input, after `-j65537` skips its 65,536 bytes. The adapter marked a successful open too late and omitted the final cannot-skip diagnostic after the close failure. It now records success immediately after File::open. This defect belongs to the explicit-close path introduced in f822babad664082f23507a4ef1a82b5f211d7821; the original counterexample remains preserved.
+
+The final ab7a5a4b binary passes six close faults, three injected reads, three SIGPIPE dispositions, 114 option/locale cases and 1,621 differential cases. The known GNU mismatches remain one of 114 general I/O checks and two of 86 regressions, with no unexpected mismatch. All ten performance workloads satisfy 1.10 individually.

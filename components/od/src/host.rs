@@ -83,6 +83,7 @@ fn run() -> Result<(), String> {
         } else {
             match File::open(std::ffi::OsStr::from_bytes(&file.0)) {
                 Ok(mut f) => {
+                    opened = true;
                     if skip > 0 {
                         if let Ok(meta) = f.metadata() {
                             use std::os::unix::fs::MetadataExt;

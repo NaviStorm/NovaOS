@@ -9,13 +9,14 @@ with exclusive('Fermetures fautives OD'):
     oracle=out/'oracle'/'od';oracle.parent.mkdir();shutil.copy2('/opt/homebrew/bin/god',oracle)
     data=b'abcdefghijklmnop';source=out/'input';source.write_bytes(data);large=out/'large';large.write_bytes(data*4096);rows=[]
     nova=BUILD/'od-cargo/release/od'
-    for mode in ['stdout','stderr','stdin','file','skipped-file']:
+    for mode in ['stdout','stderr','stdin','file','skipped-file','skipped-last']:
         pair=[]
         for name,binary in [('nova',nova),('gnu',oracle)]:
             trace=out/(mode+'-'+name+'.trace')
             env=dict(os.environ,LC_ALL='C',DYLD_INSERT_LIBRARIES=str(library),OD_TEST_CLOSE_MODE=mode,OD_TEST_CLOSE_TRACE=str(trace))
-            if mode=='skipped-file':env['OD_TEST_CLOSE_FILE']=str(large)
-            args=['-An','-tx1','-j65537',str(large),str(source)] if mode=='skipped-file' else ['-An','-tx1',*([source]if mode=='file'else[])]
+            if mode in ('skipped-file','skipped-last'):env['OD_TEST_CLOSE_FILE']=str(large)
+            args=['-An','-tx1','-j65537',str(large),str(source)] if mode in ('skipped-file','skipped-last') else ['-An','-tx1',*([source]if mode=='file'else[])]
+            if mode=='skipped-last':args.pop()
             p=subprocess.run([binary,*args],input=data,capture_output=True,env=env,timeout=10)
             count=int(trace.read_text()) if trace.exists() else -1
             (out/(mode+'-'+name+'.stdout')).write_bytes(p.stdout);(out/(mode+'-'+name+'.stderr')).write_bytes(p.stderr)
