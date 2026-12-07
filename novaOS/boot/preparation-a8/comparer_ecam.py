@@ -58,7 +58,8 @@ def comparer(parent):
                 # Le témoin courant compile le même lecteur borné que le Live.
                 # L'ancien conserve exclusivement ses sources et son stimulus.
                 fichiers.append(OS/"novaOS/kernel/src/memory/mac_passif.rs")
-                fichiers.append(OS/"novaOS/kernel/src/memory/delegation_mac.rs")
+                fichiers.extend(OS/"novaOS/kernel/src/memory"/nom for nom in
+                                ("delegation_mac.rs", "sortie_boot.rs", "pmr_passives.rs"))
                 fichiers.extend(OS/"novaOS/user/ethernet-pci"/n for n in
                                 ("lecture_bornee.rs","selection.rs","identifiants.rs"))
                 fichiers.extend([A/"geometrie_ecam.rs",A/"lecture_cpu.rs",A/"sriov_passif.rs",A/"constructeur.rs",A/"bar_passif.rs",A/"canaux.rs",A/"extensions.rs"])
