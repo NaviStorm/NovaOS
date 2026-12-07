@@ -24,6 +24,19 @@ Dans chaque rapport de clôture, indiquer le nombre de branches locales et GitHu
 
 ### Cycle de vie des worktrees et des compilations
 
+Appliquer cette organisation à tous les composants du monorepo.
+
+| Répertoire | Usage permanent |
+|---|---|
+| `OS/` | Dépôt principal, sources et rapports publiables. |
+| `OS-worktrees/` | Uniquement les worktrees Git encore nécessaires. Viser un à trois worktrees secondaires lorsqu’un travail parallèle le justifie. Aucun minimum si le dépôt principal suffit. |
+| `OS-build/` | Compilations, caches, restaurations de contrôle et fichiers temporaires de campagne. |
+| `OS-archives/` | Preuves indispensables, archives privées vérifiées et ressources historiques nécessaires à la reprise. |
+
+Ne plus créer de répertoire historique, de cible de compilation ni de dépôt de preuves dans `OS-worktrees/`. Pour chaque dépendance ancienne qui impose encore un chemin, consigner le consommateur, le responsable du retrait et la condition de migration. Réexaminer cette exception à la reprise du banc concerné. Un lien de transition ne doit ni masquer une nouvelle accumulation ni contourner un contrôle de chemin réel.
+
+À la clôture, retirer les temporaires vérifiés inutiles. Réutiliser les preuves et sauvegardes existantes, archiver seulement les différences nécessaires et vérifier la restauration avant retrait. Une branche suspendue utile peut subsister sans copie de travail permanente. Séparer dans le bilan les suppressions, les déplacements sur le même volume, les tailles logiques, les blocs alloués et la variation du disponible réel.
+
 Avant de créer un worktree, chercher à réutiliser le dépôt principal ou un worktree existant. Consigner le besoin de parallélisme ou de suspension qui justifie toute création. Après validation, retirer les worktrees terminés par `git worktree remove`, après les contrôles de dépendances et de restauration décrits ci-dessous.
 
 Pour mettre un chantier suspendu en archive, restaurer sur un emplacement privé distinct le commit, l’index, les changements locaux, les fichiers hors Git indispensables et la configuration de reprise. Vérifier les SHA-256, les liens, les métadonnées nécessaires et les consommateurs des chemins avant tout retrait. Conserver en place le chantier si un contrôle échoue. La branche suspendue relève d’une décision de retrait distincte.
@@ -34,7 +47,7 @@ Compiler exclusivement dans `OS-build/`, sauf exception documentée indiquant le
 
 Viser 1 à 3 branches de développement actives, 0 à 3 worktrees actifs et 20 Gio de compilations et caches courants. Le budget initial d’archivage externe est de 100 Gio. Ces objectifs de gestion admettent des dépassements justifiés. Consigner le motif, le volume et la prochaine revue. Maintenir au moins 30 Gio disponibles sur le disque interne.
 
-Placer les nouvelles compilations hors du dépôt dans le répertoire frère `OS-build/`. Réutiliser les caches compatibles par chaîne d’outils, architecture, profil et options. Isoler les cibles pour les essais qui le nécessitent. Pour les bancs historiques qui vérifient le chemin réel de `OS-worktrees/tmp/`, conserver une cible temporaire privée à cet emplacement jusqu’à migration du banc. Ne pas placer de preuves permanentes dans un temporaire.
+Placer les nouvelles compilations hors du dépôt dans le répertoire frère `OS-build/`. Réutiliser les caches compatibles par chaîne d’outils, architecture, profil et options. Isoler les cibles pour les essais qui le nécessitent. Pour les bancs historiques qui vérifient le chemin réel de `OS-worktrees/tmp/`, préserver les entrées de reprise indispensables et migrer le chemin vers `OS-build/` avant toute nouvelle accumulation. Nettoyer à la fin de chaque utilisation exceptionnelle. Ne pas placer de preuves permanentes dans un temporaire.
 
 À chaque mandat, mesurer les occupations avant et après. Proportionner la qualification aux composants et interfaces modifiés. Réutiliser les preuves dont la provenance et la portée restent valides. À la clôture, conserver les seuls éléments nécessaires et supprimer les compilations et temporaires devenus inutiles, y compris après échec.
 
