@@ -1,0 +1,15 @@
+{
+  "repository": "https://github.com/NovaOS-Foundation/NovaCoreUtils.git",
+  "trees": {
+    "coreutils": {
+      "commit": "543aeb997dc2edca011e4ed5123c615a3c9eeb27",
+      "tree": "5427ca116f245d4c471066a6dd0d82f3d82942f8",
+      "sha256": "391876215aec010cf20f9860c28b77078b188df5b5f21fc2d2a238d8f815fda9"
+    },
+    "cut": {
+      "commit": "d6f459e64b48bb3dfc6ef068b39308d23c481cfc",
+      "tree": "43cc01c042fca5abf1aa357f6407b24eab6c378c",
+      "sha256": "692240adcf02be8ce91cb500af14af6fda0058a664275e972a65ccd2056882a5"
+    }
+  }
+}
