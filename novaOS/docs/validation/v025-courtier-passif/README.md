@@ -2,7 +2,11 @@
 
 [English](README.en.md) · [Préparation USB et fiche opérateur](operateur.md) · [Reproduction](reproduire.md) · [Empreintes des preuves](SHA256SUMS)
 
-**6 décembre 2026. Candidat conservé en attente de décision MOE. A8 physique fermé.** Aucune écriture de clé, aucun démarrage physique, aucune fusion. Aucun changement du noyau, du chargeur ou des pilotes.
+**7 décembre 2026. [Six démarrages passifs réussis, 53 QR vérifiés](physique.md).** [Relecture des preuves](relecture-physique.md). Intégration en attente de décision MOE. A8 physique fermé.
+
+## Préparation du 6 décembre 2026
+
+Aucune écriture de clé, aucun démarrage physique, aucune fusion. Aucun changement du noyau, du chargeur ou des pilotes.
 
 | Identité | Valeur |
 |---|---|
@@ -12,7 +16,7 @@
 | SHA-256 intégral | `965e8fccad6bb2cd871bb3cbdbc8c305162d7c0501d70cc99bf3aec3765ad50b` |
 | Destination | Même image x86_64 UEFI pour MSI GE62 6QC et Dynabook TECRA A50-J |
 
-Conserver cette seule image pour la décision et la qualification des trois entrées sur les deux machines. À l'archivage, 34 592 blocs de 512 octets alloués au fichier clairsemé. Cette mesure inclut les blocs éventuellement partagés. Retrait après remplacement validé et vérification des dépendances. Le dépôt public contient les preuves et la recette.
+Conserver cette image comme référence des six démarrages. À l'archivage, 34 592 blocs de 512 octets alloués au fichier clairsemé. Cette mesure inclut les blocs éventuellement partagés. Retrait après remplacement validé et vérification des dépendances. Le dépôt public contient les preuves et la recette.
 
 ## Contrôles nouveaux
 
@@ -37,4 +41,4 @@ La [qualification précédente](../v025-courtier-ethernet/qualification.md) port
 
 Le [menu](../../../boot/preparation-a8/candidat.py) ouvre le diagnostic passif. Les paquets pilotes embarqués servent à l'identification en Ring 3. Zéro pilote Ethernet actif, aucun prêt DMA ou IRQ supplémentaire, aucun remplacement de racine OEM. Le [chemin de reprise Q35](../../../kernel/src/main.rs) exige une option de compilation absente. La [sortie optique](../../../kernel/src/admission_a8.rs) reste en RAM. Malgré le nom de la dépendance de collecte USB, le profil d'export Q35 est absent. Aucune écriture native sur NOVALOGS ni sur les disques internes. Le veto GM107 reste en vigueur.
 
-Les contrôles virtuels ne démontrent pas les accès physiques du firmware, la protection DMA continue, la remise d'une racine inconnue ou la compatibilité Secure Boot OEM. Aucun essai physique, câble, changement UEFI, essai de charge exhaustif ou nouvelle campagne passive. La validation des deux machines et la décision MOE restent nécessaires avant intégration.
+Les contrôles virtuels ne démontrent pas les accès physiques du firmware, la protection DMA continue, la remise d'une racine inconnue ou la compatibilité Secure Boot OEM. Aucun essai physique, câble, changement UEFI, essai de charge exhaustif ou nouvelle campagne passive. Ces limites décrivent le laboratoire du 6 décembre. La clôture physique du lendemain couvre les deux ordinateurs en mode passif.

@@ -1,5 +1,15 @@
 # Registre des qualifications de démarrage UEFI x86_64
 
+### MSI GE62 6QC et Dynabook TECRA A50-J · courtier Ethernet passif du 7 décembre 2026
+
+[Rapport](v025-courtier-passif/physique.md) · [English](v025-courtier-passif/physical.md) · [Preuves](v025-courtier-passif/preuves-physiques.json).
+Six succès sur le candidat `0d1b245b`, image `965e8fcc`. STANDARD, QR compressé et QR brut sur les deux PC. Les 53 QR donnent deux paires de rapports identiques. Aucun retrait incertain, aucun pilote actif. Les gardes SMP sont franchies, les compteurs détaillés restent indisponibles.
+
+- Dynabook, PCI 21/21, VT-d 4/4, 8 860 retraits. PI 4097 identifie la fenêtre du pont. Délégation exclusive absente, BAR0 refusé, racine héritée préservée.
+- MSI, PCI 16/16, VT-d 2/2, 4 999 retraits. Ancien seuil R05 franchi sur STANDARD. Veto GM107 maintenu.
+
+Intégration soumise à la MOE. A8 physique fermé.
+
 ### MSI GE62 6QC et Dynabook TECRA A50-J · remise Ethernet passive du 6 décembre 2026
 
 La MOA valide les six démarrages de `2ad2632e`, commit `03dfee8f`. [53 QR vérifiés](v025-remise-ethernet/physique.md), deux paires identiques. MSI 16/16 PCI, 2/2 DRHD, 4 999 retraits. Dynabook 21/21 PCI, 4/4 DRHD, 8 860 retraits. Zéro retrait incertain, aucun pilote actif. Synchronisation du chemin passif confirmée, effectifs et masques directs absents. [Remise à arbitrer](v025-remise-ethernet/strategie.md). Fusion en attente de décision MOE. A8 fermé.

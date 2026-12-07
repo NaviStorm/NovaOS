@@ -1,8 +1,8 @@
 # Préparation USB · USB preparation
 
-**En attente de décision MOE. Seul le contrôle du fichier est applicable actuellement.** Conserver le candidat si les PC sont indisponibles. L'écriture de la clé et les démarrages passifs sont soumis à la décision correspondante. A8 actif reste fermé dans tous les cas.
+**Fiche historique.** Les [six démarrages passifs](physique.md) sont terminés. Cette fiche ne vaut aucune nouvelle autorisation d’écriture ou de démarrage. A8 reste fermé.
 
-**Pending MOE decision. Only file verification applies now.** Keep the candidate if the laptops are unavailable. Media writing and passive boots require the corresponding approval. Active A8 stays closed in all cases.
+**Historical procedure.** The [six passive boots](physical.md) are complete. This record grants no further media write or boot approval. A8 remains closed.
 
 ## Vérifier le fichier sur macOS · Verify the file on macOS
 

@@ -2,7 +2,11 @@
 
 [Français](README.md) · [USB preparation and operator card](operateur.md) · [Reproduction](reproduire.md) · [Evidence digests](SHA256SUMS)
 
-**6 December 2026. Retained pending MOE decision. Physical A8 closed.** No USB media written, no physical boot, no merge. Kernel, loader and drivers unchanged.
+**7 December 2026. [Six successful passive boots and 53 verified QR frames](physical.md).** [Replay the evidence](relecture-physique.md). Integration awaits MOE approval. Physical A8 remains closed.
+
+## Preparation on 6 December 2026
+
+No USB media written, no physical boot, no merge. Kernel, loader and drivers unchanged.
 
 | Identity | Value |
 |---|---|
@@ -12,7 +16,7 @@
 | Whole-image SHA-256 | `965e8fccad6bb2cd871bb3cbdbc8c305162d7c0501d70cc99bf3aec3765ad50b` |
 | Targets | Same x86_64 UEFI image for MSI GE62 6QC and Dynabook TECRA A50-J |
 
-Retain this single image pending the decision and qualification of all three menu entries on both machines. At archival the sparse file used 34,592 allocated 512-byte blocks, potentially shared. Remove only after a validated replacement and dependency checks. Evidence and recipe are public.
+Keep this image as the reference for all six boots. At archival the sparse file used 34,592 allocated 512-byte blocks, potentially shared. Remove only after a validated replacement and dependency checks. Evidence and recipe are public.
 
 ## Fresh checks
 
@@ -37,4 +41,4 @@ Retain this single image pending the decision and qualification of all three men
 
 The [menu](../../../boot/preparation-a8/candidat.py) enters passive diagnostics. Embedded Ring 3 driver packages identify devices. Zero active Ethernet drivers, no new DMA or IRQ loan, no replacement of OEM roots. The [Q35 takeover path](../../../kernel/src/main.rs) requires an absent build feature. [Optical output](../../../kernel/src/admission_a8.rs) stays in RAM. Despite the USB observation dependency name, the Q35 export feature is absent. No native writes to NOVALOGS or internal disks. GM107 veto retained.
 
-Virtual evidence cannot establish physical firmware behaviour, continuous DMA protection, takeover of an unknown root or OEM Secure Boot compatibility. No physical run, cable test, UEFI change, exhaustive stress test or repeated passive campaign. Both machines and an MOE decision are still required before integration.
+Virtual evidence cannot establish physical firmware behaviour, continuous DMA protection, takeover of an unknown root or OEM Secure Boot compatibility. No physical run, cable test, UEFI change, exhaustive stress test or repeated passive campaign. These limits describe the 6 December lab work. The following day’s physical report covers both laptops in passive mode.
