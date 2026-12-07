@@ -779,7 +779,7 @@ fn passage_ethernet(
         let s = &sortie[0].1;
         assert!(!s.contains("BAR0 RO stable"), "{s}");
         if cas == 0 {
-            assert!(s.contains("delegation exclusive absente"), "{s}")
+            assert!(s.contains("enfant aussi annonce libre"), "{s}")
         }
         assert!(s.contains("DMA IRQ refuses") && !traces.doute.get());
         heap::M.with_borrow(|m| {
@@ -793,7 +793,11 @@ fn passage_ethernet(
             assert_eq!(m.space.presente, None);
         });
     }
-    let traces = mmio::Traces::default();
+    let mut traces = mmio::Traces::default();
+    let mut sortie=b"NOVAEBS1".to_vec();
+    for n in [40u64,obs.pas as u64,obs.carte.len() as u64]{sortie.extend(n.to_le_bytes())}
+    sortie.extend(obs.carte);
+    traces.sortie=Some(mmio::sortie::recevoir(|s|{s.copy_from_slice(&sortie[..s.len()]);true}));
     *traces.etendues.borrow_mut() = Some(vec![mmio::Etendue {
         adresse: (0, 0, 254),
         canaux: [None; 2],
@@ -840,7 +844,8 @@ fn tester_delegation(obs: &mmio::Observation<'_>, photo: &rapport::photo_decodeu
         ident: 0x15fc8086,
         classe: 0x02000020,
     };
-    for cas in 0..28 {
+    for cas in 0..32 {
+        let e=Epoque{generation:cas as u64+1,..e};
         obs.traces
             .refus_pci
             .set((cas == 19).then_some("veto GM107"));
@@ -878,6 +883,8 @@ fn tester_delegation(obs: &mmio::Observation<'_>, photo: &rapport::photo_decodeu
         };
         match cas {
             3 => t.carte = &autre,
+            28 => t.epoque.cle_efi+=1,
+            29 => t.concurrents=&conflit,
             4 => t.concurrents = &conflit,
             5 => t.enfant.bar.1 -= 4096,
             6 => t.epoque.cle_efi += 1,
@@ -911,7 +918,11 @@ fn tester_delegation(obs: &mmio::Observation<'_>, photo: &rapport::photo_decodeu
             }
             Ok(if cas==27 {Epoque{generation:2,..e}}else{e})
         };
-        let mut g = unsafe { if cas>=20 {Gel::reprendre(t,&verifier,&preuve)}else{Gel::recevoir(t, &verifier)} };
+        let mut g=unsafe{Gel::recevoir(t,&verifier)};
+        let ep=if cas==28{Epoque{cle_efi:41,..e}}else{e};
+        let natif=(cas>=20).then(||(enfant.adresse,unsafe{
+            Autorite::detenue(ep,if cas==29{&conflit}else{&[]},&verifier,&preuve)
+        }));
         if cas == 8 {
             let mut premier = vec![];
             o.relever_avec_titre(
@@ -920,6 +931,7 @@ fn tester_delegation(obs: &mmio::Observation<'_>, photo: &rapport::photo_decodeu
                 photo,
                 true,
                 &mut premier,
+                None,
                 Some((enfant.adresse, &mut g)),
             )
             .unwrap();
@@ -927,7 +939,7 @@ fn tester_delegation(obs: &mmio::Observation<'_>, photo: &rapport::photo_decodeu
         }
         heap::M.with_borrow_mut(|m| {
             m.space.lectures.clear();
-            m.space.alias = (cas == 11).then_some(b + 0x1f000)
+            m.space.alias = (cas == 11 || cas==30).then_some(b + 0x1f000)
         });
         let mut sortie = vec![];
         o.relever_avec_titre(
@@ -936,7 +948,8 @@ fn tester_delegation(obs: &mmio::Observation<'_>, photo: &rapport::photo_decodeu
             photo,
             true,
             &mut sortie,
-            if cas == 14 {
+            natif,
+            if cas == 14 || (cas>=20 && cas!=31) {
                 None
             } else {
                 Some((enfant.adresse, &mut g))
@@ -954,9 +967,16 @@ fn tester_delegation(obs: &mmio::Observation<'_>, photo: &rapport::photo_decodeu
             assert!(s.contains("deja consommee"), "{s}")
         }
         if cas == 14 {
-            assert!(s.contains("delegation exclusive absente"), "{s}")
+            assert!(s.contains("32/32") && s.contains("gel absent"), "{s}")
         }
-        assert_eq!(s.contains("BAR0 RO stable"), matches!(cas,0|20), "cas {cas} {s}");
+        assert_eq!(s.contains("BAR0 RO stable"),cas==0,"cas {cas} {s}");
+        assert_eq!(s.contains("BAR0 RO instantane"),cas==20,"cas {cas} {s}");
+        if cas==20 {
+            assert!(s.contains("32/32"));
+            for mot in ["8=","d0=","100=","400=","f00=","5820=","5b54=","5f04="] {
+                assert_eq!(s.matches(&format!(" {mot}")).count(),1);
+            }
+        }
         heap::M.with_borrow_mut(|m| {
             let pages: Vec<_> = m
                 .space
@@ -968,7 +988,8 @@ fn tester_delegation(obs: &mmio::Observation<'_>, photo: &rapport::photo_decodeu
             assert_eq!(
                 pages,
                 match cas {
-                    0 | 20 => vec![b, b + 0x5000, b, b + 0x5000],
+                    0 => vec![b, b + 0x5000, b, b + 0x5000],
+                    20=>vec![b,b+0x5000],
                     10 | 18 | 26 => vec![b],
                     _ => vec![],
                 },

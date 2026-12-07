@@ -366,7 +366,12 @@ pub(super) fn capturer() -> Result<Capture, &'static str> {
     let mut cartes_detail=Ok(annexe_optique::Cartes::default());
     let mut registres = Vec::new();
     let mut pcie_natif=Vec::new();
-    let traces=firmware::mmio::Traces::default();
+    let mut traces=firmware::mmio::Traces::default();
+    traces.sortie=Some(boot::sortie_a8());
+    match traces.sortie.as_ref() {
+        Some(Ok(_))=>hal::log(format_args!("A8 EBS1 carte originale recue | HHDM chargeur verifie | continuite DMA non prouvee")),
+        _=>hal::log(format_args!("A8 EBS1 absent | titre MAC interdit")),
+    }
     let mut pont_natif=Err("DMAR indisponible");
     let mut inventaire_natif=None;
     let mut ethernet = Vec::new();
@@ -466,6 +471,28 @@ pub(super) fn capturer() -> Result<Capture, &'static str> {
                                 if heritage {"heritage | titulaire inconnu, remplacement interdit"}
                                 else {"absence de remise exclusive"});
                         } else {s.push_str("\nDRHD non observee");}
+                        for (base,mesure) in traces.pmr.borrow().iter() {
+                            match mesure {
+                                Ok(Some(m))=>{let _=write!(s,"\nPMR {base:x} PMEN {:08x} L {:x?} H {:x?}",m.etat,m.basse,m.haute);}
+                                Ok(None)=>{let _=write!(s,"\nPMR {base:x} absente");}
+                                Err(e)=>{let _=write!(s,"\nPMR {base:x} refus {e}");}
+                            }
+                        }
+                        if !traces.pmr.borrow().is_empty(){s.push_str("\nPMR ponctuelles | continuite non prouvee");}
+                        // Ordre de gel à préparer sans toucher aux périphériques.
+                        // Les consommateurs à préserver doivent garder leur service
+                        // ou être arrêtés par leur titulaire avant la barrière commune.
+                        let mut membres=0;
+                        for (f,&u) in inv.fonctions.iter().zip(&c.affectations) {
+                            if u!=p {continue}
+                            membres+=1;
+                            let role=if f.est_stockage() {"stockage"}
+                                else if f.classe_pci()==0x0c0330 {"xHCI"}
+                                else if f.classe_pci()>>16==3 {"GPU"}
+                                else {continue};
+                            let _=write!(s,"\nPreserver {role} SID {:08x} avant gel",bdf(f));
+                        }
+                        let _=write!(s,"\nGel requis sur {membres} fonctions | aucun arret demande");
                         // La portée de la racine et le groupe P2P sont deux
                         // ensembles différents. Aucune table héritée suivie.
                         // Les BME et les affectations sont déjà dans les

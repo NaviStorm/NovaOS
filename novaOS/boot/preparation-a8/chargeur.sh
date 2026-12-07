@@ -39,6 +39,8 @@ case "${4:-}" in
     "") patch -p1 < "$d/carte-hhdm.patch" ;;
     *) exit 2 ;;
 esac
+cp "$d/protection_sortie.h" common/protos/nova_protection_sortie.h
+patch -p1 < "$d/sortie_boot.patch"
 export PATH="/opt/homebrew/opt/llvm/bin:$PATH"
 rustc=$(rustup which --toolchain stable rustc)
 host=$("$rustc" -vV | sed -n 's/^host: //p')

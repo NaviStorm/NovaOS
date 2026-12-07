@@ -77,11 +77,18 @@ impl Etendue {
         Ok(())
     }
 }
+#[path="sortie_boot.rs"]
+pub(crate) mod sortie;
+#[path="pmr_passives.rs"]
+mod pmr;
 #[path="temps_passif.rs"]
 pub(crate) mod temps;
 #[derive(Default)]
 pub(crate) struct Traces {
     pub temps:temps::Mesures,
+    pub sortie: Option<Releve<sortie::Sortie>>,
+    pub pmr: core::cell::RefCell<alloc::vec::Vec<(u64,Releve<Option<pmr::Pmr>>)>>,
+
     pub versions:core::cell::RefCell<alloc::vec::Vec<(u64,u32,u32)>>,
     pub efi: core::cell::Cell<Option<Constat>>,
     pub pi: core::cell::Cell<Option<Constat>>,
@@ -442,7 +449,7 @@ impl Observation<'_> {
     }
 
     fn verifier_page_titree(&self,p:u64,configuration:bool,bar_normalise:Option<(u64,u64)>,
-        gcd_usb:Option<(u64,u64)>,drhd:Option<(u64,u64)>,titre:Option<&mac_passif::delegation::Lecture<'_>>)->Releve<()> {
+        gcd_usb:Option<(u64,u64)>,drhd:Option<(u64,u64)>,titre:Option<&mac_passif::delegation::Parent>)->Releve<()> {
         let _temps=self.traces.temps.exclusions.debut();
         let fin = p.checked_add(PAGE).ok_or("fin de page")?;
         if self.ressources.is_some_and(|r| r.conflit_fixe(p,fin)) {
@@ -479,7 +486,6 @@ impl Observation<'_> {
                     if !configuration && gcd_usb.is_none() && drhd.is_none() &&
                         bar_normalise==Some(t.enfant.bar) && debut<=p && fin<=debut+longueur &&
                         i==t.index && (b,n)==t.enfant.racine {
-                        t.verifier(self)?;
                         continue
                     }
                 }
@@ -1463,7 +1469,9 @@ impl Observation<'_> {
         // Réserver hors verrou du mappeur. La paire brute reste descriptive
         // même si le retrait ou le rapprochement final échoue.
         let mut brut=None;
+        let mut protection=None;
         if natif {
+            self.traces.pmr.borrow_mut().try_reserve(1).map_err(|_|"memoire PMR")?;
             self.traces.versions.borrow_mut().try_reserve(1).map_err(|_|"memoire VER")?;
         }
         if natif {self.confirmer_lien(h)?;}
@@ -1471,8 +1479,11 @@ impl Observation<'_> {
             let _temps=self.traces.temps.vtd.debut();
             if !natif {return unsafe { lecture::lire(va) }}
             // Mêmes offsets alignés de la seule page attribuée RO/NX/UC.
-            lecture::sonder(|o|unsafe{((va+o) as *const u32).read_volatile()},
-                |o|unsafe{((va+o) as *const u64).read_volatile()},&mut brut)
+            let d=|o:usize|unsafe{((va+o) as *const u32).read_volatile()};
+            let q=|o:usize|unsafe{((va+o) as *const u64).read_volatile()};
+            let v=lecture::sonder(d,q,&mut brut)?;
+            protection=Some(pmr::observer(v.cap,v.gsts,d,q));
+            Ok(v)
         });
         if let Some((a,b))=brut {self.traces.versions.borrow_mut().push((p,a,b));}
         if self.traces.doute.get(){return Err("retrait incertain")}
@@ -1483,6 +1494,7 @@ impl Observation<'_> {
             return Err(e);
         }
         let valeur=valeur?;
+        if let Some(v)=protection {self.traces.pmr.borrow_mut().push((p,v));}
         if natif {*frontiere=Some(self.traces.retraits.get());}
         if decodeurs.contient(p) && self.natif.is_none() { self.verifier_pairs(h, (p, PAGE))?; }
         Ok((source, valeur))

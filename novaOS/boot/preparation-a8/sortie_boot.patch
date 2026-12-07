@@ -1,0 +1,58 @@
+--- a/common/lib/misc.c
++++ b/common/lib/misc.c
+@@ -21,0 +22 @@
++uint64_t *nova_sortie;
+@@ -277,0 +279 @@
++    const size_t nova_capacite = efi_mmap_size;
+@@ -280,0 +283 @@
++    efi_mmap_size = nova_capacite;
+@@ -282 +285 @@
+-    if (retries == 0 && status) {
++    if (status) {
+@@ -307,0 +311,13 @@
++    // Uniquement après succès. Sauver la carte réellement acceptée avant
++    // sa normalisation par Limine. Aucun appel firmware, aucune allocation.
++    if (nova_sortie && efi_desc_ver == 1 && efi_desc_size >= 40 &&
++        efi_desc_size <= 256 && !(efi_desc_size % 8) && efi_mmap_size &&
++        efi_mmap_size <= 65536 && !(efi_mmap_size % efi_desc_size)) {
++        memcpy(nova_sortie + 4, efi_mmap, efi_mmap_size);
++        nova_sortie[1] = efi_mmap_key;
++        nova_sortie[2] = efi_desc_size;
++        nova_sortie[3] = efi_mmap_size;
++        nova_sortie[0] = 0x3153424541564f4eULL; // NOVAEBS1
++    }
++
++
+--- a/common/protos/limine.c
++++ b/common/protos/limine.c
+@@ -38,0 +39 @@
++#include "nova_protection_sortie.h"
+@@ -1465,3 +1465,13 @@
+ #if defined (UEFI)
++    extern uint64_t *nova_sortie;
++    struct limine_bootloader_info_request *nova_fin = _get_request((uint64_t[4]){
++        LIMINE_COMMON_MAGIC, 0x796f74726f736f6e, 0x314245736f6e6574});
++    // Pages entières du chargeur, hors des objets qui restent modifiables.
++    const size_t nova_octets = 65536 + 4096;
++    if (nova_fin && !nova_fin->revision && base_revision == 3 && nx_available) {
++        nova_sortie = ext_mem_alloc(nova_octets);
++        if ((uintptr_t)nova_sortie % 4096) panic(false, "NovaOS EBS alignment");
++        memset(nova_sortie, 0, nova_octets);
++    }
+     efi_exit_boot_services();
+ #endif
+@@ -1507,3 +1517,14 @@
+                             physical_base, virtual_base, direct_map_offset);
++
++#if defined (UEFI)
++    // Tables futures uniquement, avant lancement des AP. Pas de droit DMA.
++    if (nova_sortie && nova_sortie[0]) {
++        if (!nova_proteger(pagemap, direct_map_offset, physical_base, virtual_base,
++                           ranges, ranges_count, (uintptr_t)nova_sortie, nova_octets))
++            panic(false, "NovaOS HHDM protection");
++        nova_fin->response = reported_addr(nova_sortie);
++    }
++#endif
++
+
+     // MP

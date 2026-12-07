@@ -158,8 +158,18 @@ pub fn analyser(
 
 // Aucune activation ACS par le diagnostic. Le masque est nécessaire à la
 // coupure du profil NovaOS. La preuve externe reste obligatoire dans analyser.
+// SV, RR, CR, UF. Distinguer fonction absente et contrôle inactif.
+// Aucun crédit implicite pour un chemin que le PCH ne décrit pas.
+fn manquants(cap:u16,ctl:u16)->(u16,u16){(0x1d & !cap,0x1d & cap & !ctl)}
+#[test]
+fn sunrise_point_sans_coupe(){
+    assert_eq!(manquants(0x000f,0),(0x10,0x0d));
+    assert!(!acs_necessaire(0x000f,0x000f));
+    assert!(!acs_necessaire(0x001f,0x000d));
+    assert!(acs_necessaire(0x001f,0x001d));
+}
 fn acs_necessaire(cap: u16, ctl: u16) -> bool {
-    cap & ctl & 0x1d == 0x1d && ctl & !cap == 0 && ctl & 0x60 == 0
+    manquants(cap,ctl)==(0,0) && ctl & !cap == 0 && ctl & 0x60 == 0
 }
 
 /// Distinction exploitable hors ligne entre voisins possibles et consommateurs
@@ -193,7 +203,8 @@ pub fn obstacles(fs: &[Fonction], rid: u32) -> R<alloc::string::String> {
                 Some((c, v)) => {
                     let _ = write!(
                         s,
-                        " ACS {c:04x}/{v:04x} {}",
+                        " ACS {c:04x}/{v:04x} absents {:04x} inactifs {:04x} {}",
+                        manquants(c,v).0,manquants(c,v).1,
                         if c & 0x1d != 0x1d {
                             "capacite insuffisante"
                         } else if !acs_necessaire(c, v) {

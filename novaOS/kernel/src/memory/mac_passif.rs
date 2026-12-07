@@ -48,7 +48,7 @@ impl Observation<'_> {
         inventaire: bool,
         sortie: &mut Vec<(u32, String)>,
     ) -> Releve<()> {
-        self.relever_avec_titre(h, d, photo, inventaire, sortie, None)
+        self.relever_avec_titre(h, d, photo, inventaire, sortie, None, None)
     }
 
     pub(crate) fn relever_avec_titre(
@@ -58,6 +58,7 @@ impl Observation<'_> {
         photo: &Photo,
         inventaire: bool,
         sortie: &mut Vec<(u32, String)>,
+        mut autorite: Option<((u16, u8, u8), delegation::Autorite<'_>)>,
         mut remise: Option<((u16, u8, u8), &mut delegation::Gel<'_>)>,
     ) -> Releve<()> {
         for f in self.fonctions {
@@ -74,7 +75,15 @@ impl Observation<'_> {
             } else {
                 None
             };
-            let resultat = self.sonder_mac(h, d, photo, inventaire, f, mac, &mut s, titre);
+            let native = if autorite
+                .as_ref()
+                .is_some_and(|x| x.0 == (f.segment, f.bus, f.devfn))
+            {
+                autorite.take().map(|x| x.1)
+            } else {
+                None
+            };
+            let resultat = self.sonder_mac(h, d, photo, inventaire, f, mac, &mut s, native, titre);
             if let Err(e) = resultat {
                 let _ = write!(s, "\nBAR0 refuse | {e}");
             }
@@ -95,6 +104,7 @@ impl Observation<'_> {
         f: &Fonction,
         mac: mac::Mac,
         s: &mut String,
+        autorite: Option<delegation::Autorite<'_>>,
         remise: Option<&mut delegation::Gel<'_>>,
     ) -> Releve<()> {
         if self.traces.doute.get() {
@@ -224,37 +234,81 @@ impl Observation<'_> {
             ident: f.ident,
             classe: f.classe,
         };
-        // Une plage PI libre ne démontre ni la provenance ni l'exclusivité.
-        let titre =
-            delegation::ouvrir(self, enfant, remise.ok_or("delegation exclusive absente")?)?;
-        let verifier = || titre.verifier(self);
-        // Aucun accès MAC avant contrôle de l'enfant entier, trous compris.
-        for p in (base..base + n).step_by(PAGE as usize) {
-            voisins(h, d, photo, p)?;
-            self.verifier_page_titree(p, false, Some((base, n)), None, None, Some(&titre))?;
-            lecture::description_efi(self.carte, self.pas, p)?;
-            let ok = crate::heap::with_pages(|m| {
-                let mut couvert = false;
-                for r in m.frames.regions() {
-                    let Some(z) = r.base.checked_add(r.length) else {
-                        return Ok(false);
-                    };
-                    if r.length == 0 || r.base >= p + PAGE || z <= p {
-                        continue;
-                    }
-                    if couvert || r.entry_type != EntryType::RESERVED || r.base > p || z < p + PAGE
-                    {
-                        return Ok(false);
-                    }
-                    couvert = true;
-                }
-                Ok(p <= PHYS_MASK && m.space.verifier_sans_alias(&m.frames, p).is_ok())
-            })
-            .map_err(|_| "carte CPU")?;
-            if !ok {
-                return Err("alias CPU ou Limine enfant");
-            }
+        if mac == mac::Mac::Tgp && n != 0x20000 {
+            return Err("taille BAR0 TGP");
         }
+        if autorite.is_some() && (remise.is_some() || mac != mac::Mac::Tgp) {
+            return Err("autorite concurrente ou hors TGP");
+        }
+        let mut gel = autorite.map(|a| a.lier(self, enfant));
+        let sonder = |parent: &delegation::Parent, garde: Option<&delegation::Lecture<'_>>| {
+            let sortie = self
+                .traces
+                .sortie
+                .as_ref()
+                .ok_or("sortie Boot absente")?
+                .as_ref()
+                .map_err(|e| *e)?;
+            s.push_str("\nPI pont Boot | EBS reussi | droits Boot termines");
+            let mut compte = 0;
+            for p in (base..base + n).step_by(PAGE as usize) {
+                if let Some(g) = garde {
+                    g.verifier(self)?;
+                }
+                let controle = || {
+                    voisins(h, d, photo, p)?;
+                    self.verifier_page_titree(p, false, Some((base, n)), None, None, Some(parent))?;
+                    sortie.verifier(p, self.carte, self.pas)?;
+                    let ok = crate::heap::with_pages(|m| {
+                        let mut couvert = false;
+                        for r in m.frames.regions() {
+                            let Some(z) = r.base.checked_add(r.length) else {
+                                return Ok(false);
+                            };
+                            if r.length == 0 || r.base >= p + PAGE || z <= p {
+                                continue;
+                            }
+                            if couvert
+                                || r.entry_type != EntryType::RESERVED
+                                || r.base > p
+                                || z < p + PAGE
+                            {
+                                return Ok(false);
+                            }
+                            couvert = true;
+                        }
+                        // Limine peut omettre le MMIO. Seul le titre PCI/PI
+                        // positif attribue la page. Toute entrée reste opposable.
+                        Ok(p <= PHYS_MASK && m.space.verifier_sans_alias(&m.frames, p).is_ok())
+                    })
+                    .map_err(|_| "carte CPU")?;
+                    if !ok {
+                        return Err("alias CPU ou Limine enfant");
+                    }
+                    Ok(())
+                };
+                if let Err(e) = controle() {
+                    let _ = write!(s, "\nBAR0 page {p:x} | {compte}/{} controlees", n / PAGE);
+                    return Err(e);
+                }
+                compte += 1;
+            }
+            if config()? != etat || self.traces.doute.get() {
+                return Err("configuration ou retrait change");
+            }
+            let _ = write!(
+                s,
+                "\nBAR0 {compte}/{} pages sans conflit observe | aucun droit DMA IRQ",
+                n / PAGE
+            );
+            Ok(())
+        };
+        let titre = if let Some(g) = gel.as_mut() {
+            delegation::instruire(self, enfant, Some(g), sonder)?
+        } else {
+            delegation::instruire(self, enfant, remise, sonder)?
+        };
+        let verifier = || titre.verifier(self);
         let passage = || {
             let mut mots = [0; 8];
             for &delta in pages {
@@ -281,7 +335,7 @@ impl Observation<'_> {
             Ok(mots)
         };
         let mots = passage()?;
-        if passage()? != mots {
+        if !titre.natif() && passage()? != mots {
             return Err("MAC instable");
         }
         let indices = if mac == mac::Mac::Tgp {
@@ -289,7 +343,11 @@ impl Observation<'_> {
         } else {
             None
         };
-        s.push_str("\nBAR0 RO stable");
+        s.push_str(if titre.natif() {
+            "\nBAR0 RO instantane | stabilite non qualifiee"
+        } else {
+            "\nBAR0 RO stable"
+        });
         for (&o, x) in mac.mots().iter().zip(mots) {
             let _ = write!(s, " {o:x}={x:08x}");
         }

@@ -320,3 +320,19 @@ pub(crate) fn origine_usb() -> Result<crate::admission_a8::usb::Origine, &'stati
     }
     Origine::lire(&copie)
 }
+
+#[cfg(all(target_arch = "x86_64", feature = "live-admission-a8"))]
+pub(crate) fn sortie_a8() -> Result<crate::memory::firmware::mmio::sortie::Sortie, &'static str> {
+    #[used]
+    #[unsafe(link_section = ".limine_requests")]
+    static mut REQUETE: [u64; 6] = [
+        0xc7b1dd30df4c8b88, 0x0a82e883a194f07b,
+        0x796f74726f736f6e, 0x314245736f6e6574, 0, 0,
+    ];
+    let va = unsafe { core::ptr::read_volatile((&raw const REQUETE).cast::<u64>().add(5)) };
+    let pa = va.checked_sub(memory()?.offset).ok_or("remise EBS absente")?;
+    if BASE.loaded_revision()!=Some(3) || pa==0 || pa%4096!=0 {
+        return Err("adresse remise EBS");
+    }
+    crate::memory::firmware::mmio::sortie::recevoir(|s| crate::memory::firmware::copier_remise(pa,s))
+}

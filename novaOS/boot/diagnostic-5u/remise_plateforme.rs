@@ -277,6 +277,45 @@ mod tests {
             self.scelle
         }
     }
+    impl Transition for Banc<'_> {
+        fn maintenue(&self, v: Vue<'_>, nouvelle: u64) -> bool {
+            self.scelle && self.v == v && nouvelle == 0x2000
+        }
+    }
+    struct Port {
+        racine: u64,
+        effets: u8,
+        perdu: bool,
+    }
+    impl crate::reprise_native::Registres for Port {
+        fn d(&self, o: usize) -> u32 {
+            match o {
+                0 => 16,
+                0x1c => 1 << 30,
+                _ => 0,
+            }
+        }
+        fn q(&self, o: usize) -> u64 {
+            match o {
+                8 => (3 << 54) | (38 << 16) | (1 << 10) | 96,
+                16 => 26,
+                0x20 => self.racine,
+                _ => 0,
+            }
+        }
+        fn pointer(&mut self, a: u64) {
+            assert_eq!(self.effets, 0);
+            self.effets = 1;
+            self.racine = a
+        }
+        fn charger(&mut self) {
+            assert_eq!(self.effets, 1);
+            self.effets = 2
+        }
+        fn attendre_rtps(&self) -> bool {
+            !self.perdu
+        }
+    }
     #[test]
     fn dix_huit_sources_et_interruption_a_chaque_frontiere() {
         let c: Vec<_> = SID
@@ -337,6 +376,62 @@ mod tests {
             n: 0,
             panne,
         };
+        // Le modèle croise la barrière de population avec le moteur utilisé par Q35.
+        let profil = crate::ProfilUnite {
+            version: 0x10,
+            cap: (3 << 54) | (38 << 16) | (1 << 10) | 96,
+            ecap: 26,
+        };
+        let port = || Port {
+            racine: 0x1000,
+            effets: 0,
+            perdu: false,
+        };
+        let mut r = port();
+        assert_eq!(
+            inv.remplacer_sous_gel(&mut banc(None), v, &mut r, profil, 0x2000, true),
+            Issue::GardeFermee
+        );
+        assert_eq!((r.effets, r.racine), (2, 0x2000));
+        let mut r = port();
+        r.perdu = true;
+        assert_eq!(
+            inv.remplacer_sous_gel(&mut banc(None), v, &mut r, profil, 0x2000, true),
+            Issue::Quarantaine
+        );
+        assert_eq!(r.effets, 2);
+        let mut r = port();
+        let autre = crate::ProfilUnite {
+            cap: profil.cap ^ 32,
+            ..profil
+        };
+        assert_eq!(
+            inv.remplacer_sous_gel(&mut banc(None), v, &mut r, autre, 0x2000, true),
+            Issue::Quarantaine
+        );
+        assert_eq!(r.effets, 0);
+        for a in [0, 1, 0x1000, 1 << 39, 0xfed91000] {
+            let mut r = port();
+            assert_eq!(
+                inv.remplacer_sous_gel(&mut banc(None), v, &mut r, profil, a, true),
+                Issue::Refus
+            );
+            assert_eq!(r.effets, 0);
+        }
+        let mut r = port();
+        assert_eq!(
+            inv.remplacer_sous_gel(&mut banc(None), v, &mut r, profil, 0x3000, true),
+            Issue::Quarantaine
+        );
+        assert_eq!(r.effets, 0);
+        for i in 0..ORDRE.len() {
+            let mut r = port();
+            assert_eq!(
+                inv.remplacer_sous_gel(&mut banc(Some((i, 2))), v, &mut r, profil, 0x2000, true),
+                Issue::Quarantaine
+            );
+            assert_eq!(r.effets, 0);
+        }
         let mut perdu = banc(Some((usize::MAX, 0)));
         assert_eq!(inv.remettre_ferme(&mut perdu, v), Issue::Quarantaine);
         assert!(perdu.reserve && !perdu.scelle && perdu.n == 0);
@@ -441,5 +536,79 @@ fn aucune_ecriture_sur_heritage_ou_interruption() {
             ok
         );
         assert_eq!(appels, usize::from(ok));
+    }
+}
+
+/// Autorité privilégiée qui conserve la protection indépendante, les pages
+/// épinglées et le gel des producteurs pendant les deux commandes de racine.
+/// Doit garantir une racine neuve vide, réservée, nettoyée et visible, hors
+/// RMRR et hors ancienne racine. Les contrats de tous les consommateurs
+/// (dont stockage et USB), les routes IRQ et l'absence de voie P2P ou d'alias
+/// non maîtrisé doivent rester vrais, même si RTADDR change. Perte irréversible
+/// pour cette génération. Pas de réponse d'un client Ring 3.
+pub trait Transition: Plateforme {
+    fn maintenue(&self, v: Vue<'_>, nouvelle: u64) -> bool;
+}
+
+impl crate::Inventaire<'_> {
+    /// Prépare le chemin partagé. Aucun appel depuis le profil physique.
+    /// Le port de registres est déjà attribué à l'unité par le courtier.
+    /// Même sur succès, garder pages et voisins gelés jusqu'aux invalidations
+    /// acquittées et au rétablissement séparé des domaines et interruptions.
+    pub fn remplacer_sous_gel(
+        &self,
+        p: &mut impl Transition,
+        v: Vue<'_>,
+        r: &mut impl crate::reprise_native::Registres,
+        profil: crate::ProfilUnite,
+        nouvelle: u64,
+        x2: bool,
+    ) -> Issue {
+        let l = v.lien;
+        let page = |a: u64| a != 0 && a & 4095 == 0 && a.checked_shr(self.bits.into()) == Some(0);
+        if l.gsts != 1 << 30
+            || !profil.compatible(self.bits, x2)
+            || !page(l.rtaddr)
+            || !page(nouvelle)
+            || nouvelle == l.rtaddr
+            || self.unites.iter().filter(|&&u| u == l.unite).count() != 1
+            || self.unites.contains(&nouvelle)
+            || self.unites.contains(&l.rtaddr)
+            || self.reservations.iter().any(|(_, z)| {
+                z.octets == 0
+                    || z.debut.checked_add(z.octets).is_none_or(|fin| {
+                        [nouvelle, l.rtaddr]
+                            .iter()
+                            .any(|&a| a < fin && z.debut < a + 4096)
+                    })
+            })
+        {
+            return Issue::Refus;
+        }
+        match self.remettre_ferme(p, v) {
+            Issue::GardeFermee => (),
+            autre => return autre,
+        }
+        let identique = |r: &dyn crate::reprise_native::Registres| {
+            crate::ProfilUnite::stable(|| crate::ProfilUnite {
+                version: r.d(0),
+                cap: r.q(8),
+                ecap: r.q(16),
+            }) == Some(profil)
+        };
+        if !p.maintenue(v, nouvelle) || !identique(r) {
+            return Issue::Quarantaine;
+        }
+        let vivant = || p.maintenue(v, nouvelle);
+        // Aucun retour vers l'ancien propriétaire en cas de résultat incertain.
+        if crate::reprise_native::reprendre(r, profil, l.rtaddr, nouvelle, vivant).is_ok()
+            && p.maintenue(v, nouvelle)
+            && identique(r)
+            && p.maintenue(v, nouvelle)
+        {
+            Issue::GardeFermee
+        } else {
+            Issue::Quarantaine
+        }
     }
 }

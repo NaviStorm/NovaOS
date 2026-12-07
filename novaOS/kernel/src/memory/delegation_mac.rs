@@ -48,7 +48,7 @@ impl<'a> Gel<'a> {
     /// la destination du titre PI et distingue Boot Services de Runtime/SMM/ME.
     /// Toute perte même transitoire invalide définitivement la génération.
     /// Un handle, TES, BME ou une nouvelle photographie ne satisfont pas ce contrat.
-    pub(crate) unsafe fn reprendre(
+    unsafe fn reprendre(
         titre: Etat<'a>,
         courant: &'a dyn Fn() -> Releve<Epoque>,
         preuve: &'a dyn Fn(Protection, Enfant) -> Releve<Epoque>,
@@ -79,15 +79,68 @@ impl<'a> Gel<'a> {
         }
     }
 }
-pub(in super::super) struct Lecture<'a> {
+// Filtre d'exclusion structurel uniquement. Aucun droit de mapper une page.
+pub(in super::super) struct Parent {
     pub(in super::super) enfant: Enfant,
     pub(in super::super) index: usize,
+}
+// Un seul mappeur BSP. Sérialiser aussi les demandes natives disjointes.
+// Ne jamais attendre sous gel. Une génération prise est brûlée même sur erreur.
+struct Serie {
+    occupe: core::sync::atomic::AtomicBool,
+    derniere: core::sync::atomic::AtomicU64,
+}
+impl Serie {
+    const fn nouvelle() -> Self {
+        Self {
+            occupe: core::sync::atomic::AtomicBool::new(false),
+            derniere: core::sync::atomic::AtomicU64::new(0),
+        }
+    }
+    fn prendre(&self, g: u64) -> Releve<Emprunt<'_>> {
+        use core::sync::atomic::Ordering::*;
+        self.occupe
+            .compare_exchange(false, true, Acquire, Relaxed)
+            .map_err(|_| "courtier deja occupe")?;
+        let bail = Emprunt(self);
+        if g <= self.derniere.load(Relaxed) {
+            return Err("generation native rejouee");
+        }
+        self.derniere.store(g, Relaxed);
+        Ok(bail)
+    }
+}
+struct Emprunt<'a>(&'a Serie);
+impl Drop for Emprunt<'_> {
+    fn drop(&mut self) {
+        self.0
+            .occupe
+            .store(false, core::sync::atomic::Ordering::Release)
+    }
+}
+static SERIE: Serie = Serie::nouvelle();
+#[test]
+fn aucune_attente_ni_reutilisation() {
+    let s = Serie::nouvelle();
+    let a = s.prendre(1).unwrap();
+    assert!(s.prendre(2).is_err());
+    drop(a);
+    assert!(s.prendre(1).is_err());
+    drop(s.prendre(u64::MAX).unwrap());
+    assert!(s.prendre(0).is_err());
+}
+pub(in super::super) struct Lecture<'a> {
+    _serie: Option<Emprunt<'static>>,
+    enfant: Enfant,
     epoque: Epoque,
     titre: Etat<'a>,
     courant: &'a dyn Fn() -> Releve<Epoque>,
     natif: Option<&'a dyn Fn(Protection, Enfant) -> Releve<Epoque>>,
 }
 impl Lecture<'_> {
+    pub(super) fn natif(&self) -> bool {
+        self.natif.is_some()
+    }
     pub(in super::super) fn verifier(&self, o: &Observation<'_>) -> Releve<()> {
         let t = &self.titre;
         if self.epoque != (self.courant)()?
@@ -124,18 +177,8 @@ impl Lecture<'_> {
         Ok(())
     }
 }
-pub(in super::super) fn ouvrir<'a>(
-    o: &Observation<'_>,
-    enfant: Enfant,
-    g: &'a mut Gel<'_>,
-) -> Releve<Lecture<'a>> {
+pub(super) fn parent(o: &Observation<'_>, enfant: Enfant) -> Releve<Parent> {
     let r = o.ressources.ok_or("PI absent")?;
-    // Consommation irréversible même en cas de rejet ou de retrait douteux.
-    let delegation = g.titre.take().ok_or("delegation deja consommee")?;
-    let epoque = (g.courant)()?;
-    if epoque.boot == [0; 32] || epoque.producteur == [0; 32] || epoque.generation == 0 {
-        return Err("proprietaire ou incarnation inconnus");
-    }
     let (b, n) = enfant.bar;
     let (p, l) = enfant.racine;
     let z = b.checked_add(n).ok_or("fin enfant")?;
@@ -165,14 +208,99 @@ pub(in super::super) fn ouvrir<'a>(
     }
     let index = index.ok_or("parent PI absent")?;
 
+    Ok(Parent { enfant, index })
+}
+
+// Le courtier consomme le gel avant toute vérification susceptible d'échouer.
+// Le titre n'existe qu'après vérification de toute l'étendue sous ce même gel.
+pub(super) fn instruire<'a>(
+    o: &Observation<'_>,
+    enfant: Enfant,
+    gel: Option<&mut Gel<'a>>,
+    verifier_pages: impl FnOnce(&Parent, Option<&Lecture<'_>>) -> Releve<()>,
+) -> Releve<Lecture<'a>> {
+    let donnees = gel
+        .map(|g| {
+            Ok((
+                g.titre.take().ok_or("delegation deja consommee")?,
+                g.courant,
+                g.natif,
+            ))
+        })
+        .transpose()?;
+    let parent = parent(o, enfant)?;
+    let Some((delegation, courant, natif)) = donnees else {
+        verifier_pages(&parent, None)?;
+        return Err("gel absent | continuite DMA et agents persistants non prouves");
+    };
+    let epoque = courant()?;
+    if epoque.boot == [0; 32] || epoque.producteur == [0; 32] || epoque.generation == 0 {
+        return Err("proprietaire ou incarnation inconnus");
+    }
+    if natif.is_some() {
+        let sortie = o
+            .traces
+            .sortie
+            .as_ref()
+            .ok_or("sortie Boot absente")?
+            .as_ref()
+            .map_err(|e| *e)?;
+        if sortie.cle != epoque.cle_efi {
+            return Err("cle finale EBS divergente");
+        }
+    }
     let titre = Lecture {
+        _serie: natif
+            .map(|_| SERIE.prendre(epoque.generation))
+            .transpose()?,
         enfant,
-        index,
         epoque,
         titre: delegation,
-        courant: g.courant,
-        natif: g.natif,
+        courant,
+        natif,
     };
     titre.verifier(o)?;
+    verifier_pages(&parent, Some(&titre))?;
+    titre.verifier(o)?;
     Ok(titre)
+}
+
+// Le producteur du gel ne fournit ni géométrie, ni carte, ni titre OEM.
+// L'arbre et la carte employés sont ceux du courtier pendant cet emprunt.
+// Le producteur doit rester vivant pendant toute la lecture.
+pub(crate) struct Autorite<'a> {
+    epoque: Epoque,
+    concurrents: &'a [(u64, u64)],
+    courant: &'a dyn Fn() -> Releve<Epoque>,
+    preuve: &'a dyn Fn(Protection, Enfant) -> Releve<Epoque>,
+}
+impl<'a> Autorite<'a> {
+    /// # Safety
+    /// Le noyau possède le gel matériel et la liste complète des concurrents.
+    /// Même contrat de continuité que Gel::reprendre. Aucun constructeur IPC.
+    pub(crate) unsafe fn detenue(
+        epoque: Epoque,
+        concurrents: &'a [(u64, u64)],
+        courant: &'a dyn Fn() -> Releve<Epoque>,
+        preuve: &'a dyn Fn(Protection, Enfant) -> Releve<Epoque>,
+    ) -> Self {
+        Self {
+            epoque,
+            concurrents,
+            courant,
+            preuve,
+        }
+    }
+    pub(super) fn lier(self, o: &'a Observation<'_>, enfant: Enfant) -> Gel<'a> {
+        let t = Etat {
+            epoque: self.epoque,
+            carte: o.carte,
+            pas: o.pas,
+            enfant,
+            concurrents: self.concurrents,
+        };
+        // Le déplacement consomme cette autorité. instruire vérifie la clé et
+        // la provenance, puis réinterroge toutes les barrières à chaque accès.
+        unsafe { Gel::reprendre(t, self.courant, self.preuve) }
+    }
 }
