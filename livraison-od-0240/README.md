@@ -1,5 +1,7 @@
 # OD 0.24.0 — qualification et intégration séparées
 
+Les exécutables conservés sont référencés dans [LIVRAISON.json](LIVRAISON.json). Le [bilan de clôture](CLOTURE.md) décrit les archives vérifiées, le nettoyage et les réserves.
+
 Le [rapport de qualification](QUALIFICATION.md) et ses [empreintes de preuves](qualification-finale.json) font référence pour cette reprise. Les correctifs Darwin sont isolés dans `f822babad664082f23507a4ef1a82b5f211d7821` et `c8957b28f972aff5108b7544dae7166aa8c51ea6`. Le lancement ordinaire sur main reste indisponible ; le scénario à douze ouvertures conserve son expiration de bail. Ces limites ne sont pas masquées par les réussites des ELF de laboratoire.
 
 [English](README.en.md). Mandat 73971. Le lot partagé est isolé dans 33bfa7c6 ; le correctif E/S macOS dans 4879391f. Aucune intégration main sans décision MOE. Voir [la justification du lot partagé](LOT-PARTAGE.md).

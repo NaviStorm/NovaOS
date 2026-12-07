@@ -1,5 +1,7 @@
 # OD 0.24.0 — utility and shared-system qualification
 
+Preserved executables are indexed in [LIVRAISON.json](LIVRAISON.json). The [closure report](CLOTURE.en.md) records verified archives, cleanup and reservations.
+
 The [qualification report](QUALIFICATION.en.md) and [evidence hashes](qualification-finale.json) define the resumed scope. Darwin fixes are isolated in f822babad664082f23507a4ef1a82b5f211d7821 and c8957b28f972aff5108b7544dae7166aa8c51ea6. Ordinary main launch remains unavailable, and the twelve-open workload retains its lease-expiration failure. Laboratory ELF successes do not remove these limits.
 
 [Français](README.md). Mandate 73971, branch codex/od-natif-0240. The restored worktree is OS-worktrees/od-natif-0240. Shared changes are isolated in 33bfa7c6; the Darwin descriptor fix is in 4879391f. The kernel sources remain frozen pending MOE review. Branch publication does not authorize integration into main.

@@ -1,0 +1,30 @@
+{
+  "source_commit": "5e67ccb1ea4f0ead7bd6430b252dc7d03bcf85cc",
+  "observed_ns": 1796670431618773000,
+  "proof_files_rechecked": 1105,
+  "archives_verified": [
+    "/Users/thierry/SynologyDrive/Personnel/StudioProjects/OS-archives/od/od-archive-1796669648544854000",
+    "/Users/thierry/SynologyDrive/Personnel/StudioProjects/OS-archives/od/od-preuves-complementaires-5e67ccb1"
+  ],
+  "consumer_check": "lsof sans consommateur ; scripts externes sans référence ; 3 configurations UTM sans référence OD ; aucun QCOW2 OD",
+  "df_before": "Filesystem   1024-blocks       Used Available Capacity  iused      ifree %iused  Mounted on\n/dev/disk3s5  1948455240 1362123032 561628904    71% 11045838 5616289040    0%   /System/Volumes/Data\n",
+  "removed": [
+    {
+      "path": "/Users/thierry/SynologyDrive/Personnel/StudioProjects/OS-build/od",
+      "logical_bytes": 2246666193,
+      "allocated_bytes": 2198073344,
+      "regular_files": 20397
+    },
+    {
+      "path": "/Users/thierry/SynologyDrive/Personnel/StudioProjects/OS-worktrees/od-natif-0240/livraison-od-0240/__pycache__",
+      "logical_bytes": 87499,
+      "allocated_bytes": 102400,
+      "regular_files": 9
+    }
+  ],
+  "moves": [],
+  "status": "terminé",
+  "removed_verified": true,
+  "df_after": "Filesystem   1024-blocks       Used Available Capacity  iused      ifree %iused  Mounted on\n/dev/disk3s5  1948455240 1362131948 561619988    71% 11022521 5616199880    0%   /System/Volumes/Data\n",
+  "remaining": []
+}
