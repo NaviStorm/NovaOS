@@ -1,5 +1,7 @@
 # Divergence conservée après erreur de lecture
 
+[English](DIVERGENCE-LECTURE.en.md).
+
 La campagne `build/od-io-1795287716612945000` échoue sur le cas 8 :
 `od -j1 REPERTOIRE FICHIER`, avec un fichier fictif de 32 768 octets.
 Les deux programmes rendent 1 et le même diagnostic « Is a directory ».
@@ -56,3 +58,9 @@ n’avance plus et la ligne vide est répétée. Nova termine à la limite deman
 Cette divergence reste déclarée ; reproduire cette boucle illimitée n’est pas
 présenté comme un correctif. La matrice invitée utilise séparément `-S1 -N2`
 et `--strings=1 --read-bytes=2`, avec un délai maximal des témoins GNU.
+
+## Régression sûre indépendante de GNU
+
+`regressions-od.py` vérifie séparément que tous les octets du fichier fictif suivant sont rendus après l'erreur de répertoire, avec statut 1, et que `-An -S0 -N1` termine sur la chaîne d'un octet. Les résultats sont calculés depuis l'entrée initialisée, sans utiliser la sortie GNU fautive. Le différentiel strict E/S conserve son échec et son code de retour ; cette recette n'en assouplit aucune assertion.
+
+Le même défaut GNU apparaît quand stdin est initialement fermé puis suivi d'un fichier valide (`od - FICHIER`). La sortie s'arrête après le premier bloc et le bloc non initialisé. Les variantes avec stderr ouvert ou fermé restent deux divergences strictes dans regressions-od.py. Nova restitue indépendamment tous les octets attendus ; cette assertion de sûreté est distincte du résultat différentiel. En terminant normalement le fichier, Nova peut aussi détecter EBADF à la fermeture finale de stdin, alors que le chemin interrompu GNU a encore le fichier suivant ouvert sur le descripteur réutilisé. Ces diagnostics ne sont pas normalisés.

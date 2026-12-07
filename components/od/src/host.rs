@@ -42,7 +42,7 @@ fn run() -> Result<(), String> {
             } else {
                 docs::version(fr)
             };
-            io::stdout()
+            platform::StandardOutput
                 .write_all(text.as_bytes())
                 .map_err(write_error)?;
             return Ok(());
@@ -52,7 +52,9 @@ fn run() -> Result<(), String> {
     let mut warnings = Some(warnings);
     let mut stringbuf = Vec::new();
     let mut stringstart = 0;
-    let mut out = io::BufWriter::with_capacity(262144, io::stdout().lock());
+    let unwritable = platform::output_unwritable();
+    let flush_size = if unwritable { 1024 } else { 65536 };
+    let mut out = io::BufWriter::with_capacity(if unwritable { 1024 } else { 262144 }, platform::StandardOutput);
     let mut pending = Vec::new();
     let mut prepared = false;
     let mut previous = Vec::new();
@@ -61,9 +63,13 @@ fn run() -> Result<(), String> {
     let mut text = String::new();
     let mut failed = false;
     let mut opened = false;
+    let mut stdin_used = false;
     for file in files {
         let mut input: Box<dyn Read> = if file == "-" {
-            {
+            stdin_used = true;
+            if !platform::descriptor_open(0) {
+                Box::new(ClosedInput)
+            } else {
                 use std::os::fd::FromRawFd;
                 let mut f = std::mem::ManuallyDrop::new(unsafe { File::from_raw_fd(0) });
                 if skip > 0
@@ -120,7 +126,7 @@ fn run() -> Result<(), String> {
                 Err(e) => {
                     let msg = e.to_string();
                     let reason = msg.split(" (os error ").next().unwrap_or(&msg);
-                    file_error(&file.0, reason);
+                    file_error(if file == "-" { b"standard input" } else { &file.0 }, reason);
                     failed = true;
                     break;
                 }
@@ -188,14 +194,14 @@ fn run() -> Result<(), String> {
                     previous.clear();
                     previous.extend_from_slice(&pending);
                     pending.clear();
-                    if text.len() > 65536 {
+                    if text.len() > flush_size {
                         out.write_all(&engine::output_bytes(&text))
                             .map_err(write_error)?;
                         text.clear()
                     }
                 }
             }
-            if strings.is_some() && text.len() > 65536 {
+            if strings.is_some() && text.len() > flush_size {
                 out.write_all(&engine::output_bytes(&text))
                     .map_err(write_error)?;
                 text.clear();
@@ -236,12 +242,18 @@ fn run() -> Result<(), String> {
         finish_render(result, &text, &mut out)?;
         text.push('\n')
     }
+    if stdin_used && let Err(e) = platform::close_stdin() {
+        let message = e.to_string();
+        print_error(&format!("standard input: {}", message.split(" (os error ").next().unwrap_or(&message)));
+        failed = true;
+    }
     out.write_all(&engine::output_bytes(&text))
         .and_then(|_| out.flush())
         .map_err(write_error)?;
     if failed { Err(String::new()) } else { Ok(()) }
 }
 pub fn main() {
+    platform::restore_standard_descriptors();
     unsafe extern "C" {
         fn setlocale(category: i32, value: *const std::ffi::c_char) -> *const std::ffi::c_char;
         fn signal(sig: i32, handler: usize) -> usize;
@@ -258,6 +270,13 @@ pub fn main() {
             eprintln!("Try 'od --help' for more information.");
         }
         std::process::exit(1)
+    }
+}
+
+struct ClosedInput;
+impl Read for ClosedInput {
+    fn read(&mut self, buf: &mut [u8]) -> io::Result<usize> {
+        if buf.is_empty() { Ok(0) } else { Err(io::Error::from_raw_os_error(9)) }
     }
 }
 
