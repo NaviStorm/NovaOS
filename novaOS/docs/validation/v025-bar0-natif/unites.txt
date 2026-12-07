@@ -1,0 +1,6 @@
+Dynabook fed84000 VER=10 GSTS=40000000 RTPS=1 TES=0 format39=true format39_x2_DMAR=true gel=absent acces=0
+Dynabook fed85000 VER=10 GSTS=40000000 RTPS=1 TES=0 format39=true format39_x2_DMAR=true gel=absent acces=0
+Dynabook fed90000 VER=40 GSTS=40000000 RTPS=1 TES=0 format39=false format39_x2_DMAR=false gel=absent acces=0
+Dynabook fed91000 VER=10 GSTS=40000000 RTPS=1 TES=0 format39=true format39_x2_DMAR=true gel=absent acces=0
+MSI fed90000 VER=10 GSTS=00000000 RTPS=0 TES=0 format39=true format39_x2_DMAR=false gel=absent acces=0
+MSI fed91000 VER=10 GSTS=00000000 RTPS=0 TES=0 format39=true format39_x2_DMAR=false gel=absent acces=0
