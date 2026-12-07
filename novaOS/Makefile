@@ -13,7 +13,16 @@ abi-generate:
 abi-check:
 	python3 scripts/generate_abi.py --check
 
-kernel: abi-check
+.PHONY: assemble coreutils-check
+# Export committed inputs only. Run ordinary make/Cargo targets inside that tree.
+assemble:
+	@test -n "$(COREUTILS_REPO)" -a -n "$(ASSEMBLY)" || { echo 'Set COREUTILS_REPO and ASSEMBLY (new directory under OS-build)'; exit 1; }
+	python3 -B ../components/novacoreutils.py assemble "$(COREUTILS_REPO)" "$(ASSEMBLY)"
+
+coreutils-check:
+	python3 -B ../components/novacoreutils.py check
+
+kernel: abi-check coreutils-check
 	. scripts/target.sh && RUSTC="$$(rustup which --toolchain stable rustc)" rustup run stable cargo build --release --locked --target "$$rust_target"
 
 ifneq ($(strip $(IMAGE)),)
@@ -160,13 +169,13 @@ materiel-test: kernel
 	python3 -B tests/materiel.py
 
 .PHONY: materiel-pilote-test
-materiel-pilote-test:
+materiel-pilote-test: coreutils-check
 	. scripts/target.sh && export CARGO_TARGET_DIR="$(CURDIR)/build/materiel-phase2" && \
 	  RUSTC="$$(rustup which --toolchain stable rustc)" rustup run stable cargo build --release --locked --target "$$rust_target" --features materiel-lab && \
 	  NOVA_KERNEL_ELF="$$CARGO_TARGET_DIR/$$rust_target/release/novaos" python3 -B tests/materiel_pilote.py
 
 .PHONY: vtd-edu-test
-vtd-edu-test:
+vtd-edu-test: coreutils-check
 	@test "$(ARCH)" = x86_64
 	. scripts/target.sh && export CARGO_TARGET_DIR="$(CURDIR)/build/vtd-phase3/cargo" && \
 	  RUSTC="$$(rustup which --toolchain stable rustc)" rustup run stable cargo build --release --locked --target "$$rust_target" --features vtd-lab && \
