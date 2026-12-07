@@ -61,6 +61,9 @@ def sources():
     return {str(p.relative_to(NOVA)): h(p) for p in (
         FIXTURES / "msi.pci", FIXTURES / "dynabook.pci", HISTORIQUE / "ethernet.zip",
         NOVA / "boot/novalogs/usb/qualifier_photo.py", A / "pixels_regression.py",
+        A / "chargeur.sh", A / "sortie_boot.patch", A / "protection_sortie.h",
+        A / "test_protection_sortie.c", NOVA / "kernel/src/boot.rs",
+        NOVA / "kernel/src/memory/sortie_boot.rs", NOVA / "kernel/src/memory/pmr_passives.rs",
         *(NOVA / n for n in ("kernel/src/memory/delegation_mac.rs","boot/diagnostic-5u/remise_plateforme.rs",
             "kernel/src/hardware/physical_dma/natif.rs","kernel/src/memory/mac_passif.rs","kernel/src/memory/mod.rs",
             "kernel/src/hardware/physical_dma/port_oem.rs","kernel/src/hardware/physical_dma.rs",
@@ -387,6 +390,11 @@ def verifier_hotes(d, ancien, compacte, fine, inactives, vc_historique, historiq
                               and h(d/"acteurs.json") == "e71ef3205de4db32a8cfa0ebfbc1557821b73cae6b290cecf01842c200c9fd2a"):
                             exiger(h(d/"hotes-bar.json") == "92c3448b8925605d502eff9d4934f5adc7df44d9cfff772235e149f92b08f7d8",
                                    "Manifeste historique de délégation Ethernet")
+                        elif (json.loads((d/"qualification.json").read_bytes())["image"] ==
+                              "965e8fccad6bb2cd871bb3cbdbc8c305162d7c0501d70cc99bf3aec3765ad50b"
+                              and h(d/"acteurs.json") == "a109d1166aef1d685f344540d859cc31274601b23a1b497be9feee2b32f23ba6"):
+                            exiger(h(d/"hotes-bar.json") == "0d6f4359f59d41397209eca8386c9076d9e18ebaa8f731f6acf9fed615630427",
+                                   "Manifeste historique du courtier passif")
                         else:
                             exiger(j["sources"] == sources(), "Origine des projections, témoins et code de rejeu")
                         verifier_dpc(j,historique)
