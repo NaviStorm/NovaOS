@@ -99,6 +99,26 @@ pub fn pipe_read(key: u64, dest: &mut [u8]) -> rt::Result<usize> {
     }
 }
 
+/// Lecture bornée d'un flux natif ; le suffixe demeure dans le canal partagé.
+/// Aucun repli vers IPC_RECEIVE : un ancien noyau rend UNKNOWN_CALL.
+pub fn pipe_read_partial(key: u64, dest: &mut [u8]) -> rt::Result<usize> {
+    if dest.is_empty() { return Err(rt::BAD_ARGUMENT); }
+    let capacity = dest.len().min(PIPE_FRAME);
+    let mut frame = rt::ReceiveV1 {
+        version: 1, size: 184, timeout: PIPE_TIMEOUT, options: capacity as u32,
+        reserved: 0, kind: 0, len: 0, tag: 0, handle: 0, aux: 0, payload: [0; 128],
+    };
+    rt::value(rt::call(rt::IPC_PIPE_READ, key, (&raw mut frame) as u64, 184))?;
+    match (frame.kind, frame.tag, frame.len, frame.handle, frame.aux) {
+        (2, 0, 0, 0, 1) => Ok(0),
+        (1, 0, n, 0, 0) if n != 0 && n as usize <= capacity => {
+            dest[..n as usize].copy_from_slice(&frame.payload[..n as usize]);
+            Ok(n as usize)
+        }
+        _ => Err(rt::BAD_ARGUMENT),
+    }
+}
+
 /// En cas d'erreur, le préfixe admis reste acquis et ne doit pas être rejoué.
 pub fn pipe_write(key: u64, bytes: &[u8]) -> Result<usize, (usize, u64)> {
     let mut admitted = 0;

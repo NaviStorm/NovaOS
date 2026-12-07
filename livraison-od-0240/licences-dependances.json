@@ -1,0 +1,1005 @@
+[
+  {
+    "scope": "components/od/Cargo.lock",
+    "name": "cfg-if",
+    "version": "1.0.5",
+    "license": "MIT OR Apache-2.0",
+    "checksum": "4e7648175b45a9a48536d676f68d918270699102aa8dab5496df06904c914600",
+    "dependencies": [],
+    "notices": {
+      "livraison-od-0240/notices/cfg-if-1.0.5-LICENSE-APACHE": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2",
+      "livraison-od-0240/notices/cfg-if-1.0.5-LICENSE-MIT": "378f5840b258e2779c39418f3f2d7b2ba96f1c7917dd6be0713f88305dbda397"
+    }
+  },
+  {
+    "scope": "components/od/Cargo.lock",
+    "name": "dlmalloc",
+    "version": "0.2.14",
+    "license": "MIT/Apache-2.0",
+    "checksum": "ad5208a115eaba24916f7456929832e310a81518c641f93fee4f89aa93aa3675",
+    "dependencies": [
+      "cfg-if",
+      "libc",
+      "windows-sys"
+    ],
+    "notices": {
+      "livraison-od-0240/notices/dlmalloc-0.2.14-LICENSE-APACHE": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2",
+      "livraison-od-0240/notices/dlmalloc-0.2.14-LICENSE-MIT": "378f5840b258e2779c39418f3f2d7b2ba96f1c7917dd6be0713f88305dbda397"
+    }
+  },
+  {
+    "scope": "components/od/Cargo.lock",
+    "name": "libc",
+    "version": "0.2.191",
+    "license": "MIT OR Apache-2.0",
+    "checksum": "65cd87c9a6d60536580b316ad985726104730a5151c99845f2490428ef91240a",
+    "dependencies": [],
+    "notices": {
+      "livraison-od-0240/notices/libc-0.2.191-LICENSE-MIT": "123a331b5dbf04c30097fa43b8f858bc85df671fe776de498d01f3d6b7c1f69e",
+      "livraison-od-0240/notices/libc-0.2.191-LICENSE-APACHE": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
+    }
+  },
+  {
+    "scope": "components/od/Cargo.lock",
+    "name": "spin",
+    "version": "0.9.9",
+    "license": "MIT",
+    "checksum": "3763264f6b73151db08c50ff20d7d8a0b8796e021cdea7ceedad07b80155fa0e",
+    "dependencies": [],
+    "notices": {
+      "livraison-od-0240/notices/spin-0.9.9-LICENSE": "58545fed1565e42d687aecec6897d35c6d37ccb71479a137c0deb2203e125c79"
+    }
+  },
+  {
+    "scope": "components/od/Cargo.lock",
+    "name": "unicode-width",
+    "version": "0.2.2",
+    "license": "MIT OR Apache-2.0",
+    "checksum": "b4ac048d71ede7ee76d585517add45da530660ef4390e49b098733c6e897f254",
+    "dependencies": [],
+    "notices": {
+      "livraison-od-0240/notices/unicode-width-0.2.2-LICENSE-MIT": "7b63ecd5f1902af1b63729947373683c32745c16a10e8e6292e2e2dcd7e90ae0",
+      "livraison-od-0240/notices/unicode-width-0.2.2-LICENSE-APACHE": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2",
+      "livraison-od-0240/notices/unicode-width-0.2.2-COPYRIGHT": "23860c2a7b5d96b21569afedf033469bab9fe14a1b24a35068b8641c578ce24d"
+    }
+  },
+  {
+    "scope": "components/od/Cargo.lock",
+    "name": "windows-link",
+    "version": "0.2.1",
+    "license": "MIT OR Apache-2.0",
+    "checksum": "f0805222e57f7521d6a62e36fa9163bc891acd422f971defe97d64e70d0a4fe5",
+    "dependencies": [],
+    "notices": {
+      "livraison-od-0240/notices/windows-link-0.2.1-license-apache-2.0": "c16f8dcf1a368b83be78d826ea23de4079fe1b4469a0ab9ee20563f37ff3d44b",
+      "livraison-od-0240/notices/windows-link-0.2.1-license-mit": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
+    }
+  },
+  {
+    "scope": "components/od/Cargo.lock",
+    "name": "windows-sys",
+    "version": "0.61.2",
+    "license": "MIT OR Apache-2.0",
+    "checksum": "ae137229bcbd6cdf0f7b80a31df61766145077ddf49416a728b02cb3921ff3fc",
+    "dependencies": [
+      "windows-link"
+    ],
+    "notices": {
+      "livraison-od-0240/notices/windows-sys-0.61.2-license-mit": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "livraison-od-0240/notices/windows-sys-0.61.2-license-apache-2.0": "c16f8dcf1a368b83be78d826ea23de4079fe1b4469a0ab9ee20563f37ff3d44b"
+    }
+  },
+  {
+    "scope": "livraison-od-0240/lab/Cargo.lock",
+    "name": "aead",
+    "version": "0.6.1",
+    "license": "MIT OR Apache-2.0",
+    "checksum": "1973cfbc1a2daf9cf550e74e1f088c28e7f7d8c1e1418fb6c9dc5184b7e84c99",
+    "dependencies": [
+      "crypto-common 0.2.2",
+      "inout"
+    ],
+    "notices": {
+      "livraison-od-0240/notices/aead-0.6.1-LICENSE-APACHE": "a9040321c3712d8fd0b09cf52b17445de04a23a10165049ae187cd39e5c86be5",
+      "livraison-od-0240/notices/aead-0.6.1-LICENSE-MIT": "33b32a251d445c5c03a634e64c53314c55540fc367fabdd45d9b6c8f260c028c"
+    }
+  },
+  {
+    "scope": "livraison-od-0240/lab/Cargo.lock",
+    "name": "argon2",
+    "version": "0.6.0",
+    "license": "MIT OR Apache-2.0",
+    "checksum": "134c52ddac6d63c576bef8168db10c83c49c26444ecbc68060fef078925a901c",
+    "dependencies": [
+      "base64ct",
+      "blake2",
+      "cpufeatures 0.3.1",
+      "zeroize"
+    ],
+    "notices": {
+      "livraison-od-0240/notices/argon2-0.6.0-LICENSE-MIT": "57a4d75c1d095bb94754a478f3cd15e60ac66a5c5627d844be01a918eea5fe88",
+      "livraison-od-0240/notices/argon2-0.6.0-LICENSE-APACHE": "a9040321c3712d8fd0b09cf52b17445de04a23a10165049ae187cd39e5c86be5"
+    }
+  },
+  {
+    "scope": "livraison-od-0240/lab/Cargo.lock",
+    "name": "base64ct",
+    "version": "1.8.3",
+    "license": "Apache-2.0 OR MIT",
+    "checksum": "2af50177e190e07a26ab74f8b1efbfe2ef87da2116221318cb1c2e82baf7de06",
+    "dependencies": [],
+    "notices": {
+      "livraison-od-0240/notices/base64ct-1.8.3-LICENSE-APACHE": "a9040321c3712d8fd0b09cf52b17445de04a23a10165049ae187cd39e5c86be5",
+      "livraison-od-0240/notices/base64ct-1.8.3-LICENSE-MIT": "2d1c57bff28344b9e698f51063bc8509799cc4c99a4e0cf2aa3f7e7c3e1f9a9d"
+    }
+  },
+  {
+    "scope": "livraison-od-0240/lab/Cargo.lock",
+    "name": "bitflags",
+    "version": "2.13.2",
+    "license": "MIT OR Apache-2.0",
+    "checksum": "3ded4057c258ba199e2d26386d3af3780957ecaee6c4ef4041c6b4b8b97c0b06",
+    "dependencies": [],
+    "notices": {
+      "livraison-od-0240/notices/bitflags-2.13.2-LICENSE-MIT": "6485b8ed310d3f0340bf1ad1f47645069ce4069dcc6bb46c7d5c6faf41de1fdb",
+      "livraison-od-0240/notices/bitflags-2.13.2-LICENSE-APACHE": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    }
+  },
+  {
+    "scope": "livraison-od-0240/lab/Cargo.lock",
+    "name": "blake2",
+    "version": "0.11.0",
+    "license": "MIT OR Apache-2.0",
+    "checksum": "5b5d4d889834ee8ecfc0f8426ad30faf7cdcb10f741a8e6d7224d95325479f6f",
+    "dependencies": [
+      "digest 0.11.3"
+    ],
+    "notices": {
+      "livraison-od-0240/notices/blake2-0.11.0-LICENSE-APACHE": "a9040321c3712d8fd0b09cf52b17445de04a23a10165049ae187cd39e5c86be5",
+      "livraison-od-0240/notices/blake2-0.11.0-LICENSE-MIT": "3721e5764ca384059a3521d84c0fb40373894a099d8246fe76bf0d7418041846"
+    }
+  },
+  {
+    "scope": "livraison-od-0240/lab/Cargo.lock",
+    "name": "block-buffer",
+    "version": "0.10.4",
+    "license": "MIT OR Apache-2.0",
+    "checksum": "3078c7629b62d3f0439517fa394996acacc5cbc91c5a20d8c658e77abd503a71",
+    "dependencies": [
+      "generic-array"
+    ],
+    "notices": {
+      "livraison-od-0240/notices/block-buffer-0.10.4-LICENSE-APACHE": "a9040321c3712d8fd0b09cf52b17445de04a23a10165049ae187cd39e5c86be5",
+      "livraison-od-0240/notices/block-buffer-0.10.4-LICENSE-MIT": "d5c22aa3118d240e877ad41c5d9fa232f9c77d757d4aac0c2f943afc0a95e0ef"
+    }
+  },
+  {
+    "scope": "livraison-od-0240/lab/Cargo.lock",
+    "name": "block-buffer",
+    "version": "0.12.1",
+    "license": "MIT OR Apache-2.0",
+    "checksum": "d2f6c7dbe95a6ed67ad9f18e57daf93a2f034c524b99fd2b76d18fdfeb6660aa",
+    "dependencies": [
+      "hybrid-array",
+      "zeroize"
+    ],
+    "notices": {
+      "livraison-od-0240/notices/block-buffer-0.12.1-LICENSE-MIT": "98181e7249d0c01737645ec982499ce99a0f07eb8f7d625b8840d799d10dbc01",
+      "livraison-od-0240/notices/block-buffer-0.12.1-LICENSE-APACHE": "a9040321c3712d8fd0b09cf52b17445de04a23a10165049ae187cd39e5c86be5"
+    }
+  },
+  {
+    "scope": "livraison-od-0240/lab/Cargo.lock",
+    "name": "cfg-if",
+    "version": "1.0.5",
+    "license": "MIT OR Apache-2.0",
+    "checksum": "4e7648175b45a9a48536d676f68d918270699102aa8dab5496df06904c914600",
+    "dependencies": [],
+    "notices": {
+      "livraison-od-0240/notices/cfg-if-1.0.5-LICENSE-APACHE": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2",
+      "livraison-od-0240/notices/cfg-if-1.0.5-LICENSE-MIT": "378f5840b258e2779c39418f3f2d7b2ba96f1c7917dd6be0713f88305dbda397"
+    }
+  },
+  {
+    "scope": "livraison-od-0240/lab/Cargo.lock",
+    "name": "chacha20",
+    "version": "0.10.2",
+    "license": "MIT OR Apache-2.0",
+    "checksum": "65c35e4b699c7e15ccbe7ee35c005e4fc0a278d22238a2857e6ce2dadeda1b06",
+    "dependencies": [
+      "cfg-if",
+      "cipher",
+      "cpufeatures 0.3.1",
+      "zeroize"
+    ],
+    "notices": {
+      "livraison-od-0240/notices/chacha20-0.10.2-LICENSE-MIT": "b8c6939380a400f53e11923d50fcc4dd2fa1ba8339fd9d04cda38a0251b6c9b0",
+      "livraison-od-0240/notices/chacha20-0.10.2-LICENSE-APACHE": "a9040321c3712d8fd0b09cf52b17445de04a23a10165049ae187cd39e5c86be5"
+    }
+  },
+  {
+    "scope": "livraison-od-0240/lab/Cargo.lock",
+    "name": "chacha20poly1305",
+    "version": "0.11.0",
+    "license": "Apache-2.0 OR MIT",
+    "checksum": "9b89e1c441e926b9c82a8d023f6e1b7ae0adcfaa7d621814e4d60789bac751cb",
+    "dependencies": [
+      "aead",
+      "chacha20",
+      "cipher",
+      "poly1305",
+      "zeroize"
+    ],
+    "notices": {
+      "livraison-od-0240/notices/chacha20poly1305-0.11.0-LICENSE-MIT": "b8c6939380a400f53e11923d50fcc4dd2fa1ba8339fd9d04cda38a0251b6c9b0",
+      "livraison-od-0240/notices/chacha20poly1305-0.11.0-LICENSE-APACHE": "a9040321c3712d8fd0b09cf52b17445de04a23a10165049ae187cd39e5c86be5"
+    }
+  },
+  {
+    "scope": "livraison-od-0240/lab/Cargo.lock",
+    "name": "cipher",
+    "version": "0.5.2",
+    "license": "MIT OR Apache-2.0",
+    "checksum": "e8cf2a2c93cd704877c0858356ed03480ff301ee950b43f1cbe4573b088bfa6c",
+    "dependencies": [
+      "block-buffer 0.12.1",
+      "crypto-common 0.2.2",
+      "inout"
+    ],
+    "notices": {
+      "livraison-od-0240/notices/cipher-0.5.2-LICENSE-APACHE": "a9040321c3712d8fd0b09cf52b17445de04a23a10165049ae187cd39e5c86be5",
+      "livraison-od-0240/notices/cipher-0.5.2-LICENSE-MIT": "950d712c518a02fcb7cff96950aee304a1cc5283361712c980ea21e8d6d669a5"
+    }
+  },
+  {
+    "scope": "livraison-od-0240/lab/Cargo.lock",
+    "name": "cmov",
+    "version": "0.5.4",
+    "license": "Apache-2.0 OR MIT",
+    "checksum": "0c9ea0ac24bc397ab3c98583a3c9ba74fa56b09a4449bbe172b9b1ddb016027a",
+    "dependencies": [],
+    "notices": {
+      "livraison-od-0240/notices/cmov-0.5.4-LICENSE-APACHE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "livraison-od-0240/notices/cmov-0.5.4-LICENSE-MIT": "70c9d40f1f9545c3f133b8a67206e89da850f6468eed072281bb3701514114a9"
+    }
+  },
+  {
+    "scope": "livraison-od-0240/lab/Cargo.lock",
+    "name": "cpufeatures",
+    "version": "0.2.17",
+    "license": "MIT OR Apache-2.0",
+    "checksum": "59ed5838eebb26a2bb2e58f6d5b5316989ae9d08bab10e0e6d103e656d1b0280",
+    "dependencies": [
+      "libc"
+    ],
+    "notices": {
+      "livraison-od-0240/notices/cpufeatures-0.2.17-LICENSE-APACHE": "a9040321c3712d8fd0b09cf52b17445de04a23a10165049ae187cd39e5c86be5",
+      "livraison-od-0240/notices/cpufeatures-0.2.17-LICENSE-MIT": "ae9baa7beea910273c2f384c2a6b721fb7bd02bda3436074a1072e4ee689f985"
+    }
+  },
+  {
+    "scope": "livraison-od-0240/lab/Cargo.lock",
+    "name": "cpufeatures",
+    "version": "0.3.1",
+    "license": "MIT OR Apache-2.0",
+    "checksum": "5ca28b0ae3115b884660db4118d803791fd6756b6e88f39c0f3f7859060d7566",
+    "dependencies": [
+      "libc"
+    ],
+    "notices": {
+      "livraison-od-0240/notices/cpufeatures-0.3.1-LICENSE-MIT": "73b9dc2e79c7308998dd30296e073aefaefb944a68fb89aa412c23c0edcabcaa",
+      "livraison-od-0240/notices/cpufeatures-0.3.1-LICENSE-APACHE": "a9040321c3712d8fd0b09cf52b17445de04a23a10165049ae187cd39e5c86be5"
+    }
+  },
+  {
+    "scope": "livraison-od-0240/lab/Cargo.lock",
+    "name": "crypto-common",
+    "version": "0.1.7",
+    "license": "MIT OR Apache-2.0",
+    "checksum": "78c8292055d1c1df0cce5d180393dc8cce0abec0a7102adb6c7b1eef6016d60a",
+    "dependencies": [
+      "generic-array",
+      "typenum"
+    ],
+    "notices": {
+      "livraison-od-0240/notices/crypto-common-0.1.7-LICENSE-APACHE": "a9040321c3712d8fd0b09cf52b17445de04a23a10165049ae187cd39e5c86be5",
+      "livraison-od-0240/notices/crypto-common-0.1.7-LICENSE-MIT": "3521672491a3479422d5fe1aca6645dd2984090f85da6e5205abfb18fb7a6897"
+    }
+  },
+  {
+    "scope": "livraison-od-0240/lab/Cargo.lock",
+    "name": "crypto-common",
+    "version": "0.2.2",
+    "license": "MIT OR Apache-2.0",
+    "checksum": "ce6e4c961d6cd6c9a86db418387425e8bdeaf05b3c8bc1411e6dca4c252f1453",
+    "dependencies": [
+      "hybrid-array"
+    ],
+    "notices": {
+      "livraison-od-0240/notices/crypto-common-0.2.2-LICENSE-APACHE": "a9040321c3712d8fd0b09cf52b17445de04a23a10165049ae187cd39e5c86be5",
+      "livraison-od-0240/notices/crypto-common-0.2.2-LICENSE-MIT": "d2e7ec5355c96eeade56b09187ceb48a6a30299da3ce7531a66d3d11405ab963"
+    }
+  },
+  {
+    "scope": "livraison-od-0240/lab/Cargo.lock",
+    "name": "ctutils",
+    "version": "0.4.8",
+    "license": "Apache-2.0 OR MIT",
+    "checksum": "261af4dc7a06ea8a527a8717d8cbba3417530d6ea14e1edb3de6b67806be474f",
+    "dependencies": [
+      "cmov"
+    ],
+    "notices": {
+      "livraison-od-0240/notices/ctutils-0.4.8-LICENSE-APACHE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "livraison-od-0240/notices/ctutils-0.4.8-LICENSE-MIT": "91585c36e4fb9ab4ca0d3dfac5d66d3c0c62cc51f640a0e1196542daf2267eae"
+    }
+  },
+  {
+    "scope": "livraison-od-0240/lab/Cargo.lock",
+    "name": "curve25519-dalek",
+    "version": "4.1.3",
+    "license": "BSD-3-Clause",
+    "checksum": "97fb8b7c4503de7d6ae7b42ab72a5a59857b4c937ec27a3d4539dba95b5ab2be",
+    "dependencies": [
+      "cfg-if",
+      "cpufeatures 0.2.17",
+      "curve25519-dalek-derive",
+      "digest 0.10.7",
+      "fiat-crypto",
+      "rustc_version",
+      "subtle"
+    ],
+    "notices": {
+      "livraison-od-0240/notices/curve25519-dalek-4.1.3-LICENSE": "6737ef630c5e038c2c1d1f45e25f00e51e9493dab7fbfb6b4a3a178e76c8187b"
+    }
+  },
+  {
+    "scope": "livraison-od-0240/lab/Cargo.lock",
+    "name": "curve25519-dalek-derive",
+    "version": "0.1.1",
+    "license": "MIT/Apache-2.0",
+    "checksum": "f46882e17999c6cc590af592290432be3bce0428cb0d5f8b6715e4dc7b383eb3",
+    "dependencies": [
+      "proc-macro2",
+      "quote",
+      "syn 2.0.119"
+    ],
+    "notices": {
+      "livraison-od-0240/notices/curve25519-dalek-derive-0.1.1-LICENSE-APACHE": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2",
+      "livraison-od-0240/notices/curve25519-dalek-derive-0.1.1-LICENSE-MIT": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+    }
+  },
+  {
+    "scope": "livraison-od-0240/lab/Cargo.lock",
+    "name": "digest",
+    "version": "0.10.7",
+    "license": "MIT OR Apache-2.0",
+    "checksum": "9ed9a281f7bc9b7576e61468ba615a66a5c8cfdff42420a70aa82701a3b1e292",
+    "dependencies": [
+      "block-buffer 0.10.4",
+      "crypto-common 0.1.7"
+    ],
+    "notices": {
+      "livraison-od-0240/notices/digest-0.10.7-LICENSE-APACHE": "a9040321c3712d8fd0b09cf52b17445de04a23a10165049ae187cd39e5c86be5",
+      "livraison-od-0240/notices/digest-0.10.7-LICENSE-MIT": "9e0dfd2dd4173a530e238cb6adb37aa78c34c6bc7444e0e10c1ab5d8881f63ba"
+    }
+  },
+  {
+    "scope": "livraison-od-0240/lab/Cargo.lock",
+    "name": "digest",
+    "version": "0.11.3",
+    "license": "MIT OR Apache-2.0",
+    "checksum": "f1dd6dbb5841937940781866fa1281a1ff7bd3bf827091440879f9994983d5c2",
+    "dependencies": [
+      "block-buffer 0.12.1",
+      "crypto-common 0.2.2",
+      "ctutils",
+      "zeroize"
+    ],
+    "notices": {
+      "livraison-od-0240/notices/digest-0.11.3-LICENSE-MIT": "af59cea35d7f5e2777a713b8d155d65efa2c339eb43f3c14e868c6ac8506edad",
+      "livraison-od-0240/notices/digest-0.11.3-LICENSE-APACHE": "a9040321c3712d8fd0b09cf52b17445de04a23a10165049ae187cd39e5c86be5"
+    }
+  },
+  {
+    "scope": "livraison-od-0240/lab/Cargo.lock",
+    "name": "ed25519",
+    "version": "2.2.3",
+    "license": "Apache-2.0 OR MIT",
+    "checksum": "115531babc129696a58c64a4fef0a8bf9e9698629fb97e9e40767d235cfbcd53",
+    "dependencies": [
+      "signature"
+    ],
+    "notices": {
+      "livraison-od-0240/notices/ed25519-2.2.3-LICENSE-MIT": "b3470648aff02beb36d7a53240fc9260ed80ed93bd43bace6b67d7ef7336ee33",
+      "livraison-od-0240/notices/ed25519-2.2.3-LICENSE-APACHE": "78779d420019e6b4630376af8e86b6b335ee8a2f89ede6e0411e0469a326aaa4"
+    }
+  },
+  {
+    "scope": "livraison-od-0240/lab/Cargo.lock",
+    "name": "ed25519-dalek",
+    "version": "2.2.0",
+    "license": "BSD-3-Clause",
+    "checksum": "70e796c081cee67dc755e1a36a0a172b897fab85fc3f6bc48307991f64e4eca9",
+    "dependencies": [
+      "curve25519-dalek",
+      "ed25519",
+      "sha2 0.10.9",
+      "subtle"
+    ],
+    "notices": {
+      "livraison-od-0240/notices/ed25519-dalek-2.2.0-LICENSE": "7b6a19666b1304f2dec9202b0dd2d92ca220558aa23f07d4c5e86dbd271050b9"
+    }
+  },
+  {
+    "scope": "livraison-od-0240/lab/Cargo.lock",
+    "name": "errno",
+    "version": "0.3.15",
+    "license": "MIT OR Apache-2.0",
+    "checksum": "e35d6e78f4cebb90e51d543db8fe41528851d6deeef6ef21ebd4bfdc1e784776",
+    "dependencies": [
+      "libc",
+      "windows-sys"
+    ],
+    "notices": {
+      "livraison-od-0240/notices/errno-0.3.15-LICENSE-MIT": "8764a597675778ddfd4e25f81b08a05dbcf089ac05662df7613fe67f150e3aa2",
+      "livraison-od-0240/notices/errno-0.3.15-LICENSE-APACHE": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    }
+  },
+  {
+    "scope": "livraison-od-0240/lab/Cargo.lock",
+    "name": "fastrand",
+    "version": "2.5.0",
+    "license": "Apache-2.0 OR MIT",
+    "checksum": "da7c62ceae207dd37ea5b845da6a0696c799f85e97da1ab5b7910be3c1c80223",
+    "dependencies": [],
+    "notices": {
+      "livraison-od-0240/notices/fastrand-2.5.0-LICENSE-MIT": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3",
+      "livraison-od-0240/notices/fastrand-2.5.0-LICENSE-APACHE": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    }
+  },
+  {
+    "scope": "livraison-od-0240/lab/Cargo.lock",
+    "name": "fiat-crypto",
+    "version": "0.2.9",
+    "license": "MIT OR Apache-2.0 OR BSD-1-Clause",
+    "checksum": "28dea519a9695b9977216879a3ebfddf92f1c08c05d984f8996aecd6ecdc811d",
+    "dependencies": [],
+    "notices": {
+      "livraison-od-0240/notices/fiat-crypto-0.2.9-COPYRIGHT": "6c935d087a2992d0f092665400a2fa99c98db58d96fbe29368f8f48182bed9aa",
+      "livraison-od-0240/notices/fiat-crypto-0.2.9-LICENSE-APACHE": "9eacbcb81be660840c714a560a9d65ba07913db98dd4baf969f78dd499fdd60f",
+      "livraison-od-0240/notices/fiat-crypto-0.2.9-LICENSE-BSD-1": "0c1240e29b4a2c528bcc3ccc38a98b1dba5e3e6b465da910208935f082e2ced6",
+      "livraison-od-0240/notices/fiat-crypto-0.2.9-LICENSE-MIT": "0034712d5e97a4f5b900a160a5c19d582b740d8e0638b4e44fd07e7b492dcd13"
+    }
+  },
+  {
+    "scope": "livraison-od-0240/lab/Cargo.lock",
+    "name": "generic-array",
+    "version": "0.14.7",
+    "license": "MIT",
+    "checksum": "85649ca51fd72272d7821adaf274ad91c288277713d9c18820d8499a7ff69e9a",
+    "dependencies": [
+      "typenum",
+      "version_check"
+    ],
+    "notices": {
+      "livraison-od-0240/notices/generic-array-0.14.7-LICENSE": "eb69613e00e596e13d2f58e820aee10e9d51754b91d7111bc997f1fc90791f66"
+    }
+  },
+  {
+    "scope": "livraison-od-0240/lab/Cargo.lock",
+    "name": "getrandom",
+    "version": "0.4.3",
+    "license": "MIT OR Apache-2.0",
+    "checksum": "300e883d756b2e4ec94e02791f39b04b522276138852cfc41d9fb7e904106099",
+    "dependencies": [
+      "cfg-if",
+      "libc",
+      "r-efi"
+    ],
+    "notices": {
+      "livraison-od-0240/notices/getrandom-0.4.3-LICENSE-APACHE": "aaff376532ea30a0cd5330b9502ad4a4c8bf769c539c87ffe78819d188a18ebf",
+      "livraison-od-0240/notices/getrandom-0.4.3-LICENSE-MIT": "523a42c25d245dde9c015f882cec7f4555aad883382a6cf19b4b7d9b2cd5419b"
+    }
+  },
+  {
+    "scope": "livraison-od-0240/lab/Cargo.lock",
+    "name": "hkdf",
+    "version": "0.13.0",
+    "license": "MIT OR Apache-2.0",
+    "checksum": "4aaa26c720c68b866f2c96ef5c1264b3e6f473fe5d4ce61cd44bbe913e553018",
+    "dependencies": [
+      "hmac"
+    ],
+    "notices": {
+      "livraison-od-0240/notices/hkdf-0.13.0-LICENSE-MIT": "d288f9c9b4590446ec18c22ead8f8b5a12a3d4025b68f62dc9015063eb9cca69",
+      "livraison-od-0240/notices/hkdf-0.13.0-LICENSE-APACHE": "a9040321c3712d8fd0b09cf52b17445de04a23a10165049ae187cd39e5c86be5"
+    }
+  },
+  {
+    "scope": "livraison-od-0240/lab/Cargo.lock",
+    "name": "hmac",
+    "version": "0.13.0",
+    "license": "MIT OR Apache-2.0",
+    "checksum": "6303bc9732ae41b04cb554b844a762b4115a61bfaa81e3e83050991eeb56863f",
+    "dependencies": [
+      "digest 0.11.3"
+    ],
+    "notices": {
+      "livraison-od-0240/notices/hmac-0.13.0-LICENSE-MIT": "9e0dfd2dd4173a530e238cb6adb37aa78c34c6bc7444e0e10c1ab5d8881f63ba",
+      "livraison-od-0240/notices/hmac-0.13.0-LICENSE-APACHE": "a9040321c3712d8fd0b09cf52b17445de04a23a10165049ae187cd39e5c86be5"
+    }
+  },
+  {
+    "scope": "livraison-od-0240/lab/Cargo.lock",
+    "name": "hybrid-array",
+    "version": "0.4.15",
+    "license": "MIT OR Apache-2.0",
+    "checksum": "27f864f10dfb56725ce5ce5472bc52252c8f93a4ab86327122cebf62c5f59a17",
+    "dependencies": [
+      "typenum"
+    ],
+    "notices": {
+      "livraison-od-0240/notices/hybrid-array-0.4.15-LICENSE-MIT": "70c9d40f1f9545c3f133b8a67206e89da850f6468eed072281bb3701514114a9",
+      "livraison-od-0240/notices/hybrid-array-0.4.15-LICENSE-APACHE": "a9040321c3712d8fd0b09cf52b17445de04a23a10165049ae187cd39e5c86be5"
+    }
+  },
+  {
+    "scope": "livraison-od-0240/lab/Cargo.lock",
+    "name": "inout",
+    "version": "0.2.6",
+    "license": "MIT OR Apache-2.0",
+    "checksum": "3a580c13f0ffc335ef42dd3f6b1a41b726051c5e1656d9a3aa6fddb3c5dfbbf9",
+    "dependencies": [
+      "hybrid-array"
+    ],
+    "notices": {
+      "livraison-od-0240/notices/inout-0.2.6-LICENSE-MIT": "a07fcacc3c60de4dc0fab10ac9d6aaba7379974e28451c99da7f7df09c25b28c",
+      "livraison-od-0240/notices/inout-0.2.6-LICENSE-APACHE": "a9040321c3712d8fd0b09cf52b17445de04a23a10165049ae187cd39e5c86be5"
+    }
+  },
+  {
+    "scope": "livraison-od-0240/lab/Cargo.lock",
+    "name": "itoa",
+    "version": "1.0.19",
+    "license": "MIT OR Apache-2.0",
+    "checksum": "3bd1574e617a9a6c1f8f8181bd7e841e1f20e4277607ef28945765188d6284d4",
+    "dependencies": [],
+    "notices": {
+      "livraison-od-0240/notices/itoa-1.0.19-LICENSE-MIT": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3",
+      "livraison-od-0240/notices/itoa-1.0.19-LICENSE-APACHE": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
+    }
+  },
+  {
+    "scope": "livraison-od-0240/lab/Cargo.lock",
+    "name": "libc",
+    "version": "0.2.191",
+    "license": "MIT OR Apache-2.0",
+    "checksum": "65cd87c9a6d60536580b316ad985726104730a5151c99845f2490428ef91240a",
+    "dependencies": [],
+    "notices": {
+      "livraison-od-0240/notices/libc-0.2.191-LICENSE-MIT": "123a331b5dbf04c30097fa43b8f858bc85df671fe776de498d01f3d6b7c1f69e",
+      "livraison-od-0240/notices/libc-0.2.191-LICENSE-APACHE": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
+    }
+  },
+  {
+    "scope": "livraison-od-0240/lab/Cargo.lock",
+    "name": "linux-raw-sys",
+    "version": "0.12.1",
+    "license": "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT",
+    "checksum": "32a66949e030da00e8c7d4434b251670a91556f4144941d37452769c25d58a53",
+    "dependencies": [],
+    "notices": {
+      "livraison-od-0240/notices/linux-raw-sys-0.12.1-LICENSE-MIT": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3",
+      "livraison-od-0240/notices/linux-raw-sys-0.12.1-LICENSE-Apache-2.0_WITH_LLVM-exception": "a6c48161a09acc75a0e25503bab66a731eb5fba5392ed4bb4743e4ba5085327a",
+      "livraison-od-0240/notices/linux-raw-sys-0.12.1-COPYRIGHT": "3290ae0fbc9ddb77d2239121d710f0bb9d31b3b4744e6d97fe01e652b4c1870b",
+      "livraison-od-0240/notices/linux-raw-sys-0.12.1-LICENSE-APACHE": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    }
+  },
+  {
+    "scope": "livraison-od-0240/lab/Cargo.lock",
+    "name": "memchr",
+    "version": "2.8.3",
+    "license": "Unlicense OR MIT",
+    "checksum": "cf8baf1c55e62ffcace7a9f06f4bd9cd3f0c4beb022d3b367256b91b87513d98",
+    "dependencies": [],
+    "notices": {
+      "livraison-od-0240/notices/memchr-2.8.3-LICENSE-MIT": "0f96a83840e146e43c0ec96a22ec1f392e0680e6c1226e6f3ba87e0740af850f",
+      "livraison-od-0240/notices/memchr-2.8.3-COPYING": "01c266bced4a434da0051174d6bee16a4c82cf634e2679b6155d40d75012390f"
+    }
+  },
+  {
+    "scope": "livraison-od-0240/lab/Cargo.lock",
+    "name": "once_cell",
+    "version": "1.21.4",
+    "license": "MIT OR Apache-2.0",
+    "checksum": "9f7c3e4beb33f85d45ae3e3a1792185706c8e16d043238c593331cc7cd313b50",
+    "dependencies": [],
+    "notices": {
+      "livraison-od-0240/notices/once_cell-1.21.4-LICENSE-MIT": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3",
+      "livraison-od-0240/notices/once_cell-1.21.4-LICENSE-APACHE": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    }
+  },
+  {
+    "scope": "livraison-od-0240/lab/Cargo.lock",
+    "name": "poly1305",
+    "version": "0.9.1",
+    "license": "Apache-2.0 OR MIT",
+    "checksum": "6e2d0073b297041425c7c3df6eb4792d598a15323fe63346852b092eca02904c",
+    "dependencies": [
+      "cpufeatures 0.3.1",
+      "universal-hash",
+      "zeroize"
+    ],
+    "notices": {
+      "livraison-od-0240/notices/poly1305-0.9.1-LICENSE-APACHE": "a9040321c3712d8fd0b09cf52b17445de04a23a10165049ae187cd39e5c86be5",
+      "livraison-od-0240/notices/poly1305-0.9.1-LICENSE-MIT": "b67acfaaf787b346e1d3bf7654b4fabfd20360fdeb4351cc5e9d624147824527"
+    }
+  },
+  {
+    "scope": "livraison-od-0240/lab/Cargo.lock",
+    "name": "proc-macro2",
+    "version": "1.0.107",
+    "license": "MIT OR Apache-2.0",
+    "checksum": "985e7ec9bb745e6ce6535b544d84d6cd6f7ad8bd711c398938ae983b91a766d9",
+    "dependencies": [
+      "unicode-ident"
+    ],
+    "notices": {
+      "livraison-od-0240/notices/proc-macro2-1.0.107-LICENSE-APACHE": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a",
+      "livraison-od-0240/notices/proc-macro2-1.0.107-LICENSE-MIT": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+    }
+  },
+  {
+    "scope": "livraison-od-0240/lab/Cargo.lock",
+    "name": "quote",
+    "version": "1.0.47",
+    "license": "MIT OR Apache-2.0",
+    "checksum": "1fbf4db142a473a8d80c26bbf18454ed458bf8d26c8219c331daecfdbd079001",
+    "dependencies": [
+      "proc-macro2"
+    ],
+    "notices": {
+      "livraison-od-0240/notices/quote-1.0.47-LICENSE-MIT": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3",
+      "livraison-od-0240/notices/quote-1.0.47-LICENSE-APACHE": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
+    }
+  },
+  {
+    "scope": "livraison-od-0240/lab/Cargo.lock",
+    "name": "r-efi",
+    "version": "6.0.0",
+    "license": "MIT OR Apache-2.0 OR LGPL-2.1-or-later",
+    "checksum": "f8dcc9c7d52a811697d2151c701e0d08956f92b0e24136cf4cf27b57a6a0d9bf",
+    "dependencies": [],
+    "notices": {
+      "livraison-od-0240/notices/r-efi-6.0.0-AUTHORS": "d027e91dbc9cdbb2f1190068e498bd6b61cff022b6a032b191021ba658d96111"
+    }
+  },
+  {
+    "scope": "livraison-od-0240/lab/Cargo.lock",
+    "name": "rustc_version",
+    "version": "0.4.1",
+    "license": "MIT OR Apache-2.0",
+    "checksum": "cfcb3a22ef46e85b45de6ee7e79d063319ebb6594faafcf1c225ea92ab6e9b92",
+    "dependencies": [
+      "semver"
+    ],
+    "notices": {
+      "livraison-od-0240/notices/rustc_version-0.4.1-LICENSE-MIT": "c9a75f18b9ab2927829a208fc6aa2cf4e63b8420887ba29cdb265d6619ae82d5",
+      "livraison-od-0240/notices/rustc_version-0.4.1-LICENSE-APACHE": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    }
+  },
+  {
+    "scope": "livraison-od-0240/lab/Cargo.lock",
+    "name": "rustix",
+    "version": "1.1.6",
+    "license": "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT",
+    "checksum": "e5e76742e5294153d4dde1207dbec5bdd81eef6fabdc0d2118babadabfd858aa",
+    "dependencies": [
+      "bitflags",
+      "errno",
+      "libc",
+      "linux-raw-sys",
+      "windows-sys"
+    ],
+    "notices": {
+      "livraison-od-0240/notices/rustix-1.1.6-LICENSE-MIT": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3",
+      "livraison-od-0240/notices/rustix-1.1.6-COPYRIGHT": "377c2e7c53250cc5905c0b0532d35973392af16ffb9596a41d99d202cf3617c9",
+      "livraison-od-0240/notices/rustix-1.1.6-LICENSE-Apache-2.0_WITH_LLVM-exception": "a6c48161a09acc75a0e25503bab66a731eb5fba5392ed4bb4743e4ba5085327a",
+      "livraison-od-0240/notices/rustix-1.1.6-LICENSE-APACHE": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    }
+  },
+  {
+    "scope": "livraison-od-0240/lab/Cargo.lock",
+    "name": "semver",
+    "version": "1.0.28",
+    "license": "MIT OR Apache-2.0",
+    "checksum": "8a7852d02fc848982e0c167ef163aaff9cd91dc640ba85e263cb1ce46fae51cd",
+    "dependencies": [],
+    "notices": {
+      "livraison-od-0240/notices/semver-1.0.28-LICENSE-MIT": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3",
+      "livraison-od-0240/notices/semver-1.0.28-LICENSE-APACHE": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
+    }
+  },
+  {
+    "scope": "livraison-od-0240/lab/Cargo.lock",
+    "name": "serde",
+    "version": "1.0.229",
+    "license": "MIT OR Apache-2.0",
+    "checksum": "4148590afebada386688f18773da617792bf2ef03ffc1e4cbd2b1d45b023e0ba",
+    "dependencies": [
+      "serde_core",
+      "serde_derive"
+    ],
+    "notices": {
+      "livraison-od-0240/notices/serde-1.0.229-LICENSE-APACHE": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a",
+      "livraison-od-0240/notices/serde-1.0.229-LICENSE-MIT": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+    }
+  },
+  {
+    "scope": "livraison-od-0240/lab/Cargo.lock",
+    "name": "serde_core",
+    "version": "1.0.229",
+    "license": "MIT OR Apache-2.0",
+    "checksum": "67dca2c9c51e58a4791a4b1ed58308b39c64224d349a935ab5039aa360942a48",
+    "dependencies": [
+      "serde_derive"
+    ],
+    "notices": {
+      "livraison-od-0240/notices/serde_core-1.0.229-LICENSE-APACHE": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a",
+      "livraison-od-0240/notices/serde_core-1.0.229-LICENSE-MIT": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+    }
+  },
+  {
+    "scope": "livraison-od-0240/lab/Cargo.lock",
+    "name": "serde_derive",
+    "version": "1.0.229",
+    "license": "MIT OR Apache-2.0",
+    "checksum": "e7a5d71263a5a7d47b41f6b3f06ba276f10cc18b0931f1799f710578e2309348",
+    "dependencies": [
+      "proc-macro2",
+      "quote",
+      "syn 3.0.10"
+    ],
+    "notices": {
+      "livraison-od-0240/notices/serde_derive-1.0.229-LICENSE-MIT": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3",
+      "livraison-od-0240/notices/serde_derive-1.0.229-LICENSE-APACHE": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
+    }
+  },
+  {
+    "scope": "livraison-od-0240/lab/Cargo.lock",
+    "name": "serde_json",
+    "version": "1.0.154",
+    "license": "MIT OR Apache-2.0",
+    "checksum": "e7e9cc8b1b85264074fbcc02a88680c4096b1e47df8f739dceb03bf482f04bd6",
+    "dependencies": [
+      "itoa",
+      "memchr",
+      "serde",
+      "serde_core",
+      "zmij"
+    ],
+    "notices": {
+      "livraison-od-0240/notices/serde_json-1.0.154-LICENSE-MIT": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3",
+      "livraison-od-0240/notices/serde_json-1.0.154-LICENSE-APACHE": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
+    }
+  },
+  {
+    "scope": "livraison-od-0240/lab/Cargo.lock",
+    "name": "sha2",
+    "version": "0.10.9",
+    "license": "MIT OR Apache-2.0",
+    "checksum": "a7507d819769d01a365ab707794a4084392c824f54a7a6a7862f8c3d0892b283",
+    "dependencies": [
+      "cfg-if",
+      "cpufeatures 0.2.17",
+      "digest 0.10.7"
+    ],
+    "notices": {
+      "livraison-od-0240/notices/sha2-0.10.9-LICENSE-APACHE": "a9040321c3712d8fd0b09cf52b17445de04a23a10165049ae187cd39e5c86be5",
+      "livraison-od-0240/notices/sha2-0.10.9-LICENSE-MIT": "b4eb00df6e2a4d22518fcaa6a2b4646f249b3a3c9814509b22bd2091f1392ff1"
+    }
+  },
+  {
+    "scope": "livraison-od-0240/lab/Cargo.lock",
+    "name": "sha2",
+    "version": "0.11.1",
+    "license": "MIT OR Apache-2.0",
+    "checksum": "47d7069beb7d6ac7b9acd1039986e73443f24234f41074da099d6f994ac9ad19",
+    "dependencies": [
+      "cfg-if",
+      "cpufeatures 0.3.1",
+      "digest 0.11.3"
+    ],
+    "notices": {
+      "livraison-od-0240/notices/sha2-0.11.1-LICENSE-MIT": "831e0f43ad0bf014c1c4fec5767aae470434c1d66d6e671be2d823e729063e25",
+      "livraison-od-0240/notices/sha2-0.11.1-LICENSE-APACHE": "a9040321c3712d8fd0b09cf52b17445de04a23a10165049ae187cd39e5c86be5"
+    }
+  },
+  {
+    "scope": "livraison-od-0240/lab/Cargo.lock",
+    "name": "signature",
+    "version": "2.2.0",
+    "license": "Apache-2.0 OR MIT",
+    "checksum": "77549399552de45a898a580c1b41d445bf730df867cc44e6c0233bbc4b8329de",
+    "dependencies": [],
+    "notices": {
+      "livraison-od-0240/notices/signature-2.2.0-LICENSE-APACHE": "a9040321c3712d8fd0b09cf52b17445de04a23a10165049ae187cd39e5c86be5",
+      "livraison-od-0240/notices/signature-2.2.0-LICENSE-MIT": "b3470648aff02beb36d7a53240fc9260ed80ed93bd43bace6b67d7ef7336ee33"
+    }
+  },
+  {
+    "scope": "livraison-od-0240/lab/Cargo.lock",
+    "name": "spin",
+    "version": "0.9.9",
+    "license": "MIT",
+    "checksum": "3763264f6b73151db08c50ff20d7d8a0b8796e021cdea7ceedad07b80155fa0e",
+    "dependencies": [],
+    "notices": {
+      "livraison-od-0240/notices/spin-0.9.9-LICENSE": "58545fed1565e42d687aecec6897d35c6d37ccb71479a137c0deb2203e125c79"
+    }
+  },
+  {
+    "scope": "livraison-od-0240/lab/Cargo.lock",
+    "name": "subtle",
+    "version": "2.6.1",
+    "license": "BSD-3-Clause",
+    "checksum": "13c2bddecc57b384dee18652358fb23172facb8a2c51ccc10d74c157bdea3292",
+    "dependencies": [],
+    "notices": {
+      "livraison-od-0240/notices/subtle-2.6.1-LICENSE": "cc0332a88c2ea21d5f3c1298f966120f4c95196871c3f6bb4fcf615508b93fa1"
+    }
+  },
+  {
+    "scope": "livraison-od-0240/lab/Cargo.lock",
+    "name": "syn",
+    "version": "2.0.119",
+    "license": "MIT OR Apache-2.0",
+    "checksum": "872831b642d1a07999a962a351ed35b955ea2cfc8f3862091e2a240a84f17297",
+    "dependencies": [
+      "proc-macro2",
+      "quote",
+      "unicode-ident"
+    ],
+    "notices": {
+      "livraison-od-0240/notices/syn-2.0.119-LICENSE-MIT": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3",
+      "livraison-od-0240/notices/syn-2.0.119-LICENSE-APACHE": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
+    }
+  },
+  {
+    "scope": "livraison-od-0240/lab/Cargo.lock",
+    "name": "syn",
+    "version": "3.0.10",
+    "license": "MIT OR Apache-2.0",
+    "checksum": "4ae9ccbea3a7b0b09443036490c8f34a8b1b760fd345e5c0dae0aac718faea79",
+    "dependencies": [
+      "proc-macro2",
+      "quote",
+      "unicode-ident"
+    ],
+    "notices": {
+      "livraison-od-0240/notices/syn-3.0.10-LICENSE-MIT": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3",
+      "livraison-od-0240/notices/syn-3.0.10-LICENSE-APACHE": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a"
+    }
+  },
+  {
+    "scope": "livraison-od-0240/lab/Cargo.lock",
+    "name": "tempfile",
+    "version": "3.27.0",
+    "license": "MIT OR Apache-2.0",
+    "checksum": "32497e9a4c7b38532efcdebeef879707aa9f794296a4f0244f6f69e9bc8574bd",
+    "dependencies": [
+      "fastrand",
+      "getrandom",
+      "once_cell",
+      "rustix",
+      "windows-sys"
+    ],
+    "notices": {
+      "livraison-od-0240/notices/tempfile-3.27.0-LICENSE-MIT": "8b427f5bc501764575e52ba4f9d95673cf8f6d80a86d0d06599852e1a9a20a36",
+      "livraison-od-0240/notices/tempfile-3.27.0-LICENSE-APACHE": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    }
+  },
+  {
+    "scope": "livraison-od-0240/lab/Cargo.lock",
+    "name": "typenum",
+    "version": "1.20.1",
+    "license": "MIT OR Apache-2.0",
+    "checksum": "b6f5e870be6c3b371b77fe0ee0bafb859fa4964b4404c27de1d380043c4dda20",
+    "dependencies": [],
+    "notices": {
+      "livraison-od-0240/notices/typenum-1.20.1-LICENSE-MIT": "a825bd853ab71619a4923d7b4311221427848070ff44d990da39b0b274c1683f",
+      "livraison-od-0240/notices/typenum-1.20.1-LICENSE": "36bb253818ac13761081556ff5c457d626da9df1eb4f56194d9ad3926c418a68",
+      "livraison-od-0240/notices/typenum-1.20.1-LICENSE-APACHE": "3c97f5b6ad4e73ad22dc0d1e0c7120579a350df57095120017ddfe5a8669604e"
+    }
+  },
+  {
+    "scope": "livraison-od-0240/lab/Cargo.lock",
+    "name": "unicode-ident",
+    "version": "1.0.27",
+    "license": "(MIT OR Apache-2.0) AND Unicode-3.0",
+    "checksum": "a2c754d6c33795a1c324727428e5a7dedb5b06195f9890bdbcba760d3e246563",
+    "dependencies": [],
+    "notices": {
+      "livraison-od-0240/notices/unicode-ident-1.0.27-LICENSE-APACHE": "62c7a1e35f56406896d7aa7ca52d0cc0d272ac022b5d2796e7d6905db8a3636a",
+      "livraison-od-0240/notices/unicode-ident-1.0.27-LICENSE-MIT": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3",
+      "livraison-od-0240/notices/unicode-ident-1.0.27-LICENSE-UNICODE": "f7db81051789b729fea528a63ec4c938fdcb93d9d61d97dc8cc2e9df6d47f2a1"
+    }
+  },
+  {
+    "scope": "livraison-od-0240/lab/Cargo.lock",
+    "name": "universal-hash",
+    "version": "0.6.1",
+    "license": "MIT OR Apache-2.0",
+    "checksum": "f4987bdc12753382e0bec4a65c50738ffaabc998b9cdd1f952fb5f39b0048a96",
+    "dependencies": [
+      "crypto-common 0.2.2",
+      "ctutils"
+    ],
+    "notices": {
+      "livraison-od-0240/notices/universal-hash-0.6.1-LICENSE-APACHE": "a9040321c3712d8fd0b09cf52b17445de04a23a10165049ae187cd39e5c86be5",
+      "livraison-od-0240/notices/universal-hash-0.6.1-LICENSE-MIT": "efa52eb70a774b62c50cf50f5e57e2625c29d375d09b91132f4f020e47b9944e"
+    }
+  },
+  {
+    "scope": "livraison-od-0240/lab/Cargo.lock",
+    "name": "version_check",
+    "version": "0.9.5",
+    "license": "MIT/Apache-2.0",
+    "checksum": "0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a",
+    "dependencies": [],
+    "notices": {
+      "livraison-od-0240/notices/version_check-0.9.5-LICENSE-MIT": "b7e650f3fce5c53249d1cdc608b54df156a97edd636cf9d23498d0cfe7aec63e",
+      "livraison-od-0240/notices/version_check-0.9.5-LICENSE-APACHE": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    }
+  },
+  {
+    "scope": "livraison-od-0240/lab/Cargo.lock",
+    "name": "windows-link",
+    "version": "0.2.1",
+    "license": "MIT OR Apache-2.0",
+    "checksum": "f0805222e57f7521d6a62e36fa9163bc891acd422f971defe97d64e70d0a4fe5",
+    "dependencies": [],
+    "notices": {
+      "livraison-od-0240/notices/windows-link-0.2.1-license-apache-2.0": "c16f8dcf1a368b83be78d826ea23de4079fe1b4469a0ab9ee20563f37ff3d44b",
+      "livraison-od-0240/notices/windows-link-0.2.1-license-mit": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383"
+    }
+  },
+  {
+    "scope": "livraison-od-0240/lab/Cargo.lock",
+    "name": "windows-sys",
+    "version": "0.61.2",
+    "license": "MIT OR Apache-2.0",
+    "checksum": "ae137229bcbd6cdf0f7b80a31df61766145077ddf49416a728b02cb3921ff3fc",
+    "dependencies": [
+      "windows-link"
+    ],
+    "notices": {
+      "livraison-od-0240/notices/windows-sys-0.61.2-license-mit": "c2cfccb812fe482101a8f04597dfc5a9991a6b2748266c47ac91b6a5aae15383",
+      "livraison-od-0240/notices/windows-sys-0.61.2-license-apache-2.0": "c16f8dcf1a368b83be78d826ea23de4079fe1b4469a0ab9ee20563f37ff3d44b"
+    }
+  },
+  {
+    "scope": "livraison-od-0240/lab/Cargo.lock",
+    "name": "zeroize",
+    "version": "1.9.2",
+    "license": "Apache-2.0 OR MIT",
+    "checksum": "85ccff8a4805aba1eaa4cd4afcd49f7557dd2cf5fd79ffc37f8959466effc5aa",
+    "dependencies": [],
+    "notices": {
+      "livraison-od-0240/notices/zeroize-1.9.2-LICENSE-APACHE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "livraison-od-0240/notices/zeroize-1.9.2-LICENSE-MIT": "8c7516d4b27b1e495be5e38b612298b63de48d05f49cdac94f70f3cd70f8864b"
+    }
+  },
+  {
+    "scope": "livraison-od-0240/lab/Cargo.lock",
+    "name": "zmij",
+    "version": "1.0.23",
+    "license": "MIT",
+    "checksum": "29666d0abbfad1e3dc4dcf6144730dd3a3ab225bbbdac83319345b1b44ccfc1b",
+    "dependencies": [],
+    "notices": {
+      "livraison-od-0240/notices/zmij-1.0.23-LICENSE-MIT": "23f18e03dc49df91622fe2a76176497404e46ced8a715d9d2b67a7446571cca3"
+    }
+  }
+]

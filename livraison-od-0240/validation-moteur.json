@@ -1,0 +1,509 @@
+{
+  "state": "incomplet",
+  "base_commit": "855d1be19fa74b2aa6e9a03db586f551c3da370b",
+  "reports": {
+    "build/od-tests-1795280023466521000/results.json": {
+      "sha256": "57eb5d2bc402d6808ae8ba8bab45e5349abc1914478dbc163fd9da5e9fcb8b48",
+      "result": {
+        "binary_sha256": "525985bf3bc30bf1b6896e4faefce22ac77a6b4637987e9a98217d5bfe8df4ba",
+        "base_commit": "855d1be19fa74b2aa6e9a03db586f551c3da370b",
+        "working_tree": " M components/od/Cargo.lock\n M components/od/Cargo.toml\n M components/od/src/docs.rs\n M components/od/src/engine.rs\n M components/od/src/main.rs\n M components/od/src/platform.rs\n M livraison-od-0240/AVANCEMENT.md\n M livraison-od-0240/README.md\n M livraison-od-0240/benchmark-od.sh\n M livraison-od-0240/benchmark.py\n M livraison-od-0240/build-od.sh\n M livraison-od-0240/differential.py\n M livraison-od-0240/tests-options-od.sh\n?? components/od/src/args.rs\n?? components/od/src/float.rs\n?? components/od/src/guest.rs\n?? components/od/src/host.rs\n?? livraison-od-0240/DEPENDANCES.md\n?? livraison-od-0240/MATRICE.md\n?? livraison-od-0240/PROFIL-NATIF.md\n?? livraison-od-0240/artifacts.py\n?? livraison-od-0240/build-fixture-od.sh\n?? livraison-od-0240/build-native-od.sh\n?? livraison-od-0240/exclusive.py\n?? livraison-od-0240/io-checks.py\n?? livraison-od-0240/lab/\n?? livraison-od-0240/licences-dependances.json\n?? livraison-od-0240/licenses-od.py\n?? livraison-od-0240/man-od.md\n?? livraison-od-0240/prepare-qemu.py\n?? livraison-od-0240/qemu-od.py\n?? livraison-od-0240/tests-all.py\n",
+        "seed": 2700240,
+        "cases": 1282,
+        "failures": []
+      }
+    },
+    "build/od-io-1795280030390494000/results.json": {
+      "sha256": "f681f51f04bc71938c9ef49771be6920a03704f08a23929fff08da9b168d06a4",
+      "result": {
+        "binary_sha256": "525985bf3bc30bf1b6896e4faefce22ac77a6b4637987e9a98217d5bfe8df4ba",
+        "tests": [
+          {
+            "args": [
+              "/Users/thierry/SynologyDrive/Personnel/StudioProjects/OS-worktrees/od-natif-0240/build/od-io-1795280030390494000/missing space"
+            ],
+            "env": null,
+            "pass": true,
+            "status": [
+              1,
+              1
+            ]
+          },
+          {
+            "args": [
+              "/Users/thierry/SynologyDrive/Personnel/StudioProjects/OS-worktrees/od-natif-0240/build/od-io-1795280030390494000/with space"
+            ],
+            "env": null,
+            "pass": true,
+            "status": [
+              0,
+              0
+            ]
+          },
+          {
+            "args": [
+              "-N0",
+              "/Users/thierry/SynologyDrive/Personnel/StudioProjects/OS-worktrees/od-natif-0240/build/od-io-1795280030390494000/denied"
+            ],
+            "env": null,
+            "pass": true,
+            "status": [
+              1,
+              1
+            ]
+          },
+          {
+            "args": [
+              "/Users/thierry/SynologyDrive/Personnel/StudioProjects/OS-worktrees/od-natif-0240/build/od-io-1795280030390494000/denied"
+            ],
+            "env": null,
+            "pass": true,
+            "status": [
+              1,
+              1
+            ]
+          },
+          {
+            "args": [
+              "/Users/thierry/SynologyDrive/Personnel/StudioProjects/OS-worktrees/od-natif-0240/build/od-io-1795280030390494000"
+            ],
+            "env": null,
+            "pass": true,
+            "status": [
+              1,
+              1
+            ]
+          },
+          {
+            "args": [
+              "--",
+              "/Users/thierry/SynologyDrive/Personnel/StudioProjects/OS-worktrees/od-natif-0240/build/od-io-1795280030390494000/with space"
+            ],
+            "env": null,
+            "pass": true,
+            "status": [
+              0,
+              0
+            ]
+          },
+          {
+            "args": [
+              "-",
+              "/Users/thierry/SynologyDrive/Personnel/StudioProjects/OS-worktrees/od-natif-0240/build/od-io-1795280030390494000/with space",
+              "-"
+            ],
+            "env": null,
+            "pass": true,
+            "status": [
+              0,
+              0
+            ]
+          },
+          {
+            "args": [
+              "/Users/thierry/SynologyDrive/Personnel/StudioProjects/OS-worktrees/od-natif-0240/build/od-io-1795280030390494000/input",
+              "--address-radix=x"
+            ],
+            "env": {
+              "POSIXLY_CORRECT": "1"
+            },
+            "pass": true,
+            "status": [
+              1,
+              1
+            ]
+          },
+          {
+            "args": [
+              "-ac"
+            ],
+            "env": {
+              "LC_ALL": "C"
+            },
+            "pass": true,
+            "status": [
+              0,
+              0
+            ]
+          },
+          {
+            "args": [
+              "-t",
+              "x1z"
+            ],
+            "env": {
+              "LC_ALL": "C"
+            },
+            "pass": true,
+            "status": [
+              0,
+              0
+            ]
+          },
+          {
+            "args": [
+              "-t",
+              "fF"
+            ],
+            "env": {
+              "LC_ALL": "C"
+            },
+            "pass": true,
+            "status": [
+              0,
+              0
+            ]
+          },
+          {
+            "args": [
+              "-t",
+              "fD"
+            ],
+            "env": {
+              "LC_ALL": "C"
+            },
+            "pass": true,
+            "status": [
+              0,
+              0
+            ]
+          },
+          {
+            "args": [
+              "-Aq"
+            ],
+            "env": {
+              "LC_ALL": "C"
+            },
+            "pass": true,
+            "status": [
+              1,
+              1
+            ]
+          },
+          {
+            "args": [
+              "-ac"
+            ],
+            "env": {
+              "LC_ALL": "en_US.UTF-8"
+            },
+            "pass": true,
+            "status": [
+              0,
+              0
+            ]
+          },
+          {
+            "args": [
+              "-t",
+              "x1z"
+            ],
+            "env": {
+              "LC_ALL": "en_US.UTF-8"
+            },
+            "pass": true,
+            "status": [
+              0,
+              0
+            ]
+          },
+          {
+            "args": [
+              "-t",
+              "fF"
+            ],
+            "env": {
+              "LC_ALL": "en_US.UTF-8"
+            },
+            "pass": true,
+            "status": [
+              0,
+              0
+            ]
+          },
+          {
+            "args": [
+              "-t",
+              "fD"
+            ],
+            "env": {
+              "LC_ALL": "en_US.UTF-8"
+            },
+            "pass": true,
+            "status": [
+              0,
+              0
+            ]
+          },
+          {
+            "args": [
+              "-Aq"
+            ],
+            "env": {
+              "LC_ALL": "en_US.UTF-8"
+            },
+            "pass": true,
+            "status": [
+              1,
+              1
+            ]
+          },
+          {
+            "args": [
+              "-ac"
+            ],
+            "env": {
+              "LC_ALL": "fr_FR.UTF-8"
+            },
+            "pass": true,
+            "status": [
+              0,
+              0
+            ]
+          },
+          {
+            "args": [
+              "-t",
+              "x1z"
+            ],
+            "env": {
+              "LC_ALL": "fr_FR.UTF-8"
+            },
+            "pass": true,
+            "status": [
+              0,
+              0
+            ]
+          },
+          {
+            "args": [
+              "-t",
+              "fF"
+            ],
+            "env": {
+              "LC_ALL": "fr_FR.UTF-8"
+            },
+            "pass": true,
+            "status": [
+              0,
+              0
+            ]
+          },
+          {
+            "args": [
+              "-t",
+              "fD"
+            ],
+            "env": {
+              "LC_ALL": "fr_FR.UTF-8"
+            },
+            "pass": true,
+            "status": [
+              0,
+              0
+            ]
+          },
+          {
+            "args": [
+              "-Aq"
+            ],
+            "env": {
+              "LC_ALL": "fr_FR.UTF-8"
+            },
+            "pass": true,
+            "status": [
+              1,
+              1
+            ]
+          },
+          {
+            "doc_locale": "fr-CA",
+            "pass": true
+          },
+          {
+            "doc_locale": "fr-Zzzz",
+            "pass": true
+          },
+          {
+            "doc_locale": "fr-zzzzz",
+            "pass": true
+          },
+          {
+            "doc_locale": "en",
+            "pass": true
+          },
+          {
+            "doc_locale": "",
+            "pass": true
+          },
+          {
+            "io": "shared-stdin-file",
+            "pass": true,
+            "observed": [
+              [
+                [
+                  [
+                    0,
+                    "2030302030312030322030332030342030352030360a",
+                    ""
+                  ],
+                  [
+                    0,
+                    "2030372030382030392030612030622030632030640a",
+                    ""
+                  ],
+                  [
+                    0,
+                    "2030652030662031302031312031322031332031340a",
+                    ""
+                  ]
+                ],
+                "15161718191a1b1c1d1e1f20"
+              ],
+              [
+                [
+                  [
+                    0,
+                    "2030302030312030322030332030342030352030360a",
+                    ""
+                  ],
+                  [
+                    0,
+                    "2030372030382030392030612030622030632030640a",
+                    ""
+                  ],
+                  [
+                    0,
+                    "2030652030662031302031312031322031332031340a",
+                    ""
+                  ]
+                ],
+                "15161718191a1b1c1d1e1f20"
+              ]
+            ]
+          },
+          {
+            "io": "shared-stdin-pipe",
+            "pass": true,
+            "observed": [
+              [
+                [
+                  [
+                    0,
+                    "2030302030312030322030332030342030352030360a",
+                    ""
+                  ],
+                  [
+                    0,
+                    "2030372030382030392030612030622030632030640a",
+                    ""
+                  ],
+                  [
+                    0,
+                    "2030652030662031302031312031322031332031340a",
+                    ""
+                  ]
+                ],
+                "15161718191a1b1c1d1e1f20"
+              ],
+              [
+                [
+                  [
+                    0,
+                    "2030302030312030322030332030342030352030360a",
+                    ""
+                  ],
+                  [
+                    0,
+                    "2030372030382030392030612030622030632030640a",
+                    ""
+                  ],
+                  [
+                    0,
+                    "2030652030662031302031312031322031332031340a",
+                    ""
+                  ]
+                ],
+                "15161718191a1b1c1d1e1f20"
+              ]
+            ]
+          },
+          {
+            "io": "closed-consumer",
+            "pass": true,
+            "statuses": [
+              -13,
+              -13
+            ]
+          },
+          {
+            "io": "file-size-limit",
+            "pass": true,
+            "statuses": [
+              -25,
+              -25
+            ]
+          }
+        ],
+        "failures": 0
+      }
+    }
+  },
+  "binaries": {
+    "build/od-cargo/release/od": {
+      "sources": {
+        "components/od/src/args.rs": "cafe3f97c71b6848501e4a2b81d98bbd05ae8487455c0d38911de4ffa80d2aa9",
+        "components/od/src/docs.rs": "236e97de51dbeb84a0d46277daf12ac1e8274cf32ff5bebb41d96cd4babfe509",
+        "components/od/src/engine.rs": "cea87d25e0bf408461fcbd614b964c4998b216c6126610f621ec2613f06b0f83",
+        "components/od/src/float.rs": "ca9f9804798b179c0f93950cd183cb49f970a7c9d629ac2d00d6d351f645fef5",
+        "components/od/src/guest.rs": "1f1338b2d34787c47b21c9f77e4298cf9d0635ac9fbe0ec3d52eb126be28b588",
+        "components/od/src/host.rs": "1973441a9b1ad0fe141876d4ddc05b66cb9d954168ca0e087d0d8b0686b805f9",
+        "components/od/src/main.rs": "1b19f91fb88a2ddcd289c60439e17a4de4bf1008fa3569968ef37371ce9b44ac",
+        "components/od/src/platform.rs": "2ad878d89bd16819697e31783dc845b182d02ccb8dd10b1c1e69b8f6920a6b1e",
+        "components/od/Cargo.toml": "be7291d80ea6ec335b78a1cc5bcffa71531d574170ed6619a75c778569acf9f7",
+        "components/od/Cargo.lock": "12ff84d237470dd9e7f3c0e1a68f01db76c33b56c133c1b7db7fe6e7f3d4f7e4"
+      },
+      "binary_sha256": "525985bf3bc30bf1b6896e4faefce22ac77a6b4637987e9a98217d5bfe8df4ba",
+      "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09) (Homebrew)\nbinary: rustc\ncommit-hash: 0ef1bc386059596dada8fb65b50425aab2ea637a\ncommit-date: 2026-11-09\nhost: aarch64-apple-darwin\nrelease: 1.100.0\nLLVM version: 23.1.6\n",
+      "cargo": "cargo 1.100.0 (3acc79c0c 2026-11-05) (Homebrew)",
+      "source_commit": "855d1be19fa74b2aa6e9a03db586f551c3da370b"
+    },
+    "build/od-native/x86_64-unknown-none/release/od": {
+      "sources": {
+        "components/od/src/args.rs": "cafe3f97c71b6848501e4a2b81d98bbd05ae8487455c0d38911de4ffa80d2aa9",
+        "components/od/src/docs.rs": "236e97de51dbeb84a0d46277daf12ac1e8274cf32ff5bebb41d96cd4babfe509",
+        "components/od/src/engine.rs": "cea87d25e0bf408461fcbd614b964c4998b216c6126610f621ec2613f06b0f83",
+        "components/od/src/float.rs": "ca9f9804798b179c0f93950cd183cb49f970a7c9d629ac2d00d6d351f645fef5",
+        "components/od/src/guest.rs": "1f1338b2d34787c47b21c9f77e4298cf9d0635ac9fbe0ec3d52eb126be28b588",
+        "components/od/src/host.rs": "1973441a9b1ad0fe141876d4ddc05b66cb9d954168ca0e087d0d8b0686b805f9",
+        "components/od/src/main.rs": "1b19f91fb88a2ddcd289c60439e17a4de4bf1008fa3569968ef37371ce9b44ac",
+        "components/od/src/platform.rs": "2ad878d89bd16819697e31783dc845b182d02ccb8dd10b1c1e69b8f6920a6b1e",
+        "components/od/Cargo.toml": "be7291d80ea6ec335b78a1cc5bcffa71531d574170ed6619a75c778569acf9f7",
+        "components/od/Cargo.lock": "12ff84d237470dd9e7f3c0e1a68f01db76c33b56c133c1b7db7fe6e7f3d4f7e4"
+      },
+      "binary_sha256": "a3947cac9001bcdf6fb742e0c31f502e27585fd2b229a97d4f070eede39a6d71",
+      "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)\nbinary: rustc\ncommit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67\ncommit-date: 2026-10-13\nhost: aarch64-apple-darwin\nrelease: 1.99.1\nLLVM version: 23.1.1\n",
+      "cargo": "cargo 1.100.0 (3acc79c0c 2026-11-05) (Homebrew)",
+      "source_commit": "855d1be19fa74b2aa6e9a03db586f551c3da370b"
+    },
+    "build/od-native/aarch64-unknown-none-softfloat/release/od": {
+      "sources": {
+        "components/od/src/args.rs": "cafe3f97c71b6848501e4a2b81d98bbd05ae8487455c0d38911de4ffa80d2aa9",
+        "components/od/src/docs.rs": "236e97de51dbeb84a0d46277daf12ac1e8274cf32ff5bebb41d96cd4babfe509",
+        "components/od/src/engine.rs": "cea87d25e0bf408461fcbd614b964c4998b216c6126610f621ec2613f06b0f83",
+        "components/od/src/float.rs": "ca9f9804798b179c0f93950cd183cb49f970a7c9d629ac2d00d6d351f645fef5",
+        "components/od/src/guest.rs": "1f1338b2d34787c47b21c9f77e4298cf9d0635ac9fbe0ec3d52eb126be28b588",
+        "components/od/src/host.rs": "1973441a9b1ad0fe141876d4ddc05b66cb9d954168ca0e087d0d8b0686b805f9",
+        "components/od/src/main.rs": "1b19f91fb88a2ddcd289c60439e17a4de4bf1008fa3569968ef37371ce9b44ac",
+        "components/od/src/platform.rs": "2ad878d89bd16819697e31783dc845b182d02ccb8dd10b1c1e69b8f6920a6b1e",
+        "components/od/Cargo.toml": "be7291d80ea6ec335b78a1cc5bcffa71531d574170ed6619a75c778569acf9f7",
+        "components/od/Cargo.lock": "12ff84d237470dd9e7f3c0e1a68f01db76c33b56c133c1b7db7fe6e7f3d4f7e4"
+      },
+      "binary_sha256": "767e8de2fa352a2a8978cf07d91da5f6ba7c743410ba2476434fbb54d82ecc17",
+      "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)\nbinary: rustc\ncommit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67\ncommit-date: 2026-10-13\nhost: aarch64-apple-darwin\nrelease: 1.99.1\nLLVM version: 23.1.1\n",
+      "cargo": "cargo 1.100.0 (3acc79c0c 2026-11-05) (Homebrew)",
+      "source_commit": "855d1be19fa74b2aa6e9a03db586f551c3da370b"
+    }
+  }
+}

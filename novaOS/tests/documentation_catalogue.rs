@@ -21,6 +21,7 @@ pub mod console {
 mod command;
 #[path = "../../components/libraries/documentation.rs"]
 mod documentation;
+use documentation::od_documentation;
 #[allow(dead_code)]
 #[path = "../../components/libraries/options.rs"]
 mod options;
@@ -41,6 +42,14 @@ fn catalogue_et_rendu() {
             let help = page.render(&[], false, lang).unwrap();
             let manual = page.render(&[], true, lang).unwrap();
             assert_eq!(manual, page.render(&[], true, lang).unwrap());
+            if page.name == "od" {
+                let fr = matches!(lang, documentation::Language::French);
+                assert_eq!(help, od_documentation::docs::help(fr));
+                assert_eq!(manual, od_documentation::manual(fr));
+                assert_eq!(page.version(lang), od_documentation::docs::version(fr));
+                assert!(page.render(&["inconnue"], true, lang).is_none());
+                continue;
+            }
             for field in [page.syntax, page.arguments, page.examples, page.description] {
                 let field = field.get(lang);
                 assert!(!field.is_empty() && help.contains(field) && manual.contains(field));
@@ -68,9 +77,9 @@ fn catalogue_et_rendu() {
         assert_eq!(
             names.into_iter().collect::<Vec<_>>(),
             [
-                "[", "alias", "break", "cat", "cd", "clear", "continue", "cp", "echo", "exit",
+                "[", "alias", "break", "cat", "cd", "clear", "continue", "cp", "df", "echo", "exit",
                 "export", "false", "head", "help", "history", "journal", "ls", "man", "mkdir",
-                "more", "mv", "nsh", "ps", "pwd", "return", "rm", "rmdir", "service", "tail",
+                "more", "mv", "netctl", "nsh", "od", "ps", "pwd", "resolve", "return", "rm", "rmdir", "service", "tail",
                 "test", "top", "touch", "true", "unalias", "unset", "vi", "wc"
             ]
         );
@@ -123,15 +132,15 @@ fn aiguillage_sans_aucune_interface_metier() {
                 ("--version", page.version(lang)),
             ] {
                 console::LOG.with(|log| log.borrow_mut().clear());
-                assert_eq!(doc_options::answer(page.name, &[option], lang), Ok(Some(0)));
+                assert_eq!(doc_options::answer(page.name, &[option], lang, false), Ok(Some(0)));
                 console::LOG.with(|log| assert_eq!(*log.borrow(), output));
             }
             assert_eq!(
-                doc_options::answer(page.name, &["--inconnue"], lang),
-                Ok(Some(3))
+                doc_options::answer(page.name, &["--inconnue"], lang, false),
+                Ok(Some(if page.name == "od" { 1 } else { 3 }))
             );
             assert_eq!(
-                doc_options::answer(page.name, &["--", "--inconnue"], lang),
+                doc_options::answer(page.name, &["--", "--inconnue"], lang, false),
                 Ok(None)
             );
         }
@@ -245,5 +254,28 @@ fn admission_documentaire_stricte() {
         vec!["--help", "--", "nsh-doc=fr", "/voisin"],
     ] {
         assert!(!allowed(&argv(&bad)));
+    }
+}
+
+#[test]
+fn od_documents_precedences_et_absence_de_role() {
+    assert!(command::Program::named("od", false).is_none());
+    for fr in [false, true] {
+        for (args, doc) in [
+            (vec!["absent", "--help"], od_documentation::docs::help(fr)),
+            (vec!["--version", "--help"], od_documentation::docs::version(fr)),
+            (vec!["--help", "--version"], od_documentation::docs::help(fr)),
+        ] {
+            let reply = od_documentation::query(&args, fr, false).unwrap();
+            assert_eq!(reply.status, 0);
+            assert_eq!(reply.stdout, doc);
+            assert!(reply.stderr.is_empty());
+        }
+        assert!(od_documentation::query(&["--", "--help"], fr, false).is_none());
+        assert!(od_documentation::query(&["-An", "-tx1", "fichier"], fr, false).is_none());
+        let error = od_documentation::query(&["--inconnue", "--help"], fr, false).unwrap();
+        assert_eq!(error.status, 1);
+        assert_eq!(error.stdout, "");
+        assert!(error.stderr.starts_with(b"od: unrecognized option"));
     }
 }

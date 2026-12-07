@@ -72,6 +72,7 @@ pub(super) fn formats() {
     }
     assert_eq!(a.call(IPC_SEND, root, DESC, 159), Err(BAD_ARGUMENT));
     assert_eq!(a.call(0x1002a, 0, 0, 0), Err(UNKNOWN_CALL));
+    assert_eq!(a.call(0x1002b, 0, 0, 0), Err(UNKNOWN_CALL));
     assert_eq!(a.call(0x20020, 0, 0, 0), Err(BAD_VERSION));
     stop(g, [a, b]);
 }

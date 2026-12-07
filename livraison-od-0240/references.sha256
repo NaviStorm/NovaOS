@@ -1,0 +1,12 @@
+d2a6fc516ec0745eded51099914c5ed51fd006c9251a086b90bf914611ace71d  /opt/homebrew/bin/god
+71dd6da52587f39d57f34d6908353d701dcceeea6f7d82206bb285fda262fa2b  build/od-reference/coreutils/src/od.c
+e6521c9b2e677dd278820887d7ad94fad8260f2535dd923728462cdcb6148db9  build/od-reference/coreutils/doc/coreutils.texi
+8fc1770aeea95420f200501549cd6aaef3cc4fd94a92e94b51510c67bbe0bcad  build/od-reference/coreutils.html
+10b1bbaccc77e70cf448723449edcdea8a8e3255c575f859079f1ea2b67180c2  build/od-reference/coreutils/tests/od/big-w.sh
+e954e0a00bb2789941e9d8844858a0cfe72ba578479b9f356ac11e7b8aa0c52a  build/od-reference/coreutils/tests/od/od-N.sh
+8829bca538478bbd5cf06ea91bca3148a6fbe37b8565ded0c16c7d8a7eebb49b  build/od-reference/coreutils/tests/od/od-endian.sh
+82742ca094434cc645dfdf94d8b1e0291ae61924de94dab474494496b64ee7dd  build/od-reference/coreutils/tests/od/od-float.sh
+a43902a82f7a573111c926b2b4e7af8524424a0c2095ea8db2a053c25154b662  build/od-reference/coreutils/tests/od/od-j.sh
+4577480056b0758f8e9797bf4250f4f6536003c87566bc73aaea75206df4e614  build/od-reference/coreutils/tests/od/od-multiple-t.sh
+8299b74bf50f7d2a9e04fa9d0494ccaf8af73cf60b57c306d498b69b07dbb251  build/od-reference/coreutils/tests/od/od-x8.sh
+90ee046deda782765d4ee25c0a631642bf15be7fd45dadc2b8a4bb5b06ec0f4b  build/od-reference/coreutils/tests/od/od.pl

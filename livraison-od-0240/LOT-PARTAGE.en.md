@@ -1,0 +1,29 @@
+# OD shared changes — proposed extension, pending integration review
+
+[Français](LOT-PARTAGE.md). Mandate 73971, starting commit 4b648031698f6855ee6caa88458ef1f2d27b9ed5. noyau-gele.json records the five frozen kernel sources. No further kernel changes are permitted before MOE review. Keep these shared changes in a separate commit.
+
+OD formatting and file processing require no kernel change. Native stdin currently receives whole IPC messages of up to 128 bytes; the client requires a 128-byte destination. OD may display only -N bytes while consuming the rest of the final message. A process-local buffer can retain bytes for subsequent calls but cannot return them to the shared channel or survive that process. The reader has RECEIVE only and no unread or seek operation. A persistent Ring 3 broker is a possible alternative, requiring routing, lifecycle and protocol changes. Absolute necessity for a kernel change is NOT established. The proposal keeps the suffix with the current queue owner.
+
+The native pipe still permits only one attached reader. This extension does not implement a POSIX shared open file description or handoff after reader exit. OD's adapter has not yet been switched to the new call. End-to-end GNU equivalence is not established by this patch.
+
+IPC_PIPE_READ=0x1003c is an additive native-v1 syscall. Arguments: channel, writable ReceiveV1 address, 184. Layout remains 184 bytes, alignment 8. Only for this selector, options specifies capacity 1..128. RECEIVE on a dedicated pipe is required. Existing calls, layouts, error values and IPC_RECEIVE options remain unchanged. Old kernels return UNKNOWN_CALL without a full-frame fallback. New facades are process::pipe_read_partial, Launch::read_stdin_partial and Launch::with_input_partial. No nova-system source change, new right or static OD role is introduced. The generated registry's active/0.24.0 label is provisional and must not be interpreted as a release; the public register records in-progress qualification.
+
+A queued deposit retains its suffix in place. A synchronous offer is fully admitted, with the unread suffix held by the channel; its sender receives the original length. One additional bounded suffix slot (at most 127 data bytes plus metadata) fits in the existing endpoint page. Up to eight deposits and this suffix may coexist. Existing head, wc and Launch clients share the original granularity, but fully draining commands need not exhibit incorrect output. Their utility sources are unchanged.
+
+The documentation route reuses OD's parser and the shared catalogue before business access. It introduces no Program::OD role and performs no P9 writes during consultation. No NovaFS, Ethernet, NovaAuth R2 or physical boot source is changed. Existing loader patches are reused only for disposable QEMU images.
+
+Risks include shared IPC branches, suffix copying and bounded memory overhead. No before/after IPC performance qualification exists; OD macOS timings do not establish kernel performance. The existing deposit peak counter excludes the separate suffix. Physical boot qualification has not been performed. Integration into main requires MOE approval.
+
+At 4 GiB, the historical 2048-page bound incorrectly includes all initial page tables: AArch64 has 2063 table pages at init and 2069 at rest, with 3788 total retained pages. All rest/resume/destroy counters match. The host checker now preserves exact equality of all counters, the 128-page IPC quota and the historical small-profile ceiling. It checks the measured one-vCPU test footprint exactly: six additional table pages, 32 kernel-stack pages, three heap pages and one buddy page, with temporary user/IPC/DMA resources at zero. Image/video invariance and resident/retained accounting are checked. Only tables already present at init are excluded from the large-profile 2048-page budget; new table pages are still bounded. These are test-profile measurements, not ABI limits. Permanent tests inject stable and post-return leaks, missing counters and accounting errors. The historical failure is preserved; replaying its log is not a new guest run.
+
+fichiers-lot-partage.json lists the complete shared delta and rationale. Reports must identify the tested commit plus any local modifications. Shared qualification and OD qualification remain separate.
+
+## Why selector 0x1003c is separate
+
+Historical IPC_RECEIVE (0x10025) accepts only options 0 or 1. Reusing that field as a requested byte count would change the meaning of existing option 1. The proposed distinct native-v1 selector 0x1003c preserves those semantics and reserved numbers 0x1002a, 0x1002b and 0x1002e..0x1003a. The contract probe explicitly preserves rejection of 0x1002b. This is an ABI extension and a new syscall, not an identical ABI. Its number and version labels remain a frozen proposal pending MOE approval.
+
+The delivered OD ELFs still use Launch::with_input and historical whole-frame reception. This extension is optional for them. The exact five-file kernel patch and complete 40-file shared inventory are provided in diff-noyau-partage.patch and INVENTAIRE-PARTAGE.md.
+
+Exact published main has a separate integration gap: its ordinary launch path lacks the signed generic admission connection used by the laboratory. Its ipc/exec.rs Permit is supplied by a private qualification fixture, not a public admission provider usable by OD. Neither OD nor nova-system can manufacture that right. A static OD role is excluded. Generic admission and nsh integration therefore require separate architecture review; partial pipe reception does not resolve that issue.
+
+`IPC_FEATURES` already occupies `0x1003b` since 0.16.6. The proposal therefore selects the next free registry number, `0x1003c`, without reusing reserved selectors. Avoiding a numeric collision is not approval or stabilization of the new syscall.

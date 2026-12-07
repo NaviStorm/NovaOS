@@ -1,0 +1,32 @@
+{
+  "macho_sha256": "ab7a5a4b7f9882cc1efc18fd3b0a00374edff2a8ea40689ee7e7357541c64b55",
+  "macho_kind": "/Users/thierry/SynologyDrive/Personnel/StudioProjects/OS-build/od/od-cargo/release/od: Mach-O 64-bit executable arm64",
+  "host_build_sha256": "a8f850681f81818c11d7c1841c8523e3362321c0da3bf80bc86f4e204e6972ab",
+  "native": [
+    {
+      "architecture": "aarch64",
+      "elf_sha256": "bcb008a5b1b56c041f912e4ba9ec2946f727081981afd99a0a1c45e920e09414",
+      "packet_sha256": "7b5fdaac776dd0c37c0f30d66a529e630009fd004371a933ed2f1d4323f99e1f",
+      "signature_verified": true,
+      "payload_is_exact_elf": true,
+      "static_elf": true,
+      "no_wx": true,
+      "rebuild_source_commit": "f822babad664082f23507a4ef1a82b5f211d7821",
+      "rebuild_record_sha256": "c7a812a6dd7e8242d0245b8f8a9d10bf66a675e98d8bda10f3c6361120f31c59",
+      "original_signing_source_commit": "4879391fc2c2d9a92cc7799194e716f6b6023df9"
+    },
+    {
+      "architecture": "x86_64",
+      "elf_sha256": "b08f03b1c85180e5d795a3f218f07463beea4906a81c4079078a753ac0ecc63e",
+      "packet_sha256": "aabc5281a591f29f0cd79a76abc1d8a62f94f345e43c71e7b10a5cb9ed1490bf",
+      "signature_verified": true,
+      "payload_is_exact_elf": true,
+      "static_elf": true,
+      "no_wx": true,
+      "rebuild_source_commit": "f822babad664082f23507a4ef1a82b5f211d7821",
+      "rebuild_record_sha256": "10db9c27ed2ce0ecd617ab68facfd036d56914d69ffef1a55308b0ba45fd3ba6",
+      "original_signing_source_commit": "4879391fc2c2d9a92cc7799194e716f6b6023df9"
+    }
+  ],
+  "authority_spki_sha256": "08b2adf0c9455ae0aa2e1b1cd43f122e6ed1329849fef4878eb5524cee190b2c"
+}

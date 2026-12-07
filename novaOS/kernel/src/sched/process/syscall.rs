@@ -154,7 +154,7 @@ pub(crate) fn call(id: u64, args: [u64; 3], pc: u64, sp: u64, level: &'static st
         #[cfg(feature = "ethernet-2b-lab")]
         IPC_PUT | IPC_TAKE if ipc::mediation_measured() => ipc::timed_transfer(id, a, b, c),
         IPC_PUT | IPC_TAKE => ipc::transfer(id, a, b, c),
-        IPC_CREATE..=IPC_BOOTSTRAP => ipc::call(id, args),
+        IPC_CREATE..=IPC_BOOTSTRAP | IPC_PIPE_READ => ipc::call(id, args),
         crate::hardware::block::wire::PAGE_PORTAL => device_page(a, b, c),
         crate::hardware::block::PORTAL => device(a, b, c),
         HEAP_RESIZE if c == 0 => with(|s| {

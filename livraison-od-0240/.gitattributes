@@ -1,0 +1,3 @@
+# Un diff exact contient des lignes de contexte vides précédées d'une espace.
+# Conserver ces octets du format patch ; cette règle ne vise aucun code source.
+diff-noyau-partage.patch -whitespace

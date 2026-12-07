@@ -178,6 +178,17 @@ errors = ["BAD_VERSION","BAD_ARGUMENT","BAD_ADDRESS","DENIED","LIMIT","WOULD_BLO
 handler = "kernel/src/sched/process/ipc/traffic.rs#start_call"
 api = "Endpoint::receive"
 
+[call.IPC_PIPE_READ]
+number = 0x1003c
+module = "native"
+group = "IPC"
+since = "0.24.0"
+arguments = "canal flux, *mut ReceiveV1 (options=capacité 1..128), 184"
+result = "1 données (préfixe), 2 EOF ; suffixe conservé dans le canal"
+rights = "RECEIVE, canal flux dédié uniquement"
+errors = ["BAD_VERSION","BAD_ARGUMENT","BAD_ADDRESS","DENIED","LIMIT","WOULD_BLOCK","TIMED_OUT","CANCELLED","REVOKED","CLOSED","NO_MEMORY"]
+handler = "kernel/src/sched/process/ipc/traffic.rs#start_call"
+
 [call.IPC_GIVE]
 number = 0x10026
 module = "native"

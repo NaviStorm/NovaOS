@@ -30,6 +30,7 @@ name = "nova-cli"
 version = "0.20.0"
 dependencies = [
  "dlmalloc",
+ "nova-system",
  "spin",
  "unicode-width",
 ]
@@ -40,6 +41,10 @@ version = "0.1.0"
 dependencies = [
  "nova-cli",
 ]
+
+[[package]]
+name = "nova-system"
+version = "0.2.0"
 
 [[package]]
 name = "spin"

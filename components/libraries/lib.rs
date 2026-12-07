@@ -25,3 +25,5 @@ pub mod options;
 pub mod vi_wire;
 
 pub mod documentation;
+
+pub use documentation::od_documentation;

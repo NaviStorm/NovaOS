@@ -1,0 +1,93 @@
+{
+  "source_commit": "5e67ccb1ea4f0ead7bd6430b252dc7d03bcf85cc",
+  "state": "Qualification OD documentée ; intégration ordinaire bloquée ; extension IPC non approuvée",
+  "archive": {
+    "path": "/Users/thierry/SynologyDrive/Personnel/StudioProjects/OS-archives/od/od-archive-1796669648544854000/od-qualification-integration-bloquee.tar.gz",
+    "sha256": "616a0e1b0f0d6231a247d13257df695481f104a509faca0ceef97b1860176094",
+    "files_verified": 1489
+  },
+  "supplement": {
+    "path": "/Users/thierry/SynologyDrive/Personnel/StudioProjects/OS-archives/od/od-preuves-complementaires-5e67ccb1/preuves.tar.gz",
+    "sha256": "f07e6b94a754dea2be6bfc516cdaaf981e95b00ed961d6d1af628f6cac2c5713",
+    "files_verified": 55
+  },
+  "shared_archive": "/Users/thierry/SynologyDrive/Personnel/StudioProjects/OS-archives/od/lot-partage-1796651201254772000",
+  "binaries_directory": "/Users/thierry/SynologyDrive/Personnel/StudioProjects/OS-archives/od/livraison-5e67ccb1",
+  "files": {
+    "od-macos-arm64": {
+      "sha256": "ab7a5a4b7f9882cc1efc18fd3b0a00374edff2a8ea40689ee7e7357541c64b55",
+      "bytes": 508288,
+      "mode": "0o755"
+    },
+    "od-aarch64.elf": {
+      "sha256": "bcb008a5b1b56c041f912e4ba9ec2946f727081981afd99a0a1c45e920e09414",
+      "bytes": 135536,
+      "mode": "0o755"
+    },
+    "od-aarch64.nxp": {
+      "sha256": "7b5fdaac776dd0c37c0f30d66a529e630009fd004371a933ed2f1d4323f99e1f",
+      "bytes": 135683,
+      "mode": "0o644"
+    },
+    "od-aarch64.manifest": {
+      "sha256": "b704d0fd1070a70d66d76d7ea32912228b5cdff49d3decdec732714050949477",
+      "bytes": 79,
+      "mode": "0o644"
+    },
+    "od-aarch64.signature": {
+      "sha256": "d8c4e2f42efadda5e31084e743254a0fd92fa01037eb49fa1cf31d1287167607",
+      "bytes": 64,
+      "mode": "0o644"
+    },
+    "od-x86_64.elf": {
+      "sha256": "b08f03b1c85180e5d795a3f218f07463beea4906a81c4079078a753ac0ecc63e",
+      "bytes": 145944,
+      "mode": "0o755"
+    },
+    "od-x86_64.nxp": {
+      "sha256": "aabc5281a591f29f0cd79a76abc1d8a62f94f345e43c71e7b10a5cb9ed1490bf",
+      "bytes": 146091,
+      "mode": "0o644"
+    },
+    "od-x86_64.manifest": {
+      "sha256": "126b6f5b3d9318de53d42b52ef4af1e6c3519cbcab6e1f2d6aec703a37e478c0",
+      "bytes": 79,
+      "mode": "0o644"
+    },
+    "od-x86_64.signature": {
+      "sha256": "ffd7fcfd7caa8c673c3bb664da2033b82c21ee4521fb10af9cc495627aebc404",
+      "bytes": 64,
+      "mode": "0o644"
+    },
+    "distribution.spki": {
+      "sha256": "08b2adf0c9455ae0aa2e1b1cd43f122e6ed1329849fef4878eb5524cee190b2c",
+      "bytes": 44,
+      "mode": "0o644"
+    },
+    "man-od.fr.1": {
+      "sha256": "bea4b00d3d4188c0705eb122887b9946dd1e9a4ca89eef5c3d355ecc66972538",
+      "bytes": 3285,
+      "mode": "0o644"
+    },
+    "man-od.en.1": {
+      "sha256": "d37fe555ef171e8c21c9c8ef5f1bf7dcaa3fae827fb6ae32af291fd7d0b4cefe",
+      "bytes": 3145,
+      "mode": "0o644"
+    },
+    "QUALIFICATION.md": {
+      "sha256": "c5060d1d1e2726a946d34dd1078381856f36e0dbbbd4447dca9732efdd6012a5",
+      "bytes": 5294,
+      "mode": "0o644"
+    },
+    "QUALIFICATION.en.md": {
+      "sha256": "e4b3bedc121bb3062713e5e17cddb466e19339a1b2eb220faa1c078ab5470b5f",
+      "bytes": 4796,
+      "mode": "0o644"
+    }
+  },
+  "cleanup": {
+    "path": "/Users/thierry/SynologyDrive/Personnel/StudioProjects/OS-archives/od/cloture-5e67ccb1/nettoyage.json",
+    "sha256": "bcbfc856a0045127682434adcef1eff98ec299efc0d9741e1b788caaa0a21111",
+    "removed_verified": true
+  }
+}

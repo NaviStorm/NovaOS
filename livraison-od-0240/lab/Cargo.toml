@@ -1,0 +1,10 @@
+[package]
+name = "od-qualification-fixture"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+publish = false
+[workspace]
+[dependencies]
+novafs = { path = "../../novaFS" }
+novaos-identity = { path = "../../novaOS/user/novaauth", features = ["distribution-lab"] }
