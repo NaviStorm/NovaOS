@@ -1,5 +1,6 @@
 """Tests hôtes ciblés du contrat Ethernet, des retraits concurrents et du registre ABI."""
 import argparse
+import chemins_banc
 from hashlib import sha256
 import json
 import os
@@ -32,7 +33,7 @@ def main():
     dest.mkdir(parents=True, exist_ok=False)
     tmp = Path(os.environ["NOVAOS_TMPDIR"]).resolve(strict=True)
     bilan = dict(revision=git("rev-parse","HEAD").decode().strip(), audit=AUDIT, essais=[])
-    with qualification(tmp.parent, bilan), tempfile.TemporaryDirectory(dir=tmp) as td:
+    with qualification(tmp.parent, bilan), tempfile.TemporaryDirectory(dir=chemins_banc.construction(tmp)) as td:
         src = Path(td)
         fichiers = ("tests/virtio_net_retraits.rs", "kernel/src/hardware/nvme_domain/traffic/requests.rs",
                     "kernel/src/hardware/vtd_lab/format.rs")

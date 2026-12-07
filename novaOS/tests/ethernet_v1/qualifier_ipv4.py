@@ -1,5 +1,6 @@
 """Construire et exercer un profil IP sans écrire dans les sources ni sur un disque physique."""
 import argparse
+import chemins_banc
 import hashlib
 import json
 import os
@@ -51,7 +52,8 @@ def main():
     run = out/args.cas/args.arch
     run.mkdir(parents=True,exist_ok=False)
     wt = REPO.parent/"OS-worktrees"
-    tools = wt/"archives-ethernet-phase3/reproduction-8bd3f9c"
+    archives = chemins_banc.historique(wt)
+    tools = archives/"archives-ethernet-phase3/reproduction-8bd3f9c"
     python = wt/"tmp/ovmf-net-outils-20261125/venv12/bin/python"
     rustc = subprocess.check_output(["rustup","which","--toolchain","stable","rustc"],text=True).strip()
     triple = TRIPLES[args.arch]
@@ -69,7 +71,7 @@ def main():
     if args.cas in ("udp","udp-data"):
         feature = "udp-lab"
     env = dict(os.environ, RUSTC=rustc, CARGO_TARGET_DIR=str(target), NOVAOS_ETH3_CASE="veille" if historical else args.cas,
-               PYTHONDONTWRITEBYTECODE="1", NOVAOS_TMPDIR=str(wt/"tmp"),
+               PYTHONDONTWRITEBYTECODE="1", NOVAOS_TMPDIR=str(wt/"tmp"), TMPDIR=str(root),
                PATH=str(python.parent) + os.pathsep + os.environ["PATH"])
     env.pop("NOVAOS_ETH3B_DETAIL",None)
     env.pop("NOVAOS_TCP_ENTROPY",None)
@@ -94,7 +96,7 @@ def main():
             construction["applications"]={"nsh":acteur_charge(elf,"nsh","elf"),"observateur":acteur_charge(elf,"udp_app_b")}
     (run/"construction.json").write_text(json.dumps(construction,indent=2)+"\n")
     cmd = [str(python),"-B",str(Path(__file__).with_name("port_qemu.py")),args.arch,"filtre" if historical else args.cas,str(elf),
-           str(run/"observation"),str(wt/"pilote-virtio-net"),str(wt/"archives-virtio-net"),
+           str(run/"observation"),str(wt/"pilote-virtio-net"),str(archives/"archives-virtio-net"),
            str(tools/"limine-enroll"),str(tools/"BOOTAA64.EFI"),"--delai","90"]
     if args.arch=="arm":
         if args.cas in ("tcp4","tcp6","config4","config6","config-shell","auto-shell"):

@@ -186,7 +186,7 @@ def main():
         digest=transfert6c.usb.empreinte(img.read_bytes())
     sortie=cellule if cellule in cas_v2 else "remise" if cellule=="remise" else "refus-"+cellule
     work=NOVA.parent.parent/"OS-worktrees"
-    archive=work/"archives-live-noyau-phase6c"
+    archive=NOVA.parent.parent/"OS-archives/historique-worktrees-20261207/archives-live-noyau-phase6c"
     a=SimpleNamespace(sortie=root/sortie, media=img, fw=archive/"OVMF_CODE-labo.fd",
         plugin=archive/"temoin-smp.dylib", base5j=work/"diagnostic-uefi-phase5j/novaOS/build",
         build=build, natif=cas, recu_anterieur=precedent,symboles=build/"cargo/x86_64-unknown-none/release/novaos",

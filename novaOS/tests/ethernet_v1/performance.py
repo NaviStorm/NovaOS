@@ -1,5 +1,6 @@
 """Construction et rejeu de séries Ethernet v1 sur le même banc que la phase 3."""
 import argparse
+import chemins_banc
 import hashlib
 import json
 import os
@@ -19,7 +20,7 @@ def compiler(dest, modes, revision, detail, cloture_froide=False):
     from port_construire_q35 import git
     commit = git("rev-parse", "--verify", revision + "^{commit}").decode().strip()
     instrumentation = git("rev-parse", "HEAD").decode().strip()
-    tmp = Path(os.environ["NOVAOS_TMPDIR"]).resolve(strict=True)
+    tmp = chemins_banc.construction(os.environ["NOVAOS_TMPDIR"])
     rustc = subprocess.check_output(["rustup", "which", "--toolchain", "stable", "rustc"], text=True).strip()
     with tempfile.TemporaryDirectory(prefix="eth3b-source-", dir=tmp) as td:
         root = Path(td)
@@ -71,9 +72,9 @@ def compiler(dest, modes, revision, detail, cloture_froide=False):
 
 
 def rejouer(images, sortie, modes, repetitions, cycle_vie=False, architectures=ARCH):
-    worktrees = NOVA.parent.parent
-    archive = worktrees / "archives-virtio-net"
-    outils = worktrees / "archives-ethernet-phase3/reproduction-8bd3f9c"
+    worktrees = Path(os.environ["NOVAOS_TMPDIR"]).resolve(strict=True).parent
+    archive = chemins_banc.historique(worktrees) / "archives-virtio-net"
+    outils = chemins_banc.historique(worktrees) / "archives-ethernet-phase3/reproduction-8bd3f9c"
     for numero in range(1, repetitions + 1):
         for mode in modes:
             variante = "veille" if mode == "filtre" else mode

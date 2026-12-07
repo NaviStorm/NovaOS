@@ -1,5 +1,6 @@
 """Qualification Ethernet v1 sur les deux machines du témoin VirtIO-net audité."""
 import argparse
+import chemins_banc
 from contextlib import ExitStack, contextmanager
 from datetime import datetime, timezone
 from hashlib import sha256
@@ -400,7 +401,8 @@ def main():
     try:
         with ExitStack() as stack:
             stack.enter_context(qualification(Path(os.environ["NOVAOS_TMPDIR"]).resolve().parent, report))
-            tmp = Path(stack.enter_context(tempfile.TemporaryDirectory(prefix="e3", dir=os.environ["NOVAOS_TMPDIR"])))
+            scratch = chemins_banc.construction(os.environ["NOVAOS_TMPDIR"])
+            tmp = Path(stack.enter_context(tempfile.TemporaryDirectory(prefix="e3", dir=scratch)))
             if a.arch == "arm":
                 archive_arm = a.temoin / "distribution/images/novaos-0.17.0-utm-aarch64.tar.gz"
                 if digest(archive_arm) != "5930b0d6cb3d1e2307f8f630fefa52af8e76967f4f13a4c34674be8b94205f9c":

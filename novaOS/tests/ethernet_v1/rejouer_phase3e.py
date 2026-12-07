@@ -1,5 +1,6 @@
 """Rejouer séparément les lots de phase 3E dans une archive de laboratoire vierge."""
 import argparse
+import chemins_banc
 import os
 from pathlib import Path
 import subprocess
@@ -28,8 +29,8 @@ def main():
     out = a.archive
     wt = Path(os.environ["NOVAOS_TMPDIR"]).resolve(strict=True).parent
     temoin = wt/"pilote-virtio-net"
-    archives = wt/"archives-virtio-net"
-    outils = wt/"archives-ethernet-phase3/reproduction-8bd3f9c"
+    archives = chemins_banc.historique(wt)/"archives-virtio-net"
+    outils = chemins_banc.historique(wt)/"archives-ethernet-phase3/reproduction-8bd3f9c"
     images = out/"images-qualifiees"
     if a.lot == "reference":
         lancer("performance.py","compiler",out/"images-reference","echo1514","--revision",REFERENCE)

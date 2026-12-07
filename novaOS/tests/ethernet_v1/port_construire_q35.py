@@ -1,5 +1,6 @@
 """Construit le profil stockage Q35 en associant le port aux modules audités à l'octet près."""
 import argparse
+import chemins_banc
 import hashlib
 import json
 import os
@@ -89,7 +90,7 @@ def main():
     if profil_ip and (NOVA.parent.parent / "OS-build").resolve() not in a.sortie.parents:
         p.error("Le répertoire IPv4 doit être privé sous OS-build")
     a.sortie.mkdir(parents=True, exist_ok=False)
-    tmp = Path(os.environ["NOVAOS_TMPDIR"]).resolve(strict=True)
+    tmp = chemins_banc.construction(os.environ["NOVAOS_TMPDIR"])
     with tempfile.TemporaryDirectory(prefix="eth3-duo-src-", dir=a.sortie if profil_ip else tmp) as td:
         root = Path(td)
         paths = ["novaOS", "novaFS", "components"]

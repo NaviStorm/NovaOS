@@ -1,5 +1,6 @@
 """Construit dans une extraction privée le modèle de lecture des acquittements TX."""
 import argparse
+import chemins_banc
 import json
 import os
 from pathlib import Path
@@ -17,7 +18,7 @@ ENTETE = "1886c173e0364e5055ff0d7e7c7217b39570c1f4aae0db0e24fea3e9527c5828"
 
 def construire(sortie):
     tmp = Path(os.environ["NOVAOS_TMPDIR"]).resolve(strict=True)
-    historique = tmp.parent / "archives-virtio-net/rx-corrige-20261125"
+    historique = chemins_banc.historique(tmp.parent) / "archives-virtio-net/rx-corrige-20261125"
     recette = historique / "compilation/10.0.12-utm-2/construction.json"
     archive = historique / "amont/qemu-10.0.12-utm.tar.xz"
     patch = Path(__file__).with_name("modele_reset_arm.patch")
@@ -27,7 +28,7 @@ def construire(sortie):
     sortie.mkdir(parents=True, exist_ok=False)
     modele = sortie / "qemu-system-aarch64"
     preuves = dict(archive=ARCHIVE, recette=MANIFESTE, patch=digest(patch), modele_reference=ref["sha256"])
-    with qualification(tmp.parent, preuves), tempfile.TemporaryDirectory(dir=tmp, prefix="e3e-mmio-") as td:
+    with qualification(tmp.parent, preuves), tempfile.TemporaryDirectory(dir=chemins_banc.construction(tmp), prefix="e3e-mmio-") as td:
         work = Path(td)
         subprocess.run(["tar", "-xf", archive, "-C", work], check=True)
         src = work / "qemu-10.0.12-utm"

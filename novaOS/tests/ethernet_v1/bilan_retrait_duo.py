@@ -13,6 +13,7 @@ import tarfile
 from types import SimpleNamespace
 
 from bilan_cycle_vie import trames, verifier_cycle, trafic_disque_pendant_retrait
+import chemins_banc
 import cycle_vie
 from performance_bilan import COUTS, run
 from port_construire_q35 import AUDIT, NOVA, git
@@ -97,12 +98,12 @@ def main():
     a = p.parse_args()
     archive, dest = a.archive, a.destination
     dest.mkdir(parents=True, exist_ok=False)
-    worktrees = archive.parent
+    worktrees = chemins_banc.arbres(archive.parent)
     temoin = worktrees/"pilote-virtio-net"
     lecteur = temoin/"novaFS/target/aarch64-apple-darwin/release/novafs"
     sys.path[:0] = [str(temoin/"novaOS/tests"), str(temoin/"novaOS/scripts")]
     from nvme_phase2_oracle import inspect
-    source = worktrees/"archives-virtio-net/finale-20261125/q35-duo-nvme-init-512-S01/qemu/namespace.raw"
+    source = chemins_banc.historique(worktrees)/"archives-virtio-net/finale-20261125/q35-duo-nvme-init-512-S01/qemu/namespace.raw"
     avant = inspect(lecteur, source, 512)
     inventaire = {}
     bilan = dict(phase3c=BASE, image_duo=FINAL, audit=AUDIT, lecteur=digest(lecteur), graine=digest(source),

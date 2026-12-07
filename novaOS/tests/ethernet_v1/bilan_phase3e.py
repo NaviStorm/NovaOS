@@ -1,5 +1,6 @@
 """Consolide les preuves de phase 3E directement depuis les invités, les PCAP et les traces."""
 import argparse
+import chemins_banc
 import gzip
 from hashlib import file_digest
 import io
@@ -166,13 +167,13 @@ def stockage(archive, index):
     sys.path[:0]=[str(temoin/"novaOS/tests"),str(temoin/"novaOS/scripts")]
     from nvme_phase2_oracle import inspect
     lecteur=temoin/"novaFS/target/aarch64-apple-darwin/release/novafs"
-    graine=wt/"archives-virtio-net/finale-20261125/q35-duo-nvme-init-512-S01/qemu/namespace.raw"
+    graine=chemins_banc.historique(wt)/"archives-virtio-net/finale-20261125/q35-duo-nvme-init-512-S01/qemu/namespace.raw"
     exiger(c["commit_sources"]==NOYAU and c["graine"]==digest(graine) and c["lecteur"]==digest(lecteur)
            and c["p9_final"]==digest(path/"namespace.raw"),path)
     preuve=retrait_duo.verifier(path,"duo-retrait",lecteur,inspect(lecteur,graine,512),SimpleNamespace(frames=4,error=None))
     exiger(json.loads(json.dumps(preuve))==c["stockage"],path)
     sources = lire(path/"sources.json")
-    origine = wt/"archives-ethernet-phase3d/images-duo-58e3872/sources.json"
+    origine = chemins_banc.historique(wt)/"archives-ethernet-phase3d/images-duo-58e3872/sources.json"
     exiger(digest(origine)=="9d6cebe0ad7c4759e6adc63844776385aaac0d6bd672dff486c9fd133fe35be4",origine)
     ref = lire(origine)
     diff = [k for k,v in ref["raccord_3d"].items() if sources["raccord_3d"][k]!=v]

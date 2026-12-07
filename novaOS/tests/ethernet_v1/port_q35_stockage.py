@@ -1,5 +1,6 @@
 """Vérifie une transaction P9 sur NVMe pendant le service Ethernet v1 sur Q35 PIO."""
 import argparse
+import chemins_banc
 from contextlib import ExitStack
 import json
 import os
@@ -135,7 +136,7 @@ def main():
         with ExitStack() as stack:
             tmpbase = Path(os.environ["NOVAOS_TMPDIR"])
             stack.enter_context(qualification(tmpbase.parent, rapport))
-            tmp = Path(stack.enter_context(tempfile.TemporaryDirectory(dir=tmpbase, prefix="e3duo")))
+            tmp = Path(stack.enter_context(tempfile.TemporaryDirectory(dir=chemins_banc.construction(tmpbase), prefix="e3duo")))
             support(a.elf, firmware, tmp, a.limine, duo=mode)
             rapport["entrees"] = json.loads((tmp / "entrees.json").read_text())
             if panne_qi:

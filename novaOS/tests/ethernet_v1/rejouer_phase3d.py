@@ -1,5 +1,6 @@
 """Rejoue séparément les lots de phase 3D dans un répertoire d'archives choisi."""
 import argparse
+import chemins_banc
 import os
 from pathlib import Path
 import subprocess
@@ -32,7 +33,7 @@ def main():
     elif a.lot in ("duo","instantanes","latences"):
         def boot(cas,serie,*options):
             lancer("port_q35_stockage.py",cas,duo/(cas+".elf"),out/serie/cas/"q35",wt/"pilote-virtio-net",
-                   wt/"archives-virtio-net",wt/"archives-ethernet-phase3/reproduction-8bd3f9c/limine-enroll",
+                   chemins_banc.historique(wt)/"archives-virtio-net",chemins_banc.historique(wt)/"archives-ethernet-phase3/reproduction-8bd3f9c/limine-enroll",
                    wt/"pilote-virtio-net/novaFS/target/aarch64-apple-darwin/release/novafs",*options)
         if a.lot=="duo":
             for cas in (*CAS,"deces"):
@@ -58,8 +59,8 @@ def main():
         else:
             lancer("performance.py","rejouer",port,*replis,"--repetitions",1,"--sortie",out/("transport-"+FINAL[:7]))
     elif a.lot=="ethernet":
-        images={"ancien3b":wt/"archives-ethernet-phase3b/images-ff864f5",
-                "ancien3c":wt/"archives-ethernet-phase3c/images-0ba527c"}
+        images={"ancien3b":chemins_banc.historique(wt)/"archives-ethernet-phase3b/images-ff864f5",
+                "ancien3c":chemins_banc.historique(wt)/"archives-ethernet-phase3c/images-0ba527c"}
         for v in ("temoin","froid"):
             images[v]=out/("images-echo-"+v)
             lancer("performance.py","compiler",images[v],"echo1514","--revision",BASE,
