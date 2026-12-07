@@ -1,12 +1,13 @@
 """Démarrage : blocs appariés de lancements directs, sans exécutable time intermédiaire."""
+from paths import BUILD, ARCHIVES, HISTORICAL
 import hashlib,json,os,pathlib,statistics,subprocess,time,sys
 from exclusive import exclusive
 root=pathlib.Path(__file__).resolve().parent.parent
 with exclusive('mesure précise du démarrage OD'):
  if os.getloadavg()[0]>max(2,(os.cpu_count() or 1)/2):sys.exit('Différé : charge externe trop élevée.')
- dest=root/'build'/('od-benchmark-startup-'+str(time.time_ns()));dest.mkdir()
+ dest=BUILD/('od-benchmark-startup-'+str(time.time_ns()));dest.mkdir()
  data=dest/'input';data.write_bytes(bytes(range(128)))
- tools={'Nova':root/'build/od-cargo/release/od','GNU':pathlib.Path('/opt/homebrew/bin/god')};env=dict(os.environ,LC_ALL='C')
+ tools={'Nova':BUILD/'od-cargo/release/od','GNU':pathlib.Path('/opt/homebrew/bin/god')};env=dict(os.environ,LC_ALL='C')
  outputs=[subprocess.check_output([exe,'-tx1',data],env=env) for exe in tools.values()];assert outputs[0]==outputs[1]
  record={'method':'50 lancements directs par bloc, 5 paires alternées ; médiane par lancement','input_bytes':128,'output_sha256':hashlib.sha256(outputs[0]).hexdigest(),'binary_sha256':{n:hashlib.sha256(p.read_bytes()).hexdigest() for n,p in tools.items()},'load_before':os.getloadavg(),'source_commit':subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),'samples':{'Nova':[],'GNU':[]}}
  def launch(exe):

@@ -1,4 +1,5 @@
 """Mesures appariées OD, verrou inter-chantiers, aucun résultat GNU simulé."""
+from paths import BUILD, ARCHIVES, HISTORICAL
 import json,os,pathlib,statistics,subprocess,sys,time,re,random,hashlib
 root=pathlib.Path(sys.argv[1]);lock=root.parent/'.qualification-utilitaires-exclusive.lock'
 from exclusive import exclusive
@@ -14,8 +15,8 @@ def external_workers():
  return found
 with exclusive('benchmark macOS'):
  if os.getloadavg()[0]>max(2,(os.cpu_count() or 1)/2):sys.exit('Différé : charge externe trop élevée.')
- dest=root/'build'/('od-benchmark-'+str(time.time_ns()));dest.mkdir(parents=True,exist_ok=True)
- (dest/'conditions.json').write_text(json.dumps({'load_before':os.getloadavg(),'cpu_count':os.cpu_count(),'started_ns':time.time_ns(),'binary_sha256':hashlib.sha256((root/'build/od-cargo/release/od').read_bytes()).hexdigest()},indent=2)+'\n')
+ dest=BUILD/('od-benchmark-'+str(time.time_ns()));dest.mkdir(parents=True,exist_ok=True)
+ (dest/'conditions.json').write_text(json.dumps({'load_before':os.getloadavg(),'cpu_count':os.cpu_count(),'started_ns':time.time_ns(),'binary_sha256':hashlib.sha256((BUILD/'od-cargo/release/od').read_bytes()).hexdigest()},indent=2)+'\n')
  # Deux instantanés système avant chronométrage ; aucune liste d'applications privées.
  activity=subprocess.check_output(['top','-l','2','-s','1','-n','0'],text=True,env=dict(os.environ,LC_ALL='C'))
  (dest/'activity-before.txt').write_text(activity)
@@ -23,7 +24,7 @@ with exclusive('benchmark macOS'):
  if not idle or float(idle[-1])<80:sys.exit('Différé : CPU externe trop occupé.')
  workers=external_workers();(dest/'external-workers-before.json').write_text(json.dumps(workers,indent=2)+'\n')
  if any(w['cpu_percent']>10 for w in workers):sys.exit('Différé : compilation ou QEMU externe actif.')
- results=[];env=dict(os.environ,LC_ALL='C');tools={'Nova':root/'build/od-cargo/release/od','GNU':pathlib.Path('/opt/homebrew/bin/god')}
+ results=[];env=dict(os.environ,LC_ALL='C');tools={'Nova':BUILD/'od-cargo/release/od','GNU':pathlib.Path('/opt/homebrew/bin/god')}
  workloads=[(128,['-t','x1'],'file'),(1048576,['-t','x1'],'file'),(1048576,['-t','fD'],'file'),(1048576,['-v','-t','o2'],'file'),(1048576,['-t','c'],'file'),(1048576,['-S','3'],'file'),(8388608,['-t','fD'],'file'),(8388608,['-t','x1'],'file'),(8388608,['-t','fD'],'pipe'),(8388608,['-t','x1'],'pipe')]
  if len(sys.argv)>2 and sys.argv[2]=='pipes':workloads=[w for w in workloads if w[2]=='pipe']
  for size,args,mode in workloads:

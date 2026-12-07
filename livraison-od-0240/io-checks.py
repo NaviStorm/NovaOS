@@ -1,7 +1,8 @@
 """Recettes originales : fichiers, locales, limites de sortie, documentation."""
+from paths import BUILD, ARCHIVES, HISTORICAL
 import hashlib,json,os,pathlib,resource,shutil,subprocess,sys,time
-root=pathlib.Path(sys.argv[1]);proof=root/'build'/('od-io-'+str(time.time_ns()));proof.mkdir()
-nova=root/'build/od-cargo/release/od';oracle=proof/'od';shutil.copy2('/opt/homebrew/bin/god',oracle)
+root=pathlib.Path(sys.argv[1]);proof=BUILD/('od-io-'+str(time.time_ns()));proof.mkdir()
+nova=BUILD/'od-cargo/release/od';oracle=proof/'od';shutil.copy2('/opt/homebrew/bin/god',oracle)
 assert nova.exists() and oracle.read_bytes()==pathlib.Path('/opt/homebrew/bin/god').read_bytes()
 plain=proof/'input';plain.write_bytes(bytes(range(256))*128)
 space=proof/'with space';space.write_bytes(b'abc\0')
@@ -50,7 +51,7 @@ try:
   observed=[];injected=[]
   for name,exe in [('nova',nova),('gnu',oracle)]:
    trace=proof/(name+'-'+mode+'.trace')
-   env=dict(os.environ,LC_ALL='C',DYLD_INSERT_LIBRARIES=str(root/'build/od-write-fault.dylib'),OD_TEST_WRITE_MODE=mode,OD_TEST_WRITE_TRACE=str(trace))
+   env=dict(os.environ,LC_ALL='C',DYLD_INSERT_LIBRARIES=str(BUILD/'od-write-fault.dylib'),OD_TEST_WRITE_MODE=mode,OD_TEST_WRITE_TRACE=str(trace))
    p=subprocess.run(['od','-An','-tx1'],executable=exe,input=bytes(range(256))*4,capture_output=True,env=env,timeout=15)
    stats=[int(x) for x in trace.read_text().split()] if trace.exists() else []
    injected.append(stats)
@@ -71,6 +72,6 @@ try:
      observed.append((p.returncode,p.stderr))
   rows.append({'io':mode,'pass':observed[0]==observed[1],'statuses':[x[0]for x in observed]})
 finally:denied.chmod(0o600)
-report={'test_script_sha256':hashlib.sha256(pathlib.Path(__file__).read_bytes()).hexdigest(),'fault_library_sha256':hashlib.sha256((root/'build/od-write-fault.dylib').read_bytes()).hexdigest(),'binary_sha256':hashlib.sha256(nova.read_bytes()).hexdigest(),'tests':rows,'failures':sum(r.get('pass') is False for r in rows)}
+report={'test_script_sha256':hashlib.sha256(pathlib.Path(__file__).read_bytes()).hexdigest(),'fault_library_sha256':hashlib.sha256((BUILD/'od-write-fault.dylib').read_bytes()).hexdigest(),'binary_sha256':hashlib.sha256(nova.read_bytes()).hexdigest(),'tests':rows,'failures':sum(r.get('pass') is False for r in rows)}
 (proof/'results.json').write_text(json.dumps(report,indent=2)+'\n');print('E/S et locales :',len(rows),'observations ;',report['failures'],'échecs ;',proof)
 sys.exit(bool(report['failures']))

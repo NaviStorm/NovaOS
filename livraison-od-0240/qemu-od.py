@@ -5,7 +5,7 @@ from exclusive import exclusive
 root=pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0,str(root/'novaOS/user/novaauth/service'))
 from paquet_qemu import Serial,prepare_vm,digest
-base=root.parent/'preuves-lancement-generique-elf/bail-novaauth-n13nye5a/final'
+base=HISTORICAL/'preuves-lancement-generique-elf/bail-novaauth-n13nye5a/final'
 reference=json.loads((root/'novaOS/docs/validation/bail-elf-0240.json').read_text())
 fixtures=pathlib.Path(sys.argv[1]);proof=pathlib.Path(sys.argv[2]);proof.mkdir(parents=True,exist_ok=False)
 data=(root/'livraison-od-0240/corpus-native.bin').read_bytes()

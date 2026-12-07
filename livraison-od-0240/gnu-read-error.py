@@ -1,9 +1,10 @@
 """Reproducteur original : stabilité de l'oracle après une erreur de lecture."""
+from paths import BUILD, ARCHIVES, HISTORICAL
 import hashlib,json,os,pathlib,subprocess,time
 from exclusive import exclusive
 root=pathlib.Path(__file__).resolve().parent.parent
 with exclusive('reproduction erreur de lecture GNU OD'):
- proof=root/'build'/('od-gnu-read-error-'+str(time.time_ns()));proof.mkdir()
+ proof=BUILD/('od-gnu-read-error-'+str(time.time_ns()));proof.mkdir()
  source=proof/'input';source.write_bytes(bytes(range(256)))
  oracle=pathlib.Path('/opt/homebrew/bin/god')
  library=proof/'allocator.dylib'

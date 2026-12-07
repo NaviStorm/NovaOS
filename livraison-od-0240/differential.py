@@ -1,7 +1,8 @@
 """Tests originaux MIT ; oracle GNU exécuté, aucun test GNU recopié."""
+from paths import BUILD, ARCHIVES, HISTORICAL
 import itertools,json,os,pathlib,random,subprocess,sys,shutil,time,hashlib,struct
-root=pathlib.Path(sys.argv[1]);nova=root/'build/od-cargo/release/od'
-proof=root/'build'/('od-tests-'+str(time.time_ns()));proof.mkdir(parents=True,exist_ok=True)
+root=pathlib.Path(sys.argv[1]);nova=BUILD/'od-cargo/release/od'
+proof=BUILD/('od-tests-'+str(time.time_ns()));proof.mkdir(parents=True,exist_ok=True)
 oracle=proof/'oracle'/'od';oracle.parent.mkdir(exist_ok=True);shutil.copy2('/opt/homebrew/bin/god',oracle) if not oracle.exists() else None
 assert oracle.read_bytes()==pathlib.Path('/opt/homebrew/bin/god').read_bytes()
 seed=2700240;rng=random.Random(seed)

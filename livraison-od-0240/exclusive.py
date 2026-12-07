@@ -3,6 +3,8 @@ import contextlib,datetime,json,os,pathlib,subprocess,sys,select
 LOCK=pathlib.Path('/Users/thierry/SynologyDrive/Personnel/StudioProjects/OS-worktrees/.qualification-utilitaires-exclusive.lock')
 @contextlib.contextmanager
 def exclusive(action):
+ from paths import prepare
+ prepare()
  # Attente sur événement de suppression, sans scrutation active ni réservation.
  while True:
   try:LOCK.mkdir();break
