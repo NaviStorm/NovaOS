@@ -1,0 +1,1964 @@
+{
+  "documents": {
+    "assembly-specific:novaOS/docs/architecture-ethernet/reseau-configurable.en.md": {
+      "decision": "preserve",
+      "digest_mentions": [
+        "base:components/novasdk.lock.json",
+        "base:components/raccordement/novasdk/retrait/files.json",
+        "base:components/raccordement/novashell/retrait/evidence/comparison.json"
+      ],
+      "document": "https://github.com/NovaOS-Foundation/NovaSDK/blob/df8e59aafca7ca75aa57413f09644721fd7a99ec/novaOS/docs/architecture-ethernet/reseau-configurable.en.md",
+      "owner": "NovaOS-Foundation/NovaSDK",
+      "reason": "campaign or recorded digest",
+      "revision": "df8e59aafca7ca75aa57413f09644721fd7a99ec",
+      "sha256": "38429afa5575f2377d293969bfc499bd35fd14b57b396b3f5e4a1066e45c9a01"
+    },
+    "assembly-specific:novaOS/docs/architecture-ethernet/reseau-configurable.md": {
+      "decision": "preserve",
+      "digest_mentions": [
+        "base:components/novasdk.lock.json",
+        "base:components/raccordement/novasdk/retrait/files.json",
+        "base:components/raccordement/novashell/retrait/evidence/comparison.json"
+      ],
+      "document": "https://github.com/NovaOS-Foundation/NovaSDK/blob/df8e59aafca7ca75aa57413f09644721fd7a99ec/novaOS/docs/architecture-ethernet/reseau-configurable.md",
+      "owner": "NovaOS-Foundation/NovaSDK",
+      "reason": "campaign or recorded digest",
+      "revision": "df8e59aafca7ca75aa57413f09644721fd7a99ec",
+      "sha256": "550fbdc6dfe5439d97c45f01a7cd204bc0a75769c8d2e6fc88bbfb2fde3f9d1d"
+    },
+    "assembly-specific:novaOS/docs/architecture-ethernet/tcp-natif.en.md": {
+      "decision": "preserve",
+      "digest_mentions": [
+        "base:components/novasdk.lock.json",
+        "base:components/raccordement/novasdk/retrait/files.json"
+      ],
+      "document": "https://github.com/NovaOS-Foundation/NovaSDK/blob/df8e59aafca7ca75aa57413f09644721fd7a99ec/novaOS/docs/architecture-ethernet/tcp-natif.en.md",
+      "owner": "NovaOS-Foundation/NovaSDK",
+      "reason": "campaign or recorded digest",
+      "revision": "df8e59aafca7ca75aa57413f09644721fd7a99ec",
+      "sha256": "283508c474f33a356b242837db5bfba117d5cfc1b9322ff5fe249c9df4ce008f"
+    },
+    "assembly-specific:novaOS/docs/architecture-ethernet/tcp-natif.md": {
+      "decision": "preserve",
+      "digest_mentions": [
+        "base:components/novasdk.lock.json",
+        "base:components/raccordement/novasdk/retrait/files.json"
+      ],
+      "document": "https://github.com/NovaOS-Foundation/NovaSDK/blob/df8e59aafca7ca75aa57413f09644721fd7a99ec/novaOS/docs/architecture-ethernet/tcp-natif.md",
+      "owner": "NovaOS-Foundation/NovaSDK",
+      "reason": "campaign or recorded digest",
+      "revision": "df8e59aafca7ca75aa57413f09644721fd7a99ec",
+      "sha256": "92110d92864776811433f88b619b3b0782513ca9ae6fc2592d5d11889a9e0c3e"
+    },
+    "assembly-specific:novaOS/docs/registre-abi.md": {
+      "decision": "preserve",
+      "digest_mentions": [
+        "base:components/novasdk.lock.json",
+        "base:components/raccordement/novasdk/retrait/files.json",
+        "base:components/raccordement/novashell/retrait/evidence/comparison.json"
+      ],
+      "document": "https://github.com/NovaOS-Foundation/NovaSDK/blob/df8e59aafca7ca75aa57413f09644721fd7a99ec/novaOS/docs/registre-abi.md",
+      "owner": "NovaOS-Foundation/NovaSDK",
+      "reason": "campaign or recorded digest",
+      "revision": "df8e59aafca7ca75aa57413f09644721fd7a99ec",
+      "sha256": "42302e500aed35f988a7ca8b93471b88d3ceb09fc0574ed678323b03c69b076f"
+    },
+    "base:novaOS/docs/architecture-ethernet/contrat-v1-phase2.md": {
+      "decision": "preserve",
+      "digest_mentions": [],
+      "document": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/docs/architecture-ethernet/contrat-v1-phase2.md",
+      "owner": "NaviStorm/NovaOS",
+      "reason": "Phase 2 versioned private wire contract. The original normative codec must remain identifiable.",
+      "revision": "cebbfd50aafe000a883280943764f1b243cb7ea3",
+      "sha256": "8664e02870ef60b615e117fe64243ead9b35d9c00d2f19e9b634605e9af4c588"
+    },
+    "base:novaOS/docs/architecture-ethernet/ipv4-icmp.en.md": {
+      "decision": "preserve",
+      "digest_mentions": [],
+      "document": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/docs/architecture-ethernet/ipv4-icmp.en.md",
+      "owner": "NaviStorm/NovaOS",
+      "reason": "Nine-boot IPv4/ICMP campaign, English record.",
+      "revision": "cebbfd50aafe000a883280943764f1b243cb7ea3",
+      "sha256": "c5a43a7d09a9617aafb1a0eccbd975097c7e5e4ea110ca60e8f1b4d46ff62c84"
+    },
+    "base:novaOS/docs/architecture-ethernet/ipv4-icmp.md": {
+      "decision": "preserve",
+      "digest_mentions": [],
+      "document": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/docs/architecture-ethernet/ipv4-icmp.md",
+      "owner": "NaviStorm/NovaOS",
+      "reason": "Nine-boot IPv4/ICMP campaign, French record.",
+      "revision": "cebbfd50aafe000a883280943764f1b243cb7ea3",
+      "sha256": "bce276c91a7bfe23f1f3b69b33fe7981ea9780c02e248ff9cc805baa94bc1950"
+    },
+    "base:novaOS/docs/architecture-ethernet/phase2.md": {
+      "decision": "preserve",
+      "digest_mentions": [],
+      "document": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/docs/architecture-ethernet/phase2.md",
+      "owner": "NaviStorm/NovaOS",
+      "reason": "Phase 2 transport decision and qualification record.",
+      "revision": "cebbfd50aafe000a883280943764f1b243cb7ea3",
+      "sha256": "7d493a897b21957b7c9548ab8c356db4f50c0a4e9f03990ce709adce94b990ab"
+    },
+    "base:novaOS/docs/architecture-ethernet/phase3.md": {
+      "decision": "preserve",
+      "digest_mentions": [
+        "base:components/raccordement/novadrivers/retrait/links.json",
+        "base:components/raccordement/novakernel/retrait/SHA256SUMS"
+      ],
+      "document": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/docs/architecture-ethernet/phase3.md",
+      "owner": "NaviStorm/NovaOS",
+      "reason": "campaign or recorded digest",
+      "revision": "cebbfd50aafe000a883280943764f1b243cb7ea3",
+      "sha256": "770a1afdd9fdd1ee9426fdd52aac6bd8b98d6a88f0360ac7acbd65777d07a725"
+    },
+    "base:novaOS/docs/architecture-ethernet/phase3b.md": {
+      "decision": "preserve",
+      "digest_mentions": [
+        "base:components/raccordement/novadrivers/retrait/links.json"
+      ],
+      "document": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/docs/architecture-ethernet/phase3b.md",
+      "owner": "NaviStorm/NovaOS",
+      "reason": "campaign or recorded digest",
+      "revision": "cebbfd50aafe000a883280943764f1b243cb7ea3",
+      "sha256": "b699a36d9c97a0f0fa16eed102538f5db0f6e85494c50597923bb8a37b076ce3"
+    },
+    "base:novaOS/docs/architecture-ethernet/phase3e.md": {
+      "decision": "preserve",
+      "digest_mentions": [
+        "base:components/raccordement/novakernel/retrait/SHA256SUMS"
+      ],
+      "document": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/docs/architecture-ethernet/phase3e.md",
+      "owner": "NaviStorm/NovaOS",
+      "reason": "campaign or recorded digest",
+      "revision": "cebbfd50aafe000a883280943764f1b243cb7ea3",
+      "sha256": "e8571ef45c41deeb2d7611989455f61fc27cf971b99372aea3d22fdecfa9046a"
+    },
+    "base:novaOS/docs/architecture-ethernet/reseau-configurable.en.md": {
+      "decision": "preserve",
+      "digest_mentions": [
+        "base:components/raccordement/novasdk/retrait/SHA256SUMS",
+        "base:components/raccordement/novashell/evidence/consumers.json",
+        "base:components/raccordement/novashell/retrait/decisions.json",
+        "base:components/raccordement/novashell/retrait/evidence/comparison.json"
+      ],
+      "document": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/docs/architecture-ethernet/reseau-configurable.en.md",
+      "owner": "NaviStorm/NovaOS",
+      "reason": "campaign or recorded digest",
+      "revision": "cebbfd50aafe000a883280943764f1b243cb7ea3",
+      "sha256": "ff417292d4cb7c8f93e6ccdb621c7c1fd9941a1afce6e54ca649802a7d229c97"
+    },
+    "base:novaOS/docs/architecture-ethernet/reseau-configurable.md": {
+      "decision": "preserve",
+      "digest_mentions": [
+        "base:components/raccordement/novasdk/retrait/SHA256SUMS",
+        "base:components/raccordement/novashell/evidence/consumers.json",
+        "base:components/raccordement/novashell/retrait/decisions.json",
+        "base:components/raccordement/novashell/retrait/evidence/comparison.json"
+      ],
+      "document": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/docs/architecture-ethernet/reseau-configurable.md",
+      "owner": "NaviStorm/NovaOS",
+      "reason": "campaign or recorded digest",
+      "revision": "cebbfd50aafe000a883280943764f1b243cb7ea3",
+      "sha256": "12f10272cc0ac39198ce555c8e422680c3b00b9964acb53ffac1244de4fee8b3"
+    },
+    "base:novaOS/docs/architecture-ethernet/socle-reseau.en.md": {
+      "decision": "preserve",
+      "digest_mentions": [
+        "base:components/raccordement/novakernel/retrait/SHA256SUMS"
+      ],
+      "document": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/docs/architecture-ethernet/socle-reseau.en.md",
+      "owner": "NaviStorm/NovaOS",
+      "reason": "campaign or recorded digest",
+      "revision": "cebbfd50aafe000a883280943764f1b243cb7ea3",
+      "sha256": "5981827f010fee47b503b77387e2bb36ccf6d1b38e6ea60f47d75bb3c7be730f"
+    },
+    "base:novaOS/docs/architecture-ethernet/socle-reseau.md": {
+      "decision": "preserve",
+      "digest_mentions": [
+        "base:components/raccordement/novakernel/retrait/SHA256SUMS"
+      ],
+      "document": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/docs/architecture-ethernet/socle-reseau.md",
+      "owner": "NaviStorm/NovaOS",
+      "reason": "campaign or recorded digest",
+      "revision": "cebbfd50aafe000a883280943764f1b243cb7ea3",
+      "sha256": "33df50595c8afa4083d2aa407f66c4fda503b6aec02d8775c8a30b0cbe459ee6"
+    },
+    "base:novaOS/docs/architecture-ethernet/tcp-natif.en.md": {
+      "decision": "preserve",
+      "digest_mentions": [
+        "base:components/raccordement/novakernel/retrait/links.json",
+        "base:components/raccordement/novasdk/retrait/SHA256SUMS"
+      ],
+      "document": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/docs/architecture-ethernet/tcp-natif.en.md",
+      "owner": "NaviStorm/NovaOS",
+      "reason": "campaign or recorded digest",
+      "revision": "cebbfd50aafe000a883280943764f1b243cb7ea3",
+      "sha256": "8ecbf08bb1c08c3d377ae9d1404997ca40b3844db11ea9090f6c19af1ff1588c"
+    },
+    "base:novaOS/docs/architecture-ethernet/tcp-natif.md": {
+      "decision": "preserve",
+      "digest_mentions": [
+        "base:components/raccordement/novakernel/retrait/links.json",
+        "base:components/raccordement/novasdk/retrait/SHA256SUMS"
+      ],
+      "document": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/docs/architecture-ethernet/tcp-natif.md",
+      "owner": "NaviStorm/NovaOS",
+      "reason": "campaign or recorded digest",
+      "revision": "cebbfd50aafe000a883280943764f1b243cb7ea3",
+      "sha256": "3f684e963347ac225187f5e15624705f9c58e7a536de728f348a48ea946cdc4d"
+    },
+    "base:novaOS/docs/reconciliation-v0300/cryptographie/README.en.md": {
+      "decision": "preserve",
+      "digest_mentions": [
+        "base:components/raccordement/novadrivers/retrait/links.json",
+        "base:components/raccordement/novakernel/retrait/SHA256SUMS"
+      ],
+      "document": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/docs/reconciliation-v0300/cryptographie/README.en.md",
+      "owner": "NaviStorm/NovaOS",
+      "reason": "campaign or recorded digest",
+      "revision": "cebbfd50aafe000a883280943764f1b243cb7ea3",
+      "sha256": "ad80f8575cf1766770ef2e259aa9001d6ffbd544fe1d21f9e3981dc198b02ccb"
+    },
+    "base:novaOS/docs/reconciliation-v0300/cryptographie/README.md": {
+      "decision": "preserve",
+      "digest_mentions": [
+        "base:components/raccordement/novadrivers/retrait/links.json",
+        "base:components/raccordement/novakernel/retrait/SHA256SUMS"
+      ],
+      "document": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/docs/reconciliation-v0300/cryptographie/README.md",
+      "owner": "NaviStorm/NovaOS",
+      "reason": "campaign or recorded digest",
+      "revision": "cebbfd50aafe000a883280943764f1b243cb7ea3",
+      "sha256": "ae42c61d24ac0cf691dcd907d09eb771dae2d81430089ef4d451ed476b18e571"
+    },
+    "base:novaOS/docs/registre-abi.md": {
+      "decision": "preserve",
+      "digest_mentions": [
+        "base:components/raccordement/novakernel/retrait/links.json",
+        "base:components/raccordement/novasdk/retrait/SHA256SUMS",
+        "base:components/raccordement/novashell/evidence/consumers.json",
+        "base:components/raccordement/novashell/retrait/decisions.json",
+        "base:components/raccordement/novashell/retrait/evidence/comparison.json"
+      ],
+      "document": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/docs/registre-abi.md",
+      "owner": "NaviStorm/NovaOS",
+      "reason": "campaign or recorded digest",
+      "revision": "cebbfd50aafe000a883280943764f1b243cb7ea3",
+      "sha256": "ab430a2102986766bff735818f8c651e844c3846b3942a11f0f7aa5459326b6a"
+    },
+    "base:novaOS/docs/validation/reseau-configurable/README.en.md": {
+      "decision": "preserve",
+      "digest_mentions": [],
+      "document": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/docs/validation/reseau-configurable/README.en.md",
+      "owner": "NaviStorm/NovaOS",
+      "reason": "campaign or recorded digest",
+      "revision": "cebbfd50aafe000a883280943764f1b243cb7ea3",
+      "sha256": "62d395d0874768d7eb23bd6cf666e45f55f7ad53f1451e854d5d254d9fbb9daa"
+    },
+    "base:novaOS/docs/validation/reseau-configurable/README.md": {
+      "decision": "preserve",
+      "digest_mentions": [],
+      "document": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/docs/validation/reseau-configurable/README.md",
+      "owner": "NaviStorm/NovaOS",
+      "reason": "campaign or recorded digest",
+      "revision": "cebbfd50aafe000a883280943764f1b243cb7ea3",
+      "sha256": "ad47a99d2fd6ab5e78653e858386662270ad85fcf802c51e96a39dc6af26b648"
+    }
+  },
+  "links": [
+    {
+      "anchor": "",
+      "document": "base:novaOS/docs/architecture-ethernet/contrat-v1-phase2.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/tests/ethernet_v1/wire.rs",
+      "index": 0,
+      "original": "../../tests/ethernet_v1/wire.rs",
+      "path": "novaOS/tests/ethernet_v1/wire.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/tests/ethernet_v1/wire.rs",
+      "sha256": "fc80381fbc5be2a68f1c3c915abb91fc6903f1a610fb0481f085157f1ea51d10",
+      "source": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/docs/architecture-ethernet/contrat-v1-phase2.md#L3"
+    },
+    {
+      "anchor": "",
+      "document": "base:novaOS/docs/architecture-ethernet/contrat-v1-phase2.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/tests/ethernet_v1/protocol.rs",
+      "index": 1,
+      "original": "../../tests/ethernet_v1/protocol.rs",
+      "path": "novaOS/tests/ethernet_v1/protocol.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/tests/ethernet_v1/protocol.rs",
+      "sha256": "c8d09ec193e008ce10c7c595c29aef2687938079e5e3e421394bbc2df122b04a",
+      "source": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/docs/architecture-ethernet/contrat-v1-phase2.md#L3"
+    },
+    {
+      "anchor": "",
+      "document": "base:novaOS/docs/architecture-ethernet/contrat-v1-phase2.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/tests/ethernet_v1/lib.rs",
+      "index": 2,
+      "original": "../../tests/ethernet_v1/lib.rs",
+      "path": "novaOS/tests/ethernet_v1/lib.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/tests/ethernet_v1/lib.rs",
+      "sha256": "c9a575e609d2d0acfa141671a00b1f3a0fe508217ab6c816a47441df69ea55e4",
+      "source": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/docs/architecture-ethernet/contrat-v1-phase2.md#L3"
+    },
+    {
+      "anchor": "",
+      "document": "base:novaOS/docs/architecture-ethernet/contrat-v1-phase2.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/tests/ethernet_v1/vecteurs.bin",
+      "index": 3,
+      "original": "../../tests/ethernet_v1/vecteurs.bin",
+      "path": "novaOS/tests/ethernet_v1/vecteurs.bin",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/tests/ethernet_v1/vecteurs.bin",
+      "sha256": "eabdfadfaf11e3b6256518f93779dde1bc83fdbe840909339573908191653d8a",
+      "source": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/docs/architecture-ethernet/contrat-v1-phase2.md#L34"
+    },
+    {
+      "anchor": "",
+      "document": "base:novaOS/docs/architecture-ethernet/contrat-v1-phase2.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/tests/ethernet_v1/vecteurs.py",
+      "index": 4,
+      "original": "../../tests/ethernet_v1/vecteurs.py",
+      "path": "novaOS/tests/ethernet_v1/vecteurs.py",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/tests/ethernet_v1/vecteurs.py",
+      "sha256": "617bb1600d6583008ce141b039d1e5fb2bc62ba1e55b35d326e3d338afeb177e",
+      "source": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/docs/architecture-ethernet/contrat-v1-phase2.md#L34"
+    },
+    {
+      "anchor": "",
+      "document": "base:novaOS/docs/architecture-ethernet/ipv4-icmp.en.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/user/ethernet/ipv4.rs",
+      "index": 5,
+      "original": "../../user/ethernet/ipv4.rs",
+      "path": "novaOS/user/ethernet/ipv4.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/user/ethernet/ipv4.rs",
+      "sha256": "67fe2d983ce8fee87d31934df04fcf88d1d2a0be9f38986ed3741f8e37ce7f91",
+      "source": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/docs/architecture-ethernet/ipv4-icmp.en.md#L12"
+    },
+    {
+      "anchor": "",
+      "document": "base:novaOS/docs/architecture-ethernet/ipv4-icmp.en.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/user/ethernet/echo_state.rs",
+      "index": 6,
+      "original": "../../user/ethernet/echo_state.rs",
+      "path": "novaOS/user/ethernet/echo_state.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/user/ethernet/echo_state.rs",
+      "sha256": "f1a720d18a97d1385a526629ce33d2077de35ec9b67ddda9b00e838bce85ec8d",
+      "source": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/docs/architecture-ethernet/ipv4-icmp.en.md#L12"
+    },
+    {
+      "anchor": "",
+      "document": "base:novaOS/docs/architecture-ethernet/ipv4-icmp.en.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/user/ethernet/echo.rs",
+      "index": 7,
+      "original": "../../user/ethernet/echo.rs",
+      "path": "novaOS/user/ethernet/echo.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/user/ethernet/echo.rs",
+      "sha256": "d51e494fa35fd0645978df4f62c1f4a46b349be5199173640b323713f203b422",
+      "source": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/docs/architecture-ethernet/ipv4-icmp.en.md#L12"
+    },
+    {
+      "anchor": "",
+      "document": "base:novaOS/docs/architecture-ethernet/ipv4-icmp.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/user/ethernet/ipv4.rs",
+      "index": 8,
+      "original": "../../user/ethernet/ipv4.rs",
+      "path": "novaOS/user/ethernet/ipv4.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/user/ethernet/ipv4.rs",
+      "sha256": "67fe2d983ce8fee87d31934df04fcf88d1d2a0be9f38986ed3741f8e37ce7f91",
+      "source": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/docs/architecture-ethernet/ipv4-icmp.md#L12"
+    },
+    {
+      "anchor": "",
+      "document": "base:novaOS/docs/architecture-ethernet/ipv4-icmp.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/user/ethernet/echo_state.rs",
+      "index": 9,
+      "original": "../../user/ethernet/echo_state.rs",
+      "path": "novaOS/user/ethernet/echo_state.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/user/ethernet/echo_state.rs",
+      "sha256": "f1a720d18a97d1385a526629ce33d2077de35ec9b67ddda9b00e838bce85ec8d",
+      "source": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/docs/architecture-ethernet/ipv4-icmp.md#L12"
+    },
+    {
+      "anchor": "",
+      "document": "base:novaOS/docs/architecture-ethernet/ipv4-icmp.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/user/ethernet/echo.rs",
+      "index": 10,
+      "original": "../../user/ethernet/echo.rs",
+      "path": "novaOS/user/ethernet/echo.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/user/ethernet/echo.rs",
+      "sha256": "d51e494fa35fd0645978df4f62c1f4a46b349be5199173640b323713f203b422",
+      "source": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/docs/architecture-ethernet/ipv4-icmp.md#L12"
+    },
+    {
+      "anchor": "",
+      "document": "base:novaOS/docs/architecture-ethernet/phase2.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/tests/ethernet_v1/lib.rs",
+      "index": 11,
+      "original": "../../tests/ethernet_v1/lib.rs",
+      "path": "novaOS/tests/ethernet_v1/lib.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/tests/ethernet_v1/lib.rs",
+      "sha256": "c9a575e609d2d0acfa141671a00b1f3a0fe508217ab6c816a47441df69ea55e4",
+      "source": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/docs/architecture-ethernet/phase2.md#L22"
+    },
+    {
+      "anchor": "",
+      "document": "base:novaOS/docs/architecture-ethernet/phase2.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/tests/ethernet_v1/transport.rs",
+      "index": 12,
+      "original": "../../tests/ethernet_v1/transport.rs",
+      "path": "novaOS/tests/ethernet_v1/transport.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/tests/ethernet_v1/transport.rs",
+      "sha256": "2fe15500f44914c1f257342ef1ec01ca0868a1bfcc1c2a696fd1ec7fd8825697",
+      "source": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/docs/architecture-ethernet/phase2.md#L22"
+    },
+    {
+      "anchor": "",
+      "document": "base:novaOS/docs/architecture-ethernet/phase2.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/tests/ethernet_v1/tests.rs",
+      "index": 13,
+      "original": "../../tests/ethernet_v1/tests.rs",
+      "path": "novaOS/tests/ethernet_v1/tests.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/tests/ethernet_v1/tests.rs",
+      "sha256": "e2530f1e78d5558e035f2b2c6c834520c18a92f3b98fb4d47c7bbeb7bdb1e7e1",
+      "source": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/docs/architecture-ethernet/phase2.md#L24"
+    },
+    {
+      "anchor": "",
+      "document": "base:novaOS/docs/architecture-ethernet/phase2.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/tests/ethernet_v1/vecteurs.bin",
+      "index": 14,
+      "original": "../../tests/ethernet_v1/vecteurs.bin",
+      "path": "novaOS/tests/ethernet_v1/vecteurs.bin",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/tests/ethernet_v1/vecteurs.bin",
+      "sha256": "eabdfadfaf11e3b6256518f93779dde1bc83fdbe840909339573908191653d8a",
+      "source": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/docs/architecture-ethernet/phase2.md#L24"
+    },
+    {
+      "anchor": "",
+      "document": "base:novaOS/docs/architecture-ethernet/phase2.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/tests/ethernet_v1/usage_darwin.c",
+      "index": 15,
+      "original": "../../tests/ethernet_v1/usage_darwin.c",
+      "path": "novaOS/tests/ethernet_v1/usage_darwin.c",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/tests/ethernet_v1/usage_darwin.c",
+      "sha256": "ea5d1d8a8a6d6bda35b854fbedc665198cbc84dd48b889c533251c04b01985cc",
+      "source": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/docs/architecture-ethernet/phase2.md#L45"
+    },
+    {
+      "anchor": "",
+      "document": "base:novaOS/docs/architecture-ethernet/phase3.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/user/ethernet/service.rs",
+      "index": 16,
+      "original": "../../user/ethernet/service.rs",
+      "path": "novaOS/user/ethernet/service.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/user/ethernet/service.rs",
+      "sha256": "fb122803d38d75e5441beae2cac9f0144ad463fc1505af785937f3a6ae1fcfef",
+      "source": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/docs/architecture-ethernet/phase3.md#L17"
+    },
+    {
+      "anchor": "",
+      "document": "base:novaOS/docs/architecture-ethernet/phase3.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/user/ethernet/backend.rs",
+      "index": 17,
+      "original": "../../user/ethernet/backend.rs",
+      "path": "novaOS/user/ethernet/backend.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/user/ethernet/backend.rs",
+      "sha256": "7dfc61c085c8c32d7023d9570a25a237119c3df03d0961407fa70346e690b1e5",
+      "source": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/docs/architecture-ethernet/phase3.md#L17"
+    },
+    {
+      "anchor": "",
+      "document": "base:novaOS/docs/architecture-ethernet/phase3b.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/user/ethernet/canal.rs",
+      "index": 18,
+      "original": "../../user/ethernet/canal.rs",
+      "path": "novaOS/user/ethernet/canal.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/user/ethernet/canal.rs",
+      "sha256": "7939d3ae022cba0c1a9adf4eb432c329bc59a9323d968494fa831a3a180414c6",
+      "source": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/docs/architecture-ethernet/phase3b.md#L198"
+    },
+    {
+      "anchor": "",
+      "document": "base:novaOS/docs/architecture-ethernet/phase3b.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/user/ethernet/service.rs",
+      "index": 19,
+      "original": "../../user/ethernet/service.rs",
+      "path": "novaOS/user/ethernet/service.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/user/ethernet/service.rs",
+      "sha256": "fb122803d38d75e5441beae2cac9f0144ad463fc1505af785937f3a6ae1fcfef",
+      "source": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/docs/architecture-ethernet/phase3b.md#L198"
+    },
+    {
+      "anchor": "",
+      "document": "base:novaOS/docs/architecture-ethernet/phase3b.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/tests/ethernet_v1/lib.rs",
+      "index": 20,
+      "original": "../../tests/ethernet_v1/lib.rs",
+      "path": "novaOS/tests/ethernet_v1/lib.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/tests/ethernet_v1/lib.rs",
+      "sha256": "c9a575e609d2d0acfa141671a00b1f3a0fe508217ab6c816a47441df69ea55e4",
+      "source": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/docs/architecture-ethernet/phase3b.md#L198"
+    },
+    {
+      "anchor": "",
+      "document": "base:novaOS/docs/architecture-ethernet/phase3e.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/user/ethernet/client.rs",
+      "index": 21,
+      "original": "../../user/ethernet/client.rs",
+      "path": "novaOS/user/ethernet/client.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/user/ethernet/client.rs",
+      "sha256": "a6e46168f606b540b59b72f40a30219b0f8db6e83b64efc3d0dec35c0c8fdd40",
+      "source": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/docs/architecture-ethernet/phase3e.md#L13"
+    },
+    {
+      "anchor": "",
+      "document": "base:novaOS/docs/architecture-ethernet/reseau-configurable.en.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/user/ethernet/config_service.rs",
+      "index": 22,
+      "original": "../../user/ethernet/config_service.rs",
+      "path": "novaOS/user/ethernet/config_service.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/user/ethernet/config_service.rs",
+      "sha256": "4580779d74eea9b99ff2e380da17476d25da9545311fa55a84d8e061d6c5a904",
+      "source": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/docs/architecture-ethernet/reseau-configurable.en.md#L31"
+    },
+    {
+      "anchor": "",
+      "document": "base:novaOS/docs/architecture-ethernet/reseau-configurable.en.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/user/ethernet/config_hub.rs",
+      "index": 23,
+      "original": "../../user/ethernet/config_hub.rs",
+      "path": "novaOS/user/ethernet/config_hub.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/user/ethernet/config_hub.rs",
+      "sha256": "8f7d143772e3bf14cf8bb8228577f55c0f24a0e7c0f5ac18668d5eb25fa939c6",
+      "source": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/docs/architecture-ethernet/reseau-configurable.en.md#L31"
+    },
+    {
+      "anchor": "",
+      "document": "base:novaOS/docs/architecture-ethernet/reseau-configurable.en.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/user/ethernet/routing.rs",
+      "index": 24,
+      "original": "../../user/ethernet/routing.rs",
+      "path": "novaOS/user/ethernet/routing.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/user/ethernet/routing.rs",
+      "sha256": "92e7775f81c2b246d5795101af02f7069dcb1d98631b7ee6df0cb7a6597d4eb4",
+      "source": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/docs/architecture-ethernet/reseau-configurable.en.md#L35"
+    },
+    {
+      "anchor": "",
+      "document": "base:novaOS/docs/architecture-ethernet/reseau-configurable.en.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/user/ethernet/port_pool.rs",
+      "index": 25,
+      "original": "../../user/ethernet/port_pool.rs",
+      "path": "novaOS/user/ethernet/port_pool.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/user/ethernet/port_pool.rs",
+      "sha256": "f75a15d6ff938c9fa07dba0d199ff45aff27c5e7b3ead2f57589525c1d86b36e",
+      "source": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/docs/architecture-ethernet/reseau-configurable.en.md#L46"
+    },
+    {
+      "anchor": "",
+      "document": "base:novaOS/docs/architecture-ethernet/reseau-configurable.en.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/user/ethernet/config_app.rs",
+      "index": 26,
+      "original": "../../user/ethernet/config_app.rs",
+      "path": "novaOS/user/ethernet/config_app.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/user/ethernet/config_app.rs",
+      "sha256": "7417e6c52263c38d8a69648a5b572aedc495d90e8945089ac3c8e312875f1a4c",
+      "source": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/docs/architecture-ethernet/reseau-configurable.en.md#L50"
+    },
+    {
+      "anchor": "",
+      "document": "base:novaOS/docs/architecture-ethernet/reseau-configurable.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/user/ethernet/config_service.rs",
+      "index": 27,
+      "original": "../../user/ethernet/config_service.rs",
+      "path": "novaOS/user/ethernet/config_service.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/user/ethernet/config_service.rs",
+      "sha256": "4580779d74eea9b99ff2e380da17476d25da9545311fa55a84d8e061d6c5a904",
+      "source": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/docs/architecture-ethernet/reseau-configurable.md#L31"
+    },
+    {
+      "anchor": "",
+      "document": "base:novaOS/docs/architecture-ethernet/reseau-configurable.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/user/ethernet/config_hub.rs",
+      "index": 28,
+      "original": "../../user/ethernet/config_hub.rs",
+      "path": "novaOS/user/ethernet/config_hub.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/user/ethernet/config_hub.rs",
+      "sha256": "8f7d143772e3bf14cf8bb8228577f55c0f24a0e7c0f5ac18668d5eb25fa939c6",
+      "source": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/docs/architecture-ethernet/reseau-configurable.md#L31"
+    },
+    {
+      "anchor": "",
+      "document": "base:novaOS/docs/architecture-ethernet/reseau-configurable.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/user/ethernet/routing.rs",
+      "index": 29,
+      "original": "../../user/ethernet/routing.rs",
+      "path": "novaOS/user/ethernet/routing.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/user/ethernet/routing.rs",
+      "sha256": "92e7775f81c2b246d5795101af02f7069dcb1d98631b7ee6df0cb7a6597d4eb4",
+      "source": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/docs/architecture-ethernet/reseau-configurable.md#L35"
+    },
+    {
+      "anchor": "",
+      "document": "base:novaOS/docs/architecture-ethernet/reseau-configurable.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/user/ethernet/port_pool.rs",
+      "index": 30,
+      "original": "../../user/ethernet/port_pool.rs",
+      "path": "novaOS/user/ethernet/port_pool.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/user/ethernet/port_pool.rs",
+      "sha256": "f75a15d6ff938c9fa07dba0d199ff45aff27c5e7b3ead2f57589525c1d86b36e",
+      "source": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/docs/architecture-ethernet/reseau-configurable.md#L46"
+    },
+    {
+      "anchor": "",
+      "document": "base:novaOS/docs/architecture-ethernet/reseau-configurable.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/user/ethernet/config_app.rs",
+      "index": 31,
+      "original": "../../user/ethernet/config_app.rs",
+      "path": "novaOS/user/ethernet/config_app.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/user/ethernet/config_app.rs",
+      "sha256": "7417e6c52263c38d8a69648a5b572aedc495d90e8945089ac3c8e312875f1a4c",
+      "source": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/docs/architecture-ethernet/reseau-configurable.md#L50"
+    },
+    {
+      "anchor": "",
+      "document": "base:novaOS/docs/architecture-ethernet/socle-reseau.en.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/user/ethernet/net_wire.rs",
+      "index": 32,
+      "original": "../../user/ethernet/net_wire.rs",
+      "path": "novaOS/user/ethernet/net_wire.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/user/ethernet/net_wire.rs",
+      "sha256": "cba7a0a8b59b111cd4746f62c9692c803b7be46d58d414363814f2902a57ae7b",
+      "source": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/docs/architecture-ethernet/socle-reseau.en.md#L7"
+    },
+    {
+      "anchor": "",
+      "document": "base:novaOS/docs/architecture-ethernet/socle-reseau.en.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/tests/ethernet_v1/pair_socle.py",
+      "index": 33,
+      "original": "../../tests/ethernet_v1/pair_socle.py",
+      "path": "novaOS/tests/ethernet_v1/pair_socle.py",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/tests/ethernet_v1/pair_socle.py",
+      "sha256": "014461d8d992add6aa4e5d7aff19592a3ac98db28747c4130688aee227c90578",
+      "source": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/docs/architecture-ethernet/socle-reseau.en.md#L7"
+    },
+    {
+      "anchor": "",
+      "document": "base:novaOS/docs/architecture-ethernet/socle-reseau.en.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/user/ethernet/service.rs",
+      "index": 34,
+      "original": "../../user/ethernet/service.rs",
+      "path": "novaOS/user/ethernet/service.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/user/ethernet/service.rs",
+      "sha256": "fb122803d38d75e5441beae2cac9f0144ad463fc1505af785937f3a6ae1fcfef",
+      "source": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/docs/architecture-ethernet/socle-reseau.en.md#L9"
+    },
+    {
+      "anchor": "",
+      "document": "base:novaOS/docs/architecture-ethernet/socle-reseau.en.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/user/ethernet/net_stack.rs",
+      "index": 35,
+      "original": "../../user/ethernet/net_stack.rs",
+      "path": "novaOS/user/ethernet/net_stack.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/user/ethernet/net_stack.rs",
+      "sha256": "e6681efdd1650376725805926de946529872ae67b550fd3fd62352b99d146280",
+      "source": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/docs/architecture-ethernet/socle-reseau.en.md#L21"
+    },
+    {
+      "anchor": "",
+      "document": "base:novaOS/docs/architecture-ethernet/socle-reseau.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/user/ethernet/net_wire.rs",
+      "index": 36,
+      "original": "../../user/ethernet/net_wire.rs",
+      "path": "novaOS/user/ethernet/net_wire.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/user/ethernet/net_wire.rs",
+      "sha256": "cba7a0a8b59b111cd4746f62c9692c803b7be46d58d414363814f2902a57ae7b",
+      "source": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/docs/architecture-ethernet/socle-reseau.md#L7"
+    },
+    {
+      "anchor": "",
+      "document": "base:novaOS/docs/architecture-ethernet/socle-reseau.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/tests/ethernet_v1/pair_socle.py",
+      "index": 37,
+      "original": "../../tests/ethernet_v1/pair_socle.py",
+      "path": "novaOS/tests/ethernet_v1/pair_socle.py",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/tests/ethernet_v1/pair_socle.py",
+      "sha256": "014461d8d992add6aa4e5d7aff19592a3ac98db28747c4130688aee227c90578",
+      "source": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/docs/architecture-ethernet/socle-reseau.md#L7"
+    },
+    {
+      "anchor": "",
+      "document": "base:novaOS/docs/architecture-ethernet/socle-reseau.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/user/ethernet/service.rs",
+      "index": 38,
+      "original": "../../user/ethernet/service.rs",
+      "path": "novaOS/user/ethernet/service.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/user/ethernet/service.rs",
+      "sha256": "fb122803d38d75e5441beae2cac9f0144ad463fc1505af785937f3a6ae1fcfef",
+      "source": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/docs/architecture-ethernet/socle-reseau.md#L9"
+    },
+    {
+      "anchor": "",
+      "document": "base:novaOS/docs/architecture-ethernet/socle-reseau.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/user/ethernet/net_stack.rs",
+      "index": 39,
+      "original": "../../user/ethernet/net_stack.rs",
+      "path": "novaOS/user/ethernet/net_stack.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/user/ethernet/net_stack.rs",
+      "sha256": "e6681efdd1650376725805926de946529872ae67b550fd3fd62352b99d146280",
+      "source": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/docs/architecture-ethernet/socle-reseau.md#L21"
+    },
+    {
+      "anchor": "",
+      "document": "base:novaOS/docs/architecture-ethernet/tcp-natif.en.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/user/ethernet/tcp_stream.rs",
+      "index": 40,
+      "original": "../../user/ethernet/tcp_stream.rs",
+      "path": "novaOS/user/ethernet/tcp_stream.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/user/ethernet/tcp_stream.rs",
+      "sha256": "7e940b5b6e0b717921898324502fb36b005a8b804681c901d46cc0d67099fb59",
+      "source": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/docs/architecture-ethernet/tcp-natif.en.md#L28"
+    },
+    {
+      "anchor": "",
+      "document": "base:novaOS/docs/architecture-ethernet/tcp-natif.en.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/user/ethernet/tcp_session.rs",
+      "index": 41,
+      "original": "../../user/ethernet/tcp_session.rs",
+      "path": "novaOS/user/ethernet/tcp_session.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/user/ethernet/tcp_session.rs",
+      "sha256": "6330e50f4357473ec25247900a81c34786b43e8f6cd2edd2e2dd25311d300e62",
+      "source": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/docs/architecture-ethernet/tcp-natif.en.md#L32"
+    },
+    {
+      "anchor": "",
+      "document": "base:novaOS/docs/architecture-ethernet/tcp-natif.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/user/ethernet/tcp_stream.rs",
+      "index": 42,
+      "original": "../../user/ethernet/tcp_stream.rs",
+      "path": "novaOS/user/ethernet/tcp_stream.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/user/ethernet/tcp_stream.rs",
+      "sha256": "7e940b5b6e0b717921898324502fb36b005a8b804681c901d46cc0d67099fb59",
+      "source": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/docs/architecture-ethernet/tcp-natif.md#L28"
+    },
+    {
+      "anchor": "",
+      "document": "base:novaOS/docs/architecture-ethernet/tcp-natif.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/user/ethernet/tcp_session.rs",
+      "index": 43,
+      "original": "../../user/ethernet/tcp_session.rs",
+      "path": "novaOS/user/ethernet/tcp_session.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/user/ethernet/tcp_session.rs",
+      "sha256": "6330e50f4357473ec25247900a81c34786b43e8f6cd2edd2e2dd25311d300e62",
+      "source": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/docs/architecture-ethernet/tcp-natif.md#L32"
+    },
+    {
+      "anchor": "",
+      "document": "base:novaOS/docs/reconciliation-v0300/cryptographie/README.en.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/user/ethernet/alea_transport.rs",
+      "index": 44,
+      "original": "../../../user/ethernet/alea_transport.rs",
+      "path": "novaOS/user/ethernet/alea_transport.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/user/ethernet/alea_transport.rs",
+      "sha256": "0d1ededcb92194ac6006c8c48e21910b9b6bb06f839a1cf949bb168b2a8c1d28",
+      "source": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/docs/reconciliation-v0300/cryptographie/README.en.md#L19"
+    },
+    {
+      "anchor": "",
+      "document": "base:novaOS/docs/reconciliation-v0300/cryptographie/README.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/user/ethernet/alea_transport.rs",
+      "index": 45,
+      "original": "../../../user/ethernet/alea_transport.rs",
+      "path": "novaOS/user/ethernet/alea_transport.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/user/ethernet/alea_transport.rs",
+      "sha256": "0d1ededcb92194ac6006c8c48e21910b9b6bb06f839a1cf949bb168b2a8c1d28",
+      "source": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/docs/reconciliation-v0300/cryptographie/README.md#L19"
+    },
+    {
+      "anchor": "L191",
+      "document": "base:novaOS/docs/registre-abi.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/user/ethernet/udp_session.rs#L191",
+      "index": 46,
+      "original": "../user/ethernet/udp_session.rs#L191",
+      "path": "novaOS/user/ethernet/udp_session.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/user/ethernet/udp_session.rs#L191",
+      "sha256": "eb7d8741068299770d828a89c53f3408fed13be4408d7df27b26d45b4f8c7f37",
+      "source": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/docs/registre-abi.md#L161"
+    },
+    {
+      "anchor": "L191",
+      "document": "base:novaOS/docs/registre-abi.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/user/ethernet/udp_session.rs#L191",
+      "index": 47,
+      "original": "../user/ethernet/udp_session.rs#L191",
+      "path": "novaOS/user/ethernet/udp_session.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/user/ethernet/udp_session.rs#L191",
+      "sha256": "eb7d8741068299770d828a89c53f3408fed13be4408d7df27b26d45b4f8c7f37",
+      "source": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/docs/registre-abi.md#L162"
+    },
+    {
+      "anchor": "L191",
+      "document": "base:novaOS/docs/registre-abi.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/user/ethernet/udp_session.rs#L191",
+      "index": 48,
+      "original": "../user/ethernet/udp_session.rs#L191",
+      "path": "novaOS/user/ethernet/udp_session.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/user/ethernet/udp_session.rs#L191",
+      "sha256": "eb7d8741068299770d828a89c53f3408fed13be4408d7df27b26d45b4f8c7f37",
+      "source": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/docs/registre-abi.md#L163"
+    },
+    {
+      "anchor": "L191",
+      "document": "base:novaOS/docs/registre-abi.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/user/ethernet/udp_session.rs#L191",
+      "index": 49,
+      "original": "../user/ethernet/udp_session.rs#L191",
+      "path": "novaOS/user/ethernet/udp_session.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/user/ethernet/udp_session.rs#L191",
+      "sha256": "eb7d8741068299770d828a89c53f3408fed13be4408d7df27b26d45b4f8c7f37",
+      "source": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/docs/registre-abi.md#L164"
+    },
+    {
+      "anchor": "L191",
+      "document": "base:novaOS/docs/registre-abi.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/user/ethernet/udp_session.rs#L191",
+      "index": 50,
+      "original": "../user/ethernet/udp_session.rs#L191",
+      "path": "novaOS/user/ethernet/udp_session.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/user/ethernet/udp_session.rs#L191",
+      "sha256": "eb7d8741068299770d828a89c53f3408fed13be4408d7df27b26d45b4f8c7f37",
+      "source": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/docs/registre-abi.md#L165"
+    },
+    {
+      "anchor": "L191",
+      "document": "base:novaOS/docs/registre-abi.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/user/ethernet/udp_session.rs#L191",
+      "index": 51,
+      "original": "../user/ethernet/udp_session.rs#L191",
+      "path": "novaOS/user/ethernet/udp_session.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/user/ethernet/udp_session.rs#L191",
+      "sha256": "eb7d8741068299770d828a89c53f3408fed13be4408d7df27b26d45b4f8c7f37",
+      "source": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/docs/registre-abi.md#L166"
+    },
+    {
+      "anchor": "L191",
+      "document": "base:novaOS/docs/registre-abi.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/user/ethernet/udp_session.rs#L191",
+      "index": 52,
+      "original": "../user/ethernet/udp_session.rs#L191",
+      "path": "novaOS/user/ethernet/udp_session.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/user/ethernet/udp_session.rs#L191",
+      "sha256": "eb7d8741068299770d828a89c53f3408fed13be4408d7df27b26d45b4f8c7f37",
+      "source": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/docs/registre-abi.md#L167"
+    },
+    {
+      "anchor": "L191",
+      "document": "base:novaOS/docs/registre-abi.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/user/ethernet/udp_session.rs#L191",
+      "index": 53,
+      "original": "../user/ethernet/udp_session.rs#L191",
+      "path": "novaOS/user/ethernet/udp_session.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/user/ethernet/udp_session.rs#L191",
+      "sha256": "eb7d8741068299770d828a89c53f3408fed13be4408d7df27b26d45b4f8c7f37",
+      "source": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/docs/registre-abi.md#L168"
+    },
+    {
+      "anchor": "L191",
+      "document": "base:novaOS/docs/registre-abi.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/user/ethernet/udp_session.rs#L191",
+      "index": 54,
+      "original": "../user/ethernet/udp_session.rs#L191",
+      "path": "novaOS/user/ethernet/udp_session.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/user/ethernet/udp_session.rs#L191",
+      "sha256": "eb7d8741068299770d828a89c53f3408fed13be4408d7df27b26d45b4f8c7f37",
+      "source": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/docs/registre-abi.md#L169"
+    },
+    {
+      "anchor": "L191",
+      "document": "base:novaOS/docs/registre-abi.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/user/ethernet/udp_session.rs#L191",
+      "index": 55,
+      "original": "../user/ethernet/udp_session.rs#L191",
+      "path": "novaOS/user/ethernet/udp_session.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/user/ethernet/udp_session.rs#L191",
+      "sha256": "eb7d8741068299770d828a89c53f3408fed13be4408d7df27b26d45b4f8c7f37",
+      "source": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/docs/registre-abi.md#L170"
+    },
+    {
+      "anchor": "L191",
+      "document": "base:novaOS/docs/registre-abi.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/user/ethernet/udp_session.rs#L191",
+      "index": 56,
+      "original": "../user/ethernet/udp_session.rs#L191",
+      "path": "novaOS/user/ethernet/udp_session.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/user/ethernet/udp_session.rs#L191",
+      "sha256": "eb7d8741068299770d828a89c53f3408fed13be4408d7df27b26d45b4f8c7f37",
+      "source": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/docs/registre-abi.md#L171"
+    },
+    {
+      "anchor": "L191",
+      "document": "base:novaOS/docs/registre-abi.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/user/ethernet/udp_session.rs#L191",
+      "index": 57,
+      "original": "../user/ethernet/udp_session.rs#L191",
+      "path": "novaOS/user/ethernet/udp_session.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/user/ethernet/udp_session.rs#L191",
+      "sha256": "eb7d8741068299770d828a89c53f3408fed13be4408d7df27b26d45b4f8c7f37",
+      "source": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/docs/registre-abi.md#L172"
+    },
+    {
+      "anchor": "L294",
+      "document": "base:novaOS/docs/registre-abi.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/user/ethernet/tcp_session.rs#L294",
+      "index": 58,
+      "original": "../user/ethernet/tcp_session.rs#L294",
+      "path": "novaOS/user/ethernet/tcp_session.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/user/ethernet/tcp_session.rs#L294",
+      "sha256": "6330e50f4357473ec25247900a81c34786b43e8f6cd2edd2e2dd25311d300e62",
+      "source": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/docs/registre-abi.md#L173"
+    },
+    {
+      "anchor": "L294",
+      "document": "base:novaOS/docs/registre-abi.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/user/ethernet/tcp_session.rs#L294",
+      "index": 59,
+      "original": "../user/ethernet/tcp_session.rs#L294",
+      "path": "novaOS/user/ethernet/tcp_session.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/user/ethernet/tcp_session.rs#L294",
+      "sha256": "6330e50f4357473ec25247900a81c34786b43e8f6cd2edd2e2dd25311d300e62",
+      "source": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/docs/registre-abi.md#L174"
+    },
+    {
+      "anchor": "L294",
+      "document": "base:novaOS/docs/registre-abi.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/user/ethernet/tcp_session.rs#L294",
+      "index": 60,
+      "original": "../user/ethernet/tcp_session.rs#L294",
+      "path": "novaOS/user/ethernet/tcp_session.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/user/ethernet/tcp_session.rs#L294",
+      "sha256": "6330e50f4357473ec25247900a81c34786b43e8f6cd2edd2e2dd25311d300e62",
+      "source": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/docs/registre-abi.md#L175"
+    },
+    {
+      "anchor": "L294",
+      "document": "base:novaOS/docs/registre-abi.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/user/ethernet/tcp_session.rs#L294",
+      "index": 61,
+      "original": "../user/ethernet/tcp_session.rs#L294",
+      "path": "novaOS/user/ethernet/tcp_session.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/user/ethernet/tcp_session.rs#L294",
+      "sha256": "6330e50f4357473ec25247900a81c34786b43e8f6cd2edd2e2dd25311d300e62",
+      "source": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/docs/registre-abi.md#L176"
+    },
+    {
+      "anchor": "L294",
+      "document": "base:novaOS/docs/registre-abi.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/user/ethernet/tcp_session.rs#L294",
+      "index": 62,
+      "original": "../user/ethernet/tcp_session.rs#L294",
+      "path": "novaOS/user/ethernet/tcp_session.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/user/ethernet/tcp_session.rs#L294",
+      "sha256": "6330e50f4357473ec25247900a81c34786b43e8f6cd2edd2e2dd25311d300e62",
+      "source": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/docs/registre-abi.md#L177"
+    },
+    {
+      "anchor": "L294",
+      "document": "base:novaOS/docs/registre-abi.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/user/ethernet/tcp_session.rs#L294",
+      "index": 63,
+      "original": "../user/ethernet/tcp_session.rs#L294",
+      "path": "novaOS/user/ethernet/tcp_session.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/user/ethernet/tcp_session.rs#L294",
+      "sha256": "6330e50f4357473ec25247900a81c34786b43e8f6cd2edd2e2dd25311d300e62",
+      "source": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/docs/registre-abi.md#L178"
+    },
+    {
+      "anchor": "L294",
+      "document": "base:novaOS/docs/registre-abi.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/user/ethernet/tcp_session.rs#L294",
+      "index": 64,
+      "original": "../user/ethernet/tcp_session.rs#L294",
+      "path": "novaOS/user/ethernet/tcp_session.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/user/ethernet/tcp_session.rs#L294",
+      "sha256": "6330e50f4357473ec25247900a81c34786b43e8f6cd2edd2e2dd25311d300e62",
+      "source": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/docs/registre-abi.md#L179"
+    },
+    {
+      "anchor": "L294",
+      "document": "base:novaOS/docs/registre-abi.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/user/ethernet/tcp_session.rs#L294",
+      "index": 65,
+      "original": "../user/ethernet/tcp_session.rs#L294",
+      "path": "novaOS/user/ethernet/tcp_session.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/user/ethernet/tcp_session.rs#L294",
+      "sha256": "6330e50f4357473ec25247900a81c34786b43e8f6cd2edd2e2dd25311d300e62",
+      "source": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/docs/registre-abi.md#L180"
+    },
+    {
+      "anchor": "L294",
+      "document": "base:novaOS/docs/registre-abi.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/user/ethernet/tcp_session.rs#L294",
+      "index": 66,
+      "original": "../user/ethernet/tcp_session.rs#L294",
+      "path": "novaOS/user/ethernet/tcp_session.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/user/ethernet/tcp_session.rs#L294",
+      "sha256": "6330e50f4357473ec25247900a81c34786b43e8f6cd2edd2e2dd25311d300e62",
+      "source": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/docs/registre-abi.md#L181"
+    },
+    {
+      "anchor": "L294",
+      "document": "base:novaOS/docs/registre-abi.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/user/ethernet/tcp_session.rs#L294",
+      "index": 67,
+      "original": "../user/ethernet/tcp_session.rs#L294",
+      "path": "novaOS/user/ethernet/tcp_session.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/user/ethernet/tcp_session.rs#L294",
+      "sha256": "6330e50f4357473ec25247900a81c34786b43e8f6cd2edd2e2dd25311d300e62",
+      "source": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/docs/registre-abi.md#L182"
+    },
+    {
+      "anchor": "L294",
+      "document": "base:novaOS/docs/registre-abi.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/user/ethernet/tcp_session.rs#L294",
+      "index": 68,
+      "original": "../user/ethernet/tcp_session.rs#L294",
+      "path": "novaOS/user/ethernet/tcp_session.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/user/ethernet/tcp_session.rs#L294",
+      "sha256": "6330e50f4357473ec25247900a81c34786b43e8f6cd2edd2e2dd25311d300e62",
+      "source": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/docs/registre-abi.md#L183"
+    },
+    {
+      "anchor": "L294",
+      "document": "base:novaOS/docs/registre-abi.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/user/ethernet/tcp_session.rs#L294",
+      "index": 69,
+      "original": "../user/ethernet/tcp_session.rs#L294",
+      "path": "novaOS/user/ethernet/tcp_session.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/user/ethernet/tcp_session.rs#L294",
+      "sha256": "6330e50f4357473ec25247900a81c34786b43e8f6cd2edd2e2dd25311d300e62",
+      "source": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/docs/registre-abi.md#L184"
+    },
+    {
+      "anchor": "L223",
+      "document": "base:novaOS/docs/registre-abi.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/user/ethernet/config_hub.rs#L223",
+      "index": 70,
+      "original": "../user/ethernet/config_hub.rs#L223",
+      "path": "novaOS/user/ethernet/config_hub.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/user/ethernet/config_hub.rs#L223",
+      "sha256": "8f7d143772e3bf14cf8bb8228577f55c0f24a0e7c0f5ac18668d5eb25fa939c6",
+      "source": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/docs/registre-abi.md#L185"
+    },
+    {
+      "anchor": "L51",
+      "document": "base:novaOS/docs/registre-abi.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/user/ethernet/config_service.rs#L51",
+      "index": 71,
+      "original": "../user/ethernet/config_service.rs#L51",
+      "path": "novaOS/user/ethernet/config_service.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/user/ethernet/config_service.rs#L51",
+      "sha256": "4580779d74eea9b99ff2e380da17476d25da9545311fa55a84d8e061d6c5a904",
+      "source": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/docs/registre-abi.md#L186"
+    },
+    {
+      "anchor": "L51",
+      "document": "base:novaOS/docs/registre-abi.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/user/ethernet/config_service.rs#L51",
+      "index": 72,
+      "original": "../user/ethernet/config_service.rs#L51",
+      "path": "novaOS/user/ethernet/config_service.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/user/ethernet/config_service.rs#L51",
+      "sha256": "4580779d74eea9b99ff2e380da17476d25da9545311fa55a84d8e061d6c5a904",
+      "source": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/docs/registre-abi.md#L187"
+    },
+    {
+      "anchor": "L51",
+      "document": "base:novaOS/docs/registre-abi.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/user/ethernet/config_service.rs#L51",
+      "index": 73,
+      "original": "../user/ethernet/config_service.rs#L51",
+      "path": "novaOS/user/ethernet/config_service.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/user/ethernet/config_service.rs#L51",
+      "sha256": "4580779d74eea9b99ff2e380da17476d25da9545311fa55a84d8e061d6c5a904",
+      "source": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/docs/registre-abi.md#L188"
+    },
+    {
+      "anchor": "L51",
+      "document": "base:novaOS/docs/registre-abi.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/user/ethernet/config_service.rs#L51",
+      "index": 74,
+      "original": "../user/ethernet/config_service.rs#L51",
+      "path": "novaOS/user/ethernet/config_service.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/user/ethernet/config_service.rs#L51",
+      "sha256": "4580779d74eea9b99ff2e380da17476d25da9545311fa55a84d8e061d6c5a904",
+      "source": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/docs/registre-abi.md#L189"
+    },
+    {
+      "anchor": "L51",
+      "document": "base:novaOS/docs/registre-abi.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/user/ethernet/config_service.rs#L51",
+      "index": 75,
+      "original": "../user/ethernet/config_service.rs#L51",
+      "path": "novaOS/user/ethernet/config_service.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/user/ethernet/config_service.rs#L51",
+      "sha256": "4580779d74eea9b99ff2e380da17476d25da9545311fa55a84d8e061d6c5a904",
+      "source": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/docs/registre-abi.md#L190"
+    },
+    {
+      "anchor": "L51",
+      "document": "base:novaOS/docs/registre-abi.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/user/ethernet/config_service.rs#L51",
+      "index": 76,
+      "original": "../user/ethernet/config_service.rs#L51",
+      "path": "novaOS/user/ethernet/config_service.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/user/ethernet/config_service.rs#L51",
+      "sha256": "4580779d74eea9b99ff2e380da17476d25da9545311fa55a84d8e061d6c5a904",
+      "source": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/docs/registre-abi.md#L191"
+    },
+    {
+      "anchor": "L51",
+      "document": "base:novaOS/docs/registre-abi.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/user/ethernet/config_service.rs#L51",
+      "index": 77,
+      "original": "../user/ethernet/config_service.rs#L51",
+      "path": "novaOS/user/ethernet/config_service.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/user/ethernet/config_service.rs#L51",
+      "sha256": "4580779d74eea9b99ff2e380da17476d25da9545311fa55a84d8e061d6c5a904",
+      "source": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/docs/registre-abi.md#L192"
+    },
+    {
+      "anchor": "L51",
+      "document": "base:novaOS/docs/registre-abi.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/user/ethernet/config_service.rs#L51",
+      "index": 78,
+      "original": "../user/ethernet/config_service.rs#L51",
+      "path": "novaOS/user/ethernet/config_service.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/user/ethernet/config_service.rs#L51",
+      "sha256": "4580779d74eea9b99ff2e380da17476d25da9545311fa55a84d8e061d6c5a904",
+      "source": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/docs/registre-abi.md#L193"
+    },
+    {
+      "anchor": "L51",
+      "document": "base:novaOS/docs/registre-abi.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/user/ethernet/config_service.rs#L51",
+      "index": 79,
+      "original": "../user/ethernet/config_service.rs#L51",
+      "path": "novaOS/user/ethernet/config_service.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/user/ethernet/config_service.rs#L51",
+      "sha256": "4580779d74eea9b99ff2e380da17476d25da9545311fa55a84d8e061d6c5a904",
+      "source": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/docs/registre-abi.md#L194"
+    },
+    {
+      "anchor": "L51",
+      "document": "base:novaOS/docs/registre-abi.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/user/ethernet/config_service.rs#L51",
+      "index": 80,
+      "original": "../user/ethernet/config_service.rs#L51",
+      "path": "novaOS/user/ethernet/config_service.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/user/ethernet/config_service.rs#L51",
+      "sha256": "4580779d74eea9b99ff2e380da17476d25da9545311fa55a84d8e061d6c5a904",
+      "source": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/docs/registre-abi.md#L195"
+    },
+    {
+      "anchor": "L51",
+      "document": "base:novaOS/docs/registre-abi.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/user/ethernet/config_service.rs#L51",
+      "index": 81,
+      "original": "../user/ethernet/config_service.rs#L51",
+      "path": "novaOS/user/ethernet/config_service.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/user/ethernet/config_service.rs#L51",
+      "sha256": "4580779d74eea9b99ff2e380da17476d25da9545311fa55a84d8e061d6c5a904",
+      "source": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/docs/registre-abi.md#L196"
+    },
+    {
+      "anchor": "L292",
+      "document": "base:novaOS/docs/registre-abi.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/user/ethernet/auto_service.rs#L292",
+      "index": 82,
+      "original": "../user/ethernet/auto_service.rs#L292",
+      "path": "novaOS/user/ethernet/auto_service.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/user/ethernet/auto_service.rs#L292",
+      "sha256": "1fa0b6766a2d3338f70b4bcd4f5c92d2a38e1ade868efa6ff99e48ecb2ded73c",
+      "source": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/docs/registre-abi.md#L197"
+    },
+    {
+      "anchor": "L292",
+      "document": "base:novaOS/docs/registre-abi.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/user/ethernet/auto_service.rs#L292",
+      "index": 83,
+      "original": "../user/ethernet/auto_service.rs#L292",
+      "path": "novaOS/user/ethernet/auto_service.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/user/ethernet/auto_service.rs#L292",
+      "sha256": "1fa0b6766a2d3338f70b4bcd4f5c92d2a38e1ade868efa6ff99e48ecb2ded73c",
+      "source": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/docs/registre-abi.md#L198"
+    },
+    {
+      "anchor": "L292",
+      "document": "base:novaOS/docs/registre-abi.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/user/ethernet/auto_service.rs#L292",
+      "index": 84,
+      "original": "../user/ethernet/auto_service.rs#L292",
+      "path": "novaOS/user/ethernet/auto_service.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/user/ethernet/auto_service.rs#L292",
+      "sha256": "1fa0b6766a2d3338f70b4bcd4f5c92d2a38e1ade868efa6ff99e48ecb2ded73c",
+      "source": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/docs/registre-abi.md#L199"
+    },
+    {
+      "anchor": "L292",
+      "document": "base:novaOS/docs/registre-abi.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/user/ethernet/auto_service.rs#L292",
+      "index": 85,
+      "original": "../user/ethernet/auto_service.rs#L292",
+      "path": "novaOS/user/ethernet/auto_service.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/user/ethernet/auto_service.rs#L292",
+      "sha256": "1fa0b6766a2d3338f70b4bcd4f5c92d2a38e1ade868efa6ff99e48ecb2ded73c",
+      "source": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/docs/registre-abi.md#L200"
+    },
+    {
+      "anchor": "L292",
+      "document": "base:novaOS/docs/registre-abi.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/user/ethernet/auto_service.rs#L292",
+      "index": 86,
+      "original": "../user/ethernet/auto_service.rs#L292",
+      "path": "novaOS/user/ethernet/auto_service.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/user/ethernet/auto_service.rs#L292",
+      "sha256": "1fa0b6766a2d3338f70b4bcd4f5c92d2a38e1ade868efa6ff99e48ecb2ded73c",
+      "source": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/docs/registre-abi.md#L201"
+    },
+    {
+      "anchor": "L292",
+      "document": "base:novaOS/docs/registre-abi.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/user/ethernet/auto_service.rs#L292",
+      "index": 87,
+      "original": "../user/ethernet/auto_service.rs#L292",
+      "path": "novaOS/user/ethernet/auto_service.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/user/ethernet/auto_service.rs#L292",
+      "sha256": "1fa0b6766a2d3338f70b4bcd4f5c92d2a38e1ade868efa6ff99e48ecb2ded73c",
+      "source": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/docs/registre-abi.md#L202"
+    },
+    {
+      "anchor": "L292",
+      "document": "base:novaOS/docs/registre-abi.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/user/ethernet/auto_service.rs#L292",
+      "index": 88,
+      "original": "../user/ethernet/auto_service.rs#L292",
+      "path": "novaOS/user/ethernet/auto_service.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/user/ethernet/auto_service.rs#L292",
+      "sha256": "1fa0b6766a2d3338f70b4bcd4f5c92d2a38e1ade868efa6ff99e48ecb2ded73c",
+      "source": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/docs/registre-abi.md#L203"
+    },
+    {
+      "anchor": "L292",
+      "document": "base:novaOS/docs/registre-abi.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/user/ethernet/auto_service.rs#L292",
+      "index": 89,
+      "original": "../user/ethernet/auto_service.rs#L292",
+      "path": "novaOS/user/ethernet/auto_service.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/user/ethernet/auto_service.rs#L292",
+      "sha256": "1fa0b6766a2d3338f70b4bcd4f5c92d2a38e1ade868efa6ff99e48ecb2ded73c",
+      "source": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/docs/registre-abi.md#L204"
+    },
+    {
+      "anchor": "L292",
+      "document": "base:novaOS/docs/registre-abi.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/user/ethernet/auto_service.rs#L292",
+      "index": 90,
+      "original": "../user/ethernet/auto_service.rs#L292",
+      "path": "novaOS/user/ethernet/auto_service.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/user/ethernet/auto_service.rs#L292",
+      "sha256": "1fa0b6766a2d3338f70b4bcd4f5c92d2a38e1ade868efa6ff99e48ecb2ded73c",
+      "source": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/docs/registre-abi.md#L205"
+    },
+    {
+      "anchor": "L237",
+      "document": "base:novaOS/docs/registre-abi.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/user/ethernet/auto_service.rs#L237",
+      "index": 91,
+      "original": "../user/ethernet/auto_service.rs#L237",
+      "path": "novaOS/user/ethernet/auto_service.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/user/ethernet/auto_service.rs#L237",
+      "sha256": "1fa0b6766a2d3338f70b4bcd4f5c92d2a38e1ade868efa6ff99e48ecb2ded73c",
+      "source": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/docs/registre-abi.md#L206"
+    },
+    {
+      "anchor": "",
+      "document": "base:novaOS/docs/validation/reseau-configurable/README.en.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/tests/ethernet_v1/relire_config.py",
+      "index": 92,
+      "original": "../../../tests/ethernet_v1/relire_config.py",
+      "path": "novaOS/tests/ethernet_v1/relire_config.py",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/tests/ethernet_v1/relire_config.py",
+      "sha256": "84ab7c6b0a1ee5b62e81c103e60ac672911f54080250fba5d66285801d510b06",
+      "source": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/docs/validation/reseau-configurable/README.en.md#L20"
+    },
+    {
+      "anchor": "",
+      "document": "base:novaOS/docs/validation/reseau-configurable/README.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/tests/ethernet_v1/relire_config.py",
+      "index": 93,
+      "original": "../../../tests/ethernet_v1/relire_config.py",
+      "path": "novaOS/tests/ethernet_v1/relire_config.py",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/tests/ethernet_v1/relire_config.py",
+      "sha256": "84ab7c6b0a1ee5b62e81c103e60ac672911f54080250fba5d66285801d510b06",
+      "source": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/docs/validation/reseau-configurable/README.md#L20"
+    },
+    {
+      "anchor": "",
+      "document": "assembly-specific:novaOS/docs/architecture-ethernet/reseau-configurable.en.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/user/ethernet/config_service.rs",
+      "index": 94,
+      "original": "../../user/ethernet/config_service.rs",
+      "path": "novaOS/user/ethernet/config_service.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/user/ethernet/config_service.rs",
+      "sha256": "4580779d74eea9b99ff2e380da17476d25da9545311fa55a84d8e061d6c5a904",
+      "source": "https://github.com/NovaOS-Foundation/NovaSDK/blob/df8e59aafca7ca75aa57413f09644721fd7a99ec/novaOS/docs/architecture-ethernet/reseau-configurable.en.md#L31"
+    },
+    {
+      "anchor": "",
+      "document": "assembly-specific:novaOS/docs/architecture-ethernet/reseau-configurable.en.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/user/ethernet/config_hub.rs",
+      "index": 95,
+      "original": "../../user/ethernet/config_hub.rs",
+      "path": "novaOS/user/ethernet/config_hub.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/user/ethernet/config_hub.rs",
+      "sha256": "8f7d143772e3bf14cf8bb8228577f55c0f24a0e7c0f5ac18668d5eb25fa939c6",
+      "source": "https://github.com/NovaOS-Foundation/NovaSDK/blob/df8e59aafca7ca75aa57413f09644721fd7a99ec/novaOS/docs/architecture-ethernet/reseau-configurable.en.md#L31"
+    },
+    {
+      "anchor": "",
+      "document": "assembly-specific:novaOS/docs/architecture-ethernet/reseau-configurable.en.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/user/ethernet/routing.rs",
+      "index": 96,
+      "original": "../../user/ethernet/routing.rs",
+      "path": "novaOS/user/ethernet/routing.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/user/ethernet/routing.rs",
+      "sha256": "92e7775f81c2b246d5795101af02f7069dcb1d98631b7ee6df0cb7a6597d4eb4",
+      "source": "https://github.com/NovaOS-Foundation/NovaSDK/blob/df8e59aafca7ca75aa57413f09644721fd7a99ec/novaOS/docs/architecture-ethernet/reseau-configurable.en.md#L35"
+    },
+    {
+      "anchor": "",
+      "document": "assembly-specific:novaOS/docs/architecture-ethernet/reseau-configurable.en.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/user/ethernet/port_pool.rs",
+      "index": 97,
+      "original": "../../user/ethernet/port_pool.rs",
+      "path": "novaOS/user/ethernet/port_pool.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/user/ethernet/port_pool.rs",
+      "sha256": "f75a15d6ff938c9fa07dba0d199ff45aff27c5e7b3ead2f57589525c1d86b36e",
+      "source": "https://github.com/NovaOS-Foundation/NovaSDK/blob/df8e59aafca7ca75aa57413f09644721fd7a99ec/novaOS/docs/architecture-ethernet/reseau-configurable.en.md#L46"
+    },
+    {
+      "anchor": "",
+      "document": "assembly-specific:novaOS/docs/architecture-ethernet/reseau-configurable.en.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/user/ethernet/config_app.rs",
+      "index": 98,
+      "original": "../../user/ethernet/config_app.rs",
+      "path": "novaOS/user/ethernet/config_app.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/user/ethernet/config_app.rs",
+      "sha256": "7417e6c52263c38d8a69648a5b572aedc495d90e8945089ac3c8e312875f1a4c",
+      "source": "https://github.com/NovaOS-Foundation/NovaSDK/blob/df8e59aafca7ca75aa57413f09644721fd7a99ec/novaOS/docs/architecture-ethernet/reseau-configurable.en.md#L50"
+    },
+    {
+      "anchor": "",
+      "document": "assembly-specific:novaOS/docs/architecture-ethernet/reseau-configurable.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/user/ethernet/config_service.rs",
+      "index": 99,
+      "original": "../../user/ethernet/config_service.rs",
+      "path": "novaOS/user/ethernet/config_service.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/user/ethernet/config_service.rs",
+      "sha256": "4580779d74eea9b99ff2e380da17476d25da9545311fa55a84d8e061d6c5a904",
+      "source": "https://github.com/NovaOS-Foundation/NovaSDK/blob/df8e59aafca7ca75aa57413f09644721fd7a99ec/novaOS/docs/architecture-ethernet/reseau-configurable.md#L31"
+    },
+    {
+      "anchor": "",
+      "document": "assembly-specific:novaOS/docs/architecture-ethernet/reseau-configurable.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/user/ethernet/config_hub.rs",
+      "index": 100,
+      "original": "../../user/ethernet/config_hub.rs",
+      "path": "novaOS/user/ethernet/config_hub.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/user/ethernet/config_hub.rs",
+      "sha256": "8f7d143772e3bf14cf8bb8228577f55c0f24a0e7c0f5ac18668d5eb25fa939c6",
+      "source": "https://github.com/NovaOS-Foundation/NovaSDK/blob/df8e59aafca7ca75aa57413f09644721fd7a99ec/novaOS/docs/architecture-ethernet/reseau-configurable.md#L31"
+    },
+    {
+      "anchor": "",
+      "document": "assembly-specific:novaOS/docs/architecture-ethernet/reseau-configurable.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/user/ethernet/routing.rs",
+      "index": 101,
+      "original": "../../user/ethernet/routing.rs",
+      "path": "novaOS/user/ethernet/routing.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/user/ethernet/routing.rs",
+      "sha256": "92e7775f81c2b246d5795101af02f7069dcb1d98631b7ee6df0cb7a6597d4eb4",
+      "source": "https://github.com/NovaOS-Foundation/NovaSDK/blob/df8e59aafca7ca75aa57413f09644721fd7a99ec/novaOS/docs/architecture-ethernet/reseau-configurable.md#L35"
+    },
+    {
+      "anchor": "",
+      "document": "assembly-specific:novaOS/docs/architecture-ethernet/reseau-configurable.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/user/ethernet/port_pool.rs",
+      "index": 102,
+      "original": "../../user/ethernet/port_pool.rs",
+      "path": "novaOS/user/ethernet/port_pool.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/user/ethernet/port_pool.rs",
+      "sha256": "f75a15d6ff938c9fa07dba0d199ff45aff27c5e7b3ead2f57589525c1d86b36e",
+      "source": "https://github.com/NovaOS-Foundation/NovaSDK/blob/df8e59aafca7ca75aa57413f09644721fd7a99ec/novaOS/docs/architecture-ethernet/reseau-configurable.md#L46"
+    },
+    {
+      "anchor": "",
+      "document": "assembly-specific:novaOS/docs/architecture-ethernet/reseau-configurable.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/user/ethernet/config_app.rs",
+      "index": 103,
+      "original": "../../user/ethernet/config_app.rs",
+      "path": "novaOS/user/ethernet/config_app.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/user/ethernet/config_app.rs",
+      "sha256": "7417e6c52263c38d8a69648a5b572aedc495d90e8945089ac3c8e312875f1a4c",
+      "source": "https://github.com/NovaOS-Foundation/NovaSDK/blob/df8e59aafca7ca75aa57413f09644721fd7a99ec/novaOS/docs/architecture-ethernet/reseau-configurable.md#L50"
+    },
+    {
+      "anchor": "",
+      "document": "assembly-specific:novaOS/docs/architecture-ethernet/tcp-natif.en.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/user/ethernet/tcp_stream.rs",
+      "index": 104,
+      "original": "../../user/ethernet/tcp_stream.rs",
+      "path": "novaOS/user/ethernet/tcp_stream.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/user/ethernet/tcp_stream.rs",
+      "sha256": "7e940b5b6e0b717921898324502fb36b005a8b804681c901d46cc0d67099fb59",
+      "source": "https://github.com/NovaOS-Foundation/NovaSDK/blob/df8e59aafca7ca75aa57413f09644721fd7a99ec/novaOS/docs/architecture-ethernet/tcp-natif.en.md#L28"
+    },
+    {
+      "anchor": "",
+      "document": "assembly-specific:novaOS/docs/architecture-ethernet/tcp-natif.en.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/user/ethernet/tcp_session.rs",
+      "index": 105,
+      "original": "../../user/ethernet/tcp_session.rs",
+      "path": "novaOS/user/ethernet/tcp_session.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/user/ethernet/tcp_session.rs",
+      "sha256": "6330e50f4357473ec25247900a81c34786b43e8f6cd2edd2e2dd25311d300e62",
+      "source": "https://github.com/NovaOS-Foundation/NovaSDK/blob/df8e59aafca7ca75aa57413f09644721fd7a99ec/novaOS/docs/architecture-ethernet/tcp-natif.en.md#L32"
+    },
+    {
+      "anchor": "",
+      "document": "assembly-specific:novaOS/docs/architecture-ethernet/tcp-natif.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/user/ethernet/tcp_stream.rs",
+      "index": 106,
+      "original": "../../user/ethernet/tcp_stream.rs",
+      "path": "novaOS/user/ethernet/tcp_stream.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/user/ethernet/tcp_stream.rs",
+      "sha256": "7e940b5b6e0b717921898324502fb36b005a8b804681c901d46cc0d67099fb59",
+      "source": "https://github.com/NovaOS-Foundation/NovaSDK/blob/df8e59aafca7ca75aa57413f09644721fd7a99ec/novaOS/docs/architecture-ethernet/tcp-natif.md#L28"
+    },
+    {
+      "anchor": "",
+      "document": "assembly-specific:novaOS/docs/architecture-ethernet/tcp-natif.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/user/ethernet/tcp_session.rs",
+      "index": 107,
+      "original": "../../user/ethernet/tcp_session.rs",
+      "path": "novaOS/user/ethernet/tcp_session.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/user/ethernet/tcp_session.rs",
+      "sha256": "6330e50f4357473ec25247900a81c34786b43e8f6cd2edd2e2dd25311d300e62",
+      "source": "https://github.com/NovaOS-Foundation/NovaSDK/blob/df8e59aafca7ca75aa57413f09644721fd7a99ec/novaOS/docs/architecture-ethernet/tcp-natif.md#L32"
+    },
+    {
+      "anchor": "L191",
+      "document": "assembly-specific:novaOS/docs/registre-abi.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/user/ethernet/udp_session.rs#L191",
+      "index": 108,
+      "original": "../user/ethernet/udp_session.rs#L191",
+      "path": "novaOS/user/ethernet/udp_session.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/user/ethernet/udp_session.rs#L191",
+      "sha256": "eb7d8741068299770d828a89c53f3408fed13be4408d7df27b26d45b4f8c7f37",
+      "source": "https://github.com/NovaOS-Foundation/NovaSDK/blob/df8e59aafca7ca75aa57413f09644721fd7a99ec/novaOS/docs/registre-abi.md#L161"
+    },
+    {
+      "anchor": "L191",
+      "document": "assembly-specific:novaOS/docs/registre-abi.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/user/ethernet/udp_session.rs#L191",
+      "index": 109,
+      "original": "../user/ethernet/udp_session.rs#L191",
+      "path": "novaOS/user/ethernet/udp_session.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/user/ethernet/udp_session.rs#L191",
+      "sha256": "eb7d8741068299770d828a89c53f3408fed13be4408d7df27b26d45b4f8c7f37",
+      "source": "https://github.com/NovaOS-Foundation/NovaSDK/blob/df8e59aafca7ca75aa57413f09644721fd7a99ec/novaOS/docs/registre-abi.md#L162"
+    },
+    {
+      "anchor": "L191",
+      "document": "assembly-specific:novaOS/docs/registre-abi.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/user/ethernet/udp_session.rs#L191",
+      "index": 110,
+      "original": "../user/ethernet/udp_session.rs#L191",
+      "path": "novaOS/user/ethernet/udp_session.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/user/ethernet/udp_session.rs#L191",
+      "sha256": "eb7d8741068299770d828a89c53f3408fed13be4408d7df27b26d45b4f8c7f37",
+      "source": "https://github.com/NovaOS-Foundation/NovaSDK/blob/df8e59aafca7ca75aa57413f09644721fd7a99ec/novaOS/docs/registre-abi.md#L163"
+    },
+    {
+      "anchor": "L191",
+      "document": "assembly-specific:novaOS/docs/registre-abi.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/user/ethernet/udp_session.rs#L191",
+      "index": 111,
+      "original": "../user/ethernet/udp_session.rs#L191",
+      "path": "novaOS/user/ethernet/udp_session.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/user/ethernet/udp_session.rs#L191",
+      "sha256": "eb7d8741068299770d828a89c53f3408fed13be4408d7df27b26d45b4f8c7f37",
+      "source": "https://github.com/NovaOS-Foundation/NovaSDK/blob/df8e59aafca7ca75aa57413f09644721fd7a99ec/novaOS/docs/registre-abi.md#L164"
+    },
+    {
+      "anchor": "L191",
+      "document": "assembly-specific:novaOS/docs/registre-abi.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/user/ethernet/udp_session.rs#L191",
+      "index": 112,
+      "original": "../user/ethernet/udp_session.rs#L191",
+      "path": "novaOS/user/ethernet/udp_session.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/user/ethernet/udp_session.rs#L191",
+      "sha256": "eb7d8741068299770d828a89c53f3408fed13be4408d7df27b26d45b4f8c7f37",
+      "source": "https://github.com/NovaOS-Foundation/NovaSDK/blob/df8e59aafca7ca75aa57413f09644721fd7a99ec/novaOS/docs/registre-abi.md#L165"
+    },
+    {
+      "anchor": "L191",
+      "document": "assembly-specific:novaOS/docs/registre-abi.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/user/ethernet/udp_session.rs#L191",
+      "index": 113,
+      "original": "../user/ethernet/udp_session.rs#L191",
+      "path": "novaOS/user/ethernet/udp_session.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/user/ethernet/udp_session.rs#L191",
+      "sha256": "eb7d8741068299770d828a89c53f3408fed13be4408d7df27b26d45b4f8c7f37",
+      "source": "https://github.com/NovaOS-Foundation/NovaSDK/blob/df8e59aafca7ca75aa57413f09644721fd7a99ec/novaOS/docs/registre-abi.md#L166"
+    },
+    {
+      "anchor": "L191",
+      "document": "assembly-specific:novaOS/docs/registre-abi.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/user/ethernet/udp_session.rs#L191",
+      "index": 114,
+      "original": "../user/ethernet/udp_session.rs#L191",
+      "path": "novaOS/user/ethernet/udp_session.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/user/ethernet/udp_session.rs#L191",
+      "sha256": "eb7d8741068299770d828a89c53f3408fed13be4408d7df27b26d45b4f8c7f37",
+      "source": "https://github.com/NovaOS-Foundation/NovaSDK/blob/df8e59aafca7ca75aa57413f09644721fd7a99ec/novaOS/docs/registre-abi.md#L167"
+    },
+    {
+      "anchor": "L191",
+      "document": "assembly-specific:novaOS/docs/registre-abi.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/user/ethernet/udp_session.rs#L191",
+      "index": 115,
+      "original": "../user/ethernet/udp_session.rs#L191",
+      "path": "novaOS/user/ethernet/udp_session.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/user/ethernet/udp_session.rs#L191",
+      "sha256": "eb7d8741068299770d828a89c53f3408fed13be4408d7df27b26d45b4f8c7f37",
+      "source": "https://github.com/NovaOS-Foundation/NovaSDK/blob/df8e59aafca7ca75aa57413f09644721fd7a99ec/novaOS/docs/registre-abi.md#L168"
+    },
+    {
+      "anchor": "L191",
+      "document": "assembly-specific:novaOS/docs/registre-abi.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/user/ethernet/udp_session.rs#L191",
+      "index": 116,
+      "original": "../user/ethernet/udp_session.rs#L191",
+      "path": "novaOS/user/ethernet/udp_session.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/user/ethernet/udp_session.rs#L191",
+      "sha256": "eb7d8741068299770d828a89c53f3408fed13be4408d7df27b26d45b4f8c7f37",
+      "source": "https://github.com/NovaOS-Foundation/NovaSDK/blob/df8e59aafca7ca75aa57413f09644721fd7a99ec/novaOS/docs/registre-abi.md#L169"
+    },
+    {
+      "anchor": "L191",
+      "document": "assembly-specific:novaOS/docs/registre-abi.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/user/ethernet/udp_session.rs#L191",
+      "index": 117,
+      "original": "../user/ethernet/udp_session.rs#L191",
+      "path": "novaOS/user/ethernet/udp_session.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/user/ethernet/udp_session.rs#L191",
+      "sha256": "eb7d8741068299770d828a89c53f3408fed13be4408d7df27b26d45b4f8c7f37",
+      "source": "https://github.com/NovaOS-Foundation/NovaSDK/blob/df8e59aafca7ca75aa57413f09644721fd7a99ec/novaOS/docs/registre-abi.md#L170"
+    },
+    {
+      "anchor": "L191",
+      "document": "assembly-specific:novaOS/docs/registre-abi.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/user/ethernet/udp_session.rs#L191",
+      "index": 118,
+      "original": "../user/ethernet/udp_session.rs#L191",
+      "path": "novaOS/user/ethernet/udp_session.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/user/ethernet/udp_session.rs#L191",
+      "sha256": "eb7d8741068299770d828a89c53f3408fed13be4408d7df27b26d45b4f8c7f37",
+      "source": "https://github.com/NovaOS-Foundation/NovaSDK/blob/df8e59aafca7ca75aa57413f09644721fd7a99ec/novaOS/docs/registre-abi.md#L171"
+    },
+    {
+      "anchor": "L191",
+      "document": "assembly-specific:novaOS/docs/registre-abi.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/user/ethernet/udp_session.rs#L191",
+      "index": 119,
+      "original": "../user/ethernet/udp_session.rs#L191",
+      "path": "novaOS/user/ethernet/udp_session.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/user/ethernet/udp_session.rs#L191",
+      "sha256": "eb7d8741068299770d828a89c53f3408fed13be4408d7df27b26d45b4f8c7f37",
+      "source": "https://github.com/NovaOS-Foundation/NovaSDK/blob/df8e59aafca7ca75aa57413f09644721fd7a99ec/novaOS/docs/registre-abi.md#L172"
+    },
+    {
+      "anchor": "L294",
+      "document": "assembly-specific:novaOS/docs/registre-abi.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/user/ethernet/tcp_session.rs#L294",
+      "index": 120,
+      "original": "../user/ethernet/tcp_session.rs#L294",
+      "path": "novaOS/user/ethernet/tcp_session.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/user/ethernet/tcp_session.rs#L294",
+      "sha256": "6330e50f4357473ec25247900a81c34786b43e8f6cd2edd2e2dd25311d300e62",
+      "source": "https://github.com/NovaOS-Foundation/NovaSDK/blob/df8e59aafca7ca75aa57413f09644721fd7a99ec/novaOS/docs/registre-abi.md#L173"
+    },
+    {
+      "anchor": "L294",
+      "document": "assembly-specific:novaOS/docs/registre-abi.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/user/ethernet/tcp_session.rs#L294",
+      "index": 121,
+      "original": "../user/ethernet/tcp_session.rs#L294",
+      "path": "novaOS/user/ethernet/tcp_session.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/user/ethernet/tcp_session.rs#L294",
+      "sha256": "6330e50f4357473ec25247900a81c34786b43e8f6cd2edd2e2dd25311d300e62",
+      "source": "https://github.com/NovaOS-Foundation/NovaSDK/blob/df8e59aafca7ca75aa57413f09644721fd7a99ec/novaOS/docs/registre-abi.md#L174"
+    },
+    {
+      "anchor": "L294",
+      "document": "assembly-specific:novaOS/docs/registre-abi.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/user/ethernet/tcp_session.rs#L294",
+      "index": 122,
+      "original": "../user/ethernet/tcp_session.rs#L294",
+      "path": "novaOS/user/ethernet/tcp_session.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/user/ethernet/tcp_session.rs#L294",
+      "sha256": "6330e50f4357473ec25247900a81c34786b43e8f6cd2edd2e2dd25311d300e62",
+      "source": "https://github.com/NovaOS-Foundation/NovaSDK/blob/df8e59aafca7ca75aa57413f09644721fd7a99ec/novaOS/docs/registre-abi.md#L175"
+    },
+    {
+      "anchor": "L294",
+      "document": "assembly-specific:novaOS/docs/registre-abi.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/user/ethernet/tcp_session.rs#L294",
+      "index": 123,
+      "original": "../user/ethernet/tcp_session.rs#L294",
+      "path": "novaOS/user/ethernet/tcp_session.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/user/ethernet/tcp_session.rs#L294",
+      "sha256": "6330e50f4357473ec25247900a81c34786b43e8f6cd2edd2e2dd25311d300e62",
+      "source": "https://github.com/NovaOS-Foundation/NovaSDK/blob/df8e59aafca7ca75aa57413f09644721fd7a99ec/novaOS/docs/registre-abi.md#L176"
+    },
+    {
+      "anchor": "L294",
+      "document": "assembly-specific:novaOS/docs/registre-abi.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/user/ethernet/tcp_session.rs#L294",
+      "index": 124,
+      "original": "../user/ethernet/tcp_session.rs#L294",
+      "path": "novaOS/user/ethernet/tcp_session.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/user/ethernet/tcp_session.rs#L294",
+      "sha256": "6330e50f4357473ec25247900a81c34786b43e8f6cd2edd2e2dd25311d300e62",
+      "source": "https://github.com/NovaOS-Foundation/NovaSDK/blob/df8e59aafca7ca75aa57413f09644721fd7a99ec/novaOS/docs/registre-abi.md#L177"
+    },
+    {
+      "anchor": "L294",
+      "document": "assembly-specific:novaOS/docs/registre-abi.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/user/ethernet/tcp_session.rs#L294",
+      "index": 125,
+      "original": "../user/ethernet/tcp_session.rs#L294",
+      "path": "novaOS/user/ethernet/tcp_session.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/user/ethernet/tcp_session.rs#L294",
+      "sha256": "6330e50f4357473ec25247900a81c34786b43e8f6cd2edd2e2dd25311d300e62",
+      "source": "https://github.com/NovaOS-Foundation/NovaSDK/blob/df8e59aafca7ca75aa57413f09644721fd7a99ec/novaOS/docs/registre-abi.md#L178"
+    },
+    {
+      "anchor": "L294",
+      "document": "assembly-specific:novaOS/docs/registre-abi.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/user/ethernet/tcp_session.rs#L294",
+      "index": 126,
+      "original": "../user/ethernet/tcp_session.rs#L294",
+      "path": "novaOS/user/ethernet/tcp_session.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/user/ethernet/tcp_session.rs#L294",
+      "sha256": "6330e50f4357473ec25247900a81c34786b43e8f6cd2edd2e2dd25311d300e62",
+      "source": "https://github.com/NovaOS-Foundation/NovaSDK/blob/df8e59aafca7ca75aa57413f09644721fd7a99ec/novaOS/docs/registre-abi.md#L179"
+    },
+    {
+      "anchor": "L294",
+      "document": "assembly-specific:novaOS/docs/registre-abi.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/user/ethernet/tcp_session.rs#L294",
+      "index": 127,
+      "original": "../user/ethernet/tcp_session.rs#L294",
+      "path": "novaOS/user/ethernet/tcp_session.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/user/ethernet/tcp_session.rs#L294",
+      "sha256": "6330e50f4357473ec25247900a81c34786b43e8f6cd2edd2e2dd25311d300e62",
+      "source": "https://github.com/NovaOS-Foundation/NovaSDK/blob/df8e59aafca7ca75aa57413f09644721fd7a99ec/novaOS/docs/registre-abi.md#L180"
+    },
+    {
+      "anchor": "L294",
+      "document": "assembly-specific:novaOS/docs/registre-abi.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/user/ethernet/tcp_session.rs#L294",
+      "index": 128,
+      "original": "../user/ethernet/tcp_session.rs#L294",
+      "path": "novaOS/user/ethernet/tcp_session.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/user/ethernet/tcp_session.rs#L294",
+      "sha256": "6330e50f4357473ec25247900a81c34786b43e8f6cd2edd2e2dd25311d300e62",
+      "source": "https://github.com/NovaOS-Foundation/NovaSDK/blob/df8e59aafca7ca75aa57413f09644721fd7a99ec/novaOS/docs/registre-abi.md#L181"
+    },
+    {
+      "anchor": "L294",
+      "document": "assembly-specific:novaOS/docs/registre-abi.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/user/ethernet/tcp_session.rs#L294",
+      "index": 129,
+      "original": "../user/ethernet/tcp_session.rs#L294",
+      "path": "novaOS/user/ethernet/tcp_session.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/user/ethernet/tcp_session.rs#L294",
+      "sha256": "6330e50f4357473ec25247900a81c34786b43e8f6cd2edd2e2dd25311d300e62",
+      "source": "https://github.com/NovaOS-Foundation/NovaSDK/blob/df8e59aafca7ca75aa57413f09644721fd7a99ec/novaOS/docs/registre-abi.md#L182"
+    },
+    {
+      "anchor": "L294",
+      "document": "assembly-specific:novaOS/docs/registre-abi.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/user/ethernet/tcp_session.rs#L294",
+      "index": 130,
+      "original": "../user/ethernet/tcp_session.rs#L294",
+      "path": "novaOS/user/ethernet/tcp_session.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/user/ethernet/tcp_session.rs#L294",
+      "sha256": "6330e50f4357473ec25247900a81c34786b43e8f6cd2edd2e2dd25311d300e62",
+      "source": "https://github.com/NovaOS-Foundation/NovaSDK/blob/df8e59aafca7ca75aa57413f09644721fd7a99ec/novaOS/docs/registre-abi.md#L183"
+    },
+    {
+      "anchor": "L294",
+      "document": "assembly-specific:novaOS/docs/registre-abi.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/user/ethernet/tcp_session.rs#L294",
+      "index": 131,
+      "original": "../user/ethernet/tcp_session.rs#L294",
+      "path": "novaOS/user/ethernet/tcp_session.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/user/ethernet/tcp_session.rs#L294",
+      "sha256": "6330e50f4357473ec25247900a81c34786b43e8f6cd2edd2e2dd25311d300e62",
+      "source": "https://github.com/NovaOS-Foundation/NovaSDK/blob/df8e59aafca7ca75aa57413f09644721fd7a99ec/novaOS/docs/registre-abi.md#L184"
+    },
+    {
+      "anchor": "L223",
+      "document": "assembly-specific:novaOS/docs/registre-abi.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/user/ethernet/config_hub.rs#L223",
+      "index": 132,
+      "original": "../user/ethernet/config_hub.rs#L223",
+      "path": "novaOS/user/ethernet/config_hub.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/user/ethernet/config_hub.rs#L223",
+      "sha256": "8f7d143772e3bf14cf8bb8228577f55c0f24a0e7c0f5ac18668d5eb25fa939c6",
+      "source": "https://github.com/NovaOS-Foundation/NovaSDK/blob/df8e59aafca7ca75aa57413f09644721fd7a99ec/novaOS/docs/registre-abi.md#L185"
+    },
+    {
+      "anchor": "L51",
+      "document": "assembly-specific:novaOS/docs/registre-abi.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/user/ethernet/config_service.rs#L51",
+      "index": 133,
+      "original": "../user/ethernet/config_service.rs#L51",
+      "path": "novaOS/user/ethernet/config_service.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/user/ethernet/config_service.rs#L51",
+      "sha256": "4580779d74eea9b99ff2e380da17476d25da9545311fa55a84d8e061d6c5a904",
+      "source": "https://github.com/NovaOS-Foundation/NovaSDK/blob/df8e59aafca7ca75aa57413f09644721fd7a99ec/novaOS/docs/registre-abi.md#L186"
+    },
+    {
+      "anchor": "L51",
+      "document": "assembly-specific:novaOS/docs/registre-abi.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/user/ethernet/config_service.rs#L51",
+      "index": 134,
+      "original": "../user/ethernet/config_service.rs#L51",
+      "path": "novaOS/user/ethernet/config_service.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/user/ethernet/config_service.rs#L51",
+      "sha256": "4580779d74eea9b99ff2e380da17476d25da9545311fa55a84d8e061d6c5a904",
+      "source": "https://github.com/NovaOS-Foundation/NovaSDK/blob/df8e59aafca7ca75aa57413f09644721fd7a99ec/novaOS/docs/registre-abi.md#L187"
+    },
+    {
+      "anchor": "L51",
+      "document": "assembly-specific:novaOS/docs/registre-abi.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/user/ethernet/config_service.rs#L51",
+      "index": 135,
+      "original": "../user/ethernet/config_service.rs#L51",
+      "path": "novaOS/user/ethernet/config_service.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/user/ethernet/config_service.rs#L51",
+      "sha256": "4580779d74eea9b99ff2e380da17476d25da9545311fa55a84d8e061d6c5a904",
+      "source": "https://github.com/NovaOS-Foundation/NovaSDK/blob/df8e59aafca7ca75aa57413f09644721fd7a99ec/novaOS/docs/registre-abi.md#L188"
+    },
+    {
+      "anchor": "L51",
+      "document": "assembly-specific:novaOS/docs/registre-abi.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/user/ethernet/config_service.rs#L51",
+      "index": 136,
+      "original": "../user/ethernet/config_service.rs#L51",
+      "path": "novaOS/user/ethernet/config_service.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/user/ethernet/config_service.rs#L51",
+      "sha256": "4580779d74eea9b99ff2e380da17476d25da9545311fa55a84d8e061d6c5a904",
+      "source": "https://github.com/NovaOS-Foundation/NovaSDK/blob/df8e59aafca7ca75aa57413f09644721fd7a99ec/novaOS/docs/registre-abi.md#L189"
+    },
+    {
+      "anchor": "L51",
+      "document": "assembly-specific:novaOS/docs/registre-abi.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/user/ethernet/config_service.rs#L51",
+      "index": 137,
+      "original": "../user/ethernet/config_service.rs#L51",
+      "path": "novaOS/user/ethernet/config_service.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/user/ethernet/config_service.rs#L51",
+      "sha256": "4580779d74eea9b99ff2e380da17476d25da9545311fa55a84d8e061d6c5a904",
+      "source": "https://github.com/NovaOS-Foundation/NovaSDK/blob/df8e59aafca7ca75aa57413f09644721fd7a99ec/novaOS/docs/registre-abi.md#L190"
+    },
+    {
+      "anchor": "L51",
+      "document": "assembly-specific:novaOS/docs/registre-abi.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/user/ethernet/config_service.rs#L51",
+      "index": 138,
+      "original": "../user/ethernet/config_service.rs#L51",
+      "path": "novaOS/user/ethernet/config_service.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/user/ethernet/config_service.rs#L51",
+      "sha256": "4580779d74eea9b99ff2e380da17476d25da9545311fa55a84d8e061d6c5a904",
+      "source": "https://github.com/NovaOS-Foundation/NovaSDK/blob/df8e59aafca7ca75aa57413f09644721fd7a99ec/novaOS/docs/registre-abi.md#L191"
+    },
+    {
+      "anchor": "L51",
+      "document": "assembly-specific:novaOS/docs/registre-abi.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/user/ethernet/config_service.rs#L51",
+      "index": 139,
+      "original": "../user/ethernet/config_service.rs#L51",
+      "path": "novaOS/user/ethernet/config_service.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/user/ethernet/config_service.rs#L51",
+      "sha256": "4580779d74eea9b99ff2e380da17476d25da9545311fa55a84d8e061d6c5a904",
+      "source": "https://github.com/NovaOS-Foundation/NovaSDK/blob/df8e59aafca7ca75aa57413f09644721fd7a99ec/novaOS/docs/registre-abi.md#L192"
+    },
+    {
+      "anchor": "L51",
+      "document": "assembly-specific:novaOS/docs/registre-abi.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/user/ethernet/config_service.rs#L51",
+      "index": 140,
+      "original": "../user/ethernet/config_service.rs#L51",
+      "path": "novaOS/user/ethernet/config_service.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/user/ethernet/config_service.rs#L51",
+      "sha256": "4580779d74eea9b99ff2e380da17476d25da9545311fa55a84d8e061d6c5a904",
+      "source": "https://github.com/NovaOS-Foundation/NovaSDK/blob/df8e59aafca7ca75aa57413f09644721fd7a99ec/novaOS/docs/registre-abi.md#L193"
+    },
+    {
+      "anchor": "L51",
+      "document": "assembly-specific:novaOS/docs/registre-abi.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/user/ethernet/config_service.rs#L51",
+      "index": 141,
+      "original": "../user/ethernet/config_service.rs#L51",
+      "path": "novaOS/user/ethernet/config_service.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/user/ethernet/config_service.rs#L51",
+      "sha256": "4580779d74eea9b99ff2e380da17476d25da9545311fa55a84d8e061d6c5a904",
+      "source": "https://github.com/NovaOS-Foundation/NovaSDK/blob/df8e59aafca7ca75aa57413f09644721fd7a99ec/novaOS/docs/registre-abi.md#L194"
+    },
+    {
+      "anchor": "L51",
+      "document": "assembly-specific:novaOS/docs/registre-abi.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/user/ethernet/config_service.rs#L51",
+      "index": 142,
+      "original": "../user/ethernet/config_service.rs#L51",
+      "path": "novaOS/user/ethernet/config_service.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/user/ethernet/config_service.rs#L51",
+      "sha256": "4580779d74eea9b99ff2e380da17476d25da9545311fa55a84d8e061d6c5a904",
+      "source": "https://github.com/NovaOS-Foundation/NovaSDK/blob/df8e59aafca7ca75aa57413f09644721fd7a99ec/novaOS/docs/registre-abi.md#L195"
+    },
+    {
+      "anchor": "L51",
+      "document": "assembly-specific:novaOS/docs/registre-abi.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/user/ethernet/config_service.rs#L51",
+      "index": 143,
+      "original": "../user/ethernet/config_service.rs#L51",
+      "path": "novaOS/user/ethernet/config_service.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/user/ethernet/config_service.rs#L51",
+      "sha256": "4580779d74eea9b99ff2e380da17476d25da9545311fa55a84d8e061d6c5a904",
+      "source": "https://github.com/NovaOS-Foundation/NovaSDK/blob/df8e59aafca7ca75aa57413f09644721fd7a99ec/novaOS/docs/registre-abi.md#L196"
+    },
+    {
+      "anchor": "L292",
+      "document": "assembly-specific:novaOS/docs/registre-abi.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/user/ethernet/auto_service.rs#L292",
+      "index": 144,
+      "original": "../user/ethernet/auto_service.rs#L292",
+      "path": "novaOS/user/ethernet/auto_service.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/user/ethernet/auto_service.rs#L292",
+      "sha256": "1fa0b6766a2d3338f70b4bcd4f5c92d2a38e1ade868efa6ff99e48ecb2ded73c",
+      "source": "https://github.com/NovaOS-Foundation/NovaSDK/blob/df8e59aafca7ca75aa57413f09644721fd7a99ec/novaOS/docs/registre-abi.md#L197"
+    },
+    {
+      "anchor": "L292",
+      "document": "assembly-specific:novaOS/docs/registre-abi.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/user/ethernet/auto_service.rs#L292",
+      "index": 145,
+      "original": "../user/ethernet/auto_service.rs#L292",
+      "path": "novaOS/user/ethernet/auto_service.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/user/ethernet/auto_service.rs#L292",
+      "sha256": "1fa0b6766a2d3338f70b4bcd4f5c92d2a38e1ade868efa6ff99e48ecb2ded73c",
+      "source": "https://github.com/NovaOS-Foundation/NovaSDK/blob/df8e59aafca7ca75aa57413f09644721fd7a99ec/novaOS/docs/registre-abi.md#L198"
+    },
+    {
+      "anchor": "L292",
+      "document": "assembly-specific:novaOS/docs/registre-abi.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/user/ethernet/auto_service.rs#L292",
+      "index": 146,
+      "original": "../user/ethernet/auto_service.rs#L292",
+      "path": "novaOS/user/ethernet/auto_service.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/user/ethernet/auto_service.rs#L292",
+      "sha256": "1fa0b6766a2d3338f70b4bcd4f5c92d2a38e1ade868efa6ff99e48ecb2ded73c",
+      "source": "https://github.com/NovaOS-Foundation/NovaSDK/blob/df8e59aafca7ca75aa57413f09644721fd7a99ec/novaOS/docs/registre-abi.md#L199"
+    },
+    {
+      "anchor": "L292",
+      "document": "assembly-specific:novaOS/docs/registre-abi.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/user/ethernet/auto_service.rs#L292",
+      "index": 147,
+      "original": "../user/ethernet/auto_service.rs#L292",
+      "path": "novaOS/user/ethernet/auto_service.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/user/ethernet/auto_service.rs#L292",
+      "sha256": "1fa0b6766a2d3338f70b4bcd4f5c92d2a38e1ade868efa6ff99e48ecb2ded73c",
+      "source": "https://github.com/NovaOS-Foundation/NovaSDK/blob/df8e59aafca7ca75aa57413f09644721fd7a99ec/novaOS/docs/registre-abi.md#L200"
+    },
+    {
+      "anchor": "L292",
+      "document": "assembly-specific:novaOS/docs/registre-abi.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/user/ethernet/auto_service.rs#L292",
+      "index": 148,
+      "original": "../user/ethernet/auto_service.rs#L292",
+      "path": "novaOS/user/ethernet/auto_service.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/user/ethernet/auto_service.rs#L292",
+      "sha256": "1fa0b6766a2d3338f70b4bcd4f5c92d2a38e1ade868efa6ff99e48ecb2ded73c",
+      "source": "https://github.com/NovaOS-Foundation/NovaSDK/blob/df8e59aafca7ca75aa57413f09644721fd7a99ec/novaOS/docs/registre-abi.md#L201"
+    },
+    {
+      "anchor": "L292",
+      "document": "assembly-specific:novaOS/docs/registre-abi.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/user/ethernet/auto_service.rs#L292",
+      "index": 149,
+      "original": "../user/ethernet/auto_service.rs#L292",
+      "path": "novaOS/user/ethernet/auto_service.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/user/ethernet/auto_service.rs#L292",
+      "sha256": "1fa0b6766a2d3338f70b4bcd4f5c92d2a38e1ade868efa6ff99e48ecb2ded73c",
+      "source": "https://github.com/NovaOS-Foundation/NovaSDK/blob/df8e59aafca7ca75aa57413f09644721fd7a99ec/novaOS/docs/registre-abi.md#L202"
+    },
+    {
+      "anchor": "L292",
+      "document": "assembly-specific:novaOS/docs/registre-abi.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/user/ethernet/auto_service.rs#L292",
+      "index": 150,
+      "original": "../user/ethernet/auto_service.rs#L292",
+      "path": "novaOS/user/ethernet/auto_service.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/user/ethernet/auto_service.rs#L292",
+      "sha256": "1fa0b6766a2d3338f70b4bcd4f5c92d2a38e1ade868efa6ff99e48ecb2ded73c",
+      "source": "https://github.com/NovaOS-Foundation/NovaSDK/blob/df8e59aafca7ca75aa57413f09644721fd7a99ec/novaOS/docs/registre-abi.md#L203"
+    },
+    {
+      "anchor": "L292",
+      "document": "assembly-specific:novaOS/docs/registre-abi.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/user/ethernet/auto_service.rs#L292",
+      "index": 151,
+      "original": "../user/ethernet/auto_service.rs#L292",
+      "path": "novaOS/user/ethernet/auto_service.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/user/ethernet/auto_service.rs#L292",
+      "sha256": "1fa0b6766a2d3338f70b4bcd4f5c92d2a38e1ade868efa6ff99e48ecb2ded73c",
+      "source": "https://github.com/NovaOS-Foundation/NovaSDK/blob/df8e59aafca7ca75aa57413f09644721fd7a99ec/novaOS/docs/registre-abi.md#L204"
+    },
+    {
+      "anchor": "L292",
+      "document": "assembly-specific:novaOS/docs/registre-abi.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/user/ethernet/auto_service.rs#L292",
+      "index": 152,
+      "original": "../user/ethernet/auto_service.rs#L292",
+      "path": "novaOS/user/ethernet/auto_service.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/user/ethernet/auto_service.rs#L292",
+      "sha256": "1fa0b6766a2d3338f70b4bcd4f5c92d2a38e1ade868efa6ff99e48ecb2ded73c",
+      "source": "https://github.com/NovaOS-Foundation/NovaSDK/blob/df8e59aafca7ca75aa57413f09644721fd7a99ec/novaOS/docs/registre-abi.md#L205"
+    },
+    {
+      "anchor": "L237",
+      "document": "assembly-specific:novaOS/docs/registre-abi.md",
+      "historical": "https://github.com/NaviStorm/NovaOS/blob/cebbfd50aafe000a883280943764f1b243cb7ea3/novaOS/user/ethernet/auto_service.rs#L237",
+      "index": 153,
+      "original": "../user/ethernet/auto_service.rs#L237",
+      "path": "novaOS/user/ethernet/auto_service.rs",
+      "provider": "https://github.com/NovaOS-Foundation/NovaNet/blob/2ec802c3eac30bafda509eaa32a383b2714567de/novaOS/user/ethernet/auto_service.rs#L237",
+      "sha256": "1fa0b6766a2d3338f70b4bcd4f5c92d2a38e1ade868efa6ff99e48ecb2ded73c",
+      "source": "https://github.com/NovaOS-Foundation/NovaSDK/blob/df8e59aafca7ca75aa57413f09644721fd7a99ec/novaOS/docs/registre-abi.md#L206"
+    }
+  ]
+}

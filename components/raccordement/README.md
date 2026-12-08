@@ -1,6 +1,6 @@
 # Assemblage hors ligne de NovaCoreUtils, NovaFS, NovaSDK, NovaKernel, NovaDrivers, NovaShell et NovaNet
 
-[NovaNet 07B](novanet/README.md) · [Verrou](../novanet.lock.json) · [Commandes et contrôles](novanet/replay.md). Recréer les anciens assemblages. Les 71 copies réseau restent dans NovaOS pendant la revue. Seuls les objets verrouillés de NovaNet les fournissent dans l’assemblage.
+[NovaNet 07C](novanet/retrait/README.md) · [Verrou](../novanet.lock.json) · [Index historique](novanet/retrait/index.md) · [Contrôles](novanet/retrait/replay.md). Recréer les anciens assemblages. Les 71 chemins retirés du checkout proviennent de NovaNet dans l’assemblage. Les documents de campagne gardent leurs liens d’origine. Pour vérifier le manifeste 07B, consulter les [preuves et guides à leur révision](https://github.com/NaviStorm/NovaOS/tree/cebbfd50aafe000a883280943764f1b243cb7ea3/components/raccordement).
 
 [NovaShell 06C](novashell/retrait/README.md) a retiré les 40 copies du shell. Pour consulter les preuves et les anciennes commandes à six fournisseurs, utiliser le [guide à sa révision historique](https://github.com/NaviStorm/NovaOS/blob/18148241348f8cff5bb464efe467b39a5eb64349/components/raccordement/README.md).
 

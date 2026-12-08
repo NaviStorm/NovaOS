@@ -1,0 +1,3593 @@
+{
+  "files": {
+    "novaOS/tests/ethernet_v1/auto_tests.rs": {
+      "access": "same path in verified assembly",
+      "blob": "29aeab96a2581fefb59dea0d234b0db9781499ee",
+      "bytes": 22982,
+      "decision": "withdraw NovaOS copy only",
+      "historical_links": [],
+      "mode": "100644",
+      "original": "cebbfd50aafe000a883280943764f1b243cb7ea3",
+      "possible_direct": [
+        "components/raccordement/novanet/recipes.py"
+      ],
+      "possible_upstream": [
+        "components/raccordement/novanet/recipes.py"
+      ],
+      "prior_kernel_inputs": [],
+      "prior_reader_inputs": [],
+      "provider": "2ec802c3eac30bafda509eaa32a383b2714567de",
+      "reason": "restored exact object, owners and recipe routes checked, suspended revisions retained",
+      "recipe_candidates": [],
+      "role": "net",
+      "sha256": "5c09c3184b41b728995faf20c77fda453977bc6cbb774bf59db5b315557c30bc"
+    },
+    "novaOS/tests/ethernet_v1/bench.rs": {
+      "access": "same path in verified assembly",
+      "blob": "1869cb0ace7dd9d443f5ae17a5e2b2db102c4090",
+      "bytes": 5027,
+      "decision": "withdraw NovaOS copy only",
+      "historical_links": [],
+      "mode": "100644",
+      "original": "cebbfd50aafe000a883280943764f1b243cb7ea3",
+      "possible_direct": [],
+      "possible_upstream": [],
+      "prior_kernel_inputs": [],
+      "prior_reader_inputs": [],
+      "provider": "2ec802c3eac30bafda509eaa32a383b2714567de",
+      "reason": "restored exact object, owners and recipe routes checked, suspended revisions retained",
+      "recipe_candidates": [
+        47
+      ],
+      "role": "net",
+      "sha256": "4655e290ce97b017dd5992a1df57818c671b0a71b21309c33c77103c1b267472"
+    },
+    "novaOS/tests/ethernet_v1/config_tests.rs": {
+      "access": "same path in verified assembly",
+      "blob": "0f2ccd6d5dcac58db02d198701fa0778e3f0625c",
+      "bytes": 10639,
+      "decision": "withdraw NovaOS copy only",
+      "historical_links": [],
+      "mode": "100644",
+      "original": "cebbfd50aafe000a883280943764f1b243cb7ea3",
+      "possible_direct": [
+        "components/raccordement/novanet/recipes.py"
+      ],
+      "possible_upstream": [
+        "components/raccordement/novanet/recipes.py"
+      ],
+      "prior_kernel_inputs": [],
+      "prior_reader_inputs": [],
+      "provider": "2ec802c3eac30bafda509eaa32a383b2714567de",
+      "reason": "restored exact object, owners and recipe routes checked, suspended revisions retained",
+      "recipe_candidates": [],
+      "role": "net",
+      "sha256": "65d43aa6f2e1dc41fe1c91ca2659cbc1debde66c83c09a59c29d3fcfbe8a7839"
+    },
+    "novaOS/tests/ethernet_v1/ipv4.rs": {
+      "access": "same path in verified assembly",
+      "blob": "e4cf08fa2bb84c99408bb52b82e3b93ee6e049a3",
+      "bytes": 5473,
+      "decision": "withdraw NovaOS copy only",
+      "historical_links": [],
+      "mode": "100644",
+      "original": "cebbfd50aafe000a883280943764f1b243cb7ea3",
+      "possible_direct": [
+        "components/raccordement/novanet/recipes.py"
+      ],
+      "possible_upstream": [
+        "components/raccordement/novanet/recipes.py"
+      ],
+      "prior_kernel_inputs": [],
+      "prior_reader_inputs": [],
+      "provider": "2ec802c3eac30bafda509eaa32a383b2714567de",
+      "reason": "restored exact object, owners and recipe routes checked, suspended revisions retained",
+      "recipe_candidates": [],
+      "role": "net",
+      "sha256": "54e116f5f1a19f98e77627f75420bde8ec8594100ff9964e2d053447b07ecf35"
+    },
+    "novaOS/tests/ethernet_v1/lib.rs": {
+      "access": "same path in verified assembly",
+      "blob": "c00f3093960443dd7e6e6379386f47ec64620170",
+      "bytes": 20416,
+      "decision": "withdraw NovaOS copy only",
+      "historical_links": [
+        2,
+        11,
+        20
+      ],
+      "mode": "100644",
+      "original": "cebbfd50aafe000a883280943764f1b243cb7ea3",
+      "possible_direct": [
+        "components/raccordement/novanet/recipes.py",
+        "novaOS/user/ethernet/service.rs"
+      ],
+      "possible_upstream": [
+        "components/raccordement/novanet/recipes.py",
+        "novaOS/kernel/build.rs",
+        "novaOS/tests/vtd_natif/pilote.py",
+        "novaOS/user/ethernet/service.rs"
+      ],
+      "prior_kernel_inputs": [],
+      "prior_reader_inputs": [],
+      "provider": "2ec802c3eac30bafda509eaa32a383b2714567de",
+      "reason": "restored exact object, owners and recipe routes checked, suspended revisions retained",
+      "recipe_candidates": [
+        2,
+        35,
+        36,
+        47,
+        48,
+        108,
+        111,
+        114,
+        115
+      ],
+      "role": "net",
+      "sha256": "c9a575e609d2d0acfa141671a00b1f3a0fe508217ab6c816a47441df69ea55e4"
+    },
+    "novaOS/tests/ethernet_v1/pair_config.py": {
+      "access": "same path in verified assembly",
+      "blob": "e9e673067ccc8cfd7fa1da4e2d6b873410e55575",
+      "bytes": 7467,
+      "decision": "withdraw NovaOS copy only",
+      "historical_links": [],
+      "mode": "100644",
+      "original": "cebbfd50aafe000a883280943764f1b243cb7ea3",
+      "possible_direct": [
+        "novaOS/tests/ethernet_v1/config_console.py",
+        "novaOS/tests/ethernet_v1/pair_auto.py",
+        "novaOS/tests/ethernet_v1/port_qemu.py"
+      ],
+      "possible_upstream": [
+        "novaOS/boot/diagnostic-5e/qualifier.py",
+        "novaOS/boot/diagnostic-5f/qualifier.py",
+        "novaOS/boot/diagnostic-5i/actif.py",
+        "novaOS/boot/diagnostic-5i/comparer.py",
+        "novaOS/boot/diagnostic-5i/suspendu.py",
+        "novaOS/boot/diagnostic-5i/temoin.py",
+        "novaOS/boot/diagnostic-5j/banc.py",
+        "novaOS/boot/diagnostic-5k/banc.py",
+        "novaOS/boot/diagnostic-5n/controle_modes.py",
+        "novaOS/boot/diagnostic-5n/lecture_linux.py",
+        "novaOS/boot/diagnostic-5n/lecture_windows.py",
+        "novaOS/boot/diagnostic-5n/qualifier.py",
+        "novaOS/boot/diagnostic-5o/journaux_qemu.py",
+        "novaOS/boot/diagnostic-5o/usb_qemu.py",
+        "novaOS/boot/diagnostic-5p/banc.py",
+        "novaOS/boot/diagnostic-5w/banc.py",
+        "novaOS/boot/live-5z/banc.py",
+        "novaOS/boot/novalogs/essai_media.py",
+        "novaOS/docs/qualification-live-5s/temoin.py",
+        "novaOS/tests/ethernet_pci/invite.py",
+        "novaOS/tests/ethernet_pci/preuves.py",
+        "novaOS/tests/ethernet_pci/qemu_82574.py",
+        "novaOS/tests/ethernet_v1/bilan_cycle_vie.py",
+        "novaOS/tests/ethernet_v1/bilan_phase3e.py",
+        "novaOS/tests/ethernet_v1/bilan_retrait_duo.py",
+        "novaOS/tests/ethernet_v1/config_console.py",
+        "novaOS/tests/ethernet_v1/hote_retrait.py",
+        "novaOS/tests/ethernet_v1/modele_reset_arm.py",
+        "novaOS/tests/ethernet_v1/pair_auto.py",
+        "novaOS/tests/ethernet_v1/performance.py",
+        "novaOS/tests/ethernet_v1/port_q35_stockage.py",
+        "novaOS/tests/ethernet_v1/port_qemu.py",
+        "novaOS/tests/ethernet_v1/preuves_auto.py",
+        "novaOS/tests/ethernet_v1/preuves_config.py",
+        "novaOS/tests/ethernet_v1/preuves_tcp.py",
+        "novaOS/tests/ethernet_v1/rejouer_phase3d.py",
+        "novaOS/tests/ethernet_v1/rejouer_phase3e.py",
+        "novaOS/tests/input_6d/guest.py",
+        "novaOS/tests/killer_e2400/invite.py",
+        "novaOS/tests/killer_e2400/invite_5b.py",
+        "novaOS/tests/nsh_6e/legacy.py",
+        "novaOS/tests/vtd_natif/suite_ip.py"
+      ],
+      "prior_kernel_inputs": [],
+      "prior_reader_inputs": [],
+      "provider": "2ec802c3eac30bafda509eaa32a383b2714567de",
+      "reason": "restored exact object, owners and recipe routes checked, suspended revisions retained",
+      "recipe_candidates": [
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        34,
+        37,
+        38,
+        39,
+        41,
+        42,
+        43,
+        45,
+        48,
+        52,
+        53,
+        54,
+        59,
+        64,
+        65,
+        66,
+        67,
+        69,
+        76,
+        77,
+        103,
+        105,
+        106,
+        107,
+        109
+      ],
+      "role": "net",
+      "sha256": "055deadf7d480487f897aa1020e45035619e2345f48a7f7874b9c688a2f96ef6"
+    },
+    "novaOS/tests/ethernet_v1/pair_ipv4.py": {
+      "access": "same path in verified assembly",
+      "blob": "5cfb6f4541eccc67e03c1782ca333f3b1aca5234",
+      "bytes": 11347,
+      "decision": "withdraw NovaOS copy only",
+      "historical_links": [],
+      "mode": "100644",
+      "original": "cebbfd50aafe000a883280943764f1b243cb7ea3",
+      "possible_direct": [
+        "novaOS/tests/ethernet_v1/config_console.py",
+        "novaOS/tests/ethernet_v1/pair_auto.py",
+        "novaOS/tests/ethernet_v1/pair_config.py",
+        "novaOS/tests/ethernet_v1/pair_socle.py",
+        "novaOS/tests/ethernet_v1/pair_tcp.py",
+        "novaOS/tests/ethernet_v1/pair_udp.py",
+        "novaOS/tests/ethernet_v1/port_q35_stockage.py",
+        "novaOS/tests/ethernet_v1/port_qemu.py",
+        "novaOS/tests/vtd_natif/suite_ip.py"
+      ],
+      "possible_upstream": [
+        "novaOS/boot/diagnostic-5e/qualifier.py",
+        "novaOS/boot/diagnostic-5f/qualifier.py",
+        "novaOS/boot/diagnostic-5i/actif.py",
+        "novaOS/boot/diagnostic-5i/comparer.py",
+        "novaOS/boot/diagnostic-5i/suspendu.py",
+        "novaOS/boot/diagnostic-5i/temoin.py",
+        "novaOS/boot/diagnostic-5j/banc.py",
+        "novaOS/boot/diagnostic-5k/banc.py",
+        "novaOS/boot/diagnostic-5n/controle_modes.py",
+        "novaOS/boot/diagnostic-5n/lecture_linux.py",
+        "novaOS/boot/diagnostic-5n/lecture_windows.py",
+        "novaOS/boot/diagnostic-5n/qualifier.py",
+        "novaOS/boot/diagnostic-5o/journaux_qemu.py",
+        "novaOS/boot/diagnostic-5o/usb_qemu.py",
+        "novaOS/boot/diagnostic-5p/banc.py",
+        "novaOS/boot/diagnostic-5w/banc.py",
+        "novaOS/boot/live-5z/banc.py",
+        "novaOS/boot/novalogs/essai_media.py",
+        "novaOS/docs/qualification-live-5s/temoin.py",
+        "novaOS/tests/ethernet_pci/invite.py",
+        "novaOS/tests/ethernet_pci/preuves.py",
+        "novaOS/tests/ethernet_pci/qemu_82574.py",
+        "novaOS/tests/ethernet_v1/bilan_cycle_vie.py",
+        "novaOS/tests/ethernet_v1/bilan_phase3e.py",
+        "novaOS/tests/ethernet_v1/bilan_retrait_duo.py",
+        "novaOS/tests/ethernet_v1/config_console.py",
+        "novaOS/tests/ethernet_v1/hote_retrait.py",
+        "novaOS/tests/ethernet_v1/modele_reset_arm.py",
+        "novaOS/tests/ethernet_v1/pair_auto.py",
+        "novaOS/tests/ethernet_v1/pair_config.py",
+        "novaOS/tests/ethernet_v1/pair_socle.py",
+        "novaOS/tests/ethernet_v1/pair_tcp.py",
+        "novaOS/tests/ethernet_v1/pair_udp.py",
+        "novaOS/tests/ethernet_v1/performance.py",
+        "novaOS/tests/ethernet_v1/port_q35_stockage.py",
+        "novaOS/tests/ethernet_v1/port_qemu.py",
+        "novaOS/tests/ethernet_v1/preuves_auto.py",
+        "novaOS/tests/ethernet_v1/preuves_config.py",
+        "novaOS/tests/ethernet_v1/preuves_tcp.py",
+        "novaOS/tests/ethernet_v1/rejouer_phase3d.py",
+        "novaOS/tests/ethernet_v1/rejouer_phase3e.py",
+        "novaOS/tests/ethernet_v1/tcp_host.py",
+        "novaOS/tests/input_6d/guest.py",
+        "novaOS/tests/killer_e2400/invite.py",
+        "novaOS/tests/killer_e2400/invite_5b.py",
+        "novaOS/tests/nsh_6e/legacy.py",
+        "novaOS/tests/vtd_natif/suite_ip.py"
+      ],
+      "prior_kernel_inputs": [],
+      "prior_reader_inputs": [],
+      "provider": "2ec802c3eac30bafda509eaa32a383b2714567de",
+      "reason": "restored exact object, owners and recipe routes checked, suspended revisions retained",
+      "recipe_candidates": [
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        34,
+        37,
+        38,
+        39,
+        41,
+        42,
+        43,
+        45,
+        48,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        64,
+        65,
+        66,
+        67,
+        69,
+        76,
+        77,
+        90,
+        103,
+        105,
+        106,
+        107,
+        109
+      ],
+      "role": "net",
+      "sha256": "8da070510c157be4781ea891f7adf31e1a8b0f6cb7f22be15138a38430e001db"
+    },
+    "novaOS/tests/ethernet_v1/pair_socle.py": {
+      "access": "same path in verified assembly",
+      "blob": "91d14e5ae11227153706a91a7fff1d0586d334ed",
+      "bytes": 5991,
+      "decision": "withdraw NovaOS copy only",
+      "historical_links": [
+        33,
+        37
+      ],
+      "mode": "100644",
+      "original": "cebbfd50aafe000a883280943764f1b243cb7ea3",
+      "possible_direct": [
+        "novaOS/tests/ethernet_v1/config_console.py",
+        "novaOS/tests/ethernet_v1/pair_config.py",
+        "novaOS/tests/ethernet_v1/pair_tcp.py",
+        "novaOS/tests/ethernet_v1/pair_udp.py",
+        "novaOS/tests/ethernet_v1/port_q35_stockage.py",
+        "novaOS/tests/ethernet_v1/port_qemu.py",
+        "novaOS/tests/vtd_natif/suite_ip.py"
+      ],
+      "possible_upstream": [
+        "novaOS/boot/diagnostic-5e/qualifier.py",
+        "novaOS/boot/diagnostic-5f/qualifier.py",
+        "novaOS/boot/diagnostic-5i/actif.py",
+        "novaOS/boot/diagnostic-5i/comparer.py",
+        "novaOS/boot/diagnostic-5i/suspendu.py",
+        "novaOS/boot/diagnostic-5i/temoin.py",
+        "novaOS/boot/diagnostic-5j/banc.py",
+        "novaOS/boot/diagnostic-5k/banc.py",
+        "novaOS/boot/diagnostic-5n/controle_modes.py",
+        "novaOS/boot/diagnostic-5n/lecture_linux.py",
+        "novaOS/boot/diagnostic-5n/lecture_windows.py",
+        "novaOS/boot/diagnostic-5n/qualifier.py",
+        "novaOS/boot/diagnostic-5o/journaux_qemu.py",
+        "novaOS/boot/diagnostic-5o/usb_qemu.py",
+        "novaOS/boot/diagnostic-5p/banc.py",
+        "novaOS/boot/diagnostic-5w/banc.py",
+        "novaOS/boot/live-5z/banc.py",
+        "novaOS/boot/novalogs/essai_media.py",
+        "novaOS/docs/qualification-live-5s/temoin.py",
+        "novaOS/tests/ethernet_pci/invite.py",
+        "novaOS/tests/ethernet_pci/preuves.py",
+        "novaOS/tests/ethernet_pci/qemu_82574.py",
+        "novaOS/tests/ethernet_v1/bilan_cycle_vie.py",
+        "novaOS/tests/ethernet_v1/bilan_phase3e.py",
+        "novaOS/tests/ethernet_v1/bilan_retrait_duo.py",
+        "novaOS/tests/ethernet_v1/config_console.py",
+        "novaOS/tests/ethernet_v1/hote_retrait.py",
+        "novaOS/tests/ethernet_v1/modele_reset_arm.py",
+        "novaOS/tests/ethernet_v1/pair_auto.py",
+        "novaOS/tests/ethernet_v1/pair_config.py",
+        "novaOS/tests/ethernet_v1/pair_tcp.py",
+        "novaOS/tests/ethernet_v1/pair_udp.py",
+        "novaOS/tests/ethernet_v1/performance.py",
+        "novaOS/tests/ethernet_v1/port_q35_stockage.py",
+        "novaOS/tests/ethernet_v1/port_qemu.py",
+        "novaOS/tests/ethernet_v1/preuves_auto.py",
+        "novaOS/tests/ethernet_v1/preuves_config.py",
+        "novaOS/tests/ethernet_v1/preuves_tcp.py",
+        "novaOS/tests/ethernet_v1/rejouer_phase3d.py",
+        "novaOS/tests/ethernet_v1/rejouer_phase3e.py",
+        "novaOS/tests/ethernet_v1/tcp_host.py",
+        "novaOS/tests/input_6d/guest.py",
+        "novaOS/tests/killer_e2400/invite.py",
+        "novaOS/tests/killer_e2400/invite_5b.py",
+        "novaOS/tests/nsh_6e/legacy.py",
+        "novaOS/tests/vtd_natif/suite_ip.py"
+      ],
+      "prior_kernel_inputs": [],
+      "prior_reader_inputs": [],
+      "provider": "2ec802c3eac30bafda509eaa32a383b2714567de",
+      "reason": "restored exact object, owners and recipe routes checked, suspended revisions retained",
+      "recipe_candidates": [
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        34,
+        37,
+        38,
+        39,
+        41,
+        42,
+        43,
+        45,
+        48,
+        52,
+        53,
+        54,
+        56,
+        57,
+        58,
+        59,
+        64,
+        65,
+        66,
+        67,
+        69,
+        76,
+        77,
+        90,
+        103,
+        105,
+        106,
+        107,
+        109
+      ],
+      "role": "net",
+      "sha256": "014461d8d992add6aa4e5d7aff19592a3ac98db28747c4130688aee227c90578"
+    },
+    "novaOS/tests/ethernet_v1/pair_tcp.py": {
+      "access": "same path in verified assembly",
+      "blob": "fcfcb3e88181d5419bdbc1a64ed0f75cbba6033c",
+      "bytes": 12221,
+      "decision": "withdraw NovaOS copy only",
+      "historical_links": [],
+      "mode": "100644",
+      "original": "cebbfd50aafe000a883280943764f1b243cb7ea3",
+      "possible_direct": [
+        "novaOS/tests/ethernet_v1/pair_config.py",
+        "novaOS/tests/ethernet_v1/port_qemu.py",
+        "novaOS/tests/ethernet_v1/preuves_auto.py",
+        "novaOS/tests/ethernet_v1/preuves_config.py",
+        "novaOS/tests/ethernet_v1/preuves_tcp.py",
+        "novaOS/tests/ethernet_v1/tcp_host.py",
+        "novaOS/tests/vtd_natif/suite_ip.py"
+      ],
+      "possible_upstream": [
+        "novaOS/boot/diagnostic-5e/qualifier.py",
+        "novaOS/boot/diagnostic-5f/qualifier.py",
+        "novaOS/boot/diagnostic-5i/actif.py",
+        "novaOS/boot/diagnostic-5i/comparer.py",
+        "novaOS/boot/diagnostic-5i/suspendu.py",
+        "novaOS/boot/diagnostic-5i/temoin.py",
+        "novaOS/boot/diagnostic-5j/banc.py",
+        "novaOS/boot/diagnostic-5k/banc.py",
+        "novaOS/boot/diagnostic-5n/controle_modes.py",
+        "novaOS/boot/diagnostic-5n/lecture_linux.py",
+        "novaOS/boot/diagnostic-5n/lecture_windows.py",
+        "novaOS/boot/diagnostic-5n/qualifier.py",
+        "novaOS/boot/diagnostic-5o/journaux_qemu.py",
+        "novaOS/boot/diagnostic-5o/usb_qemu.py",
+        "novaOS/boot/diagnostic-5p/banc.py",
+        "novaOS/boot/diagnostic-5w/banc.py",
+        "novaOS/boot/live-5z/banc.py",
+        "novaOS/boot/novalogs/essai_media.py",
+        "novaOS/docs/qualification-live-5s/temoin.py",
+        "novaOS/tests/ethernet_pci/invite.py",
+        "novaOS/tests/ethernet_pci/preuves.py",
+        "novaOS/tests/ethernet_pci/qemu_82574.py",
+        "novaOS/tests/ethernet_v1/bilan_cycle_vie.py",
+        "novaOS/tests/ethernet_v1/bilan_phase3e.py",
+        "novaOS/tests/ethernet_v1/bilan_retrait_duo.py",
+        "novaOS/tests/ethernet_v1/config_console.py",
+        "novaOS/tests/ethernet_v1/hote_retrait.py",
+        "novaOS/tests/ethernet_v1/modele_reset_arm.py",
+        "novaOS/tests/ethernet_v1/pair_auto.py",
+        "novaOS/tests/ethernet_v1/pair_config.py",
+        "novaOS/tests/ethernet_v1/performance.py",
+        "novaOS/tests/ethernet_v1/port_q35_stockage.py",
+        "novaOS/tests/ethernet_v1/port_qemu.py",
+        "novaOS/tests/ethernet_v1/preuves_auto.py",
+        "novaOS/tests/ethernet_v1/preuves_config.py",
+        "novaOS/tests/ethernet_v1/preuves_tcp.py",
+        "novaOS/tests/ethernet_v1/rejouer_phase3d.py",
+        "novaOS/tests/ethernet_v1/rejouer_phase3e.py",
+        "novaOS/tests/ethernet_v1/tcp_host.py",
+        "novaOS/tests/input_6d/guest.py",
+        "novaOS/tests/killer_e2400/invite.py",
+        "novaOS/tests/killer_e2400/invite_5b.py",
+        "novaOS/tests/nsh_6e/legacy.py",
+        "novaOS/tests/vtd_natif/suite_ip.py"
+      ],
+      "prior_kernel_inputs": [],
+      "prior_reader_inputs": [],
+      "provider": "2ec802c3eac30bafda509eaa32a383b2714567de",
+      "reason": "restored exact object, owners and recipe routes checked, suspended revisions retained",
+      "recipe_candidates": [
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        34,
+        37,
+        38,
+        39,
+        41,
+        42,
+        43,
+        45,
+        48,
+        52,
+        53,
+        54,
+        57,
+        59,
+        64,
+        65,
+        66,
+        67,
+        69,
+        76,
+        77,
+        90,
+        103,
+        105,
+        106,
+        107,
+        109
+      ],
+      "role": "net",
+      "sha256": "ec11c2e571cae83acb40540091e7e124db100e9e771dc091f6a9de27deeebce4"
+    },
+    "novaOS/tests/ethernet_v1/pair_udp.py": {
+      "access": "same path in verified assembly",
+      "blob": "d050839eccd355397edbd3a65c10d418ea092bd3",
+      "bytes": 7788,
+      "decision": "withdraw NovaOS copy only",
+      "historical_links": [],
+      "mode": "100644",
+      "original": "cebbfd50aafe000a883280943764f1b243cb7ea3",
+      "possible_direct": [
+        "novaOS/tests/ethernet_v1/pair_auto.py",
+        "novaOS/tests/ethernet_v1/pair_config.py",
+        "novaOS/tests/ethernet_v1/port_qemu.py",
+        "novaOS/tests/vtd_natif/suite_ip.py"
+      ],
+      "possible_upstream": [
+        "novaOS/boot/diagnostic-5e/qualifier.py",
+        "novaOS/boot/diagnostic-5f/qualifier.py",
+        "novaOS/boot/diagnostic-5i/actif.py",
+        "novaOS/boot/diagnostic-5i/comparer.py",
+        "novaOS/boot/diagnostic-5i/suspendu.py",
+        "novaOS/boot/diagnostic-5i/temoin.py",
+        "novaOS/boot/diagnostic-5j/banc.py",
+        "novaOS/boot/diagnostic-5k/banc.py",
+        "novaOS/boot/diagnostic-5n/controle_modes.py",
+        "novaOS/boot/diagnostic-5n/lecture_linux.py",
+        "novaOS/boot/diagnostic-5n/lecture_windows.py",
+        "novaOS/boot/diagnostic-5n/qualifier.py",
+        "novaOS/boot/diagnostic-5o/journaux_qemu.py",
+        "novaOS/boot/diagnostic-5o/usb_qemu.py",
+        "novaOS/boot/diagnostic-5p/banc.py",
+        "novaOS/boot/diagnostic-5w/banc.py",
+        "novaOS/boot/live-5z/banc.py",
+        "novaOS/boot/novalogs/essai_media.py",
+        "novaOS/docs/qualification-live-5s/temoin.py",
+        "novaOS/tests/ethernet_pci/invite.py",
+        "novaOS/tests/ethernet_pci/preuves.py",
+        "novaOS/tests/ethernet_pci/qemu_82574.py",
+        "novaOS/tests/ethernet_v1/bilan_cycle_vie.py",
+        "novaOS/tests/ethernet_v1/bilan_phase3e.py",
+        "novaOS/tests/ethernet_v1/bilan_retrait_duo.py",
+        "novaOS/tests/ethernet_v1/config_console.py",
+        "novaOS/tests/ethernet_v1/hote_retrait.py",
+        "novaOS/tests/ethernet_v1/modele_reset_arm.py",
+        "novaOS/tests/ethernet_v1/pair_auto.py",
+        "novaOS/tests/ethernet_v1/pair_config.py",
+        "novaOS/tests/ethernet_v1/performance.py",
+        "novaOS/tests/ethernet_v1/port_q35_stockage.py",
+        "novaOS/tests/ethernet_v1/port_qemu.py",
+        "novaOS/tests/ethernet_v1/preuves_auto.py",
+        "novaOS/tests/ethernet_v1/preuves_config.py",
+        "novaOS/tests/ethernet_v1/preuves_tcp.py",
+        "novaOS/tests/ethernet_v1/rejouer_phase3d.py",
+        "novaOS/tests/ethernet_v1/rejouer_phase3e.py",
+        "novaOS/tests/input_6d/guest.py",
+        "novaOS/tests/killer_e2400/invite.py",
+        "novaOS/tests/killer_e2400/invite_5b.py",
+        "novaOS/tests/nsh_6e/legacy.py",
+        "novaOS/tests/vtd_natif/suite_ip.py"
+      ],
+      "prior_kernel_inputs": [],
+      "prior_reader_inputs": [],
+      "provider": "2ec802c3eac30bafda509eaa32a383b2714567de",
+      "reason": "restored exact object, owners and recipe routes checked, suspended revisions retained",
+      "recipe_candidates": [
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        34,
+        37,
+        38,
+        39,
+        41,
+        42,
+        43,
+        45,
+        48,
+        52,
+        53,
+        54,
+        58,
+        59,
+        64,
+        65,
+        66,
+        67,
+        69,
+        76,
+        77,
+        103,
+        105,
+        106,
+        107,
+        109
+      ],
+      "role": "net",
+      "sha256": "6fc36deeb41368e0efcc7badd3f89fb2882f54967814c303eeef165e403434dd"
+    },
+    "novaOS/tests/ethernet_v1/protocol.rs": {
+      "access": "same path in verified assembly",
+      "blob": "3ff09a0f2c3e360f32708347916eda2d76d8c3d9",
+      "bytes": 11863,
+      "decision": "withdraw NovaOS copy only",
+      "historical_links": [
+        1
+      ],
+      "mode": "100644",
+      "original": "cebbfd50aafe000a883280943764f1b243cb7ea3",
+      "possible_direct": [
+        "novaOS/tests/ethernet_v1/lib.rs"
+      ],
+      "possible_upstream": [
+        "components/raccordement/novanet/recipes.py",
+        "novaOS/kernel/build.rs",
+        "novaOS/tests/ethernet_v1/lib.rs",
+        "novaOS/tests/vtd_natif/pilote.py",
+        "novaOS/user/ethernet/service.rs"
+      ],
+      "prior_kernel_inputs": [],
+      "prior_reader_inputs": [],
+      "provider": "2ec802c3eac30bafda509eaa32a383b2714567de",
+      "reason": "restored exact object, owners and recipe routes checked, suspended revisions retained",
+      "recipe_candidates": [
+        1,
+        108,
+        111
+      ],
+      "role": "net",
+      "sha256": "c8d09ec193e008ce10c7c595c29aef2687938079e5e3e421394bbc2df122b04a"
+    },
+    "novaOS/tests/ethernet_v1/relire_auto.py": {
+      "access": "same path in verified assembly",
+      "blob": "b9ff2b68f4917adb0f3770eefa7c4360b5879e3c",
+      "bytes": 9725,
+      "decision": "withdraw NovaOS copy only",
+      "historical_links": [],
+      "mode": "100644",
+      "original": "cebbfd50aafe000a883280943764f1b243cb7ea3",
+      "possible_direct": [
+        "novaOS/tests/ethernet_v1/port_qemu.py",
+        "novaOS/tests/ethernet_v1/preuves_auto.py"
+      ],
+      "possible_upstream": [
+        "novaOS/boot/diagnostic-5e/qualifier.py",
+        "novaOS/boot/diagnostic-5f/qualifier.py",
+        "novaOS/boot/diagnostic-5i/actif.py",
+        "novaOS/boot/diagnostic-5i/comparer.py",
+        "novaOS/boot/diagnostic-5i/suspendu.py",
+        "novaOS/boot/diagnostic-5i/temoin.py",
+        "novaOS/boot/diagnostic-5j/banc.py",
+        "novaOS/boot/diagnostic-5k/banc.py",
+        "novaOS/boot/diagnostic-5n/controle_modes.py",
+        "novaOS/boot/diagnostic-5n/lecture_linux.py",
+        "novaOS/boot/diagnostic-5n/lecture_windows.py",
+        "novaOS/boot/diagnostic-5n/qualifier.py",
+        "novaOS/boot/diagnostic-5o/journaux_qemu.py",
+        "novaOS/boot/diagnostic-5o/usb_qemu.py",
+        "novaOS/boot/diagnostic-5p/banc.py",
+        "novaOS/boot/diagnostic-5w/banc.py",
+        "novaOS/boot/live-5z/banc.py",
+        "novaOS/boot/novalogs/essai_media.py",
+        "novaOS/docs/qualification-live-5s/temoin.py",
+        "novaOS/tests/ethernet_pci/invite.py",
+        "novaOS/tests/ethernet_pci/preuves.py",
+        "novaOS/tests/ethernet_pci/qemu_82574.py",
+        "novaOS/tests/ethernet_v1/bilan_cycle_vie.py",
+        "novaOS/tests/ethernet_v1/bilan_phase3e.py",
+        "novaOS/tests/ethernet_v1/bilan_retrait_duo.py",
+        "novaOS/tests/ethernet_v1/hote_retrait.py",
+        "novaOS/tests/ethernet_v1/modele_reset_arm.py",
+        "novaOS/tests/ethernet_v1/performance.py",
+        "novaOS/tests/ethernet_v1/port_q35_stockage.py",
+        "novaOS/tests/ethernet_v1/port_qemu.py",
+        "novaOS/tests/ethernet_v1/preuves_auto.py",
+        "novaOS/tests/ethernet_v1/preuves_config.py",
+        "novaOS/tests/ethernet_v1/preuves_tcp.py",
+        "novaOS/tests/ethernet_v1/rejouer_phase3d.py",
+        "novaOS/tests/ethernet_v1/rejouer_phase3e.py",
+        "novaOS/tests/input_6d/guest.py",
+        "novaOS/tests/killer_e2400/invite.py",
+        "novaOS/tests/killer_e2400/invite_5b.py",
+        "novaOS/tests/nsh_6e/legacy.py"
+      ],
+      "prior_kernel_inputs": [],
+      "prior_reader_inputs": [],
+      "provider": "2ec802c3eac30bafda509eaa32a383b2714567de",
+      "reason": "restored exact object, owners and recipe routes checked, suspended revisions retained",
+      "recipe_candidates": [
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        34,
+        37,
+        38,
+        39,
+        41,
+        42,
+        43,
+        48,
+        52,
+        59,
+        64,
+        65,
+        66,
+        67,
+        69,
+        76,
+        77,
+        79,
+        103,
+        105,
+        106,
+        107
+      ],
+      "role": "net",
+      "sha256": "b1bbac7782f1713443ee4561bde61b7277c63a50f423fbabf83c430cf49f88ec"
+    },
+    "novaOS/tests/ethernet_v1/relire_config.py": {
+      "access": "same path in verified assembly",
+      "blob": "ed96c9f6c1266e0b0f16c7158b0ab1d7d278d7ca",
+      "bytes": 6850,
+      "decision": "withdraw NovaOS copy only",
+      "historical_links": [
+        92,
+        93
+      ],
+      "mode": "100644",
+      "original": "cebbfd50aafe000a883280943764f1b243cb7ea3",
+      "possible_direct": [
+        "novaOS/tests/ethernet_v1/preuves_config.py",
+        "novaOS/tests/ethernet_v1/qualifier_ipv4.py"
+      ],
+      "possible_upstream": [
+        "novaOS/tests/ethernet_pci/preuves.py",
+        "novaOS/tests/ethernet_v1/preuves_auto.py",
+        "novaOS/tests/ethernet_v1/preuves_config.py",
+        "novaOS/tests/ethernet_v1/qualifier_ipv4.py",
+        "novaOS/tests/ethernet_v1/qualifier_tcp_hote.py",
+        "novaOS/tests/ethernet_v1/reproduire_auto.py"
+      ],
+      "prior_kernel_inputs": [],
+      "prior_reader_inputs": [],
+      "provider": "2ec802c3eac30bafda509eaa32a383b2714567de",
+      "reason": "restored exact object, owners and recipe routes checked, suspended revisions retained",
+      "recipe_candidates": [
+        38,
+        66,
+        67,
+        73,
+        74,
+        80,
+        85
+      ],
+      "role": "net",
+      "sha256": "84ab7c6b0a1ee5b62e81c103e60ac672911f54080250fba5d66285801d510b06"
+    },
+    "novaOS/tests/ethernet_v1/relire_ipv4.py": {
+      "access": "same path in verified assembly",
+      "blob": "7eeadde1700dd96628420a15c3c2eeb4392e52ac",
+      "bytes": 5069,
+      "decision": "withdraw NovaOS copy only",
+      "historical_links": [],
+      "mode": "100644",
+      "original": "cebbfd50aafe000a883280943764f1b243cb7ea3",
+      "possible_direct": [
+        "novaOS/tests/ethernet_pci/preuves.py",
+        "novaOS/tests/ethernet_v1/config_console.py",
+        "novaOS/tests/ethernet_v1/preuves_auto.py",
+        "novaOS/tests/ethernet_v1/preuves_config.py",
+        "novaOS/tests/ethernet_v1/preuves_socle.py",
+        "novaOS/tests/ethernet_v1/preuves_tcp.py",
+        "novaOS/tests/ethernet_v1/qualifier_ipv4.py",
+        "novaOS/tests/ethernet_v1/relire_auto.py",
+        "novaOS/tests/ethernet_v1/relire_config.py",
+        "novaOS/tests/ethernet_v1/relire_socle.py",
+        "novaOS/tests/ethernet_v1/relire_tcp.py",
+        "novaOS/tests/ethernet_v1/relire_udp.py"
+      ],
+      "possible_upstream": [
+        "novaOS/boot/diagnostic-5e/qualifier.py",
+        "novaOS/boot/diagnostic-5f/qualifier.py",
+        "novaOS/boot/diagnostic-5i/actif.py",
+        "novaOS/boot/diagnostic-5i/comparer.py",
+        "novaOS/boot/diagnostic-5i/suspendu.py",
+        "novaOS/boot/diagnostic-5i/temoin.py",
+        "novaOS/boot/diagnostic-5j/banc.py",
+        "novaOS/boot/diagnostic-5k/banc.py",
+        "novaOS/boot/diagnostic-5n/controle_modes.py",
+        "novaOS/boot/diagnostic-5n/lecture_linux.py",
+        "novaOS/boot/diagnostic-5n/lecture_windows.py",
+        "novaOS/boot/diagnostic-5n/qualifier.py",
+        "novaOS/boot/diagnostic-5o/journaux_qemu.py",
+        "novaOS/boot/diagnostic-5o/usb_qemu.py",
+        "novaOS/boot/diagnostic-5p/banc.py",
+        "novaOS/boot/diagnostic-5w/banc.py",
+        "novaOS/boot/live-5z/banc.py",
+        "novaOS/boot/novalogs/essai_media.py",
+        "novaOS/boot/preparation-a8/preuves.py",
+        "novaOS/boot/preparation-a8/relire_final.py",
+        "novaOS/docs/qualification-live-5s/temoin.py",
+        "novaOS/tests/ethernet_pci/invite.py",
+        "novaOS/tests/ethernet_pci/preuves.py",
+        "novaOS/tests/ethernet_pci/qemu_82574.py",
+        "novaOS/tests/ethernet_v1/bilan_cycle_vie.py",
+        "novaOS/tests/ethernet_v1/bilan_phase3e.py",
+        "novaOS/tests/ethernet_v1/bilan_retrait_duo.py",
+        "novaOS/tests/ethernet_v1/config_console.py",
+        "novaOS/tests/ethernet_v1/hote_retrait.py",
+        "novaOS/tests/ethernet_v1/modele_reset_arm.py",
+        "novaOS/tests/ethernet_v1/pair_auto.py",
+        "novaOS/tests/ethernet_v1/performance.py",
+        "novaOS/tests/ethernet_v1/port_q35_stockage.py",
+        "novaOS/tests/ethernet_v1/port_qemu.py",
+        "novaOS/tests/ethernet_v1/preuves_auto.py",
+        "novaOS/tests/ethernet_v1/preuves_config.py",
+        "novaOS/tests/ethernet_v1/preuves_socle.py",
+        "novaOS/tests/ethernet_v1/preuves_tcp.py",
+        "novaOS/tests/ethernet_v1/preuves_udp.py",
+        "novaOS/tests/ethernet_v1/qualifier_ipv4.py",
+        "novaOS/tests/ethernet_v1/qualifier_tcp_hote.py",
+        "novaOS/tests/ethernet_v1/rejouer_phase3d.py",
+        "novaOS/tests/ethernet_v1/rejouer_phase3e.py",
+        "novaOS/tests/ethernet_v1/relire_auto.py",
+        "novaOS/tests/ethernet_v1/relire_config.py",
+        "novaOS/tests/ethernet_v1/relire_socle.py",
+        "novaOS/tests/ethernet_v1/relire_tcp.py",
+        "novaOS/tests/ethernet_v1/relire_udp.py",
+        "novaOS/tests/ethernet_v1/reproduire_auto.py",
+        "novaOS/tests/ethernet_v1/tcp_host.py",
+        "novaOS/tests/input_6d/guest.py",
+        "novaOS/tests/killer_e2400/invite.py",
+        "novaOS/tests/killer_e2400/invite_5b.py",
+        "novaOS/tests/nsh_6e/legacy.py",
+        "novaOS/tests/vtd_natif/suite_ip.py"
+      ],
+      "prior_kernel_inputs": [],
+      "prior_reader_inputs": [],
+      "provider": "2ec802c3eac30bafda509eaa32a383b2714567de",
+      "reason": "restored exact object, owners and recipe routes checked, suspended revisions retained",
+      "recipe_candidates": [
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        31,
+        32,
+        34,
+        37,
+        38,
+        39,
+        41,
+        42,
+        43,
+        45,
+        48,
+        52,
+        53,
+        59,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        73,
+        74,
+        76,
+        77,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85,
+        90,
+        103,
+        105,
+        106,
+        107,
+        109
+      ],
+      "role": "net",
+      "sha256": "4ddfcc38182cde19d8d8f0aa4931f14441a066f936e5a317fd280adccdf55a24"
+    },
+    "novaOS/tests/ethernet_v1/relire_socle.py": {
+      "access": "same path in verified assembly",
+      "blob": "1f2e984ca8809960d8acb87f2bf0c1f6afec8905",
+      "bytes": 5871,
+      "decision": "withdraw NovaOS copy only",
+      "historical_links": [],
+      "mode": "100644",
+      "original": "cebbfd50aafe000a883280943764f1b243cb7ea3",
+      "possible_direct": [
+        "novaOS/boot/preparation-a8/relire_final.py",
+        "novaOS/tests/ethernet_pci/preuves.py",
+        "novaOS/tests/ethernet_v1/config_console.py",
+        "novaOS/tests/ethernet_v1/port_q35_stockage.py",
+        "novaOS/tests/ethernet_v1/preuves_config.py",
+        "novaOS/tests/ethernet_v1/preuves_socle.py",
+        "novaOS/tests/ethernet_v1/preuves_tcp.py",
+        "novaOS/tests/ethernet_v1/qualifier_ipv4.py",
+        "novaOS/tests/ethernet_v1/relire_config.py",
+        "novaOS/tests/ethernet_v1/relire_tcp.py",
+        "novaOS/tests/ethernet_v1/relire_udp.py"
+      ],
+      "possible_upstream": [
+        "novaOS/boot/diagnostic-5e/qualifier.py",
+        "novaOS/boot/diagnostic-5f/qualifier.py",
+        "novaOS/boot/diagnostic-5i/actif.py",
+        "novaOS/boot/diagnostic-5i/comparer.py",
+        "novaOS/boot/diagnostic-5i/suspendu.py",
+        "novaOS/boot/diagnostic-5i/temoin.py",
+        "novaOS/boot/diagnostic-5j/banc.py",
+        "novaOS/boot/diagnostic-5k/banc.py",
+        "novaOS/boot/diagnostic-5n/controle_modes.py",
+        "novaOS/boot/diagnostic-5n/lecture_linux.py",
+        "novaOS/boot/diagnostic-5n/lecture_windows.py",
+        "novaOS/boot/diagnostic-5n/qualifier.py",
+        "novaOS/boot/diagnostic-5o/journaux_qemu.py",
+        "novaOS/boot/diagnostic-5o/usb_qemu.py",
+        "novaOS/boot/diagnostic-5p/banc.py",
+        "novaOS/boot/diagnostic-5w/banc.py",
+        "novaOS/boot/live-5z/banc.py",
+        "novaOS/boot/novalogs/essai_media.py",
+        "novaOS/boot/preparation-a8/preuves.py",
+        "novaOS/boot/preparation-a8/relire_final.py",
+        "novaOS/docs/qualification-live-5s/temoin.py",
+        "novaOS/tests/ethernet_pci/invite.py",
+        "novaOS/tests/ethernet_pci/preuves.py",
+        "novaOS/tests/ethernet_pci/qemu_82574.py",
+        "novaOS/tests/ethernet_v1/bilan_cycle_vie.py",
+        "novaOS/tests/ethernet_v1/bilan_phase3e.py",
+        "novaOS/tests/ethernet_v1/bilan_retrait_duo.py",
+        "novaOS/tests/ethernet_v1/config_console.py",
+        "novaOS/tests/ethernet_v1/hote_retrait.py",
+        "novaOS/tests/ethernet_v1/modele_reset_arm.py",
+        "novaOS/tests/ethernet_v1/pair_auto.py",
+        "novaOS/tests/ethernet_v1/performance.py",
+        "novaOS/tests/ethernet_v1/port_q35_stockage.py",
+        "novaOS/tests/ethernet_v1/port_qemu.py",
+        "novaOS/tests/ethernet_v1/preuves_auto.py",
+        "novaOS/tests/ethernet_v1/preuves_config.py",
+        "novaOS/tests/ethernet_v1/preuves_socle.py",
+        "novaOS/tests/ethernet_v1/preuves_tcp.py",
+        "novaOS/tests/ethernet_v1/preuves_udp.py",
+        "novaOS/tests/ethernet_v1/qualifier_ipv4.py",
+        "novaOS/tests/ethernet_v1/qualifier_tcp_hote.py",
+        "novaOS/tests/ethernet_v1/rejouer_phase3d.py",
+        "novaOS/tests/ethernet_v1/rejouer_phase3e.py",
+        "novaOS/tests/ethernet_v1/relire_config.py",
+        "novaOS/tests/ethernet_v1/relire_tcp.py",
+        "novaOS/tests/ethernet_v1/relire_udp.py",
+        "novaOS/tests/ethernet_v1/reproduire_auto.py",
+        "novaOS/tests/ethernet_v1/tcp_host.py",
+        "novaOS/tests/input_6d/guest.py",
+        "novaOS/tests/killer_e2400/invite.py",
+        "novaOS/tests/killer_e2400/invite_5b.py",
+        "novaOS/tests/nsh_6e/legacy.py",
+        "novaOS/tests/vtd_natif/suite_ip.py"
+      ],
+      "prior_kernel_inputs": [],
+      "prior_reader_inputs": [],
+      "provider": "2ec802c3eac30bafda509eaa32a383b2714567de",
+      "reason": "restored exact object, owners and recipe routes checked, suspended revisions retained",
+      "recipe_candidates": [
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        31,
+        32,
+        34,
+        37,
+        38,
+        39,
+        41,
+        42,
+        43,
+        45,
+        48,
+        52,
+        53,
+        59,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        73,
+        74,
+        76,
+        77,
+        80,
+        82,
+        83,
+        84,
+        85,
+        90,
+        103,
+        105,
+        106,
+        107,
+        109
+      ],
+      "role": "net",
+      "sha256": "0aaa1b89121e9433733c69a850f806419002bc3fe827c6a7ec3c689074b31396"
+    },
+    "novaOS/tests/ethernet_v1/relire_tcp.py": {
+      "access": "same path in verified assembly",
+      "blob": "f852c7a096877a7a470c32b8992794544f99895c",
+      "bytes": 6177,
+      "decision": "withdraw NovaOS copy only",
+      "historical_links": [],
+      "mode": "100644",
+      "original": "cebbfd50aafe000a883280943764f1b243cb7ea3",
+      "possible_direct": [
+        "novaOS/tests/ethernet_pci/preuves.py",
+        "novaOS/tests/ethernet_v1/preuves_config.py",
+        "novaOS/tests/ethernet_v1/preuves_tcp.py",
+        "novaOS/tests/ethernet_v1/qualifier_ipv4.py",
+        "novaOS/tests/ethernet_v1/relire_config.py",
+        "novaOS/tests/ethernet_v1/tcp_host.py"
+      ],
+      "possible_upstream": [
+        "novaOS/tests/ethernet_pci/preuves.py",
+        "novaOS/tests/ethernet_v1/preuves_auto.py",
+        "novaOS/tests/ethernet_v1/preuves_config.py",
+        "novaOS/tests/ethernet_v1/preuves_tcp.py",
+        "novaOS/tests/ethernet_v1/qualifier_ipv4.py",
+        "novaOS/tests/ethernet_v1/qualifier_tcp_hote.py",
+        "novaOS/tests/ethernet_v1/relire_config.py",
+        "novaOS/tests/ethernet_v1/reproduire_auto.py",
+        "novaOS/tests/ethernet_v1/tcp_host.py"
+      ],
+      "prior_kernel_inputs": [],
+      "prior_reader_inputs": [],
+      "provider": "2ec802c3eac30bafda509eaa32a383b2714567de",
+      "reason": "restored exact object, owners and recipe routes checked, suspended revisions retained",
+      "recipe_candidates": [
+        38,
+        66,
+        67,
+        69,
+        73,
+        74,
+        80,
+        83,
+        85,
+        90
+      ],
+      "role": "net",
+      "sha256": "2c95dbf470b6014b50c26026f74e00320fa3e4ebbf577b819a86ff04a78b908a"
+    },
+    "novaOS/tests/ethernet_v1/relire_udp.py": {
+      "access": "same path in verified assembly",
+      "blob": "ac73c063ecf088f1f63512e33e6e1de28637e4d6",
+      "bytes": 4343,
+      "decision": "withdraw NovaOS copy only",
+      "historical_links": [],
+      "mode": "100644",
+      "original": "cebbfd50aafe000a883280943764f1b243cb7ea3",
+      "possible_direct": [
+        "novaOS/boot/preparation-a8/preuves.py",
+        "novaOS/tests/ethernet_v1/preuves_config.py",
+        "novaOS/tests/ethernet_v1/preuves_tcp.py",
+        "novaOS/tests/ethernet_v1/preuves_udp.py",
+        "novaOS/tests/ethernet_v1/qualifier_ipv4.py"
+      ],
+      "possible_upstream": [
+        "novaOS/boot/preparation-a8/preuves.py",
+        "novaOS/tests/ethernet_pci/preuves.py",
+        "novaOS/tests/ethernet_v1/preuves_auto.py",
+        "novaOS/tests/ethernet_v1/preuves_config.py",
+        "novaOS/tests/ethernet_v1/preuves_tcp.py",
+        "novaOS/tests/ethernet_v1/preuves_udp.py",
+        "novaOS/tests/ethernet_v1/qualifier_ipv4.py",
+        "novaOS/tests/ethernet_v1/qualifier_tcp_hote.py",
+        "novaOS/tests/ethernet_v1/reproduire_auto.py"
+      ],
+      "prior_kernel_inputs": [],
+      "prior_reader_inputs": [],
+      "provider": "2ec802c3eac30bafda509eaa32a383b2714567de",
+      "reason": "restored exact object, owners and recipe routes checked, suspended revisions retained",
+      "recipe_candidates": [
+        31,
+        38,
+        66,
+        67,
+        69,
+        70,
+        73,
+        74,
+        84,
+        85
+      ],
+      "role": "net",
+      "sha256": "2e6af291321f2a405f4036feb62ea0d6747e6de24fe6cca9099120c31a3dba41"
+    },
+    "novaOS/tests/ethernet_v1/socle.rs": {
+      "access": "same path in verified assembly",
+      "blob": "119bd5f4fa3df0f221bdc69fd220e812d747d28a",
+      "bytes": 9613,
+      "decision": "withdraw NovaOS copy only",
+      "historical_links": [],
+      "mode": "100644",
+      "original": "cebbfd50aafe000a883280943764f1b243cb7ea3",
+      "possible_direct": [
+        "components/raccordement/novanet/recipes.py"
+      ],
+      "possible_upstream": [
+        "components/raccordement/novanet/recipes.py"
+      ],
+      "prior_kernel_inputs": [],
+      "prior_reader_inputs": [],
+      "provider": "2ec802c3eac30bafda509eaa32a383b2714567de",
+      "reason": "restored exact object, owners and recipe routes checked, suspended revisions retained",
+      "recipe_candidates": [],
+      "role": "net",
+      "sha256": "b40e10d66694bb498f3d5ef9b062077c6aa52595f5f86616859e5aeb2c7a785c"
+    },
+    "novaOS/tests/ethernet_v1/tcp_host.py": {
+      "access": "same path in verified assembly",
+      "blob": "831a75bb1c12d453f280c93fc8f36a90dce8fcda",
+      "bytes": 1968,
+      "decision": "withdraw NovaOS copy only",
+      "historical_links": [],
+      "mode": "100644",
+      "original": "cebbfd50aafe000a883280943764f1b243cb7ea3",
+      "possible_direct": [],
+      "possible_upstream": [],
+      "prior_kernel_inputs": [],
+      "prior_reader_inputs": [],
+      "provider": "2ec802c3eac30bafda509eaa32a383b2714567de",
+      "reason": "restored exact object, owners and recipe routes checked, suspended revisions retained",
+      "recipe_candidates": [
+        74,
+        90
+      ],
+      "role": "net",
+      "sha256": "0789b1438d3a20e7c394de6db0d563b41f312c3722b37c02f77a2b52393950b9"
+    },
+    "novaOS/tests/ethernet_v1/tcp_host.rs": {
+      "access": "same path in verified assembly",
+      "blob": "c01136225e6222463165e8d7e8573120e8ce30d6",
+      "bytes": 10491,
+      "decision": "withdraw NovaOS copy only",
+      "historical_links": [],
+      "mode": "100644",
+      "original": "cebbfd50aafe000a883280943764f1b243cb7ea3",
+      "possible_direct": [],
+      "possible_upstream": [],
+      "prior_kernel_inputs": [],
+      "prior_reader_inputs": [],
+      "provider": "2ec802c3eac30bafda509eaa32a383b2714567de",
+      "reason": "restored exact object, owners and recipe routes checked, suspended revisions retained",
+      "recipe_candidates": [
+        74
+      ],
+      "role": "net",
+      "sha256": "e417f931071a07e847b49c4accb0b9be303a8e2674998653214694e5ee5b7eb4"
+    },
+    "novaOS/tests/ethernet_v1/tcp_interop.rs": {
+      "access": "same path in verified assembly",
+      "blob": "e3d445623cae801de878425ad9a866cff148a854",
+      "bytes": 4450,
+      "decision": "withdraw NovaOS copy only",
+      "historical_links": [],
+      "mode": "100644",
+      "original": "cebbfd50aafe000a883280943764f1b243cb7ea3",
+      "possible_direct": [],
+      "possible_upstream": [],
+      "prior_kernel_inputs": [],
+      "prior_reader_inputs": [],
+      "provider": "2ec802c3eac30bafda509eaa32a383b2714567de",
+      "reason": "restored exact object, owners and recipe routes checked, suspended revisions retained",
+      "recipe_candidates": [
+        74
+      ],
+      "role": "net",
+      "sha256": "7ae6da00603615bf1eb423c3e1aaf77354d4e52cc7a48a5d96ba448662a34e3a"
+    },
+    "novaOS/tests/ethernet_v1/tcp_slirp.c": {
+      "access": "same path in verified assembly",
+      "blob": "0d4a607810192685e97a7ef6b3e5e4c6f03b63c9",
+      "bytes": 3767,
+      "decision": "withdraw NovaOS copy only",
+      "historical_links": [],
+      "mode": "100644",
+      "original": "cebbfd50aafe000a883280943764f1b243cb7ea3",
+      "possible_direct": [],
+      "possible_upstream": [],
+      "prior_kernel_inputs": [],
+      "prior_reader_inputs": [],
+      "provider": "2ec802c3eac30bafda509eaa32a383b2714567de",
+      "reason": "restored exact object, owners and recipe routes checked, suspended revisions retained",
+      "recipe_candidates": [
+        74
+      ],
+      "role": "net",
+      "sha256": "185b78ea734ae511f5082b645cb1f01f9235a8c6ddf8d85bcaa3352654d07e33"
+    },
+    "novaOS/tests/ethernet_v1/tcp_tests.rs": {
+      "access": "same path in verified assembly",
+      "blob": "a2ed0d7426be2394803ec8ba2de4f7c514cc6d58",
+      "bytes": 16409,
+      "decision": "withdraw NovaOS copy only",
+      "historical_links": [],
+      "mode": "100644",
+      "original": "cebbfd50aafe000a883280943764f1b243cb7ea3",
+      "possible_direct": [
+        "components/raccordement/novanet/recipes.py"
+      ],
+      "possible_upstream": [
+        "components/raccordement/novanet/recipes.py"
+      ],
+      "prior_kernel_inputs": [],
+      "prior_reader_inputs": [],
+      "provider": "2ec802c3eac30bafda509eaa32a383b2714567de",
+      "reason": "restored exact object, owners and recipe routes checked, suspended revisions retained",
+      "recipe_candidates": [
+        74
+      ],
+      "role": "net",
+      "sha256": "d1522c083a75d8dcd8aa640ec43171ab09e9aa07d7dd7dcdd428eb709bc3d7c5"
+    },
+    "novaOS/tests/ethernet_v1/tests.rs": {
+      "access": "same path in verified assembly",
+      "blob": "b2edfceae6b17dc57c5c94c315ba53f808fbbb8e",
+      "bytes": 22754,
+      "decision": "withdraw NovaOS copy only",
+      "historical_links": [
+        13
+      ],
+      "mode": "100644",
+      "original": "cebbfd50aafe000a883280943764f1b243cb7ea3",
+      "possible_direct": [
+        "novaOS/tests/ethernet_v1/lib.rs"
+      ],
+      "possible_upstream": [
+        "components/raccordement/novanet/recipes.py",
+        "novaOS/kernel/build.rs",
+        "novaOS/tests/ethernet_v1/lib.rs",
+        "novaOS/tests/vtd_natif/pilote.py",
+        "novaOS/user/ethernet/service.rs"
+      ],
+      "prior_kernel_inputs": [],
+      "prior_reader_inputs": [],
+      "provider": "2ec802c3eac30bafda509eaa32a383b2714567de",
+      "reason": "restored exact object, owners and recipe routes checked, suspended revisions retained",
+      "recipe_candidates": [
+        108,
+        111
+      ],
+      "role": "net",
+      "sha256": "e2530f1e78d5558e035f2b2c6c834520c18a92f3b98fb4d47c7bbeb7bdb1e7e1"
+    },
+    "novaOS/tests/ethernet_v1/transport.rs": {
+      "access": "same path in verified assembly",
+      "blob": "94bc99f902188bd7a4b6d1360f66fecb216bef5f",
+      "bytes": 8370,
+      "decision": "withdraw NovaOS copy only",
+      "historical_links": [
+        12
+      ],
+      "mode": "100644",
+      "original": "cebbfd50aafe000a883280943764f1b243cb7ea3",
+      "possible_direct": [
+        "novaOS/tests/ethernet_v1/lib.rs"
+      ],
+      "possible_upstream": [
+        "components/raccordement/novanet/recipes.py",
+        "novaOS/kernel/build.rs",
+        "novaOS/tests/ethernet_v1/lib.rs",
+        "novaOS/tests/vtd_natif/pilote.py",
+        "novaOS/user/ethernet/service.rs"
+      ],
+      "prior_kernel_inputs": [],
+      "prior_reader_inputs": [],
+      "provider": "2ec802c3eac30bafda509eaa32a383b2714567de",
+      "reason": "restored exact object, owners and recipe routes checked, suspended revisions retained",
+      "recipe_candidates": [
+        108,
+        111
+      ],
+      "role": "net",
+      "sha256": "2fe15500f44914c1f257342ef1ec01ca0868a1bfcc1c2a696fd1ec7fd8825697"
+    },
+    "novaOS/tests/ethernet_v1/udp_tests.rs": {
+      "access": "same path in verified assembly",
+      "blob": "b32c04eb798978c4ce32e1632ea31225e15a702e",
+      "bytes": 11437,
+      "decision": "withdraw NovaOS copy only",
+      "historical_links": [],
+      "mode": "100644",
+      "original": "cebbfd50aafe000a883280943764f1b243cb7ea3",
+      "possible_direct": [
+        "components/raccordement/novanet/recipes.py"
+      ],
+      "possible_upstream": [
+        "components/raccordement/novanet/recipes.py"
+      ],
+      "prior_kernel_inputs": [],
+      "prior_reader_inputs": [],
+      "provider": "2ec802c3eac30bafda509eaa32a383b2714567de",
+      "reason": "restored exact object, owners and recipe routes checked, suspended revisions retained",
+      "recipe_candidates": [],
+      "role": "net",
+      "sha256": "bd9c3d04c5321e10ca23494c70ebfd423874bbcddc70ee8cd1dd85f6450476a8"
+    },
+    "novaOS/tests/ethernet_v1/usage_darwin.c": {
+      "access": "same path in verified assembly",
+      "blob": "4f16745b3965fe09146e10e494a2ababf8422861",
+      "bytes": 829,
+      "decision": "withdraw NovaOS copy only",
+      "historical_links": [
+        15
+      ],
+      "mode": "100644",
+      "original": "cebbfd50aafe000a883280943764f1b243cb7ea3",
+      "possible_direct": [],
+      "possible_upstream": [],
+      "prior_kernel_inputs": [],
+      "prior_reader_inputs": [],
+      "provider": "2ec802c3eac30bafda509eaa32a383b2714567de",
+      "reason": "restored exact object, owners and recipe routes checked, suspended revisions retained",
+      "recipe_candidates": [
+        47
+      ],
+      "role": "net",
+      "sha256": "ea5d1d8a8a6d6bda35b854fbedc665198cbc84dd48b889c533251c04b01985cc"
+    },
+    "novaOS/tests/ethernet_v1/vecteurs.bin": {
+      "access": "same path in verified assembly",
+      "blob": "12cc89961a47d00d7644e2bd77e51de28f46414f",
+      "bytes": 1764,
+      "decision": "withdraw NovaOS copy only",
+      "historical_links": [
+        3,
+        14
+      ],
+      "mode": "100644",
+      "original": "cebbfd50aafe000a883280943764f1b243cb7ea3",
+      "possible_direct": [
+        "novaOS/tests/ethernet_v1/tests.rs",
+        "novaOS/tests/ethernet_v1/vecteurs.py"
+      ],
+      "possible_upstream": [
+        "components/raccordement/novanet/recipes.py",
+        "novaOS/kernel/build.rs",
+        "novaOS/tests/ethernet_v1/lib.rs",
+        "novaOS/tests/ethernet_v1/tests.rs",
+        "novaOS/tests/ethernet_v1/vecteurs.py",
+        "novaOS/tests/vtd_natif/pilote.py",
+        "novaOS/user/ethernet/service.rs"
+      ],
+      "prior_kernel_inputs": [],
+      "prior_reader_inputs": [],
+      "provider": "2ec802c3eac30bafda509eaa32a383b2714567de",
+      "reason": "restored exact object, owners and recipe routes checked, suspended revisions retained",
+      "recipe_candidates": [
+        91,
+        108,
+        111
+      ],
+      "role": "net",
+      "sha256": "eabdfadfaf11e3b6256518f93779dde1bc83fdbe840909339573908191653d8a"
+    },
+    "novaOS/tests/ethernet_v1/vecteurs.py": {
+      "access": "same path in verified assembly",
+      "blob": "dd2978025593639d9f4e32c95ddf5df2cf3a9404",
+      "bytes": 2009,
+      "decision": "withdraw NovaOS copy only",
+      "historical_links": [
+        4
+      ],
+      "mode": "100644",
+      "original": "cebbfd50aafe000a883280943764f1b243cb7ea3",
+      "possible_direct": [
+        "components/raccordement/novanet/recipes.py"
+      ],
+      "possible_upstream": [
+        "components/raccordement/novanet/recipes.py"
+      ],
+      "prior_kernel_inputs": [],
+      "prior_reader_inputs": [],
+      "provider": "2ec802c3eac30bafda509eaa32a383b2714567de",
+      "reason": "restored exact object, owners and recipe routes checked, suspended revisions retained",
+      "recipe_candidates": [
+        47,
+        91
+      ],
+      "role": "net",
+      "sha256": "617bb1600d6583008ce141b039d1e5fb2bc62ba1e55b35d326e3d338afeb177e"
+    },
+    "novaOS/tests/ethernet_v1/wire.rs": {
+      "access": "same path in verified assembly",
+      "blob": "a1697139c3780acc9c01257ca3a0fda029bb8494",
+      "bytes": 5970,
+      "decision": "withdraw NovaOS copy only",
+      "historical_links": [
+        0
+      ],
+      "mode": "100644",
+      "original": "cebbfd50aafe000a883280943764f1b243cb7ea3",
+      "possible_direct": [
+        "novaOS/tests/ethernet_pci/courtier_invite.rs",
+        "novaOS/tests/ethernet_v1/lib.rs",
+        "novaOS/tests/ethernet_v1/phase2b/acteur.rs",
+        "novaOS/user/ethernet/client.rs"
+      ],
+      "possible_upstream": [
+        "components/raccordement/novanet/recipes.py",
+        "novaOS/kernel/build.rs",
+        "novaOS/tests/ethernet_pci/courtier_invite.rs",
+        "novaOS/tests/ethernet_v1/lib.rs",
+        "novaOS/tests/ethernet_v1/phase2b/acteur.rs",
+        "novaOS/tests/vtd_natif/pilote.py",
+        "novaOS/user/ethernet/client.rs",
+        "novaOS/user/ethernet/service.rs"
+      ],
+      "prior_kernel_inputs": [],
+      "prior_reader_inputs": [
+        "aarch64-unknown-none-softfloat/client",
+        "x86_64-unknown-none/client"
+      ],
+      "provider": "2ec802c3eac30bafda509eaa32a383b2714567de",
+      "reason": "restored exact object, owners and recipe routes checked, suspended revisions retained",
+      "recipe_candidates": [
+        108,
+        111
+      ],
+      "role": "net",
+      "sha256": "fc80381fbc5be2a68f1c3c915abb91fc6903f1a610fb0481f085157f1ea51d10"
+    },
+    "novaOS/user/ethernet/alea_transport.rs": {
+      "access": "same path in verified assembly",
+      "blob": "4f95de2687955bd62b79d9e75e3002125b99fc01",
+      "bytes": 1160,
+      "decision": "withdraw NovaOS copy only",
+      "historical_links": [
+        44,
+        45
+      ],
+      "mode": "100644",
+      "original": "cebbfd50aafe000a883280943764f1b243cb7ea3",
+      "possible_direct": [
+        "novaOS/user/ethernet/dialogue_pci.rs",
+        "novaOS/user/ethernet/tcp_actor.rs"
+      ],
+      "possible_upstream": [
+        "novaOS/kernel/build.rs",
+        "novaOS/tests/vtd_natif/pilote.py",
+        "novaOS/user/ethernet/client.rs",
+        "novaOS/user/ethernet/dialogue_pci.rs",
+        "novaOS/user/ethernet/tcp_actor.rs"
+      ],
+      "prior_kernel_inputs": [],
+      "prior_reader_inputs": [
+        "aarch64-unknown-none-softfloat/client",
+        "x86_64-unknown-none/client"
+      ],
+      "provider": "2ec802c3eac30bafda509eaa32a383b2714567de",
+      "reason": "restored exact object, owners and recipe routes checked, suspended revisions retained",
+      "recipe_candidates": [
+        108,
+        111
+      ],
+      "role": "net",
+      "sha256": "0d1ededcb92194ac6006c8c48e21910b9b6bb06f839a1cf949bb168b2a8c1d28"
+    },
+    "novaOS/user/ethernet/application_pci.rs": {
+      "access": "same path in verified assembly",
+      "blob": "d4d2c6ba617d60b0d437a4327e06dbac214e549e",
+      "bytes": 8425,
+      "decision": "withdraw NovaOS copy only",
+      "historical_links": [],
+      "mode": "100644",
+      "original": "cebbfd50aafe000a883280943764f1b243cb7ea3",
+      "possible_direct": [
+        "novaOS/tests/vtd_natif/pilote.py"
+      ],
+      "possible_upstream": [
+        "novaOS/tests/vtd_natif/pilote.py"
+      ],
+      "prior_kernel_inputs": [],
+      "prior_reader_inputs": [],
+      "provider": "2ec802c3eac30bafda509eaa32a383b2714567de",
+      "reason": "restored exact object, owners and recipe routes checked, suspended revisions retained",
+      "recipe_candidates": [
+        108
+      ],
+      "role": "net",
+      "sha256": "ad9080d3dbf8fd40d6ef9c83088ccc41bc42ee7e50b955c7fcb7747d738d055a"
+    },
+    "novaOS/user/ethernet/auto_link.rs": {
+      "access": "same path in verified assembly",
+      "blob": "dfc00dfaf6e360c8c24252edd16c0d914f48a916",
+      "bytes": 5287,
+      "decision": "withdraw NovaOS copy only",
+      "historical_links": [],
+      "mode": "100644",
+      "original": "cebbfd50aafe000a883280943764f1b243cb7ea3",
+      "possible_direct": [
+        "novaOS/kernel/src/hardware/block/net_trames/v1.rs",
+        "novaOS/tests/ethernet_v1/auto_tests.rs",
+        "novaOS/user/ethernet/adaptateur.rs",
+        "novaOS/user/ethernet/client.rs",
+        "novaOS/user/ethernet/service.rs",
+        "novaOS/user/ethernet/suite_82574.rs"
+      ],
+      "possible_upstream": [
+        "components/raccordement/novanet/recipes.py",
+        "novaOS/kernel/build.rs",
+        "novaOS/kernel/src/hardware/block/net_trames/v1.rs",
+        "novaOS/kernel/src/hardware/physical_dma/port_82574.rs",
+        "novaOS/tests/ethernet_v1/auto_tests.rs",
+        "novaOS/tests/vtd_natif/modele_flux.rs",
+        "novaOS/tests/vtd_natif/pilote.py",
+        "novaOS/user/ethernet/adaptateur.rs",
+        "novaOS/user/ethernet/client.rs",
+        "novaOS/user/ethernet/service.rs",
+        "novaOS/user/ethernet/suite_82574.rs"
+      ],
+      "prior_kernel_inputs": [
+        "arm",
+        "pci",
+        "q35"
+      ],
+      "prior_reader_inputs": [
+        "aarch64-unknown-none-softfloat/client",
+        "x86_64-unknown-none/client"
+      ],
+      "provider": "2ec802c3eac30bafda509eaa32a383b2714567de",
+      "reason": "restored exact object, owners and recipe routes checked, suspended revisions retained",
+      "recipe_candidates": [
+        108,
+        111
+      ],
+      "role": "net",
+      "sha256": "d739a64adf7620a773860a65e4d02c36873507c44af9a2e31b74e9f7d0633fda"
+    },
+    "novaOS/user/ethernet/auto_service.rs": {
+      "access": "same path in verified assembly",
+      "blob": "c1e96b081bcae447ba13b43e5bc4674628d3921b",
+      "bytes": 24023,
+      "decision": "withdraw NovaOS copy only",
+      "historical_links": [
+        82,
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        144,
+        145,
+        146,
+        147,
+        148,
+        149,
+        150,
+        151,
+        152,
+        153
+      ],
+      "mode": "100644",
+      "original": "cebbfd50aafe000a883280943764f1b243cb7ea3",
+      "possible_direct": [
+        "novaOS/tests/ethernet_v1/auto_tests.rs",
+        "novaOS/user/ethernet/client.rs"
+      ],
+      "possible_upstream": [
+        "components/raccordement/novanet/recipes.py",
+        "novaOS/kernel/build.rs",
+        "novaOS/tests/ethernet_v1/auto_tests.rs",
+        "novaOS/tests/vtd_natif/pilote.py",
+        "novaOS/user/ethernet/client.rs"
+      ],
+      "prior_kernel_inputs": [],
+      "prior_reader_inputs": [],
+      "provider": "2ec802c3eac30bafda509eaa32a383b2714567de",
+      "reason": "restored exact object, owners and recipe routes checked, suspended revisions retained",
+      "recipe_candidates": [
+        108,
+        111
+      ],
+      "role": "net",
+      "sha256": "1fa0b6766a2d3338f70b4bcd4f5c92d2a38e1ade868efa6ff99e48ecb2ded73c"
+    },
+    "novaOS/user/ethernet/backend.rs": {
+      "access": "same path in verified assembly",
+      "blob": "5c22740159b690e4e9c8939a44844ec2c7f87c6e",
+      "bytes": 982,
+      "decision": "withdraw NovaOS copy only",
+      "historical_links": [
+        17
+      ],
+      "mode": "100644",
+      "original": "cebbfd50aafe000a883280943764f1b243cb7ea3",
+      "possible_direct": [
+        "novaOS/user/ethernet-pci/acteur.rs",
+        "novaOS/user/ethernet/adaptateur.rs",
+        "novaOS/user/ethernet/service.rs",
+        "novaOS/user/killer-e2400/acteur.rs"
+      ],
+      "possible_upstream": [
+        "novaOS/kernel/build.rs",
+        "novaOS/tests/vtd_natif/pilote.py",
+        "novaOS/user/ethernet-pci/acteur.rs",
+        "novaOS/user/ethernet/adaptateur.rs",
+        "novaOS/user/ethernet/service.rs",
+        "novaOS/user/killer-e2400/acteur.rs"
+      ],
+      "prior_kernel_inputs": [],
+      "prior_reader_inputs": [],
+      "provider": "2ec802c3eac30bafda509eaa32a383b2714567de",
+      "reason": "restored exact object, owners and recipe routes checked, suspended revisions retained",
+      "recipe_candidates": [
+        92,
+        108,
+        111,
+        112
+      ],
+      "role": "net",
+      "sha256": "7dfc61c085c8c32d7023d9570a25a237119c3df03d0961407fa70346e690b1e5"
+    },
+    "novaOS/user/ethernet/baux_pci.rs": {
+      "access": "same path in verified assembly",
+      "blob": "802258642081b8fd54a0b5c7cfc37ee365bd36c5",
+      "bytes": 6212,
+      "decision": "withdraw NovaOS copy only",
+      "historical_links": [],
+      "mode": "100644",
+      "original": "cebbfd50aafe000a883280943764f1b243cb7ea3",
+      "possible_direct": [
+        "novaOS/tests/ethernet_v1/auto_tests.rs",
+        "novaOS/tests/vtd_natif/modele_flux.rs",
+        "novaOS/user/ethernet/dialogue_pci.rs"
+      ],
+      "possible_upstream": [
+        "components/raccordement/novanet/recipes.py",
+        "novaOS/kernel/build.rs",
+        "novaOS/tests/ethernet_v1/auto_tests.rs",
+        "novaOS/tests/vtd_natif/modele_flux.rs",
+        "novaOS/tests/vtd_natif/pilote.py",
+        "novaOS/user/ethernet/client.rs",
+        "novaOS/user/ethernet/dialogue_pci.rs"
+      ],
+      "prior_kernel_inputs": [],
+      "prior_reader_inputs": [
+        "aarch64-unknown-none-softfloat/client",
+        "x86_64-unknown-none/client"
+      ],
+      "provider": "2ec802c3eac30bafda509eaa32a383b2714567de",
+      "reason": "restored exact object, owners and recipe routes checked, suspended revisions retained",
+      "recipe_candidates": [
+        108,
+        111
+      ],
+      "role": "net",
+      "sha256": "69cac6aa54d1f5593cf4bc8e52c58e805bf0704bb2cee513fb814fb09cb144ff"
+    },
+    "novaOS/user/ethernet/canal.rs": {
+      "access": "same path in verified assembly",
+      "blob": "98e2506f89d03b38230e06e1b8bc0fa07a709ea2",
+      "bytes": 4557,
+      "decision": "withdraw NovaOS copy only",
+      "historical_links": [
+        18
+      ],
+      "mode": "100644",
+      "original": "cebbfd50aafe000a883280943764f1b243cb7ea3",
+      "possible_direct": [
+        "novaOS/tests/ethernet_pci/courtier_invite.rs",
+        "novaOS/tests/ethernet_pci/relais_invite.rs",
+        "novaOS/user/ethernet-pci/acteur.rs",
+        "novaOS/user/ethernet/adaptateur.rs",
+        "novaOS/user/ethernet/client.rs",
+        "novaOS/user/ethernet/service.rs",
+        "novaOS/user/killer-e2400/acteur.rs"
+      ],
+      "possible_upstream": [
+        "novaOS/kernel/build.rs",
+        "novaOS/tests/ethernet_pci/courtier_invite.rs",
+        "novaOS/tests/ethernet_pci/relais_invite.rs",
+        "novaOS/tests/vtd_natif/pilote.py",
+        "novaOS/user/ethernet-pci/acteur.rs",
+        "novaOS/user/ethernet/adaptateur.rs",
+        "novaOS/user/ethernet/client.rs",
+        "novaOS/user/ethernet/service.rs",
+        "novaOS/user/killer-e2400/acteur.rs"
+      ],
+      "prior_kernel_inputs": [],
+      "prior_reader_inputs": [
+        "aarch64-unknown-none-softfloat/client",
+        "x86_64-unknown-none/client"
+      ],
+      "provider": "2ec802c3eac30bafda509eaa32a383b2714567de",
+      "reason": "restored exact object, owners and recipe routes checked, suspended revisions retained",
+      "recipe_candidates": [
+        108,
+        111
+      ],
+      "role": "net",
+      "sha256": "7939d3ae022cba0c1a9adf4eb432c329bc59a9323d968494fa831a3a180414c6"
+    },
+    "novaOS/user/ethernet/client.rs": {
+      "access": "same path in verified assembly",
+      "blob": "6e2193277ddd2a9ae7a15c18a6565c211d3b9fd8",
+      "bytes": 21017,
+      "decision": "withdraw NovaOS copy only",
+      "historical_links": [
+        21
+      ],
+      "mode": "100644",
+      "original": "cebbfd50aafe000a883280943764f1b243cb7ea3",
+      "possible_direct": [
+        "novaOS/kernel/build.rs",
+        "novaOS/tests/vtd_natif/pilote.py"
+      ],
+      "possible_upstream": [
+        "novaOS/kernel/build.rs",
+        "novaOS/tests/vtd_natif/pilote.py"
+      ],
+      "prior_kernel_inputs": [],
+      "prior_reader_inputs": [
+        "aarch64-unknown-none-softfloat/client",
+        "x86_64-unknown-none/client"
+      ],
+      "provider": "2ec802c3eac30bafda509eaa32a383b2714567de",
+      "reason": "restored exact object, owners and recipe routes checked, suspended revisions retained",
+      "recipe_candidates": [
+        1,
+        4,
+        6,
+        8,
+        108,
+        111
+      ],
+      "role": "net",
+      "sha256": "a6e46168f606b540b59b72f40a30219b0f8db6e83b64efc3d0dec35c0c8fdd40"
+    },
+    "novaOS/user/ethernet/config_app.rs": {
+      "access": "same path in verified assembly",
+      "blob": "59db0d36b1e23ceeb386e57f045906840a889b02",
+      "bytes": 6885,
+      "decision": "withdraw NovaOS copy only",
+      "historical_links": [
+        26,
+        31,
+        98,
+        103
+      ],
+      "mode": "100644",
+      "original": "cebbfd50aafe000a883280943764f1b243cb7ea3",
+      "possible_direct": [
+        "novaOS/user/ethernet/tcp_app.rs"
+      ],
+      "possible_upstream": [
+        "novaOS/user/ethernet/tcp_app.rs"
+      ],
+      "prior_kernel_inputs": [],
+      "prior_reader_inputs": [
+        "aarch64-unknown-none-softfloat/config_app",
+        "x86_64-unknown-none/config_app"
+      ],
+      "provider": "2ec802c3eac30bafda509eaa32a383b2714567de",
+      "reason": "restored exact object, owners and recipe routes checked, suspended revisions retained",
+      "recipe_candidates": [
+        1,
+        4,
+        6,
+        8
+      ],
+      "role": "net",
+      "sha256": "7417e6c52263c38d8a69648a5b572aedc495d90e8945089ac3c8e312875f1a4c"
+    },
+    "novaOS/user/ethernet/config_filter.rs": {
+      "access": "same path in verified assembly",
+      "blob": "d320ce432c81ec4a281a23721110a364427a32ef",
+      "bytes": 1828,
+      "decision": "withdraw NovaOS copy only",
+      "historical_links": [],
+      "mode": "100644",
+      "original": "cebbfd50aafe000a883280943764f1b243cb7ea3",
+      "possible_direct": [
+        "novaOS/kernel/src/hardware/block/net_trames/v1.rs",
+        "novaOS/tests/ethernet_v1/auto_tests.rs",
+        "novaOS/tests/ethernet_v1/config_tests.rs",
+        "novaOS/user/ethernet/service.rs"
+      ],
+      "possible_upstream": [
+        "components/raccordement/novanet/recipes.py",
+        "novaOS/kernel/build.rs",
+        "novaOS/kernel/src/hardware/block/net_trames/v1.rs",
+        "novaOS/tests/ethernet_v1/auto_tests.rs",
+        "novaOS/tests/ethernet_v1/config_tests.rs",
+        "novaOS/tests/vtd_natif/pilote.py",
+        "novaOS/user/ethernet/service.rs"
+      ],
+      "prior_kernel_inputs": [
+        "arm",
+        "q35"
+      ],
+      "prior_reader_inputs": [],
+      "provider": "2ec802c3eac30bafda509eaa32a383b2714567de",
+      "reason": "restored exact object, owners and recipe routes checked, suspended revisions retained",
+      "recipe_candidates": [
+        108,
+        111
+      ],
+      "role": "net",
+      "sha256": "842b32dcdd2e2ce47378911398bcc8e027c9ce621b896b060ab7bfca0c1d4d37"
+    },
+    "novaOS/user/ethernet/config_hub.rs": {
+      "access": "same path in verified assembly",
+      "blob": "9e981a1b78b8121b4ebd15d0b10e976425b7270d",
+      "bytes": 11586,
+      "decision": "withdraw NovaOS copy only",
+      "historical_links": [
+        23,
+        28,
+        70,
+        95,
+        100,
+        132
+      ],
+      "mode": "100644",
+      "original": "cebbfd50aafe000a883280943764f1b243cb7ea3",
+      "possible_direct": [
+        "novaOS/tests/ethernet_v1/auto_tests.rs",
+        "novaOS/user/ethernet/client.rs"
+      ],
+      "possible_upstream": [
+        "components/raccordement/novanet/recipes.py",
+        "novaOS/kernel/build.rs",
+        "novaOS/tests/ethernet_v1/auto_tests.rs",
+        "novaOS/tests/vtd_natif/pilote.py",
+        "novaOS/user/ethernet/client.rs"
+      ],
+      "prior_kernel_inputs": [],
+      "prior_reader_inputs": [],
+      "provider": "2ec802c3eac30bafda509eaa32a383b2714567de",
+      "reason": "restored exact object, owners and recipe routes checked, suspended revisions retained",
+      "recipe_candidates": [
+        108,
+        111
+      ],
+      "role": "net",
+      "sha256": "8f7d143772e3bf14cf8bb8228577f55c0f24a0e7c0f5ac18668d5eb25fa939c6"
+    },
+    "novaOS/user/ethernet/config_io.rs": {
+      "access": "same path in verified assembly",
+      "blob": "98a9774a281986d72867377798e9f89909410253",
+      "bytes": 3903,
+      "decision": "withdraw NovaOS copy only",
+      "historical_links": [],
+      "mode": "100644",
+      "original": "cebbfd50aafe000a883280943764f1b243cb7ea3",
+      "possible_direct": [
+        "novaOS/user/ethernet/client.rs"
+      ],
+      "possible_upstream": [
+        "novaOS/kernel/build.rs",
+        "novaOS/tests/vtd_natif/pilote.py",
+        "novaOS/user/ethernet/client.rs"
+      ],
+      "prior_kernel_inputs": [],
+      "prior_reader_inputs": [],
+      "provider": "2ec802c3eac30bafda509eaa32a383b2714567de",
+      "reason": "restored exact object, owners and recipe routes checked, suspended revisions retained",
+      "recipe_candidates": [
+        108,
+        111
+      ],
+      "role": "net",
+      "sha256": "ceca957ce96de00326194e3fe52986c0d769ccba7bc6399a5357b186f0d950bf"
+    },
+    "novaOS/user/ethernet/config_link.rs": {
+      "access": "same path in verified assembly",
+      "blob": "42e25d8fc74353230cce8bac8e84f1d8d42be31f",
+      "bytes": 1288,
+      "decision": "withdraw NovaOS copy only",
+      "historical_links": [],
+      "mode": "100644",
+      "original": "cebbfd50aafe000a883280943764f1b243cb7ea3",
+      "possible_direct": [
+        "novaOS/kernel/src/hardware/block/net_trames/v1.rs",
+        "novaOS/tests/ethernet_v1/auto_tests.rs",
+        "novaOS/tests/ethernet_v1/config_tests.rs",
+        "novaOS/user/ethernet/adaptateur.rs",
+        "novaOS/user/ethernet/client.rs",
+        "novaOS/user/ethernet/service.rs",
+        "novaOS/user/ethernet/suite_82574.rs"
+      ],
+      "possible_upstream": [
+        "components/raccordement/novanet/recipes.py",
+        "novaOS/kernel/build.rs",
+        "novaOS/kernel/src/hardware/block/net_trames/v1.rs",
+        "novaOS/kernel/src/hardware/physical_dma/port_82574.rs",
+        "novaOS/tests/ethernet_v1/auto_tests.rs",
+        "novaOS/tests/ethernet_v1/config_tests.rs",
+        "novaOS/tests/vtd_natif/modele_flux.rs",
+        "novaOS/tests/vtd_natif/pilote.py",
+        "novaOS/user/ethernet/adaptateur.rs",
+        "novaOS/user/ethernet/client.rs",
+        "novaOS/user/ethernet/service.rs",
+        "novaOS/user/ethernet/suite_82574.rs"
+      ],
+      "prior_kernel_inputs": [
+        "arm",
+        "pci",
+        "q35"
+      ],
+      "prior_reader_inputs": [
+        "aarch64-unknown-none-softfloat/client",
+        "x86_64-unknown-none/client"
+      ],
+      "provider": "2ec802c3eac30bafda509eaa32a383b2714567de",
+      "reason": "restored exact object, owners and recipe routes checked, suspended revisions retained",
+      "recipe_candidates": [
+        108,
+        111
+      ],
+      "role": "net",
+      "sha256": "2b396768106fc8c564cadb0b5135791c58de19c0bf3517aa904192eb0e2b1f2c"
+    },
+    "novaOS/user/ethernet/config_service.rs": {
+      "access": "same path in verified assembly",
+      "blob": "33326983aca4d9adb3322fb17a6cf23c36d44156",
+      "bytes": 5190,
+      "decision": "withdraw NovaOS copy only",
+      "historical_links": [
+        22,
+        27,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        94,
+        99,
+        133,
+        134,
+        135,
+        136,
+        137,
+        138,
+        139,
+        140,
+        141,
+        142,
+        143
+      ],
+      "mode": "100644",
+      "original": "cebbfd50aafe000a883280943764f1b243cb7ea3",
+      "possible_direct": [
+        "novaOS/tests/ethernet_v1/auto_tests.rs",
+        "novaOS/tests/ethernet_v1/config_tests.rs",
+        "novaOS/user/ethernet/client.rs"
+      ],
+      "possible_upstream": [
+        "components/raccordement/novanet/recipes.py",
+        "novaOS/kernel/build.rs",
+        "novaOS/tests/ethernet_v1/auto_tests.rs",
+        "novaOS/tests/ethernet_v1/config_tests.rs",
+        "novaOS/tests/vtd_natif/pilote.py",
+        "novaOS/user/ethernet/client.rs"
+      ],
+      "prior_kernel_inputs": [],
+      "prior_reader_inputs": [],
+      "provider": "2ec802c3eac30bafda509eaa32a383b2714567de",
+      "reason": "restored exact object, owners and recipe routes checked, suspended revisions retained",
+      "recipe_candidates": [
+        108,
+        111
+      ],
+      "role": "net",
+      "sha256": "4580779d74eea9b99ff2e380da17476d25da9545311fa55a84d8e061d6c5a904"
+    },
+    "novaOS/user/ethernet/dhcp.rs": {
+      "access": "same path in verified assembly",
+      "blob": "0150bceddfe02a6100d488433bb1ea27cd39fbbb",
+      "bytes": 14677,
+      "decision": "withdraw NovaOS copy only",
+      "historical_links": [],
+      "mode": "100644",
+      "original": "cebbfd50aafe000a883280943764f1b243cb7ea3",
+      "possible_direct": [
+        "novaOS/tests/ethernet_v1/auto_tests.rs",
+        "novaOS/tests/vtd_natif/modele_flux.rs",
+        "novaOS/user/ethernet/client.rs",
+        "novaOS/user/ethernet/dialogue_pci.rs"
+      ],
+      "possible_upstream": [
+        "components/raccordement/novanet/recipes.py",
+        "novaOS/kernel/build.rs",
+        "novaOS/tests/ethernet_v1/auto_tests.rs",
+        "novaOS/tests/vtd_natif/modele_flux.rs",
+        "novaOS/tests/vtd_natif/pilote.py",
+        "novaOS/user/ethernet/client.rs",
+        "novaOS/user/ethernet/dialogue_pci.rs"
+      ],
+      "prior_kernel_inputs": [],
+      "prior_reader_inputs": [
+        "aarch64-unknown-none-softfloat/client",
+        "x86_64-unknown-none/client"
+      ],
+      "provider": "2ec802c3eac30bafda509eaa32a383b2714567de",
+      "reason": "restored exact object, owners and recipe routes checked, suspended revisions retained",
+      "recipe_candidates": [
+        108,
+        111
+      ],
+      "role": "net",
+      "sha256": "b01e309cfe8ca485dc4975463c8bbe78b086142e712eae90aec75b2360b2490e"
+    },
+    "novaOS/user/ethernet/dialogue_pci.rs": {
+      "access": "same path in verified assembly",
+      "blob": "eb90f026c01b6ff7bf5354ff78d09696d16559ed",
+      "bytes": 15904,
+      "decision": "withdraw NovaOS copy only",
+      "historical_links": [],
+      "mode": "100644",
+      "original": "cebbfd50aafe000a883280943764f1b243cb7ea3",
+      "possible_direct": [
+        "novaOS/user/ethernet/client.rs"
+      ],
+      "possible_upstream": [
+        "novaOS/kernel/build.rs",
+        "novaOS/tests/vtd_natif/pilote.py",
+        "novaOS/user/ethernet/client.rs"
+      ],
+      "prior_kernel_inputs": [],
+      "prior_reader_inputs": [
+        "aarch64-unknown-none-softfloat/client",
+        "x86_64-unknown-none/client"
+      ],
+      "provider": "2ec802c3eac30bafda509eaa32a383b2714567de",
+      "reason": "restored exact object, owners and recipe routes checked, suspended revisions retained",
+      "recipe_candidates": [
+        108,
+        111
+      ],
+      "role": "net",
+      "sha256": "e5748c62a34179d3013de97ee7ad27dd3128d5c6f31042a3310d25dffd065764"
+    },
+    "novaOS/user/ethernet/dns.rs": {
+      "access": "same path in verified assembly",
+      "blob": "59bc50fc22a74625db4254102597d756017f138c",
+      "bytes": 5419,
+      "decision": "withdraw NovaOS copy only",
+      "historical_links": [],
+      "mode": "100644",
+      "original": "cebbfd50aafe000a883280943764f1b243cb7ea3",
+      "possible_direct": [
+        "novaOS/tests/ethernet_v1/auto_tests.rs",
+        "novaOS/user/ethernet/client.rs",
+        "novaOS/user/ethernet/dialogue_pci.rs"
+      ],
+      "possible_upstream": [
+        "components/raccordement/novanet/recipes.py",
+        "novaOS/kernel/build.rs",
+        "novaOS/tests/ethernet_v1/auto_tests.rs",
+        "novaOS/tests/vtd_natif/pilote.py",
+        "novaOS/user/ethernet/client.rs",
+        "novaOS/user/ethernet/dialogue_pci.rs"
+      ],
+      "prior_kernel_inputs": [],
+      "prior_reader_inputs": [
+        "aarch64-unknown-none-softfloat/client",
+        "x86_64-unknown-none/client"
+      ],
+      "provider": "2ec802c3eac30bafda509eaa32a383b2714567de",
+      "reason": "restored exact object, owners and recipe routes checked, suspended revisions retained",
+      "recipe_candidates": [
+        108,
+        111
+      ],
+      "role": "net",
+      "sha256": "926cfdaacb74a46cbd31ef625edef0ee2d2b603976b90b0216cb413b2037b98b"
+    },
+    "novaOS/user/ethernet/echo.rs": {
+      "access": "same path in verified assembly",
+      "blob": "80fed6aa9cc92ac0c40ddc50c9d0c62a2a9681c5",
+      "bytes": 8927,
+      "decision": "withdraw NovaOS copy only",
+      "historical_links": [
+        7,
+        10
+      ],
+      "mode": "100644",
+      "original": "cebbfd50aafe000a883280943764f1b243cb7ea3",
+      "possible_direct": [
+        "novaOS/user/ethernet/client.rs"
+      ],
+      "possible_upstream": [
+        "novaOS/kernel/build.rs",
+        "novaOS/tests/vtd_natif/pilote.py",
+        "novaOS/user/ethernet/client.rs"
+      ],
+      "prior_kernel_inputs": [],
+      "prior_reader_inputs": [
+        "aarch64-unknown-none-softfloat/client",
+        "x86_64-unknown-none/client"
+      ],
+      "provider": "2ec802c3eac30bafda509eaa32a383b2714567de",
+      "reason": "restored exact object, owners and recipe routes checked, suspended revisions retained",
+      "recipe_candidates": [
+        108,
+        111
+      ],
+      "role": "net",
+      "sha256": "d51e494fa35fd0645978df4f62c1f4a46b349be5199173640b323713f203b422"
+    },
+    "novaOS/user/ethernet/echo_state.rs": {
+      "access": "same path in verified assembly",
+      "blob": "3018fb599cce2f8f6e203ef5afcf9b50fcdf10e1",
+      "bytes": 1745,
+      "decision": "withdraw NovaOS copy only",
+      "historical_links": [
+        6,
+        9
+      ],
+      "mode": "100644",
+      "original": "cebbfd50aafe000a883280943764f1b243cb7ea3",
+      "possible_direct": [
+        "novaOS/tests/ethernet_v1/ipv4.rs",
+        "novaOS/user/ethernet/echo.rs"
+      ],
+      "possible_upstream": [
+        "components/raccordement/novanet/recipes.py",
+        "novaOS/kernel/build.rs",
+        "novaOS/tests/ethernet_v1/ipv4.rs",
+        "novaOS/tests/vtd_natif/pilote.py",
+        "novaOS/user/ethernet/client.rs",
+        "novaOS/user/ethernet/echo.rs"
+      ],
+      "prior_kernel_inputs": [],
+      "prior_reader_inputs": [
+        "aarch64-unknown-none-softfloat/client",
+        "x86_64-unknown-none/client"
+      ],
+      "provider": "2ec802c3eac30bafda509eaa32a383b2714567de",
+      "reason": "restored exact object, owners and recipe routes checked, suspended revisions retained",
+      "recipe_candidates": [
+        108,
+        111
+      ],
+      "role": "net",
+      "sha256": "f1a720d18a97d1385a526629ce33d2077de35ec9b67ddda9b00e838bce85ec8d"
+    },
+    "novaOS/user/ethernet/ecoute_pci.rs": {
+      "access": "same path in verified assembly",
+      "blob": "2dfff53f7e2f7be487a8c47db156526577799a3c",
+      "bytes": 6759,
+      "decision": "withdraw NovaOS copy only",
+      "historical_links": [],
+      "mode": "100644",
+      "original": "cebbfd50aafe000a883280943764f1b243cb7ea3",
+      "possible_direct": [
+        "novaOS/user/ethernet/tcp_session.rs"
+      ],
+      "possible_upstream": [
+        "components/raccordement/novanet/recipes.py",
+        "novaOS/kernel/build.rs",
+        "novaOS/tests/ethernet_v1/auto_tests.rs",
+        "novaOS/tests/ethernet_v1/tcp_host.rs",
+        "novaOS/tests/ethernet_v1/tcp_tests.rs",
+        "novaOS/tests/vtd_natif/modele_flux.rs",
+        "novaOS/tests/vtd_natif/pilote.py",
+        "novaOS/user/ethernet/client.rs",
+        "novaOS/user/ethernet/dialogue_pci.rs",
+        "novaOS/user/ethernet/tcp_session.rs"
+      ],
+      "prior_kernel_inputs": [],
+      "prior_reader_inputs": [
+        "aarch64-unknown-none-softfloat/client",
+        "x86_64-unknown-none/client"
+      ],
+      "provider": "2ec802c3eac30bafda509eaa32a383b2714567de",
+      "reason": "restored exact object, owners and recipe routes checked, suspended revisions retained",
+      "recipe_candidates": [
+        108,
+        111
+      ],
+      "role": "net",
+      "sha256": "69ee6ac4b8e8b80947af8d19fd79c35e952b2ba3a59563dc235a25d9e0c4bfc9"
+    },
+    "novaOS/user/ethernet/flux_pci.rs": {
+      "access": "same path in verified assembly",
+      "blob": "9d633eebcee8e372b8a637495a421136f670b7af",
+      "bytes": 5466,
+      "decision": "withdraw NovaOS copy only",
+      "historical_links": [],
+      "mode": "100644",
+      "original": "cebbfd50aafe000a883280943764f1b243cb7ea3",
+      "possible_direct": [
+        "novaOS/user/ethernet/dialogue_pci.rs"
+      ],
+      "possible_upstream": [
+        "novaOS/kernel/build.rs",
+        "novaOS/tests/vtd_natif/pilote.py",
+        "novaOS/user/ethernet/client.rs",
+        "novaOS/user/ethernet/dialogue_pci.rs"
+      ],
+      "prior_kernel_inputs": [],
+      "prior_reader_inputs": [
+        "aarch64-unknown-none-softfloat/client",
+        "x86_64-unknown-none/client"
+      ],
+      "provider": "2ec802c3eac30bafda509eaa32a383b2714567de",
+      "reason": "restored exact object, owners and recipe routes checked, suspended revisions retained",
+      "recipe_candidates": [
+        108,
+        111
+      ],
+      "role": "net",
+      "sha256": "6cc7a3daf3784d2ab918f90f4781b6cb5303b0819d779ffac644ddda56ff28cb"
+    },
+    "novaOS/user/ethernet/incidents.rs": {
+      "access": "same path in verified assembly",
+      "blob": "a6d676514cc81f7f67872a578d2ec2a5bc23a84f",
+      "bytes": 1978,
+      "decision": "withdraw NovaOS copy only",
+      "historical_links": [],
+      "mode": "100644",
+      "original": "cebbfd50aafe000a883280943764f1b243cb7ea3",
+      "possible_direct": [
+        "novaOS/user/ethernet/client.rs"
+      ],
+      "possible_upstream": [
+        "novaOS/kernel/build.rs",
+        "novaOS/tests/vtd_natif/pilote.py",
+        "novaOS/user/ethernet/client.rs"
+      ],
+      "prior_kernel_inputs": [],
+      "prior_reader_inputs": [],
+      "provider": "2ec802c3eac30bafda509eaa32a383b2714567de",
+      "reason": "restored exact object, owners and recipe routes checked, suspended revisions retained",
+      "recipe_candidates": [
+        108,
+        111
+      ],
+      "role": "net",
+      "sha256": "020d1efb6919a2d5ac9bf5ddf86ee5842000e0e5660fc64d7c4835f40ed04ef6"
+    },
+    "novaOS/user/ethernet/ipv4.rs": {
+      "access": "same path in verified assembly",
+      "blob": "1520238150de1fb15ee92875568c547dc66d93d0",
+      "bytes": 4789,
+      "decision": "withdraw NovaOS copy only",
+      "historical_links": [
+        5,
+        8
+      ],
+      "mode": "100644",
+      "original": "cebbfd50aafe000a883280943764f1b243cb7ea3",
+      "possible_direct": [
+        "novaOS/kernel/src/hardware/block/net_trames/v1.rs",
+        "novaOS/kernel/src/hardware/physical_dma/port_82574.rs",
+        "novaOS/tests/ethernet_v1/auto_tests.rs",
+        "novaOS/tests/ethernet_v1/config_tests.rs",
+        "novaOS/tests/ethernet_v1/ipv4.rs",
+        "novaOS/tests/ethernet_v1/socle.rs",
+        "novaOS/tests/ethernet_v1/tcp_host.rs",
+        "novaOS/tests/ethernet_v1/tcp_interop.rs",
+        "novaOS/tests/ethernet_v1/tcp_tests.rs",
+        "novaOS/tests/ethernet_v1/udp_tests.rs",
+        "novaOS/tests/vtd_natif/modele_flux.rs",
+        "novaOS/user/ethernet/adaptateur.rs",
+        "novaOS/user/ethernet/client.rs",
+        "novaOS/user/ethernet/service.rs"
+      ],
+      "possible_upstream": [
+        "components/raccordement/novanet/recipes.py",
+        "novaOS/kernel/build.rs",
+        "novaOS/kernel/src/hardware/block/net_trames/v1.rs",
+        "novaOS/kernel/src/hardware/physical_dma/port_82574.rs",
+        "novaOS/tests/ethernet_v1/auto_tests.rs",
+        "novaOS/tests/ethernet_v1/config_tests.rs",
+        "novaOS/tests/ethernet_v1/ipv4.rs",
+        "novaOS/tests/ethernet_v1/socle.rs",
+        "novaOS/tests/ethernet_v1/tcp_host.rs",
+        "novaOS/tests/ethernet_v1/tcp_interop.rs",
+        "novaOS/tests/ethernet_v1/tcp_tests.rs",
+        "novaOS/tests/ethernet_v1/udp_tests.rs",
+        "novaOS/tests/vtd_natif/modele_flux.rs",
+        "novaOS/tests/vtd_natif/pilote.py",
+        "novaOS/user/ethernet/adaptateur.rs",
+        "novaOS/user/ethernet/client.rs",
+        "novaOS/user/ethernet/service.rs"
+      ],
+      "prior_kernel_inputs": [
+        "arm",
+        "pci",
+        "q35"
+      ],
+      "prior_reader_inputs": [
+        "aarch64-unknown-none-softfloat/client",
+        "x86_64-unknown-none/client"
+      ],
+      "provider": "2ec802c3eac30bafda509eaa32a383b2714567de",
+      "reason": "restored exact object, owners and recipe routes checked, suspended revisions retained",
+      "recipe_candidates": [
+        108,
+        111
+      ],
+      "role": "net",
+      "sha256": "67fe2d983ce8fee87d31934df04fcf88d1d2a0be9f38986ed3741f8e37ce7f91"
+    },
+    "novaOS/user/ethernet/lot.rs": {
+      "access": "same path in verified assembly",
+      "blob": "65167c25d2ad58c981a40be7856f48e7f284a765",
+      "bytes": 3467,
+      "decision": "withdraw NovaOS copy only",
+      "historical_links": [],
+      "mode": "100644",
+      "original": "cebbfd50aafe000a883280943764f1b243cb7ea3",
+      "possible_direct": [
+        "novaOS/user/ethernet/canal.rs"
+      ],
+      "possible_upstream": [
+        "novaOS/kernel/build.rs",
+        "novaOS/tests/ethernet_pci/courtier_invite.rs",
+        "novaOS/tests/ethernet_pci/relais_invite.rs",
+        "novaOS/tests/vtd_natif/pilote.py",
+        "novaOS/user/ethernet-pci/acteur.rs",
+        "novaOS/user/ethernet/adaptateur.rs",
+        "novaOS/user/ethernet/canal.rs",
+        "novaOS/user/ethernet/client.rs",
+        "novaOS/user/ethernet/service.rs",
+        "novaOS/user/killer-e2400/acteur.rs"
+      ],
+      "prior_kernel_inputs": [],
+      "prior_reader_inputs": [
+        "aarch64-unknown-none-softfloat/client",
+        "x86_64-unknown-none/client"
+      ],
+      "provider": "2ec802c3eac30bafda509eaa32a383b2714567de",
+      "reason": "restored exact object, owners and recipe routes checked, suspended revisions retained",
+      "recipe_candidates": [
+        108,
+        111
+      ],
+      "role": "net",
+      "sha256": "edcf9e55fed4f6a83049d337ed6da4cbfe5cfb281b72abd92cd5e883f3c098a1"
+    },
+    "novaOS/user/ethernet/net_stack.rs": {
+      "access": "same path in verified assembly",
+      "blob": "68040338719efafa092ed4ed7b6ec332909e8f22",
+      "bytes": 7791,
+      "decision": "withdraw NovaOS copy only",
+      "historical_links": [
+        35,
+        39
+      ],
+      "mode": "100644",
+      "original": "cebbfd50aafe000a883280943764f1b243cb7ea3",
+      "possible_direct": [
+        "novaOS/tests/ethernet_v1/socle.rs",
+        "novaOS/tests/ethernet_v1/tcp_host.rs",
+        "novaOS/user/ethernet/client.rs",
+        "novaOS/user/ethernet/dialogue_pci.rs"
+      ],
+      "possible_upstream": [
+        "components/raccordement/novanet/recipes.py",
+        "novaOS/kernel/build.rs",
+        "novaOS/tests/ethernet_v1/socle.rs",
+        "novaOS/tests/ethernet_v1/tcp_host.rs",
+        "novaOS/tests/vtd_natif/pilote.py",
+        "novaOS/user/ethernet/client.rs",
+        "novaOS/user/ethernet/dialogue_pci.rs"
+      ],
+      "prior_kernel_inputs": [],
+      "prior_reader_inputs": [
+        "aarch64-unknown-none-softfloat/client",
+        "x86_64-unknown-none/client"
+      ],
+      "provider": "2ec802c3eac30bafda509eaa32a383b2714567de",
+      "reason": "restored exact object, owners and recipe routes checked, suspended revisions retained",
+      "recipe_candidates": [
+        108,
+        111
+      ],
+      "role": "net",
+      "sha256": "e6681efdd1650376725805926de946529872ae67b550fd3fd62352b99d146280"
+    },
+    "novaOS/user/ethernet/net_wire.rs": {
+      "access": "same path in verified assembly",
+      "blob": "24a95f0b078a7be30150560502c0c5476509ec6c",
+      "bytes": 11423,
+      "decision": "withdraw NovaOS copy only",
+      "historical_links": [
+        32,
+        36
+      ],
+      "mode": "100644",
+      "original": "cebbfd50aafe000a883280943764f1b243cb7ea3",
+      "possible_direct": [
+        "novaOS/kernel/src/hardware/block/net_trames/v1.rs",
+        "novaOS/kernel/src/hardware/physical_dma/port_82574.rs",
+        "novaOS/tests/ethernet_v1/auto_tests.rs",
+        "novaOS/tests/ethernet_v1/config_tests.rs",
+        "novaOS/tests/ethernet_v1/socle.rs",
+        "novaOS/tests/ethernet_v1/tcp_host.rs",
+        "novaOS/tests/ethernet_v1/tcp_interop.rs",
+        "novaOS/tests/ethernet_v1/tcp_tests.rs",
+        "novaOS/tests/ethernet_v1/udp_tests.rs",
+        "novaOS/tests/vtd_natif/modele_flux.rs",
+        "novaOS/user/ethernet/adaptateur.rs",
+        "novaOS/user/ethernet/client.rs",
+        "novaOS/user/ethernet/service.rs"
+      ],
+      "possible_upstream": [
+        "components/raccordement/novanet/recipes.py",
+        "novaOS/kernel/build.rs",
+        "novaOS/kernel/src/hardware/block/net_trames/v1.rs",
+        "novaOS/kernel/src/hardware/physical_dma/port_82574.rs",
+        "novaOS/tests/ethernet_v1/auto_tests.rs",
+        "novaOS/tests/ethernet_v1/config_tests.rs",
+        "novaOS/tests/ethernet_v1/socle.rs",
+        "novaOS/tests/ethernet_v1/tcp_host.rs",
+        "novaOS/tests/ethernet_v1/tcp_interop.rs",
+        "novaOS/tests/ethernet_v1/tcp_tests.rs",
+        "novaOS/tests/ethernet_v1/udp_tests.rs",
+        "novaOS/tests/vtd_natif/modele_flux.rs",
+        "novaOS/tests/vtd_natif/pilote.py",
+        "novaOS/user/ethernet/adaptateur.rs",
+        "novaOS/user/ethernet/client.rs",
+        "novaOS/user/ethernet/service.rs"
+      ],
+      "prior_kernel_inputs": [
+        "arm",
+        "pci",
+        "q35"
+      ],
+      "prior_reader_inputs": [
+        "aarch64-unknown-none-softfloat/client",
+        "x86_64-unknown-none/client"
+      ],
+      "provider": "2ec802c3eac30bafda509eaa32a383b2714567de",
+      "reason": "restored exact object, owners and recipe routes checked, suspended revisions retained",
+      "recipe_candidates": [
+        108,
+        111
+      ],
+      "role": "net",
+      "sha256": "cba7a0a8b59b111cd4746f62c9692c803b7be46d58d414363814f2902a57ae7b"
+    },
+    "novaOS/user/ethernet/port_pool.rs": {
+      "access": "same path in verified assembly",
+      "blob": "36c7070f45270e4b8cde4a042495a833cded3a72",
+      "bytes": 3179,
+      "decision": "withdraw NovaOS copy only",
+      "historical_links": [
+        25,
+        30,
+        97,
+        102
+      ],
+      "mode": "100644",
+      "original": "cebbfd50aafe000a883280943764f1b243cb7ea3",
+      "possible_direct": [
+        "novaOS/tests/ethernet_v1/auto_tests.rs",
+        "novaOS/tests/ethernet_v1/config_tests.rs",
+        "novaOS/user/ethernet/client.rs"
+      ],
+      "possible_upstream": [
+        "components/raccordement/novanet/recipes.py",
+        "novaOS/kernel/build.rs",
+        "novaOS/tests/ethernet_v1/auto_tests.rs",
+        "novaOS/tests/ethernet_v1/config_tests.rs",
+        "novaOS/tests/vtd_natif/pilote.py",
+        "novaOS/user/ethernet/client.rs"
+      ],
+      "prior_kernel_inputs": [],
+      "prior_reader_inputs": [],
+      "provider": "2ec802c3eac30bafda509eaa32a383b2714567de",
+      "reason": "restored exact object, owners and recipe routes checked, suspended revisions retained",
+      "recipe_candidates": [
+        108,
+        111
+      ],
+      "role": "net",
+      "sha256": "f75a15d6ff938c9fa07dba0d199ff45aff27c5e7b3ead2f57589525c1d86b36e"
+    },
+    "novaOS/user/ethernet/routeur_pci.rs": {
+      "access": "same path in verified assembly",
+      "blob": "3d7b70cf0b149939e0942e088ec841f674a077f2",
+      "bytes": 5030,
+      "decision": "withdraw NovaOS copy only",
+      "historical_links": [],
+      "mode": "100644",
+      "original": "cebbfd50aafe000a883280943764f1b243cb7ea3",
+      "possible_direct": [
+        "novaOS/user/ethernet/suite_82574.rs"
+      ],
+      "possible_upstream": [
+        "components/raccordement/novanet/recipes.py",
+        "novaOS/kernel/build.rs",
+        "novaOS/kernel/src/hardware/physical_dma/port_82574.rs",
+        "novaOS/tests/ethernet_v1/auto_tests.rs",
+        "novaOS/tests/vtd_natif/modele_flux.rs",
+        "novaOS/tests/vtd_natif/pilote.py",
+        "novaOS/user/ethernet/client.rs",
+        "novaOS/user/ethernet/service.rs",
+        "novaOS/user/ethernet/suite_82574.rs"
+      ],
+      "prior_kernel_inputs": [
+        "pci"
+      ],
+      "prior_reader_inputs": [
+        "aarch64-unknown-none-softfloat/client",
+        "x86_64-unknown-none/client"
+      ],
+      "provider": "2ec802c3eac30bafda509eaa32a383b2714567de",
+      "reason": "restored exact object, owners and recipe routes checked, suspended revisions retained",
+      "recipe_candidates": [
+        108,
+        111
+      ],
+      "role": "net",
+      "sha256": "0640a78c6fe26cd49b12b3a82752e3edba192aea3cd072ae430edea51c7033f6"
+    },
+    "novaOS/user/ethernet/routing.rs": {
+      "access": "same path in verified assembly",
+      "blob": "9f9c51f45951ce33fd4bd669b1eaa0aabea741f1",
+      "bytes": 6802,
+      "decision": "withdraw NovaOS copy only",
+      "historical_links": [
+        24,
+        29,
+        96,
+        101
+      ],
+      "mode": "100644",
+      "original": "cebbfd50aafe000a883280943764f1b243cb7ea3",
+      "possible_direct": [
+        "novaOS/tests/ethernet_v1/auto_tests.rs",
+        "novaOS/tests/ethernet_v1/config_tests.rs",
+        "novaOS/user/ethernet/client.rs"
+      ],
+      "possible_upstream": [
+        "components/raccordement/novanet/recipes.py",
+        "novaOS/kernel/build.rs",
+        "novaOS/tests/ethernet_v1/auto_tests.rs",
+        "novaOS/tests/ethernet_v1/config_tests.rs",
+        "novaOS/tests/vtd_natif/pilote.py",
+        "novaOS/user/ethernet/client.rs"
+      ],
+      "prior_kernel_inputs": [],
+      "prior_reader_inputs": [],
+      "provider": "2ec802c3eac30bafda509eaa32a383b2714567de",
+      "reason": "restored exact object, owners and recipe routes checked, suspended revisions retained",
+      "recipe_candidates": [
+        108,
+        111
+      ],
+      "role": "net",
+      "sha256": "92e7775f81c2b246d5795101af02f7069dcb1d98631b7ee6df0cb7a6597d4eb4"
+    },
+    "novaOS/user/ethernet/service.rs": {
+      "access": "same path in verified assembly",
+      "blob": "1516103634b7384fe3bd0613d79a75e7a93c4546",
+      "bytes": 25435,
+      "decision": "withdraw NovaOS copy only",
+      "historical_links": [
+        16,
+        19,
+        34,
+        38
+      ],
+      "mode": "100644",
+      "original": "cebbfd50aafe000a883280943764f1b243cb7ea3",
+      "possible_direct": [
+        "novaOS/kernel/build.rs",
+        "novaOS/tests/vtd_natif/pilote.py"
+      ],
+      "possible_upstream": [
+        "novaOS/kernel/build.rs",
+        "novaOS/tests/vtd_natif/pilote.py"
+      ],
+      "prior_kernel_inputs": [],
+      "prior_reader_inputs": [],
+      "provider": "2ec802c3eac30bafda509eaa32a383b2714567de",
+      "reason": "restored exact object, owners and recipe routes checked, suspended revisions retained",
+      "recipe_candidates": [
+        108,
+        111
+      ],
+      "role": "net",
+      "sha256": "fb122803d38d75e5441beae2cac9f0144ad463fc1505af785937f3a6ae1fcfef"
+    },
+    "novaOS/user/ethernet/servir_backend.rs": {
+      "access": "same path in verified assembly",
+      "blob": "fa44daefe1c3df5e6a4011a3956c44b4f2ed491a",
+      "bytes": 4659,
+      "decision": "withdraw NovaOS copy only",
+      "historical_links": [],
+      "mode": "100644",
+      "original": "cebbfd50aafe000a883280943764f1b243cb7ea3",
+      "possible_direct": [
+        "novaOS/user/ethernet-pci/acteur.rs"
+      ],
+      "possible_upstream": [
+        "novaOS/user/ethernet-pci/acteur.rs"
+      ],
+      "prior_kernel_inputs": [],
+      "prior_reader_inputs": [],
+      "provider": "2ec802c3eac30bafda509eaa32a383b2714567de",
+      "reason": "restored exact object, owners and recipe routes checked, suspended revisions retained",
+      "recipe_candidates": [],
+      "role": "net",
+      "sha256": "04383eee7059ad055a7b10b54558bdf904be852f68ffb45345f01976e9326d77"
+    },
+    "novaOS/user/ethernet/stack_actor.rs": {
+      "access": "same path in verified assembly",
+      "blob": "ff5229382f4f450c6d9f0cab6c04e3681524df2d",
+      "bytes": 5860,
+      "decision": "withdraw NovaOS copy only",
+      "historical_links": [],
+      "mode": "100644",
+      "original": "cebbfd50aafe000a883280943764f1b243cb7ea3",
+      "possible_direct": [
+        "novaOS/user/ethernet/client.rs"
+      ],
+      "possible_upstream": [
+        "novaOS/kernel/build.rs",
+        "novaOS/tests/vtd_natif/pilote.py",
+        "novaOS/user/ethernet/client.rs"
+      ],
+      "prior_kernel_inputs": [],
+      "prior_reader_inputs": [],
+      "provider": "2ec802c3eac30bafda509eaa32a383b2714567de",
+      "reason": "restored exact object, owners and recipe routes checked, suspended revisions retained",
+      "recipe_candidates": [
+        108,
+        111
+      ],
+      "role": "net",
+      "sha256": "0da7cd8e2d49fd04260d9977014e1d8c1fc669fc1cb6d8eab920598a659fbc17"
+    },
+    "novaOS/user/ethernet/suite_82574.rs": {
+      "access": "same path in verified assembly",
+      "blob": "89e2c16757230dffd7342c866caa439677cf8185",
+      "bytes": 4071,
+      "decision": "withdraw NovaOS copy only",
+      "historical_links": [],
+      "mode": "100644",
+      "original": "cebbfd50aafe000a883280943764f1b243cb7ea3",
+      "possible_direct": [
+        "novaOS/kernel/src/hardware/physical_dma/port_82574.rs",
+        "novaOS/tests/ethernet_v1/auto_tests.rs",
+        "novaOS/tests/vtd_natif/modele_flux.rs",
+        "novaOS/user/ethernet/client.rs",
+        "novaOS/user/ethernet/service.rs"
+      ],
+      "possible_upstream": [
+        "components/raccordement/novanet/recipes.py",
+        "novaOS/kernel/build.rs",
+        "novaOS/kernel/src/hardware/physical_dma/port_82574.rs",
+        "novaOS/tests/ethernet_v1/auto_tests.rs",
+        "novaOS/tests/vtd_natif/modele_flux.rs",
+        "novaOS/tests/vtd_natif/pilote.py",
+        "novaOS/user/ethernet/client.rs",
+        "novaOS/user/ethernet/service.rs"
+      ],
+      "prior_kernel_inputs": [
+        "pci"
+      ],
+      "prior_reader_inputs": [
+        "aarch64-unknown-none-softfloat/client",
+        "x86_64-unknown-none/client"
+      ],
+      "provider": "2ec802c3eac30bafda509eaa32a383b2714567de",
+      "reason": "restored exact object, owners and recipe routes checked, suspended revisions retained",
+      "recipe_candidates": [
+        108,
+        111
+      ],
+      "role": "net",
+      "sha256": "6b99ab569dffce78be67dc253da2603f0ae3a5908a7625c9b41e557d131d93cb"
+    },
+    "novaOS/user/ethernet/tcp_actor.rs": {
+      "access": "same path in verified assembly",
+      "blob": "e280d93f6b770eebc0b6ff962d89993926b0f3fe",
+      "bytes": 18768,
+      "decision": "withdraw NovaOS copy only",
+      "historical_links": [],
+      "mode": "100644",
+      "original": "cebbfd50aafe000a883280943764f1b243cb7ea3",
+      "possible_direct": [
+        "novaOS/user/ethernet/client.rs"
+      ],
+      "possible_upstream": [
+        "novaOS/kernel/build.rs",
+        "novaOS/tests/vtd_natif/pilote.py",
+        "novaOS/user/ethernet/client.rs"
+      ],
+      "prior_kernel_inputs": [],
+      "prior_reader_inputs": [],
+      "provider": "2ec802c3eac30bafda509eaa32a383b2714567de",
+      "reason": "restored exact object, owners and recipe routes checked, suspended revisions retained",
+      "recipe_candidates": [
+        108,
+        111
+      ],
+      "role": "net",
+      "sha256": "a78811a5a957a08dbf2602bb37b91ef277a56af7ecba8cd26fab43cef780d5e7"
+    },
+    "novaOS/user/ethernet/tcp_session.rs": {
+      "access": "same path in verified assembly",
+      "blob": "5966731c4be602127572e2e8f7d87a3380097720",
+      "bytes": 15559,
+      "decision": "withdraw NovaOS copy only",
+      "historical_links": [
+        41,
+        43,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64,
+        65,
+        66,
+        67,
+        68,
+        69,
+        105,
+        107,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129,
+        130,
+        131
+      ],
+      "mode": "100644",
+      "original": "cebbfd50aafe000a883280943764f1b243cb7ea3",
+      "possible_direct": [
+        "novaOS/tests/ethernet_v1/auto_tests.rs",
+        "novaOS/tests/ethernet_v1/tcp_host.rs",
+        "novaOS/tests/ethernet_v1/tcp_tests.rs",
+        "novaOS/tests/vtd_natif/modele_flux.rs",
+        "novaOS/user/ethernet/client.rs",
+        "novaOS/user/ethernet/dialogue_pci.rs"
+      ],
+      "possible_upstream": [
+        "components/raccordement/novanet/recipes.py",
+        "novaOS/kernel/build.rs",
+        "novaOS/tests/ethernet_v1/auto_tests.rs",
+        "novaOS/tests/ethernet_v1/tcp_host.rs",
+        "novaOS/tests/ethernet_v1/tcp_tests.rs",
+        "novaOS/tests/vtd_natif/modele_flux.rs",
+        "novaOS/tests/vtd_natif/pilote.py",
+        "novaOS/user/ethernet/client.rs",
+        "novaOS/user/ethernet/dialogue_pci.rs"
+      ],
+      "prior_kernel_inputs": [],
+      "prior_reader_inputs": [
+        "aarch64-unknown-none-softfloat/client",
+        "x86_64-unknown-none/client"
+      ],
+      "provider": "2ec802c3eac30bafda509eaa32a383b2714567de",
+      "reason": "restored exact object, owners and recipe routes checked, suspended revisions retained",
+      "recipe_candidates": [
+        108,
+        111
+      ],
+      "role": "net",
+      "sha256": "6330e50f4357473ec25247900a81c34786b43e8f6cd2edd2e2dd25311d300e62"
+    },
+    "novaOS/user/ethernet/tcp_stream.rs": {
+      "access": "same path in verified assembly",
+      "blob": "9128faf809ee990e36d44f2cc2b8c309fc798d93",
+      "bytes": 16111,
+      "decision": "withdraw NovaOS copy only",
+      "historical_links": [
+        40,
+        42,
+        104,
+        106
+      ],
+      "mode": "100644",
+      "original": "cebbfd50aafe000a883280943764f1b243cb7ea3",
+      "possible_direct": [
+        "novaOS/tests/ethernet_v1/auto_tests.rs",
+        "novaOS/tests/ethernet_v1/tcp_host.rs",
+        "novaOS/tests/ethernet_v1/tcp_interop.rs",
+        "novaOS/tests/ethernet_v1/tcp_tests.rs",
+        "novaOS/tests/vtd_natif/modele_flux.rs",
+        "novaOS/user/ethernet/client.rs",
+        "novaOS/user/ethernet/dialogue_pci.rs"
+      ],
+      "possible_upstream": [
+        "components/raccordement/novanet/recipes.py",
+        "novaOS/kernel/build.rs",
+        "novaOS/tests/ethernet_v1/auto_tests.rs",
+        "novaOS/tests/ethernet_v1/tcp_host.rs",
+        "novaOS/tests/ethernet_v1/tcp_interop.rs",
+        "novaOS/tests/ethernet_v1/tcp_tests.rs",
+        "novaOS/tests/vtd_natif/modele_flux.rs",
+        "novaOS/tests/vtd_natif/pilote.py",
+        "novaOS/user/ethernet/client.rs",
+        "novaOS/user/ethernet/dialogue_pci.rs"
+      ],
+      "prior_kernel_inputs": [],
+      "prior_reader_inputs": [
+        "aarch64-unknown-none-softfloat/client",
+        "x86_64-unknown-none/client"
+      ],
+      "provider": "2ec802c3eac30bafda509eaa32a383b2714567de",
+      "reason": "restored exact object, owners and recipe routes checked, suspended revisions retained",
+      "recipe_candidates": [
+        108,
+        111
+      ],
+      "role": "net",
+      "sha256": "7e940b5b6e0b717921898324502fb36b005a8b804681c901d46cc0d67099fb59"
+    },
+    "novaOS/user/ethernet/tcp_wire.rs": {
+      "access": "same path in verified assembly",
+      "blob": "b356a92206c61bcdc2bdf5a5e3e347442343b7b3",
+      "bytes": 8324,
+      "decision": "withdraw NovaOS copy only",
+      "historical_links": [],
+      "mode": "100644",
+      "original": "cebbfd50aafe000a883280943764f1b243cb7ea3",
+      "possible_direct": [
+        "novaOS/kernel/src/hardware/block/net_trames/v1.rs",
+        "novaOS/tests/ethernet_v1/auto_tests.rs",
+        "novaOS/tests/ethernet_v1/config_tests.rs",
+        "novaOS/tests/ethernet_v1/tcp_host.rs",
+        "novaOS/tests/ethernet_v1/tcp_interop.rs",
+        "novaOS/tests/ethernet_v1/tcp_tests.rs",
+        "novaOS/user/ethernet/client.rs",
+        "novaOS/user/ethernet/service.rs",
+        "novaOS/user/ethernet/suite_82574.rs"
+      ],
+      "possible_upstream": [
+        "components/raccordement/novanet/recipes.py",
+        "novaOS/kernel/build.rs",
+        "novaOS/kernel/src/hardware/block/net_trames/v1.rs",
+        "novaOS/kernel/src/hardware/physical_dma/port_82574.rs",
+        "novaOS/tests/ethernet_v1/auto_tests.rs",
+        "novaOS/tests/ethernet_v1/config_tests.rs",
+        "novaOS/tests/ethernet_v1/tcp_host.rs",
+        "novaOS/tests/ethernet_v1/tcp_interop.rs",
+        "novaOS/tests/ethernet_v1/tcp_tests.rs",
+        "novaOS/tests/vtd_natif/modele_flux.rs",
+        "novaOS/tests/vtd_natif/pilote.py",
+        "novaOS/user/ethernet/client.rs",
+        "novaOS/user/ethernet/service.rs",
+        "novaOS/user/ethernet/suite_82574.rs"
+      ],
+      "prior_kernel_inputs": [
+        "arm",
+        "pci",
+        "q35"
+      ],
+      "prior_reader_inputs": [
+        "aarch64-unknown-none-softfloat/client",
+        "x86_64-unknown-none/client"
+      ],
+      "provider": "2ec802c3eac30bafda509eaa32a383b2714567de",
+      "reason": "restored exact object, owners and recipe routes checked, suspended revisions retained",
+      "recipe_candidates": [
+        108,
+        111
+      ],
+      "role": "net",
+      "sha256": "656d5cefab828b2219311d251b59b985d8e0e8c76492dbbed2a450811e3c370f"
+    },
+    "novaOS/user/ethernet/udp_82574.rs": {
+      "access": "same path in verified assembly",
+      "blob": "5c3fed17b99156d43bcf96cf1f455c3d61c4880a",
+      "bytes": 666,
+      "decision": "withdraw NovaOS copy only",
+      "historical_links": [],
+      "mode": "100644",
+      "original": "cebbfd50aafe000a883280943764f1b243cb7ea3",
+      "possible_direct": [
+        "novaOS/kernel/src/hardware/physical_dma/port_82574.rs",
+        "novaOS/tests/ethernet_v1/udp_tests.rs",
+        "novaOS/user/ethernet/client.rs",
+        "novaOS/user/ethernet/service.rs"
+      ],
+      "possible_upstream": [
+        "components/raccordement/novanet/recipes.py",
+        "novaOS/kernel/build.rs",
+        "novaOS/kernel/src/hardware/physical_dma/port_82574.rs",
+        "novaOS/tests/ethernet_v1/udp_tests.rs",
+        "novaOS/tests/vtd_natif/pilote.py",
+        "novaOS/user/ethernet/client.rs",
+        "novaOS/user/ethernet/service.rs"
+      ],
+      "prior_kernel_inputs": [
+        "pci"
+      ],
+      "prior_reader_inputs": [
+        "aarch64-unknown-none-softfloat/client",
+        "x86_64-unknown-none/client"
+      ],
+      "provider": "2ec802c3eac30bafda509eaa32a383b2714567de",
+      "reason": "restored exact object, owners and recipe routes checked, suspended revisions retained",
+      "recipe_candidates": [
+        108,
+        111
+      ],
+      "role": "net",
+      "sha256": "ed6b4521cbe3578cbf81c3f43a2d88e3aaf9d6082311ae52b9b2a5333fc4013c"
+    },
+    "novaOS/user/ethernet/udp_actor.rs": {
+      "access": "same path in verified assembly",
+      "blob": "d75c4a0312632a247425650bdd679cdd10b27059",
+      "bytes": 7924,
+      "decision": "withdraw NovaOS copy only",
+      "historical_links": [],
+      "mode": "100644",
+      "original": "cebbfd50aafe000a883280943764f1b243cb7ea3",
+      "possible_direct": [
+        "novaOS/user/ethernet/client.rs"
+      ],
+      "possible_upstream": [
+        "novaOS/kernel/build.rs",
+        "novaOS/tests/vtd_natif/pilote.py",
+        "novaOS/user/ethernet/client.rs"
+      ],
+      "prior_kernel_inputs": [],
+      "prior_reader_inputs": [],
+      "provider": "2ec802c3eac30bafda509eaa32a383b2714567de",
+      "reason": "restored exact object, owners and recipe routes checked, suspended revisions retained",
+      "recipe_candidates": [
+        108,
+        111
+      ],
+      "role": "net",
+      "sha256": "fd4bbf6e0b31c3cf5b9ed1f7eddfb0d1b18b98c04022407b874bc0f6988e9965"
+    },
+    "novaOS/user/ethernet/udp_session.rs": {
+      "access": "same path in verified assembly",
+      "blob": "7d1f888e4a146512352fe5364caafe50ef88f7a3",
+      "bytes": 11194,
+      "decision": "withdraw NovaOS copy only",
+      "historical_links": [
+        46,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119
+      ],
+      "mode": "100644",
+      "original": "cebbfd50aafe000a883280943764f1b243cb7ea3",
+      "possible_direct": [
+        "novaOS/tests/ethernet_v1/auto_tests.rs",
+        "novaOS/tests/ethernet_v1/udp_tests.rs",
+        "novaOS/user/ethernet/client.rs"
+      ],
+      "possible_upstream": [
+        "components/raccordement/novanet/recipes.py",
+        "novaOS/kernel/build.rs",
+        "novaOS/tests/ethernet_v1/auto_tests.rs",
+        "novaOS/tests/ethernet_v1/udp_tests.rs",
+        "novaOS/tests/vtd_natif/pilote.py",
+        "novaOS/user/ethernet/client.rs"
+      ],
+      "prior_kernel_inputs": [],
+      "prior_reader_inputs": [
+        "aarch64-unknown-none-softfloat/client",
+        "x86_64-unknown-none/client"
+      ],
+      "provider": "2ec802c3eac30bafda509eaa32a383b2714567de",
+      "reason": "restored exact object, owners and recipe routes checked, suspended revisions retained",
+      "recipe_candidates": [
+        108,
+        111
+      ],
+      "role": "net",
+      "sha256": "eb7d8741068299770d828a89c53f3408fed13be4408d7df27b26d45b4f8c7f37"
+    },
+    "novaOS/user/ethernet/udp_wire.rs": {
+      "access": "same path in verified assembly",
+      "blob": "f55a4198a6c4ee25ddf9ee4149f7b6eeb13125cc",
+      "bytes": 5465,
+      "decision": "withdraw NovaOS copy only",
+      "historical_links": [],
+      "mode": "100644",
+      "original": "cebbfd50aafe000a883280943764f1b243cb7ea3",
+      "possible_direct": [
+        "novaOS/kernel/src/hardware/block/net_trames/v1.rs",
+        "novaOS/kernel/src/hardware/physical_dma/port_82574.rs",
+        "novaOS/tests/ethernet_v1/auto_tests.rs",
+        "novaOS/tests/ethernet_v1/config_tests.rs",
+        "novaOS/tests/ethernet_v1/tcp_host.rs",
+        "novaOS/tests/ethernet_v1/tcp_interop.rs",
+        "novaOS/tests/ethernet_v1/tcp_tests.rs",
+        "novaOS/tests/ethernet_v1/udp_tests.rs",
+        "novaOS/tests/vtd_natif/modele_flux.rs",
+        "novaOS/user/ethernet/adaptateur.rs",
+        "novaOS/user/ethernet/client.rs",
+        "novaOS/user/ethernet/service.rs"
+      ],
+      "possible_upstream": [
+        "components/raccordement/novanet/recipes.py",
+        "novaOS/kernel/build.rs",
+        "novaOS/kernel/src/hardware/block/net_trames/v1.rs",
+        "novaOS/kernel/src/hardware/physical_dma/port_82574.rs",
+        "novaOS/tests/ethernet_v1/auto_tests.rs",
+        "novaOS/tests/ethernet_v1/config_tests.rs",
+        "novaOS/tests/ethernet_v1/tcp_host.rs",
+        "novaOS/tests/ethernet_v1/tcp_interop.rs",
+        "novaOS/tests/ethernet_v1/tcp_tests.rs",
+        "novaOS/tests/ethernet_v1/udp_tests.rs",
+        "novaOS/tests/vtd_natif/modele_flux.rs",
+        "novaOS/tests/vtd_natif/pilote.py",
+        "novaOS/user/ethernet/adaptateur.rs",
+        "novaOS/user/ethernet/client.rs",
+        "novaOS/user/ethernet/service.rs"
+      ],
+      "prior_kernel_inputs": [
+        "arm",
+        "pci",
+        "q35"
+      ],
+      "prior_reader_inputs": [
+        "aarch64-unknown-none-softfloat/client",
+        "x86_64-unknown-none/client"
+      ],
+      "provider": "2ec802c3eac30bafda509eaa32a383b2714567de",
+      "reason": "restored exact object, owners and recipe routes checked, suspended revisions retained",
+      "recipe_candidates": [
+        108,
+        111
+      ],
+      "role": "net",
+      "sha256": "d4556f821692d65c202fc8a8a6ffd2d38d261db4516630f8cd57990efb7c1454"
+    }
+  },
+  "retained_neighbours": {
+    "novaOS/tests/ethernet_v1/bilan.py": {
+      "blob": "b85df54c4f948279dd94e756d8dbd0aa4fe211d2",
+      "mode": "100644",
+      "owner": "NovaOS",
+      "sha256": "4c0ec0d32b4bc35e10b9cc48262c8df9cb578f37b5317e6d3d3412b1affbabdd"
+    },
+    "novaOS/tests/ethernet_v1/bilan_cycle_vie.py": {
+      "blob": "53e121a874839561f80b1d5393f9682619b5f000",
+      "mode": "100644",
+      "owner": "NovaOS",
+      "sha256": "1c83603282026bc3f3b61a0513112f429a25ffdfaa3261aa17c73df6e02f275d"
+    },
+    "novaOS/tests/ethernet_v1/bilan_phase3e.py": {
+      "blob": "0af0dabcd25e37471eece1fd17f07bbf237f8d21",
+      "mode": "100644",
+      "owner": "NovaOS",
+      "sha256": "d47f37bd8be7607878ce9b5b06974dd14fe476bfba5b45459cdd3703b9920bed"
+    },
+    "novaOS/tests/ethernet_v1/bilan_retrait_duo.py": {
+      "blob": "5cfbcbbe61873d5dd0271906da5f1df1b1943664",
+      "mode": "100644",
+      "owner": "NovaOS",
+      "sha256": "b9e985e74ff69a3b34a9b594b664a3c01d4843a70e0e3ca84091041274508106"
+    },
+    "novaOS/tests/ethernet_v1/cloture_froide.patch": {
+      "blob": "d42b030affa710fe7f5aabd071e0620bc9f30ce9",
+      "mode": "100644",
+      "owner": "NovaOS",
+      "sha256": "525955d511b161661e63ba68044c308e73cf99dd174209ee39c8aaabc1699733"
+    },
+    "novaOS/tests/ethernet_v1/commandes_config_fr.txt": {
+      "blob": "a3420167f44da93c514a6ea4c96eb0898e0a9930",
+      "mode": "100644",
+      "owner": "NovaOS",
+      "sha256": "096a31f7fa9a76103098b427916af30f19198d306989e8f78e0c6af231b61930"
+    },
+    "novaOS/tests/ethernet_v1/config_client.c": {
+      "blob": "16df2c59220c9deeeb9c1f4d39d5c798d7528430",
+      "mode": "100644",
+      "owner": "NovaSDK",
+      "sha256": "60a0e1f3d3070213eae5b1b6d45226b3e73fe3ef16d794cd8d54626fc308f4a5"
+    },
+    "novaOS/tests/ethernet_v1/config_client.hpp": {
+      "blob": "20229e7b2fb1fa88d265807caa234514ef12f1b2",
+      "mode": "100644",
+      "owner": "NovaSDK",
+      "sha256": "841d50460f497daff61e44ebf8addd85e699274b550c1e8d6e72a7586614a125"
+    },
+    "novaOS/tests/ethernet_v1/config_console.py": {
+      "blob": "f2acc6abbee7879407383e806b3f9e5631351cf7",
+      "mode": "100644",
+      "owner": "NovaOS",
+      "sha256": "2f47bbda9756191940485571c953e7cbfd9b59451b68dcd22f7177eb3b6c8415"
+    },
+    "novaOS/tests/ethernet_v1/cycle_vie.py": {
+      "blob": "5221eabf2062ea3d142d5f4660b3d5376d34d024",
+      "mode": "100644",
+      "owner": "NovaOS",
+      "sha256": "8ef846d70d02721ec74be3fd6a8b6ba072e8d08bb624c4b8c5c99698af4aef00"
+    },
+    "novaOS/tests/ethernet_v1/guest.rs": {
+      "blob": "192eba942da1d9bb876a445821c1c11cc2572b9a",
+      "mode": "100644",
+      "owner": "NovaOS",
+      "sha256": "5a96975db0ceb468cfe83c364edef0e12acfd37537dc155799833807e7e8aa21"
+    },
+    "novaOS/tests/ethernet_v1/hote.py": {
+      "blob": "6c5a3adce91428e1644a9dc8e27efc816ab250fa",
+      "mode": "100644",
+      "owner": "NovaOS",
+      "sha256": "700447d891b9b5b31e49b7a4656a12aba467a1edf20f33b86e9410ae34c88d89"
+    },
+    "novaOS/tests/ethernet_v1/hote_retrait.py": {
+      "blob": "7000f1e4967c1a732054255f10ecc7ae42d063db",
+      "mode": "100644",
+      "owner": "NovaOS",
+      "sha256": "904d444596e0c9306a2dd555275e8ba6948767d29f30262019f5a9df263594e1"
+    },
+    "novaOS/tests/ethernet_v1/invite.py": {
+      "blob": "6107c80f271dbe545c4426ce2362b998158f55b2",
+      "mode": "100644",
+      "owner": "NovaOS",
+      "sha256": "00c9d019f8f1ed7118da4fb1b8ba8652ae04dd39c9ad7cf24735b14158e68d68"
+    },
+    "novaOS/tests/ethernet_v1/ipv4_resident_duo.patch": {
+      "blob": "30a33b35b3e13d93ea866e644448028f63c3a984",
+      "mode": "100644",
+      "owner": "NovaOS",
+      "sha256": "3377a0fd91c0631795f9a03cf71026d49071037f4f3220ffed8be5b2a6ea7e5e"
+    },
+    "novaOS/tests/ethernet_v1/modele_reset_arm.patch": {
+      "blob": "c6c80c6e9a0fa6cbf6229c1016ef14fc01e056b8",
+      "mode": "100644",
+      "owner": "NovaOS",
+      "sha256": "c57f4384ef377a0fe5f97edf7cc3ec49a2ebfff79a13c8d64731eb4fb0b26a4c"
+    },
+    "novaOS/tests/ethernet_v1/modele_reset_arm.py": {
+      "blob": "126d6b4f9bb73b36216d3f7578f4f4ed0f29ad04",
+      "mode": "100644",
+      "owner": "NovaOS",
+      "sha256": "7e3c9e92c7c43dac3035d9132393fa614526645298a289293426f74148963f0b"
+    },
+    "novaOS/tests/ethernet_v1/pair_auto.py": {
+      "blob": "859ae8988b086494a49ee50e1fe2f0fa32cf5ffd",
+      "mode": "100644",
+      "owner": "NovaOS",
+      "sha256": "44f41dddf26e0fd57ee20661fb68b198a54eb9937b3d8765db1c02b2eb4a453f"
+    },
+    "novaOS/tests/ethernet_v1/performance.py": {
+      "blob": "d2bd975ebc2f1fa9685ec7f4b25224441e13d026",
+      "mode": "100644",
+      "owner": "NovaOS",
+      "sha256": "7d404005ec6c39526bbca2624b234c29e91a0a21f9fa716d8d39a2b45c26de3b"
+    },
+    "novaOS/tests/ethernet_v1/performance_bilan.py": {
+      "blob": "6b0106ea2a1660e1bb7c87e2aa5c5ba172b862e9",
+      "mode": "100644",
+      "owner": "NovaOS",
+      "sha256": "e853a78a00122b34a7a375905f480f15436e67c976f5ed1743f2d66e39a303cc"
+    },
+    "novaOS/tests/ethernet_v1/phase2b/acteur.rs": {
+      "blob": "3e3c54d67d4b27182c411c20194b050b4336cf65",
+      "mode": "100644",
+      "owner": "NovaOS",
+      "sha256": "08d4649cba844de0a44297f5e94b1b0e970618370026e2a7fd7d818bc726be3c"
+    },
+    "novaOS/tests/ethernet_v1/phase2b/bilan.py": {
+      "blob": "fc649248276c4587b6bdf4f53e2b9a57a5392e5e",
+      "mode": "100644",
+      "owner": "NovaOS",
+      "sha256": "362b9ddbd97b5673e4613b9961cdd51df8801b29090da88b58e28e5f0eeb4fb0"
+    },
+    "novaOS/tests/ethernet_v1/phase2b/course.rs": {
+      "blob": "65a442eef5c6588c62acca18e768958f036773cb",
+      "mode": "100644",
+      "owner": "NovaOS",
+      "sha256": "2e96998fdf776868f2782e5046b0c887bb5e16d26849a2f4a1fd9187c5f9ae08"
+    },
+    "novaOS/tests/ethernet_v1/phase2b/invite.rs": {
+      "blob": "861d701a26bb83ee75ea84b2e61a990a61e0f1ef",
+      "mode": "100644",
+      "owner": "NovaOS",
+      "sha256": "cceebdf7a4d0793c6fa3d34f9ece6685b48e1e0d6e8619e9be4d889d1406d873"
+    },
+    "novaOS/tests/ethernet_v1/port_construire_q35.py": {
+      "blob": "54d74dfb52bd318c909f74702193458499eb4974",
+      "mode": "100644",
+      "owner": "NovaOS",
+      "sha256": "13c2ea68bdd6db68b2cb1fe6d8a2e0f9f26947e7231249a7b3cc1d4bd99a270f"
+    },
+    "novaOS/tests/ethernet_v1/port_preuves.py": {
+      "blob": "81bed82193d4eeff3ea3762194832223fca68087",
+      "mode": "100644",
+      "owner": "NovaOS",
+      "sha256": "476191ef9a5b805a6d89ff3eed99e4699b9e87af7c0efa00becd3570e146304c"
+    },
+    "novaOS/tests/ethernet_v1/port_q35_stockage.py": {
+      "blob": "425b50ffc2c647c80bf4e1588f92fe2070826ced",
+      "mode": "100644",
+      "owner": "NovaOS",
+      "sha256": "901f8612c800127486b17abd0fca9fd7b67ed2e36a56681fc3783c1da33e9a2a"
+    },
+    "novaOS/tests/ethernet_v1/port_qemu.py": {
+      "blob": "033a35267d08e39db319f0876c2a6e1b8bc97bb5",
+      "mode": "100644",
+      "owner": "NovaOS",
+      "sha256": "dca26f27dac0bd028d153d31bc9da7ec0eb2467c222bc98924562f5b9eabf988"
+    },
+    "novaOS/tests/ethernet_v1/preuves_auto.py": {
+      "blob": "061f3c8f17ffe1fe7d0a918ac7df874febcf3fc7",
+      "mode": "100644",
+      "owner": "NovaOS",
+      "sha256": "d5fb719425565290344ead8bd2e6e6e03701ae02f30188b5b5bfbd663d24a3e6"
+    },
+    "novaOS/tests/ethernet_v1/preuves_config.py": {
+      "blob": "47d0a5d73cdd576e7f93cacc685d21fe8a3cba56",
+      "mode": "100644",
+      "owner": "NovaOS",
+      "sha256": "63b95aa6d68dcb186f92c70f766397100da6a86ff497ab4970f57414ff4f708c"
+    },
+    "novaOS/tests/ethernet_v1/preuves_socle.py": {
+      "blob": "899298180f9038a4e609830edb12efb9b6605475",
+      "mode": "100644",
+      "owner": "NovaOS",
+      "sha256": "36eac901608e293d6a1e3727e2bc926e3e516a13075a047c1ae87a810bc11ad2"
+    },
+    "novaOS/tests/ethernet_v1/preuves_tcp.py": {
+      "blob": "a0e132a99822975ec39e568a4ac966c38edebfe0",
+      "mode": "100644",
+      "owner": "NovaOS",
+      "sha256": "2a4ca3b3493bcf1a25b79d0654985689fc371da367cdc1eca4e29278482ade40"
+    },
+    "novaOS/tests/ethernet_v1/preuves_udp.py": {
+      "blob": "5996025d593d18bc73ced6b3f6395fda2fb31bee",
+      "mode": "100644",
+      "owner": "NovaOS",
+      "sha256": "703c3746bb6f38ea4283bf1e55f8ebd8b16518b157d9c1098fecc836c1700e6e"
+    },
+    "novaOS/tests/ethernet_v1/qualifier_auto_hote.py": {
+      "blob": "cc375bf1f1780bcb445d972afc72391dc88d6457",
+      "mode": "100644",
+      "owner": "NovaOS",
+      "sha256": "f9b72a00b31ba6e8c3e6090469923063fe4a6921611638cad6515746db9da483"
+    },
+    "novaOS/tests/ethernet_v1/qualifier_config_hote.py": {
+      "blob": "9b670b568ecaaf4bd998d3f5646a9ff391b9dd41",
+      "mode": "100644",
+      "owner": "NovaOS",
+      "sha256": "576263f76764f0a63c8d4ad1811c4bb30e72953aa06ba8ea26ae7041b0bad341"
+    },
+    "novaOS/tests/ethernet_v1/qualifier_ipv4.py": {
+      "blob": "01e056b50cc1b9de0d98cfe0ea4834f14f4c1a56",
+      "mode": "100644",
+      "owner": "NovaOS",
+      "sha256": "6ca8155825538ab116dec0f72814bd153eca0ca4c055636540a6dccabdca8bb7"
+    },
+    "novaOS/tests/ethernet_v1/qualifier_tcp_hote.py": {
+      "blob": "4e388858d68d43238d3feb6882bbd5a2b6c835fc",
+      "mode": "100644",
+      "owner": "NovaOS",
+      "sha256": "a15e894d45993935940854acac8d29224c005c5c06eab35b65a094d93f4078b2"
+    },
+    "novaOS/tests/ethernet_v1/refus_4d.py": {
+      "blob": "a263a8954d09bcc56026ca11294ad6c90f3efcb7",
+      "mode": "100644",
+      "owner": "NovaOS",
+      "sha256": "ce6c4ca0cc38f24b9823497ca073fe73f35ef2e4560ef40514d013a1cba708ac"
+    },
+    "novaOS/tests/ethernet_v1/rejouer_phase3d.py": {
+      "blob": "274be4f9c399024c5440e8b4af0570e79c8a1faf",
+      "mode": "100644",
+      "owner": "NovaOS",
+      "sha256": "25df937af2a494f0ef99b07bb521e8ca0c6b305bbc379295f39c39bd9ba90e0e"
+    },
+    "novaOS/tests/ethernet_v1/rejouer_phase3e.py": {
+      "blob": "6bb452f3f6beb874af1fe9214e50b0a59b2df355",
+      "mode": "100644",
+      "owner": "NovaOS",
+      "sha256": "e55199923c504e48f92659878c3b9fe8276fa6b3632d8a8e442b3bd6b6d36a43"
+    },
+    "novaOS/tests/ethernet_v1/relecture_esp.py": {
+      "blob": "1cd90e975544f2f47210acbde87ea37b57bc8ecf",
+      "mode": "100644",
+      "owner": "NovaOS",
+      "sha256": "4898b848f14c50ef6a344eaa86d2578f29f65088c182c19c72215de190f5641b"
+    },
+    "novaOS/tests/ethernet_v1/reproduire_auto.py": {
+      "blob": "9c103b01017dc509e9cc1b96d2ad583d1a2fe5c3",
+      "mode": "100644",
+      "owner": "NovaOS",
+      "sha256": "e0b3c1b968495176963856b62304e7d93beb7bd9732da007deb0bccdf6881f21"
+    },
+    "novaOS/tests/ethernet_v1/reproduire_config.sh": {
+      "blob": "f14a451b2e6e72b05487f035bf038b894c129f80",
+      "mode": "100644",
+      "owner": "NovaOS",
+      "sha256": "01ef5709458c91a5f2515b8959d1420a817f2042a5dc91412c8a275211a89cbd"
+    },
+    "novaOS/tests/ethernet_v1/retrait_dma.rs": {
+      "blob": "b97a18c99245dbfdf7ed8c8516c1157a7db1fa5b",
+      "mode": "100644",
+      "owner": "NovaOS",
+      "sha256": "970b41d92c1ed421a814ecbd9d6df3ce4e481fecb2002b4818a8b43b378a2a68"
+    },
+    "novaOS/tests/ethernet_v1/retrait_duo.patch": {
+      "blob": "d5f6ea736f5ae971d790c679c21d791f5bef4228",
+      "mode": "100644",
+      "owner": "NovaOS",
+      "sha256": "b157b2f90b4c8981708fd92fc2186b0c77e87c5f385a7e2a61d8a8809d4bd184"
+    },
+    "novaOS/tests/ethernet_v1/retrait_duo.py": {
+      "blob": "87560529ba086f5e9ca0eb0d56c1f4f9b00af452",
+      "mode": "100644",
+      "owner": "NovaOS",
+      "sha256": "e490c63db12f1a6401c27b8bf1c5524d563bb6dad600e9bd43f16bf890661c0b"
+    },
+    "novaOS/tests/ethernet_v1/sdk_udp.py": {
+      "blob": "41d8fa92895e449dde22ff10f48a64e2d9701742",
+      "mode": "100644",
+      "owner": "NovaSDK",
+      "sha256": "0911081f9efbc87310161806460fd0e7e8d72174795b41ecc2aa31e0d02d321d"
+    },
+    "novaOS/tests/ethernet_v1/sonde_garde_q35.patch": {
+      "blob": "a5d944d9463fda714b4fafbc5b0c72310de230b5",
+      "mode": "100644",
+      "owner": "NovaOS",
+      "sha256": "f561c7513ef430c58b24109b33a51416610a4f3502b2e9506c9e7a181e8cec8e"
+    },
+    "novaOS/tests/ethernet_v1/tcp_app_b.cpp": {
+      "blob": "18c2dac0015a6c3b953e20363e17b0ade100f29e",
+      "mode": "100644",
+      "owner": "NovaSDK",
+      "sha256": "26a5e213f3ec4b081b88c4c1032cca2da4c7d03e8747a7a16890006d7238a983"
+    },
+    "novaOS/tests/ethernet_v1/tcp_client_c.c": {
+      "blob": "2a3040de4cca7e53ad721b23b51cb6e72009259b",
+      "mode": "100644",
+      "owner": "NovaSDK",
+      "sha256": "1172c872850a6554d04ca5a7708df137ab4191e64ad5f72e0bd9ec30e5dbf471"
+    },
+    "novaOS/tests/ethernet_v1/udp_app_b.cpp": {
+      "blob": "0c37e30ea69f7823a0c1b748315e83dd4f03de9b",
+      "mode": "100644",
+      "owner": "NovaSDK",
+      "sha256": "5a09934c4674e0a1d73f919a49984cf321cb666721a0d6bf8cfd91ef45c4a8d2"
+    },
+    "novaOS/tests/ethernet_v1/udp_app_c.c": {
+      "blob": "5bb056b7931af57efe4ed44488b50f6655e6930e",
+      "mode": "100644",
+      "owner": "NovaSDK",
+      "sha256": "5002e60ec0b02bec9e24e7e3569cb908efe69f86db45271f17e5e5ade0728ba5"
+    },
+    "novaOS/user/ethernet/adaptateur.rs": {
+      "blob": "e6e155fb63623044d705ae3390f9e469f52d3280",
+      "mode": "100644",
+      "owner": "NovaDrivers",
+      "sha256": "6499bbe23b1a96622d03f738d4ae71ed0b1dbe90f66a029c6ddcc33ce451da3c"
+    },
+    "novaOS/user/ethernet/config_observer.rs": {
+      "blob": "1c11d17dfb9fc48849bd7f3b7d753202b1b398a1",
+      "mode": "100644",
+      "owner": "NovaSDK",
+      "sha256": "9037b3f6b48b9f42c954625193221eece847bead81c284c4e9110c790cf0faf0"
+    },
+    "novaOS/user/ethernet/tcp_app.rs": {
+      "blob": "d26ff967ea9eb3f9ed175dfd87c8cb56527a5aac",
+      "mode": "100644",
+      "owner": "NovaSDK",
+      "sha256": "b480a764395381e25366c65b1ba002a444db76ce935315c8f8fa35c36815e1d7"
+    },
+    "novaOS/user/ethernet/udp_app.rs": {
+      "blob": "eb3a7d4c8f649e41b11ba60e5e047edaa7c88b69",
+      "mode": "100644",
+      "owner": "NovaSDK",
+      "sha256": "a32d0545f3ae2ba730d4fb65f22df407dd31e037c33bb4e4552a486d89dea5ac"
+    },
+    "novaOS/user/ethernet/udp_app_b.rs": {
+      "blob": "4625a45c9b4b697c593110210b515a6cabb4cebd",
+      "mode": "100644",
+      "owner": "NovaSDK",
+      "sha256": "3bd21615e5b0ed603cc5d5bd26a3d427faf9a45186af82f6fd5f5ad8bc108b8b"
+    }
+  },
+  "retained_notice": {
+    "novaOS/LICENSE": {
+      "blob": "310b65a882da6d496a5ebf496459023c9a3183e4",
+      "bytes": 1066,
+      "mode": "100644",
+      "role": "notice",
+      "sha256": "1134998247160f8e550e00d45ff2f4fad6a3d528418e761698223c31a6f9648d"
+    }
+  }
+}

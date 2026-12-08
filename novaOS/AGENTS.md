@@ -1,6 +1,6 @@
 # Consignes NovaOS
 
-Pour le noyau, le constructeur mixte, 5U et le fichier partagé de 5I, consulter le [retrait NovaKernel](../components/raccordement/novakernel/retrait/README.md). Les chemins relatifs ci-dessous désignent l’assemblage. Les propriétaires des contrats et les cinq verrous restent distincts. Pour les pilotes, utiliser l’[assemblage NovaDrivers](../components/raccordement/novadrivers/retrait/README.md). Conserver les trois comptes rendus de qualification et consulter les anciennes pièces depuis leur [index](../components/raccordement/novadrivers/retrait/index.md).
+Pour le noyau, le constructeur mixte, 5U et le fichier partagé de 5I, consulter le [retrait NovaKernel](../components/raccordement/novakernel/retrait/README.md). Les chemins relatifs ci-dessous désignent l’assemblage. Les propriétaires des contrats et les sept verrous restent distincts. Pour les pilotes, utiliser l’[assemblage NovaDrivers](../components/raccordement/novadrivers/retrait/README.md). Conserver les trois comptes rendus de qualification et consulter les anciennes pièces depuis leur [index](../components/raccordement/novadrivers/retrait/index.md).
 
 Pour le SDK, les contrats ABI, les générateurs et les tests, utiliser l’[assemblage vérifié](../components/raccordement/README.md) et le contrôle du registre avec index temporaire. Rejouer les anciennes recettes à la révision de leur preuve.
 
@@ -9,6 +9,8 @@ Appliquer la [méthode commune de développement, d’intégration et de stockag
 Appliquer la [politique des images de campagne](../AGENTS.md#images-de-campagne) aux disques UTM et QEMU. Avant de supprimer les copies de travail après chaque campagne, contrôler les lecteurs des VM utilisées, les disques de base QCOW2 et leurs dépendants. Identifier individuellement les images de livraison et les supports indispensables à une reprise. Archiver les preuves minimales de chaque qualification reproductible et justifier individuellement toute image conservée.
 
 Appliquer le [contrat transversal](docs/api-publiques/contrat.fr.md) aux protocoles, pilotes, services, SDK et futurs composants. NovaAuth authentifie la session et [NovaKeyStore](docs/novakeystore/contrat.fr.md) contrôle chaque usage de clé. Vérifier la matrice, les anciens clients et les références FR/EN avant de qualifier une API.
+
+Pour le réseau, suivre le [retrait NovaNet](../components/raccordement/novanet/retrait/README.md). Les deux répertoires mixtes réunissent des fichiers de quatre propriétaires. Vérifier le [verrou](../components/novanet.lock.json) avant toute édition. Utiliser l’assemblage pour les recettes courantes et l’[index historique](../components/raccordement/novanet/retrait/index.md) pour les campagnes antérieures.
 
 ## Noyau, ABI et services
 

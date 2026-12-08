@@ -1,0 +1,63 @@
+{
+  "absent_blobs": 71,
+  "changed_from_07B": [
+    "components/.novacoreutils.sha256"
+  ],
+  "inputs": {
+    "files": 8201,
+    "sha256": "df58269f4f0f80794a023210af72186a9e67bfefe7a2e94b557bde17e39a0cce"
+  },
+  "owners": {
+    "NovaDrivers": 1,
+    "NovaNet": 71,
+    "NovaOS": 45,
+    "NovaSDK": 11
+  },
+  "pins": {
+    "components/novacoreutils.lock.json": "277a41f0eab5d924ca9c3c749da2968290156cfc430a3b2c7b7803b15175656b",
+    "components/novadrivers.lock.json": "86780e72329dadf8901e6e9ff5e17b392e2940b8b6e90c0ee6e948c709bac730",
+    "components/novafs.lock.json": "529926060bb8eb6b1aaf3bdcd4d984d49672a051f7b9eca085fd4cbb6075a002",
+    "components/novakernel.lock.json": "b94b3de897d5d4939f1dca52ce432bc85707347a8ff2f1feeef0fac07b228607",
+    "components/novanet.lock.json": "7cf02886a6878392d46f420009176ec380e5b252059f8f4f726bce678a9eac51",
+    "components/novasdk.lock.json": "b67121704d8f48dbac649e05deba6032b70cb5b31435f45e89b009bb9f1dc339",
+    "components/novashell.lock.json": "bdaa6bc0295bfed186993750265b6b0a2b1021e13491a91db11c20e66335d9b6"
+  },
+  "receipt": "abb9535c8e430fcb38886c34e7194b8610f0e60e5b3394dc320a531c9a376f5c",
+  "reference": "cebbfd50aafe000a883280943764f1b243cb7ea3",
+  "removed": 71,
+  "reused": {
+    "Darwin_07A": {
+      "aarch64": {
+        "earlier_passes": 164,
+        "pairs": 13
+      },
+      "x86_64": {
+        "earlier_passes": 164,
+        "pairs": 11
+      }
+    },
+    "comparisons_07B": {
+      "aarch64-unknown-none-softfloat": 56,
+      "aarch64-unknown-none-softfloat/client": 2,
+      "aarch64-unknown-none-softfloat/config_app": 2,
+      "arm": 49,
+      "pci": 49,
+      "q35": 51,
+      "x86_64-unknown-none": 58,
+      "x86_64-unknown-none/client": 2,
+      "x86_64-unknown-none/config_app": 2
+    },
+    "new_Rust_suite_runs": 0,
+    "newly_compiled_products": 0,
+    "tools": {
+      "cargo": "cargo 1.99.1 (5f94df478 2026-08-27)",
+      "clang_registry": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
+      "git": "git version 2.54.0 (Apple Git-157)",
+      "make": "GNU Make 3.81\nCopyright (C) 2006  Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.\nThere is NO warranty; not even for MERCHANTABILITY or FITNESS FOR A\nPARTICULAR PURPOSE.\n\nThis program built for i386-apple-darwin11.3.0",
+      "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)\nbinary: rustc\ncommit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67\ncommit-date: 2026-10-13\nhost: aarch64-apple-darwin\nrelease: 1.99.1\nLLVM version: 23.1.1"
+    },
+    "vi_compile_only": 2
+  },
+  "revision": "c2cc2f1e405ae28c66d6d3871f984492f8e9bb9c",
+  "tree": "333e561893baafd225a40237305dd3cf9ad550bb"
+}

@@ -1,0 +1,81 @@
+{
+  "before": {
+    "build_kib": 305008,
+    "free_kib": 527284248,
+    "utc": "2026-12-08T11:59:46Z"
+  },
+  "counts": {
+    "ignored_names": 844234,
+    "ignored_text": 294085,
+    "other_text": 215683,
+    "symbolic_links": 900
+  },
+  "decision_sha256": "08eb4e3fc5b66f01bf14c953d7b687be9c1e9f224ecd0bbde27ff061a873e85b",
+  "external_tracked_candidates": {
+    "NovaCoreUtils": 2,
+    "NovaDrivers": 24,
+    "NovaKernel": 30,
+    "NovaNet": 17,
+    "NovaSDK": 3,
+    "NovaShell": 2
+  },
+  "ignored_helper": "5E relative port_qemu.py lookup uses its original tree and working directory",
+  "incoming_links_found": 0,
+  "lsof": "external Time Machine SMB stat warning only",
+  "open_copies_observed": 0,
+  "original_single_links": 71,
+  "recipes_sha256": "8c6a1d34284a26b3bc8c825134a9b4846c285f28dbf6a058c52ef05f0954374b",
+  "reference": "cebbfd50aafe000a883280943764f1b243cb7ea3",
+  "scope": "Selected text, dep-info, scripts and links in OS, registered trees, build and Foundation. Excludes Git internals, secrets, private archives and this scratch directory. Cannot establish absence of out-of-scope consumers.",
+  "suspended_paths_by_tree": [
+    {
+      "distinct": [],
+      "paths": 0
+    },
+    {
+      "distinct": [
+        "novaOS/user/ethernet/client.rs",
+        "novaOS/user/ethernet/service.rs"
+      ],
+      "paths": 15
+    },
+    {
+      "distinct": [
+        "novaOS/user/ethernet/client.rs",
+        "novaOS/user/ethernet/service.rs"
+      ],
+      "paths": 15
+    },
+    {
+      "distinct": [
+        "novaOS/user/ethernet/client.rs",
+        "novaOS/user/ethernet/service.rs"
+      ],
+      "paths": 15
+    },
+    {
+      "distinct": [
+        "novaOS/user/ethernet/client.rs",
+        "novaOS/user/ethernet/service.rs"
+      ],
+      "paths": 15
+    },
+    {
+      "distinct": [],
+      "paths": 0
+    },
+    {
+      "distinct": [],
+      "paths": 0
+    },
+    {
+      "distinct": [],
+      "paths": 71
+    },
+    {
+      "distinct": [],
+      "paths": 0
+    }
+  ],
+  "unreadable_selected": 0
+}

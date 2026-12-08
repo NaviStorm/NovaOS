@@ -1,0 +1,748 @@
+[
+  {
+    "case": "absent",
+    "diagnostics": [
+      "NovaOS assembly: [Errno 2] No such file or directory: '$TEMP/absent'"
+    ],
+    "expected": "reject",
+    "invoked": false,
+    "status": 2,
+    "tools": []
+  },
+  {
+    "case": "empty",
+    "diagnostics": [
+      "fatal: git cat-file 2ec802c3eac30bafda509eaa32a383b2714567de: bad file",
+      "NovaOS assembly: Command ['git', '-C', PosixPath('$TEMP/provider'), 'cat-file', 'commit', '2ec802c3eac30bafda509eaa32a383b2714567de'] returned non-zero exit status 128."
+    ],
+    "expected": "reject",
+    "invoked": false,
+    "status": 2,
+    "tools": []
+  },
+  {
+    "case": "missing provider blob",
+    "diagnostics": [
+      "fatal: git cat-file 59db0d36b1e23ceeb386e57f045906840a889b02: bad file",
+      "NovaOS assembly: Command ['git', '-C', PosixPath('$TEMP/provider'), 'cat-file', 'blob', '59db0d36b1e23ceeb386e57f045906840a889b02'] returned non-zero exit status 128."
+    ],
+    "expected": "reject",
+    "invoked": false,
+    "status": 2,
+    "tools": []
+  },
+  {
+    "case": "corrupt provider blob",
+    "diagnostics": [
+      "NovaOS assembly: Projection: content novaOS/user/ethernet/config_app.rs"
+    ],
+    "expected": "reject",
+    "invoked": false,
+    "status": 2,
+    "tools": []
+  },
+  {
+    "case": "forged commit",
+    "diagnostics": [
+      "NovaOS assembly: Projection: wrong commit or tree"
+    ],
+    "expected": "reject",
+    "invoked": false,
+    "status": 2,
+    "tools": []
+  },
+  {
+    "case": "forged tree",
+    "diagnostics": [
+      "error: hash mismatch b50fde6dbc3b2ba56b02c0bf73bcccf9ba1f10e1",
+      "fatal: not a tree object",
+      "NovaOS assembly: Command ['git', '-C', PosixPath('$TEMP/provider'), 'ls-tree', '-rtz', 'b50fde6dbc3b2ba56b02c0bf73bcccf9ba1f10e1'] returned non-zero exit status 128."
+    ],
+    "expected": "reject",
+    "invoked": false,
+    "status": 2,
+    "tools": []
+  },
+  {
+    "case": "forged projection",
+    "diagnostics": [
+      "NovaOS assembly: Projection: wrong commit or tree"
+    ],
+    "expected": "reject",
+    "invoked": false,
+    "status": 2,
+    "tools": []
+  },
+  {
+    "case": "forged projection_tree",
+    "diagnostics": [
+      "error: hash mismatch 66937db89e8987caac97486e5c9c59c7c471bd73",
+      "fatal: not a tree object",
+      "NovaOS assembly: Command ['git', '-C', PosixPath('$TEMP/provider'), 'ls-tree', '-rtz', '66937db89e8987caac97486e5c9c59c7c471bd73'] returned non-zero exit status 128."
+    ],
+    "expected": "reject",
+    "invoked": false,
+    "status": 2,
+    "tools": []
+  },
+  {
+    "case": "objects only",
+    "diagnostics": [],
+    "expected": "accept",
+    "invoked": false,
+    "status": 0,
+    "tools": []
+  },
+  {
+    "case": "occupied",
+    "diagnostics": [
+      "NovaOS assembly: Destination already exists: $TEMP/assembled"
+    ],
+    "expected": "reject",
+    "invoked": false,
+    "status": 2,
+    "tools": []
+  },
+  {
+    "case": "rehashed wrong novaOS",
+    "diagnostics": [
+      "NovaOS assembly: Missing or wrong NovaNet provenance"
+    ],
+    "expected": "reject",
+    "invoked": false,
+    "status": 2,
+    "tools": []
+  },
+  {
+    "case": "rehashed wrong commit",
+    "diagnostics": [
+      "NovaOS assembly: Missing or wrong NovaNet provenance"
+    ],
+    "expected": "reject",
+    "invoked": false,
+    "status": 2,
+    "tools": []
+  },
+  {
+    "case": "rehashed wrong tree",
+    "diagnostics": [
+      "NovaOS assembly: Missing or wrong NovaNet provenance"
+    ],
+    "expected": "reject",
+    "invoked": false,
+    "status": 2,
+    "tools": []
+  },
+  {
+    "case": "rehashed wrong projection",
+    "diagnostics": [
+      "NovaOS assembly: Missing or wrong NovaNet provenance"
+    ],
+    "expected": "reject",
+    "invoked": false,
+    "status": 2,
+    "tools": []
+  },
+  {
+    "case": "rehashed wrong projection_tree",
+    "diagnostics": [
+      "NovaOS assembly: Missing or wrong NovaNet provenance"
+    ],
+    "expected": "reject",
+    "invoked": false,
+    "status": 2,
+    "tools": []
+  },
+  {
+    "case": "rehashed wrong files",
+    "diagnostics": [
+      "NovaOS assembly: Missing or wrong NovaNet provenance"
+    ],
+    "expected": "reject",
+    "invoked": false,
+    "status": 2,
+    "tools": []
+  },
+  {
+    "case": "rehashed wrong mixed",
+    "diagnostics": [
+      "NovaOS assembly: Missing or wrong NovaNet provenance"
+    ],
+    "expected": "reject",
+    "invoked": false,
+    "status": 2,
+    "tools": []
+  },
+  {
+    "case": "duplicate",
+    "diagnostics": [
+      "NovaOS assembly: Projection: duplicate key"
+    ],
+    "expected": "reject",
+    "invoked": false,
+    "status": 2,
+    "tools": []
+  },
+  {
+    "case": "extra field",
+    "diagnostics": [
+      "NovaOS assembly: Invalid assembly receipt fields"
+    ],
+    "expected": "reject",
+    "invoked": false,
+    "status": 2,
+    "tools": []
+  },
+  {
+    "case": "missing provider",
+    "diagnostics": [
+      "NovaOS assembly: Invalid assembly receipt fields"
+    ],
+    "expected": "reject",
+    "invoked": false,
+    "status": 2,
+    "tools": []
+  },
+  {
+    "case": "stale checksum",
+    "diagnostics": [
+      "NovaOS assembly: Wrong or missing assembly receipt digest"
+    ],
+    "expected": "reject",
+    "invoked": false,
+    "status": 2,
+    "tools": []
+  },
+  {
+    "case": "no receipt",
+    "diagnostics": [
+      "NovaOS assembly: No prepared sources. Run make assemble COREUTILS_REPO=... NOVAFS_REPO=... NOVASDK_REPO=... NOVAKERNEL_REPO=... NOVADRIVERS_REPO=... NOVASHELL_REPO=... NOVANET_REPO=... ASSEMBLY=... first"
+    ],
+    "expected": "reject",
+    "invoked": false,
+    "status": 2,
+    "tools": []
+  },
+  {
+    "case": "linked root",
+    "diagnostics": [
+      "NovaOS assembly: Linked assembly entry point"
+    ],
+    "expected": "reject",
+    "invoked": false,
+    "status": 1,
+    "tools": []
+  },
+  {
+    "case": "linked recipe",
+    "diagnostics": [
+      "linked recipe entry"
+    ],
+    "expected": "reject",
+    "invoked": false,
+    "status": 1,
+    "tools": []
+  },
+  {
+    "case": "unassembled Make",
+    "diagnostics": [
+      "NovaOS assembly: No prepared sources. Run make assemble COREUTILS_REPO=... NOVAFS_REPO=... NOVASDK_REPO=... NOVAKERNEL_REPO=... NOVADRIVERS_REPO=... NOVASHELL_REPO=... NOVANET_REPO=... ASSEMBLY=... first"
+    ],
+    "expected": "reject",
+    "invoked": false,
+    "status": 2,
+    "tools": []
+  },
+  {
+    "case": "before kernel",
+    "diagnostics": [
+      "NovaOS assembly: Projection: content novaOS/user/ethernet/config_app.rs"
+    ],
+    "expected": "reject",
+    "invoked": false,
+    "status": 2,
+    "tools": []
+  },
+  {
+    "case": "before parallel",
+    "diagnostics": [
+      "NovaOS assembly: Projection: content novaOS/user/ethernet/config_app.rs"
+    ],
+    "expected": "reject",
+    "invoked": false,
+    "status": 2,
+    "tools": []
+  },
+  {
+    "case": "before arm",
+    "diagnostics": [
+      "NovaOS assembly: Projection: content novaOS/user/ethernet/config_app.rs"
+    ],
+    "expected": "reject",
+    "invoked": false,
+    "status": 2,
+    "tools": []
+  },
+  {
+    "case": "before q35",
+    "diagnostics": [
+      "NovaOS assembly: Projection: content novaOS/user/ethernet/config_app.rs"
+    ],
+    "expected": "reject",
+    "invoked": false,
+    "status": 2,
+    "tools": []
+  },
+  {
+    "case": "before pci",
+    "diagnostics": [
+      "NovaOS assembly: Projection: content novaOS/user/ethernet/config_app.rs"
+    ],
+    "expected": "reject",
+    "invoked": false,
+    "status": 2,
+    "tools": []
+  },
+  {
+    "case": "before host-arm",
+    "diagnostics": [
+      "NovaOS assembly: Projection: content novaOS/user/ethernet/config_app.rs"
+    ],
+    "expected": "reject",
+    "invoked": false,
+    "status": 2,
+    "tools": []
+  },
+  {
+    "case": "before host-x86",
+    "diagnostics": [
+      "NovaOS assembly: Projection: content novaOS/user/ethernet/config_app.rs"
+    ],
+    "expected": "reject",
+    "invoked": false,
+    "status": 2,
+    "tools": []
+  },
+  {
+    "case": "before profile-direct",
+    "diagnostics": [
+      "recipes.py: error: Projection: content novaOS/user/ethernet/config_app.rs"
+    ],
+    "expected": "reject",
+    "invoked": false,
+    "status": 2,
+    "tools": []
+  },
+  {
+    "case": "before host-direct",
+    "diagnostics": [
+      "recipes.py: error: Projection: content novaOS/user/ethernet/config_app.rs"
+    ],
+    "expected": "reject",
+    "invoked": false,
+    "status": 2,
+    "tools": []
+  },
+  {
+    "case": "before cargo",
+    "diagnostics": [
+      "NovaOS assembly: Projection: content novaOS/user/ethernet/config_app.rs"
+    ],
+    "expected": "reject",
+    "invoked": false,
+    "status": 1,
+    "tools": []
+  },
+  {
+    "case": "before rustc",
+    "diagnostics": [
+      "NovaOS assembly: Projection: content novaOS/user/ethernet/config_app.rs"
+    ],
+    "expected": "reject",
+    "invoked": false,
+    "status": 1,
+    "tools": []
+  },
+  {
+    "case": "before sdk-shell-readers",
+    "diagnostics": [
+      "ValueError: Projection: content novaOS/user/ethernet/config_app.rs"
+    ],
+    "expected": "reject",
+    "invoked": false,
+    "status": 1,
+    "tools": []
+  },
+  {
+    "case": "before registry",
+    "diagnostics": [
+      "check_sdk_registry.py: error: Projection: content novaOS/user/ethernet/config_app.rs"
+    ],
+    "expected": "reject",
+    "invoked": false,
+    "status": 2,
+    "tools": []
+  },
+  {
+    "case": "mode novaOS/user/ethernet/config_app.rs",
+    "diagnostics": [
+      "NovaOS assembly: Projection: mode novaOS/user/ethernet/config_app.rs"
+    ],
+    "expected": "reject",
+    "invoked": false,
+    "status": 2,
+    "tools": []
+  },
+  {
+    "case": "absent novaOS/user/ethernet/config_app.rs",
+    "diagnostics": [
+      "NovaOS assembly: Missing or wrong NovaDrivers provenance"
+    ],
+    "expected": "reject",
+    "invoked": false,
+    "status": 2,
+    "tools": []
+  },
+  {
+    "case": "symlink novaOS/user/ethernet/config_app.rs",
+    "diagnostics": [
+      "NovaOS assembly: NovaDrivers: unexpected type novaOS/user/ethernet/config_app.rs"
+    ],
+    "expected": "reject",
+    "invoked": false,
+    "status": 2,
+    "tools": []
+  },
+  {
+    "case": "hardlink novaOS/user/ethernet/config_app.rs",
+    "diagnostics": [
+      "NovaOS assembly: Projection: type novaOS/user/ethernet/config_app.rs"
+    ],
+    "expected": "reject",
+    "invoked": false,
+    "status": 2,
+    "tools": []
+  },
+  {
+    "case": "case novaOS/user/ethernet/config_app.rs",
+    "diagnostics": [
+      "NovaOS assembly: Missing or wrong NovaDrivers provenance"
+    ],
+    "expected": "reject",
+    "invoked": false,
+    "status": 2,
+    "tools": []
+  },
+  {
+    "case": "extra novaOS/user/ethernet/config_app.rs",
+    "diagnostics": [
+      "NovaOS assembly: Missing or wrong NovaDrivers provenance"
+    ],
+    "expected": "reject",
+    "invoked": false,
+    "status": 2,
+    "tools": []
+  },
+  {
+    "case": "extra directory novaOS/user/ethernet/config_app.rs",
+    "diagnostics": [
+      "NovaOS assembly: Missing or wrong NovaDrivers provenance"
+    ],
+    "expected": "reject",
+    "invoked": false,
+    "status": 2,
+    "tools": []
+  },
+  {
+    "case": "content novaOS/tests/ethernet_v1/cycle_vie.py",
+    "diagnostics": [
+      "NovaOS assembly: Missing or wrong NovaNet provenance"
+    ],
+    "expected": "reject",
+    "invoked": false,
+    "status": 2,
+    "tools": []
+  },
+  {
+    "case": "mode novaOS/tests/ethernet_v1/cycle_vie.py",
+    "diagnostics": [
+      "NovaOS assembly: Missing or wrong NovaNet provenance"
+    ],
+    "expected": "reject",
+    "invoked": false,
+    "status": 2,
+    "tools": []
+  },
+  {
+    "case": "absent novaOS/tests/ethernet_v1/cycle_vie.py",
+    "diagnostics": [
+      "NovaOS assembly: NovaNet: mixed paths novaOS/tests/ethernet_v1: ['cycle_vie.py']"
+    ],
+    "expected": "reject",
+    "invoked": false,
+    "status": 2,
+    "tools": []
+  },
+  {
+    "case": "symlink novaOS/tests/ethernet_v1/cycle_vie.py",
+    "diagnostics": [
+      "NovaOS assembly: NovaNet: type novaOS/tests/ethernet_v1/cycle_vie.py"
+    ],
+    "expected": "reject",
+    "invoked": false,
+    "status": 2,
+    "tools": []
+  },
+  {
+    "case": "hardlink novaOS/tests/ethernet_v1/cycle_vie.py",
+    "diagnostics": [
+      "NovaOS assembly: NovaNet: type novaOS/tests/ethernet_v1/cycle_vie.py"
+    ],
+    "expected": "reject",
+    "invoked": false,
+    "status": 2,
+    "tools": []
+  },
+  {
+    "case": "case novaOS/tests/ethernet_v1/cycle_vie.py",
+    "diagnostics": [
+      "NovaOS assembly: NovaNet: mixed paths novaOS/tests/ethernet_v1: ['CYCLE_VIE.PY', 'cycle_vie.py']"
+    ],
+    "expected": "reject",
+    "invoked": false,
+    "status": 2,
+    "tools": []
+  },
+  {
+    "case": "extra novaOS/tests/ethernet_v1/cycle_vie.py",
+    "diagnostics": [
+      "NovaOS assembly: NovaNet: mixed paths novaOS/tests/ethernet_v1: ['unexpected']"
+    ],
+    "expected": "reject",
+    "invoked": false,
+    "status": 2,
+    "tools": []
+  },
+  {
+    "case": "extra directory novaOS/tests/ethernet_v1/cycle_vie.py",
+    "diagnostics": [
+      "NovaOS assembly: NovaNet: mixed paths novaOS/tests/ethernet_v1: ['unexpected']"
+    ],
+    "expected": "reject",
+    "invoked": false,
+    "status": 2,
+    "tools": []
+  },
+  {
+    "case": "content novaOS/tests/ethernet_v1/phase2b/acteur.rs",
+    "diagnostics": [
+      "NovaOS assembly: Missing or wrong NovaNet provenance"
+    ],
+    "expected": "reject",
+    "invoked": false,
+    "status": 2,
+    "tools": []
+  },
+  {
+    "case": "content novaOS/user/ethernet/tcp_app.rs",
+    "diagnostics": [
+      "NovaOS assembly: NovaSDK: mode or bytes novaOS/user/ethernet/tcp_app.rs"
+    ],
+    "expected": "reject",
+    "invoked": false,
+    "status": 2,
+    "tools": []
+  },
+  {
+    "case": "content novaOS/user/ethernet/adaptateur.rs",
+    "diagnostics": [
+      "NovaOS assembly: Projection: content novaOS/user/ethernet/adaptateur.rs"
+    ],
+    "expected": "reject",
+    "invoked": false,
+    "status": 2,
+    "tools": []
+  },
+  {
+    "case": "content novaOS/tests/ethernet_v1/vecteurs.bin",
+    "diagnostics": [
+      "NovaOS assembly: Projection: content novaOS/tests/ethernet_v1/vecteurs.bin"
+    ],
+    "expected": "reject",
+    "invoked": false,
+    "status": 2,
+    "tools": []
+  },
+  {
+    "case": "content novaOS/LICENSE",
+    "diagnostics": [
+      "NovaOS assembly: NovaSDK: mode or bytes novaOS/LICENSE"
+    ],
+    "expected": "reject",
+    "invoked": false,
+    "status": 2,
+    "tools": []
+  },
+  {
+    "case": "content components/shell/netctl_command.rs",
+    "diagnostics": [
+      "NovaOS assembly: Projection: content components/shell/netctl_command.rs"
+    ],
+    "expected": "reject",
+    "invoked": false,
+    "status": 2,
+    "tools": []
+  },
+  {
+    "case": "ownership novaOS/user/ethernet/config_app.rs",
+    "diagnostics": [
+      "NovaNet: overlap novaOS/user/ethernet/config_app.rs"
+    ],
+    "expected": "reject unit",
+    "invoked": false
+  },
+  {
+    "case": "ownership NOVAOS/USER/ETHERNET/CONFIG_APP.RS",
+    "diagnostics": [
+      "NovaNet: mixed path spelling NOVAOS/USER/ETHERNET/CONFIG_APP.RS"
+    ],
+    "expected": "reject unit",
+    "invoked": false
+  },
+  {
+    "case": "ownership novaOS/user/ethernet/config_app.rs/alias",
+    "diagnostics": [
+      "NovaNet: overlap novaos/user/ethernet/config_app.rs/alias"
+    ],
+    "expected": "reject unit",
+    "invoked": false
+  },
+  {
+    "case": "ownership novaOS/user",
+    "diagnostics": [
+      "NovaNet: overlap novaos/user/ethernet-pci/port.rs"
+    ],
+    "expected": "reject unit",
+    "invoked": false
+  },
+  {
+    "case": "valid kernel",
+    "diagnostics": [],
+    "expected": "sentinel",
+    "invoked": true,
+    "status": 2,
+    "tools": [
+      "rustup"
+    ]
+  },
+  {
+    "case": "valid parallel",
+    "diagnostics": [],
+    "expected": "sentinel",
+    "invoked": true,
+    "status": 2,
+    "tools": [
+      "rustup"
+    ]
+  },
+  {
+    "case": "valid arm",
+    "diagnostics": [],
+    "expected": "sentinel",
+    "invoked": true,
+    "status": 2,
+    "tools": [
+      "rustup"
+    ]
+  },
+  {
+    "case": "valid q35",
+    "diagnostics": [],
+    "expected": "sentinel",
+    "invoked": true,
+    "status": 2,
+    "tools": [
+      "rustup"
+    ]
+  },
+  {
+    "case": "valid pci",
+    "diagnostics": [],
+    "expected": "sentinel",
+    "invoked": true,
+    "status": 2,
+    "tools": [
+      "rustup"
+    ]
+  },
+  {
+    "case": "valid host-arm",
+    "diagnostics": [],
+    "expected": "sentinel",
+    "invoked": true,
+    "status": 2,
+    "tools": [
+      "rustup"
+    ]
+  },
+  {
+    "case": "valid host-x86",
+    "diagnostics": [],
+    "expected": "sentinel",
+    "invoked": true,
+    "status": 2,
+    "tools": [
+      "rustup"
+    ]
+  },
+  {
+    "case": "valid profile-direct",
+    "diagnostics": [],
+    "expected": "sentinel",
+    "invoked": true,
+    "status": 2,
+    "tools": [
+      "rustup"
+    ]
+  },
+  {
+    "case": "valid host-direct",
+    "diagnostics": [],
+    "expected": "sentinel",
+    "invoked": true,
+    "status": 2,
+    "tools": [
+      "rustup"
+    ]
+  },
+  {
+    "case": "valid cargo",
+    "diagnostics": [],
+    "expected": "sentinel",
+    "invoked": true,
+    "status": 1,
+    "tools": [
+      "cargo"
+    ]
+  },
+  {
+    "case": "valid rustc",
+    "diagnostics": [],
+    "expected": "sentinel",
+    "invoked": true,
+    "status": 1,
+    "tools": [
+      "rustc"
+    ]
+  },
+  {
+    "case": "valid sdk-shell-readers",
+    "diagnostics": [],
+    "expected": "sentinel",
+    "invoked": true,
+    "status": 1,
+    "tools": [
+      "rustup"
+    ]
+  }
+]

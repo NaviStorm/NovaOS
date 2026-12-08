@@ -1,6 +1,6 @@
 # Offline assembly of NovaCoreUtils, NovaFS, NovaSDK, NovaKernel, NovaDrivers, NovaShell and NovaNet
 
-[NovaNet 07B](novanet/README.en.md) · [Lock](../novanet.lock.json) · [Commands and checks](novanet/replay.md). Recreate older assemblies. The 71 network copies remain in NovaOS pending review. Only pinned NovaNet objects supply those paths in the assembly.
+[NovaNet 07C](novanet/retrait/README.en.md) · [Lock](../novanet.lock.json) · [Historical index](novanet/retrait/index.md) · [Checks](novanet/retrait/replay.md). Recreate older assemblies. NovaNet supplies the 71 paths removed from the checkout. Campaign records retain their original links. Check the 07B manifest against the [evidence and guides at their recorded revision](https://github.com/NaviStorm/NovaOS/tree/cebbfd50aafe000a883280943764f1b243cb7ea3/components/raccordement).
 
 [NovaShell 06C](novashell/retrait/README.en.md) removed the 40 shell copies. For the evidence and earlier six-provider commands see the [historical guide](https://github.com/NaviStorm/NovaOS/blob/18148241348f8cff5bb464efe467b39a5eb64349/components/raccordement/README.en.md).
 

@@ -1,0 +1,57 @@
+{
+  "admission": {
+    "accepted_objects": 1,
+    "dispatch_sentinels": 12,
+    "overlap_units": 4,
+    "rejections": 58
+  },
+  "common": [
+    "test_modified_missing_extra_and_link",
+    "test_no_checkout_overwrite",
+    "test_offline_objects_including_separate_cut",
+    "test_parallel_make_gates_sdk_consumers",
+    "test_sdk_locked_objects_and_no_fallback",
+    "test_sdk_occupied_and_symlink",
+    "test_storage_commit_tree_and_digest",
+    "test_storage_modes_config_and_outputs",
+    "test_wrong_commit_tree_or_digest_leaves_no_output"
+  ],
+  "host_dispatch_sha256": "6dc7922a5e2f1d39d3ce10ef8d1f16f75ab2e46b01436256317eded98e9890b7",
+  "reference_07B": "cebbfd50aafe000a883280943764f1b243cb7ea3",
+  "reference_input_map": "af525c35ea41a41b2ecc716de7716e67fc348abeedd5db4e62ee739a91ddb329",
+  "reference_manifest": "134ab70ae231ef9cba13bbb2d1790766abb2417335b38af53a7e9d65bab96042",
+  "reference_receipt": "4ccea0f7e9e3118c07e778f4118ca9db95ed78ae8670a1a670537fc3bc946d09",
+  "registry": [
+    "test_entetes_c_cpp",
+    "test_exports_tmp",
+    "test_extension_services",
+    "test_invalides",
+    "test_portes_et_dispatch",
+    "test_regeneration",
+    "test_selecteurs_litteraux",
+    "test_signatures_historiques",
+    "test_statut_tmp_call",
+    "test_contrat_novakeystore_dans_les_deux_langues",
+    "test_parite_sans_modifier_les_sources",
+    "test_preavis_calendaire_et_derogation",
+    "test_refus_declarations",
+    "test_sources_et_matrice"
+  ],
+  "registry_summary": [
+    "Selector scan: 862 paths including 55 SDK paths, 239 Kernel paths and 107 Drivers paths, 40 Shell paths and 55 Net paths",
+    "257 fonctions, 17 domaines, 48 sélecteurs, 12 paire(s) de fiches FR/EN"
+  ],
+  "revision": "c2cc2f1e405ae28c66d6d3871f984492f8e9bb9c",
+  "scope": "Actual assembly, receipt, corpus, ABI and records. Rust network launches intercepted. No new guest or hardware test.",
+  "seconds": {
+    "check-first": 5.929,
+    "common-first": 32.47,
+    "origin-first": 15.318,
+    "reference": 11.757,
+    "refus": 74.766,
+    "registry-first": 1.418,
+    "trace-first": 0.388,
+    "withdrawal": 11.685
+  },
+  "source": "07C isolated removal. Repeat against the final tree with replay.md. Receipt and document digests depend on revision."
+}
