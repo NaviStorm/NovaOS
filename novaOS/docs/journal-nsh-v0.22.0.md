@@ -66,3 +66,5 @@ NOVA_KERNEL_ELF="$PWD/novaOS/build/target-journal-livraison/aarch64-unknown-none
   python3 -B novaOS/tests/journalisation.py aarch64 1 512 "../preuves-journal/rejeu-aarch64" \
   --rotation-source "../preuves-journal/candidat-aarch64-1-512/volume.raw"
 ```
+
+> Pour reproduire cette recette, utiliser sa révision historique. Pour une construction actuelle, utiliser l’[assemblage verrouillé](../../components/raccordement/novafs/retrait/README.md).

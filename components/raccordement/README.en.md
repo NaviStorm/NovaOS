@@ -2,7 +2,7 @@
 
 [Build commands](README.md) · [Evidence](evidence.json) · [Source lock](../novacoreutils.lock.json)
 
-NovaCoreUtils supplies the migrated utilities. This branch proposes [NovaFS integration](novafs/README.en.md) with a [separate lock](../novafs.lock.json). Retain historical NovaFS sources pending explicit approval.
+NovaCoreUtils supplies the migrated utilities. This branch proposes [NovaFS integration](novafs/README.en.md) with a [separate lock](../novafs.lock.json). [Lot 02C](novafs/retrait/README.en.md) removes the historical copy. Run consumers of `novaFS/` inside the assembly. Replay historical recipes at their recorded revisions.
 
 Run the shell recipe in the French guide from the committed NovaOS checkout. Supply both local Git repositories containing the pinned Foundation objects and a fresh destination under OS-build. Python 3.12+, Git, Make, stable Rust, both bare-metal targets and an offline Cargo cache are required. Use paths without spaces or commas for the historical linker. Explicitly obtain missing private Git objects before assembly. No developer home path is required.
 

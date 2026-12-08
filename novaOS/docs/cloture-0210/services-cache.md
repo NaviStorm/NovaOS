@@ -116,7 +116,7 @@ Les journaux individuels et la provenance des quatre noyaux se trouvent dans le 
 [CLI]: ../../tests/tmp_prive_cli.py
 [REF]: ../../tests/tmp_prive_refus.py
 [AD]: ../../kernel/src/sched/process/storage.rs
-[FS]: ../../../novaFS/src/fs.rs
+[FS]: https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/src/fs.rs
 [WT]: ../../tests/tmp_attentes.py
 [BT]: ../../kernel/src/sched/process/tmp.rs
 [ELF]: ../../tests/abi_elf_archive.py

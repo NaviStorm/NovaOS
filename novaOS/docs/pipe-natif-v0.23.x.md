@@ -70,3 +70,5 @@ Les originaux sont sous `OS-worktrees/preuves-pipe-023x/` et la copie vérifiée
 |---|---|
 | `pipe-natif.tar.gz` | `bb7d29e19b76275bfb1c13c90dcea2d95601df44e1c8edc258edd1d6d76b86f2` |
 | `fichiers.sha256` | `fca404c9b225a6182cdbffa6433fc3898f4a5816bf2b9ec43964a65816a82785` |
+
+> Pour reproduire cette recette, utiliser sa révision historique. Pour une construction actuelle, utiliser l’[assemblage verrouillé](../../components/raccordement/novafs/retrait/README.md).

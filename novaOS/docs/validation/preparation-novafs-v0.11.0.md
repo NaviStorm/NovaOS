@@ -26,7 +26,7 @@ La suite standard et la suite instrumentée incluent les essais de corruption, r
 - Les anciens producteurs d’images, les pools partagés et les exports ont été relus lors de la campagne `p6-historiques --support formats`. L’interopérabilité LZ4 a vérifié 256 blocs dans chaque sens par architecture. La campagne P7 a exercé les quatre couples producteur/secteur avec lecture sur l’autre architecture, deux restaurations par couple et refus de mutation par l’ancien écrivain. La CLI P8 a vérifié les rapports de scrub, la corruption et les réparations autorisées dans les quatre couples.
 - La bibliothèque complète et ses fonctionnalités métier compilent en version optimisée sur `x86_64-unknown-none` et `aarch64-unknown-none-softfloat`. L’arbre des dépendances normales de ces cibles exclut `getrandom`, `tempfile`, `serde_json` et `libc`. Le code de sérialisation de base, les enveloppes cryptographiques, le protocole bloc et les textes MIT et MPL-2.0 sont identiques à la base Git. Les ISO incluent les notices du service et de ses dépendances.
 
-[Commandes de reproduction NovaFS](../../../novaFS/docs/novafs-coeur-portable.md) · [Commandes NovaOS et contrats](../novafs-integration-v0.11.0.md)
+[Commandes de reproduction NovaFS](https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/docs/novafs-coeur-portable.md) · [Commandes NovaOS et contrats](../novafs-integration-v0.11.0.md)
 
 ## Résultats des commandes
 

@@ -60,7 +60,7 @@ Les 22 sauvegardes groupées hors sonde sont restées sous une seconde. Les maxi
 
 Le domaine qualifié est mono-vCPU. Un retrait matériel durablement incertain peut retenir des cadres précisément inventoriés jusqu’au redémarrage. Sur x86_64, neuf cadres VT-d appartiennent à la machine entre sessions. Le lanceur ouvre le transport avant de créer les espaces d’adressage utilisateurs. Une ouverture initiale plus tardive pour des processus déjà créés demanderait de revoir la propagation des mappings superviseur.
 
-Un arrêt forcé de la VM laisse le Mac alimenté. La perte électrique physique n’a pas été exercée. L’atomicité d’une écriture d’ancre sur tout stockage ne peut pas être déduite d’un FLUSH. Le montage normal refuse une paire d’ancres invérifiable. Sous UTM, la charge hôte et le placement du vCPU peuvent modifier les latences. Les campagnes antérieures avaient observé jusqu’à 1 951,191 ms en polling. [Limites de P9](../../novaFS/docs/novafs-p9-ancres-dechirees.md) · [Extrêmes historiques UTM](es-v0.16.6-irq.md)
+Un arrêt forcé de la VM laisse le Mac alimenté. La perte électrique physique n’a pas été exercée. L’atomicité d’une écriture d’ancre sur tout stockage ne peut pas être déduite d’un FLUSH. Le montage normal refuse une paire d’ancres invérifiable. Sous UTM, la charge hôte et le placement du vCPU peuvent modifier les latences. Les campagnes antérieures avaient observé jusqu’à 1 951,191 ms en polling. [Limites de P9](https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/docs/novafs-p9-ancres-dechirees.md) · [Extrêmes historiques UTM](es-v0.16.6-irq.md)
 
 ## Construction de la distribution
 

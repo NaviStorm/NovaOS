@@ -17,7 +17,7 @@ Les capacités d’écriture et de synchronisation appartiennent au bloc. Le pil
 
 ## Acquittement et récupération
 
-Une WRITE achevée acquitte le transfert de sa page. Le moteur P9 écrit les dépendances CoW, attend sa première barrière F1, publie l’ancre puis attend sa deuxième barrière F2. Le marqueur applicatif `NVME P9 sauvegarde confirmee` est émis uniquement après le retour de SYNC. Les sondes de phase 2 peuvent interrompre séparément les écritures, la publication et leurs barrières. Pour les commandes en vol, le banc hôte contrôle la suspension effective du backend. [Ordre P9](../../novaFS/docs/novafs-recovery.md) · [Sondes d’interruption](../user/novafs/qualification.rs)
+Une WRITE achevée acquitte le transfert de sa page. Le moteur P9 écrit les dépendances CoW, attend sa première barrière F1, publie l’ancre puis attend sa deuxième barrière F2. Le marqueur applicatif `NVME P9 sauvegarde confirmee` est émis uniquement après le retour de SYNC. Les sondes de phase 2 peuvent interrompre séparément les écritures, la publication et leurs barrières. Pour les commandes en vol, le banc hôte contrôle la suspension effective du backend. [Ordre P9](https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/docs/novafs-recovery.md) · [Sondes d’interruption](../user/novafs/qualification.rs)
 
 Le transport conserve le statut du courtier et le service P9 ferme sa vue en cas d’erreur bloc. L’échéance de réception des réponses bloc de ce profil laisse douze secondes au transport pour transmettre l’expiration matérielle de cinq secondes. En cas d’échec de publication, le client conserve le statut de publication incertaine du protocole fichiers.
 

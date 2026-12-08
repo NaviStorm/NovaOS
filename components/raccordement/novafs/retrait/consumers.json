@@ -1,0 +1,4014 @@
+{
+  "AGENTS.md": {
+    "action": "update",
+    "blob": "5348b2c569da7fd47698730e0d9baddba624f172",
+    "category": "guide",
+    "lines": [
+      6,
+      105,
+      109,
+      110,
+      111,
+      113
+    ],
+    "links": [
+      {
+        "original": "novaFS/AGENTS.md",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/AGENTS.md"
+      },
+      {
+        "original": "novaFS/docs/vfs-architecture.md",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/docs/vfs-architecture.md"
+      },
+      {
+        "original": "novaFS/docs/novafs-publication-conditionnelle.md#régressions-et-arbitrage",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/docs/novafs-publication-conditionnelle.md#régressions-et-arbitrage"
+      },
+      {
+        "original": "novaFS/docs/transactions-natives/t6/README.md",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/docs/transactions-natives/t6/README.md"
+      }
+    ],
+    "scope": "02B"
+  },
+  "README.md": {
+    "action": "update",
+    "blob": "efaa3922e56213ebb56d259d16f86c2707a36f18",
+    "category": "guide",
+    "lines": [
+      11,
+      61,
+      99,
+      104,
+      115,
+      121,
+      131,
+      169
+    ],
+    "links": [
+      {
+        "original": "novaFS/docs/novafs-p9-timestamps.md",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/docs/novafs-p9-timestamps.md"
+      },
+      {
+        "original": "novaFS/docs/transactions-natives/t6/README.md",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/docs/transactions-natives/t6/README.md"
+      },
+      {
+        "original": "novaFS/docs/novafs-p1-coupures.md",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/docs/novafs-p1-coupures.md"
+      },
+      {
+        "original": "novaFS/docs/novafs-p8-scrub.md",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/docs/novafs-p8-scrub.md"
+      },
+      {
+        "original": "novaFS/README.md",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/README.md"
+      },
+      {
+        "original": "novaFS/docs/transactions-natives/t6/README.md",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/docs/transactions-natives/t6/README.md"
+      },
+      {
+        "original": "novaFS/LICENSE",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/LICENSE"
+      }
+    ],
+    "scope": "02B"
+  },
+  "components/novacoreutils.py": {
+    "action": "keep",
+    "blob": "24760dde8cc12c38733452cc022f791580d700fd",
+    "category": "assembly",
+    "lines": [
+      75,
+      76,
+      128,
+      143
+    ],
+    "links": [],
+    "scope": "added"
+  },
+  "components/novafs_source.py": {
+    "action": "keep",
+    "blob": "cbf6fe51f43cab23fa3a23e3fb440b3f18c32dc3",
+    "category": "assembly",
+    "lines": [
+      59,
+      68
+    ],
+    "links": [],
+    "scope": "added"
+  },
+  "components/raccordement/novafs/README.en.md": {
+    "action": "update",
+    "blob": "3f559410e0aac73e58a2422ab079054eab0b103e",
+    "category": "guide",
+    "lines": [
+      30
+    ],
+    "links": [],
+    "scope": "added"
+  },
+  "components/raccordement/novafs/README.md": {
+    "action": "update",
+    "blob": "c6200bfdc2f6c9d5e83cc16f47bb2da25ab1408d",
+    "category": "guide",
+    "lines": [
+      30,
+      58
+    ],
+    "links": [],
+    "scope": "added"
+  },
+  "components/raccordement/novafs/compare.py": {
+    "action": "keep",
+    "blob": "6575551562a3699dded0791c067e1c11a648505b",
+    "category": "assembly",
+    "lines": [
+      45,
+      64
+    ],
+    "links": [],
+    "scope": "added"
+  },
+  "components/raccordement/novafs/evidence.json": {
+    "action": "keep",
+    "blob": "2d7cabadb15dd69713244a15266a30a25c494f3e",
+    "category": "evidence",
+    "lines": [
+      333
+    ],
+    "links": [],
+    "scope": "added"
+  },
+  "components/raccordement/novafs/interfaces.py": {
+    "action": "keep",
+    "blob": "1e4f64ff691f3f46aae092270307def5215847e4",
+    "category": "assembly",
+    "lines": [
+      26
+    ],
+    "links": [],
+    "scope": "added"
+  },
+  "components/raccordement/novafs/references.json": {
+    "action": "keep",
+    "blob": "e85530d8b75dfb80e10371c777eb77fc0d6847db",
+    "category": "evidence",
+    "lines": [
+      226
+    ],
+    "links": [],
+    "scope": "added"
+  },
+  "components/raccordement/novafs/reproduce.md": {
+    "action": "keep",
+    "blob": "c5b5705e54bc8d8e2e4e4c2879a6c7a6376687fb",
+    "category": "document",
+    "lines": [
+      21
+    ],
+    "links": [],
+    "scope": "added"
+  },
+  "components/test_novacoreutils.py": {
+    "action": "keep",
+    "blob": "67477e9776096e91847f7a3c4d2a3c440a16455c",
+    "category": "assembly",
+    "lines": [
+      69,
+      79,
+      150,
+      155,
+      158
+    ],
+    "links": [],
+    "scope": "added"
+  },
+  "novaOS/AGENTS.md": {
+    "action": "update",
+    "blob": "58a1626cb6a8b3ae5694fb118162d83461cf1117",
+    "category": "guide",
+    "lines": [
+      15,
+      22,
+      24
+    ],
+    "links": [
+      {
+        "original": "../novaFS/docs/transactions-natives/api.fr.md",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/docs/transactions-natives/api.fr.md"
+      },
+      {
+        "original": "../novaFS/docs/transactions-natives/qualification.md",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/docs/transactions-natives/qualification.md"
+      },
+      {
+        "original": "../novaFS/docs/transactions-natives/t6/README.md",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/docs/transactions-natives/t6/README.md"
+      }
+    ],
+    "scope": "02B"
+  },
+  "novaOS/Makefile": {
+    "action": "keep",
+    "blob": "2dacce7acf48e2f9b6b3c91f0b638a5c56a29a15",
+    "category": "build",
+    "lines": [
+      80,
+      92,
+      101,
+      107,
+      111,
+      116,
+      121,
+      126,
+      131,
+      147,
+      152,
+      157
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/boot/diagnostic-5k/README.md": {
+    "action": "keep",
+    "blob": "4fc65ddbd51caf560fe9ad217f83db2470fd2663",
+    "category": "document",
+    "lines": [
+      23
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/boot/diagnostic-5k/rejouer-stockage.sh": {
+    "action": "keep",
+    "blob": "1ca808e85148182b947981ba5e49dd58c2a13877",
+    "category": "external",
+    "lines": [
+      16
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/boot/diagnostic-5l/README.md": {
+    "action": "keep",
+    "blob": "ed85603f9e7967f7f5174fbadf64ef20cbc5dd34",
+    "category": "document",
+    "lines": [
+      15
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/boot/diagnostic-5l/rejouer-stockage.sh": {
+    "action": "keep",
+    "blob": "1120e9ab48025ad091c3474c9fd43398f421bf2a",
+    "category": "external",
+    "lines": [
+      13
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/boot/diagnostic-5o/construire.py": {
+    "action": "keep",
+    "blob": "df2068cb9864c2b8f04a7d0f1eee0fc85cee3548",
+    "category": "campaign",
+    "lines": [
+      36
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/boot/preparation-a8/comparer_arm.py": {
+    "action": "keep",
+    "blob": "0a0b2c86564003bcaa019ed3314aefa513003c2a",
+    "category": "campaign",
+    "lines": [
+      130,
+      131
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/docs/api-publiques/README.en.md": {
+    "action": "update",
+    "blob": "39d4e574ecd7bb21d20d2b6115c4bf5f9bbbbd67",
+    "category": "guide",
+    "lines": [
+      35
+    ],
+    "links": [
+      {
+        "original": "../../../novaFS/docs/novafs-recovery.md",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/docs/novafs-recovery.md"
+      }
+    ],
+    "scope": "02B"
+  },
+  "novaOS/docs/api-publiques/README.md": {
+    "action": "update",
+    "blob": "7748f761bc356e50d42a201c96618b50771b04ac",
+    "category": "guide",
+    "lines": [
+      35
+    ],
+    "links": [
+      {
+        "original": "../../../novaFS/docs/novafs-recovery.md",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/docs/novafs-recovery.md"
+      }
+    ],
+    "scope": "02B"
+  },
+  "novaOS/docs/api-publiques/catalogue/historique-natif.csv": {
+    "action": "keep",
+    "blob": "97c465bdc5c088420f891eef9f3dc815ccb70286",
+    "category": "edition",
+    "lines": [
+      431,
+      433,
+      435,
+      436,
+      437,
+      438,
+      441,
+      444,
+      445
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/docs/api-publiques/reference/data/03.js": {
+    "action": "keep",
+    "blob": "3ba12b6a56992b1e82cb93619a835d329dcd59a8",
+    "category": "edition",
+    "lines": [
+      6
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/docs/api-publiques/reference/data/28.js": {
+    "action": "keep",
+    "blob": "aa4461529c7830d8fc655831481456cc13c3a6df",
+    "category": "edition",
+    "lines": [
+      6
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/docs/api-publiques/reference/data/30.js": {
+    "action": "keep",
+    "blob": "26f5bb983bc092ad506946391583bfca870835c1",
+    "category": "edition",
+    "lines": [
+      9
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/docs/api-publiques/reference/data/75.js": {
+    "action": "keep",
+    "blob": "cb5a20141626d94a4d68f8b6b34eea86c7ba4dbb",
+    "category": "edition",
+    "lines": [
+      12
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/docs/api-publiques/reference/data/ac.js": {
+    "action": "keep",
+    "blob": "f98c1877690b5af89792c0f0c60a76032c520cdb",
+    "category": "edition",
+    "lines": [
+      8
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/docs/api-publiques/reference/data/bf.js": {
+    "action": "keep",
+    "blob": "347ab8fe8b10b6924a7f3b00749d865c56d88579",
+    "category": "edition",
+    "lines": [
+      12
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/docs/api-publiques/reference/data/ef.js": {
+    "action": "keep",
+    "blob": "a38e83c6b8a45d3230539013a0b7ae6731c05560",
+    "category": "edition",
+    "lines": [
+      9
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/docs/api-publiques/reference/data/f5.js": {
+    "action": "keep",
+    "blob": "4ce6783850c599baa9a17d238e5f89f17a24c88d",
+    "category": "edition",
+    "lines": [
+      14
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/docs/api-publiques/reference/data/f7.js": {
+    "action": "keep",
+    "blob": "11f57f5bcd3f8c8cd3c1b67dfd7f96797378998f",
+    "category": "edition",
+    "lines": [
+      13
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/docs/api-publiques/reference/manuel.en.md": {
+    "action": "keep",
+    "blob": "ce62578eb60d3d3fadca48e0d8c7f63ba2862408",
+    "category": "edition",
+    "lines": [
+      30149,
+      30235,
+      30321,
+      30364,
+      30407,
+      30450,
+      30579,
+      30708,
+      30751
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/docs/api-publiques/reference/manuel.fr.md": {
+    "action": "keep",
+    "blob": "32348f253f2f8891287766dfaac14809ac4cd29a",
+    "category": "edition",
+    "lines": [
+      30149,
+      30235,
+      30321,
+      30364,
+      30407,
+      30450,
+      30579,
+      30708,
+      30751
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/docs/api-publiques/registre.csv": {
+    "action": "update",
+    "blob": "61dffcf8496e1fb57de33695b0c78164cbb3f1af",
+    "category": "registry",
+    "lines": [
+      51,
+      52,
+      53,
+      54,
+      55,
+      58,
+      59,
+      60,
+      61,
+      221
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/docs/architecture-ethernet/phase3.md": {
+    "action": "keep",
+    "blob": "75c2aa18b968310bf85d45c89ad7832af45a6be8",
+    "category": "document",
+    "lines": [
+      151
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/docs/audit-0220-abi-livraisons.md": {
+    "action": "update",
+    "blob": "a8bba51d5898d661c1ceb95f1ef2dd46b5fff08b",
+    "category": "guide",
+    "lines": [
+      50
+    ],
+    "links": [
+      {
+        "original": "../../novaFS/Cargo.toml",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/Cargo.toml"
+      }
+    ],
+    "scope": "02B"
+  },
+  "novaOS/docs/audit-0220-phase3-stockage.md": {
+    "action": "update",
+    "blob": "c2b153b15d42662f33a8699dc6a3641b89dd805c",
+    "category": "guide",
+    "lines": [
+      26,
+      31
+    ],
+    "links": [
+      {
+        "original": "../../novaFS/Cargo.toml",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/Cargo.toml"
+      },
+      {
+        "original": "../../novaFS/docs/novafs-p9-ancres-dechirees.md",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/docs/novafs-p9-ancres-dechirees.md"
+      }
+    ],
+    "scope": "02B"
+  },
+  "novaOS/docs/bail-elf-reauthentification-v0.24.0.md": {
+    "action": "keep",
+    "blob": "dddf0c9e20b73de865e2fb2c2761326fec539cad",
+    "category": "document",
+    "lines": [
+      85
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/docs/cache-prive-phase4-v0.21.0.md": {
+    "action": "update",
+    "blob": "451235e06ed41c408bfe9d9207806025f369beb4",
+    "category": "guide",
+    "lines": [
+      93,
+      94
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/docs/capacites-services-v0.22.0.md": {
+    "action": "update",
+    "blob": "e5557ba8e61a19ce53ca69f1470ef2e8f10a5fb8",
+    "category": "guide",
+    "lines": [
+      46,
+      93,
+      95
+    ],
+    "links": [
+      {
+        "original": "../../novaFS/docs/novafs-p9-ancres-dechirees.md",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/docs/novafs-p9-ancres-dechirees.md"
+      }
+    ],
+    "scope": "02B"
+  },
+  "novaOS/docs/cli-v0.14.0.md": {
+    "action": "update",
+    "blob": "467525e5a30f61b9c31e0a0043dbd1e7382a9a76",
+    "category": "guide",
+    "lines": [
+      3,
+      9,
+      11,
+      67,
+      69,
+      70,
+      73,
+      76
+    ],
+    "links": [
+      {
+        "original": "../../novaFS/docs/novafs-p9-timestamps.md",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/docs/novafs-p9-timestamps.md"
+      },
+      {
+        "original": "../../novaFS/src/time.rs",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/src/time.rs"
+      },
+      {
+        "original": "../../novaFS/src/fs.rs",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/src/fs.rs"
+      }
+    ],
+    "scope": "02B"
+  },
+  "novaOS/docs/cli-v0.15.1.md": {
+    "action": "update",
+    "blob": "6899dd0099a96cbc3fc600f99e3b006479c5c25f",
+    "category": "guide",
+    "lines": [
+      34,
+      92,
+      115,
+      116,
+      117,
+      171,
+      179,
+      195,
+      204,
+      205,
+      228,
+      248,
+      249,
+      284,
+      293
+    ],
+    "links": [
+      {
+        "original": "../../novaFS/docs/novafs-publication-conditionnelle.md",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/docs/novafs-publication-conditionnelle.md"
+      },
+      {
+        "original": "../../novaFS/lab/p9-interop.py",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/lab/p9-interop.py"
+      },
+      {
+        "original": "../../novaFS/docs/novafs-p9-ancres-dechirees.md",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/docs/novafs-p9-ancres-dechirees.md"
+      },
+      {
+        "original": "../../novaFS/docs/validation/v0.9.13/ancres-dechirees.json",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/docs/validation/v0.9.13/ancres-dechirees.json"
+      },
+      {
+        "original": "../../novaFS/src/fs/remplacement.rs",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/src/fs/remplacement.rs"
+      },
+      {
+        "original": "../../novaFS/docs/novafs-recovery.md#qualification-du-remplacement-dun-fichier-sur-p9-12-novembre-2026",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/docs/novafs-recovery.md#qualification-du-remplacement-dun-fichier-sur-p9-12-novembre-2026"
+      },
+      {
+        "original": "../../novaFS/docs/novafs-recovery.md#sélection-au-redémarrage",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/docs/novafs-recovery.md#sélection-au-redémarrage"
+      },
+      {
+        "original": "../../novaFS/src/fs.rs",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/src/fs.rs"
+      },
+      {
+        "original": "../../novaFS/src/engine.rs",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/src/engine.rs"
+      },
+      {
+        "original": "../../novaFS/src/bin/novafs.rs",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/src/bin/novafs.rs"
+      },
+      {
+        "original": "../../novaFS/src/fs.rs",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/src/fs.rs"
+      }
+    ],
+    "scope": "02B"
+  },
+  "novaOS/docs/cloture-0210/controles.json": {
+    "action": "keep",
+    "blob": "229395e90e6e8e8c651b974a8f76addfd09b3c14",
+    "category": "evidence",
+    "lines": [
+      44
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/docs/cloture-0210/services-cache.md": {
+    "action": "update",
+    "blob": "7f53a603195537ac85443229a8170f8841216645",
+    "category": "guide",
+    "lines": [
+      63,
+      119
+    ],
+    "links": [
+      {
+        "original": "../../../novaFS/src/fs.rs",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/src/fs.rs"
+      }
+    ],
+    "scope": "02B"
+  },
+  "novaOS/docs/cloture-v0.22.0.md": {
+    "action": "keep",
+    "blob": "6249375ebdf445b2d61e0892a8432f54f89b4df2",
+    "category": "document",
+    "lines": [
+      42
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/docs/compat-rust-sdk-v0.20.0.md": {
+    "action": "update",
+    "blob": "73945b3d737df8bd9d29d280a70f3a56c3ae9c50",
+    "category": "guide",
+    "lines": [
+      23
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/docs/documentation-v0.23.0-phase1.md": {
+    "action": "update",
+    "blob": "2fbe856ba17050c022ec5a98c971750e829ff317",
+    "category": "guide",
+    "lines": [
+      75
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/docs/documentation-v0.23.0-phase2.md": {
+    "action": "keep",
+    "blob": "96242ecdbc258c8926c9aed799c517cc8dbae17a",
+    "category": "document",
+    "lines": [
+      23
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/docs/es-v0.16.5.md": {
+    "action": "update",
+    "blob": "07cd564106151f8c1c3fe9b75c7218fd8b94877c",
+    "category": "guide",
+    "lines": [
+      11,
+      12,
+      119,
+      128,
+      129,
+      169
+    ],
+    "links": [
+      {
+        "original": "../../novaFS/src/fs/check.rs",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/src/fs/check.rs"
+      },
+      {
+        "original": "../../novaFS/src/engine.rs",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/src/engine.rs"
+      },
+      {
+        "original": "../../novaFS/AGENTS.md#validation",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/AGENTS.md#validation"
+      },
+      {
+        "original": "../../novaFS/docs/novafs-p9-ancres-dechirees.md#reproduction",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/docs/novafs-p9-ancres-dechirees.md#reproduction"
+      }
+    ],
+    "scope": "02B"
+  },
+  "novaOS/docs/es-v0.16.6-correctifs.md": {
+    "action": "update",
+    "blob": "d5d525171118ee9db96331fcd2c1a13fbc2b6687",
+    "category": "guide",
+    "lines": [
+      59,
+      166,
+      175
+    ],
+    "links": [
+      {
+        "original": "../../novaFS/lab/es-groupees/interop-integration.py",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/lab/es-groupees/interop-integration.py"
+      },
+      {
+        "original": "../../novaFS/docs/novafs-p9-ancres-dechirees.md",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/docs/novafs-p9-ancres-dechirees.md"
+      }
+    ],
+    "scope": "02B"
+  },
+  "novaOS/docs/es-v0.16.6-cpu.md": {
+    "action": "update",
+    "blob": "4bd4cebd4596f9737663d245f820c321b41fac76",
+    "category": "guide",
+    "lines": [
+      11,
+      13,
+      19,
+      25,
+      37,
+      226,
+      229,
+      247
+    ],
+    "links": [
+      {
+        "original": "../../novaFS/lab/es-groupees/arbre.rs",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/lab/es-groupees/arbre.rs"
+      },
+      {
+        "original": "../../novaFS/src/tree/tests.rs",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/src/tree/tests.rs"
+      },
+      {
+        "original": "../../novaFS/lab/es-groupees/preparation.rs",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/lab/es-groupees/preparation.rs"
+      },
+      {
+        "original": "../../novaFS/src/codec.rs",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/src/codec.rs"
+      },
+      {
+        "original": "../../novaFS/AGENTS.md",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/AGENTS.md"
+      },
+      {
+        "original": "../../novaFS/docs/novafs-recovery.md",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/docs/novafs-recovery.md"
+      },
+      {
+        "original": "../../novaFS/docs/novafs-p9-ancres-dechirees.md",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/docs/novafs-p9-ancres-dechirees.md"
+      },
+      {
+        "original": "../../novaFS/src/tree/tests.rs",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/src/tree/tests.rs"
+      },
+      {
+        "original": "../../novaFS/docs/novafs-p9-ancres-dechirees.md",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/docs/novafs-p9-ancres-dechirees.md"
+      },
+      {
+        "original": "../../novaFS/src/fs/check.rs",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/src/fs/check.rs"
+      }
+    ],
+    "scope": "02B"
+  },
+  "novaOS/docs/es-v0.16.6-dma.md": {
+    "action": "update",
+    "blob": "c4f22f4ca9c09fca088c6a7e9d69af9c52d6c5ea",
+    "category": "guide",
+    "lines": [
+      23,
+      258,
+      259,
+      260
+    ],
+    "links": [
+      {
+        "original": "../../novaFS/docs/novafs-p9-ancres-dechirees.md",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/docs/novafs-p9-ancres-dechirees.md"
+      }
+    ],
+    "scope": "02B"
+  },
+  "novaOS/docs/es-v0.16.6-integration-interfaces.md": {
+    "action": "keep",
+    "blob": "c2cac0db4742daa9c990b17939908c55d496d8c4",
+    "category": "document",
+    "lines": [
+      59
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/docs/es-v0.16.6-integration.md": {
+    "action": "update",
+    "blob": "223d48de7ead1b74c18350878dc0e126058f9b62",
+    "category": "guide",
+    "lines": [
+      34,
+      35,
+      37,
+      41,
+      52,
+      94,
+      98
+    ],
+    "links": [
+      {
+        "original": "../../novaFS/src/engine.rs",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/src/engine.rs"
+      },
+      {
+        "original": "../../novaFS/lab/es-groupees/preparation.rs",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/lab/es-groupees/preparation.rs"
+      },
+      {
+        "original": "../../novaFS/src/cache.rs",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/src/cache.rs"
+      },
+      {
+        "original": "../../novaFS/src/tree.rs",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/src/tree.rs"
+      },
+      {
+        "original": "../../novaFS/src/fs/check.rs",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/src/fs/check.rs"
+      },
+      {
+        "original": "../../novaFS/docs/novafs-p9-ancres-dechirees.md",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/docs/novafs-p9-ancres-dechirees.md"
+      },
+      {
+        "original": "../../novaFS/lab/es-groupees/interop-integration.rs",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/lab/es-groupees/interop-integration.rs"
+      },
+      {
+        "original": "../../novaFS/lab/es-groupees/preparation.rs",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/lab/es-groupees/preparation.rs"
+      },
+      {
+        "original": "../../novaFS/lab/es-groupees/arbre.rs",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/lab/es-groupees/arbre.rs"
+      }
+    ],
+    "scope": "02B"
+  },
+  "novaOS/docs/es-v0.16.6-irq-qemu.md": {
+    "action": "update",
+    "blob": "680a26d6ec4707731486f218643897141a8a8246",
+    "category": "guide",
+    "lines": [
+      79,
+      87
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/docs/es-v0.16.6-irq.md": {
+    "action": "update",
+    "blob": "23cf08b613856bd96da7a37d142b73f3571940f8",
+    "category": "guide",
+    "lines": [
+      23
+    ],
+    "links": [
+      {
+        "original": "../../novaFS/docs/novafs-publication-conditionnelle.md",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/docs/novafs-publication-conditionnelle.md"
+      }
+    ],
+    "scope": "02B"
+  },
+  "novaOS/docs/es-v0.16.6-negociation.md": {
+    "action": "keep",
+    "blob": "65f22ecc92deb341a07dc122f370cec32aa148fe",
+    "category": "document",
+    "lines": [
+      76
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/docs/es-v0.16.6-plages.md": {
+    "action": "update",
+    "blob": "016b2235ae07874d236d6045021b084370aab63d",
+    "category": "guide",
+    "lines": [
+      22,
+      125,
+      173,
+      174,
+      175
+    ],
+    "links": [
+      {
+        "original": "../../novaFS/lab/es-groupees/preparation.rs",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/lab/es-groupees/preparation.rs"
+      },
+      {
+        "original": "../../novaFS/src/fs/check.rs",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/src/fs/check.rs"
+      }
+    ],
+    "scope": "02B"
+  },
+  "novaOS/docs/es-v0.16.6-qos.md": {
+    "action": "update",
+    "blob": "921c131bebc31ca4555e2d70c623c45086949ad1",
+    "category": "guide",
+    "lines": [
+      145
+    ],
+    "links": [
+      {
+        "original": "../../novaFS/docs/novafs-p9-ancres-dechirees.md",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/docs/novafs-p9-ancres-dechirees.md"
+      }
+    ],
+    "scope": "02B"
+  },
+  "novaOS/docs/es-v0.16.6-qualification.md": {
+    "action": "update",
+    "blob": "b29d34d11c2ca5903ef27d6cf85d740ec1f5ed75",
+    "category": "guide",
+    "lines": [
+      82,
+      90
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/docs/es-v0.16.6-vcpu-qemu.md": {
+    "action": "update",
+    "blob": "084072ec6291dd032d9db46aeba465514ea4a331",
+    "category": "guide",
+    "lines": [
+      52,
+      54
+    ],
+    "links": [
+      {
+        "original": "../../novaFS/src/codec.rs",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/src/codec.rs"
+      },
+      {
+        "original": "../../novaFS/src/fs/check.rs",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/src/fs/check.rs"
+      },
+      {
+        "original": "../../novaFS/lab/es-groupees/preparation.rs",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/lab/es-groupees/preparation.rs"
+      },
+      {
+        "original": "../../novaFS/lab/es-groupees/arbre.rs",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/lab/es-groupees/arbre.rs"
+      }
+    ],
+    "scope": "02B"
+  },
+  "novaOS/docs/es-v0.16.6.md": {
+    "action": "update",
+    "blob": "b30a0822106a1d471d2e248fa54ef574783a62a6",
+    "category": "guide",
+    "lines": [
+      62,
+      87,
+      94,
+      144,
+      145,
+      161,
+      189,
+      213
+    ],
+    "links": [
+      {
+        "original": "../../novaFS/src/fs/data.rs",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/src/fs/data.rs"
+      },
+      {
+        "original": "../../novaFS/src/engine.rs",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/src/engine.rs"
+      },
+      {
+        "original": "../../novaFS/docs/novafs-p9-ancres-dechirees.md",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/docs/novafs-p9-ancres-dechirees.md"
+      },
+      {
+        "original": "../../novaFS/lab/es-groupees/banc.rs",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/lab/es-groupees/banc.rs"
+      },
+      {
+        "original": "../../novaFS/lab/es-groupees/preparation.rs",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/lab/es-groupees/preparation.rs"
+      },
+      {
+        "original": "../../novaFS/docs/novafs-p9-ancres-dechirees.md",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/docs/novafs-p9-ancres-dechirees.md"
+      }
+    ],
+    "scope": "02B"
+  },
+  "novaOS/docs/fusion-smp-v0.17.0.md": {
+    "action": "update",
+    "blob": "de8747943024cb71ec27894f8edb8336f0c23ac4",
+    "category": "guide",
+    "lines": [
+      50,
+      88
+    ],
+    "links": [
+      {
+        "original": "../../novaFS/docs/novafs-p9-ancres-dechirees.md",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/docs/novafs-p9-ancres-dechirees.md"
+      },
+      {
+        "original": "../../novaFS/src/engine.rs",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/src/engine.rs"
+      }
+    ],
+    "scope": "02B"
+  },
+  "novaOS/docs/gestionnaire-pilotes/paquets.md": {
+    "action": "update",
+    "blob": "5c1180f96e60039233af9a2db3ddd176c8e7224c",
+    "category": "guide",
+    "lines": [
+      92
+    ],
+    "links": [
+      {
+        "original": "../../../novaFS/docs/novafs-recovery.md",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/docs/novafs-recovery.md"
+      },
+      {
+        "original": "../../../novaFS/docs/novafs-publication-conditionnelle.md",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/docs/novafs-publication-conditionnelle.md"
+      }
+    ],
+    "scope": "02B"
+  },
+  "novaOS/docs/installer-v0.15.0.md": {
+    "action": "update",
+    "blob": "f1902c2ad6386f17e50f3fd59572ea01ea23db3e",
+    "category": "guide",
+    "lines": [
+      110,
+      147,
+      174,
+      176,
+      177,
+      233,
+      318,
+      495,
+      558,
+      722
+    ],
+    "links": [
+      {
+        "original": "../../novaFS/src/engine.rs",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/src/engine.rs"
+      },
+      {
+        "original": "../../novaFS/lab/p51-validation-suites.py",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/lab/p51-validation-suites.py"
+      },
+      {
+        "original": "../../novaFS/lab/p51-validation-suites.py",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/lab/p51-validation-suites.py"
+      }
+    ],
+    "scope": "02B"
+  },
+  "novaOS/docs/integration-v0.16.6.md": {
+    "action": "update",
+    "blob": "58f4ea2779bec83eaf5a6e9b18df98cfc33e024e",
+    "category": "guide",
+    "lines": [
+      15,
+      31,
+      63
+    ],
+    "links": [
+      {
+        "original": "../../novaFS/docs/novafs-p9-ancres-dechirees.md",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/docs/novafs-p9-ancres-dechirees.md"
+      }
+    ],
+    "scope": "02B"
+  },
+  "novaOS/docs/ipc-smp-phase3-v0.17.0.md": {
+    "action": "keep",
+    "blob": "4607c0e8db7863fb0a6b99d76ce8bdb7a7b36c72",
+    "category": "document",
+    "lines": [
+      158
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/docs/journal-nsh-v0.22.0.md": {
+    "action": "update",
+    "blob": "bff5c8653b87b64e0e11cb301e9ca270e4974a28",
+    "category": "guide",
+    "lines": [
+      55
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/docs/journal-protocole-v0.22.0.md": {
+    "action": "update",
+    "blob": "7062e9c419e8de4babb97ad87643606d7d855c4a",
+    "category": "guide",
+    "lines": [
+      73,
+      74
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/docs/journal-stockage-v0.22.0.md": {
+    "action": "update",
+    "blob": "c9265bc89129c166c509ffab7882ab235320e25c",
+    "category": "guide",
+    "lines": [
+      27,
+      47,
+      79,
+      115,
+      116
+    ],
+    "links": [
+      {
+        "original": "../../novaFS/src/engine/admission.rs",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/src/engine/admission.rs"
+      },
+      {
+        "original": "../../novaFS/src/fs.rs",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/src/fs.rs"
+      },
+      {
+        "original": "../../novaFS/docs/novafs-p9-ancres-dechirees.md",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/docs/novafs-p9-ancres-dechirees.md"
+      }
+    ],
+    "scope": "02B"
+  },
+  "novaOS/docs/killer-e2400-5c/verifier.py": {
+    "action": "keep",
+    "blob": "5f47402eab0a2ac82ee6ee89430a4812c63752fa",
+    "category": "campaign",
+    "lines": [
+      52
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/docs/lancement-generique-utilitaires.md": {
+    "action": "update",
+    "blob": "4d1b87061474358d1f181f23e5f4f648f29d9e9b",
+    "category": "guide",
+    "lines": [
+      18
+    ],
+    "links": [
+      {
+        "original": "../../novaFS/docs/vfs-architecture.md",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/docs/vfs-architecture.md"
+      },
+      {
+        "original": "../../novaFS/docs/novafs-recovery.md",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/docs/novafs-recovery.md"
+      }
+    ],
+    "scope": "02B"
+  },
+  "novaOS/docs/namespace-v0.12.0.md": {
+    "action": "update",
+    "blob": "acba7e5eeeeb0140343d7b73055b73ad04b4d836",
+    "category": "guide",
+    "lines": [
+      19,
+      49,
+      136,
+      143,
+      144,
+      161,
+      167,
+      168,
+      169,
+      171,
+      214,
+      220,
+      224,
+      226,
+      232,
+      238,
+      240,
+      307,
+      331,
+      344,
+      345,
+      346,
+      347,
+      348,
+      349,
+      350,
+      367,
+      386,
+      387,
+      400,
+      412
+    ],
+    "links": [
+      {
+        "original": "../../novaFS/src/fs.rs",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/src/fs.rs"
+      },
+      {
+        "original": "../../novaFS/src/fs/data.rs",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/src/fs/data.rs"
+      },
+      {
+        "original": "../../novaFS/docs/novafs-p1-durabilite.md",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/docs/novafs-p1-durabilite.md"
+      },
+      {
+        "original": "../../novaFS/docs/novafs-p8-scrub.md",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/docs/novafs-p8-scrub.md"
+      },
+      {
+        "original": "../../novaFS/docs/novafs-disk-format.md",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/docs/novafs-disk-format.md"
+      },
+      {
+        "original": "../../novaFS/src/fs/check.rs",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/src/fs/check.rs"
+      },
+      {
+        "original": "../../novaFS/src/fs.rs",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/src/fs.rs"
+      },
+      {
+        "original": "../../novaFS/src/fs/data.rs",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/src/fs/data.rs"
+      },
+      {
+        "original": "../../novaFS/src/fs/record.rs",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/src/fs/record.rs"
+      },
+      {
+        "original": "../../novaFS/src/tree.rs",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/src/tree.rs"
+      },
+      {
+        "original": "../../novaFS/src/fs.rs",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/src/fs.rs"
+      },
+      {
+        "original": "../../novaFS/src/engine.rs",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/src/engine.rs"
+      },
+      {
+        "original": "../../novaFS/tests/clients.rs",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/tests/clients.rs"
+      },
+      {
+        "original": "../../novaFS/src/fs.rs",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/src/fs.rs"
+      },
+      {
+        "original": "../../novaFS/src/fs/data.rs",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/src/fs/data.rs"
+      },
+      {
+        "original": "../../novaFS/src/fs/check.rs",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/src/fs/check.rs"
+      },
+      {
+        "original": "../../novaFS/tests/clients.rs",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/tests/clients.rs"
+      },
+      {
+        "original": "../../novaFS/tests/crash.rs",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/tests/crash.rs"
+      },
+      {
+        "original": "../../novaFS/docs/novafs-coeur-portable.md",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/docs/novafs-coeur-portable.md"
+      },
+      {
+        "original": "../../novaFS/src/fs/record.rs",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/src/fs/record.rs"
+      },
+      {
+        "original": "../../novaFS/src/tree.rs",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/src/tree.rs"
+      },
+      {
+        "original": "../../novaFS/docs/vfs-security.md",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/docs/vfs-security.md"
+      },
+      {
+        "original": "../../novaFS/docs/vfs-architecture.md",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/docs/vfs-architecture.md"
+      },
+      {
+        "original": "../../novaFS/src/engine.rs",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/src/engine.rs"
+      },
+      {
+        "original": "../../novaFS/docs/novafs-p3-espace.md",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/docs/novafs-p3-espace.md"
+      },
+      {
+        "original": "../../novaFS/docs/novafs-p1-durabilite.md",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/docs/novafs-p1-durabilite.md"
+      },
+      {
+        "original": "../../novaFS/src/fs.rs",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/src/fs.rs"
+      },
+      {
+        "original": "../../novaFS/docs/vfs-architecture.md",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/docs/vfs-architecture.md"
+      },
+      {
+        "original": "../../novaFS/docs/novafs-p5-partage.md",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/docs/novafs-p5-partage.md"
+      },
+      {
+        "original": "../../novaFS/docs/novafs-p6-compression.md",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/docs/novafs-p6-compression.md"
+      },
+      {
+        "original": "../../novaFS/docs/novafs-p7-verification.md",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/docs/novafs-p7-verification.md"
+      },
+      {
+        "original": "../../novaFS/docs/novafs-p8-scrub.md",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/docs/novafs-p8-scrub.md"
+      }
+    ],
+    "scope": "02B"
+  },
+  "novaOS/docs/novaauth-dossier-v0.24.0-phase3.md": {
+    "action": "keep",
+    "blob": "dddc16d250d5ecb734e989ddd36bcc61decdd151",
+    "category": "document",
+    "lines": [
+      42
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/docs/novaauth-raccord-registre-v0.24.0.md": {
+    "action": "update",
+    "blob": "de0a2f3a506db9469d3da068e437979c0898f257",
+    "category": "guide",
+    "lines": [
+      9
+    ],
+    "links": [
+      {
+        "original": "../../novaFS/docs/novafs-recovery.md",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/docs/novafs-recovery.md"
+      }
+    ],
+    "scope": "02B"
+  },
+  "novaOS/docs/novaauth-v0.24.0-phase1.md": {
+    "action": "update",
+    "blob": "9b3d1e0c0a3440c9bdb9e255492d55a4dd56f49f",
+    "category": "guide",
+    "lines": [
+      49
+    ],
+    "links": [
+      {
+        "original": "../../novaFS/docs/novafs-p9-ancres-dechirees.md",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/docs/novafs-p9-ancres-dechirees.md"
+      }
+    ],
+    "scope": "02B"
+  },
+  "novaOS/docs/novaauth-v0.24.0-phase3.md": {
+    "action": "keep",
+    "blob": "63f478f78b1a3ec9e44681bf4f9c736455f70d79",
+    "category": "document",
+    "lines": [
+      79
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/docs/novafs-integration-v0.11.0.md": {
+    "action": "update",
+    "blob": "0936aa938fe7c0511389c0dbfe1c15294c122d7c",
+    "category": "guide",
+    "lines": [
+      56,
+      58,
+      70,
+      82,
+      95,
+      97,
+      99,
+      127,
+      129,
+      135
+    ],
+    "links": [
+      {
+        "original": "../../novaFS/docs/novafs-p8-scrub.md",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/docs/novafs-p8-scrub.md"
+      },
+      {
+        "original": "../../novaFS/src/engine.rs",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/src/engine.rs"
+      },
+      {
+        "original": "../../novaFS/docs/novafs-p1-durabilite.md",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/docs/novafs-p1-durabilite.md"
+      },
+      {
+        "original": "../../novaFS/LICENSE",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/LICENSE"
+      },
+      {
+        "original": "../../novaFS/src/lib.rs",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/src/lib.rs"
+      },
+      {
+        "original": "../../novaFS/lab/device.rs",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/lab/device.rs"
+      },
+      {
+        "original": "../../novaFS/src/secure_pool.rs",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/src/secure_pool.rs"
+      },
+      {
+        "original": "../../novaFS/src/engine.rs",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/src/engine.rs"
+      },
+      {
+        "original": "../../novaFS/src/shared.rs",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/src/shared.rs"
+      },
+      {
+        "original": "../../novaFS/docs/novafs-recovery.md",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/docs/novafs-recovery.md"
+      },
+      {
+        "original": "../../novaFS/docs/novafs-p2-integrite.md",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/docs/novafs-p2-integrite.md"
+      },
+      {
+        "original": "../../novaFS/docs/novafs-p3-espace.md",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/docs/novafs-p3-espace.md"
+      },
+      {
+        "original": "../../novaFS/docs/novafs-p4-cache.md",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/docs/novafs-p4-cache.md"
+      },
+      {
+        "original": "../../novaFS/docs/novafs-p5-partage.md",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/docs/novafs-p5-partage.md"
+      },
+      {
+        "original": "../../novaFS/docs/novafs-p6-compression.md",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/docs/novafs-p6-compression.md"
+      },
+      {
+        "original": "../../novaFS/docs/novafs-p7-chiffrement.md",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/docs/novafs-p7-chiffrement.md"
+      },
+      {
+        "original": "../../novaFS/docs/novafs-p8-scrub.md",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/docs/novafs-p8-scrub.md"
+      },
+      {
+        "original": "../../novaFS/src/secure_commit.rs",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/src/secure_commit.rs"
+      },
+      {
+        "original": "../../novaFS/docs/novafs-p1-durabilite.md",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/docs/novafs-p1-durabilite.md"
+      }
+    ],
+    "scope": "02B"
+  },
+  "novaOS/docs/novafs-integration-v0.9.0.md": {
+    "action": "update",
+    "blob": "d9168cc8a445e0484415772bd32af808fecb99ac",
+    "category": "guide",
+    "lines": [
+      17,
+      47,
+      74
+    ],
+    "links": [
+      {
+        "original": "../../novaFS/src/lib.rs",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/src/lib.rs"
+      },
+      {
+        "original": "../../novaFS/lab/device.rs",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/lab/device.rs"
+      },
+      {
+        "original": "../../novaFS/src/crypto.rs",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/src/crypto.rs"
+      },
+      {
+        "original": "../../novaFS/README.md",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/README.md"
+      }
+    ],
+    "scope": "02B"
+  },
+  "novaOS/docs/novakeystore/contrat.en.md": {
+    "action": "update",
+    "blob": "c7b5ca89f193318bc99be70a7b924fafff555065",
+    "category": "guide",
+    "lines": [
+      35
+    ],
+    "links": [
+      {
+        "original": "../../../novaFS/docs/novafs-recovery.md",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/docs/novafs-recovery.md"
+      }
+    ],
+    "scope": "02B"
+  },
+  "novaOS/docs/novakeystore/contrat.fr.md": {
+    "action": "update",
+    "blob": "881d0807e62bfda003870344adeb18d2cceeb384",
+    "category": "guide",
+    "lines": [
+      35
+    ],
+    "links": [
+      {
+        "original": "../../../novaFS/docs/novafs-recovery.md",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/docs/novafs-recovery.md"
+      }
+    ],
+    "scope": "02B"
+  },
+  "novaOS/docs/nsh-v0.16.3.md": {
+    "action": "update",
+    "blob": "ff041104917d546a1c8388586d613452f70f2c99",
+    "category": "guide",
+    "lines": [
+      79
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/docs/nvme-phase2-contrats.md": {
+    "action": "update",
+    "blob": "e968e53dbbb3c263d774699e802fc0fc6de836ab",
+    "category": "guide",
+    "lines": [
+      37
+    ],
+    "links": [
+      {
+        "original": "../../novaFS/docs/novafs-recovery.md",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/docs/novafs-recovery.md"
+      },
+      {
+        "original": "../../novaFS/docs/novafs-p9-ancres-dechirees.md",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/docs/novafs-p9-ancres-dechirees.md"
+      }
+    ],
+    "scope": "02B"
+  },
+  "novaOS/docs/nvme-phase2-service-bloc.md": {
+    "action": "update",
+    "blob": "6bceca532b72a3ce94bc4ee3a694a65d88a115d8",
+    "category": "guide",
+    "lines": [
+      20
+    ],
+    "links": [
+      {
+        "original": "../../novaFS/docs/novafs-recovery.md",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/docs/novafs-recovery.md"
+      }
+    ],
+    "scope": "02B"
+  },
+  "novaOS/docs/nvme-phase2-v0.19.0.md": {
+    "action": "update",
+    "blob": "9264acbd04c2fa547439adcd3c771de3391b1f5e",
+    "category": "guide",
+    "lines": [
+      44,
+      73,
+      74,
+      76
+    ],
+    "links": [
+      {
+        "original": "../../novaFS/docs/novafs-p9-ancres-dechirees.md",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/docs/novafs-p9-ancres-dechirees.md"
+      }
+    ],
+    "scope": "02B"
+  },
+  "novaOS/docs/nvme-phase3-v0.19.0.md": {
+    "action": "update",
+    "blob": "144c8d58a52c678c72b7423af75d03f14cbb4bf9",
+    "category": "guide",
+    "lines": [
+      23,
+      73,
+      74,
+      77,
+      80
+    ],
+    "links": [
+      {
+        "original": "../../novaFS/docs/novafs-recovery.md",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/docs/novafs-recovery.md"
+      }
+    ],
+    "scope": "02B"
+  },
+  "novaOS/docs/nvme-v0.19.0-contrats.md": {
+    "action": "update",
+    "blob": "0ee2fcea896e4d549c21bbc31f6119cbe1a168e7",
+    "category": "guide",
+    "lines": [
+      35
+    ],
+    "links": [
+      {
+        "original": "../../novaFS/docs/novafs-recovery.md",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/docs/novafs-recovery.md"
+      }
+    ],
+    "scope": "02B"
+  },
+  "novaOS/docs/nvme-v0.19.0-controleur.md": {
+    "action": "update",
+    "blob": "c3aad1a0b6382b00eddd06a40eaa76e8555b6810",
+    "category": "guide",
+    "lines": [
+      39
+    ],
+    "links": [
+      {
+        "original": "../../novaFS/docs/novafs-recovery.md",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/docs/novafs-recovery.md"
+      }
+    ],
+    "scope": "02B"
+  },
+  "novaOS/docs/nvme-v0.19.0-qualification.md": {
+    "action": "update",
+    "blob": "69dee1be06f46cd51103cba41394aac4753dd632",
+    "category": "guide",
+    "lines": [
+      36
+    ],
+    "links": [
+      {
+        "original": "../../novaFS/docs/novafs-p9-ancres-dechirees.md",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/docs/novafs-p9-ancres-dechirees.md"
+      }
+    ],
+    "scope": "02B"
+  },
+  "novaOS/docs/nvme-v0.19.0.md": {
+    "action": "update",
+    "blob": "09bfaf233107661b7e1dbca518e5a57e78e97568",
+    "category": "guide",
+    "lines": [
+      45
+    ],
+    "links": [
+      {
+        "original": "../../novaFS/docs/novafs-recovery.md",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/docs/novafs-recovery.md"
+      }
+    ],
+    "scope": "02B"
+  },
+  "novaOS/docs/pipe-head-v0.23.x.md": {
+    "action": "update",
+    "blob": "8336c75b76217d4b5f54c6abc41486f531d544c5",
+    "category": "guide",
+    "lines": [
+      55
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/docs/pipe-natif-v0.23.x.md": {
+    "action": "update",
+    "blob": "4f19d4de40d476e02217c1cb43e24aa08d49d93f",
+    "category": "guide",
+    "lines": [
+      61
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/docs/qualification-stockage-v0.17.0.md": {
+    "action": "update",
+    "blob": "878d19813868994ff17218b6cd1506cc591d6aab",
+    "category": "guide",
+    "lines": [
+      25,
+      86,
+      87
+    ],
+    "links": [
+      {
+        "original": "../../novaFS/src/engine.rs",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/src/engine.rs"
+      }
+    ],
+    "scope": "02B"
+  },
+  "novaOS/docs/reconciliation-v0300/README.md": {
+    "action": "keep",
+    "blob": "eec22049f38edab861fb1564adf6a97924e5a5da",
+    "category": "document",
+    "lines": [
+      67
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/docs/reconciliation-v0300/acceptation-serveur.md": {
+    "action": "update",
+    "blob": "6f1cf4a9c658491680f57cdc1c94b8b8970b54e7",
+    "category": "guide",
+    "lines": [
+      191
+    ],
+    "links": [
+      {
+        "original": "../../../novaFS/docs/novafs-recovery.md",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/docs/novafs-recovery.md"
+      }
+    ],
+    "scope": "02B"
+  },
+  "novaOS/docs/reconciliation-v0300/arbitrages.md": {
+    "action": "update",
+    "blob": "f816f437e7d08e04c6fdbba4ebfb2f800ee9514c",
+    "category": "guide",
+    "lines": [
+      56,
+      59,
+      69,
+      81
+    ],
+    "links": [
+      {
+        "original": "../../../novaFS/AGENTS.md",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/AGENTS.md"
+      },
+      {
+        "original": "../../../novaFS/docs/novafs-p9-ancres-dechirees.md",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/docs/novafs-p9-ancres-dechirees.md"
+      },
+      {
+        "original": "../../../novaFS/AGENTS.md",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/AGENTS.md"
+      },
+      {
+        "original": "../../../novaFS/docs/novafs-publication-conditionnelle.md",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/docs/novafs-publication-conditionnelle.md"
+      }
+    ],
+    "scope": "02B"
+  },
+  "novaOS/docs/reconciliation-v0300/contrat-autorisations.md": {
+    "action": "update",
+    "blob": "a56d74a041f12bfc244976a60c48c4944a04d752",
+    "category": "guide",
+    "lines": [
+      15,
+      72
+    ],
+    "links": [
+      {
+        "original": "../../../novaFS/docs/vfs-security.md",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/docs/vfs-security.md"
+      },
+      {
+        "original": "../../../novaFS/docs/novafs-p7-chiffrement.md",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/docs/novafs-p7-chiffrement.md"
+      }
+    ],
+    "scope": "02B"
+  },
+  "novaOS/docs/reconciliation-v0300/contrat-plateforme.md": {
+    "action": "update",
+    "blob": "8dbc859412ddab2a64f158e1447675ec04b811ce",
+    "category": "guide",
+    "lines": [
+      33
+    ],
+    "links": [
+      {
+        "original": "../../../novaFS/docs/novafs-recovery.md",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/docs/novafs-recovery.md"
+      }
+    ],
+    "scope": "02B"
+  },
+  "novaOS/docs/reconciliation-v0300/cryptographie/README.en.md": {
+    "action": "update",
+    "blob": "ea96e94bd9ac7a316ccc20fe2febe7732ec776f8",
+    "category": "guide",
+    "lines": [
+      18
+    ],
+    "links": [
+      {
+        "original": "../../../../novaFS/src/crypto.rs",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/src/crypto.rs"
+      }
+    ],
+    "scope": "02B"
+  },
+  "novaOS/docs/reconciliation-v0300/cryptographie/README.md": {
+    "action": "update",
+    "blob": "0c87ad09545c3968d1198cc41c7d6cf36f4c3514",
+    "category": "guide",
+    "lines": [
+      18
+    ],
+    "links": [
+      {
+        "original": "../../../../novaFS/src/crypto.rs",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/src/crypto.rs"
+      }
+    ],
+    "scope": "02B"
+  },
+  "novaOS/docs/reconciliation-v0300/cryptographie/dependances.json": {
+    "action": "keep",
+    "blob": "c50875aceff23a96145b1d309239f6fbd0ed61b9",
+    "category": "evidence",
+    "lines": [
+      17,
+      57,
+      77,
+      97,
+      137,
+      167,
+      187,
+      235,
+      285,
+      310,
+      430,
+      470,
+      501,
+      550,
+      599,
+      624,
+      696
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/docs/reconciliation-v0300/decisions.md": {
+    "action": "update",
+    "blob": "12403e2d050aed9b67624fa2792cd2e479579cbf",
+    "category": "guide",
+    "lines": [
+      7,
+      118
+    ],
+    "links": [
+      {
+        "original": "../../../novaFS/docs/transactions-natives/t6/README.md",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/docs/transactions-natives/t6/README.md"
+      },
+      {
+        "original": "../../../novaFS/AGENTS.md",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/AGENTS.md"
+      }
+    ],
+    "scope": "02B"
+  },
+  "novaOS/docs/reconciliation-v0300/dependances-p9.md": {
+    "action": "update",
+    "blob": "8dcd54609c893a1f4f80864a6f46596f5c69acd3",
+    "category": "guide",
+    "lines": [
+      3,
+      9,
+      10,
+      11,
+      12,
+      13,
+      15,
+      17,
+      27,
+      37,
+      46,
+      60
+    ],
+    "links": [
+      {
+        "original": "../../../novaFS/AGENTS.md",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/AGENTS.md"
+      },
+      {
+        "original": "../../../novaFS/src/fs.rs",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/src/fs.rs"
+      },
+      {
+        "original": "../../../novaFS/src/fs/record.rs",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/src/fs/record.rs"
+      },
+      {
+        "original": "../../../novaFS/src/codec.rs",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/src/codec.rs"
+      },
+      {
+        "original": "../../../novaFS/docs/novafs-p9-timestamps.md",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/docs/novafs-p9-timestamps.md"
+      },
+      {
+        "original": "../../../novaFS/docs/novafs-p9-timestamps.md",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/docs/novafs-p9-timestamps.md"
+      },
+      {
+        "original": "../../../novaFS/src/engine.rs",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/src/engine.rs"
+      },
+      {
+        "original": "../../../novaFS/docs/novafs-p9-ancres-dechirees.md",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/docs/novafs-p9-ancres-dechirees.md"
+      },
+      {
+        "original": "../../../novaFS/docs/novafs-p7-chiffrement.md",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/docs/novafs-p7-chiffrement.md"
+      },
+      {
+        "original": "../../../novaFS/AGENTS.md",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/AGENTS.md"
+      },
+      {
+        "original": "../../../novaFS/docs/novafs-p5-export.md",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/docs/novafs-p5-export.md"
+      },
+      {
+        "original": "../../../novaFS/docs/vfs-architecture.md",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/docs/vfs-architecture.md"
+      },
+      {
+        "original": "../../../novaFS/docs/transactions-natives/t6/README.md",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/docs/transactions-natives/t6/README.md"
+      },
+      {
+        "original": "../../../novaFS/docs/transactions-natives/durabilite.md",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/docs/transactions-natives/durabilite.md"
+      },
+      {
+        "original": "../../../novaFS/docs/transactions-natives/api.fr.md",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/docs/transactions-natives/api.fr.md"
+      },
+      {
+        "original": "../../../novaFS/docs/transactions-natives/api.en.md",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/docs/transactions-natives/api.en.md"
+      },
+      {
+        "original": "../../../novaFS/docs/vfs-security.md",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/docs/vfs-security.md"
+      },
+      {
+        "original": "../../../novaFS/docs/novafs-publication-conditionnelle.md",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/docs/novafs-publication-conditionnelle.md"
+      },
+      {
+        "original": "../../../novaFS/docs/novafs-p9-timestamps.md",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/docs/novafs-p9-timestamps.md"
+      },
+      {
+        "original": "../../../novaFS/docs/novafs-p7-chiffrement.md",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/docs/novafs-p7-chiffrement.md"
+      },
+      {
+        "original": "../../../novaFS/docs/novafs-p9-timestamps.md",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/docs/novafs-p9-timestamps.md"
+      },
+      {
+        "original": "../../../novaFS/docs/novafs-recovery.md",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/docs/novafs-recovery.md"
+      }
+    ],
+    "scope": "02B"
+  },
+  "novaOS/docs/reconciliation-v0300/donnees.md": {
+    "action": "update",
+    "blob": "4c1f002e24688d879c5a7702a810e700895933ce",
+    "category": "guide",
+    "lines": [
+      9,
+      40,
+      44,
+      65,
+      81,
+      86
+    ],
+    "links": [
+      {
+        "original": "../../../novaFS/docs/vfs-security.md",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/docs/vfs-security.md"
+      },
+      {
+        "original": "../../../novaFS/docs/novafs-p7-chiffrement.md",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/docs/novafs-p7-chiffrement.md"
+      },
+      {
+        "original": "../../../novaFS/docs/novafs-p9-timestamps.md",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/docs/novafs-p9-timestamps.md"
+      },
+      {
+        "original": "../../../novaFS/src/crypto.rs",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/src/crypto.rs"
+      },
+      {
+        "original": "../../../novaFS/docs/novafs-p9-timestamps.md",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/docs/novafs-p9-timestamps.md"
+      },
+      {
+        "original": "../../../novaFS/docs/novafs-p4-cache.md",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/docs/novafs-p4-cache.md"
+      },
+      {
+        "original": "../../../novaFS/docs/novafs-p3-espace.md",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/docs/novafs-p3-espace.md"
+      },
+      {
+        "original": "../../../novaFS/docs/novafs-p9-ancres-dechirees.md",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/docs/novafs-p9-ancres-dechirees.md"
+      },
+      {
+        "original": "../../../novaFS/docs/novafs-p8-scrub.md",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/docs/novafs-p8-scrub.md"
+      },
+      {
+        "original": "../../../novaFS/docs/novafs-publication-conditionnelle.md",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/docs/novafs-publication-conditionnelle.md"
+      },
+      {
+        "original": "../../../novaFS/docs/validation/v0.9.13/publication-conditionnelle-utm.json",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/docs/validation/v0.9.13/publication-conditionnelle-utm.json"
+      }
+    ],
+    "scope": "02B"
+  },
+  "novaOS/docs/reconciliation-v0300/exigences-serveur.md": {
+    "action": "update",
+    "blob": "e4519dd0912f4eebdce89fe7acb6d700a8743395",
+    "category": "guide",
+    "lines": [
+      40
+    ],
+    "links": [
+      {
+        "original": "../../../novaFS/docs/novafs-recovery.md",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/docs/novafs-recovery.md"
+      }
+    ],
+    "scope": "02B"
+  },
+  "novaOS/docs/reconciliation-v0300/jalon-prestable.en.md": {
+    "action": "update",
+    "blob": "aec246cd9ad7db55e06b64a876e8b28f684687a9",
+    "category": "guide",
+    "lines": [
+      9
+    ],
+    "links": [
+      {
+        "original": "../../../novaFS/docs/transactions-natives/t6/report.en.md",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/docs/transactions-natives/t6/report.en.md"
+      }
+    ],
+    "scope": "02B"
+  },
+  "novaOS/docs/reconciliation-v0300/priorites-apres-t6.md": {
+    "action": "update",
+    "blob": "6ebc11396682fe2e67ebffc9efb1f336f1db80a8",
+    "category": "guide",
+    "lines": [
+      11,
+      12
+    ],
+    "links": [
+      {
+        "original": "../../../novaFS/docs/transactions-natives/t6/README.md",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/docs/transactions-natives/t6/README.md"
+      },
+      {
+        "original": "../../../novaFS/docs/transactions-natives/t3/README.md",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/docs/transactions-natives/t3/README.md"
+      }
+    ],
+    "scope": "02B"
+  },
+  "novaOS/docs/reconciliation-v0300/proposition.md": {
+    "action": "update",
+    "blob": "ad45a74df65247804c4c8eb7055a581a9e91e75d",
+    "category": "guide",
+    "lines": [
+      31
+    ],
+    "links": [
+      {
+        "original": "../../../novaFS/docs/transactions-natives/t6/README.md",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/docs/transactions-natives/t6/README.md"
+      },
+      {
+        "original": "../../../novaFS/docs/transactions-natives/t6/matrice.md",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/docs/transactions-natives/t6/matrice.md"
+      }
+    ],
+    "scope": "02B"
+  },
+  "novaOS/docs/reconciliation-v0300/socle.md": {
+    "action": "update",
+    "blob": "878ed7f5ddeaaa20ecf9f5e77cee7a3ccdcb481c",
+    "category": "guide",
+    "lines": [
+      90,
+      99
+    ],
+    "links": [
+      {
+        "original": "../../../novaFS/docs/novafs-test-plan.md",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/docs/novafs-test-plan.md"
+      },
+      {
+        "original": "../../../novaFS/docs/novafs-p9-ancres-dechirees.md",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/docs/novafs-p9-ancres-dechirees.md"
+      }
+    ],
+    "scope": "02B"
+  },
+  "novaOS/docs/reservations-dma-v0.17.0.md": {
+    "action": "update",
+    "blob": "97608ec284c61f90ff92fbc691f247c6913d338b",
+    "category": "guide",
+    "lines": [
+      23,
+      48,
+      55,
+      60,
+      65
+    ],
+    "links": [
+      {
+        "original": "../../novaFS/src/engine.rs",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/src/engine.rs"
+      }
+    ],
+    "scope": "02B"
+  },
+  "novaOS/docs/rust-threads-v0.20.0.md": {
+    "action": "update",
+    "blob": "0b305e9408e41b0a6035c80c53edfd062af7893b",
+    "category": "guide",
+    "lines": [
+      68
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/docs/services-configuration-v0.22.0.md": {
+    "action": "update",
+    "blob": "ba86c63b9030ac8a1649b55dfbf3287ce48dff8b",
+    "category": "guide",
+    "lines": [
+      38,
+      48,
+      95,
+      96
+    ],
+    "links": [
+      {
+        "original": "../../novaFS/docs/novafs-p9-ancres-dechirees.md",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/docs/novafs-p9-ancres-dechirees.md"
+      }
+    ],
+    "scope": "02B"
+  },
+  "novaOS/docs/services-phase3-v0.21.0.md": {
+    "action": "update",
+    "blob": "201b18ab9836afd8980510d96d3b2ef94d90d9dc",
+    "category": "guide",
+    "lines": [
+      53,
+      54
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/docs/smp-phase2-v0.17.0.md": {
+    "action": "keep",
+    "blob": "32390753c9157dabfa6d9e1e356f7d53a4c179a0",
+    "category": "document",
+    "lines": [
+      94
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/docs/smp-phase4-regressions-v0.17.0.md": {
+    "action": "update",
+    "blob": "e65e733691466de56497e11d9f4576a56ddf8d0e",
+    "category": "guide",
+    "lines": [
+      34,
+      79
+    ],
+    "links": [
+      {
+        "original": "../../novaFS/docs/novafs-p9-ancres-dechirees.md",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/docs/novafs-p9-ancres-dechirees.md"
+      },
+      {
+        "original": "../../novaFS/lab/p51-validation-suites.py",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/lab/p51-validation-suites.py"
+      }
+    ],
+    "scope": "02B"
+  },
+  "novaOS/docs/smp-v0.17.0.md": {
+    "action": "update",
+    "blob": "e897ba14e3854e169ccd44d42c0b1bf13e51d9a4",
+    "category": "guide",
+    "lines": [
+      78,
+      96
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/docs/stockage-bloc-v0.10.0.md": {
+    "action": "update",
+    "blob": "c0dc4e24766f7c47f514bd03eb252e218cda118f",
+    "category": "guide",
+    "lines": [
+      328,
+      340,
+      375
+    ],
+    "links": [
+      {
+        "original": "../../novaFS/Cargo.toml",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/Cargo.toml"
+      },
+      {
+        "original": "../../novaFS/LICENSE",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/LICENSE"
+      },
+      {
+        "original": "../../novaFS/src/lib.rs",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/src/lib.rs"
+      },
+      {
+        "original": "../../novaFS/lab/device.rs",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/lab/device.rs"
+      },
+      {
+        "original": "../../novaFS/docs/novafs-p1-durabilite.md",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/docs/novafs-p1-durabilite.md"
+      }
+    ],
+    "scope": "02B"
+  },
+  "novaOS/docs/stockage-smp-v0.16.7.md": {
+    "action": "update",
+    "blob": "a092cf3222c5a2d76fe6b610dbad7aba6e00a053",
+    "category": "guide",
+    "lines": [
+      31,
+      151
+    ],
+    "links": [
+      {
+        "original": "../../novaFS/src/engine.rs",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/src/engine.rs"
+      }
+    ],
+    "scope": "02B"
+  },
+  "novaOS/docs/tmp-prive-phase2-v0.21.0.md": {
+    "action": "update",
+    "blob": "370ca9ad222432ca0a48d9114de3ac8045d16045",
+    "category": "guide",
+    "lines": [
+      62
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/docs/validation-reorganisation.md": {
+    "action": "update",
+    "blob": "d91fbe06a022cbdb8b960d4b5e1e064947ffbdb6",
+    "category": "guide",
+    "lines": [
+      8,
+      10,
+      12,
+      13,
+      16
+    ],
+    "links": [
+      {
+        "original": "../../novaFS/docs/novafs-p8-scrub.md",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/docs/novafs-p8-scrub.md"
+      }
+    ],
+    "scope": "02B"
+  },
+  "novaOS/docs/validation/bloc-natif-v0.10.0.md": {
+    "action": "keep",
+    "blob": "a860e9ae3802ea798d8a1eea132b19acb12e0165",
+    "category": "document",
+    "lines": [
+      8,
+      54,
+      100,
+      146
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/docs/validation/es-v0.16.5.json": {
+    "action": "keep",
+    "blob": "c898d25c9d6a4f7798bc97a4da4f0113d4f2f5e9",
+    "category": "evidence",
+    "lines": [
+      689,
+      1776
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/docs/validation/es-v0.16.6-correctifs-regressions.json": {
+    "action": "keep",
+    "blob": "09e803663ca8806ad9922056d987bfbce3d1e497",
+    "category": "evidence",
+    "lines": [
+      1308,
+      1320,
+      1327,
+      1339,
+      1358,
+      1366,
+      1384,
+      1391,
+      1409,
+      1417,
+      1435,
+      1442,
+      1580,
+      1592,
+      1599,
+      1611,
+      1618,
+      1630,
+      1637,
+      1649,
+      1734,
+      1752,
+      1770,
+      1788,
+      1802,
+      1814,
+      1837,
+      2370,
+      2381,
+      2399,
+      2413,
+      2427,
+      2441,
+      2456,
+      2473,
+      2490,
+      2507,
+      2524,
+      2541,
+      2558,
+      2575,
+      2900,
+      2913,
+      2963,
+      2973,
+      2988,
+      2989,
+      3076,
+      3091,
+      3147,
+      3160,
+      3213,
+      3226,
+      3280,
+      3293,
+      3345,
+      3358,
+      3396,
+      3408,
+      3452,
+      3464,
+      3505,
+      3517,
+      4069,
+      4515
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/docs/validation/es-v0.16.6-cpu.json": {
+    "action": "keep",
+    "blob": "2c547868e750ba8d268e496a34d1ebfe53e12b21",
+    "category": "evidence",
+    "lines": [
+      59332,
+      59350,
+      59371,
+      59389,
+      59414,
+      59415,
+      59416,
+      59456,
+      59467,
+      59468
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/docs/validation/es-v0.16.6-integration-regressions.json": {
+    "action": "keep",
+    "blob": "27b5677de3b0a9c4b9f0b70a68d79ab0cee16af4",
+    "category": "evidence",
+    "lines": [
+      1292,
+      1308,
+      1320,
+      1327,
+      1339,
+      1364,
+      1387,
+      1411,
+      1434,
+      1572,
+      1584,
+      1591,
+      1603,
+      1610,
+      1622,
+      1629,
+      1641,
+      1726,
+      1744,
+      1762,
+      1780,
+      1794,
+      1806,
+      1829,
+      2362,
+      2373,
+      2387,
+      2401,
+      2415,
+      2429,
+      2444,
+      2461,
+      2478,
+      2495,
+      2512,
+      2529,
+      2546,
+      2563,
+      2854
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/docs/validation/es-v0.16.6-irq-regressions.json": {
+    "action": "keep",
+    "blob": "a4d6c26420f38959c77a3841e5383061ad9ad863",
+    "category": "evidence",
+    "lines": [
+      71,
+      2021,
+      2046,
+      2070,
+      2095,
+      2115,
+      2125,
+      2134,
+      2144,
+      2152,
+      2176,
+      2199,
+      2223,
+      2439,
+      2449,
+      2458,
+      2468,
+      2477,
+      2487,
+      2496,
+      2506,
+      2614,
+      2633,
+      2652,
+      2671,
+      2686,
+      2699,
+      2728,
+      2742,
+      2754,
+      2769,
+      2784,
+      2799,
+      2814,
+      2829,
+      2844,
+      2859,
+      2874,
+      2890,
+      2908,
+      2926,
+      2944,
+      2962,
+      2980,
+      2998,
+      3016,
+      3816,
+      3838,
+      3860,
+      3882,
+      3904,
+      3926,
+      3941,
+      3946
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/docs/validation/es-v0.16.6-main-regressions.json": {
+    "action": "keep",
+    "blob": "0627ec34fafec641b15e7db36d5cae59e30b032c",
+    "category": "evidence",
+    "lines": [
+      1304,
+      1316,
+      1323,
+      1335,
+      1354,
+      1362,
+      1380,
+      1387,
+      1405,
+      1413,
+      1431,
+      1438,
+      1576,
+      1588,
+      1595,
+      1607,
+      1614,
+      1626,
+      1633,
+      1645,
+      1730,
+      1748,
+      1766,
+      1784,
+      1798,
+      1810,
+      1833,
+      2366,
+      2377,
+      2395,
+      2409,
+      2423,
+      2437,
+      2452,
+      2469,
+      2486,
+      2503,
+      2520,
+      2537,
+      2554,
+      2571,
+      2896,
+      2909,
+      2959,
+      2969,
+      2984,
+      2985,
+      3072,
+      3087,
+      3143,
+      3156,
+      3209,
+      3222,
+      3276,
+      3289,
+      3341,
+      3354,
+      3392,
+      3404,
+      3448,
+      3460,
+      3501,
+      3513,
+      3679
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/docs/validation/es-v0.16.6-qos-regressions.json": {
+    "action": "keep",
+    "blob": "6ed8de5040eb26813e8e36b0772b7448ef300549",
+    "category": "evidence",
+    "lines": [
+      1188,
+      1204,
+      1215,
+      1222,
+      1233,
+      1257,
+      1279,
+      1302,
+      1324,
+      1454,
+      1465,
+      1472,
+      1483,
+      1490,
+      1501,
+      1508,
+      1519,
+      1600,
+      1617,
+      1634,
+      1651,
+      1664,
+      1675,
+      1696,
+      2188,
+      2198,
+      2211,
+      2224,
+      2237,
+      2250,
+      2264,
+      2280,
+      2296,
+      2312,
+      2328,
+      2344,
+      2360,
+      2376
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/docs/validation/es-v0.16.6-vcpu-regressions.json": {
+    "action": "keep",
+    "blob": "419f0600d4bc38983b2869e526a6376c84cdb6f6",
+    "category": "evidence",
+    "lines": [
+      1670,
+      1680,
+      1689,
+      1699,
+      1707,
+      1731,
+      1754,
+      1778,
+      1942,
+      1952,
+      1961,
+      1971,
+      1980,
+      1990,
+      1999,
+      2009,
+      2117,
+      2136,
+      2155,
+      2174,
+      2189,
+      2202,
+      2231,
+      2805,
+      2817,
+      2832,
+      2847,
+      2862,
+      2877,
+      2892,
+      2914,
+      2936,
+      2958,
+      2980,
+      3002,
+      3025,
+      3043,
+      3061,
+      3079,
+      3097,
+      3115,
+      3133,
+      3151
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/docs/validation/es-v0.16.6.json": {
+    "action": "keep",
+    "blob": "3b219693de6441e2a1ee865396d9eeef13697e7b",
+    "category": "evidence",
+    "lines": [
+      432,
+      764,
+      1055,
+      1169,
+      1593,
+      1925,
+      2216,
+      2330
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/docs/validation/ethernet-v1-phase3d/bilan.json": {
+    "action": "keep",
+    "blob": "d9629a03fdf5134fb75e96423f87b4a30556fed3",
+    "category": "evidence",
+    "lines": [
+      2575
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/docs/validation/fusion-materiel-0180-stockage.json": {
+    "action": "keep",
+    "blob": "1228bca44c047a30562478d483ad6c3e41a8a020",
+    "category": "evidence",
+    "lines": [
+      136,
+      160,
+      183,
+      208,
+      234,
+      254,
+      255,
+      276,
+      302,
+      323,
+      347
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/docs/validation/fusion-smp-v0.17.0/diagnostic-incident.json": {
+    "action": "keep",
+    "blob": "4dbeee6a4326c83840fb619f68e0a62dabd8d2d1",
+    "category": "evidence",
+    "lines": [
+      5,
+      26,
+      27,
+      38,
+      44,
+      45,
+      46,
+      58,
+      64,
+      65,
+      66,
+      86,
+      92,
+      93,
+      94
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/docs/validation/fusion-smp-v0.17.0/fermetures-avant-publication.json": {
+    "action": "keep",
+    "blob": "e6d5a757f0a9a331e6e247d49595e62cca6c299e",
+    "category": "evidence",
+    "lines": [
+      18
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/docs/validation/fusion-smp-v0.17.0/phases-stockage.json": {
+    "action": "keep",
+    "blob": "7246ad54fba304760673a72ac123dcc647c8017f",
+    "category": "evidence",
+    "lines": [
+      12
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/docs/validation/fusion-smp-v0.17.0/reponses-stockage.json": {
+    "action": "keep",
+    "blob": "29ff7a1f281afa28a40acb681a2b17ece01e87c1",
+    "category": "evidence",
+    "lines": [
+      16
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/docs/validation/fusion-smp-v0.17.0/reservations-endurance.json": {
+    "action": "keep",
+    "blob": "d45f045c7bcade5364e77036d7f4cb8a52545c53",
+    "category": "evidence",
+    "lines": [
+      47
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/docs/validation/fusion-smp-v0.17.0/stockage.json": {
+    "action": "keep",
+    "blob": "cea6719f2685f383fdf5fcd779e05518c6ea31f2",
+    "category": "evidence",
+    "lines": [
+      7,
+      11,
+      15,
+      1423,
+      1503,
+      1531,
+      1555,
+      1584
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/docs/validation/fusion-smp-v0.17.0/systeme.json": {
+    "action": "keep",
+    "blob": "62cb544afa2ade80bacd25567a295c19ecfb7417",
+    "category": "evidence",
+    "lines": [
+      39,
+      52
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/docs/validation/installation-utm-v0.15.0/resultats.json": {
+    "action": "keep",
+    "blob": "e655a0cc37a4dedc4e1d3a92395b498f6601558c",
+    "category": "evidence",
+    "lines": [
+      1045,
+      1046,
+      1054,
+      1055
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/docs/validation/integration-main-v0.16.6-livraison.json": {
+    "action": "keep",
+    "blob": "93985604f9d925ae6ef9bafa3e158955189ec844",
+    "category": "evidence",
+    "lines": [
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      224
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/docs/validation/ipv4-icmp/README.md": {
+    "action": "keep",
+    "blob": "9e00d132731c2e9ca85b0ac6c7caa9a6db12ab57",
+    "category": "document",
+    "lines": [
+      53
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/docs/validation/novafs-natif-v0.11.0.md": {
+    "action": "update",
+    "blob": "9d82eb82c6a3ebc0ad59cfab878777b83226efcc",
+    "category": "guide",
+    "lines": [
+      85,
+      99
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/docs/validation/nsh-audit-v0.16.3.md": {
+    "action": "update",
+    "blob": "f5ebc609a8d8294119fe1676088c9f3d235b6c6f",
+    "category": "guide",
+    "lines": [
+      91,
+      100,
+      101
+    ],
+    "links": [
+      {
+        "original": "../../../novaFS/lab/p51-validation-suites.py",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/lab/p51-validation-suites.py"
+      }
+    ],
+    "scope": "02B"
+  },
+  "novaOS/docs/validation/nsh-novafs-6f/reproduction.md": {
+    "action": "keep",
+    "blob": "55e153e58b09b015ddee0794aef31dfb6e85fb49",
+    "category": "document",
+    "lines": [
+      22
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/docs/validation/nvme-phase3-compatibilite.json": {
+    "action": "keep",
+    "blob": "dc40b02f5d16fd4f92ada120bd9c31b7162e759a",
+    "category": "evidence",
+    "lines": [
+      26,
+      27,
+      39,
+      459
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/docs/validation/preparation-novafs-v0.11.0.md": {
+    "action": "update",
+    "blob": "47cc845560d367e5f8a3032f0464749028a9d043",
+    "category": "guide",
+    "lines": [
+      29
+    ],
+    "links": [
+      {
+        "original": "../../../novaFS/docs/novafs-coeur-portable.md",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/docs/novafs-coeur-portable.md"
+      }
+    ],
+    "scope": "02B"
+  },
+  "novaOS/docs/validation/reservations-dma-v0.17.0/regressions.json": {
+    "action": "keep",
+    "blob": "e08e2afdc3521cb604c424c590fb2773c571b82d",
+    "category": "evidence",
+    "lines": [
+      19,
+      34,
+      49,
+      64,
+      79,
+      110,
+      128
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/docs/validation/smp-phase4-regressions-v0.17.0.json": {
+    "action": "keep",
+    "blob": "3a33340e981f9357c402ca2e02a4daf034a9dda9",
+    "category": "evidence",
+    "lines": [
+      41,
+      54,
+      108,
+      121,
+      209,
+      224,
+      281,
+      294,
+      339,
+      351,
+      359,
+      15180
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/docs/validation/socle-reseau/README.md": {
+    "action": "keep",
+    "blob": "c1fe9a59cb05b33439d2d6bf42ec84cdcc5bb35e",
+    "category": "document",
+    "lines": [
+      50
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/docs/validation/stockage-v0.16.7/regressions.json": {
+    "action": "keep",
+    "blob": "a5906f204ed2de627c1f025577a18647f41c63b6",
+    "category": "evidence",
+    "lines": [
+      11,
+      21,
+      31,
+      41,
+      663,
+      666,
+      690,
+      692,
+      716,
+      719,
+      743,
+      745,
+      905,
+      915,
+      925,
+      935,
+      945,
+      955,
+      965,
+      975,
+      1071,
+      1091,
+      1111,
+      1131,
+      1184,
+      1198,
+      1225,
+      1840,
+      1853,
+      1872,
+      1888,
+      1904,
+      1920,
+      1937,
+      1956,
+      1975,
+      1994,
+      2013,
+      2032,
+      2051,
+      2070
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/docs/validation/v025-r05-msi/reproduire.md": {
+    "action": "keep",
+    "blob": "533a6027e1dace0373a60da9ce6dc58e2c65235f",
+    "category": "document",
+    "lines": [
+      354
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/docs/validation/vi-v0.16.4-groupe.json": {
+    "action": "keep",
+    "blob": "41009a7029b01ab088ad941e046bfbe626b0114f",
+    "category": "evidence",
+    "lines": [
+      4,
+      713,
+      1429
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/docs/vi-v0.16.0.md": {
+    "action": "update",
+    "blob": "78c550d5e3e9f9c1e9ab42f29b06bfe97c5a4f3b",
+    "category": "guide",
+    "lines": [
+      47
+    ],
+    "links": [
+      {
+        "original": "../../novaFS/docs/novafs-p9-ancres-dechirees.md",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/docs/novafs-p9-ancres-dechirees.md"
+      }
+    ],
+    "scope": "02B"
+  },
+  "novaOS/docs/vi-v0.16.4-lecture-groupee.md": {
+    "action": "update",
+    "blob": "448fe24f09d2d721981dd66f2c3897997dcb2fa3",
+    "category": "guide",
+    "lines": [
+      12,
+      83,
+      93
+    ],
+    "links": [
+      {
+        "original": "../../novaFS/src/fs.rs",
+        "pinned": "https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/src/fs.rs"
+      }
+    ],
+    "scope": "02B"
+  },
+  "novaOS/docs/vi-v0.16.4.md": {
+    "action": "update",
+    "blob": "30c3d228b0c1c948d754f3fac880e08cf9596c1a",
+    "category": "guide",
+    "lines": [
+      111,
+      126,
+      127
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/kernel/build.rs": {
+    "action": "keep",
+    "blob": "323a18921a3a18539089df2d745dfc31ec53296d",
+    "category": "build",
+    "lines": [
+      316,
+      317
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/kernel/src/sched/process/storage.rs": {
+    "action": "keep",
+    "blob": "7c0126f0e58807a1a7d995d670c118e9dd04ecfc",
+    "category": "trace",
+    "lines": [
+      400
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/libs/catalogue-pilotes/comparer.py": {
+    "action": "keep",
+    "blob": "8a655a0fa090090556b1256ef42fb38b0290b255",
+    "category": "revision",
+    "lines": [
+      52
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/libs/gestionnaire-pilotes/qualifier.py": {
+    "action": "keep",
+    "blob": "6aec7330d861d2815429fa15c00d31272d9593d2",
+    "category": "campaign",
+    "lines": [
+      85
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/scripts/licences_service.py": {
+    "action": "update",
+    "blob": "88463c4478ee7db2d015f9465eadc6ee7fcf7ee1",
+    "category": "notice",
+    "lines": [
+      38
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/scripts/session_cli.py": {
+    "action": "keep",
+    "blob": "3a432dadac294f92e4c624b59afb0355fc6f4b3a",
+    "category": "build",
+    "lines": [
+      12,
+      53
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/tests/atomicite_ancres.py": {
+    "action": "keep",
+    "blob": "b23957e5c8bd247367c9e0b0d4548a58b10dc001",
+    "category": "harness",
+    "lines": [
+      36
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/tests/cache_stockage.sh": {
+    "action": "keep",
+    "blob": "a651d02d448ddd7a9b890570e081ae6a2e626c43",
+    "category": "harness",
+    "lines": [
+      11,
+      12
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/tests/cli.py": {
+    "action": "keep",
+    "blob": "3f622d9b446ec4386345fd12c5edd3e009a8b087",
+    "category": "trace",
+    "lines": [
+      155
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/tests/cli_p9.py": {
+    "action": "keep",
+    "blob": "33e84ccd58e9e1f0938be84b592857ec3d1709f3",
+    "category": "harness",
+    "lines": [
+      18,
+      86
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/tests/compat_rust.py": {
+    "action": "keep",
+    "blob": "cdf0274f035ac4504352b0ae35cfc053024ccad0",
+    "category": "revision",
+    "lines": [
+      40,
+      104
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/tests/ethernet_pci/invite.py": {
+    "action": "keep",
+    "blob": "ab5213f3557bd55e24251f8ad347d4b72676562d",
+    "category": "revision",
+    "lines": [
+      33,
+      35
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/tests/ethernet_v1/bilan_phase3e.py": {
+    "action": "keep",
+    "blob": "0af0dabcd25e37471eece1fd17f07bbf237f8d21",
+    "category": "external",
+    "lines": [
+      168
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/tests/ethernet_v1/bilan_retrait_duo.py": {
+    "action": "keep",
+    "blob": "5cfbcbbe61873d5dd0271906da5f1df1b1943664",
+    "category": "external",
+    "lines": [
+      102,
+      214,
+      217
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/tests/ethernet_v1/performance.py": {
+    "action": "keep",
+    "blob": "d2bd975ebc2f1fa9685ec7f4b25224441e13d026",
+    "category": "external",
+    "lines": [
+      26
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/tests/ethernet_v1/port_construire_q35.py": {
+    "action": "keep",
+    "blob": "54d74dfb52bd318c909f74702193458499eb4974",
+    "category": "revision",
+    "lines": [
+      95,
+      97
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/tests/ethernet_v1/port_qemu.py": {
+    "action": "keep",
+    "blob": "033a35267d08e39db319f0876c2a6e1b8bc97bb5",
+    "category": "revision",
+    "lines": [
+      606
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/tests/ethernet_v1/rejouer_phase3d.py": {
+    "action": "keep",
+    "blob": "274be4f9c399024c5440e8b4af0570e79c8a1faf",
+    "category": "external",
+    "lines": [
+      36
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/tests/ethernet_v1/rejouer_phase3e.py": {
+    "action": "keep",
+    "blob": "6bb452f3f6beb874af1fe9214e50b0a59b2df355",
+    "category": "external",
+    "lines": [
+      50
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/tests/exec_ticket_tmp.py": {
+    "action": "keep",
+    "blob": "90c165579820440270aaba6e2914df7658054211",
+    "category": "harness",
+    "lines": [
+      27
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/tests/fichiers.py": {
+    "action": "keep",
+    "blob": "f5bfdcd83b9e5a667bbb2e765aebc261e5b6ff14",
+    "category": "harness",
+    "lines": [
+      15
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/tests/fixtures/io-0166-plages.patch": {
+    "action": "keep",
+    "blob": "9a3b9ac7386823cd590552422ba58a656bc237f1",
+    "category": "evidence",
+    "lines": [
+      987,
+      988,
+      989,
+      990,
+      2011,
+      2012
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/tests/fixtures/io-0166-prototype.patch": {
+    "action": "keep",
+    "blob": "36d294b8c115f1695ea402ae39b42378d96e32cb",
+    "category": "evidence",
+    "lines": [
+      128,
+      129,
+      161,
+      162,
+      174,
+      175,
+      216,
+      217,
+      218,
+      854,
+      855
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/tests/gestionnaire_4d/objets.py": {
+    "action": "keep",
+    "blob": "6c79d2a24735f7ed1970f7337c48b5a1ddaceb96",
+    "category": "revision",
+    "lines": [
+      31
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/tests/gestionnaire_4e1/controleur.py": {
+    "action": "keep",
+    "blob": "59c1ef90c5b498ec50eb9f24211ad84f5b1c7aaa",
+    "category": "external",
+    "lines": [
+      47
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/tests/gestionnaire_4e1/hotes.py": {
+    "action": "keep",
+    "blob": "51443aaa66d02b5f4df91bb3c5be6f468acee1b6",
+    "category": "campaign",
+    "lines": [
+      23
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/tests/gestionnaire_4e1/preuves.py": {
+    "action": "keep",
+    "blob": "acdfc7088f0402b46d7011c368865f4ef6e60b38",
+    "category": "revision",
+    "lines": [
+      65
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/tests/gestionnaire_4f/double.py": {
+    "action": "keep",
+    "blob": "5a14636cda49d9f3f65aa8f95966581c758c092e",
+    "category": "external",
+    "lines": [
+      130
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/tests/gestionnaire_4f/hotes.py": {
+    "action": "keep",
+    "blob": "1d5d11bf1b0538efe84a6db0d112e026af23d3dc",
+    "category": "campaign",
+    "lines": [
+      71
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/tests/gestionnaire_4f/preuves.py": {
+    "action": "keep",
+    "blob": "1ba8bde4db43f904f43668de34788f6dbb7697a8",
+    "category": "external",
+    "lines": [
+      220
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/tests/integration_interfaces.py": {
+    "action": "keep",
+    "blob": "d3e2b23747e7b90638fca714ee882a0ff6e213de",
+    "category": "trace",
+    "lines": [
+      242
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/tests/integration_main_grille.py": {
+    "action": "keep",
+    "blob": "114a4862861259d4accc06158df9b8c03717dadb",
+    "category": "campaign",
+    "lines": [
+      45
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/tests/integration_main_performances.py": {
+    "action": "keep",
+    "blob": "07955f07d1dcbaedd60db1a0f604cdc439ac39df",
+    "category": "revision",
+    "lines": [
+      27,
+      28
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/tests/ipc_phase4_ablations.py": {
+    "action": "keep",
+    "blob": "3b71484d3d41b7f5b52a0bb77ee6a37c41acfe18",
+    "category": "revision",
+    "lines": [
+      39,
+      40
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/tests/ipc_phase4_performances.py": {
+    "action": "keep",
+    "blob": "110e4976ba9b8945ec45ae76ac80c2466a5616fd",
+    "category": "revision",
+    "lines": [
+      31,
+      32
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/tests/ipc_phase4_sites.py": {
+    "action": "keep",
+    "blob": "f00ee7b3020f0814aa4d6f8eb1a7bdefa0d662b4",
+    "category": "revision",
+    "lines": [
+      43,
+      44
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/tests/journal_stockage.sh": {
+    "action": "keep",
+    "blob": "6db05b96fb09265b1811bd6a5ab3ecf8c28b594e",
+    "category": "harness",
+    "lines": [
+      11,
+      12
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/tests/killer_e2400/hotes.py": {
+    "action": "keep",
+    "blob": "7cc51093a3f06273094563a346f261959273c0b0",
+    "category": "campaign",
+    "lines": [
+      55
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/tests/killer_e2400/hotes_5b.py": {
+    "action": "keep",
+    "blob": "edcc2cde79e4742313da319ab7d159ae88cca10b",
+    "category": "campaign",
+    "lines": [
+      40
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/tests/killer_e2400/invite.py": {
+    "action": "keep",
+    "blob": "31dab4ede44000c62f72c1a0a3480b9ecebc9158",
+    "category": "revision",
+    "lines": [
+      36
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/tests/novafs_t3/campaign.sh": {
+    "action": "keep",
+    "blob": "a5139d064c159e9b6d8da96cc0fe95e88948bd2b",
+    "category": "campaign",
+    "lines": [
+      17
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/tests/novafs_t3/host.sh": {
+    "action": "keep",
+    "blob": "610ed6408e821b73fa72956d1d7d8d7e4bd9be61",
+    "category": "campaign",
+    "lines": [
+      15,
+      18,
+      19,
+      23,
+      24
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/tests/novafs_t4/campaign.sh": {
+    "action": "keep",
+    "blob": "8331e574e6a0214286220c378d4057d41af9c868",
+    "category": "campaign",
+    "lines": [
+      17,
+      22,
+      23,
+      24,
+      25,
+      28
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/tests/novafs_t4/environment.py": {
+    "action": "keep",
+    "blob": "f827e095423c8f0595669088439e1a62c81885ee",
+    "category": "campaign",
+    "lines": [
+      29
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/tests/novafs_t4/evidence.py": {
+    "action": "keep",
+    "blob": "0d6be92133515f3fe9c4a1506ba7cea9a932f8b9",
+    "category": "campaign",
+    "lines": [
+      119
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/tests/novafs_t4/reboot.py": {
+    "action": "keep",
+    "blob": "a8b26d16e927a3a807d5b07d345b55b73c4383e4",
+    "category": "campaign",
+    "lines": [
+      81
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/tests/novafs_t4/test_evidence.py": {
+    "action": "keep",
+    "blob": "3e6745c231e56203e38f1d3f9058e1f3f0c21bf4",
+    "category": "campaign",
+    "lines": [
+      17
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/tests/novafs_t4/verify.py": {
+    "action": "keep",
+    "blob": "7c9981c4702411b4da4e6447196e67813ab87e07",
+    "category": "revision",
+    "lines": [
+      17
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/tests/novafs_t5/campaign.sh": {
+    "action": "keep",
+    "blob": "f82f9e0abbcf7d407aefc6a1406da8cc52dadf30",
+    "category": "campaign",
+    "lines": [
+      20,
+      21,
+      24,
+      26
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/tests/novafs_t5/meters.py": {
+    "action": "keep",
+    "blob": "2e5f7976b1049c4d068e1677a1092d27454a52ff",
+    "category": "revision",
+    "lines": [
+      27,
+      33
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/tests/novafs_t5/trace_before.py": {
+    "action": "keep",
+    "blob": "5854ad0f4d7da8159b162a4a9330694512b55e7c",
+    "category": "revision",
+    "lines": [
+      17
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/tests/novafs_t6/prepare.py": {
+    "action": "keep",
+    "blob": "a069e8e8758053b36fc6bf0af51b0781bf0788c2",
+    "category": "revision",
+    "lines": [
+      11
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/tests/nsh_6e/legacy.sh": {
+    "action": "keep",
+    "blob": "29ef632170110547a2468eff0214340e0c282d0f",
+    "category": "campaign",
+    "lines": [
+      9
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/tests/nsh_6f/host.sh": {
+    "action": "keep",
+    "blob": "2e6ea3cbb8849d4548a29316933ab2d356f7909b",
+    "category": "campaign",
+    "lines": [
+      27
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/tests/nsh_6f/meters.sh": {
+    "action": "keep",
+    "blob": "ffdfb390a2d3eababf0eedc7c5db0380810135dd",
+    "category": "revision",
+    "lines": [
+      14
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/tests/nsh_6f/read_meter.py": {
+    "action": "keep",
+    "blob": "72e9dc2ecca5a85a674dd0108795b9a24c5ac15d",
+    "category": "trace",
+    "lines": [
+      7
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/tests/nsh_6f1/campaign.sh": {
+    "action": "keep",
+    "blob": "0627a0b5cd98f13c5d27bdb827704d44e46fb176",
+    "category": "campaign",
+    "lines": [
+      16
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/tests/nsh_scripts.py": {
+    "action": "keep",
+    "blob": "004bb0b75774ab7208e8f60c47f8d7306b6dc2ac",
+    "category": "trace",
+    "lines": [
+      153
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/tests/profondeur_p8.py": {
+    "action": "keep",
+    "blob": "e44b1998a411d078bfb91b111a0ec27e89cfaca1",
+    "category": "harness",
+    "lines": [
+      92
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/tests/publication_conditionnelle.py": {
+    "action": "keep",
+    "blob": "3d4d18365a32fc7bce60e6bdd2bf90d2208d88a1",
+    "category": "harness",
+    "lines": [
+      23
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/tests/reconstruire_es_0166.py": {
+    "action": "keep",
+    "blob": "a7469deef04e6b7de2bf98d250a22595656eeed9",
+    "category": "revision",
+    "lines": [
+      120,
+      121,
+      125,
+      126,
+      153,
+      154
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/tests/saturation_lot.py": {
+    "action": "keep",
+    "blob": "29859e1f1a30cb5a1e45626e509e7ad85def0c2a",
+    "category": "revision",
+    "lines": [
+      110,
+      111
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/tests/services_config_stockage.sh": {
+    "action": "keep",
+    "blob": "14d4f0d0663dac96de90186a0b4dd81ec261380f",
+    "category": "harness",
+    "lines": [
+      11,
+      12
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/tests/smp_phase4_regressions.py": {
+    "action": "keep",
+    "blob": "f12e91e550d22811121f74b96adf3cf2eabdefd0",
+    "category": "campaign",
+    "lines": [
+      24,
+      33
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/tests/stockage_smp_montage.py": {
+    "action": "keep",
+    "blob": "57306b4f2b3383da066cb156085e4fac084bd359",
+    "category": "revision",
+    "lines": [
+      23,
+      24
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/tests/tmp_prive.py": {
+    "action": "keep",
+    "blob": "2affbc6eb7d33cb66d0c5fe94d53bc7c810f73be",
+    "category": "harness",
+    "lines": [
+      89
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/tests/tmp_prive_cli.py": {
+    "action": "keep",
+    "blob": "573b4124f946e86d83e231331ebd9037af3fe2ec",
+    "category": "harness",
+    "lines": [
+      21
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/tests/tmp_prive_stockage.sh": {
+    "action": "keep",
+    "blob": "eed9326590659c758d70abfe050d2bf460eff816",
+    "category": "harness",
+    "lines": [
+      11,
+      12
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/tests/vi_ipc_sauvegarde.py": {
+    "action": "keep",
+    "blob": "98ff2cb144e322bacbba7f913d8fc8ebb46a99b6",
+    "category": "trace",
+    "lines": [
+      12
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/user/novaauth/Cargo.toml": {
+    "action": "keep",
+    "blob": "fabade1b7fb83fc63aa7409bd93fb1abb84bf898",
+    "category": "build",
+    "lines": [
+      17
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/user/novaauth/service/exec_admission_profile.py": {
+    "action": "keep",
+    "blob": "a747f3140461a666321f64c713e5e5968a25908e",
+    "category": "campaign",
+    "lines": [
+      22
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/user/novaauth/service/flux_qemu.py": {
+    "action": "keep",
+    "blob": "6330bf48889ae06db20699bedc9ef15c02117d19",
+    "category": "trace",
+    "lines": [
+      27
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/user/novaauth/service/profile.py": {
+    "action": "keep",
+    "blob": "e9455e3c2dcb417e5b424e34ac1e0454ccf200ce",
+    "category": "revision",
+    "lines": [
+      27
+    ],
+    "links": [],
+    "scope": "02B"
+  },
+  "novaOS/user/novafs/Cargo.toml": {
+    "action": "keep",
+    "blob": "19aeaf5249aff62fab2c9ce69ae9693d7050617d",
+    "category": "build",
+    "lines": [
+      30
+    ],
+    "links": [],
+    "scope": "02B"
+  }
+}

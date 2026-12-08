@@ -65,3 +65,5 @@ L’archive publiée contient les traces UART, les fiches QEMU, les résultats e
 | `campagne-complete.tar.gz`, copie locale indépendante | 299 | `581686c36540d3bfffb1c9603a107b03f7278b1ca98537cd88e47f05696ccc7f` |
 
 Les essais de mise au point font partie de l’archive locale complète. Le premier banc incluait dans la sortie de `head` les traces du retrait du `tmp` écrites sur la même UART. Un passage suivant a détecté une lecture de 704 octets demandée pour une fenêtre de 640 octets. La longueur est désormais calculée sur le tampon réel, et le test compare toute la sortie au contenu attendu, y compris pour le fichier vide. Les quatre profils publiés utilisent le commit corrigé.
+
+> Pour reproduire cette recette, utiliser sa révision historique. Pour une construction actuelle, utiliser l’[assemblage verrouillé](../../components/raccordement/novafs/retrait/README.md).

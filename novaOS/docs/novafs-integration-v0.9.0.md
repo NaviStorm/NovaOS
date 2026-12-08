@@ -14,7 +14,7 @@ La base est `3294ebf48849de02b97e57b6990205ed66b891dd` sur `main`. Le manifeste 
 | Stockage invité | Le firmware lit le CD pour charger Limine. Après transfert au noyau, il manque un pilote et un service bloc accessibles aux processus. Le service annonce l’inventaire réellement disponible. |
 | Moteur hôte | Le trait `Device` manipule déjà des blocs de 4 Kio et un flush explicite. Son contrat de verrou expose `std::sync::Arc<Mutex<()>>`. L’erreur d’E/S encapsule `std::io::Error`. Le laboratoire utilise `FileExt`, `File::sync_all` et des fichiers Darwin. La source d’entropie de l’adaptateur hôte appelle `getrandom`. |
 
-Sources de l’audit. [Processus et collecte](../kernel/src/sched/process.rs) · [Pages utilisateur](../kernel/src/memory/user.rs) · [Appels natifs](../abi/native.rs) · [Transport et validation des tampons](../kernel/src/sched/process/ipc/traffic.rs) · [Interface Device](../../novaFS/src/lib.rs) · [Adaptateur fichier](../../novaFS/lab/device.rs) · [Entropie](../../novaFS/src/crypto.rs)
+Sources de l’audit. [Processus et collecte](../kernel/src/sched/process.rs) · [Pages utilisateur](../kernel/src/memory/user.rs) · [Appels natifs](../abi/native.rs) · [Transport et validation des tampons](../kernel/src/sched/process/ipc/traffic.rs) · [Interface Device](https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/src/lib.rs) · [Adaptateur fichier](https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/lab/device.rs) · [Entropie](https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/src/crypto.rs)
 
 ## Autorité et cycle de vie
 
@@ -44,7 +44,7 @@ Les statuts sont 0 pour succès, 1 pour trame invalide, 2 pour opération inconn
 
 Le prochain prérequis d’E/S serait un service bloc capable de rendre séparément « écriture acceptée » et « synchronisation confirmée ». Un adaptateur invité devra préserver les deux barrières transactionnelles et traiter les issues indéterminées. Le découplage du moteur requiert des erreurs portables, des collections et allocations utilisateur bornées, une exclusion de mutation indépendante de Darwin et une source d’entropie adaptée. Un transfert de page ou une fragmentation explicitement spécifiée sera nécessaire pour faire passer un bloc de 4 Kio par un transport à messages de 128 octets.
 
-Les opérations de données, la gestion des clés, les snapshots, les clones, LZ4, les exports et le scrub restent ceux du prototype NovaFS 0.9.12 sur macOS. Cette version du service transporte uniquement des informations de session. Le binaire invité n’ouvre aucune image et ne reçoit aucune clé. La qualification du stockage durable et de son format reste celle du moteur hôte. [Prototype NovaFS](../../novaFS/README.md)
+Les opérations de données, la gestion des clés, les snapshots, les clones, LZ4, les exports et le scrub restent ceux du prototype NovaFS 0.9.12 sur macOS. Cette version du service transporte uniquement des informations de session. Le binaire invité n’ouvre aucune image et ne reçoit aucune clé. La qualification du stockage durable et de son format reste celle du moteur hôte. [Prototype NovaFS](https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/README.md)
 
 ## Validation QEMU
 

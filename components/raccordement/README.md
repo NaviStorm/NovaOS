@@ -2,7 +2,7 @@
 
 [English](README.en.md) · [Qualification et inventaire](bilan.md) · [Verrou](../novacoreutils.lock.json)
 
-NovaCoreUtils fournit les commandes migrées. Cette branche propose aussi le [raccordement NovaFS](novafs/README.md) par [verrou distinct](../novafs.lock.json). Le [bilan 01B](bilan.md) décrit la qualification antérieure. Le retrait des sources NovaFS historiques attend la décision MOE.
+NovaCoreUtils fournit les commandes migrées. Cette branche propose aussi le [raccordement NovaFS](novafs/README.md) par [verrou distinct](../novafs.lock.json). Le [bilan 01B](bilan.md) décrit la qualification antérieure. Le [lot 02C](novafs/retrait/README.md) retire la copie historique. Les commandes qui lisent `novaFS/` partent de l’assemblage. Les recettes figées gardent leur révision d’origine.
 
 ### Construction hors ligne
 

@@ -26,3 +26,5 @@ python3 -B novaOS/tests/compat_rust.py x86_64
 ```
 
 L’option `--host` accepte un autre chemin vers le même oracle hôte NovaFS v0.9.13. Chaque invocation génère un relevé JSON sous `novaOS/build/matrice-rust/`. Les journaux UART sont conservés sous `novaOS/build/cli-<isa>-512-sdk-<révision>.serial`.
+
+> Pour reproduire cette recette, utiliser sa révision historique. Pour une construction actuelle, utiliser l’[assemblage verrouillé](../../components/raccordement/novafs/retrait/README.md).

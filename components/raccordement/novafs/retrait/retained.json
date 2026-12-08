@@ -1,0 +1,1422 @@
+{
+  ".gitignore": {
+    "action": "update",
+    "original_blob": "c9a2c430d5d089437e93386bdb8dd5b25915401c"
+  },
+  "AGENTS.md": {
+    "action": "update",
+    "original_blob": "5348b2c569da7fd47698730e0d9baddba624f172"
+  },
+  "README.md": {
+    "action": "update",
+    "original_blob": "efaa3922e56213ebb56d259d16f86c2707a36f18"
+  },
+  "components/novacoreutils.lock.json": {
+    "action": "keep",
+    "original_blob": "55c9607bfe4c15be4aa8871882490d5b75b653e3"
+  },
+  "components/novacoreutils.py": {
+    "action": "keep",
+    "original_blob": "24760dde8cc12c38733452cc022f791580d700fd"
+  },
+  "components/novafs.lock.json": {
+    "action": "keep",
+    "original_blob": "7ba963373ae5812d50354e3763dee8af242704ce"
+  },
+  "components/novafs_source.py": {
+    "action": "keep",
+    "original_blob": "cbf6fe51f43cab23fa3a23e3fb440b3f18c32dc3"
+  },
+  "components/raccordement/README.en.md": {
+    "action": "update",
+    "original_blob": "979027a0b6471926f9b75df5cafdaac2386e45dc"
+  },
+  "components/raccordement/README.md": {
+    "action": "update",
+    "original_blob": "3d1cee85dbf489b7eb9a720591b7848b54ef2119"
+  },
+  "components/raccordement/novafs/README.en.md": {
+    "action": "update",
+    "original_blob": "3f559410e0aac73e58a2422ab079054eab0b103e"
+  },
+  "components/raccordement/novafs/README.md": {
+    "action": "update",
+    "original_blob": "c6200bfdc2f6c9d5e83cc16f47bb2da25ab1408d"
+  },
+  "components/raccordement/novafs/compare.py": {
+    "action": "keep",
+    "original_blob": "6575551562a3699dded0791c067e1c11a648505b"
+  },
+  "components/raccordement/novafs/evidence.json": {
+    "action": "keep",
+    "original_blob": "2d7cabadb15dd69713244a15266a30a25c494f3e"
+  },
+  "components/raccordement/novafs/interfaces.py": {
+    "action": "keep",
+    "original_blob": "1e4f64ff691f3f46aae092270307def5215847e4"
+  },
+  "components/raccordement/novafs/references.json": {
+    "action": "keep",
+    "original_blob": "e85530d8b75dfb80e10371c777eb77fc0d6847db"
+  },
+  "components/raccordement/novafs/reproduce.md": {
+    "action": "keep",
+    "original_blob": "c5b5705e54bc8d8e2e4e4c2879a6c7a6376687fb"
+  },
+  "components/test_novacoreutils.py": {
+    "action": "keep",
+    "original_blob": "67477e9776096e91847f7a3c4d2a3c440a16455c"
+  },
+  "novaOS/AGENTS.md": {
+    "action": "update",
+    "original_blob": "58a1626cb6a8b3ae5694fb118162d83461cf1117"
+  },
+  "novaOS/Cargo.lock": {
+    "action": "keep",
+    "original_blob": "06dd63a92f98f311c444ff5e362fe445d724c241"
+  },
+  "novaOS/Cargo.toml": {
+    "action": "keep",
+    "original_blob": "a7a696b29dbcb5eb75f58af0c49fc22971bf9306"
+  },
+  "novaOS/Makefile": {
+    "action": "keep",
+    "original_blob": "2dacce7acf48e2f9b6b3c91f0b638a5c56a29a15"
+  },
+  "novaOS/abi/.gitattributes": {
+    "action": "keep",
+    "original_blob": "6183ad146ef45362497eebf44f48e55c217a73e7"
+  },
+  "novaOS/abi/block.rs": {
+    "action": "keep",
+    "original_blob": "752c5eb7f62f1cf8ddc68f28b649bb611d373571"
+  },
+  "novaOS/abi/block_stream.rs": {
+    "action": "keep",
+    "original_blob": "ceae9598acae30925f0632bffc4ae3771d708480"
+  },
+  "novaOS/abi/bulk_call.rs": {
+    "action": "keep",
+    "original_blob": "9762f5e2e7aa3e90aa3f2e15f0ad7a124ef0a239"
+  },
+  "novaOS/abi/cache.rs": {
+    "action": "keep",
+    "original_blob": "8b50d5869a28f4df97c478a20cf71b2fbd8dc681"
+  },
+  "novaOS/abi/file_tx.rs": {
+    "action": "keep",
+    "original_blob": "b2f1d63334885e1dd910109e1db46f5628e73528"
+  },
+  "novaOS/abi/files.rs": {
+    "action": "keep",
+    "original_blob": "58094e009af85ad1c89a04c015a0659ff5532126"
+  },
+  "novaOS/abi/generated/block.rs": {
+    "action": "keep",
+    "original_blob": "47391e5324292cd0bdc14100d720106880aa0c03"
+  },
+  "novaOS/abi/generated/cache.rs": {
+    "action": "keep",
+    "original_blob": "0854ef237bdb6385f2e41a99ecdb5f32125f9262"
+  },
+  "novaOS/abi/generated/instances.rs": {
+    "action": "keep",
+    "original_blob": "7262e1427915996e4a7774ef7c9838df3f108fca"
+  },
+  "novaOS/abi/generated/nova_abi.h": {
+    "action": "keep",
+    "original_blob": "e689cfe320bd144e63c0b778b05e05151705589f"
+  },
+  "novaOS/abi/generated/terminal.rs": {
+    "action": "keep",
+    "original_blob": "36a74d0d11807cdba0c7af4a8ab282ddfe1041fb"
+  },
+  "novaOS/abi/generated/tmp.rs": {
+    "action": "keep",
+    "original_blob": "952cbaa8ebaec028c5a07a37ee037d674cef037d"
+  },
+  "novaOS/abi/input.rs": {
+    "action": "keep",
+    "original_blob": "de1009695de019509e6dbc266e8fff18de616b46"
+  },
+  "novaOS/abi/installation.rs": {
+    "action": "keep",
+    "original_blob": "109c2dcefd34903cbd6a9935c38a7d0cecc6cbb4"
+  },
+  "novaOS/abi/instances.rs": {
+    "action": "keep",
+    "original_blob": "9928a5022a2773a481468719791d90cbf22fa381"
+  },
+  "novaOS/abi/native.rs": {
+    "action": "keep",
+    "original_blob": "7da4a6e25ea0dcb350d344ba35d2f757af621569"
+  },
+  "novaOS/abi/native.rs.in": {
+    "action": "keep",
+    "original_blob": "61f9f29678e49c08147ad96d4ecf7794d8c95575"
+  },
+  "novaOS/abi/net_auto.rs": {
+    "action": "keep",
+    "original_blob": "5bd04a59f64794772f78b668db608bf3da10674a"
+  },
+  "novaOS/abi/net_config.rs": {
+    "action": "keep",
+    "original_blob": "8fce3ffff02a427ad77f3ea3aa2f15b4309f9e18"
+  },
+  "novaOS/abi/service_caps.rs": {
+    "action": "keep",
+    "original_blob": "40a668ced1703cd293d233b5cac673f939740f36"
+  },
+  "novaOS/abi/service_process.rs": {
+    "action": "keep",
+    "original_blob": "b1f656e75e1be1ec2e3b473b93bf9bda4c1f6da7"
+  },
+  "novaOS/abi/services.toml": {
+    "action": "keep",
+    "original_blob": "c2c3a8d7850ecbc0d2330998d89b71f1c249faba"
+  },
+  "novaOS/abi/syscalls.toml": {
+    "action": "keep",
+    "original_blob": "619208dfbcd5927fae54d5cea35a1ad1b887f2c6"
+  },
+  "novaOS/abi/tcp.rs": {
+    "action": "keep",
+    "original_blob": "46e3de49198649a16277d36056d3b6b1852a1c23"
+  },
+  "novaOS/abi/terminal.rs": {
+    "action": "keep",
+    "original_blob": "9f4f2532d30a5dd5548490d21a1c81c80d1fd205"
+  },
+  "novaOS/abi/tmp.rs": {
+    "action": "keep",
+    "original_blob": "3f84c942292ac46ef17601f56625172d5c7c6569"
+  },
+  "novaOS/abi/udp.rs": {
+    "action": "keep",
+    "original_blob": "f0faa6ce8ffb0069bb1908aee167ca328833e1e5"
+  },
+  "novaOS/boot/diagnostic-5k/README.md": {
+    "action": "keep",
+    "original_blob": "4fc65ddbd51caf560fe9ad217f83db2470fd2663"
+  },
+  "novaOS/boot/diagnostic-5k/rejouer-stockage.sh": {
+    "action": "keep",
+    "original_blob": "1ca808e85148182b947981ba5e49dd58c2a13877"
+  },
+  "novaOS/boot/diagnostic-5l/README.md": {
+    "action": "keep",
+    "original_blob": "ed85603f9e7967f7f5174fbadf64ef20cbc5dd34"
+  },
+  "novaOS/boot/diagnostic-5l/rejouer-stockage.sh": {
+    "action": "keep",
+    "original_blob": "1120e9ab48025ad091c3474c9fd43398f421bf2a"
+  },
+  "novaOS/boot/diagnostic-5o/construire.py": {
+    "action": "keep",
+    "original_blob": "df2068cb9864c2b8f04a7d0f1eee0fc85cee3548"
+  },
+  "novaOS/boot/preparation-a8/comparer_arm.py": {
+    "action": "keep",
+    "original_blob": "0a0b2c86564003bcaa019ed3314aefa513003c2a"
+  },
+  "novaOS/docs/api-publiques/README.en.md": {
+    "action": "update",
+    "original_blob": "39d4e574ecd7bb21d20d2b6115c4bf5f9bbbbd67"
+  },
+  "novaOS/docs/api-publiques/README.md": {
+    "action": "update",
+    "original_blob": "7748f761bc356e50d42a201c96618b50771b04ac"
+  },
+  "novaOS/docs/api-publiques/catalogue/historique-natif.csv": {
+    "action": "keep",
+    "original_blob": "97c465bdc5c088420f891eef9f3dc815ccb70286"
+  },
+  "novaOS/docs/api-publiques/reference-locale.md": {
+    "action": "update",
+    "original_blob": "427b072f2d258faa350103cbdaefab6067dac8d6"
+  },
+  "novaOS/docs/api-publiques/reference/data/03.js": {
+    "action": "keep",
+    "original_blob": "3ba12b6a56992b1e82cb93619a835d329dcd59a8"
+  },
+  "novaOS/docs/api-publiques/reference/data/28.js": {
+    "action": "keep",
+    "original_blob": "aa4461529c7830d8fc655831481456cc13c3a6df"
+  },
+  "novaOS/docs/api-publiques/reference/data/30.js": {
+    "action": "keep",
+    "original_blob": "26f5bb983bc092ad506946391583bfca870835c1"
+  },
+  "novaOS/docs/api-publiques/reference/data/75.js": {
+    "action": "keep",
+    "original_blob": "cb5a20141626d94a4d68f8b6b34eea86c7ba4dbb"
+  },
+  "novaOS/docs/api-publiques/reference/data/ac.js": {
+    "action": "keep",
+    "original_blob": "f98c1877690b5af89792c0f0c60a76032c520cdb"
+  },
+  "novaOS/docs/api-publiques/reference/data/bf.js": {
+    "action": "keep",
+    "original_blob": "347ab8fe8b10b6924a7f3b00749d865c56d88579"
+  },
+  "novaOS/docs/api-publiques/reference/data/ef.js": {
+    "action": "keep",
+    "original_blob": "a38e83c6b8a45d3230539013a0b7ae6731c05560"
+  },
+  "novaOS/docs/api-publiques/reference/data/f5.js": {
+    "action": "keep",
+    "original_blob": "4ce6783850c599baa9a17d238e5f89f17a24c88d"
+  },
+  "novaOS/docs/api-publiques/reference/data/f7.js": {
+    "action": "keep",
+    "original_blob": "11f57f5bcd3f8c8cd3c1b67dfd7f96797378998f"
+  },
+  "novaOS/docs/api-publiques/reference/manuel.en.md": {
+    "action": "keep",
+    "original_blob": "ce62578eb60d3d3fadca48e0d8c7f63ba2862408"
+  },
+  "novaOS/docs/api-publiques/reference/manuel.fr.md": {
+    "action": "keep",
+    "original_blob": "32348f253f2f8891287766dfaac14809ac4cd29a"
+  },
+  "novaOS/docs/api-publiques/registre.csv": {
+    "action": "update",
+    "original_blob": "61dffcf8496e1fb57de33695b0c78164cbb3f1af"
+  },
+  "novaOS/docs/architecture-ethernet/phase3.md": {
+    "action": "keep",
+    "original_blob": "75c2aa18b968310bf85d45c89ad7832af45a6be8"
+  },
+  "novaOS/docs/audit-0220-abi-livraisons.md": {
+    "action": "update",
+    "original_blob": "a8bba51d5898d661c1ceb95f1ef2dd46b5fff08b"
+  },
+  "novaOS/docs/audit-0220-phase3-stockage.md": {
+    "action": "update",
+    "original_blob": "c2b153b15d42662f33a8699dc6a3641b89dd805c"
+  },
+  "novaOS/docs/bail-elf-reauthentification-v0.24.0.md": {
+    "action": "keep",
+    "original_blob": "dddf0c9e20b73de865e2fb2c2761326fec539cad"
+  },
+  "novaOS/docs/cache-prive-phase4-v0.21.0.md": {
+    "action": "update",
+    "original_blob": "451235e06ed41c408bfe9d9207806025f369beb4"
+  },
+  "novaOS/docs/capacites-services-v0.22.0.md": {
+    "action": "update",
+    "original_blob": "e5557ba8e61a19ce53ca69f1470ef2e8f10a5fb8"
+  },
+  "novaOS/docs/cli-v0.14.0.md": {
+    "action": "update",
+    "original_blob": "467525e5a30f61b9c31e0a0043dbd1e7382a9a76"
+  },
+  "novaOS/docs/cli-v0.15.1.md": {
+    "action": "update",
+    "original_blob": "6899dd0099a96cbc3fc600f99e3b006479c5c25f"
+  },
+  "novaOS/docs/cloture-0210/controles.json": {
+    "action": "keep",
+    "original_blob": "229395e90e6e8e8c651b974a8f76addfd09b3c14"
+  },
+  "novaOS/docs/cloture-0210/services-cache.md": {
+    "action": "update",
+    "original_blob": "7f53a603195537ac85443229a8170f8841216645"
+  },
+  "novaOS/docs/cloture-v0.22.0.md": {
+    "action": "keep",
+    "original_blob": "6249375ebdf445b2d61e0892a8432f54f89b4df2"
+  },
+  "novaOS/docs/compat-rust-sdk-v0.20.0.md": {
+    "action": "update",
+    "original_blob": "73945b3d737df8bd9d29d280a70f3a56c3ae9c50"
+  },
+  "novaOS/docs/documentation-v0.23.0-phase1.md": {
+    "action": "update",
+    "original_blob": "2fbe856ba17050c022ec5a98c971750e829ff317"
+  },
+  "novaOS/docs/documentation-v0.23.0-phase2.md": {
+    "action": "keep",
+    "original_blob": "96242ecdbc258c8926c9aed799c517cc8dbae17a"
+  },
+  "novaOS/docs/es-v0.16.5.md": {
+    "action": "update",
+    "original_blob": "07cd564106151f8c1c3fe9b75c7218fd8b94877c"
+  },
+  "novaOS/docs/es-v0.16.6-correctifs.md": {
+    "action": "update",
+    "original_blob": "d5d525171118ee9db96331fcd2c1a13fbc2b6687"
+  },
+  "novaOS/docs/es-v0.16.6-cpu.md": {
+    "action": "update",
+    "original_blob": "4bd4cebd4596f9737663d245f820c321b41fac76"
+  },
+  "novaOS/docs/es-v0.16.6-dma.md": {
+    "action": "update",
+    "original_blob": "c4f22f4ca9c09fca088c6a7e9d69af9c52d6c5ea"
+  },
+  "novaOS/docs/es-v0.16.6-integration-interfaces.md": {
+    "action": "keep",
+    "original_blob": "c2cac0db4742daa9c990b17939908c55d496d8c4"
+  },
+  "novaOS/docs/es-v0.16.6-integration.md": {
+    "action": "update",
+    "original_blob": "223d48de7ead1b74c18350878dc0e126058f9b62"
+  },
+  "novaOS/docs/es-v0.16.6-irq-qemu.md": {
+    "action": "update",
+    "original_blob": "680a26d6ec4707731486f218643897141a8a8246"
+  },
+  "novaOS/docs/es-v0.16.6-irq.md": {
+    "action": "update",
+    "original_blob": "23cf08b613856bd96da7a37d142b73f3571940f8"
+  },
+  "novaOS/docs/es-v0.16.6-negociation.md": {
+    "action": "keep",
+    "original_blob": "65f22ecc92deb341a07dc122f370cec32aa148fe"
+  },
+  "novaOS/docs/es-v0.16.6-plages.md": {
+    "action": "update",
+    "original_blob": "016b2235ae07874d236d6045021b084370aab63d"
+  },
+  "novaOS/docs/es-v0.16.6-qos.md": {
+    "action": "update",
+    "original_blob": "921c131bebc31ca4555e2d70c623c45086949ad1"
+  },
+  "novaOS/docs/es-v0.16.6-qualification.md": {
+    "action": "update",
+    "original_blob": "b29d34d11c2ca5903ef27d6cf85d740ec1f5ed75"
+  },
+  "novaOS/docs/es-v0.16.6-vcpu-qemu.md": {
+    "action": "update",
+    "original_blob": "084072ec6291dd032d9db46aeba465514ea4a331"
+  },
+  "novaOS/docs/es-v0.16.6.md": {
+    "action": "update",
+    "original_blob": "b30a0822106a1d471d2e248fa54ef574783a62a6"
+  },
+  "novaOS/docs/fusion-smp-v0.17.0.md": {
+    "action": "update",
+    "original_blob": "de8747943024cb71ec27894f8edb8336f0c23ac4"
+  },
+  "novaOS/docs/gestionnaire-pilotes/paquets.md": {
+    "action": "update",
+    "original_blob": "5c1180f96e60039233af9a2db3ddd176c8e7224c"
+  },
+  "novaOS/docs/installer-v0.15.0.md": {
+    "action": "update",
+    "original_blob": "f1902c2ad6386f17e50f3fd59572ea01ea23db3e"
+  },
+  "novaOS/docs/integration-v0.16.6.md": {
+    "action": "update",
+    "original_blob": "58f4ea2779bec83eaf5a6e9b18df98cfc33e024e"
+  },
+  "novaOS/docs/ipc-smp-phase3-v0.17.0.md": {
+    "action": "keep",
+    "original_blob": "4607c0e8db7863fb0a6b99d76ce8bdb7a7b36c72"
+  },
+  "novaOS/docs/journal-nsh-v0.22.0.md": {
+    "action": "update",
+    "original_blob": "bff5c8653b87b64e0e11cb301e9ca270e4974a28"
+  },
+  "novaOS/docs/journal-protocole-v0.22.0.md": {
+    "action": "update",
+    "original_blob": "7062e9c419e8de4babb97ad87643606d7d855c4a"
+  },
+  "novaOS/docs/journal-stockage-v0.22.0.md": {
+    "action": "update",
+    "original_blob": "c9265bc89129c166c509ffab7882ab235320e25c"
+  },
+  "novaOS/docs/killer-e2400-5c/verifier.py": {
+    "action": "keep",
+    "original_blob": "5f47402eab0a2ac82ee6ee89430a4812c63752fa"
+  },
+  "novaOS/docs/lancement-generique-utilitaires.md": {
+    "action": "update",
+    "original_blob": "4d1b87061474358d1f181f23e5f4f648f29d9e9b"
+  },
+  "novaOS/docs/namespace-v0.12.0.md": {
+    "action": "update",
+    "original_blob": "acba7e5eeeeb0140343d7b73055b73ad04b4d836"
+  },
+  "novaOS/docs/novaauth-dossier-v0.24.0-phase3.md": {
+    "action": "keep",
+    "original_blob": "dddc16d250d5ecb734e989ddd36bcc61decdd151"
+  },
+  "novaOS/docs/novaauth-raccord-registre-v0.24.0.md": {
+    "action": "update",
+    "original_blob": "de0a2f3a506db9469d3da068e437979c0898f257"
+  },
+  "novaOS/docs/novaauth-v0.24.0-phase1.md": {
+    "action": "update",
+    "original_blob": "9b3d1e0c0a3440c9bdb9e255492d55a4dd56f49f"
+  },
+  "novaOS/docs/novaauth-v0.24.0-phase3.md": {
+    "action": "keep",
+    "original_blob": "63f478f78b1a3ec9e44681bf4f9c736455f70d79"
+  },
+  "novaOS/docs/novafs-integration-v0.11.0.md": {
+    "action": "update",
+    "original_blob": "0936aa938fe7c0511389c0dbfe1c15294c122d7c"
+  },
+  "novaOS/docs/novafs-integration-v0.9.0.md": {
+    "action": "update",
+    "original_blob": "d9168cc8a445e0484415772bd32af808fecb99ac"
+  },
+  "novaOS/docs/novakeystore/contrat.en.md": {
+    "action": "update",
+    "original_blob": "c7b5ca89f193318bc99be70a7b924fafff555065"
+  },
+  "novaOS/docs/novakeystore/contrat.fr.md": {
+    "action": "update",
+    "original_blob": "881d0807e62bfda003870344adeb18d2cceeb384"
+  },
+  "novaOS/docs/nsh-v0.16.3.md": {
+    "action": "update",
+    "original_blob": "ff041104917d546a1c8388586d613452f70f2c99"
+  },
+  "novaOS/docs/nvme-phase2-contrats.md": {
+    "action": "update",
+    "original_blob": "e968e53dbbb3c263d774699e802fc0fc6de836ab"
+  },
+  "novaOS/docs/nvme-phase2-service-bloc.md": {
+    "action": "update",
+    "original_blob": "6bceca532b72a3ce94bc4ee3a694a65d88a115d8"
+  },
+  "novaOS/docs/nvme-phase2-v0.19.0.md": {
+    "action": "update",
+    "original_blob": "9264acbd04c2fa547439adcd3c771de3391b1f5e"
+  },
+  "novaOS/docs/nvme-phase3-v0.19.0.md": {
+    "action": "update",
+    "original_blob": "144c8d58a52c678c72b7423af75d03f14cbb4bf9"
+  },
+  "novaOS/docs/nvme-v0.19.0-contrats.md": {
+    "action": "update",
+    "original_blob": "0ee2fcea896e4d549c21bbc31f6119cbe1a168e7"
+  },
+  "novaOS/docs/nvme-v0.19.0-controleur.md": {
+    "action": "update",
+    "original_blob": "c3aad1a0b6382b00eddd06a40eaa76e8555b6810"
+  },
+  "novaOS/docs/nvme-v0.19.0-qualification.md": {
+    "action": "update",
+    "original_blob": "69dee1be06f46cd51103cba41394aac4753dd632"
+  },
+  "novaOS/docs/nvme-v0.19.0.md": {
+    "action": "update",
+    "original_blob": "09bfaf233107661b7e1dbca518e5a57e78e97568"
+  },
+  "novaOS/docs/pipe-head-v0.23.x.md": {
+    "action": "update",
+    "original_blob": "8336c75b76217d4b5f54c6abc41486f531d544c5"
+  },
+  "novaOS/docs/pipe-natif-v0.23.x.md": {
+    "action": "update",
+    "original_blob": "4f19d4de40d476e02217c1cb43e24aa08d49d93f"
+  },
+  "novaOS/docs/qualification-stockage-v0.17.0.md": {
+    "action": "update",
+    "original_blob": "878d19813868994ff17218b6cd1506cc591d6aab"
+  },
+  "novaOS/docs/reconciliation-v0300/README.md": {
+    "action": "keep",
+    "original_blob": "eec22049f38edab861fb1564adf6a97924e5a5da"
+  },
+  "novaOS/docs/reconciliation-v0300/acceptation-serveur.md": {
+    "action": "update",
+    "original_blob": "6f1cf4a9c658491680f57cdc1c94b8b8970b54e7"
+  },
+  "novaOS/docs/reconciliation-v0300/arbitrages.md": {
+    "action": "update",
+    "original_blob": "f816f437e7d08e04c6fdbba4ebfb2f800ee9514c"
+  },
+  "novaOS/docs/reconciliation-v0300/contrat-autorisations.md": {
+    "action": "update",
+    "original_blob": "a56d74a041f12bfc244976a60c48c4944a04d752"
+  },
+  "novaOS/docs/reconciliation-v0300/contrat-plateforme.md": {
+    "action": "update",
+    "original_blob": "8dbc859412ddab2a64f158e1447675ec04b811ce"
+  },
+  "novaOS/docs/reconciliation-v0300/cryptographie/README.en.md": {
+    "action": "update",
+    "original_blob": "ea96e94bd9ac7a316ccc20fe2febe7732ec776f8"
+  },
+  "novaOS/docs/reconciliation-v0300/cryptographie/README.md": {
+    "action": "update",
+    "original_blob": "0c87ad09545c3968d1198cc41c7d6cf36f4c3514"
+  },
+  "novaOS/docs/reconciliation-v0300/cryptographie/dependances.json": {
+    "action": "keep",
+    "original_blob": "c50875aceff23a96145b1d309239f6fbd0ed61b9"
+  },
+  "novaOS/docs/reconciliation-v0300/decisions.md": {
+    "action": "update",
+    "original_blob": "12403e2d050aed9b67624fa2792cd2e479579cbf"
+  },
+  "novaOS/docs/reconciliation-v0300/dependances-p9.md": {
+    "action": "update",
+    "original_blob": "8dcd54609c893a1f4f80864a6f46596f5c69acd3"
+  },
+  "novaOS/docs/reconciliation-v0300/donnees.md": {
+    "action": "update",
+    "original_blob": "4c1f002e24688d879c5a7702a810e700895933ce"
+  },
+  "novaOS/docs/reconciliation-v0300/exigences-serveur.md": {
+    "action": "update",
+    "original_blob": "e4519dd0912f4eebdce89fe7acb6d700a8743395"
+  },
+  "novaOS/docs/reconciliation-v0300/jalon-prestable.en.md": {
+    "action": "update",
+    "original_blob": "aec246cd9ad7db55e06b64a876e8b28f684687a9"
+  },
+  "novaOS/docs/reconciliation-v0300/priorites-apres-t6.md": {
+    "action": "update",
+    "original_blob": "6ebc11396682fe2e67ebffc9efb1f336f1db80a8"
+  },
+  "novaOS/docs/reconciliation-v0300/proposition.md": {
+    "action": "update",
+    "original_blob": "ad45a74df65247804c4c8eb7055a581a9e91e75d"
+  },
+  "novaOS/docs/reconciliation-v0300/socle.md": {
+    "action": "update",
+    "original_blob": "878ed7f5ddeaaa20ecf9f5e77cee7a3ccdcb481c"
+  },
+  "novaOS/docs/reservations-dma-v0.17.0.md": {
+    "action": "update",
+    "original_blob": "97608ec284c61f90ff92fbc691f247c6913d338b"
+  },
+  "novaOS/docs/rust-threads-v0.20.0.md": {
+    "action": "update",
+    "original_blob": "0b305e9408e41b0a6035c80c53edfd062af7893b"
+  },
+  "novaOS/docs/services-configuration-v0.22.0.md": {
+    "action": "update",
+    "original_blob": "ba86c63b9030ac8a1649b55dfbf3287ce48dff8b"
+  },
+  "novaOS/docs/services-phase3-v0.21.0.md": {
+    "action": "update",
+    "original_blob": "201b18ab9836afd8980510d96d3b2ef94d90d9dc"
+  },
+  "novaOS/docs/smp-phase2-v0.17.0.md": {
+    "action": "keep",
+    "original_blob": "32390753c9157dabfa6d9e1e356f7d53a4c179a0"
+  },
+  "novaOS/docs/smp-phase4-regressions-v0.17.0.md": {
+    "action": "update",
+    "original_blob": "e65e733691466de56497e11d9f4576a56ddf8d0e"
+  },
+  "novaOS/docs/smp-v0.17.0.md": {
+    "action": "update",
+    "original_blob": "e897ba14e3854e169ccd44d42c0b1bf13e51d9a4"
+  },
+  "novaOS/docs/stockage-bloc-v0.10.0.md": {
+    "action": "update",
+    "original_blob": "c0dc4e24766f7c47f514bd03eb252e218cda118f"
+  },
+  "novaOS/docs/stockage-smp-v0.16.7.md": {
+    "action": "update",
+    "original_blob": "a092cf3222c5a2d76fe6b610dbad7aba6e00a053"
+  },
+  "novaOS/docs/tmp-prive-phase2-v0.21.0.md": {
+    "action": "update",
+    "original_blob": "370ca9ad222432ca0a48d9114de3ac8045d16045"
+  },
+  "novaOS/docs/validation-reorganisation.md": {
+    "action": "update",
+    "original_blob": "d91fbe06a022cbdb8b960d4b5e1e064947ffbdb6"
+  },
+  "novaOS/docs/validation/bloc-natif-v0.10.0.md": {
+    "action": "keep",
+    "original_blob": "a860e9ae3802ea798d8a1eea132b19acb12e0165"
+  },
+  "novaOS/docs/validation/es-v0.16.5.json": {
+    "action": "keep",
+    "original_blob": "c898d25c9d6a4f7798bc97a4da4f0113d4f2f5e9"
+  },
+  "novaOS/docs/validation/es-v0.16.6-correctifs-regressions.json": {
+    "action": "keep",
+    "original_blob": "09e803663ca8806ad9922056d987bfbce3d1e497"
+  },
+  "novaOS/docs/validation/es-v0.16.6-cpu.json": {
+    "action": "keep",
+    "original_blob": "2c547868e750ba8d268e496a34d1ebfe53e12b21"
+  },
+  "novaOS/docs/validation/es-v0.16.6-integration-regressions.json": {
+    "action": "keep",
+    "original_blob": "27b5677de3b0a9c4b9f0b70a68d79ab0cee16af4"
+  },
+  "novaOS/docs/validation/es-v0.16.6-irq-regressions.json": {
+    "action": "keep",
+    "original_blob": "a4d6c26420f38959c77a3841e5383061ad9ad863"
+  },
+  "novaOS/docs/validation/es-v0.16.6-main-regressions.json": {
+    "action": "keep",
+    "original_blob": "0627ec34fafec641b15e7db36d5cae59e30b032c"
+  },
+  "novaOS/docs/validation/es-v0.16.6-qos-regressions.json": {
+    "action": "keep",
+    "original_blob": "6ed8de5040eb26813e8e36b0772b7448ef300549"
+  },
+  "novaOS/docs/validation/es-v0.16.6-vcpu-regressions.json": {
+    "action": "keep",
+    "original_blob": "419f0600d4bc38983b2869e526a6376c84cdb6f6"
+  },
+  "novaOS/docs/validation/es-v0.16.6.json": {
+    "action": "keep",
+    "original_blob": "3b219693de6441e2a1ee865396d9eeef13697e7b"
+  },
+  "novaOS/docs/validation/ethernet-v1-phase3d/bilan.json": {
+    "action": "keep",
+    "original_blob": "d9629a03fdf5134fb75e96423f87b4a30556fed3"
+  },
+  "novaOS/docs/validation/fusion-materiel-0180-stockage.json": {
+    "action": "keep",
+    "original_blob": "1228bca44c047a30562478d483ad6c3e41a8a020"
+  },
+  "novaOS/docs/validation/fusion-smp-v0.17.0/diagnostic-incident.json": {
+    "action": "keep",
+    "original_blob": "4dbeee6a4326c83840fb619f68e0a62dabd8d2d1"
+  },
+  "novaOS/docs/validation/fusion-smp-v0.17.0/fermetures-avant-publication.json": {
+    "action": "keep",
+    "original_blob": "e6d5a757f0a9a331e6e247d49595e62cca6c299e"
+  },
+  "novaOS/docs/validation/fusion-smp-v0.17.0/phases-stockage.json": {
+    "action": "keep",
+    "original_blob": "7246ad54fba304760673a72ac123dcc647c8017f"
+  },
+  "novaOS/docs/validation/fusion-smp-v0.17.0/reponses-stockage.json": {
+    "action": "keep",
+    "original_blob": "29ff7a1f281afa28a40acb681a2b17ece01e87c1"
+  },
+  "novaOS/docs/validation/fusion-smp-v0.17.0/reservations-endurance.json": {
+    "action": "keep",
+    "original_blob": "d45f045c7bcade5364e77036d7f4cb8a52545c53"
+  },
+  "novaOS/docs/validation/fusion-smp-v0.17.0/stockage.json": {
+    "action": "keep",
+    "original_blob": "cea6719f2685f383fdf5fcd779e05518c6ea31f2"
+  },
+  "novaOS/docs/validation/fusion-smp-v0.17.0/systeme.json": {
+    "action": "keep",
+    "original_blob": "62cb544afa2ade80bacd25567a295c19ecfb7417"
+  },
+  "novaOS/docs/validation/installation-utm-v0.15.0/resultats.json": {
+    "action": "keep",
+    "original_blob": "e655a0cc37a4dedc4e1d3a92395b498f6601558c"
+  },
+  "novaOS/docs/validation/integration-main-v0.16.6-livraison.json": {
+    "action": "keep",
+    "original_blob": "93985604f9d925ae6ef9bafa3e158955189ec844"
+  },
+  "novaOS/docs/validation/ipv4-icmp/README.md": {
+    "action": "keep",
+    "original_blob": "9e00d132731c2e9ca85b0ac6c7caa9a6db12ab57"
+  },
+  "novaOS/docs/validation/novafs-natif-v0.11.0.md": {
+    "action": "update",
+    "original_blob": "9d82eb82c6a3ebc0ad59cfab878777b83226efcc"
+  },
+  "novaOS/docs/validation/nsh-audit-v0.16.3.md": {
+    "action": "update",
+    "original_blob": "f5ebc609a8d8294119fe1676088c9f3d235b6c6f"
+  },
+  "novaOS/docs/validation/nsh-novafs-6f/reproduction.md": {
+    "action": "keep",
+    "original_blob": "55e153e58b09b015ddee0794aef31dfb6e85fb49"
+  },
+  "novaOS/docs/validation/nvme-phase3-compatibilite.json": {
+    "action": "keep",
+    "original_blob": "dc40b02f5d16fd4f92ada120bd9c31b7162e759a"
+  },
+  "novaOS/docs/validation/preparation-novafs-v0.11.0.md": {
+    "action": "update",
+    "original_blob": "47cc845560d367e5f8a3032f0464749028a9d043"
+  },
+  "novaOS/docs/validation/reservations-dma-v0.17.0/regressions.json": {
+    "action": "keep",
+    "original_blob": "e08e2afdc3521cb604c424c590fb2773c571b82d"
+  },
+  "novaOS/docs/validation/smp-phase4-regressions-v0.17.0.json": {
+    "action": "keep",
+    "original_blob": "3a33340e981f9357c402ca2e02a4daf034a9dda9"
+  },
+  "novaOS/docs/validation/socle-reseau/README.md": {
+    "action": "keep",
+    "original_blob": "c1fe9a59cb05b33439d2d6bf42ec84cdcc5bb35e"
+  },
+  "novaOS/docs/validation/stockage-v0.16.7/regressions.json": {
+    "action": "keep",
+    "original_blob": "a5906f204ed2de627c1f025577a18647f41c63b6"
+  },
+  "novaOS/docs/validation/v025-r05-msi/reproduire.md": {
+    "action": "keep",
+    "original_blob": "533a6027e1dace0373a60da9ce6dc58e2c65235f"
+  },
+  "novaOS/docs/validation/vi-v0.16.4-groupe.json": {
+    "action": "keep",
+    "original_blob": "41009a7029b01ab088ad941e046bfbe626b0114f"
+  },
+  "novaOS/docs/vi-v0.16.0.md": {
+    "action": "update",
+    "original_blob": "78c550d5e3e9f9c1e9ab42f29b06bfe97c5a4f3b"
+  },
+  "novaOS/docs/vi-v0.16.4-lecture-groupee.md": {
+    "action": "update",
+    "original_blob": "448fe24f09d2d721981dd66f2c3897997dcb2fa3"
+  },
+  "novaOS/docs/vi-v0.16.4.md": {
+    "action": "update",
+    "original_blob": "30c3d228b0c1c948d754f3fac880e08cf9596c1a"
+  },
+  "novaOS/kernel/build.rs": {
+    "action": "keep",
+    "original_blob": "323a18921a3a18539089df2d745dfc31ec53296d"
+  },
+  "novaOS/kernel/src/sched/process/storage.rs": {
+    "action": "keep",
+    "original_blob": "7c0126f0e58807a1a7d995d670c118e9dd04ecfc"
+  },
+  "novaOS/libs/catalogue-pilotes/comparer.py": {
+    "action": "keep",
+    "original_blob": "8a655a0fa090090556b1256ef42fb38b0290b255"
+  },
+  "novaOS/libs/gestionnaire-pilotes/qualifier.py": {
+    "action": "keep",
+    "original_blob": "6aec7330d861d2815429fa15c00d31272d9593d2"
+  },
+  "novaOS/scripts/licences_service.py": {
+    "action": "update",
+    "original_blob": "88463c4478ee7db2d015f9465eadc6ee7fcf7ee1"
+  },
+  "novaOS/scripts/session_cli.py": {
+    "action": "keep",
+    "original_blob": "3a432dadac294f92e4c624b59afb0355fc6f4b3a"
+  },
+  "novaOS/tests/atomicite_ancres.py": {
+    "action": "keep",
+    "original_blob": "b23957e5c8bd247367c9e0b0d4548a58b10dc001"
+  },
+  "novaOS/tests/cache_stockage.sh": {
+    "action": "keep",
+    "original_blob": "a651d02d448ddd7a9b890570e081ae6a2e626c43"
+  },
+  "novaOS/tests/cli.py": {
+    "action": "keep",
+    "original_blob": "3f622d9b446ec4386345fd12c5edd3e009a8b087"
+  },
+  "novaOS/tests/cli_p9.py": {
+    "action": "keep",
+    "original_blob": "33e84ccd58e9e1f0938be84b592857ec3d1709f3"
+  },
+  "novaOS/tests/compat_rust.py": {
+    "action": "keep",
+    "original_blob": "cdf0274f035ac4504352b0ae35cfc053024ccad0"
+  },
+  "novaOS/tests/ethernet_pci/invite.py": {
+    "action": "keep",
+    "original_blob": "ab5213f3557bd55e24251f8ad347d4b72676562d"
+  },
+  "novaOS/tests/ethernet_v1/bilan_phase3e.py": {
+    "action": "keep",
+    "original_blob": "0af0dabcd25e37471eece1fd17f07bbf237f8d21"
+  },
+  "novaOS/tests/ethernet_v1/bilan_retrait_duo.py": {
+    "action": "keep",
+    "original_blob": "5cfbcbbe61873d5dd0271906da5f1df1b1943664"
+  },
+  "novaOS/tests/ethernet_v1/performance.py": {
+    "action": "keep",
+    "original_blob": "d2bd975ebc2f1fa9685ec7f4b25224441e13d026"
+  },
+  "novaOS/tests/ethernet_v1/port_construire_q35.py": {
+    "action": "keep",
+    "original_blob": "54d74dfb52bd318c909f74702193458499eb4974"
+  },
+  "novaOS/tests/ethernet_v1/port_qemu.py": {
+    "action": "keep",
+    "original_blob": "033a35267d08e39db319f0876c2a6e1b8bc97bb5"
+  },
+  "novaOS/tests/ethernet_v1/rejouer_phase3d.py": {
+    "action": "keep",
+    "original_blob": "274be4f9c399024c5440e8b4af0570e79c8a1faf"
+  },
+  "novaOS/tests/ethernet_v1/rejouer_phase3e.py": {
+    "action": "keep",
+    "original_blob": "6bb452f3f6beb874af1fe9214e50b0a59b2df355"
+  },
+  "novaOS/tests/exec_ticket_tmp.py": {
+    "action": "keep",
+    "original_blob": "90c165579820440270aaba6e2914df7658054211"
+  },
+  "novaOS/tests/fichiers.py": {
+    "action": "keep",
+    "original_blob": "f5bfdcd83b9e5a667bbb2e765aebc261e5b6ff14"
+  },
+  "novaOS/tests/fixtures/io-0166-plages.patch": {
+    "action": "keep",
+    "original_blob": "9a3b9ac7386823cd590552422ba58a656bc237f1"
+  },
+  "novaOS/tests/fixtures/io-0166-prototype.patch": {
+    "action": "keep",
+    "original_blob": "36d294b8c115f1695ea402ae39b42378d96e32cb"
+  },
+  "novaOS/tests/gestionnaire_4d/objets.py": {
+    "action": "keep",
+    "original_blob": "6c79d2a24735f7ed1970f7337c48b5a1ddaceb96"
+  },
+  "novaOS/tests/gestionnaire_4e1/controleur.py": {
+    "action": "keep",
+    "original_blob": "59c1ef90c5b498ec50eb9f24211ad84f5b1c7aaa"
+  },
+  "novaOS/tests/gestionnaire_4e1/hotes.py": {
+    "action": "keep",
+    "original_blob": "51443aaa66d02b5f4df91bb3c5be6f468acee1b6"
+  },
+  "novaOS/tests/gestionnaire_4e1/preuves.py": {
+    "action": "keep",
+    "original_blob": "acdfc7088f0402b46d7011c368865f4ef6e60b38"
+  },
+  "novaOS/tests/gestionnaire_4f/double.py": {
+    "action": "keep",
+    "original_blob": "5a14636cda49d9f3f65aa8f95966581c758c092e"
+  },
+  "novaOS/tests/gestionnaire_4f/hotes.py": {
+    "action": "keep",
+    "original_blob": "1d5d11bf1b0538efe84a6db0d112e026af23d3dc"
+  },
+  "novaOS/tests/gestionnaire_4f/preuves.py": {
+    "action": "keep",
+    "original_blob": "1ba8bde4db43f904f43668de34788f6dbb7697a8"
+  },
+  "novaOS/tests/integration_interfaces.py": {
+    "action": "keep",
+    "original_blob": "d3e2b23747e7b90638fca714ee882a0ff6e213de"
+  },
+  "novaOS/tests/integration_main_grille.py": {
+    "action": "keep",
+    "original_blob": "114a4862861259d4accc06158df9b8c03717dadb"
+  },
+  "novaOS/tests/integration_main_performances.py": {
+    "action": "keep",
+    "original_blob": "07955f07d1dcbaedd60db1a0f604cdc439ac39df"
+  },
+  "novaOS/tests/ipc_phase4_ablations.py": {
+    "action": "keep",
+    "original_blob": "3b71484d3d41b7f5b52a0bb77ee6a37c41acfe18"
+  },
+  "novaOS/tests/ipc_phase4_performances.py": {
+    "action": "keep",
+    "original_blob": "110e4976ba9b8945ec45ae76ac80c2466a5616fd"
+  },
+  "novaOS/tests/ipc_phase4_sites.py": {
+    "action": "keep",
+    "original_blob": "f00ee7b3020f0814aa4d6f8eb1a7bdefa0d662b4"
+  },
+  "novaOS/tests/journal_stockage.sh": {
+    "action": "keep",
+    "original_blob": "6db05b96fb09265b1811bd6a5ab3ecf8c28b594e"
+  },
+  "novaOS/tests/killer_e2400/hotes.py": {
+    "action": "keep",
+    "original_blob": "7cc51093a3f06273094563a346f261959273c0b0"
+  },
+  "novaOS/tests/killer_e2400/hotes_5b.py": {
+    "action": "keep",
+    "original_blob": "edcc2cde79e4742313da319ab7d159ae88cca10b"
+  },
+  "novaOS/tests/killer_e2400/invite.py": {
+    "action": "keep",
+    "original_blob": "31dab4ede44000c62f72c1a0a3480b9ecebc9158"
+  },
+  "novaOS/tests/novafs_t3/archive.py": {
+    "action": "keep",
+    "original_blob": "63d111ab7f1d7e0fbd5a735280e93893f676d466"
+  },
+  "novaOS/tests/novafs_t3/build_peer.py": {
+    "action": "keep",
+    "original_blob": "368f250f158e71dd7019a31c1f624a67b96b3577"
+  },
+  "novaOS/tests/novafs_t3/campaign.sh": {
+    "action": "keep",
+    "original_blob": "a5139d064c159e9b6d8da96cc0fe95e88948bd2b"
+  },
+  "novaOS/tests/novafs_t3/exclusive.py": {
+    "action": "keep",
+    "original_blob": "ea56a54188963731e22bfae59f6c0e61f9342cde"
+  },
+  "novaOS/tests/novafs_t3/guest.py": {
+    "action": "keep",
+    "original_blob": "81823e54e661894c6688b7aba9b2e3e2ab1e888e"
+  },
+  "novaOS/tests/novafs_t3/host.sh": {
+    "action": "keep",
+    "original_blob": "610ed6408e821b73fa72956d1d7d8d7e4bd9be61"
+  },
+  "novaOS/tests/novafs_t3/measurements.py": {
+    "action": "keep",
+    "original_blob": "9715e081c6b233db572f82c46c80e6121a448bd0"
+  },
+  "novaOS/tests/novafs_t3/peer.rs": {
+    "action": "keep",
+    "original_blob": "8eb6ba2cbc3b4e013a92a8b1581cc25b8f2ddb8e"
+  },
+  "novaOS/tests/novafs_t3/proofs.py": {
+    "action": "keep",
+    "original_blob": "5e4565af63da6d93999296f5e68fa692bf8b26fd"
+  },
+  "novaOS/tests/novafs_t3/publication.rs": {
+    "action": "keep",
+    "original_blob": "cdfc32526f6ab5c9b113085fd8210e9a4f79dbc5"
+  },
+  "novaOS/tests/novafs_t3/reader.c": {
+    "action": "keep",
+    "original_blob": "bc08181b67759e442183fc4925566c469131778a"
+  },
+  "novaOS/tests/novafs_t3/reader.cpp": {
+    "action": "keep",
+    "original_blob": "e128d9c94881a39ff7f231463e35fd5a32d889b2"
+  },
+  "novaOS/tests/novafs_t4/archive.py": {
+    "action": "keep",
+    "original_blob": "2acccd6eaa09875dcc4b6336b472864bdf9bb554"
+  },
+  "novaOS/tests/novafs_t4/build.sh": {
+    "action": "keep",
+    "original_blob": "59badbb915ce3798203147603747a4931c6e1eb6"
+  },
+  "novaOS/tests/novafs_t4/campaign.sh": {
+    "action": "keep",
+    "original_blob": "8331e574e6a0214286220c378d4057d41af9c868"
+  },
+  "novaOS/tests/novafs_t4/client.rs": {
+    "action": "keep",
+    "original_blob": "40a9ed2503bf1964e2371e8c5858852a06241523"
+  },
+  "novaOS/tests/novafs_t4/environment.py": {
+    "action": "keep",
+    "original_blob": "f827e095423c8f0595669088439e1a62c81885ee"
+  },
+  "novaOS/tests/novafs_t4/evidence.py": {
+    "action": "keep",
+    "original_blob": "0d6be92133515f3fe9c4a1506ba7cea9a932f8b9"
+  },
+  "novaOS/tests/novafs_t4/flight.py": {
+    "action": "keep",
+    "original_blob": "fd31109e1adc376068f7ba921a5962970cb39973"
+  },
+  "novaOS/tests/novafs_t4/measure.py": {
+    "action": "keep",
+    "original_blob": "d7459ad95c9c1685aff51960188dc172bc76f0d6"
+  },
+  "novaOS/tests/novafs_t4/measurements.py": {
+    "action": "keep",
+    "original_blob": "10cd7afcd6f36d731040dffecefcfae8d1b85151"
+  },
+  "novaOS/tests/novafs_t4/reboot.py": {
+    "action": "keep",
+    "original_blob": "a8b26d16e927a3a807d5b07d345b55b73c4383e4"
+  },
+  "novaOS/tests/novafs_t4/relay.rs": {
+    "action": "keep",
+    "original_blob": "f0cb3a744d82f83f3786d1deeeefebfe79d75e63"
+  },
+  "novaOS/tests/novafs_t4/replay.py": {
+    "action": "keep",
+    "original_blob": "7cc0a04a30177907718a0abec44d7da4d7766c99"
+  },
+  "novaOS/tests/novafs_t4/test_evidence.py": {
+    "action": "keep",
+    "original_blob": "3e6745c231e56203e38f1d3f9058e1f3f0c21bf4"
+  },
+  "novaOS/tests/novafs_t4/verify.py": {
+    "action": "keep",
+    "original_blob": "7c9981c4702411b4da4e6447196e67813ab87e07"
+  },
+  "novaOS/tests/novafs_t5/binaries.py": {
+    "action": "keep",
+    "original_blob": "49bc903e51df70b0e154e848150ba277f8092f50"
+  },
+  "novaOS/tests/novafs_t5/block_wire_test.rs": {
+    "action": "keep",
+    "original_blob": "dd995c1cc5730339065e2cf92cdf9f40328233aa"
+  },
+  "novaOS/tests/novafs_t5/build.sh": {
+    "action": "keep",
+    "original_blob": "8a3b95158930e1de75360bb2331ef47d3f9afceb"
+  },
+  "novaOS/tests/novafs_t5/campaign.sh": {
+    "action": "keep",
+    "original_blob": "f82f9e0abbcf7d407aefc6a1406da8cc52dadf30"
+  },
+  "novaOS/tests/novafs_t5/client.rs": {
+    "action": "keep",
+    "original_blob": "22448986081d46e34316b0ac294f7f64b168c36d"
+  },
+  "novaOS/tests/novafs_t5/cost_probe.rs": {
+    "action": "keep",
+    "original_blob": "a080a13cb43291052d0e754c2fecea3828e21891"
+  },
+  "novaOS/tests/novafs_t5/cut_probe.rs": {
+    "action": "keep",
+    "original_blob": "9a738c9c61886f396d5ec24c3043523278e0ca54"
+  },
+  "novaOS/tests/novafs_t5/cuts.py": {
+    "action": "keep",
+    "original_blob": "1b5452b65b52d9651864666c57ac8b616a598b1f"
+  },
+  "novaOS/tests/novafs_t5/evidence.py": {
+    "action": "keep",
+    "original_blob": "5e33f1cbd832d5a57cbcafe2add32630597c550f"
+  },
+  "novaOS/tests/novafs_t5/heap.py": {
+    "action": "keep",
+    "original_blob": "634febf8604f27ee9a0937d39ed8edfa733a991f"
+  },
+  "novaOS/tests/novafs_t5/measurements.py": {
+    "action": "keep",
+    "original_blob": "abb18181a6ac94ac385ac388334a1e07d133eb2a"
+  },
+  "novaOS/tests/novafs_t5/meters.py": {
+    "action": "keep",
+    "original_blob": "2e5f7976b1049c4d068e1677a1092d27454a52ff"
+  },
+  "novaOS/tests/novafs_t5/probes.py": {
+    "action": "keep",
+    "original_blob": "e24a732e40d358967bfea70a3fd011a15984dfed"
+  },
+  "novaOS/tests/novafs_t5/saturation.py": {
+    "action": "keep",
+    "original_blob": "8ec47d9e2a8d3f30126256a84c5b61861a1c66f7"
+  },
+  "novaOS/tests/novafs_t5/save.py": {
+    "action": "keep",
+    "original_blob": "17575a044a16899b76b7be091b589612d74725d0"
+  },
+  "novaOS/tests/novafs_t5/series.py": {
+    "action": "keep",
+    "original_blob": "55b8157dc97a538b35a7918ec8097e719983570d"
+  },
+  "novaOS/tests/novafs_t5/trace_before.py": {
+    "action": "keep",
+    "original_blob": "5854ad0f4d7da8159b162a4a9330694512b55e7c"
+  },
+  "novaOS/tests/novafs_t5/tx_guest.py": {
+    "action": "keep",
+    "original_blob": "37e9cd2ebf2f6fbc7c3d14eb447c0eea3950d3db"
+  },
+  "novaOS/tests/novafs_t5/verify.py": {
+    "action": "keep",
+    "original_blob": "0aa6919e377846a9b9025735a56409abd874092c"
+  },
+  "novaOS/tests/novafs_t6/archive.py": {
+    "action": "keep",
+    "original_blob": "53421acf2cb2b59607cb725f9f1ba5c22ca343e9"
+  },
+  "novaOS/tests/novafs_t6/boot_media.py": {
+    "action": "keep",
+    "original_blob": "0f6aaa9f9797b5d3415c4908f804d735c993fc16"
+  },
+  "novaOS/tests/novafs_t6/campaign.sh": {
+    "action": "keep",
+    "original_blob": "f51c07c83cec2ba1b95f520f0d6e62b0fad26f18"
+  },
+  "novaOS/tests/novafs_t6/check.py": {
+    "action": "keep",
+    "original_blob": "40eb1a92566bc00c254c5ca1db6722b7785a6482"
+  },
+  "novaOS/tests/novafs_t6/prepare.py": {
+    "action": "keep",
+    "original_blob": "a069e8e8758053b36fc6bf0af51b0781bf0788c2"
+  },
+  "novaOS/tests/novafs_t6/reboot.py": {
+    "action": "keep",
+    "original_blob": "99d20191823d8b1428124bfb233d6d14a2863661"
+  },
+  "novaOS/tests/nsh_6e/legacy.sh": {
+    "action": "keep",
+    "original_blob": "29ef632170110547a2468eff0214340e0c282d0f"
+  },
+  "novaOS/tests/nsh_6f/host.sh": {
+    "action": "keep",
+    "original_blob": "2e6ea3cbb8849d4548a29316933ab2d356f7909b"
+  },
+  "novaOS/tests/nsh_6f/meters.sh": {
+    "action": "keep",
+    "original_blob": "ffdfb390a2d3eababf0eedc7c5db0380810135dd"
+  },
+  "novaOS/tests/nsh_6f/read_meter.py": {
+    "action": "keep",
+    "original_blob": "72e9dc2ecca5a85a674dd0108795b9a24c5ac15d"
+  },
+  "novaOS/tests/nsh_6f1/campaign.sh": {
+    "action": "keep",
+    "original_blob": "0627a0b5cd98f13c5d27bdb827704d44e46fb176"
+  },
+  "novaOS/tests/nsh_scripts.py": {
+    "action": "keep",
+    "original_blob": "004bb0b75774ab7208e8f60c47f8d7306b6dc2ac"
+  },
+  "novaOS/tests/profondeur_p8.py": {
+    "action": "keep",
+    "original_blob": "e44b1998a411d078bfb91b111a0ec27e89cfaca1"
+  },
+  "novaOS/tests/publication_conditionnelle.py": {
+    "action": "keep",
+    "original_blob": "3d4d18365a32fc7bce60e6bdd2bf90d2208d88a1"
+  },
+  "novaOS/tests/reconstruire_es_0166.py": {
+    "action": "keep",
+    "original_blob": "a7469deef04e6b7de2bf98d250a22595656eeed9"
+  },
+  "novaOS/tests/saturation_lot.py": {
+    "action": "keep",
+    "original_blob": "29859e1f1a30cb5a1e45626e509e7ad85def0c2a"
+  },
+  "novaOS/tests/services_config_stockage.sh": {
+    "action": "keep",
+    "original_blob": "14d4f0d0663dac96de90186a0b4dd81ec261380f"
+  },
+  "novaOS/tests/smp_phase4_regressions.py": {
+    "action": "keep",
+    "original_blob": "f12e91e550d22811121f74b96adf3cf2eabdefd0"
+  },
+  "novaOS/tests/stockage_smp_montage.py": {
+    "action": "keep",
+    "original_blob": "57306b4f2b3383da066cb156085e4fac084bd359"
+  },
+  "novaOS/tests/tmp_prive.py": {
+    "action": "keep",
+    "original_blob": "2affbc6eb7d33cb66d0c5fe94d53bc7c810f73be"
+  },
+  "novaOS/tests/tmp_prive_cli.py": {
+    "action": "keep",
+    "original_blob": "573b4124f946e86d83e231331ebd9037af3fe2ec"
+  },
+  "novaOS/tests/tmp_prive_stockage.sh": {
+    "action": "keep",
+    "original_blob": "eed9326590659c758d70abfe050d2bf460eff816"
+  },
+  "novaOS/tests/vi_ipc_sauvegarde.py": {
+    "action": "keep",
+    "original_blob": "98ff2cb144e322bacbba7f913d8fc8ebb46a99b6"
+  },
+  "novaOS/user/novaauth/Cargo.toml": {
+    "action": "keep",
+    "original_blob": "fabade1b7fb83fc63aa7409bd93fb1abb84bf898"
+  },
+  "novaOS/user/novaauth/service/exec_admission_profile.py": {
+    "action": "keep",
+    "original_blob": "a747f3140461a666321f64c713e5e5968a25908e"
+  },
+  "novaOS/user/novaauth/service/flux_qemu.py": {
+    "action": "keep",
+    "original_blob": "6330bf48889ae06db20699bedc9ef15c02117d19"
+  },
+  "novaOS/user/novaauth/service/profile.py": {
+    "action": "keep",
+    "original_blob": "e9455e3c2dcb417e5b424e34ac1e0454ccf200ce"
+  },
+  "novaOS/user/novafs/Cargo.lock": {
+    "action": "keep",
+    "original_blob": "544533f390233d31cdc66ba531d6cc5c80df938e"
+  },
+  "novaOS/user/novafs/Cargo.toml": {
+    "action": "keep",
+    "original_blob": "19aeaf5249aff62fab2c9ce69ae9693d7050617d"
+  },
+  "novaOS/user/novafs/device.rs": {
+    "action": "keep",
+    "original_blob": "50eeee1aeda3ae672c256cb87ee65c3282100b34"
+  },
+  "novaOS/user/novafs/device/authority.rs": {
+    "action": "keep",
+    "original_blob": "3ca7ab633a8894ce30b0bffdbb4308b98ad27988"
+  },
+  "novaOS/user/novafs/files.rs": {
+    "action": "keep",
+    "original_blob": "a2160fafbd8e0e8d1a099925fc2ccda3b23d20b3"
+  },
+  "novaOS/user/novafs/files/auth_directory.rs": {
+    "action": "keep",
+    "original_blob": "40a4d52d99529653f484446ebdb27fb9ce7b6872"
+  },
+  "novaOS/user/novafs/files/auth_registry.rs": {
+    "action": "keep",
+    "original_blob": "6bfb5e29ab66dac792e1755deb0551eb0ad0def2"
+  },
+  "novaOS/user/novafs/files/cache.rs": {
+    "action": "keep",
+    "original_blob": "f71ce0c7573808c1047a44fe333a6277d9d4fe40"
+  },
+  "novaOS/user/novafs/files/cache_store.rs": {
+    "action": "keep",
+    "original_blob": "e8e3564cb4af5f988437142da7e56f56bae16c5a"
+  },
+  "novaOS/user/novafs/files/config_store.rs": {
+    "action": "keep",
+    "original_blob": "c2da1513c038be7959fffc298738a5a620f9d3d9"
+  },
+  "novaOS/user/novafs/files/configuration.rs": {
+    "action": "keep",
+    "original_blob": "b73fee47172ba10ddcfc203120ad901c267843de"
+  },
+  "novaOS/user/novafs/files/delegated.rs": {
+    "action": "keep",
+    "original_blob": "a507ac516d860a60aaa847306fa1b134f9a1b859"
+  },
+  "novaOS/user/novafs/files/exec_files_lab.rs": {
+    "action": "keep",
+    "original_blob": "29ad632d87d38f8e858c72f43eccf3048bbfbe5b"
+  },
+  "novaOS/user/novafs/files/journal.rs": {
+    "action": "keep",
+    "original_blob": "c280862e695fb1cc27da909d58928bbb0a66f7fd"
+  },
+  "novaOS/user/novafs/files/journal_store.rs": {
+    "action": "keep",
+    "original_blob": "56e5e143ed79f2de52b226b60797ebd56a13621c"
+  },
+  "novaOS/user/novafs/files/namespace.rs": {
+    "action": "keep",
+    "original_blob": "cfc579616a054ddad2264ee9c8fb0daa2ef4273e"
+  },
+  "novaOS/user/novafs/files/package_lab.rs": {
+    "action": "keep",
+    "original_blob": "3f3fec8b662fae811071c7a0e4e342ecf5a252d1"
+  },
+  "novaOS/user/novafs/files/policy_directory.rs": {
+    "action": "keep",
+    "original_blob": "7c07c1642654dcf9c10beedcec7340354f79e9a9"
+  },
+  "novaOS/user/novafs/files/selected.rs": {
+    "action": "keep",
+    "original_blob": "df699b7b0e211eb24d521ad9f0defedaaed5421f"
+  },
+  "novaOS/user/novafs/files/selection_pipe_lab.rs": {
+    "action": "keep",
+    "original_blob": "4fcd896a77db39d1de67f672ee9fa9a4197a3f89"
+  },
+  "novaOS/user/novafs/files/temporary.rs": {
+    "action": "keep",
+    "original_blob": "0e463754e71afbf95b795612250b549ed4c12a45"
+  },
+  "novaOS/user/novafs/files/tmp_store.rs": {
+    "action": "keep",
+    "original_blob": "c0529ada0943bbc8b32c25e6d88c1a8c4321afaf"
+  },
+  "novaOS/user/novafs/files/transactions.rs": {
+    "action": "keep",
+    "original_blob": "5ddaf51a4988e261a1738f02d3484b1fddb36686"
+  },
+  "novaOS/user/novafs/main.rs": {
+    "action": "keep",
+    "original_blob": "17a49fe42df6b263af53a1bf2a6cbb8c22cb4848"
+  },
+  "novaOS/user/novafs/probes.rs": {
+    "action": "keep",
+    "original_blob": "8ca464c06833e3e1e146f713a77a0b38b0405d8a"
+  },
+  "novaOS/user/novafs/qualification.rs": {
+    "action": "keep",
+    "original_blob": "49158a09d7818c976052a2f26572e46c19dbb619"
+  },
+  "novaOS/user/novafs/service.ld": {
+    "action": "keep",
+    "original_blob": "2336c640f40122f5d271541ae1d5fbdf0b3b5c52"
+  },
+  "novaOS/user/novafs/transactions.rs": {
+    "action": "keep",
+    "original_blob": "74e06e2da6220e247782f4d8f8b23063b8a65fd5"
+  },
+  "novaOS/user/novafs/transactions/operations.rs": {
+    "action": "keep",
+    "original_blob": "c2e69a6f399eb909dd96099230f63052341a67f7"
+  },
+  "novaOS/user/novafs/verification.nsh": {
+    "action": "keep",
+    "original_blob": "a3a3361a24f06900583dec9042e28bd698b24713"
+  },
+  "novaOS/user/nvme_block.rs": {
+    "action": "keep",
+    "original_blob": "166a1f3441f0518faead8ddd7e5580eaea6ec559"
+  },
+  "novaOS/user/nvme_rw_block.rs": {
+    "action": "keep",
+    "original_blob": "baa4c10fc2eb1e93db9768e5c88b388fa7ada967"
+  },
+  "novaOS/user/storage/block_service.rs": {
+    "action": "keep",
+    "original_blob": "fc1577a385b5b4874c030bd4f20dca39b1f5d00d"
+  },
+  "novaOS/user/storage/client.rs": {
+    "action": "keep",
+    "original_blob": "6992073b33c3c20a2c0c07a03324e5496254fbf1"
+  },
+  "novaOS/user/storage/client_io.rs": {
+    "action": "keep",
+    "original_blob": "8c8eef9469af3173300e463bc81bc3e93baff819"
+  },
+  "novaOS/user/storage/contention.rs": {
+    "action": "keep",
+    "original_blob": "15e47c4012a6d726466930554f41419c31282bdd"
+  },
+  "novaOS/user/storage/control.rs": {
+    "action": "keep",
+    "original_blob": "0864316d6e6abb98046feefcd97223421ab1de2a"
+  },
+  "novaOS/user/storage/disk.rs": {
+    "action": "keep",
+    "original_blob": "28199893da283d8475f116d734ec26b9fdd36ea1"
+  },
+  "novaOS/user/storage/failure.rs": {
+    "action": "keep",
+    "original_blob": "72416b22e3d4992bd669faa8484808001bbfd3f8"
+  },
+  "novaOS/user/storage/file_transactions.rs": {
+    "action": "keep",
+    "original_blob": "0ffeb599f9d8a6244205a57d6e9786cf54a12b2c"
+  },
+  "novaOS/user/storage/fileapi.rs": {
+    "action": "keep",
+    "original_blob": "95db67cc8770961aac0b628da6dcbd3bfd45a6ac"
+  },
+  "novaOS/user/storage/fileclient.rs": {
+    "action": "keep",
+    "original_blob": "0c858e1944f1936abe4ad0d1c17695519ae41061"
+  },
+  "novaOS/user/storage/info_session.rs": {
+    "action": "keep",
+    "original_blob": "729eb819d410609e5e7cea64a057f4bc0fa7803b"
+  },
+  "novaOS/user/storage/medium.rs": {
+    "action": "keep",
+    "original_blob": "f2787eb63f1d6887b99debbccd74a8b000535c96"
+  },
+  "novaOS/user/storage/names.rs": {
+    "action": "keep",
+    "original_blob": "c1f9b05460b254ac8d40d79ed6c64203898320f6"
+  },
+  "novaOS/user/storage/relay.rs": {
+    "action": "keep",
+    "original_blob": "b3f794c19015ee3d126e2dc5fb44dd50b11565cc"
+  },
+  "novaOS/user/storage/requester.rs": {
+    "action": "keep",
+    "original_blob": "4f57452d110f14aa4087651a1767d0bace851dd0"
+  },
+  "novaOS/user/storage/runtime.rs": {
+    "action": "keep",
+    "original_blob": "b15a5102d3111a09697ef74509b3afdad523e7ed"
+  },
+  "novaOS/user/storage/service.rs": {
+    "action": "keep",
+    "original_blob": "8cab5719b50908c76c7c8c70aa7c80f177ea6a47"
+  },
+  "novaOS/user/storage/stream_lane.rs": {
+    "action": "keep",
+    "original_blob": "2b2454d41ac552b94ef9c03538e06de611ad5c26"
+  }
+}

@@ -8,7 +8,7 @@ Le jalon NovaOS v0.20.0 est clos avec la livraison du SDK Rust natif `nova-syste
 
 La v0.19.0 a introduit un pilote NVMe isolé en Ring 3 dans le profil expérimental QEMU Q35 x86_64 avec Intel VT-d. Des capacités distinctes autorisent la lecture, l’écriture et la synchronisation d’un namespace virtuel. Le service NovaFS y monte un volume P9 et confirme ses transactions après la seconde barrière. [Qualification NVMe et limites](novaOS/docs/nvme-phase3-v0.19.0.md) · [Fondations matérielles](novaOS/docs/materiel-phase4-v0.18.0.md)
 
-L’archive UTM AArch64 **v0.17.0** installe un volume NovaFS P9 sur disque VirtIO vierge dans UTM 5.0.8 pour AArch64, puis démarre depuis le disque seul. Le shell série `nsh` exécute des scripts UTF-8 avec variables, conditions, boucles et motifs récursifs depuis le terminal. L’éditeur plein écran `vi` gère des textes de taille dynamique, offre plusieurs niveaux d’annulation et de rétablissement, crée des scripts et enregistre les modifications d’un fichier existant sous un nouveau nom. Il est lancé par le shell, qui délègue les copies, déplacements et retraits aux commandes isolées. **NovaFS v0.9.13** fournit aussi la migration explicite des images historiques sur macOS. [Image installable v0.17.0](distribution/images/novaos-0.17.0-utm-aarch64.tar.gz) · [Procédure UTM](novaOS/docs/fusion-smp-v0.17.0.md#installation-dans-utm) · [Éditeur vi](novaOS/docs/vi-v0.16.2.md) · [Scripts nsh](novaOS/docs/nsh-scripts-v0.16.0.md) · [Commandes natives](novaOS/docs/cli-v0.15.1.md) · [Format et compatibilité](novaFS/docs/novafs-p9-timestamps.md)
+L’archive UTM AArch64 **v0.17.0** installe un volume NovaFS P9 sur disque VirtIO vierge dans UTM 5.0.8 pour AArch64, puis démarre depuis le disque seul. Le shell série `nsh` exécute des scripts UTF-8 avec variables, conditions, boucles et motifs récursifs depuis le terminal. L’éditeur plein écran `vi` gère des textes de taille dynamique, offre plusieurs niveaux d’annulation et de rétablissement, crée des scripts et enregistre les modifications d’un fichier existant sous un nouveau nom. Il est lancé par le shell, qui délègue les copies, déplacements et retraits aux commandes isolées. **NovaFS v0.9.13** fournit aussi la migration explicite des images historiques sur macOS. [Image installable v0.17.0](distribution/images/novaos-0.17.0-utm-aarch64.tar.gz) · [Procédure UTM](novaOS/docs/fusion-smp-v0.17.0.md#installation-dans-utm) · [Éditeur vi](novaOS/docs/vi-v0.16.2.md) · [Scripts nsh](novaOS/docs/nsh-scripts-v0.16.0.md) · [Commandes natives](novaOS/docs/cli-v0.15.1.md) · [Format et compatibilité](https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/docs/novafs-p9-timestamps.md)
 
 Le stockage classique et le polling sont actifs par défaut. L’activation des E/S groupées dépend des correctifs expérimentaux de qualification. Les dix profils ont été reconstruits sur les sources v0.18.0. [État de la qualification](novaOS/docs/fusion-materiel-v0.18.0.md) [Journal des versions](CHANGELOG.md) · [Qualification SMP et profil de distribution à un vCPU](novaOS/docs/fusion-smp-v0.17.0.md) · [Mesures du stockage groupé](novaOS/docs/reservations-dma-v0.17.0.md#performance-de-la-sauvegarde-groupée)
 
@@ -58,7 +58,7 @@ flowchart TD
 | Applications Rust | SDK 0.2.0 qualifié sur deux ISA | Compilation croisée, admission au catalogue, piles gardées, TLS et collecte unique après transfert du droit de jonction. |
 | ABI et services | Implémenté | Appels système natifs et IPC à capacités entre processus disposant d’espaces d’adressage distincts. |
 | Stockage bloc | Implémenté | Lecture, écriture et synchronisation sur un disque VirtIO optionnel. Le service bloc et le pilote s’exécutent en espace utilisateur. Le profil NVMe Q35 se sélectionne explicitement. |
-| Transactions NovaFS P9 | T1–T6 intégré, profil QEMU | Lots CoW multifichiers, réservations obligatoires, récupération et sauvegarde durable de référence sur les quatre configurations architecture/secteur. [Preuves T6](novaFS/docs/transactions-natives/t6/README.md) |
+| Transactions NovaFS P9 | T1–T6 intégré, profil QEMU | Lots CoW multifichiers, réservations obligatoires, récupération et sauvegarde durable de référence sur les quatre configurations architecture/secteur. [Preuves T6](https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/docs/transactions-natives/t6/README.md) |
 | Autres fonctions NovaFS | Selon profil | Le moteur macOS gère transactions CoW, snapshots, clones, compression LZ4, chiffrement et vérification des blocs. NovaOS expose le montage et les transactions sur les fichiers des volumes autonomes. |
 | Interface texte | Clavier HID et nsh qualifiés sous QEMU | Saisie française et américaine, édition UTF-8 et sessions isolées. Le clavier et le stockage NovaFS coexistent sur ArmVirt et Q35 en 6F/6F.1. [Qualification Q35](novaOS/docs/validation/nsh-novafs-6f1/rapport.md) |
 | Environnement utilisateur | Implémenté | Shell série et interpréteur de scripts avec édition UTF-8, historique privé et alias. Commandes isolées, dont `cp`, `mv`, `touch`, `more`, `wc` et `tail`. |
@@ -101,7 +101,7 @@ novaFS/lab/run test --offline
 
 Les tests NovaOS exercent en VM le démarrage, les changements de privilège et l’ABI. Les cibles `ipc-test` et `block-test` du même Makefile couvrent respectivement les échanges à capacités et le disque virtuel, y compris les erreurs d’E/S et la relecture après redémarrage. [ABI native](novaOS/docs/abi.md) · [Validation IPC](novaOS/docs/mesures-v0.8.0.md) · [Qualification du stockage](novaOS/docs/stockage-bloc-v0.10.0.md)
 
-NovaFS utilise son propre workspace Cargo et des images jetables. Ses bancs macOS couvrent les coupures simulées, la corruption et la récupération. La validation croisée utilise ARM64 natif et x86_64 sous Rosetta. [Tests de coupure](novaFS/docs/novafs-p1-coupures.md) · [Vérification et réparation contrôlée](novaFS/docs/novafs-p8-scrub.md) · [Commandes des campagnes et relevés mémoire historiques](novaOS/docs/validation-reorganisation.md)
+NovaFS utilise son propre workspace Cargo et des images jetables. Ses bancs macOS couvrent les coupures simulées, la corruption et la récupération. La validation croisée utilise ARM64 natif et x86_64 sous Rosetta. [Tests de coupure](https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/docs/novafs-p1-coupures.md) · [Vérification et réparation contrôlée](https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/docs/novafs-p8-scrub.md) · [Commandes des campagnes et relevés mémoire historiques](novaOS/docs/validation-reorganisation.md)
 
 [Clavier USB et NovaFS simultanés sur Q35, qualification 6F.1](novaOS/docs/validation/nsh-novafs-6f1/rapport.md) · [English](novaOS/docs/validation/nsh-novafs-6f1/report.en.md) · [Console et reproduction](novaOS/docs/validation/nsh-novafs-6f1/reproduction.md)
 
@@ -112,13 +112,14 @@ NovaFS utilise son propre workspace Cargo et des images jetables. Ses bancs macO
 ```text
 OS/
 ├── novaOS/         Micro-noyau, ABI, services, pilotes et bancs QEMU
-├── novaFS/         Copie historique conservée pendant la revue du raccordement NovaFS
 ├── components/     Shell, bibliothèque utilisateur et assemblage des dépendances Foundation
 ├── distribution/   Image installable UTM AArch64 et documentation
 └── README.md
 ```
 
-Les images de développement se construisent aujourd’hui depuis le workspace NovaOS. [NovaOS](novaOS/README.md) · [NovaFS](novaFS/README.md) · [Composants](components/README.md) · [Distribution](distribution/README.md)
+Le dépôt [NovaFS](https://github.com/NovaOS-Foundation/NovaFS) fournit le moteur. Seul l’assemblage matérialise les sources sous `novaFS/`. Les liens publics vers l’ancien arbre donnent la copie exacte sous MPL-2.0. Voir le [retrait 02C et les recettes historiques](components/raccordement/novafs/retrait/README.md).
+
+Les images de développement se construisent depuis le workspace assemblé. [NovaOS](novaOS/README.md) · [NovaFS](https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/README.md) · [Composants](components/README.md) · [Distribution](distribution/README.md)
 
 ## Feuille de route
 
@@ -128,7 +129,7 @@ Les images de développement se construisent aujourd’hui depuis le workspace N
 
 **Socle réseau v0.25.0.** La configuration des interfaces, le routage et les ports éphémères (`2fa57e61`), puis DHCP et DNS (`48f4367c`), ont rejoint `main` après IPv4/IPv6, ARP/NDP, ICMP, UDP et TCP. Leur qualification en laboratoire sert de base aux pilotes physiques. [Résultats réseau](novaOS/docs/validation/dhcp-dns/README.md) · [Priorités historiques après T6](novaOS/docs/reconciliation-v0300/priorites-apres-t6.md) · [Critères à atteindre](novaOS/docs/reconciliation-v0300/connectivite.md)
 
-La lignée transactionnelle T1–T6 est intégrée à `main` dans son profil expérimental. Sur Q35 et ArmVirt, en secteurs de 512 et 4 096 octets, la suppression après saturation puis la création ont abouti. La sauvegarde de référence de 4 Mio a été confirmée en 404,688 à 456,000 ms côté hôte, avec 64 allers-retours, dons acquittés compris, puis relue après redémarrage. [Résultats et limites de T6](novaFS/docs/transactions-natives/t6/README.md)
+La lignée transactionnelle T1–T6 est intégrée à `main` dans son profil expérimental. Sur Q35 et ArmVirt, en secteurs de 512 et 4 096 octets, la suppression après saturation puis la création ont abouti. La sauvegarde de référence de 4 Mio a été confirmée en 404,688 à 456,000 ms côté hôte, avec 64 allers-retours, dons acquittés compris, puis relue après redémarrage. [Résultats et limites de T6](https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/docs/transactions-natives/t6/README.md)
 
 Avant v0.30.0, qualifier le POSIX requis pour le serveur et les outils de développement. Après v0.30.0, étendre progressivement les compatibilités Linux, macOS et Windows. L’inventaire à long terme vise toutes les API publiques documentées de Linux, POSIX, macOS et Windows et leurs principaux frameworks et standards, du système au multimédia, à l’IA et au calcul parallèle. Déployer les adaptateurs Darwin et Win32 selon leurs dépendances, dont NovaGPU, NovaWM et NovaUI. Chaque livraison annonce ses fonctions effectivement qualifiées. [Jalons détaillés](novaOS/docs/reconciliation-v0300/proposition.md) · [Domaines du catalogue](novaOS/docs/api-publiques/catalogue/domaines.csv)
 
@@ -166,4 +167,4 @@ Pour signaler un problème, indiquer le commit, l’architecture, la commande de
 
 ## Licences
 
-NovaOS, le shell, les commandes CLI et leur bibliothèque sont distribués sous licence MIT. NovaFS est distribué sous Mozilla Public License 2.0. Les avis des dépendances embarquées accompagnent les images NovaOS dans `licenses/`. Chaque autre composant relève de sa licence propre lorsqu’elle est définie. [Licence NovaOS](novaOS/LICENSE) · [Licence des composants CLI](components/LICENSE) · [Licence NovaFS](novaFS/LICENSE)
+NovaOS, le shell, les commandes CLI et leur bibliothèque sont distribués sous licence MIT. NovaFS est distribué sous Mozilla Public License 2.0. Les avis des dépendances embarquées accompagnent les images NovaOS dans `licenses/`. Chaque autre composant relève de sa licence propre lorsqu’elle est définie. [Licence NovaOS](novaOS/LICENSE) · [Licence des composants CLI](components/LICENSE) · [Licence NovaFS](https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/LICENSE)

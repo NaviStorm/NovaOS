@@ -1,5 +1,7 @@
 # NovaFS v0.9.13 · Lot 02B · Proposed integration
 
+> Historical 02B report. See [02C](retrait/README.en.md) for removal and current instructions.
+
 [Français](README.md) · [Build guide](../README.md) · [Evidence](evidence.json) · [Reproduction](reproduce.md) · [Lock](../../novafs.lock.json)
 
 ## Decision requested

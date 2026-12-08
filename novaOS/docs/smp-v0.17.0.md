@@ -111,3 +111,5 @@ La [qualification de phase 2](smp-phase2-v0.17.0.md) reprend la contention, l’
 La phase 3 mesure les allers-retours IPC à charge constante et proportionnelle, les affinités et la concurrence avec NovaFS. Elle documente également la correction de la fenêtre MMIO x86. [Mesures et qualification de phase 3](ipc-smp-phase3-v0.17.0.md)
 
 La phase 4 compare trois noyaux pour expliquer le débit x86 à quatre couples et suit chaque acteur sous contention. [Débit, équité et décision de qualification](ipc-smp-phase4-v0.17.0.md)
+
+> Pour reproduire cette recette, utiliser sa révision historique. Pour une construction actuelle, utiliser l’[assemblage verrouillé](../../components/raccordement/novafs/retrait/README.md).

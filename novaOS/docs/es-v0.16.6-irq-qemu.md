@@ -89,3 +89,5 @@ Copier le lecteur courant `novaOS/tests/vi_ipc_sauvegarde.py` dans les deux arch
 ```sh
 python3 -B novaOS/tests/irq_qemu.py "$ARCHIVES" "$PLUGIN" "$GENERATEUR" "$SORTIE" --repetitions 8
 ```
+
+> Pour reproduire cette recette, utiliser sa révision historique. Pour une construction actuelle, utiliser l’[assemblage verrouillé](../../components/raccordement/novafs/retrait/README.md).

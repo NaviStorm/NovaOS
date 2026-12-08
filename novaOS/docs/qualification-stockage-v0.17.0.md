@@ -22,7 +22,7 @@ Le présent rapport conserve les résultats du candidat en échec. La branche de
 | 6. F2 confirmée | Le second FLUSH est acquitté. Le moteur peut adopter le nouveau sommet sous le contrat de persistance de son périphérique. |
 | 7. Retour durable à l’application | Après la réponse de la transaction, `vi` affiche « fichier enregistré ». Le banc vérifie ensuite le fichier entier dans une nouvelle VM et avec le lecteur hôte. |
 
-Les temps d’accès de la source font partie du modèle. Sur le volume groupé, ouvrir le fichier dans `vi` a publié une transaction autonome, de G66 à G67, avec ses propres F1 et F2. La photographie avant `OUI` et les compteurs de FLUSH distinguent cette écriture de la sauvegarde. Le banc classique crée un autre volume P9 avec `Atime::No`. [Publication du moteur](../../novaFS/src/engine.rs) · [Décodage des statuts du service](../user/novafs/files.rs) · [Éditeur](../../components/vi/editor.rs) · [Sonde des frontières](../tests/stockage_phases.py)
+Les temps d’accès de la source font partie du modèle. Sur le volume groupé, ouvrir le fichier dans `vi` a publié une transaction autonome, de G66 à G67, avec ses propres F1 et F2. La photographie avant `OUI` et les compteurs de FLUSH distinguent cette écriture de la sauvegarde. Le banc classique crée un autre volume P9 avec `Atime::No`. [Publication du moteur](https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/src/engine.rs) · [Décodage des statuts du service](../user/novafs/files.rs) · [Éditeur](../../components/vi/editor.rs) · [Sonde des frontières](../tests/stockage_phases.py)
 
 ### Défaut de cycle de vie du lot groupé
 
@@ -120,3 +120,5 @@ Le candidat, ses manifestes et ses bannières indiquent v0.17.0. Le manifeste de
 ## C. Suite soumise à décision
 
 L’audit transversal v0.30.0 reste en attente de la fusion. La correction à étudier se situe à la frontière entre l’abandon IPC et la réservation du lot. Elle devra fermer l’admission de nouvelles commandes pour le bon canal et le bon tag avant restitution du tampon, distinguer un lot jamais soumis d’un transfert déjà engagé et conserver les cadres en quarantaine lorsque leur retrait reste incertain. Le cas `abandon` devra passer sur les quatre profils, avec les contrôles de concurrence, d’acquittement tardif, de drainage, de réemploi et de récupération. La reprise de la procédure de fusion dépend de ces résultats.
+
+> Pour reproduire cette recette, utiliser sa révision historique. Pour une construction actuelle, utiliser l’[assemblage verrouillé](../../components/raccordement/novafs/retrait/README.md).

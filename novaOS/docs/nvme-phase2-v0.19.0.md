@@ -41,7 +41,7 @@ Le fichier initial `/sortie` contient six octets (`ancien`), génération 3. Sur
 | Pendant F2, commande suspendue | Génération 4 | Aucun |
 | Après le CQE de F2, avant le retour à l’application | Génération 4 | Aucun |
 
-Pour les quatre points « pendant », le banc observe le dispatch NVMe puis attend la suspension QEMU sur `write_aio` ou `flush_to_disk` avant de tuer le processus VM. Les autres points utilisent une sonde du service NovaFS. Une génération 4 lisible pendant F2 montre qu’un changement peut survivre sans que l’appelant ait reçu de succès. Une erreur de F2 exige donc le statut de publication incertaine. Ces coupures laissent le Mac alimenté et conservent son cache. Elles ne qualifient ni une perte électrique ni les écritures de secteur déchirées. [Limites de récupération P9](../../novaFS/docs/novafs-p9-ancres-dechirees.md)
+Pour les quatre points « pendant », le banc observe le dispatch NVMe puis attend la suspension QEMU sur `write_aio` ou `flush_to_disk` avant de tuer le processus VM. Les autres points utilisent une sonde du service NovaFS. Une génération 4 lisible pendant F2 montre qu’un changement peut survivre sans que l’appelant ait reçu de succès. Une erreur de F2 exige donc le statut de publication incertaine. Ces coupures laissent le Mac alimenté et conservent son cache. Elles ne qualifient ni une perte électrique ni les écritures de secteur déchirées. [Limites de récupération P9](https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/docs/novafs-p9-ancres-dechirees.md)
 
 ### Isolation, mémoire et retrait
 

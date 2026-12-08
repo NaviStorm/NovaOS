@@ -1,5 +1,7 @@
 # NovaFS v0.9.13 · Lot 02B · Raccordement proposé
 
+> Rapport historique 02B. Le [lot 02C](retrait/README.md) documente le retrait et la procédure actuelle.
+
 [English](README.en.md) · [Construction](../README.md) · [Preuves détaillées](evidence.json) · [Reproduction](reproduce.md) · [Verrou](../../novafs.lock.json)
 
 ## Décision soumise à la MOE

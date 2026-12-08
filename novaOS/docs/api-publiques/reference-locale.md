@@ -1,5 +1,9 @@
 # Référence locale des API · Offline API reference
 
+Les chemins `novaFS/…` des profils historiques `audit-cc4f800` sont relatifs à [leur arbre publié](https://github.com/NaviStorm/NovaOS/tree/cc4f80099881c580d7c8d3632b55a0ee641fa7be/novaFS). Le [registre actuel](registre.csv) désigne les preuves par révision. Voir les [contrôles et limites du lot 02C](../../../components/raccordement/novafs/retrait/README.md).
+
+Resolve `novaFS/…` in historical `audit-cc4f800` profiles against [that edition](https://github.com/NaviStorm/NovaOS/tree/cc4f80099881c580d7c8d3632b55a0ee641fa7be/novaFS). The [current registry](registre.csv) pins the evidence. See [02C checks and limitations](../../../components/raccordement/novafs/retrait/README.en.md).
+
 [Catalogue étendu et couverture](catalogue/inventaire-integral.fr.md) · [Expanded catalogue and coverage](catalogue/inventaire-integral.en.md)
 
 Les deux accueils présentent le catalogue intégral. Le générateur compte une fois chaque identifiant et additionne les observations des fiches historiques et des collectes étendues. Les favoris des anciennes éditions conservent leur fiche, leur observation et leurs filtres. Le tableau de couverture ci-dessous décrit la livraison historique `8692d831`.

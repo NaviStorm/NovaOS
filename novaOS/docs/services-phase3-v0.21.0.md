@@ -115,3 +115,5 @@ Le gestionnaire supporte jusqu’à douze entrées de catalogue embarquées. Son
 | Noyau x86_64 | `8cb274f66b2bc640596e6413d9ca70b21023473d4ab682adeaa77bd4f2115582` |
 | [Supervision, noyaux, disques et régressions ciblées](validation/services-phase3-v0.21.0-supervision.tar.gz) | `b2981cc5ae0883d8ce2704d16660bab977717a4a9fef187f6ab48f6c4bf422b0` |
 | [Régressions CLI, scripts et vi](validation/services-phase3-v0.21.0-regressions-cli.tar.gz) | `fa41f299037a1dd03642a7233df252aa0ca4681804ece201778934a678f36a5c` |
+
+> Pour reproduire cette recette, utiliser sa révision historique. Pour une construction actuelle, utiliser l’[assemblage verrouillé](../../components/raccordement/novafs/retrait/README.md).

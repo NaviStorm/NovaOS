@@ -101,3 +101,5 @@ NOVA_ARCH=aarch64 python3 novaOS/tests/fichiers.py --sector 512 --only cuts
 ```
 
 Les journaux série des profils fichiers et bloc restent dans `novaOS/build/bloc-<architecture>-<secteur>/`. Les images de test sont jetables. Pour lancer le profil manuel, utiliser `make -C novaOS ARCH=x86_64 file-info SECTOR=512 IMAGE=/chemin/volume.raw` ou `make -C novaOS ARCH=aarch64 file-info SECTOR=4096 IMAGE=/chemin/volume.raw`.
+
+> Pour reproduire cette recette, utiliser sa révision historique. Pour une construction actuelle, utiliser l’[assemblage verrouillé](../../../components/raccordement/novafs/retrait/README.md).

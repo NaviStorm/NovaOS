@@ -33,7 +33,7 @@ L’exécutable installé annonce QEMU 11.1.3. La consultation de son aide confi
 
 ## Persistance et récupération P9
 
-D’abord qualifier READ, WRITE et FLUSH bruts sur une image jetable. Puis installer sur une seconde image un volume NovaFS v0.9.13 P9 contenant des fichiers de référence et un nom de destination libre. Mesurer séparément l’achèvement de WRITE, la complétion de FLUSH et l’acquittement applicatif. Une transaction P9 prépare ses données et son manifeste CoW, attend F1, écrit l’ancre, attend F2 puis acquitte. Les FLUSH initiaux du montage ou d’autres transactions doivent être écartés du décompte par corrélation avec les QID/CID et les étapes de la transaction sélectionnée. [Ordre de publication et déchirure d’ancre P9](../../novaFS/docs/novafs-p9-ancres-dechirees.md) · [Banc historique de reprise](../tests/coupure_cow_groupee.py)
+D’abord qualifier READ, WRITE et FLUSH bruts sur une image jetable. Puis installer sur une seconde image un volume NovaFS v0.9.13 P9 contenant des fichiers de référence et un nom de destination libre. Mesurer séparément l’achèvement de WRITE, la complétion de FLUSH et l’acquittement applicatif. Une transaction P9 prépare ses données et son manifeste CoW, attend F1, écrit l’ancre, attend F2 puis acquitte. Les FLUSH initiaux du montage ou d’autres transactions doivent être écartés du décompte par corrélation avec les QID/CID et les étapes de la transaction sélectionnée. [Ordre de publication et déchirure d’ancre P9](https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/docs/novafs-p9-ancres-dechirees.md) · [Banc historique de reprise](../tests/coupure_cow_groupee.py)
 
 | Point d’arrêt de la VM | Oracle à la réouverture indépendante du support |
 |---|---|

@@ -6,7 +6,7 @@
 
 **Project owner decision, 28 November 2026. Functional scope frozen.** v0.30.0 must install natively on physical hardware, support daily operation of a complete server and native development, and build NovaOS from inside NovaOS. The first stable release will receive its version and date after qualification and feedback from daily use of the pre-stable release. Published revisions retain their original evidence. [Français](jalon-prestable.md) · [Official roadmap](proposition.md) · [Decision register](decisions.md)
 
-As of 30 November 2026, T1–T6 is integrated for the experimental NovaFS P9 profile on Q35 and ArmVirt. The Ethernet v1 port exchanges filtered frames on both architectures. The [userspace IPv4/ARP and IPv6/ICMPv6/NDP stack](../architecture-ethernet/socle-reseau.en.md) has completed qualification on the private lab link. [Current priorities and proposed mandate (FR)](priorites-apres-t6.md) · [T6 qualification (EN)](../../../novaFS/docs/transactions-natives/t6/report.en.md)
+As of 30 November 2026, T1–T6 is integrated for the experimental NovaFS P9 profile on Q35 and ArmVirt. The Ethernet v1 port exchanges filtered frames on both architectures. The [userspace IPv4/ARP and IPv6/ICMPv6/NDP stack](../architecture-ethernet/socle-reseau.en.md) has completed qualification on the private lab link. [Current priorities and proposed mandate (FR)](priorites-apres-t6.md) · [T6 qualification (EN)](https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/docs/transactions-natives/t6/report.en.md)
 
 ## Critical path and exit evidence
 

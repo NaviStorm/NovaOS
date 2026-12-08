@@ -88,7 +88,7 @@ Le terminal de production et les sondes utilisent les mêmes contrats de capacit
 | NovaFS Darwin | ARM64 natif | x86_64 sous Rosetta, indicateur de traduction 1 | Par architecture, 196 standards et 197 instrumentés réussis, 6 marqués ignorés dans chacune de ces deux passes. Les suites ciblées sont comptées séparément. |
 | NovaFS différentiel et ancres | 1 000 000 d’opérations, 2 304 injections d’ancres | Mêmes effectifs | Par architecture, 100 graines, 345 183 commits observés et 1 000 remontages/audits dans le différentiel. Les injections couvrent les 2 secteurs, 2 opérations, 2 slots, 32 plages et 9 phases. Les 360 refus de montage font partie des résultats attendus. |
 
-Les campagnes NovaOS, NovaFS, GIC et DMA ont produit des journaux indépendants. Les journaux NovaFS distinguent les essais standards, instrumentés, optionnels, de migration, permutations et saturation. [Makefile NovaOS](../../Makefile) · [Banc nsh](../../tests/nsh.py) · [Banc scripts](../../tests/nsh_scripts.py) · [Banc namespace](../../tests/namespace.py) · [Suites NovaFS](../../../novaFS/lab/p51-validation-suites.py) · [Preuves de cette exécution](nsh-audit-v0.16.3/preuves.tar.gz)
+Les campagnes NovaOS, NovaFS, GIC et DMA ont produit des journaux indépendants. Les journaux NovaFS distinguent les essais standards, instrumentés, optionnels, de migration, permutations et saturation. [Makefile NovaOS](../../Makefile) · [Banc nsh](../../tests/nsh.py) · [Banc scripts](../../tests/nsh_scripts.py) · [Banc namespace](../../tests/namespace.py) · [Suites NovaFS](https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/lab/p51-validation-suites.py) · [Preuves de cette exécution](nsh-audit-v0.16.3/preuves.tar.gz)
 
 ## Reproduire l’audit
 
@@ -113,3 +113,5 @@ done
 ```
 
 Pour reproduire T10 au clavier dans une copie jetable du système UTM, placer la fixture dans `/test-nsh`, saisir `cd /test-nsh`, puis `pwd`. Taper `cat xyz`, presser **Tab**, effacer les **trois** lettres, saisir `alpha.txt` et valider. Ressaisir ensuite `cat alpha.txt` depuis l’invite neuve. Pour reproduire le second défaut, créer un fichier texte sans LF final et lancer `cat` ou atteindre la dernière page avec `more`. Les captures documentent les deux comportements. [Procédure du profil UTM livré](../vi-v0.16.2.md) · [Matrice de diagnostic](nsh-audit-v0.16.3/matrice.tsv)
+
+> Pour reproduire cette recette, utiliser sa révision historique. Pour une construction actuelle, utiliser l’[assemblage verrouillé](../../../components/raccordement/novafs/retrait/README.md).

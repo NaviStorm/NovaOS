@@ -188,7 +188,7 @@ Chaque version et chaque rôle de la [matrice réseau](#matrice-réseau) doivent
 | Réseau | Tester formats et états des protocoles concernés, configuration persistante, isolement du service, refus des accès, expiration, limites des files et reprise après perte du lien. |
 | Avant fusion | Comparer le candidat et les profils à ceux des preuves existantes. Documenter quelles preuves restent applicables et rejouer les scénarios dont le chemin, le contrat, les paramètres ou le modèle de panne changent. Motiver chaque campagne longue et consigner ses résultats individuels. |
 
-Les rapports historiques d’installation, de SMP et de stockage restent des preuves pour leurs révisions et profils. La validation documentaire actuelle fixe le travail à fournir pour la pré-stable. [Installation](../installer-v0.15.0.md) · [SMP](../fusion-smp-v0.17.0.md) · [NovaFS et récupération](../../../novaFS/docs/novafs-recovery.md)
+Les rapports historiques d’installation, de SMP et de stockage restent des preuves pour leurs révisions et profils. La validation documentaire actuelle fixe le travail à fournir pour la pré-stable. [Installation](../installer-v0.15.0.md) · [SMP](../fusion-smp-v0.17.0.md) · [NovaFS et récupération](https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/docs/novafs-recovery.md)
 
 ## Résultats intermédiaires de v0.23.0, phase 1
 

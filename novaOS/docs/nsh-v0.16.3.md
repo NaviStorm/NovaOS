@@ -119,3 +119,5 @@ for arch in aarch64 x86_64; do
         vi-test vi-ecran-test vi-memoire-test vi-volumes-test || exit 1
 done
 ```
+
+> Pour reproduire cette recette, utiliser sa révision historique. Pour une construction actuelle, utiliser l’[assemblage verrouillé](../../components/raccordement/novafs/retrait/README.md).

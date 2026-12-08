@@ -105,3 +105,5 @@ novaOS/tests/cache_stockage.sh x86_64
 ```
 
 Le dossier public contient 510 fichiers de preuves relus, plus leur index SHA-256. L’archive complète de travail conserve en outre les ISO, les noyaux et les essais de mise au point dans un répertoire durable extérieur au worktree. Les limites de ce profil comprennent le catalogue d’identités de laboratoire, le parcours des objets pour la comptabilité et la confiance dans l’écrivain du montage. La qualification sur matériel physique, une coupure électrique et l’admission de comptes réels demeurent ouvertes. La phase 4 attend l’arbitrage d’intégration MOA/MOE.
+
+> Pour reproduire cette recette, utiliser sa révision historique. Pour une construction actuelle, utiliser l’[assemblage verrouillé](../../components/raccordement/novafs/retrait/README.md).

@@ -133,3 +133,5 @@ python3 tests/nvme_qemu.py --elf target/x86_64-unknown-none/release/novaos \
 ```
 
 La première campagne couvre QEMU à 1, 2 et 4 vCPU. UTM, le matériel physique, l’endurance IPC et les campagnes étendues de stockage restent hors de cette phase. Le modèle de distribution exige une admission au catalogue. La MOA/MOE a ensuite autorisé la fusion de la seule phase 1 après les contrôles finaux. La version reste ouverte. [Qualification complémentaire](qualification-rust-threads-v0.20.0.md) · [Décision ARC-023](reconciliation-v0300/decisions.md)
+
+> Pour reproduire cette recette, utiliser sa révision historique. Pour une construction actuelle, utiliser l’[assemblage verrouillé](../../components/raccordement/novafs/retrait/README.md).

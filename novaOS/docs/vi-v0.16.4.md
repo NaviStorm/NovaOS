@@ -130,3 +130,5 @@ rustup run stable rustc --edition 2024 -O --target aarch64-apple-darwin novaOS/t
 novaOS/build/vi-dense novaOS/build/vi-neuf-100.raw 100
 python3 novaOS/tests/vi_montage_dense.py aarch64 novaOS/build/vi-neuf-100.raw 100 novaOS/build/montage-100.json
 ```
+
+> Pour reproduire cette recette, utiliser sa révision historique. Pour une construction actuelle, utiliser l’[assemblage verrouillé](../../components/raccordement/novafs/retrait/README.md).

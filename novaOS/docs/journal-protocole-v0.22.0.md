@@ -77,3 +77,5 @@ rustup run stable rustc --edition=2024 --target "$target" --test -C opt-level=2 
   novaOS/tests/journal_service.rs -o "$preuves/protocole-$arch"
 "$preuves/protocole-$arch" --nocapture
 ```
+
+> Pour reproduire cette recette, utiliser sa révision historique. Pour une construction actuelle, utiliser l’[assemblage verrouillé](../../components/raccordement/novafs/retrait/README.md).
