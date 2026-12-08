@@ -1,4 +1,6 @@
-# Offline assembly of NovaCoreUtils, NovaFS, NovaSDK and NovaKernel
+# Offline assembly of NovaCoreUtils, NovaFS, NovaSDK, NovaKernel and NovaDrivers
+
+[Lot 05B](novadrivers/README.en.md) · [NovaDrivers lock](../novadrivers.lock.json) · [Direct inputs and replay](novadrivers/replay.md). The fifth supplier provides 165 paths. The export excludes the historical NovaOS copies. The SDK supplies the shared MIT notice. Recreate older assemblies.
 
 [Kernel withdrawal 04C and checked 5I/5U/5W commands](novakernel/retrait/README.en.md) · [Historical evidence index](novakernel/retrait/historique.md) · [Kernel lock](../novakernel.lock.json). NovaKernel supplies all 252 files. Use the original revision for [04B](https://github.com/NaviStorm/NovaOS/tree/05f1e7351da45de46abeb91574fc68f985ae815c/components/raccordement/novakernel). Keep the delivery, projection and connecting history locally via NOVAKERNEL_REPO.
 
@@ -10,17 +12,18 @@ Create a fresh assembly for this revision. Validation now checks the receipt sch
 
 NovaCoreUtils supplies the migrated utilities. This branch proposes [NovaFS integration](novafs/README.en.md) with a [separate lock](../novafs.lock.json). [Lot 02C](novafs/retrait/README.en.md) removes the historical copy. Run consumers of `novaFS/` inside the assembly. Replay historical recipes at their recorded revisions.
 
-Run the shell recipe in the French guide from the committed NovaOS checkout. Supply all four local Git repositories containing the pinned Foundation objects and a fresh destination under OS-build. Python 3.12+, Git, Make, stable Rust, both bare-metal targets and an offline Cargo cache are required. Use paths without spaces or commas for the historical linker. Explicitly obtain missing private Git objects before assembly. No developer home path is required.
+Run the shell recipe in the French guide from the committed NovaOS checkout. Supply all five local Git repositories containing the pinned Foundation objects and a fresh destination under OS-build. Python 3.12+, Git, Make, stable Rust, both bare-metal targets and an offline Cargo cache are required. Use paths without spaces or commas for the historical linker. Explicitly obtain missing private Git objects before assembly. No developer home path is required.
 
-The assembler exports committed NovaOS inputs, excludes legacy copies, checks commit and tree IDs, then verifies a SHA-256 digest of sorted relative paths and file hashes, including Git modes for NovaFS, NovaSDK and NovaKernel. It reads Git objects offline without replacement refs. A dirty Foundation checkout cannot change the selected blobs. Existing destinations are rejected. Retry in a fresh directory after a failure. The receipt records provenance, without authenticating a hostile build host.
+The assembler exports committed NovaOS inputs, excludes legacy copies, checks commit and tree IDs, then verifies a SHA-256 digest of sorted relative paths and file hashes, including Git modes for NovaFS, NovaSDK, NovaKernel and NovaDrivers. It reads Git objects offline without replacement refs. A dirty Foundation checkout cannot change the selected blobs. Existing destinations are rejected. Retry in a fresh directory after a failure. The receipt records provenance, without authenticating a hostile build host.
 
-Set COREUTILS_REPO, NOVAFS_REPO and NOVASDK_REPO to the three local Git roots. Set ASSEMBLY to a fresh directory under OS-build. From the NovaOS repository root run the following with the offline prerequisites above.
+Set COREUTILS_REPO, NOVAFS_REPO, NOVASDK_REPO, NOVAKERNEL_REPO and NOVADRIVERS_REPO to the five local Git roots. Set ASSEMBLY to a fresh directory under OS-build. From the NovaOS repository root run the following with the offline prerequisites above.
 
 ```sh
 set -eu
 export CARGO_NET_OFFLINE=true CARGO_INCREMENTAL=0 PYTHONDONTWRITEBYTECODE=1
 unset CARGO_TARGET_DIR
-make -C novaOS assemble COREUTILS_REPO="$COREUTILS_REPO" NOVAFS_REPO="$NOVAFS_REPO" NOVASDK_REPO="$NOVASDK_REPO" ASSEMBLY="$ASSEMBLY"
+export TMPDIR="$(dirname "$ASSEMBLY")/" NOVAOS_TMPDIR="$(dirname "$ASSEMBLY")"
+make -C novaOS assemble COREUTILS_REPO="$COREUTILS_REPO" NOVAFS_REPO="$NOVAFS_REPO" NOVASDK_REPO="$NOVASDK_REPO" NOVAKERNEL_REPO="$NOVAKERNEL_REPO" NOVADRIVERS_REPO="$NOVADRIVERS_REPO" ASSEMBLY="$ASSEMBLY"
 cd "$ASSEMBLY"
 make -C novaOS sources-check
 make -j8 -C novaOS ARCH=aarch64 kernel

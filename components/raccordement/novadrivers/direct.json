@@ -1,0 +1,26 @@
+{
+  "commit": "e362d17a641f6885f64853c5bf73e39f9bcebe25",
+  "models": {
+    "aarch64": {
+      "catalogue/aarch64-unknown-none-softfloat/release/libnovaos_catalogue.rlib": "aebc61ff4eddfe011b178c7e195f906a7d13e6aec45fe29fc1d6fbc7a28f1bfd",
+      "input": "b903fad945b1a0eb2b01d8142fa3160ba6a0cda7bdcb6cb1d2e2d4907e490316",
+      "libethernet_pci.rlib": "866bf7629191ee527fd1fe2c14a44c929b1e9368df3f11d7112f8ebbda8a72cb",
+      "libethernet_v1.rlib": "c68c53b011873a56727004510bd29057d1171c88ddd15ba3dfe8e094e49f1383",
+      "manager/aarch64-unknown-none-softfloat/release/libnovaos_gestionnaire_sim.rlib": "a27db2410f11998d8367b6c27d94b73cc462650da8c7bbbe96f6a1f997aa1812",
+      "nvme": "cdff9f2418f62a381ef3dc8b121d2efbd873f08e95c6887fce0a7ff11ca77fb2",
+      "pci": "6ff4653a014ccfac0996e40e4fc781c834c396301e739f2cc4582ba30f89bffe",
+      "virtio": "7051f2b89eac6686943f59c63df6fc7d52da55d3edf27538556f79735bf341a5"
+    },
+    "x86_64": {
+      "catalogue/x86_64-unknown-none/release/libnovaos_catalogue.rlib": "50584bf0418f1804709497484c010ed89f2f354c804e4f1a958a26490989baec",
+      "input": "702ba5896ec128975c2c0f5c425c147727fab7142cd012aa62f4a05fce9a14b6",
+      "libethernet_pci.rlib": "05c3f221c5a76b81325efaaa63264c7ca9996561ca44210d3a9dc2ba4ccc2e2f",
+      "libethernet_v1.rlib": "bb4ee1f037d23693cab5e2b0a2f22b959dcadeb325d4591052e6341e5f257ae9",
+      "manager/x86_64-unknown-none/release/libnovaos_gestionnaire_sim.rlib": "9b65d73ad3870ef0d913acb924e7f51bef1c3eec26c041309dc3c0e56f43dbf3",
+      "nvme": "8effe727d52d1781daab32037cee68dd9deb5a4c72995a33889354e25582c45c",
+      "pci": "605a94c8a852434957a738b6ddb8f2d8c95c6330f1dd5cabc07cd62a01d7d8fc",
+      "virtio": "25493fec31d91462bc6ea03cd1a5c613438fe4240557c4b764d6a9978b3757aa"
+    }
+  },
+  "package_elf": "32a0f922323952e6696a02d7a6c1bbd7265c49761435589ce3043d476a758316"
+}

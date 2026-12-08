@@ -1,0 +1,216 @@
+{
+  "abi": 9,
+  "base": "53b4f40a147224782073e83781da569dac354ca0",
+  "before_build_kib": 305008,
+  "before_free_gib": 515.6,
+  "branches_before": {
+    "github": 49,
+    "local": 68,
+    "trees": 10
+  },
+  "common_exit": 0,
+  "common_tests": [
+    "test_modified_missing_extra_and_link",
+    "test_no_checkout_overwrite",
+    "test_offline_objects_including_separate_cut",
+    "test_parallel_make_gates_sdk_consumers",
+    "test_sdk_locked_objects_and_no_fallback",
+    "test_sdk_occupied_and_symlink",
+    "test_storage_commit_tree_and_digest",
+    "test_storage_modes_config_and_outputs",
+    "test_wrong_commit_tree_or_digest_leaves_no_output"
+  ],
+  "date": "2026-12-08",
+  "extra": [
+    "standard.efi",
+    "killer-e2400.elf (payload prefix)"
+  ],
+  "first": {
+    "commit": "72bacf472353442d87a496b635750bbe59e8dd2a",
+    "tree": "705424f5082fc8877f06127a01d76998004a155e"
+  },
+  "gates": {
+    "positive": 7,
+    "refusal": 41,
+    "total": 48
+  },
+  "jobs": {
+    "compare": {
+      "rc": 0,
+      "seconds": 2.701
+    },
+    "direct": {
+      "rc": 0,
+      "seconds": 23.159
+    },
+    "fixed-export": {
+      "rc": 0,
+      "seconds": 7.012
+    },
+    "inventory": {
+      "rc": 1,
+      "seconds": 1.125
+    },
+    "inventory2": {
+      "rc": 0,
+      "seconds": 11.073
+    },
+    "matrix": {
+      "rc": 0,
+      "seconds": 11.207
+    },
+    "negative": {
+      "rc": 1,
+      "seconds": 33.383
+    },
+    "negative2": {
+      "rc": 0,
+      "seconds": 49.705
+    },
+    "new-aarch64": {
+      "rc": 0,
+      "seconds": 16.082
+    },
+    "new-efi": {
+      "rc": 0,
+      "seconds": 5.295
+    },
+    "new-export": {
+      "rc": 2,
+      "seconds": 7.377
+    },
+    "new-manager": {
+      "rc": 0,
+      "seconds": 10.02
+    },
+    "new-witness": {
+      "rc": 0,
+      "seconds": 3.093
+    },
+    "new-x86_64": {
+      "rc": 0,
+      "seconds": 16.43
+    },
+    "origin": {
+      "rc": 0,
+      "seconds": 15.165
+    },
+    "paired": {
+      "rc": 0,
+      "seconds": 2.69
+    },
+    "ref-aarch64": {
+      "rc": 0,
+      "seconds": 16.978
+    },
+    "ref-efi": {
+      "rc": 0,
+      "seconds": 5.284
+    },
+    "ref-export": {
+      "rc": 0,
+      "seconds": 7.133
+    },
+    "ref-manager": {
+      "rc": 0,
+      "seconds": 10.124
+    },
+    "ref-witness": {
+      "rc": 0,
+      "seconds": 2.933
+    },
+    "ref-x86_64": {
+      "rc": 0,
+      "seconds": 15.953
+    },
+    "registry": {
+      "rc": 0,
+      "seconds": 1.204
+    },
+    "unit": {
+      "rc": 0,
+      "seconds": 25.727
+    },
+    "unit2": {
+      "rc": 0,
+      "seconds": 28.457
+    }
+  },
+  "locks": {
+    "novacoreutils.lock.json": "277a41f0eab5d924ca9c3c749da2968290156cfc430a3b2c7b7803b15175656b",
+    "novadrivers.lock.json": "86780e72329dadf8901e6e9ff5e17b392e2940b8b6e90c0ee6e948c709bac730",
+    "novafs.lock.json": "529926060bb8eb6b1aaf3bdcd4d984d49672a051f7b9eca085fd4cbb6075a002",
+    "novakernel.lock.json": "b94b3de897d5d4939f1dca52ce432bc85707347a8ff2f1feeef0fac07b228607",
+    "novasdk.lock.json": "b67121704d8f48dbac649e05deba6032b70cb5b31435f45e89b009bb9f1dc339"
+  },
+  "measured": {
+    "commit": "e2935deb7b8628983da5f97514979d0285cec0e8",
+    "tree": "518a12d8777ce1feda1d7e0c7f777cc48e89c33a"
+  },
+  "not_run": [
+    "guest",
+    "physical",
+    "performance",
+    "05A host test execution",
+    "historical experimental campaigns"
+  ],
+  "paired": 131,
+  "rebuilt_against_05A": 16,
+  "registry_records": 5,
+  "restore": {
+    "previous": {
+      "alternates": false,
+      "commit": "e362d17a641f6885f64853c5bf73e39f9bcebe25",
+      "commits": 57,
+      "fsck": "full strict OK",
+      "manifest": "0562f52390bd6e8a7fecd6cef4f6d752b68c479ba9e493938ee769370cf5f7ce",
+      "objects": 656,
+      "tree": "ebb480e87735611de257ebf0da54a7d14d546c84",
+      "verified": "634 55 bc05043d405fddbaa903f1c9953d6d6a72fa7082\nverified 200 0562f52390bd6e8a7fecd6cef4f6d752b68c479ba9e493938ee769370cf5f7ce\n"
+    },
+    "rechecked_encrypted_files": 3,
+    "restore_repeated": false,
+    "source": {
+      "checked": "independent encrypted SSD chain, restored before projection",
+      "existing": {
+        "commits": 1116,
+        "fsck": {
+          "exit": 0,
+          "stderr": "",
+          "stdout": ""
+        },
+        "increment": 177,
+        "objects": 27469,
+        "private": 86,
+        "refs": 120,
+        "trees": 10
+      },
+      "local_state": "Existing worktree indexes and tracked/untracked local deltas matched or were supplied by the increment. Ignored build caches outside scope. Session refs excluded. No production restore.",
+      "outside_scope_path_history": 11,
+      "projection": "bc05043d405fddbaa903f1c9953d6d6a72fa7082",
+      "projection_scan": {
+        "blob": 273,
+        "commit": 55,
+        "tree": 285
+      },
+      "published_private": 0,
+      "restored": {
+        "commits": 1122,
+        "fsck": {
+          "exit": 0,
+          "stderr": "",
+          "stdout": ""
+        },
+        "increment": 183,
+        "objects": 27652,
+        "private": 86,
+        "refs": 122,
+        "trees": 10
+      },
+      "scope_blob": "0ae32673136752c5ca6ab069e05c0b520d8f6deb",
+      "source": "53b4f40a147224782073e83781da569dac354ca0"
+    }
+  },
+  "reused_only": 32,
+  "selectors": 48
+}

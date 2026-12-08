@@ -1,6 +1,6 @@
 # NovaOS
 
-Pour construire la révision courante, suivre la [recette hors ligne](components/raccordement/README.md). Les contrats et clients [NovaSDK](components/raccordement/novasdk/retrait/README.md) sont fournis dans cet assemblage. Le noyau, la bibliothèque VT-d et le module partagé de 5I retrouvent leurs sources dans cet assemblage grâce au [verrou NovaKernel](components/novakernel.lock.json). Voir le [retrait 04C](components/raccordement/novakernel/retrait/README.md) et l’[index des pièces historiques](components/raccordement/novakernel/retrait/historique.md).
+Pour construire la révision courante, suivre la [recette hors ligne](components/raccordement/README.md). Le [raccordement NovaDrivers](components/raccordement/novadrivers/README.md) fournit les pilotes par objets Git vérifiés. Les copies historiques restent dans le dépôt. Les contrats et clients [NovaSDK](components/raccordement/novasdk/retrait/README.md) sont fournis dans cet assemblage. Le noyau, la bibliothèque VT-d et le module partagé de 5I retrouvent leurs sources dans cet assemblage grâce au [verrou NovaKernel](components/novakernel.lock.json). Voir le [retrait 04C](components/raccordement/novakernel/retrait/README.md) et l’[index des pièces historiques](components/raccordement/novakernel/retrait/historique.md).
 
 NovaOS est un système d’exploitation expérimental à micro-noyau, développé principalement en Rust pour x86_64 et AArch64. Le projet explore une question concrète : comment faire coopérer des programmes, des services et des pilotes tout en donnant à chacun le minimum de droits nécessaire ? Son noyau `no_std` et son interface binaire native (ABI) lui permettent de définir ses propres contrats, sans dépendance obligatoire à POSIX.
 
@@ -74,7 +74,7 @@ flowchart TD
 
 ## Compiler et démarrer
 
-Préparer d’abord [l’assemblage verrouillé NovaCoreUtils, NovaFS, NovaSDK et NovaKernel](components/raccordement/README.md). Toutes les recettes ci-dessous partent de la racine de **cet assemblage**. Sur Mac Apple Silicon, utiliser Rust stable avec les cibles `x86_64-unknown-none` et `aarch64-unknown-none-softfloat`, QEMU avec les firmwares EDK II, xorriso et Python 3.12 ou ultérieur.
+Préparer d’abord [l’assemblage verrouillé NovaCoreUtils, NovaFS, NovaSDK, NovaKernel et NovaDrivers](components/raccordement/README.md). Toutes les recettes ci-dessous partent de la racine de **cet assemblage**. Sur Mac Apple Silicon, utiliser Rust stable avec les cibles `x86_64-unknown-none` et `aarch64-unknown-none-softfloat`, QEMU avec les firmwares EDK II, xorriso et Python 3.12 ou ultérieur.
 
 ```sh
 make -C novaOS ARCH=x86_64 build

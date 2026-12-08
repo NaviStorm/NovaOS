@@ -1,4 +1,6 @@
-# Assemblage hors ligne de NovaCoreUtils, NovaFS, NovaSDK et NovaKernel
+# Assemblage hors ligne de NovaCoreUtils, NovaFS, NovaSDK, NovaKernel et NovaDrivers
+
+[Lot 05B](novadrivers/README.md) · [Verrou NovaDrivers](../novadrivers.lock.json) · [Entrées directes et reproduction](novadrivers/replay.md). Le cinquième fournisseur apporte 165 chemins. Les copies historiques restent dans NovaOS et sont exclues de l’export. La notice MIT commune vient du SDK. Recréer tout assemblage antérieur.
 
 [Retrait Kernel 04C et commandes 5I/5U/5W](novakernel/retrait/README.md) · [Index des pièces historiques](novakernel/retrait/historique.md) · [Verrou Kernel](../novakernel.lock.json). NovaKernel fournit les 252 fichiers. Pour rejouer [04B](https://github.com/NaviStorm/NovaOS/tree/05f1e7351da45de46abeb91574fc68f985ae815c/components/raccordement/novakernel), utiliser sa révision. Conserver localement la livraison, la projection et leur ascendance.
 
@@ -12,7 +14,7 @@ NovaCoreUtils fournit les commandes migrées. Cette branche propose aussi le [ra
 
 ### Construction hors ligne
 
-Partir de la racine de cette révision de NovaOS. Prévoir Python 3.12 ou ultérieur avec le filtre d’extraction `data`, Git, Make, Rust stable, les deux cibles bare metal et les dépendances Cargo déjà en cache. Les quatre dépôts Foundation doivent être disponibles localement avec les objets verrouillés. Les dépôts Foundation nus conviennent à l’assemblage. Après un clonage superficiel limité à main, CUT peut manquer. Toute récupération réseau préalable est une action explicite de l’opérateur.
+Partir de la racine de cette révision de NovaOS. Prévoir Python 3.12 ou ultérieur avec le filtre d’extraction `data`, Git, Make, Rust stable, les deux cibles bare metal et les dépendances Cargo déjà en cache. Les cinq dépôts Foundation doivent être disponibles localement avec les objets verrouillés. Les dépôts Foundation nus conviennent à l’assemblage. Après un clonage superficiel limité à main, CUT peut manquer. Toute récupération réseau préalable est une action explicite de l’opérateur.
 
 ```sh
 set -eu
@@ -21,14 +23,15 @@ utils=$(cd ../OS-Foundation/repos/NovaCoreUtils && pwd -P)
 fs=$(cd ../OS-Foundation/repos/NovaFS && pwd -P)
 sdk=$(cd ../OS-Foundation/repos/NovaSDK && pwd -P)
 kernel=$(cd ../OS-Foundation/repos/NovaKernel && pwd -P)
-mkdir -p ../OS-build/NovaKernel
-work=$(mktemp -d "$os/../OS-build/NovaKernel/assemblage.XXXXXXXX")
+drivers=$(cd ../OS-Foundation/repos/NovaDrivers && pwd -P)
+mkdir -p ../OS-build/NovaDrivers
+work=$(mktemp -d "$os/../OS-build/NovaDrivers/assemblage.XXXXXXXX")
 export CARGO_NET_OFFLINE=true CARGO_INCREMENTAL=0 PYTHONDONTWRITEBYTECODE=1
 export TMPDIR="$work/" NOVAOS_TMPDIR="$work"
 unset CARGO_TARGET_DIR
 git rev-parse HEAD
-python3 -B components/test_novacoreutils.py "$utils" "$work" --novafs "$fs" --novasdk "$sdk" --novakernel "$kernel"
-make -C novaOS assemble COREUTILS_REPO="$utils" NOVAFS_REPO="$fs" NOVASDK_REPO="$sdk" NOVAKERNEL_REPO="$kernel" ASSEMBLY="$work/os"
+python3 -B components/test_novacoreutils.py "$utils" "$work" --novafs "$fs" --novasdk "$sdk" --novakernel "$kernel" --novadrivers "$drivers"
+make -C novaOS assemble COREUTILS_REPO="$utils" NOVAFS_REPO="$fs" NOVASDK_REPO="$sdk" NOVAKERNEL_REPO="$kernel" NOVADRIVERS_REPO="$drivers" ASSEMBLY="$work/os"
 cd "$work/os"
 make -C novaOS sources-check
 # Registre sur macOS avec Apple Clang. Conserver Python 3.12+ pour les scripts.
@@ -38,18 +41,18 @@ make -j8 -C novaOS ARCH=aarch64 kernel
 make -j8 -C novaOS ARCH=x86_64 kernel
 ```
 
-Les variables de chemin peuvent désigner d’autres répertoires. Utiliser des chemins compatibles avec les anciens outils de liaison, sans espaces ni virgules. L’export prend les fichiers **committés** de HEAD. Les modifications locales restent sur place. La destination doit être neuve, hors des cinq dépôts. En cas d’échec, examiner le dossier incomplet et repartir dans un autre emplacement. Aucun écrasement ni mise à jour en place.
+Les variables de chemin peuvent désigner d’autres répertoires. Utiliser des chemins compatibles avec les anciens outils de liaison, sans espaces ni virgules. L’export prend les fichiers **committés** de HEAD. Les modifications locales restent sur place. La destination doit être neuve, hors des six dépôts. En cas d’échec, examiner le dossier incomplet et repartir dans un autre emplacement. Aucun écrasement ni mise à jour en place.
 
 Pour reconstituer aussi les sources du laboratoire CUT, remplacer la commande `make ... assemble` par la première commande ci-dessous, avant de changer de répertoire. La seconde contrôle aussi CUT.
 
 ```sh
-python3 -B "$os/components/novacoreutils.py" assemble "$utils" "$work/os" --novafs-repo "$fs" --novasdk-repo "$sdk" --novakernel-repo "$kernel" --with-cut
+python3 -B "$os/components/novacoreutils.py" assemble "$utils" "$work/os" --novafs-repo "$fs" --novasdk-repo "$sdk" --novakernel-repo "$kernel" --novadrivers-repo "$drivers" --with-cut
 python3 -B "$work/os/components/novacoreutils.py" check --with-cut
 ```
 
 ### Frontière de confiance
 
-Le verrou revu dans NovaOS fixe pour chaque import le commit, l’arbre Git et une empreinte SHA-256 de la liste triée des chemins et empreintes de fichiers. Pour NovaFS, NovaSDK et NovaKernel, chaque entrée inclut également le mode Git. L’assembleur lit les objets locaux de ces commits avec les remplacements Git et les transports désactivés. Il ignore les modifications des checkouts Foundation. Il exclut les anciennes copies de l’export NovaOS et refuse liens, modes inattendus et contenus divergents. Le reçu local n’est écrit qu’après les contrôles. Il indique la provenance de construction et ne constitue pas une signature.
+Le verrou revu dans NovaOS fixe pour chaque import le commit, l’arbre Git et une empreinte SHA-256 de la liste triée des chemins et empreintes de fichiers. Pour NovaFS, NovaSDK, NovaKernel et NovaDrivers, chaque entrée inclut également le mode Git. L’assembleur lit les objets locaux de ces commits avec les remplacements Git et les transports désactivés. Il ignore les modifications des checkouts Foundation. Il exclut les anciennes copies de l’export NovaOS et refuse liens, modes inattendus et contenus divergents. Le reçu local n’est écrit qu’après les contrôles. Il indique la provenance de construction et ne constitue pas une signature.
 
 Les modèles `vi-memoire-test`, `materiel-modeles-test`, `mount-progress-test` et `instances-modele-test` contrôlent eux aussi les sources avant rustc. Les cibles Make `kernel`, `cli-image`, `threads-test`, `materiel-pilote-test` et `vtd-edu-test` exigent le reçu conforme au verrou et recalculent l’empreinte avant leur recette Cargo, même en parallèle. Un assemblage absent ou modifié bloque la construction. Pour une invocation directe actuelle, utiliser `python3 -B components/novacoreutils.py run -- commande arguments` à la racine de l’assemblage. Cargo seul n’appelle pas cette porte Make. Protéger le répertoire contre les modifications concurrentes. Une recette historique modifiant les sources doit rester sur sa révision instrumentée et déclarer son écart.
 
