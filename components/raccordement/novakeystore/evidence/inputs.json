@@ -1,0 +1,90 @@
+{
+  "novaOS/LICENSE": [
+    "0o644",
+    "1134998247160f8e550e00d45ff2f4fad6a3d528418e761698223c31a6f9648d"
+  ],
+  "novaOS/docs/api-publiques/catalogue/configuration-ip-v1.csv": [
+    "0o644",
+    "99bb7fc0956c8b89794ee052e3e0bba6962bc087f0d1522b2aede72af7263804"
+  ],
+  "novaOS/docs/api-publiques/catalogue/dhcp-dns-v1.csv": [
+    "0o644",
+    "252e00f8ad817382538f739ba47a8fdf76d453e26800088847ef7fa4a27b242a"
+  ],
+  "novaOS/docs/api-publiques/catalogue/empreintes.json": [
+    "0o644",
+    "ba92c0a045e22a2fe5449b74cf5acff7d0c47188a122c7e0e21193a4215e431c"
+  ],
+  "novaOS/docs/api-publiques/catalogue/historique-natif.csv": [
+    "0o644",
+    "1bf0929bdb3e70ed62ba942cd6b4d76d03285ea222134ecd20397d4f06dfc822"
+  ],
+  "novaOS/docs/api-publiques/catalogue/tcp-v1.csv": [
+    "0o644",
+    "be1dcc66d8023adfe21f5889f563648a2dc2353882c6b712ea4e70d6325a5242"
+  ],
+  "novaOS/docs/api-publiques/catalogue/udp-v1.csv": [
+    "0o644",
+    "44a3d1421cea9037a9c16b003e8deb66216cad290d39c1123eb61524f411c855"
+  ],
+  "novaOS/docs/api-publiques/contrat.en.md": [
+    "0o644",
+    "fdd1a7251624d9b35db104e58f3f4047b6975aeec4462fdc65961839d71cddc3"
+  ],
+  "novaOS/docs/api-publiques/contrat.fr.md": [
+    "0o644",
+    "0966ab260e822e03f64dc79a8fab4a7172f1cbab0a1b15e2b47a52f78ea1c6e0"
+  ],
+  "novaOS/docs/api-publiques/registre.csv": [
+    "0o644",
+    "d1755031c0b71e6fe035f218cd2519e782c193033257b798cb03d20d1af27d1f"
+  ],
+  "novaOS/docs/novakeystore/contrat.en.md": [
+    "0o644",
+    "3e6ab71c941425c9c8eb8cf59bb34bfdb131d433517ba06698b1c50143388ce6"
+  ],
+  "novaOS/docs/novakeystore/contrat.fr.md": [
+    "0o644",
+    "d9f7a71eb38462661744b9a4c461302ff8d45aa2db28f59b4f14ea30932392dd"
+  ],
+  "novaOS/scripts/catalogue_api_externes.py": [
+    "0o644",
+    "de72fc0b64cf15cf918f8c09062002cff07c2338c220aa1d637da78ffb40eb9a"
+  ],
+  "novaOS/scripts/controle_api_publiques.py": [
+    "0o644",
+    "f241388b3b60054319c8503ed8253995d308bcbc3c7d959d316150b5a91cb83c"
+  ],
+  "novaOS/scripts/inventaire_externe/controle.py": [
+    "0o644",
+    "c619e75acb230b987b21f3b8a5ac2c3a564a24cd60de83e5bd9f93aec4ca9e9f"
+  ],
+  "novaOS/scripts/inventaire_externe/historique.py": [
+    "0o644",
+    "27e430b861a8bc2ab1f7e65c8273fa733b5a843ebafa38177e1b291bb224347c"
+  ],
+  "novaOS/scripts/inventaire_externe/natif.py": [
+    "0o644",
+    "03f6d3f0180b9f4286aa42f0d70dad391ae14242f64cd238442d101b9fca61b2"
+  ],
+  "novaOS/scripts/inventaire_externe/reference_api.py": [
+    "0o644",
+    "bf2462003b87d8995f8239ea3b7647a9a4c80a5f6b1098612eea5271f2e5ba42"
+  ],
+  "novaOS/scripts/inventaire_externe/reference_model.py": [
+    "0o644",
+    "137913acdb46e310f44c62ff9ac5cf5f9aa199fc634ce8786e683559294f7faa"
+  ],
+  "novaOS/tests/abi_registre.py": [
+    "0o644",
+    "9053b66240e21b71bbe98c342678391ad7f430c1fca9217bb9bf8325340104b0"
+  ],
+  "novaOS/tests/cycles_catalogue.py": [
+    "0o644",
+    "944dd9bf21f5b79e4ab7e75115f57294bee9efab24149a1436d48350f91fed2b"
+  ],
+  "novaOS/tests/registre_api_publiques.py": [
+    "0o644",
+    "291addc5927fd9b0c5c27d8c127746e7e64350c1a1f6bbc9c22cedf5c92104ac"
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "catalogue": {
+    "anchor_exit": 0,
+    "carry_forward": [
+      "09C",
+      "final consolidation"
+    ],
+    "cycles_passed": 15,
+    "full_exit": 1,
+    "status": "FAILED (historical), generated pages unverified",
+    "trace_comparison": "Only the absolute assembly prefix changed in the comparison. The public rendering also abbreviates the common interpreter and standard library paths.",
+    "wrapper_exit": 2
+  },
+  "core_tests": {
+    "exit": 0,
+    "passed": [
+      "test_modified_missing_extra_and_link",
+      "test_no_checkout_overwrite",
+      "test_offline_objects_including_separate_cut",
+      "test_parallel_make_gates_sdk_consumers",
+      "test_sdk_locked_objects_and_no_fallback",
+      "test_sdk_occupied_and_symlink",
+      "test_storage_commit_tree_and_digest",
+      "test_storage_modes_config_and_outputs",
+      "test_wrong_commit_tree_or_digest_leaves_no_output"
+    ],
+    "revision": "73f96604bc3d48fdf009a7f29d1fabcfbffc5b60"
+  },
+  "elapsed_seconds": {
+    "common": 42.325,
+    "measured-assembly": 14.013,
+    "measured-catalogue": 2.305,
+    "measured-compare": 4.335,
+    "measured-prove": 50.08,
+    "measured-registry": 1.437
+  },
+  "frozen": [
+    "R2",
+    "H19",
+    "33bfa7c6",
+    "A8",
+    "suspended utilities"
+  ],
+  "gates": {
+    "intercepted_not_executed": 4,
+    "negative": 64,
+    "positive_assembly_without_historical_blobs": 1
+  },
+  "measured": "d52ab2c650c8574c712674fefdd30b61a50cb0d4",
+  "not_run": [
+    "guest",
+    "physical",
+    "performance",
+    "cryptographic suites",
+    "binary builds or comparisons"
+  ],
+  "registry": {
+    "abi_checks": 9,
+    "cards_checks": 5,
+    "entries": 257,
+    "exit": 0,
+    "indexed_source_paths": 862,
+    "selectors": 48
+  },
+  "reused": [
+    "09A encrypted restore and source projection within their documented scope"
+  ],
+  "tree": "69a3b9e617e463993e52ac82c81cb76c4c45322d"
+}

@@ -1,0 +1,355 @@
+{
+  "omitted": [
+    "111f67416ed3b04abac41c75d196c7f7af217d71",
+    "73d6e980c30ae30229c37313fffc7d8812cbfb56"
+  ],
+  "receipt_sha256": "668ddb5a29c751e740dcc22c1725a144d31404f6c476b14a0315c55d352e8c4c",
+  "results": [
+    {
+      "case": "no-provider",
+      "exit": 1,
+      "reason": "No such file or directory"
+    },
+    {
+      "case": "occupied",
+      "exit": 1,
+      "reason": "Destination already exists"
+    },
+    {
+      "case": "missing-object-fr",
+      "exit": 1,
+      "reason": "cat-file 111f67416ed3b04abac41c75d196c7f7af217d71: bad file"
+    },
+    {
+      "case": "corrupt-object-fr",
+      "exit": 1,
+      "reason": "Projection: content novaOS/docs/novakeystore/contrat.fr.md"
+    },
+    {
+      "case": "missing-object-en",
+      "exit": 1,
+      "reason": "cat-file 73d6e980c30ae30229c37313fffc7d8812cbfb56: bad file"
+    },
+    {
+      "case": "corrupt-object-en",
+      "exit": 1,
+      "reason": "Projection: content novaOS/docs/novakeystore/contrat.en.md"
+    },
+    {
+      "case": "pin-commit",
+      "exit": null,
+      "reason": "Projection: wrong commit or tree"
+    },
+    {
+      "case": "pin-tree",
+      "exit": null,
+      "reason": "Projection: wrong commit or tree"
+    },
+    {
+      "case": "pin-projection",
+      "exit": null,
+      "reason": "Projection: wrong commit or tree"
+    },
+    {
+      "case": "pin-projection_tree",
+      "exit": null,
+      "reason": "Projection: wrong commit or tree"
+    },
+    {
+      "case": "pin-inventory_sha256",
+      "exit": null,
+      "reason": "Projection: inventory"
+    },
+    {
+      "case": "pin-manifest_sha256",
+      "exit": null,
+      "reason": "Projection: manifest"
+    },
+    {
+      "case": "provider-mode",
+      "exit": null,
+      "reason": "Projection: inventory"
+    },
+    {
+      "case": "cross-owner-case",
+      "exit": null,
+      "reason": "NovaKeyStore: overlap NOVAOS/DOCS/NOVAKEYSTORE/CONTRAT.FR.MD"
+    },
+    {
+      "case": "absent-historical-blobs",
+      "exit": 0,
+      "reason": "complete receipt"
+    },
+    {
+      "case": "make-valid",
+      "exit": 2,
+      "reason": "sentinel reached, not executed"
+    },
+    {
+      "case": "registry-valid",
+      "exit": 91,
+      "reason": "sentinel reached, not executed"
+    },
+    {
+      "case": "make-missing-fr",
+      "exit": 2,
+      "reason": "path or case"
+    },
+    {
+      "case": "registry-missing-fr",
+      "exit": 2,
+      "reason": "path or case"
+    },
+    {
+      "case": "make-linked-fr",
+      "exit": 2,
+      "reason": "type or mode"
+    },
+    {
+      "case": "registry-linked-fr",
+      "exit": 2,
+      "reason": "type or mode"
+    },
+    {
+      "case": "make-changed-fr",
+      "exit": 2,
+      "reason": "content novaOS/docs/novakeystore/contrat.fr.md"
+    },
+    {
+      "case": "registry-changed-fr",
+      "exit": 2,
+      "reason": "content novaOS/docs/novakeystore/contrat.fr.md"
+    },
+    {
+      "case": "make-mode-fr",
+      "exit": 2,
+      "reason": "type or mode"
+    },
+    {
+      "case": "registry-mode-fr",
+      "exit": 2,
+      "reason": "type or mode"
+    },
+    {
+      "case": "make-case-fr",
+      "exit": 2,
+      "reason": "path or case"
+    },
+    {
+      "case": "registry-case-fr",
+      "exit": 2,
+      "reason": "path or case"
+    },
+    {
+      "case": "make-missing-en",
+      "exit": 2,
+      "reason": "path or case"
+    },
+    {
+      "case": "registry-missing-en",
+      "exit": 2,
+      "reason": "path or case"
+    },
+    {
+      "case": "make-linked-en",
+      "exit": 2,
+      "reason": "type or mode"
+    },
+    {
+      "case": "registry-linked-en",
+      "exit": 2,
+      "reason": "type or mode"
+    },
+    {
+      "case": "make-changed-en",
+      "exit": 2,
+      "reason": "content novaOS/docs/novakeystore/contrat.en.md"
+    },
+    {
+      "case": "registry-changed-en",
+      "exit": 2,
+      "reason": "content novaOS/docs/novakeystore/contrat.en.md"
+    },
+    {
+      "case": "make-mode-en",
+      "exit": 2,
+      "reason": "type or mode"
+    },
+    {
+      "case": "registry-mode-en",
+      "exit": 2,
+      "reason": "type or mode"
+    },
+    {
+      "case": "make-case-en",
+      "exit": 2,
+      "reason": "path or case"
+    },
+    {
+      "case": "registry-case-en",
+      "exit": 2,
+      "reason": "path or case"
+    },
+    {
+      "case": "make-extra",
+      "exit": 2,
+      "reason": "path or case"
+    },
+    {
+      "case": "registry-extra",
+      "exit": 2,
+      "reason": "path or case"
+    },
+    {
+      "case": "make-neighbour-novaOS/docs/api-publiques/catalogue/historique-natif.csv",
+      "exit": 2,
+      "reason": "integrator object novaOS/docs/api-publiques/catalogue/historique-natif.csv"
+    },
+    {
+      "case": "registry-neighbour-novaOS/docs/api-publiques/catalogue/historique-natif.csv",
+      "exit": 2,
+      "reason": "integrator object novaOS/docs/api-publiques/catalogue/historique-natif.csv"
+    },
+    {
+      "case": "make-neighbour-novaOS/docs/api-publiques/contrat.en.md",
+      "exit": 2,
+      "reason": "integrator object novaOS/docs/api-publiques/contrat.en.md"
+    },
+    {
+      "case": "registry-neighbour-novaOS/docs/api-publiques/contrat.en.md",
+      "exit": 2,
+      "reason": "integrator object novaOS/docs/api-publiques/contrat.en.md"
+    },
+    {
+      "case": "make-neighbour-novaOS/docs/api-publiques/contrat.fr.md",
+      "exit": 2,
+      "reason": "integrator object novaOS/docs/api-publiques/contrat.fr.md"
+    },
+    {
+      "case": "registry-neighbour-novaOS/docs/api-publiques/contrat.fr.md",
+      "exit": 2,
+      "reason": "integrator object novaOS/docs/api-publiques/contrat.fr.md"
+    },
+    {
+      "case": "make-neighbour-novaOS/docs/api-publiques/registre.csv",
+      "exit": 2,
+      "reason": "integrator object novaOS/docs/api-publiques/registre.csv"
+    },
+    {
+      "case": "registry-neighbour-novaOS/docs/api-publiques/registre.csv",
+      "exit": 2,
+      "reason": "integrator object novaOS/docs/api-publiques/registre.csv"
+    },
+    {
+      "case": "make-notice",
+      "exit": 2,
+      "reason": "novaOS/LICENSE"
+    },
+    {
+      "case": "registry-notice",
+      "exit": 2,
+      "reason": "novaOS/LICENSE"
+    },
+    {
+      "case": "make-absent-receipt",
+      "exit": 2,
+      "reason": "No prepared sources"
+    },
+    {
+      "case": "registry-absent-receipt",
+      "exit": 2,
+      "reason": "No prepared sources"
+    },
+    {
+      "case": "make-checksum",
+      "exit": 2,
+      "reason": "Wrong or missing assembly receipt digest"
+    },
+    {
+      "case": "registry-checksum",
+      "exit": 2,
+      "reason": "Wrong or missing assembly receipt digest"
+    },
+    {
+      "case": "make-receipt-commit",
+      "exit": 2,
+      "reason": "Wrong NovaKeyStore provenance"
+    },
+    {
+      "case": "registry-receipt-commit",
+      "exit": 2,
+      "reason": "Wrong NovaKeyStore provenance"
+    },
+    {
+      "case": "make-receipt-tree",
+      "exit": 2,
+      "reason": "Wrong NovaKeyStore provenance"
+    },
+    {
+      "case": "registry-receipt-tree",
+      "exit": 2,
+      "reason": "Wrong NovaKeyStore provenance"
+    },
+    {
+      "case": "make-receipt-projection",
+      "exit": 2,
+      "reason": "Wrong NovaKeyStore provenance"
+    },
+    {
+      "case": "registry-receipt-projection",
+      "exit": 2,
+      "reason": "Wrong NovaKeyStore provenance"
+    },
+    {
+      "case": "make-receipt-projection_tree",
+      "exit": 2,
+      "reason": "Wrong NovaKeyStore provenance"
+    },
+    {
+      "case": "registry-receipt-projection_tree",
+      "exit": 2,
+      "reason": "Wrong NovaKeyStore provenance"
+    },
+    {
+      "case": "make-false-notice-owner",
+      "exit": 2,
+      "reason": "Wrong NovaKeyStore provenance"
+    },
+    {
+      "case": "registry-false-notice-owner",
+      "exit": 2,
+      "reason": "Wrong NovaKeyStore provenance"
+    },
+    {
+      "case": "make-false-tree-proof",
+      "exit": 2,
+      "reason": "tree proof"
+    },
+    {
+      "case": "registry-false-tree-proof",
+      "exit": 2,
+      "reason": "tree proof"
+    },
+    {
+      "case": "make-duplicate",
+      "exit": 2,
+      "reason": "duplicate"
+    },
+    {
+      "case": "registry-duplicate",
+      "exit": 2,
+      "reason": "duplicate"
+    },
+    {
+      "case": "make-restored",
+      "exit": 2,
+      "reason": "sentinel reached, not executed"
+    },
+    {
+      "case": "registry-restored",
+      "exit": 91,
+      "reason": "sentinel reached, not executed"
+    }
+  ],
+  "revision": "d52ab2c650c8574c712674fefdd30b61a50cb0d4"
+}

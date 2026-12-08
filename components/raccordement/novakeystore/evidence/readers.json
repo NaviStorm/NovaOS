@@ -1,0 +1,681 @@
+{
+  "base": "23a80e9e43ec57871b0205628e01f20d03eb3257",
+  "decisions": {
+    "novaOS/docs/novakeystore/contrat.en.md": {
+      "action": "retain in 09B",
+      "blob": "73d6e980c30ae30229c37313fffc7d8812cbfb56",
+      "bytes": 13496,
+      "checked": "components/check_sdk_registry.py",
+      "direct": [
+        "novaOS/tests/registre_api_publiques.py"
+      ],
+      "mode": "100644",
+      "navigation": [
+        "novaOS/docs/api-publiques/README.en.md",
+        "novaOS/docs/api-publiques/README.md",
+        "novaOS/docs/api-publiques/recette.md",
+        "novaOS/docs/ipc-security.md",
+        "novaOS/docs/reconciliation-v0300/contrat-autorisations.md",
+        "novaOS/docs/reconciliation-v0300/cryptographie/README.en.md",
+        "novaOS/docs/reconciliation-v0300/exigences-serveur.md",
+        "novaOS/docs/reconciliation-v0300/proposition.md"
+      ],
+      "public": "https://github.com/NaviStorm/NovaOS/blob/23a80e9e43ec57871b0205628e01f20d03eb3257/novaOS/docs/novakeystore/contrat.en.md",
+      "review": "09C only after restoration, navigation and suspended-reader review",
+      "sha256": "3e6ab71c941425c9c8eb8cf59bb34bfdb131d433517ba06698b1c50143388ce6"
+    },
+    "novaOS/docs/novakeystore/contrat.fr.md": {
+      "action": "retain in 09B",
+      "blob": "111f67416ed3b04abac41c75d196c7f7af217d71",
+      "bytes": 15890,
+      "checked": "components/check_sdk_registry.py",
+      "direct": [
+        "novaOS/tests/registre_api_publiques.py",
+        "novaOS/scripts/controle_api_publiques.py (registre.csv evidence)"
+      ],
+      "mode": "100644",
+      "navigation": [
+        "AGENTS.md",
+        "README.md",
+        "novaOS/AGENTS.md",
+        "novaOS/docs/api-publiques/README.en.md",
+        "novaOS/docs/api-publiques/README.md",
+        "novaOS/docs/api-publiques/recette.md",
+        "novaOS/docs/ipc-security.md",
+        "novaOS/docs/reconciliation-v0300/acceptation-serveur.md",
+        "novaOS/docs/reconciliation-v0300/contrat-autorisations.md",
+        "novaOS/docs/reconciliation-v0300/cryptographie/README.md",
+        "novaOS/docs/reconciliation-v0300/decisions.md",
+        "novaOS/docs/reconciliation-v0300/exigences-serveur.md",
+        "novaOS/docs/reconciliation-v0300/proposition.md"
+      ],
+      "public": "https://github.com/NaviStorm/NovaOS/blob/23a80e9e43ec57871b0205628e01f20d03eb3257/novaOS/docs/novakeystore/contrat.fr.md",
+      "review": "09C only after restoration, navigation and suspended-reader review",
+      "sha256": "d9f7a71eb38462661744b9a4c461302ff8d45aa2db28f59b4f14ea30932392dd"
+    }
+  },
+  "historical_catalogue": "cc4f80099881c580d7c8d3632b55a0ee641fa7be",
+  "integrator": {
+    "AGENTS.md": {
+      "context": "https://github.com/NaviStorm/NovaOS/blob/23a80e9e43ec57871b0205628e01f20d03eb3257/AGENTS.md",
+      "kind": "navigation",
+      "links": [
+        {
+          "assembled": "novaOS/docs/novakeystore/contrat.fr.md",
+          "line": 95,
+          "link": "novaOS/docs/novakeystore/contrat.fr.md",
+          "public": "https://github.com/NaviStorm/NovaOS/blob/23a80e9e43ec57871b0205628e01f20d03eb3257/novaOS/docs/novakeystore/contrat.fr.md"
+        }
+      ],
+      "occurrences": 1,
+      "sha256": "dc1b56d280477bb4e94f856f2a77d8a7f6b84d1ea42ee847e94b04dc46662c97",
+      "sha_mentions": [
+        "components/raccordement/novaauth/retrait/SHA256SUMS"
+      ]
+    },
+    "README.md": {
+      "context": "https://github.com/NaviStorm/NovaOS/blob/23a80e9e43ec57871b0205628e01f20d03eb3257/README.md",
+      "kind": "navigation",
+      "links": [
+        {
+          "assembled": "novaOS/docs/novakeystore/contrat.fr.md",
+          "line": 140,
+          "link": "novaOS/docs/novakeystore/contrat.fr.md",
+          "public": "https://github.com/NaviStorm/NovaOS/blob/23a80e9e43ec57871b0205628e01f20d03eb3257/novaOS/docs/novakeystore/contrat.fr.md"
+        }
+      ],
+      "occurrences": 1,
+      "sha256": "3f6e5f2995e8bce3363265eba5c9512bb60f0f6f7240d9186c78d926f3d7462a",
+      "sha_mentions": [
+        "components/raccordement/novanet/retrait/SHA256SUMS"
+      ]
+    },
+    "components/raccordement/novafs/references.json": {
+      "context": "https://github.com/NaviStorm/NovaOS/blob/23a80e9e43ec57871b0205628e01f20d03eb3257/components/raccordement/novafs/references.json",
+      "kind": "historical-record",
+      "links": [],
+      "occurrences": 2,
+      "sha256": "2647f285d714a0ff471b9fbba5379bd7236a05dfd4f575977407995e2954e74b",
+      "sha_mentions": []
+    },
+    "components/raccordement/novafs/retrait/consumers.json": {
+      "context": "https://github.com/NaviStorm/NovaOS/blob/23a80e9e43ec57871b0205628e01f20d03eb3257/components/raccordement/novafs/retrait/consumers.json",
+      "kind": "historical-record",
+      "links": [],
+      "occurrences": 2,
+      "sha256": "92c13bbd9928fb9dfab256d63c94b466abbf2e4d769347327e36c014ffbcdcc9",
+      "sha_mentions": []
+    },
+    "components/raccordement/novafs/retrait/retained.json": {
+      "context": "https://github.com/NaviStorm/NovaOS/blob/23a80e9e43ec57871b0205628e01f20d03eb3257/components/raccordement/novafs/retrait/retained.json",
+      "kind": "historical-record",
+      "links": [],
+      "occurrences": 2,
+      "sha256": "19a32598f7fb828b37e0849db2140e666401f061aba1be55296f669e198403dd",
+      "sha_mentions": []
+    },
+    "components/raccordement/novasdk/consumers.json": {
+      "context": "https://github.com/NaviStorm/NovaOS/blob/23a80e9e43ec57871b0205628e01f20d03eb3257/components/raccordement/novasdk/consumers.json",
+      "kind": "historical-record",
+      "links": [],
+      "occurrences": 2,
+      "sha256": "29fdb67968ce31538cfb768382640d86892a01b82a865439d98b35dfed683ba1",
+      "sha_mentions": [
+        "components/raccordement/novasdk/SHA256SUMS"
+      ]
+    },
+    "novaOS/AGENTS.md": {
+      "context": "https://github.com/NaviStorm/NovaOS/blob/23a80e9e43ec57871b0205628e01f20d03eb3257/novaOS/AGENTS.md",
+      "kind": "navigation",
+      "links": [
+        {
+          "assembled": "novaOS/docs/novakeystore/contrat.fr.md",
+          "line": 13,
+          "link": "docs/novakeystore/contrat.fr.md",
+          "public": "https://github.com/NaviStorm/NovaOS/blob/23a80e9e43ec57871b0205628e01f20d03eb3257/novaOS/docs/novakeystore/contrat.fr.md"
+        }
+      ],
+      "occurrences": 1,
+      "sha256": "a63ed7af70aa5cd23146f5784e8517ee72f2fb421ffc0d0215a3468fd24d2caf",
+      "sha_mentions": [
+        "components/raccordement/novaauth/retrait/SHA256SUMS"
+      ]
+    },
+    "novaOS/docs/api-publiques/README.en.md": {
+      "context": "https://github.com/NaviStorm/NovaOS/blob/23a80e9e43ec57871b0205628e01f20d03eb3257/novaOS/docs/api-publiques/README.en.md",
+      "kind": "navigation",
+      "links": [
+        {
+          "assembled": "novaOS/docs/novakeystore/contrat.en.md",
+          "line": 15,
+          "link": "../novakeystore/contrat.en.md",
+          "public": "https://github.com/NaviStorm/NovaOS/blob/23a80e9e43ec57871b0205628e01f20d03eb3257/novaOS/docs/novakeystore/contrat.en.md"
+        },
+        {
+          "assembled": "novaOS/docs/novakeystore/contrat.fr.md",
+          "line": 15,
+          "link": "../novakeystore/contrat.fr.md",
+          "public": "https://github.com/NaviStorm/NovaOS/blob/23a80e9e43ec57871b0205628e01f20d03eb3257/novaOS/docs/novakeystore/contrat.fr.md"
+        },
+        {
+          "assembled": "novaOS/docs/novakeystore/contrat.en.md",
+          "line": 43,
+          "link": "../novakeystore/contrat.en.md",
+          "public": "https://github.com/NaviStorm/NovaOS/blob/23a80e9e43ec57871b0205628e01f20d03eb3257/novaOS/docs/novakeystore/contrat.en.md"
+        }
+      ],
+      "occurrences": 3,
+      "sha256": "c7bfb9b32bb28c62d41e507befe2eb74a3d25971e7f964b7ccd62e6cb552c368",
+      "sha_mentions": [
+        "components/raccordement/novasdk/retrait/SHA256SUMS"
+      ]
+    },
+    "novaOS/docs/api-publiques/README.md": {
+      "context": "https://github.com/NaviStorm/NovaOS/blob/23a80e9e43ec57871b0205628e01f20d03eb3257/novaOS/docs/api-publiques/README.md",
+      "kind": "navigation",
+      "links": [
+        {
+          "assembled": "novaOS/docs/novakeystore/contrat.fr.md",
+          "line": 15,
+          "link": "../novakeystore/contrat.fr.md",
+          "public": "https://github.com/NaviStorm/NovaOS/blob/23a80e9e43ec57871b0205628e01f20d03eb3257/novaOS/docs/novakeystore/contrat.fr.md"
+        },
+        {
+          "assembled": "novaOS/docs/novakeystore/contrat.en.md",
+          "line": 15,
+          "link": "../novakeystore/contrat.en.md",
+          "public": "https://github.com/NaviStorm/NovaOS/blob/23a80e9e43ec57871b0205628e01f20d03eb3257/novaOS/docs/novakeystore/contrat.en.md"
+        },
+        {
+          "assembled": "novaOS/docs/novakeystore/contrat.fr.md",
+          "line": 43,
+          "link": "../novakeystore/contrat.fr.md",
+          "public": "https://github.com/NaviStorm/NovaOS/blob/23a80e9e43ec57871b0205628e01f20d03eb3257/novaOS/docs/novakeystore/contrat.fr.md"
+        }
+      ],
+      "occurrences": 3,
+      "sha256": "a77f76af5fe5995ed466c8acfcac00f4d9bdddd4ee9b6f140ad3a2d5668d0bbc",
+      "sha_mentions": [
+        "components/raccordement/novasdk/retrait/SHA256SUMS"
+      ]
+    },
+    "novaOS/docs/api-publiques/catalogue/historique-natif.csv": {
+      "context": "https://github.com/NaviStorm/NovaOS/blob/23a80e9e43ec57871b0205628e01f20d03eb3257/novaOS/docs/api-publiques/catalogue/historique-natif.csv",
+      "kind": "historical-catalogue",
+      "links": [],
+      "occurrences": 16,
+      "sha256": "1bf0929bdb3e70ed62ba942cd6b4d76d03285ea222134ecd20397d4f06dfc822",
+      "sha_mentions": [
+        "novaOS/docs/api-publiques/catalogue/empreintes.json"
+      ]
+    },
+    "novaOS/docs/api-publiques/recette.md": {
+      "context": "https://github.com/NaviStorm/NovaOS/blob/23a80e9e43ec57871b0205628e01f20d03eb3257/novaOS/docs/api-publiques/recette.md",
+      "kind": "navigation",
+      "links": [
+        {
+          "assembled": "novaOS/docs/novakeystore/contrat.fr.md",
+          "line": 44,
+          "link": "../novakeystore/contrat.fr.md",
+          "public": "https://github.com/NaviStorm/NovaOS/blob/23a80e9e43ec57871b0205628e01f20d03eb3257/novaOS/docs/novakeystore/contrat.fr.md"
+        },
+        {
+          "assembled": "novaOS/docs/novakeystore/contrat.en.md",
+          "line": 44,
+          "link": "../novakeystore/contrat.en.md",
+          "public": "https://github.com/NaviStorm/NovaOS/blob/23a80e9e43ec57871b0205628e01f20d03eb3257/novaOS/docs/novakeystore/contrat.en.md"
+        }
+      ],
+      "occurrences": 2,
+      "sha256": "a53a0e32fa75d3f4f86c13c612527378087c90e5ef2c6e0522b325bc9eb69943",
+      "sha_mentions": [
+        "components/raccordement/novasdk/retrait/SHA256SUMS"
+      ]
+    },
+    "novaOS/docs/api-publiques/reference/data/04.js": {
+      "context": "https://github.com/NaviStorm/NovaOS/blob/23a80e9e43ec57871b0205628e01f20d03eb3257/novaOS/docs/api-publiques/reference/data/04.js",
+      "kind": "generated-text",
+      "links": [],
+      "occurrences": 1,
+      "sha256": "1cbfe5ae3a9eb7c9d9870ba9a777571fe75759f12de6f2460d01f97d1c381e45",
+      "sha_mentions": []
+    },
+    "novaOS/docs/api-publiques/reference/data/07.js": {
+      "context": "https://github.com/NaviStorm/NovaOS/blob/23a80e9e43ec57871b0205628e01f20d03eb3257/novaOS/docs/api-publiques/reference/data/07.js",
+      "kind": "generated-text",
+      "links": [],
+      "occurrences": 1,
+      "sha256": "3f3eddff7ffd3ea32d9c919917ca22b2fc0ea96e0237d0a6aa5960e858130559",
+      "sha_mentions": []
+    },
+    "novaOS/docs/api-publiques/reference/data/10.js": {
+      "context": "https://github.com/NaviStorm/NovaOS/blob/23a80e9e43ec57871b0205628e01f20d03eb3257/novaOS/docs/api-publiques/reference/data/10.js",
+      "kind": "generated-text",
+      "links": [],
+      "occurrences": 1,
+      "sha256": "92a1fb55c0da4ad292521fca9e58900a69d327e50fe98f49dd7eec6edc3b6a9d",
+      "sha_mentions": []
+    },
+    "novaOS/docs/api-publiques/reference/data/23.js": {
+      "context": "https://github.com/NaviStorm/NovaOS/blob/23a80e9e43ec57871b0205628e01f20d03eb3257/novaOS/docs/api-publiques/reference/data/23.js",
+      "kind": "generated-text",
+      "links": [],
+      "occurrences": 1,
+      "sha256": "e9053afa0740d7d7136afa4bcbdf10be0cfbcca6b05bd655e9aa63c2c0cb5c18",
+      "sha_mentions": []
+    },
+    "novaOS/docs/api-publiques/reference/data/2c.js": {
+      "context": "https://github.com/NaviStorm/NovaOS/blob/23a80e9e43ec57871b0205628e01f20d03eb3257/novaOS/docs/api-publiques/reference/data/2c.js",
+      "kind": "generated-text",
+      "links": [],
+      "occurrences": 1,
+      "sha256": "30da66568163bd539519050f0d1c46066d36554eea5e68d42497084099d36e02",
+      "sha_mentions": []
+    },
+    "novaOS/docs/api-publiques/reference/data/64.js": {
+      "context": "https://github.com/NaviStorm/NovaOS/blob/23a80e9e43ec57871b0205628e01f20d03eb3257/novaOS/docs/api-publiques/reference/data/64.js",
+      "kind": "generated-text",
+      "links": [],
+      "occurrences": 1,
+      "sha256": "fdad93db41bf49d4298a8d3f5eb8ca322b56ebd462da8c6ffd32d7fed8dd109e",
+      "sha_mentions": []
+    },
+    "novaOS/docs/api-publiques/reference/data/6d.js": {
+      "context": "https://github.com/NaviStorm/NovaOS/blob/23a80e9e43ec57871b0205628e01f20d03eb3257/novaOS/docs/api-publiques/reference/data/6d.js",
+      "kind": "generated-text",
+      "links": [],
+      "occurrences": 1,
+      "sha256": "0c2949c073881e87ec433f113dc3452abd67324919fc7d4fbd5334cfa127f963",
+      "sha_mentions": []
+    },
+    "novaOS/docs/api-publiques/reference/data/83.js": {
+      "context": "https://github.com/NaviStorm/NovaOS/blob/23a80e9e43ec57871b0205628e01f20d03eb3257/novaOS/docs/api-publiques/reference/data/83.js",
+      "kind": "generated-text",
+      "links": [],
+      "occurrences": 1,
+      "sha256": "08c7c1c2467943e1a61e5c29f0d63fc6ada17fa1529f842b6637bcb78ab172b3",
+      "sha_mentions": []
+    },
+    "novaOS/docs/api-publiques/reference/data/86.js": {
+      "context": "https://github.com/NaviStorm/NovaOS/blob/23a80e9e43ec57871b0205628e01f20d03eb3257/novaOS/docs/api-publiques/reference/data/86.js",
+      "kind": "generated-text",
+      "links": [],
+      "occurrences": 1,
+      "sha256": "0e9702f74f08767363a5cf97d8ea22d2a2c65a2be75c24bbed90531b808cd699",
+      "sha_mentions": []
+    },
+    "novaOS/docs/api-publiques/reference/data/a5.js": {
+      "context": "https://github.com/NaviStorm/NovaOS/blob/23a80e9e43ec57871b0205628e01f20d03eb3257/novaOS/docs/api-publiques/reference/data/a5.js",
+      "kind": "generated-text",
+      "links": [],
+      "occurrences": 1,
+      "sha256": "37cb4eb27ecd6aa67d87784865c1220413dcb1deaa1e9886384cbd11284b7323",
+      "sha_mentions": []
+    },
+    "novaOS/docs/api-publiques/reference/data/ab.js": {
+      "context": "https://github.com/NaviStorm/NovaOS/blob/23a80e9e43ec57871b0205628e01f20d03eb3257/novaOS/docs/api-publiques/reference/data/ab.js",
+      "kind": "generated-text",
+      "links": [],
+      "occurrences": 1,
+      "sha256": "7fe8c4bfd5a1884183716105bf1ea9992770e0a279919122d3bb2a009b37f939",
+      "sha_mentions": []
+    },
+    "novaOS/docs/api-publiques/reference/data/d5.js": {
+      "context": "https://github.com/NaviStorm/NovaOS/blob/23a80e9e43ec57871b0205628e01f20d03eb3257/novaOS/docs/api-publiques/reference/data/d5.js",
+      "kind": "generated-text",
+      "links": [],
+      "occurrences": 1,
+      "sha256": "6673a4a8c629fb1499fc6e698b6555ad138ed2d2edacffd2dd026052f8936276",
+      "sha_mentions": []
+    },
+    "novaOS/docs/api-publiques/reference/data/ef.js": {
+      "context": "https://github.com/NaviStorm/NovaOS/blob/23a80e9e43ec57871b0205628e01f20d03eb3257/novaOS/docs/api-publiques/reference/data/ef.js",
+      "kind": "generated-text",
+      "links": [],
+      "occurrences": 1,
+      "sha256": "dce9ec9ffbfde34a582e72c688e53c290d4d12985afb54b3b0f23cb0ce3b8463",
+      "sha_mentions": []
+    },
+    "novaOS/docs/api-publiques/reference/data/f3.js": {
+      "context": "https://github.com/NaviStorm/NovaOS/blob/23a80e9e43ec57871b0205628e01f20d03eb3257/novaOS/docs/api-publiques/reference/data/f3.js",
+      "kind": "generated-text",
+      "links": [],
+      "occurrences": 1,
+      "sha256": "bcf6e82d62b06345f81254d26d581116634c8d41f2dbed27b86c3825f2072611",
+      "sha_mentions": []
+    },
+    "novaOS/docs/api-publiques/reference/data/f5.js": {
+      "context": "https://github.com/NaviStorm/NovaOS/blob/23a80e9e43ec57871b0205628e01f20d03eb3257/novaOS/docs/api-publiques/reference/data/f5.js",
+      "kind": "generated-text",
+      "links": [],
+      "occurrences": 1,
+      "sha256": "12e36f34ce35305a93442cee1d3d397c356e5c8b5fb178e8d8e70e2bbb9cc350",
+      "sha_mentions": []
+    },
+    "novaOS/docs/api-publiques/reference/data/f7.js": {
+      "context": "https://github.com/NaviStorm/NovaOS/blob/23a80e9e43ec57871b0205628e01f20d03eb3257/novaOS/docs/api-publiques/reference/data/f7.js",
+      "kind": "generated-text",
+      "links": [],
+      "occurrences": 1,
+      "sha256": "18ef2c7759bb28f07136e347b09d12aa8497ccc2770f64284b454f4a34736d09",
+      "sha_mentions": []
+    },
+    "novaOS/docs/api-publiques/reference/manuel.en.md": {
+      "context": "https://github.com/NaviStorm/NovaOS/blob/23a80e9e43ec57871b0205628e01f20d03eb3257/novaOS/docs/api-publiques/reference/manuel.en.md",
+      "kind": "generated-text",
+      "links": [],
+      "occurrences": 16,
+      "sha256": "e395fe30c2c2bfd4da2f0d01d3ccc41a741deb390e8d7e44f010ef36e23f40f8",
+      "sha_mentions": []
+    },
+    "novaOS/docs/api-publiques/reference/manuel.fr.md": {
+      "context": "https://github.com/NaviStorm/NovaOS/blob/23a80e9e43ec57871b0205628e01f20d03eb3257/novaOS/docs/api-publiques/reference/manuel.fr.md",
+      "kind": "generated-text",
+      "links": [],
+      "occurrences": 16,
+      "sha256": "2f177f94396f5c2ea01c238fa9437c4b0bb015d0eaf8408f3e0f6bf5ebe02ab5",
+      "sha_mentions": []
+    },
+    "novaOS/docs/api-publiques/registre.csv": {
+      "context": "https://github.com/NaviStorm/NovaOS/blob/23a80e9e43ec57871b0205628e01f20d03eb3257/novaOS/docs/api-publiques/registre.csv",
+      "kind": "registry",
+      "links": [],
+      "occurrences": 16,
+      "sha256": "d1755031c0b71e6fe035f218cd2519e782c193033257b798cb03d20d1af27d1f",
+      "sha_mentions": []
+    },
+    "novaOS/docs/ipc-security.md": {
+      "context": "https://github.com/NaviStorm/NovaOS/blob/23a80e9e43ec57871b0205628e01f20d03eb3257/novaOS/docs/ipc-security.md",
+      "kind": "navigation",
+      "links": [
+        {
+          "assembled": "novaOS/docs/novakeystore/contrat.fr.md",
+          "line": 7,
+          "link": "novakeystore/contrat.fr.md",
+          "public": "https://github.com/NaviStorm/NovaOS/blob/23a80e9e43ec57871b0205628e01f20d03eb3257/novaOS/docs/novakeystore/contrat.fr.md"
+        },
+        {
+          "assembled": "novaOS/docs/novakeystore/contrat.en.md",
+          "line": 7,
+          "link": "novakeystore/contrat.en.md",
+          "public": "https://github.com/NaviStorm/NovaOS/blob/23a80e9e43ec57871b0205628e01f20d03eb3257/novaOS/docs/novakeystore/contrat.en.md"
+        }
+      ],
+      "occurrences": 2,
+      "sha256": "868513872e8a96b331904e5af01a9833d846903aa6cf9e5dcc56d23ed74f2340",
+      "sha_mentions": [
+        "components/novasdk.lock.json",
+        "components/raccordement/novakernel/retrait/links.json",
+        "components/raccordement/novasdk/retrait/files.json"
+      ]
+    },
+    "novaOS/docs/reconciliation-v0300/acceptation-serveur.md": {
+      "context": "https://github.com/NaviStorm/NovaOS/blob/23a80e9e43ec57871b0205628e01f20d03eb3257/novaOS/docs/reconciliation-v0300/acceptation-serveur.md",
+      "kind": "navigation",
+      "links": [
+        {
+          "assembled": "novaOS/docs/novakeystore/contrat.fr.md",
+          "line": 3,
+          "link": "../novakeystore/contrat.fr.md",
+          "public": "https://github.com/NaviStorm/NovaOS/blob/23a80e9e43ec57871b0205628e01f20d03eb3257/novaOS/docs/novakeystore/contrat.fr.md"
+        }
+      ],
+      "occurrences": 1,
+      "sha256": "aa5a804cd78254e50fe740bf77cb3372f0f4968d9cc3eb9a053c7a4dac11350a",
+      "sha_mentions": []
+    },
+    "novaOS/docs/reconciliation-v0300/contrat-autorisations.md": {
+      "context": "https://github.com/NaviStorm/NovaOS/blob/23a80e9e43ec57871b0205628e01f20d03eb3257/novaOS/docs/reconciliation-v0300/contrat-autorisations.md",
+      "kind": "navigation",
+      "links": [
+        {
+          "assembled": "novaOS/docs/novakeystore/contrat.fr.md",
+          "line": 3,
+          "link": "../novakeystore/contrat.fr.md",
+          "public": "https://github.com/NaviStorm/NovaOS/blob/23a80e9e43ec57871b0205628e01f20d03eb3257/novaOS/docs/novakeystore/contrat.fr.md"
+        },
+        {
+          "assembled": "novaOS/docs/novakeystore/contrat.en.md",
+          "line": 3,
+          "link": "../novakeystore/contrat.en.md",
+          "public": "https://github.com/NaviStorm/NovaOS/blob/23a80e9e43ec57871b0205628e01f20d03eb3257/novaOS/docs/novakeystore/contrat.en.md"
+        }
+      ],
+      "occurrences": 2,
+      "sha256": "5a86823927c37dcb1429c9fd7f6e2cfc7e9ce9b45a55e361a8bb16eb05a1ad03",
+      "sha_mentions": []
+    },
+    "novaOS/docs/reconciliation-v0300/cryptographie/README.en.md": {
+      "context": "https://github.com/NaviStorm/NovaOS/blob/23a80e9e43ec57871b0205628e01f20d03eb3257/novaOS/docs/reconciliation-v0300/cryptographie/README.en.md",
+      "kind": "navigation",
+      "links": [
+        {
+          "assembled": "novaOS/docs/novakeystore/contrat.en.md",
+          "line": 26,
+          "link": "../../novakeystore/contrat.en.md",
+          "public": "https://github.com/NaviStorm/NovaOS/blob/23a80e9e43ec57871b0205628e01f20d03eb3257/novaOS/docs/novakeystore/contrat.en.md"
+        }
+      ],
+      "occurrences": 1,
+      "sha256": "ad80f8575cf1766770ef2e259aa9001d6ffbd544fe1d21f9e3981dc198b02ccb",
+      "sha_mentions": [
+        "components/raccordement/novaauth/evidence/inventory.json",
+        "components/raccordement/novaauth/retrait/navigation.json",
+        "components/raccordement/novadrivers/retrait/links.json",
+        "components/raccordement/novakernel/retrait/SHA256SUMS",
+        "components/raccordement/novanet/evidence/consumers.json",
+        "components/raccordement/novanet/retrait/navigation.json"
+      ]
+    },
+    "novaOS/docs/reconciliation-v0300/cryptographie/README.md": {
+      "context": "https://github.com/NaviStorm/NovaOS/blob/23a80e9e43ec57871b0205628e01f20d03eb3257/novaOS/docs/reconciliation-v0300/cryptographie/README.md",
+      "kind": "navigation",
+      "links": [
+        {
+          "assembled": "novaOS/docs/novakeystore/contrat.fr.md",
+          "line": 26,
+          "link": "../../novakeystore/contrat.fr.md",
+          "public": "https://github.com/NaviStorm/NovaOS/blob/23a80e9e43ec57871b0205628e01f20d03eb3257/novaOS/docs/novakeystore/contrat.fr.md"
+        }
+      ],
+      "occurrences": 1,
+      "sha256": "ae42c61d24ac0cf691dcd907d09eb771dae2d81430089ef4d451ed476b18e571",
+      "sha_mentions": [
+        "components/raccordement/novaauth/evidence/inventory.json",
+        "components/raccordement/novaauth/retrait/navigation.json",
+        "components/raccordement/novadrivers/retrait/links.json",
+        "components/raccordement/novakernel/retrait/SHA256SUMS",
+        "components/raccordement/novanet/evidence/consumers.json",
+        "components/raccordement/novanet/retrait/navigation.json"
+      ]
+    },
+    "novaOS/docs/reconciliation-v0300/decisions.md": {
+      "context": "https://github.com/NaviStorm/NovaOS/blob/23a80e9e43ec57871b0205628e01f20d03eb3257/novaOS/docs/reconciliation-v0300/decisions.md",
+      "kind": "navigation",
+      "links": [
+        {
+          "assembled": "novaOS/docs/novakeystore/contrat.fr.md",
+          "line": 17,
+          "link": "../novakeystore/contrat.fr.md",
+          "public": "https://github.com/NaviStorm/NovaOS/blob/23a80e9e43ec57871b0205628e01f20d03eb3257/novaOS/docs/novakeystore/contrat.fr.md"
+        }
+      ],
+      "occurrences": 1,
+      "sha256": "4791edab3fac825ad74a935b8311951377067c4a1fcef5c7619e1c1da3c31231",
+      "sha_mentions": []
+    },
+    "novaOS/docs/reconciliation-v0300/exigences-serveur.md": {
+      "context": "https://github.com/NaviStorm/NovaOS/blob/23a80e9e43ec57871b0205628e01f20d03eb3257/novaOS/docs/reconciliation-v0300/exigences-serveur.md",
+      "kind": "navigation",
+      "links": [
+        {
+          "assembled": "novaOS/docs/novakeystore/contrat.fr.md",
+          "line": 15,
+          "link": "../novakeystore/contrat.fr.md",
+          "public": "https://github.com/NaviStorm/NovaOS/blob/23a80e9e43ec57871b0205628e01f20d03eb3257/novaOS/docs/novakeystore/contrat.fr.md"
+        },
+        {
+          "assembled": "novaOS/docs/novakeystore/contrat.en.md",
+          "line": 15,
+          "link": "../novakeystore/contrat.en.md",
+          "public": "https://github.com/NaviStorm/NovaOS/blob/23a80e9e43ec57871b0205628e01f20d03eb3257/novaOS/docs/novakeystore/contrat.en.md"
+        }
+      ],
+      "occurrences": 2,
+      "sha256": "38205f5478acd59fe08e4240545304bef708448e753d1ca522473faedaa30161",
+      "sha_mentions": [
+        "components/raccordement/novashell/evidence/consumers.json",
+        "components/raccordement/novashell/retrait/decisions.json"
+      ]
+    },
+    "novaOS/docs/reconciliation-v0300/proposition.md": {
+      "context": "https://github.com/NaviStorm/NovaOS/blob/23a80e9e43ec57871b0205628e01f20d03eb3257/novaOS/docs/reconciliation-v0300/proposition.md",
+      "kind": "navigation",
+      "links": [
+        {
+          "assembled": "novaOS/docs/novakeystore/contrat.fr.md",
+          "line": 17,
+          "link": "../novakeystore/contrat.fr.md",
+          "public": "https://github.com/NaviStorm/NovaOS/blob/23a80e9e43ec57871b0205628e01f20d03eb3257/novaOS/docs/novakeystore/contrat.fr.md"
+        },
+        {
+          "assembled": "novaOS/docs/novakeystore/contrat.en.md",
+          "line": 17,
+          "link": "../novakeystore/contrat.en.md",
+          "public": "https://github.com/NaviStorm/NovaOS/blob/23a80e9e43ec57871b0205628e01f20d03eb3257/novaOS/docs/novakeystore/contrat.en.md"
+        }
+      ],
+      "occurrences": 2,
+      "sha256": "fdf092912351accbce617897b6c2968739f9306edce364c3a07d0131a516aad1",
+      "sha_mentions": []
+    }
+  },
+  "limits": "Literal paths and digest hits are leads. Preserve prior evidence at its own commit.",
+  "provider": "435c7db3051354460eed9dd3ee752c371e109763",
+  "static_script_leads": [
+    "components/check_sdk_registry.py",
+    "components/raccordement/novaauth/compare.py",
+    "components/raccordement/novaauth/test_assembly.py",
+    "components/raccordement/novadrivers/compare.py",
+    "components/raccordement/novadrivers/inventory.py",
+    "components/raccordement/novadrivers/test_assembly.py",
+    "components/raccordement/novafs/retrait/verify.py",
+    "components/raccordement/novakernel/audit.py",
+    "components/raccordement/novakernel/compare.py",
+    "components/raccordement/novakernel/retrait/decisions.py",
+    "components/raccordement/novanet/compare.py",
+    "components/raccordement/novanet/test_assembly.py",
+    "components/raccordement/novasdk/test_assembly.py",
+    "components/raccordement/novashell/compare.py",
+    "components/raccordement/novashell/retrait/audit.py",
+    "components/raccordement/novashell/test_assembly.py",
+    "components/raccordement/novashell/verify.py",
+    "novaOS/scripts/catalogue_api_externes.py",
+    "novaOS/scripts/controle_api_publiques.py",
+    "novaOS/scripts/inventaire_externe/auto_natif.py",
+    "novaOS/scripts/inventaire_externe/config_natif.py",
+    "novaOS/scripts/inventaire_externe/controle.py",
+    "novaOS/scripts/inventaire_externe/natif.py",
+    "novaOS/scripts/inventaire_externe/politique.py",
+    "novaOS/scripts/inventaire_externe/reference_model.py",
+    "novaOS/scripts/inventaire_externe/tcp_natif.py",
+    "novaOS/scripts/inventaire_externe/udp_natif.py",
+    "novaOS/tests/cycles_catalogue.py",
+    "novaOS/tests/input_6d/campagne.sh",
+    "novaOS/tests/novafs_t3/host.sh",
+    "novaOS/tests/novafs_t5/campaign.sh",
+    "novaOS/tests/nsh_6f/host.sh",
+    "novaOS/tests/registre_api_publiques.py"
+  ],
+  "suppliers": {
+    "Auth": {
+      "commit": "f435bae92ba42df60faebb8021a97232b0546ce2",
+      "references": {}
+    },
+    "CUT": {
+      "commit": "d6f459e64b48bb3dfc6ef068b39308d23c481cfc",
+      "references": {}
+    },
+    "CoreUtils": {
+      "commit": "543aeb997dc2edca011e4ed5123c615a3c9eeb27",
+      "references": {}
+    },
+    "Drivers": {
+      "commit": "e362d17a641f6885f64853c5bf73e39f9bcebe25",
+      "references": {}
+    },
+    "FS": {
+      "commit": "f38b6404a2b0a7b14dabf732706744b76b408ebc",
+      "references": {
+        "AGENTS.md": {
+          "kind": "navigation",
+          "links": [
+            {
+              "assembled": "novaOS/docs/novakeystore/contrat.fr.md",
+              "line": 7,
+              "link": "../novaOS/docs/novakeystore/contrat.fr.md",
+              "public": "https://github.com/NaviStorm/NovaOS/blob/23a80e9e43ec57871b0205628e01f20d03eb3257/novaOS/docs/novakeystore/contrat.fr.md"
+            }
+          ],
+          "occurrences": 1,
+          "sha256": "15fe1a8b5c137e98120eec1635315ae0354e85804f381cb310d28d8174c94701"
+        },
+        "docs/vfs-security.md": {
+          "kind": "navigation",
+          "links": [
+            {
+              "assembled": "novaOS/docs/novakeystore/contrat.fr.md",
+              "line": 3,
+              "link": "../../novaOS/docs/novakeystore/contrat.fr.md",
+              "public": "https://github.com/NaviStorm/NovaOS/blob/23a80e9e43ec57871b0205628e01f20d03eb3257/novaOS/docs/novakeystore/contrat.fr.md"
+            },
+            {
+              "assembled": "novaOS/docs/novakeystore/contrat.en.md",
+              "line": 3,
+              "link": "../../novaOS/docs/novakeystore/contrat.en.md",
+              "public": "https://github.com/NaviStorm/NovaOS/blob/23a80e9e43ec57871b0205628e01f20d03eb3257/novaOS/docs/novakeystore/contrat.en.md"
+            }
+          ],
+          "occurrences": 2,
+          "sha256": "5bab23c02b8435dd63a88195f9cc2db2617f3391debbf76e075fc9c7e736d0a9"
+        }
+      }
+    },
+    "Kernel": {
+      "commit": "f3efc891e01352b49225941d15b74cb28be73910",
+      "references": {}
+    },
+    "Net": {
+      "commit": "2ec802c3eac30bafda509eaa32a383b2714567de",
+      "references": {}
+    },
+    "SDK": {
+      "commit": "df8e59aafca7ca75aa57413f09644721fd7a99ec",
+      "references": {
+        "novaOS/docs/ipc-security.md": {
+          "kind": "navigation",
+          "links": [
+            {
+              "assembled": "novaOS/docs/novakeystore/contrat.fr.md",
+              "line": 7,
+              "link": "novakeystore/contrat.fr.md",
+              "public": "https://github.com/NaviStorm/NovaOS/blob/23a80e9e43ec57871b0205628e01f20d03eb3257/novaOS/docs/novakeystore/contrat.fr.md"
+            },
+            {
+              "assembled": "novaOS/docs/novakeystore/contrat.en.md",
+              "line": 7,
+              "link": "novakeystore/contrat.en.md",
+              "public": "https://github.com/NaviStorm/NovaOS/blob/23a80e9e43ec57871b0205628e01f20d03eb3257/novaOS/docs/novakeystore/contrat.en.md"
+            }
+          ],
+          "occurrences": 2,
+          "sha256": "868513872e8a96b331904e5af01a9833d846903aa6cf9e5dcc56d23ed74f2340"
+        }
+      }
+    },
+    "Shell": {
+      "commit": "b9e283e801f67ebc536d7ae235f768375cd03da3",
+      "references": {}
+    }
+  }
+}

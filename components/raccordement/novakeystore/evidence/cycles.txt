@@ -1,0 +1,20 @@
+test_24_mois (__main__.Catalog.test_24_mois) ... ok
+test_absence_et_retrait (__main__.Catalog.test_absence_et_retrait) ... ok
+test_archive (__main__.Catalog.test_archive) ... ok
+test_bad_source (__main__.Catalog.test_bad_source) ... ok
+test_denominator (__main__.Catalog.test_denominator) ... ok
+test_dossier_requis (__main__.Catalog.test_dossier_requis) ... ok
+test_historiques_et_version (__main__.Catalog.test_historiques_et_version) ... ok
+test_integrites_des_extracteurs (__main__.Catalog.test_integrites_des_extracteurs) ... ok
+test_registry_constantes (__main__.Catalog.test_registry_constantes) ... ok
+test_stabilisation_et_avis_date (__main__.Catalog.test_stabilisation_et_avis_date) ... ok
+test_admission_livraison_complete (__main__.Releases.test_admission_livraison_complete) ... ok
+test_refus_couverture_et_isa (__main__.Releases.test_refus_couverture_et_isa) ... ok
+test_refus_trace_image_et_empreinte (__main__.Releases.test_refus_trace_image_et_empreinte) ... ok
+test_rejeux_obligatoires_et_verifies (__main__.Releases.test_rejeux_obligatoires_et_verifies) ... ok
+test_retrait_source_apres_preavis_avec_ancien_binaire (__main__.Releases.test_retrait_source_apres_preavis_avec_ancien_binaire) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.150s
+
+OK
