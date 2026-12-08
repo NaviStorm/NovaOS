@@ -1,0 +1,182 @@
+[
+  {
+    "case": "unassembled",
+    "entry": "make",
+    "expected_error": "No prepared sources",
+    "tool_called": false
+  },
+  {
+    "case": "unassembled",
+    "entry": "5E",
+    "expected_error": "No prepared sources",
+    "tool_called": false
+  },
+  {
+    "case": "unassembled",
+    "entry": "5E-tests",
+    "expected_error": "No prepared sources",
+    "tool_called": false
+  },
+  {
+    "case": "unassembled",
+    "entry": "5I",
+    "expected_error": "No prepared sources",
+    "tool_called": false
+  },
+  {
+    "case": "unassembled",
+    "entry": "5U",
+    "expected_error": "No prepared sources",
+    "tool_called": false
+  },
+  {
+    "case": "unassembled",
+    "entry": "5W",
+    "expected_error": "No prepared sources",
+    "tool_called": false
+  },
+  {
+    "case": "missing-receipt",
+    "entry": "make",
+    "expected_error": "No prepared sources",
+    "tool_called": false
+  },
+  {
+    "case": "missing-receipt",
+    "entry": "5E",
+    "expected_error": "No prepared sources",
+    "tool_called": false
+  },
+  {
+    "case": "missing-receipt",
+    "entry": "5E-tests",
+    "expected_error": "No prepared sources",
+    "tool_called": false
+  },
+  {
+    "case": "missing-receipt",
+    "entry": "5I",
+    "expected_error": "No prepared sources",
+    "tool_called": false
+  },
+  {
+    "case": "missing-receipt",
+    "entry": "5U",
+    "expected_error": "No prepared sources",
+    "tool_called": false
+  },
+  {
+    "case": "missing-receipt",
+    "entry": "5W",
+    "expected_error": "No prepared sources",
+    "tool_called": false
+  },
+  {
+    "case": "substituted-revision",
+    "entry": "make",
+    "expected_error": "receipt digest",
+    "tool_called": false
+  },
+  {
+    "case": "substituted-revision",
+    "entry": "5E",
+    "expected_error": "receipt digest",
+    "tool_called": false
+  },
+  {
+    "case": "substituted-revision",
+    "entry": "5E-tests",
+    "expected_error": "receipt digest",
+    "tool_called": false
+  },
+  {
+    "case": "substituted-revision",
+    "entry": "5I",
+    "expected_error": "receipt digest",
+    "tool_called": false
+  },
+  {
+    "case": "substituted-revision",
+    "entry": "5U",
+    "expected_error": "receipt digest",
+    "tool_called": false
+  },
+  {
+    "case": "substituted-revision",
+    "entry": "5W",
+    "expected_error": "receipt digest",
+    "tool_called": false
+  },
+  {
+    "case": "altered-shared",
+    "entry": "make",
+    "expected_error": "content novaOS/boot/diagnostic-5e/topologie5i.rs",
+    "tool_called": false
+  },
+  {
+    "case": "altered-shared",
+    "entry": "5E",
+    "expected_error": "content novaOS/boot/diagnostic-5e/topologie5i.rs",
+    "tool_called": false
+  },
+  {
+    "case": "altered-shared",
+    "entry": "5E-tests",
+    "expected_error": "content novaOS/boot/diagnostic-5e/topologie5i.rs",
+    "tool_called": false
+  },
+  {
+    "case": "altered-shared",
+    "entry": "5I",
+    "expected_error": "content novaOS/boot/diagnostic-5e/topologie5i.rs",
+    "tool_called": false
+  },
+  {
+    "case": "altered-shared",
+    "entry": "5U",
+    "expected_error": "content novaOS/boot/diagnostic-5e/topologie5i.rs",
+    "tool_called": false
+  },
+  {
+    "case": "altered-shared",
+    "entry": "5W",
+    "expected_error": "content novaOS/boot/diagnostic-5e/topologie5i.rs",
+    "tool_called": false
+  },
+  {
+    "case": "restored-stop-at-sentinel",
+    "entry": "make",
+    "expected_error": null,
+    "tool_called": true
+  },
+  {
+    "case": "restored-stop-at-sentinel",
+    "entry": "5E",
+    "expected_error": null,
+    "tool_called": true
+  },
+  {
+    "case": "restored-stop-at-sentinel",
+    "entry": "5E-tests",
+    "expected_error": null,
+    "tool_called": true
+  },
+  {
+    "case": "restored-stop-at-sentinel",
+    "entry": "5I",
+    "expected_error": null,
+    "tool_called": true
+  },
+  {
+    "case": "restored-stop-at-sentinel",
+    "entry": "5U",
+    "expected_error": null,
+    "tool_called": true
+  },
+  {
+    "case": "restored-stop-at-sentinel",
+    "entry": "5W",
+    "expected_error": null,
+    "tool_called": true
+  }
+]
