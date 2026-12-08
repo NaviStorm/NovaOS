@@ -1,6 +1,6 @@
 # Offline assembly of NovaCoreUtils, NovaFS, NovaSDK, NovaKernel and NovaDrivers
 
-[Lot 05B](novadrivers/README.en.md) · [NovaDrivers lock](../novadrivers.lock.json) · [Direct inputs and replay](novadrivers/replay.md). The fifth supplier provides 165 paths. The export excludes the historical NovaOS copies. The SDK supplies the shared MIT notice. Recreate older assemblies.
+[NovaDrivers removal 05C](novadrivers/retrait/README.en.md) · [Historical index and corrected links](novadrivers/retrait/index.md) · [NovaDrivers lock](../novadrivers.lock.json). All 165 paths come from the pinned provider. The SDK supplies the shared MIT notice. Recreate older assemblies. Use the exact [05B revision](https://github.com/NaviStorm/NovaOS/tree/9ac2510853d98149863b2eb6079dd919a4e34ca8/components/raccordement/novadrivers) for its evidence and commands.
 
 [Kernel withdrawal 04C and checked 5I/5U/5W commands](novakernel/retrait/README.en.md) · [Historical evidence index](novakernel/retrait/historique.md) · [Kernel lock](../novakernel.lock.json). NovaKernel supplies all 252 files. Use the original revision for [04B](https://github.com/NaviStorm/NovaOS/tree/05f1e7351da45de46abeb91574fc68f985ae815c/components/raccordement/novakernel). Keep the delivery, projection and connecting history locally via NOVAKERNEL_REPO.
 

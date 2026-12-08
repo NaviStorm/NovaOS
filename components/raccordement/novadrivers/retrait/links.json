@@ -1,0 +1,2160 @@
+{
+  "base": "9ac2510853d98149863b2eb6079dd919a4e34ca8",
+  "counts": {
+    "indexed-history": 113,
+    "line_anchors": 2,
+    "removed-document": 69,
+    "retained-target": 3,
+    "updated": 12
+  },
+  "documents": {
+    "README.md": {
+      "digest_mentions": [
+        "components/raccordement/novadrivers/SHA256SUMS"
+      ],
+      "links": [
+        {
+          "action": "retained-target",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/LICENSE",
+          "line": 172,
+          "original": "novaOS/LICENSE",
+          "provider": null,
+          "target": "novaOS/LICENSE"
+        }
+      ],
+      "original_sha256": "d5b02c36605c4fc6138018147c260b89cae801d7815e208c4ac8a2f3fdc025c2"
+    },
+    "novaOS/docs/architecture-ethernet/phase3.md": {
+      "digest_mentions": [
+        "components/raccordement/novakernel/retrait/SHA256SUMS"
+      ],
+      "links": [
+        {
+          "action": "indexed-history",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/user/ethernet/adaptateur.rs",
+          "line": 17,
+          "original": "../../user/ethernet/adaptateur.rs",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/user/ethernet/adaptateur.rs",
+          "target": "novaOS/user/ethernet/adaptateur.rs"
+        }
+      ],
+      "original_sha256": "770a1afdd9fdd1ee9426fdd52aac6bd8b98d6a88f0360ac7acbd65777d07a725"
+    },
+    "novaOS/docs/architecture-ethernet/phase3b.md": {
+      "digest_mentions": [],
+      "links": [
+        {
+          "action": "indexed-history",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/user/ethernet/adaptateur.rs",
+          "line": 198,
+          "original": "../../user/ethernet/adaptateur.rs",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/user/ethernet/adaptateur.rs",
+          "target": "novaOS/user/ethernet/adaptateur.rs"
+        }
+      ],
+      "original_sha256": "b699a36d9c97a0f0fa16eed102538f5db0f6e85494c50597923bb8a37b076ce3"
+    },
+    "novaOS/docs/diagnostic-uefi-5e.md": {
+      "digest_mentions": [],
+      "links": [
+        {
+          "action": "indexed-history",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/libs/catalogue-pilotes/src/selection.rs",
+          "line": 25,
+          "original": "../libs/catalogue-pilotes/src/selection.rs",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/libs/catalogue-pilotes/src/selection.rs",
+          "target": "novaOS/libs/catalogue-pilotes/src/selection.rs"
+        }
+      ],
+      "original_sha256": "553ab05836f82899e97ebd7068ff0b6519885f93cbcd532a3554c3715eddcbad"
+    },
+    "novaOS/docs/ethernet-physique/README.en.md": {
+      "digest_mentions": [],
+      "links": [
+        {
+          "action": "updated",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/user/ethernet-pci/perimetre.csv",
+          "line": 19,
+          "original": "../../user/ethernet-pci/perimetre.csv",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/user/ethernet-pci/perimetre.csv",
+          "target": "novaOS/user/ethernet-pci/perimetre.csv"
+        },
+        {
+          "action": "updated",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/user/ethernet-pci/profils.csv",
+          "line": 19,
+          "original": "../../user/ethernet-pci/profils.csv",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/user/ethernet-pci/profils.csv",
+          "target": "novaOS/user/ethernet-pci/profils.csv"
+        },
+        {
+          "action": "updated",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/user/ethernet-pci/lib.rs",
+          "line": 27,
+          "original": "../../user/ethernet-pci/lib.rs",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/user/ethernet-pci/lib.rs",
+          "target": "novaOS/user/ethernet-pci/lib.rs"
+        },
+        {
+          "action": "updated",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/user/ethernet-pci/mediateur.rs",
+          "line": 27,
+          "original": "../../user/ethernet-pci/mediateur.rs",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/user/ethernet-pci/mediateur.rs",
+          "target": "novaOS/user/ethernet-pci/mediateur.rs"
+        },
+        {
+          "action": "updated",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/user/ethernet-pci/variante.rs",
+          "line": 41,
+          "original": "../../user/ethernet-pci/variante.rs",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/user/ethernet-pci/variante.rs",
+          "target": "novaOS/user/ethernet-pci/variante.rs"
+        }
+      ],
+      "original_sha256": "009a6ed8a9f1a471028454261647bb06a57cbe01b20ef3995f4b27867b942a6e"
+    },
+    "novaOS/docs/ethernet-physique/README.md": {
+      "digest_mentions": [],
+      "links": [
+        {
+          "action": "updated",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/user/ethernet-pci/perimetre.csv",
+          "line": 21,
+          "original": "../../user/ethernet-pci/perimetre.csv",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/user/ethernet-pci/perimetre.csv",
+          "target": "novaOS/user/ethernet-pci/perimetre.csv"
+        },
+        {
+          "action": "updated",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/user/ethernet-pci/profils.csv",
+          "line": 21,
+          "original": "../../user/ethernet-pci/profils.csv",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/user/ethernet-pci/profils.csv",
+          "target": "novaOS/user/ethernet-pci/profils.csv"
+        },
+        {
+          "action": "updated",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/user/ethernet-pci/lib.rs",
+          "line": 29,
+          "original": "../../user/ethernet-pci/lib.rs",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/user/ethernet-pci/lib.rs",
+          "target": "novaOS/user/ethernet-pci/lib.rs"
+        },
+        {
+          "action": "updated",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/user/ethernet-pci/mediateur.rs",
+          "line": 29,
+          "original": "../../user/ethernet-pci/mediateur.rs",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/user/ethernet-pci/mediateur.rs",
+          "target": "novaOS/user/ethernet-pci/mediateur.rs"
+        },
+        {
+          "action": "updated",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/user/ethernet-pci/variante.rs",
+          "line": 43,
+          "original": "../../user/ethernet-pci/variante.rs",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/user/ethernet-pci/variante.rs",
+          "target": "novaOS/user/ethernet-pci/variante.rs"
+        }
+      ],
+      "original_sha256": "f8cbde44e23039bd5c71d639f820b2d24900a275976c1c855b4f774ff632261d"
+    },
+    "novaOS/docs/ethernet-physique/sources.md": {
+      "digest_mentions": [],
+      "links": [
+        {
+          "action": "updated",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/tests/ethernet_pci/identifiants.py",
+          "line": 3,
+          "original": "../../tests/ethernet_pci/identifiants.py",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/tests/ethernet_pci/identifiants.py",
+          "target": "novaOS/tests/ethernet_pci/identifiants.py"
+        },
+        {
+          "action": "updated",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/user/ethernet-pci/perimetre.csv",
+          "line": 15,
+          "original": "../../user/ethernet-pci/perimetre.csv",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/user/ethernet-pci/perimetre.csv",
+          "target": "novaOS/user/ethernet-pci/perimetre.csv"
+        }
+      ],
+      "original_sha256": "722dcf0efb7b8777632b2efced17d90b2957d64ed53b3d7c469b9b2ff9810375"
+    },
+    "novaOS/docs/gestionnaire-pilotes/README.md": {
+      "digest_mentions": [
+        "components/raccordement/novakernel/retrait/SHA256SUMS"
+      ],
+      "links": [
+        {
+          "action": "indexed-history",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/libs/catalogue-pilotes/README.md",
+          "line": 15,
+          "original": "../../libs/catalogue-pilotes/README.md",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/libs/catalogue-pilotes/README.md",
+          "target": "novaOS/libs/catalogue-pilotes/README.md"
+        }
+      ],
+      "original_sha256": "4a23f13ad8260edd0c0e5ced5d98475e4cdfc6ff4d3fe35e5bac767fecfea2cb"
+    },
+    "novaOS/docs/gestionnaire-pilotes/phase4d-v0.25.0.md": {
+      "digest_mentions": [
+        "components/raccordement/novakernel/retrait/SHA256SUMS"
+      ],
+      "links": [
+        {
+          "action": "indexed-history",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/user/gestionnaire-4d/acteur.rs",
+          "line": 19,
+          "original": "../../user/gestionnaire-4d/acteur.rs",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/user/gestionnaire-4d/acteur.rs",
+          "target": "novaOS/user/gestionnaire-4d/acteur.rs"
+        },
+        {
+          "action": "indexed-history",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/user/gestionnaire-4d/lancement.rs",
+          "line": 19,
+          "original": "../../user/gestionnaire-4d/lancement.rs",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/user/gestionnaire-4d/lancement.rs",
+          "target": "novaOS/user/gestionnaire-4d/lancement.rs"
+        },
+        {
+          "action": "indexed-history",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/libs/gestionnaire-pilotes/BUDGET.md",
+          "line": 78,
+          "original": "../../libs/gestionnaire-pilotes/BUDGET.md",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/libs/gestionnaire-pilotes/BUDGET.md",
+          "target": "novaOS/libs/gestionnaire-pilotes/BUDGET.md"
+        }
+      ],
+      "original_sha256": "94790447610ee206256f1ba79237c5b6950a6c29e954a334a9062876f1c43548"
+    },
+    "novaOS/docs/gestionnaire-pilotes/phase4e1-v0.25.0.md": {
+      "digest_mentions": [
+        "components/raccordement/novakernel/retrait/SHA256SUMS"
+      ],
+      "links": [
+        {
+          "action": "indexed-history",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/user/gestionnaire-4d/reprise_etat.rs",
+          "line": 23,
+          "original": "../../user/gestionnaire-4d/reprise_etat.rs",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/user/gestionnaire-4d/reprise_etat.rs",
+          "target": "novaOS/user/gestionnaire-4d/reprise_etat.rs"
+        },
+        {
+          "action": "indexed-history",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/user/gestionnaire-4d/reprise.rs",
+          "line": 25,
+          "original": "../../user/gestionnaire-4d/reprise.rs",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/user/gestionnaire-4d/reprise.rs",
+          "target": "novaOS/user/gestionnaire-4d/reprise.rs"
+        }
+      ],
+      "original_sha256": "e81c20331c51e047b6c0ea878c5f336ef6d8120eeebf0fb8009deab2f1b0cb41"
+    },
+    "novaOS/docs/gestionnaire-pilotes/phase4f-v0.25.0.md": {
+      "digest_mentions": [
+        "components/raccordement/novakernel/retrait/SHA256SUMS"
+      ],
+      "links": [
+        {
+          "action": "indexed-history",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/user/gestionnaire-4d/preparer.py",
+          "line": 7,
+          "original": "../../user/gestionnaire-4d/preparer.py",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/user/gestionnaire-4d/preparer.py",
+          "target": "novaOS/user/gestionnaire-4d/preparer.py"
+        },
+        {
+          "action": "indexed-history",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/user/gestionnaire-4d/acteur.rs",
+          "line": 7,
+          "original": "../../user/gestionnaire-4d/acteur.rs",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/user/gestionnaire-4d/acteur.rs",
+          "target": "novaOS/user/gestionnaire-4d/acteur.rs"
+        }
+      ],
+      "original_sha256": "08c912ed1cca629fabc2a9edf2ed342befa6a943b35d16a8ff048d314316cf31"
+    },
+    "novaOS/docs/killer-e2400-5c/README.md": {
+      "digest_mentions": [],
+      "links": [
+        {
+          "action": "indexed-history",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/tests/killer_e2400/scenario_5b.rs",
+          "line": 18,
+          "original": "../../tests/killer_e2400/scenario_5b.rs",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/tests/killer_e2400/scenario_5b.rs",
+          "target": "novaOS/tests/killer_e2400/scenario_5b.rs"
+        }
+      ],
+      "original_sha256": "a18db9e220e48aac3bc210c21334e8a0e962c4651436bd59bfe6629dccb8753e"
+    },
+    "novaOS/docs/killer-e2400-5c/courtier.md": {
+      "digest_mentions": [],
+      "links": [
+        {
+          "action": "indexed-history",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/user/killer-e2400/courtier_simule.rs",
+          "line": 3,
+          "original": "../../user/killer-e2400/courtier_simule.rs",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/user/killer-e2400/courtier_simule.rs",
+          "target": "novaOS/user/killer-e2400/courtier_simule.rs"
+        },
+        {
+          "action": "indexed-history",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/user/killer-e2400/profil_gestionnaire.rs",
+          "line": 3,
+          "original": "../../user/killer-e2400/profil_gestionnaire.rs",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/user/killer-e2400/profil_gestionnaire.rs",
+          "target": "novaOS/user/killer-e2400/profil_gestionnaire.rs"
+        },
+        {
+          "action": "indexed-history",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/user/killer-e2400/profil.rs",
+          "line": 23,
+          "original": "../../user/killer-e2400/profil.rs",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/user/killer-e2400/profil.rs",
+          "target": "novaOS/user/killer-e2400/profil.rs"
+        }
+      ],
+      "original_sha256": "0137831e477e55daccbb89948b0cb1d259735b5d23c441eb92221c074800a662"
+    },
+    "novaOS/docs/killer-e2400-5d/decouverte-et-domaines.md": {
+      "digest_mentions": [
+        "components/raccordement/novakernel/retrait/SHA256SUMS"
+      ],
+      "links": [
+        {
+          "action": "indexed-history",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/user/device_inventory.rs",
+          "line": 8,
+          "original": "../../user/device_inventory.rs",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/user/device_inventory.rs",
+          "target": "novaOS/user/device_inventory.rs"
+        },
+        {
+          "action": "indexed-history",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/libs/catalogue-pilotes/src/matching.rs",
+          "line": 11,
+          "original": "../../libs/catalogue-pilotes/src/matching.rs",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/libs/catalogue-pilotes/src/matching.rs",
+          "target": "novaOS/libs/catalogue-pilotes/src/matching.rs"
+        },
+        {
+          "action": "indexed-history",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/libs/gestionnaire-pilotes/src/manager.rs",
+          "line": 30,
+          "original": "../../libs/gestionnaire-pilotes/src/manager.rs",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/libs/gestionnaire-pilotes/src/manager.rs",
+          "target": "novaOS/libs/gestionnaire-pilotes/src/manager.rs"
+        }
+      ],
+      "original_sha256": "d317948900ab424333108d68e72ab18908aabb4b6212e708799c7b9b3da5e1c0"
+    },
+    "novaOS/docs/killer-e2400-5d/distribution-et-diagnostic.md": {
+      "digest_mentions": [
+        "components/raccordement/novakernel/retrait/SHA256SUMS"
+      ],
+      "links": [
+        {
+          "action": "indexed-history",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/libs/catalogue-pilotes/src/admission.rs",
+          "line": 13,
+          "original": "../../libs/catalogue-pilotes/src/admission.rs",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/libs/catalogue-pilotes/src/admission.rs",
+          "target": "novaOS/libs/catalogue-pilotes/src/admission.rs"
+        },
+        {
+          "action": "indexed-history",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/libs/catalogue-pilotes/src/selection.rs",
+          "line": 13,
+          "original": "../../libs/catalogue-pilotes/src/selection.rs",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/libs/catalogue-pilotes/src/selection.rs",
+          "target": "novaOS/libs/catalogue-pilotes/src/selection.rs"
+        },
+        {
+          "action": "indexed-history",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/user/gestionnaire-4d/preparer.py",
+          "line": 13,
+          "original": "../../user/gestionnaire-4d/preparer.py",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/user/gestionnaire-4d/preparer.py",
+          "target": "novaOS/user/gestionnaire-4d/preparer.py"
+        }
+      ],
+      "original_sha256": "eda005815f553cc3cce60db12b116ec2db2b2e05fe28271890c82b0e7d7c98c0"
+    },
+    "novaOS/docs/killer-e2400-phase5a.md": {
+      "digest_mentions": [
+        "components/raccordement/novakernel/retrait/SHA256SUMS"
+      ],
+      "links": [
+        {
+          "action": "indexed-history",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/tests/killer_e2400/paquet/pilote.toml",
+          "line": 17,
+          "original": "../tests/killer_e2400/paquet/pilote.toml",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/tests/killer_e2400/paquet/pilote.toml",
+          "target": "novaOS/tests/killer_e2400/paquet/pilote.toml"
+        },
+        {
+          "action": "indexed-history",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/user/killer-e2400/profil-cpu.toml",
+          "line": 17,
+          "original": "../user/killer-e2400/profil-cpu.toml",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/user/killer-e2400/profil-cpu.toml",
+          "target": "novaOS/user/killer-e2400/profil-cpu.toml"
+        },
+        {
+          "action": "indexed-history",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/tests/killer_e2400/extraire.rs",
+          "line": 19,
+          "original": "../tests/killer_e2400/extraire.rs",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/tests/killer_e2400/extraire.rs",
+          "target": "novaOS/tests/killer_e2400/extraire.rs"
+        },
+        {
+          "action": "indexed-history",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/user/killer-e2400/acteur.rs",
+          "line": 19,
+          "original": "../user/killer-e2400/acteur.rs",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/user/killer-e2400/acteur.rs",
+          "target": "novaOS/user/killer-e2400/acteur.rs"
+        },
+        {
+          "action": "indexed-history",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/user/killer-e2400/adaptateur.rs",
+          "line": 21,
+          "original": "../user/killer-e2400/adaptateur.rs",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/user/killer-e2400/adaptateur.rs",
+          "target": "novaOS/user/killer-e2400/adaptateur.rs"
+        },
+        {
+          "action": "indexed-history",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/user/killer-e2400/service_simule.rs",
+          "line": 21,
+          "original": "../user/killer-e2400/service_simule.rs",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/user/killer-e2400/service_simule.rs",
+          "target": "novaOS/user/killer-e2400/service_simule.rs"
+        },
+        {
+          "action": "indexed-history",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/user/killer-e2400/profil.rs",
+          "line": 25,
+          "original": "../user/killer-e2400/profil.rs",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/user/killer-e2400/profil.rs",
+          "target": "novaOS/user/killer-e2400/profil.rs"
+        },
+        {
+          "action": "indexed-history",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/tests/killer_e2400/catalogue.rs",
+          "line": 57,
+          "original": "../tests/killer_e2400/catalogue.rs",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/tests/killer_e2400/catalogue.rs",
+          "target": "novaOS/tests/killer_e2400/catalogue.rs"
+        },
+        {
+          "action": "indexed-history",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/tests/killer_e2400/anneaux.rs",
+          "line": 58,
+          "original": "../tests/killer_e2400/anneaux.rs",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/tests/killer_e2400/anneaux.rs",
+          "target": "novaOS/tests/killer_e2400/anneaux.rs"
+        },
+        {
+          "action": "indexed-history",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/libs/gestionnaire-pilotes/src/resources.rs",
+          "line": 70,
+          "original": "../libs/gestionnaire-pilotes/src/resources.rs",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/libs/gestionnaire-pilotes/src/resources.rs",
+          "target": "novaOS/libs/gestionnaire-pilotes/src/resources.rs"
+        },
+        {
+          "action": "indexed-history",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/libs/gestionnaire-pilotes/src/lifecycle.rs",
+          "line": 70,
+          "original": "../libs/gestionnaire-pilotes/src/lifecycle.rs",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/libs/gestionnaire-pilotes/src/lifecycle.rs",
+          "target": "novaOS/libs/gestionnaire-pilotes/src/lifecycle.rs"
+        },
+        {
+          "action": "indexed-history",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/user/gestionnaire-4d/acteur.rs",
+          "line": 71,
+          "original": "../user/gestionnaire-4d/acteur.rs",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/user/gestionnaire-4d/acteur.rs",
+          "target": "novaOS/user/gestionnaire-4d/acteur.rs"
+        },
+        {
+          "action": "indexed-history",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/tests/killer_e2400/hotes.py",
+          "line": 77,
+          "original": "../tests/killer_e2400/hotes.py",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/tests/killer_e2400/hotes.py",
+          "target": "novaOS/tests/killer_e2400/hotes.py"
+        }
+      ],
+      "original_sha256": "b01f2c423c3ab503865d02ce26a09dce198bbe81cc7ba9fa55337537cbe83753"
+    },
+    "novaOS/docs/killer-e2400-phase5b.md": {
+      "digest_mentions": [],
+      "links": [
+        {
+          "action": "indexed-history",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/user/killer-e2400/profil-cpu.toml",
+          "line": 14,
+          "original": "../user/killer-e2400/profil-cpu.toml",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/user/killer-e2400/profil-cpu.toml",
+          "target": "novaOS/user/killer-e2400/profil-cpu.toml"
+        },
+        {
+          "action": "indexed-history",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/libs/gestionnaire-pilotes/src/dma.rs",
+          "line": 18,
+          "original": "../libs/gestionnaire-pilotes/src/dma.rs",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/libs/gestionnaire-pilotes/src/dma.rs",
+          "target": "novaOS/libs/gestionnaire-pilotes/src/dma.rs"
+        },
+        {
+          "action": "indexed-history",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/libs/gestionnaire-pilotes/src/manager.rs",
+          "line": 18,
+          "original": "../libs/gestionnaire-pilotes/src/manager.rs",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/libs/gestionnaire-pilotes/src/manager.rs",
+          "target": "novaOS/libs/gestionnaire-pilotes/src/manager.rs"
+        },
+        {
+          "action": "indexed-history",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/libs/gestionnaire-pilotes/src/resources.rs",
+          "line": 20,
+          "original": "../libs/gestionnaire-pilotes/src/resources.rs",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/libs/gestionnaire-pilotes/src/resources.rs",
+          "target": "novaOS/libs/gestionnaire-pilotes/src/resources.rs"
+        },
+        {
+          "action": "indexed-history",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/libs/gestionnaire-pilotes/src/virtio_lab_layout.rs",
+          "line": 20,
+          "original": "../libs/gestionnaire-pilotes/src/virtio_lab_layout.rs",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/libs/gestionnaire-pilotes/src/virtio_lab_layout.rs",
+          "target": "novaOS/libs/gestionnaire-pilotes/src/virtio_lab_layout.rs"
+        },
+        {
+          "action": "indexed-history",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/libs/gestionnaire-pilotes/src/lifecycle.rs",
+          "line": 22,
+          "original": "../libs/gestionnaire-pilotes/src/lifecycle.rs",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/libs/gestionnaire-pilotes/src/lifecycle.rs",
+          "target": "novaOS/libs/gestionnaire-pilotes/src/lifecycle.rs"
+        },
+        {
+          "action": "indexed-history",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/libs/gestionnaire-pilotes/tests/groupes.rs",
+          "line": 22,
+          "original": "../libs/gestionnaire-pilotes/tests/groupes.rs",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/libs/gestionnaire-pilotes/tests/groupes.rs",
+          "target": "novaOS/libs/gestionnaire-pilotes/tests/groupes.rs"
+        },
+        {
+          "action": "indexed-history",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/user/killer-e2400/profil_gestionnaire.rs",
+          "line": 34,
+          "original": "../user/killer-e2400/profil_gestionnaire.rs",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/user/killer-e2400/profil_gestionnaire.rs",
+          "target": "novaOS/user/killer-e2400/profil_gestionnaire.rs"
+        },
+        {
+          "action": "indexed-history",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/user/killer-e2400/courtier_simule.rs",
+          "line": 34,
+          "original": "../user/killer-e2400/courtier_simule.rs",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/user/killer-e2400/courtier_simule.rs",
+          "target": "novaOS/user/killer-e2400/courtier_simule.rs"
+        },
+        {
+          "action": "indexed-history",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/tests/killer_e2400/scenario_5b.rs",
+          "line": 52,
+          "original": "../tests/killer_e2400/scenario_5b.rs",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/tests/killer_e2400/scenario_5b.rs",
+          "target": "novaOS/tests/killer_e2400/scenario_5b.rs"
+        },
+        {
+          "action": "indexed-history",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/libs/gestionnaire-pilotes/tests/memoire.rs",
+          "line": 68,
+          "original": "../libs/gestionnaire-pilotes/tests/memoire.rs",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/libs/gestionnaire-pilotes/tests/memoire.rs",
+          "target": "novaOS/libs/gestionnaire-pilotes/tests/memoire.rs"
+        },
+        {
+          "action": "indexed-history",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/libs/gestionnaire-pilotes/tests/support/cpu.rs",
+          "line": 68,
+          "original": "../libs/gestionnaire-pilotes/tests/support/cpu.rs",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/libs/gestionnaire-pilotes/tests/support/cpu.rs",
+          "target": "novaOS/libs/gestionnaire-pilotes/tests/support/cpu.rs"
+        }
+      ],
+      "original_sha256": "51d437013d78bba05d05b51ad16faf059cfc2ad517d23e8e0da5fa5de178f2df"
+    },
+    "novaOS/docs/killer-e2400-temoin-5b.md": {
+      "digest_mentions": [],
+      "links": [
+        {
+          "action": "indexed-history",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/libs/gestionnaire-pilotes/src/manager.rs",
+          "line": 17,
+          "original": "../libs/gestionnaire-pilotes/src/manager.rs",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/libs/gestionnaire-pilotes/src/manager.rs",
+          "target": "novaOS/libs/gestionnaire-pilotes/src/manager.rs"
+        },
+        {
+          "action": "indexed-history",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/libs/gestionnaire-pilotes/src/lifecycle.rs",
+          "line": 17,
+          "original": "../libs/gestionnaire-pilotes/src/lifecycle.rs",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/libs/gestionnaire-pilotes/src/lifecycle.rs",
+          "target": "novaOS/libs/gestionnaire-pilotes/src/lifecycle.rs"
+        }
+      ],
+      "original_sha256": "8cdb437beb4e077ef3320b3c7c0992d7c5ce14279171a6958a0e710cfe75a964"
+    },
+    "novaOS/docs/materiel-phase2-v0.18.0.md": {
+      "digest_mentions": [
+        "components/raccordement/novakernel/retrait/SHA256SUMS"
+      ],
+      "links": [
+        {
+          "action": "indexed-history",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/user/edu_manager.rs",
+          "line": 26,
+          "original": "../user/edu_manager.rs",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/user/edu_manager.rs",
+          "target": "novaOS/user/edu_manager.rs"
+        },
+        {
+          "action": "indexed-history",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/user/edu.rs",
+          "line": 27,
+          "original": "../user/edu.rs",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/user/edu.rs",
+          "target": "novaOS/user/edu.rs"
+        },
+        {
+          "action": "indexed-history",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/user/edu_protocol.rs",
+          "line": 27,
+          "original": "../user/edu_protocol.rs",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/user/edu_protocol.rs",
+          "target": "novaOS/user/edu_protocol.rs"
+        }
+      ],
+      "original_sha256": "a889d3e99d663c7fa531583264c4e92855f93b3da663077950411505521a3fee"
+    },
+    "novaOS/docs/materiel-phase3-edu-dma.md": {
+      "digest_mentions": [
+        "components/raccordement/novakernel/retrait/SHA256SUMS"
+      ],
+      "links": [
+        {
+          "action": "indexed-history",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/user/edu_dma.rs",
+          "line": 5,
+          "original": "../user/edu_dma.rs",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/user/edu_dma.rs",
+          "target": "novaOS/user/edu_dma.rs"
+        },
+        {
+          "action": "indexed-history",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/user/edu_dma_protocol.rs",
+          "line": 5,
+          "original": "../user/edu_dma_protocol.rs",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/user/edu_dma_protocol.rs",
+          "target": "novaOS/user/edu_dma_protocol.rs"
+        }
+      ],
+      "original_sha256": "c49747f24313925bd4d6bdedbf7aab13b849781b3753dc4c8f0379d94977f25c"
+    },
+    "novaOS/docs/materiel-v0.18.0.md": {
+      "digest_mentions": [
+        "components/raccordement/novakernel/retrait/links.json",
+        "components/raccordement/novasdk/retrait/SHA256SUMS"
+      ],
+      "links": [
+        {
+          "action": "indexed-history",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/user/devices.rs",
+          "line": 24,
+          "original": "../user/devices.rs",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/user/devices.rs",
+          "target": "novaOS/user/devices.rs"
+        },
+        {
+          "action": "indexed-history",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/user/device_inventory.rs",
+          "line": 24,
+          "original": "../user/device_inventory.rs",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/user/device_inventory.rs",
+          "target": "novaOS/user/device_inventory.rs"
+        },
+        {
+          "action": "indexed-history",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/user/device_lifecycle.rs",
+          "line": 35,
+          "original": "../user/device_lifecycle.rs",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/user/device_lifecycle.rs",
+          "target": "novaOS/user/device_lifecycle.rs"
+        }
+      ],
+      "original_sha256": "cf15b2cb7ff5746c1f852f4b69cb925dfb01b9cbb194bca67a08b8e857a63a36"
+    },
+    "novaOS/docs/novafs-integration-v0.11.0.md": {
+      "digest_mentions": [
+        "components/raccordement/novakernel/retrait/links.json",
+        "components/raccordement/novasdk/retrait/SHA256SUMS"
+      ],
+      "links": [
+        {
+          "action": "retained-target",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/LICENSE",
+          "line": 70,
+          "original": "../LICENSE",
+          "provider": null,
+          "target": "novaOS/LICENSE"
+        }
+      ],
+      "original_sha256": "9dcb0baa88327597a11f7a22ea52006a9056516bcc2ec9948e6aa8cdb76752ce"
+    },
+    "novaOS/docs/nvme-phase1-ipc.md": {
+      "digest_mentions": [
+        "components/raccordement/novakernel/retrait/SHA256SUMS"
+      ],
+      "links": [
+        {
+          "action": "indexed-history",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/user/nvme_manager.rs",
+          "line": 3,
+          "original": "../user/nvme_manager.rs",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/user/nvme_manager.rs",
+          "target": "novaOS/user/nvme_manager.rs"
+        },
+        {
+          "action": "indexed-history",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/user/nvme_driver.rs",
+          "line": 3,
+          "original": "../user/nvme_driver.rs",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/user/nvme_driver.rs",
+          "target": "novaOS/user/nvme_driver.rs"
+        },
+        {
+          "action": "indexed-history",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/user/nvme_protocol.rs",
+          "line": 24,
+          "original": "../user/nvme_protocol.rs",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/user/nvme_protocol.rs",
+          "target": "novaOS/user/nvme_protocol.rs"
+        },
+        {
+          "action": "indexed-history",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/user/nvme_ipc.rs",
+          "line": 24,
+          "original": "../user/nvme_ipc.rs",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/user/nvme_ipc.rs",
+          "target": "novaOS/user/nvme_ipc.rs"
+        }
+      ],
+      "original_sha256": "d4b184cf317ed63a832a0af166376fccf83e34d9a38ad29ecff93255b65c1201"
+    },
+    "novaOS/docs/nvme-phase2-contrats.md": {
+      "digest_mentions": [
+        "components/raccordement/novakernel/retrait/links.json",
+        "components/raccordement/novasdk/retrait/SHA256SUMS"
+      ],
+      "links": [
+        {
+          "action": "indexed-history",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/user/nvme_diagnostic.rs",
+          "line": 26,
+          "original": "../user/nvme_diagnostic.rs",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/user/nvme_diagnostic.rs",
+          "target": "novaOS/user/nvme_diagnostic.rs"
+        }
+      ],
+      "original_sha256": "4de1c9e752adfc39f41abe3c893f66787d56744890665587685ac90c16e3e5ce"
+    },
+    "novaOS/docs/nvme-phase2-service-bloc.md": {
+      "digest_mentions": [
+        "components/raccordement/novakernel/retrait/links.json",
+        "components/raccordement/novasdk/retrait/SHA256SUMS"
+      ],
+      "links": [
+        {
+          "action": "indexed-history",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/user/nvme_driver.rs",
+          "line": 16,
+          "original": "../user/nvme_driver.rs",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/user/nvme_driver.rs",
+          "target": "novaOS/user/nvme_driver.rs"
+        },
+        {
+          "action": "indexed-history",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/user/nvme_diagnostic.rs",
+          "line": 24,
+          "original": "../user/nvme_diagnostic.rs",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/user/nvme_diagnostic.rs",
+          "target": "novaOS/user/nvme_diagnostic.rs"
+        },
+        {
+          "action": "indexed-history",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/tests/nvme_diagnostic.rs",
+          "line": 32,
+          "original": "../tests/nvme_diagnostic.rs",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/tests/nvme_diagnostic.rs",
+          "target": "novaOS/tests/nvme_diagnostic.rs"
+        }
+      ],
+      "original_sha256": "b70b1d57fa9588b6b6f68a0c2010c8255017438ec5b2500d21755949bb8297ff"
+    },
+    "novaOS/docs/nvme-phase2-v0.19.0.md": {
+      "digest_mentions": [
+        "components/raccordement/novakernel/retrait/SHA256SUMS"
+      ],
+      "links": [
+        {
+          "action": "indexed-history",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/user/nvme_diagnostic.rs",
+          "line": 60,
+          "original": "../user/nvme_diagnostic.rs",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/user/nvme_diagnostic.rs",
+          "target": "novaOS/user/nvme_diagnostic.rs"
+        }
+      ],
+      "original_sha256": "5bc6aca8d5d3dc9e3b5117ce360e37698c46cdaf24c6df3e869220138df492a3"
+    },
+    "novaOS/docs/nvme-phase3-v0.19.0.md": {
+      "digest_mentions": [
+        "components/raccordement/novakernel/retrait/SHA256SUMS"
+      ],
+      "links": [
+        {
+          "action": "indexed-history",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/user/nvme_diagnostic.rs",
+          "line": 21,
+          "original": "../user/nvme_diagnostic.rs",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/user/nvme_diagnostic.rs",
+          "target": "novaOS/user/nvme_diagnostic.rs"
+        }
+      ],
+      "original_sha256": "cab0ba1a32b6ce6d3afbc54283c231f9964049aeec9d4553adca2a00c9fb9a79"
+    },
+    "novaOS/docs/reconciliation-v0300/README.md": {
+      "digest_mentions": [
+        "components/raccordement/novakernel/retrait/SHA256SUMS"
+      ],
+      "links": [
+        {
+          "action": "indexed-history",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/user/nvme_driver.rs",
+          "line": 33,
+          "original": "../../user/nvme_driver.rs",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/user/nvme_driver.rs",
+          "target": "novaOS/user/nvme_driver.rs"
+        }
+      ],
+      "original_sha256": "c9828db87a7fbe0585701dc6d84829e19038a1bb0abcf1ff238238b071775d49"
+    },
+    "novaOS/docs/reconciliation-v0300/cryptographie/README.en.md": {
+      "digest_mentions": [
+        "components/raccordement/novakernel/retrait/SHA256SUMS"
+      ],
+      "links": [
+        {
+          "action": "indexed-history",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/libs/catalogue-pilotes/src/admission.rs",
+          "line": 14,
+          "original": "../../../libs/catalogue-pilotes/src/admission.rs",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/libs/catalogue-pilotes/src/admission.rs",
+          "target": "novaOS/libs/catalogue-pilotes/src/admission.rs"
+        }
+      ],
+      "original_sha256": "ad80f8575cf1766770ef2e259aa9001d6ffbd544fe1d21f9e3981dc198b02ccb"
+    },
+    "novaOS/docs/reconciliation-v0300/cryptographie/README.md": {
+      "digest_mentions": [
+        "components/raccordement/novakernel/retrait/SHA256SUMS"
+      ],
+      "links": [
+        {
+          "action": "indexed-history",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/libs/catalogue-pilotes/src/admission.rs",
+          "line": 14,
+          "original": "../../../libs/catalogue-pilotes/src/admission.rs",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/libs/catalogue-pilotes/src/admission.rs",
+          "target": "novaOS/libs/catalogue-pilotes/src/admission.rs"
+        }
+      ],
+      "original_sha256": "ae42c61d24ac0cf691dcd907d09eb771dae2d81430089ef4d451ed476b18e571"
+    },
+    "novaOS/docs/reconciliation-v0300/socle.md": {
+      "digest_mentions": [
+        "components/raccordement/novakernel/retrait/links.json",
+        "components/raccordement/novasdk/retrait/SHA256SUMS"
+      ],
+      "links": [
+        {
+          "action": "indexed-history",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/user/devices.rs",
+          "line": 73,
+          "original": "../../user/devices.rs",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/user/devices.rs",
+          "target": "novaOS/user/devices.rs"
+        },
+        {
+          "action": "indexed-history",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/user/device_inventory.rs",
+          "line": 84,
+          "original": "../../user/device_inventory.rs",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/user/device_inventory.rs",
+          "target": "novaOS/user/device_inventory.rs"
+        }
+      ],
+      "original_sha256": "b90c3d9646edbb6af7a90e83a7933d210db82131c6ddcf342c1544137cd27f23"
+    },
+    "novaOS/docs/stockage-bloc-v0.10.0.md": {
+      "digest_mentions": [
+        "components/raccordement/novakernel/retrait/links.json",
+        "components/raccordement/novasdk/retrait/SHA256SUMS"
+      ],
+      "links": [
+        {
+          "action": "retained-target",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/LICENSE",
+          "line": 328,
+          "original": "../LICENSE",
+          "provider": null,
+          "target": "novaOS/LICENSE"
+        }
+      ],
+      "original_sha256": "3e0a02769601fd814ab1fefeb7d0d4ab21850bb79fc719220c365a310861fe5f"
+    },
+    "novaOS/docs/validation/ethernet-confinement-natif/README.en.md": {
+      "digest_mentions": [
+        "components/raccordement/novakernel/retrait/links.json",
+        "novaOS/docs/validation/ethernet-confinement-natif/SHA256SUMS"
+      ],
+      "links": [
+        {
+          "action": "indexed-history",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/user/gestionnaire-4d/inventaire.rs",
+          "line": 45,
+          "original": "../../../user/gestionnaire-4d/inventaire.rs",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/user/gestionnaire-4d/inventaire.rs",
+          "target": "novaOS/user/gestionnaire-4d/inventaire.rs"
+        }
+      ],
+      "original_sha256": "b0a05a56f78e7fc3a9ac3b684eb5782bc9a8289b6f53eef7bd4458c39035d0ad"
+    },
+    "novaOS/docs/validation/ethernet-confinement-natif/README.md": {
+      "digest_mentions": [
+        "components/raccordement/novakernel/retrait/links.json",
+        "novaOS/docs/validation/ethernet-confinement-natif/SHA256SUMS"
+      ],
+      "links": [
+        {
+          "action": "indexed-history",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/user/gestionnaire-4d/inventaire.rs",
+          "line": 45,
+          "original": "../../../user/gestionnaire-4d/inventaire.rs",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/user/gestionnaire-4d/inventaire.rs",
+          "target": "novaOS/user/gestionnaire-4d/inventaire.rs"
+        }
+      ],
+      "original_sha256": "9a49a2376542f1d5a6100662310ded0b1a0a4b8fa7d29655cbc8d4c08ea56cb7"
+    },
+    "novaOS/docs/validation/preparation-a8/README.en.md": {
+      "digest_mentions": [
+        "components/raccordement/novakernel/retrait/links.json"
+      ],
+      "links": [
+        {
+          "action": "indexed-history",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/user/gestionnaire-4d/inventaire.rs",
+          "line": 19,
+          "original": "../../../user/gestionnaire-4d/inventaire.rs",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/user/gestionnaire-4d/inventaire.rs",
+          "target": "novaOS/user/gestionnaire-4d/inventaire.rs"
+        }
+      ],
+      "original_sha256": "d34a09bf6787a172d388b96fd8b081c797240c960d645d250a73bcfe1a40521c"
+    },
+    "novaOS/docs/validation/preparation-a8/README.md": {
+      "digest_mentions": [
+        "components/raccordement/novakernel/retrait/links.json"
+      ],
+      "links": [
+        {
+          "action": "indexed-history",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/user/gestionnaire-4d/inventaire.rs",
+          "line": 19,
+          "original": "../../../user/gestionnaire-4d/inventaire.rs",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/user/gestionnaire-4d/inventaire.rs",
+          "target": "novaOS/user/gestionnaire-4d/inventaire.rs"
+        }
+      ],
+      "original_sha256": "cd036018eac324fd879ddbe858aa5c8e52ca6b431fb2cc4080c2f620dcb30c1b"
+    },
+    "novaOS/docs/validation/v025-attribution-native/sources.md": {
+      "digest_mentions": [
+        "novaOS/docs/validation/v025-attribution-native/SHA256SUMS"
+      ],
+      "links": [
+        {
+          "action": "indexed-history",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/user/ethernet-pci/variante.rs",
+          "line": 29,
+          "original": "../../../user/ethernet-pci/variante.rs",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/user/ethernet-pci/variante.rs",
+          "target": "novaOS/user/ethernet-pci/variante.rs"
+        },
+        {
+          "action": "indexed-history",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/user/ethernet-pci/mediateur.rs",
+          "line": 29,
+          "original": "../../../user/ethernet-pci/mediateur.rs",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/user/ethernet-pci/mediateur.rs",
+          "target": "novaOS/user/ethernet-pci/mediateur.rs"
+        }
+      ],
+      "original_sha256": "94d891843d0eb92d3d9fcdc4f38c5291d50add2abc575b8cc9ef3f87978d22b7"
+    },
+    "novaOS/docs/validation/v025-bar-inactives/ethernet.en.md": {
+      "digest_mentions": [
+        "novaOS/docs/validation/v025-bar-inactives/SHA256SUMS"
+      ],
+      "links": [
+        {
+          "action": "indexed-history",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/user/ethernet-pci/producteur.rs",
+          "line": 49,
+          "original": "../../../user/ethernet-pci/producteur.rs",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/user/ethernet-pci/producteur.rs",
+          "target": "novaOS/user/ethernet-pci/producteur.rs"
+        },
+        {
+          "action": "indexed-history",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/tests/ethernet_pci/validation.rs",
+          "line": 51,
+          "original": "../../../tests/ethernet_pci/validation.rs",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/tests/ethernet_pci/validation.rs",
+          "target": "novaOS/tests/ethernet_pci/validation.rs"
+        }
+      ],
+      "original_sha256": "087f9bfe4f43cbbbb08ef5b77b4962203f585aa368d8cc5011f2613ece6f3266"
+    },
+    "novaOS/docs/validation/v025-bar-inactives/ethernet.fr.md": {
+      "digest_mentions": [
+        "novaOS/docs/validation/v025-bar-inactives/SHA256SUMS"
+      ],
+      "links": [
+        {
+          "action": "indexed-history",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/user/ethernet-pci/producteur.rs",
+          "line": 49,
+          "original": "../../../user/ethernet-pci/producteur.rs",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/user/ethernet-pci/producteur.rs",
+          "target": "novaOS/user/ethernet-pci/producteur.rs"
+        },
+        {
+          "action": "indexed-history",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/tests/ethernet_pci/validation.rs",
+          "line": 51,
+          "original": "../../../tests/ethernet_pci/validation.rs",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/tests/ethernet_pci/validation.rs",
+          "target": "novaOS/tests/ethernet_pci/validation.rs"
+        }
+      ],
+      "original_sha256": "23328dbaaf9ad72ec60f0923365afa7b3692d90579574a0c8ed3ab07ddcb62e9"
+    },
+    "novaOS/docs/validation/v025-bar-vtd-natif/README.en.md": {
+      "digest_mentions": [
+        "components/raccordement/novakernel/retrait/links.json",
+        "novaOS/docs/validation/v025-bar-vtd-natif/SHA256SUMS"
+      ],
+      "links": [
+        {
+          "action": "indexed-history",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/user/ethernet-pci/producteur.rs",
+          "line": 83,
+          "original": "../../../user/ethernet-pci/producteur.rs",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/user/ethernet-pci/producteur.rs",
+          "target": "novaOS/user/ethernet-pci/producteur.rs"
+        }
+      ],
+      "original_sha256": "80871d1cf9799a291d76d545228f4b675aad9ff586bfcafac523df483fefceb7"
+    },
+    "novaOS/docs/validation/v025-bar-vtd-natif/README.md": {
+      "digest_mentions": [
+        "components/raccordement/novakernel/retrait/links.json",
+        "novaOS/docs/validation/v025-bar-vtd-natif/SHA256SUMS"
+      ],
+      "links": [
+        {
+          "action": "indexed-history",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/user/ethernet-pci/producteur.rs",
+          "line": 85,
+          "original": "../../../user/ethernet-pci/producteur.rs",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/user/ethernet-pci/producteur.rs",
+          "target": "novaOS/user/ethernet-pci/producteur.rs"
+        }
+      ],
+      "original_sha256": "29831fec145cee85ef48a9ddf10aab7d5a448f2c61eca17149140318a49a53a2"
+    },
+    "novaOS/docs/validation/v025-courtier-ethernet/README.en.md": {
+      "digest_mentions": [
+        "components/raccordement/novakernel/retrait/links.json",
+        "novaOS/docs/validation/v025-courtier-ethernet/SHA256SUMS"
+      ],
+      "links": [
+        {
+          "action": "indexed-history",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/user/ethernet-pci/offre.rs",
+          "line": 26,
+          "original": "../../../user/ethernet-pci/offre.rs",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/user/ethernet-pci/offre.rs",
+          "target": "novaOS/user/ethernet-pci/offre.rs"
+        }
+      ],
+      "original_sha256": "d7e58aad16f5361f280418a7f850ec3e1e6d0dc3b55b795883c2f795c2d23f06"
+    },
+    "novaOS/docs/validation/v025-courtier-ethernet/README.md": {
+      "digest_mentions": [
+        "components/raccordement/novakernel/retrait/links.json",
+        "novaOS/docs/validation/v025-courtier-ethernet/SHA256SUMS"
+      ],
+      "links": [
+        {
+          "action": "indexed-history",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/user/ethernet-pci/offre.rs",
+          "line": 26,
+          "original": "../../../user/ethernet-pci/offre.rs",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/user/ethernet-pci/offre.rs",
+          "target": "novaOS/user/ethernet-pci/offre.rs"
+        }
+      ],
+      "original_sha256": "60945c7f7c34da0e65725aa302baf7752d178fcee3963f08167e1080ec69d104"
+    },
+    "novaOS/docs/validation/v025-courtier-passif/physical.md": {
+      "digest_mentions": [
+        "components/raccordement/novakernel/retrait/links.json",
+        "novaOS/docs/validation/v025-courtier-passif/SHA256SUMS"
+      ],
+      "links": [
+        {
+          "action": "indexed-history",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/user/ethernet-pci/lecture_bornee.rs#L50",
+          "line": 40,
+          "original": "../../../user/ethernet-pci/lecture_bornee.rs#L50",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/user/ethernet-pci/lecture_bornee.rs#L50",
+          "target": "novaOS/user/ethernet-pci/lecture_bornee.rs"
+        }
+      ],
+      "original_sha256": "f762e1b17f1aaea6551ea5d81dc0c2cebdbee7a4e0bd8d77814507293bc974d7"
+    },
+    "novaOS/docs/validation/v025-courtier-passif/physique.md": {
+      "digest_mentions": [
+        "components/raccordement/novakernel/retrait/links.json",
+        "novaOS/docs/validation/v025-courtier-passif/SHA256SUMS"
+      ],
+      "links": [
+        {
+          "action": "indexed-history",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/user/ethernet-pci/lecture_bornee.rs#L50",
+          "line": 40,
+          "original": "../../../user/ethernet-pci/lecture_bornee.rs#L50",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/user/ethernet-pci/lecture_bornee.rs#L50",
+          "target": "novaOS/user/ethernet-pci/lecture_bornee.rs"
+        }
+      ],
+      "original_sha256": "ef148f0cf135f1a50271da16ac09d77cfe51f1bf8fb13a278c88b60959205d97"
+    },
+    "novaOS/docs/validation/v025-delegation-ethernet/README.en.md": {
+      "digest_mentions": [
+        "components/raccordement/novakernel/retrait/links.json",
+        "novaOS/docs/validation/v025-delegation-ethernet/SHA256SUMS"
+      ],
+      "links": [
+        {
+          "action": "indexed-history",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/user/ethernet-pci/lecture_bornee.rs",
+          "line": 32,
+          "original": "../../../user/ethernet-pci/lecture_bornee.rs",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/user/ethernet-pci/lecture_bornee.rs",
+          "target": "novaOS/user/ethernet-pci/lecture_bornee.rs"
+        }
+      ],
+      "original_sha256": "885d22498bb489a3ee010e266ea9cfdb264cdba8bf31c4bf5b1776fac2047f14"
+    },
+    "novaOS/docs/validation/v025-delegation-ethernet/README.md": {
+      "digest_mentions": [
+        "components/raccordement/novakernel/retrait/links.json",
+        "novaOS/docs/validation/v025-delegation-ethernet/SHA256SUMS"
+      ],
+      "links": [
+        {
+          "action": "indexed-history",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/user/ethernet-pci/lecture_bornee.rs",
+          "line": 32,
+          "original": "../../../user/ethernet-pci/lecture_bornee.rs",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/user/ethernet-pci/lecture_bornee.rs",
+          "target": "novaOS/user/ethernet-pci/lecture_bornee.rs"
+        }
+      ],
+      "original_sha256": "eb4af6b2431dd310d643d514cd8780bdc4796064e4b768eb65b1a4fc6efe8695"
+    },
+    "novaOS/docs/validation/v025-ecam-pcie/README.en.md": {
+      "digest_mentions": [
+        "components/raccordement/novakernel/retrait/links.json",
+        "novaOS/docs/validation/v025-ecam-pcie/SHA256SUMS"
+      ],
+      "links": [
+        {
+          "action": "indexed-history",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/user/ethernet-pci/producteur.rs",
+          "line": 52,
+          "original": "../../../user/ethernet-pci/producteur.rs",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/user/ethernet-pci/producteur.rs",
+          "target": "novaOS/user/ethernet-pci/producteur.rs"
+        }
+      ],
+      "original_sha256": "ae614438a8a766e1ebd967f015f23d8c679d0f91e5a0680bf19f011338d46a3f"
+    },
+    "novaOS/docs/validation/v025-ecam-pcie/README.md": {
+      "digest_mentions": [
+        "components/raccordement/novakernel/retrait/links.json",
+        "novaOS/docs/validation/v025-ecam-pcie/SHA256SUMS"
+      ],
+      "links": [
+        {
+          "action": "indexed-history",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/user/ethernet-pci/producteur.rs",
+          "line": 52,
+          "original": "../../../user/ethernet-pci/producteur.rs",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/user/ethernet-pci/producteur.rs",
+          "target": "novaOS/user/ethernet-pci/producteur.rs"
+        }
+      ],
+      "original_sha256": "5ad8167660ab43db2c1534655b5fb0461889f68dc101e80562b8b6753d86e47e"
+    },
+    "novaOS/docs/validation/v025-pcie-vc/ethernet.en.md": {
+      "digest_mentions": [
+        "novaOS/docs/validation/v025-pcie-vc/SHA256SUMS"
+      ],
+      "links": [
+        {
+          "action": "indexed-history",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/user/ethernet-pci/producteur.rs",
+          "line": 40,
+          "original": "../../../user/ethernet-pci/producteur.rs",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/user/ethernet-pci/producteur.rs",
+          "target": "novaOS/user/ethernet-pci/producteur.rs"
+        }
+      ],
+      "original_sha256": "133965fb69b5dd1c52d06e644b58c0295e5a93dedb1c7894b481c9e41fff8472"
+    },
+    "novaOS/docs/validation/v025-pcie-vc/ethernet.fr.md": {
+      "digest_mentions": [
+        "novaOS/docs/validation/v025-pcie-vc/SHA256SUMS"
+      ],
+      "links": [
+        {
+          "action": "indexed-history",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/user/ethernet-pci/producteur.rs",
+          "line": 40,
+          "original": "../../../user/ethernet-pci/producteur.rs",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/user/ethernet-pci/producteur.rs",
+          "target": "novaOS/user/ethernet-pci/producteur.rs"
+        }
+      ],
+      "original_sha256": "96df455548d4e248b331ce6b26d29d5861ac419ba58adabe52dc57c374be456f"
+    },
+    "novaOS/docs/validation/v025-prise-ethernet/README.en.md": {
+      "digest_mentions": [
+        "components/raccordement/novakernel/retrait/links.json",
+        "novaOS/docs/validation/v025-prise-ethernet/SHA256SUMS"
+      ],
+      "links": [
+        {
+          "action": "indexed-history",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/user/ethernet-pci/prise.rs",
+          "line": 12,
+          "original": "../../../user/ethernet-pci/prise.rs",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/user/ethernet-pci/prise.rs",
+          "target": "novaOS/user/ethernet-pci/prise.rs"
+        },
+        {
+          "action": "indexed-history",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/tests/ethernet_pci/test_prise.rs",
+          "line": 13,
+          "original": "../../../tests/ethernet_pci/test_prise.rs",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/tests/ethernet_pci/test_prise.rs",
+          "target": "novaOS/tests/ethernet_pci/test_prise.rs"
+        }
+      ],
+      "original_sha256": "0b375d9fd72fcf50f68e50ced6f29b305e5aaa359dc86e5a5b0ea30df7761666"
+    },
+    "novaOS/docs/validation/v025-prise-ethernet/README.md": {
+      "digest_mentions": [
+        "components/raccordement/novakernel/retrait/links.json",
+        "novaOS/docs/validation/v025-prise-ethernet/SHA256SUMS"
+      ],
+      "links": [
+        {
+          "action": "indexed-history",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/user/ethernet-pci/prise.rs",
+          "line": 12,
+          "original": "../../../user/ethernet-pci/prise.rs",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/user/ethernet-pci/prise.rs",
+          "target": "novaOS/user/ethernet-pci/prise.rs"
+        },
+        {
+          "action": "indexed-history",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/tests/ethernet_pci/test_prise.rs",
+          "line": 13,
+          "original": "../../../tests/ethernet_pci/test_prise.rs",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/tests/ethernet_pci/test_prise.rs",
+          "target": "novaOS/tests/ethernet_pci/test_prise.rs"
+        }
+      ],
+      "original_sha256": "58c69ea7e9a980d909c7d4efdc6b8a8781c7b4fa268e64186e51d54910dbf6e5"
+    },
+    "novaOS/docs/validation/v025-prise-ethernet/droits.md": {
+      "digest_mentions": [
+        "components/raccordement/novakernel/retrait/links.json",
+        "novaOS/docs/validation/v025-prise-ethernet/SHA256SUMS"
+      ],
+      "links": [
+        {
+          "action": "indexed-history",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/user/ethernet-pci/prise.rs",
+          "line": 27,
+          "original": "../../../user/ethernet-pci/prise.rs",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/user/ethernet-pci/prise.rs",
+          "target": "novaOS/user/ethernet-pci/prise.rs"
+        }
+      ],
+      "original_sha256": "1e767aa4b3b06d0a3680183b2263874562db247f20fa15b0da79aea0c0646ff6"
+    },
+    "novaOS/docs/validation/v025-prise-ethernet/rights.md": {
+      "digest_mentions": [
+        "components/raccordement/novakernel/retrait/links.json",
+        "novaOS/docs/validation/v025-prise-ethernet/SHA256SUMS"
+      ],
+      "links": [
+        {
+          "action": "indexed-history",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/user/ethernet-pci/prise.rs",
+          "line": 25,
+          "original": "../../../user/ethernet-pci/prise.rs",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/user/ethernet-pci/prise.rs",
+          "target": "novaOS/user/ethernet-pci/prise.rs"
+        }
+      ],
+      "original_sha256": "5a3b5bbff5aea386549797ae3af523f009a64c95ec92e355a9a5c6a38ce11494"
+    },
+    "novaOS/docs/validation/v025-remise-ethernet/droits.md": {
+      "digest_mentions": [
+        "components/raccordement/novakernel/retrait/links.json",
+        "novaOS/docs/validation/v025-remise-ethernet/SHA256SUMS"
+      ],
+      "links": [
+        {
+          "action": "indexed-history",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/user/ethernet-pci/lecture_bornee.rs",
+          "line": 45,
+          "original": "../../../user/ethernet-pci/lecture_bornee.rs",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/user/ethernet-pci/lecture_bornee.rs",
+          "target": "novaOS/user/ethernet-pci/lecture_bornee.rs"
+        }
+      ],
+      "original_sha256": "9ab0a812d99319504d5f68242da7d28368e80d8dfe58bbfddc7286c91908c7c5"
+    },
+    "novaOS/docs/validation/v025-remise-ethernet/rights.md": {
+      "digest_mentions": [
+        "components/raccordement/novakernel/retrait/links.json",
+        "novaOS/docs/validation/v025-remise-ethernet/SHA256SUMS"
+      ],
+      "links": [
+        {
+          "action": "indexed-history",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/user/ethernet-pci/lecture_bornee.rs",
+          "line": 45,
+          "original": "../../../user/ethernet-pci/lecture_bornee.rs",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/user/ethernet-pci/lecture_bornee.rs",
+          "target": "novaOS/user/ethernet-pci/lecture_bornee.rs"
+        }
+      ],
+      "original_sha256": "e6993a5176f4a3ae84120808317f6935c37ae4876da041b4e3a6f3db855d9648"
+    },
+    "novaOS/docs/validation/v025-sriov-vtd/ethernet.en.md": {
+      "digest_mentions": [
+        "novaOS/docs/validation/v025-sriov-vtd/SHA256SUMS"
+      ],
+      "links": [
+        {
+          "action": "indexed-history",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/user/ethernet-pci/producteur.rs",
+          "line": 47,
+          "original": "../../../user/ethernet-pci/producteur.rs",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/user/ethernet-pci/producteur.rs",
+          "target": "novaOS/user/ethernet-pci/producteur.rs"
+        },
+        {
+          "action": "indexed-history",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/tests/ethernet_pci/validation.rs",
+          "line": 49,
+          "original": "../../../tests/ethernet_pci/validation.rs",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/tests/ethernet_pci/validation.rs",
+          "target": "novaOS/tests/ethernet_pci/validation.rs"
+        }
+      ],
+      "original_sha256": "11f3c24025e38eb8896164c05c309a937f164f90045fe263cef5756f710f4a29"
+    },
+    "novaOS/docs/validation/v025-sriov-vtd/ethernet.fr.md": {
+      "digest_mentions": [
+        "novaOS/docs/validation/v025-sriov-vtd/SHA256SUMS"
+      ],
+      "links": [
+        {
+          "action": "indexed-history",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/user/ethernet-pci/producteur.rs",
+          "line": 47,
+          "original": "../../../user/ethernet-pci/producteur.rs",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/user/ethernet-pci/producteur.rs",
+          "target": "novaOS/user/ethernet-pci/producteur.rs"
+        },
+        {
+          "action": "indexed-history",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/tests/ethernet_pci/validation.rs",
+          "line": 49,
+          "original": "../../../tests/ethernet_pci/validation.rs",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/tests/ethernet_pci/validation.rs",
+          "target": "novaOS/tests/ethernet_pci/validation.rs"
+        }
+      ],
+      "original_sha256": "b1f441e158bcf7e0ec3ccce750317bfbca78e8e3a6a62c8b0390ac62ef6fdaf6"
+    },
+    "novaOS/docs/validation/v025-vsec-vtd/ethernet.en.md": {
+      "digest_mentions": [
+        "novaOS/docs/validation/v025-vsec-vtd/SHA256SUMS"
+      ],
+      "links": [
+        {
+          "action": "indexed-history",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/user/ethernet-pci/producteur.rs",
+          "line": 47,
+          "original": "../../../user/ethernet-pci/producteur.rs",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/user/ethernet-pci/producteur.rs",
+          "target": "novaOS/user/ethernet-pci/producteur.rs"
+        },
+        {
+          "action": "indexed-history",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/tests/ethernet_pci/validation.rs",
+          "line": 49,
+          "original": "../../../tests/ethernet_pci/validation.rs",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/tests/ethernet_pci/validation.rs",
+          "target": "novaOS/tests/ethernet_pci/validation.rs"
+        }
+      ],
+      "original_sha256": "79b27264a048997a772c6342032006ae348188de02296bb9ebf2742f719ddaf7"
+    },
+    "novaOS/docs/validation/v025-vsec-vtd/ethernet.fr.md": {
+      "digest_mentions": [
+        "novaOS/docs/validation/v025-vsec-vtd/SHA256SUMS"
+      ],
+      "links": [
+        {
+          "action": "indexed-history",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/user/ethernet-pci/producteur.rs",
+          "line": 47,
+          "original": "../../../user/ethernet-pci/producteur.rs",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/user/ethernet-pci/producteur.rs",
+          "target": "novaOS/user/ethernet-pci/producteur.rs"
+        },
+        {
+          "action": "indexed-history",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/tests/ethernet_pci/validation.rs",
+          "line": 49,
+          "original": "../../../tests/ethernet_pci/validation.rs",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/tests/ethernet_pci/validation.rs",
+          "target": "novaOS/tests/ethernet_pci/validation.rs"
+        }
+      ],
+      "original_sha256": "8618a10809d9ac1a0c8f714061ea8d589b0a94049ff06f740a7f7d64b9fb2a8f"
+    },
+    "novaOS/docs/validation/vtd-backend-production/README.en.md": {
+      "digest_mentions": [
+        "components/raccordement/novakernel/retrait/links.json"
+      ],
+      "links": [
+        {
+          "action": "indexed-history",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/user/ethernet-pci/natif.rs",
+          "line": 17,
+          "original": "../../../user/ethernet-pci/natif.rs",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/user/ethernet-pci/natif.rs",
+          "target": "novaOS/user/ethernet-pci/natif.rs"
+        }
+      ],
+      "original_sha256": "c3b6d0665d3c12fbb07095c3f337c3f32d7d2d88e99c61a2930c6482f0f4b0e5"
+    },
+    "novaOS/docs/validation/vtd-backend-production/README.md": {
+      "digest_mentions": [
+        "components/raccordement/novakernel/retrait/links.json"
+      ],
+      "links": [
+        {
+          "action": "indexed-history",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/user/ethernet-pci/natif.rs",
+          "line": 17,
+          "original": "../../../user/ethernet-pci/natif.rs",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/user/ethernet-pci/natif.rs",
+          "target": "novaOS/user/ethernet-pci/natif.rs"
+        }
+      ],
+      "original_sha256": "78549dbfed5ebb46e3d163b6c9e9f9d9193fc105810b59ef23f8d04830e79b5d"
+    },
+    "novaOS/docs/validation/vtd-remise-materielle/README.en.md": {
+      "digest_mentions": [
+        "components/raccordement/novakernel/retrait/links.json"
+      ],
+      "links": [
+        {
+          "action": "indexed-history",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/user/ethernet-pci/variante.rs",
+          "line": 25,
+          "original": "../../../user/ethernet-pci/variante.rs",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/user/ethernet-pci/variante.rs",
+          "target": "novaOS/user/ethernet-pci/variante.rs"
+        }
+      ],
+      "original_sha256": "3843e2ef62ffe27c82879072f22f4e13fa37443f8ec059c3de2baea0f0ca970c"
+    },
+    "novaOS/docs/validation/vtd-remise-materielle/README.md": {
+      "digest_mentions": [
+        "components/raccordement/novakernel/retrait/links.json"
+      ],
+      "links": [
+        {
+          "action": "indexed-history",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/user/ethernet-pci/variante.rs",
+          "line": 25,
+          "original": "../../../user/ethernet-pci/variante.rs",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/user/ethernet-pci/variante.rs",
+          "target": "novaOS/user/ethernet-pci/variante.rs"
+        }
+      ],
+      "original_sha256": "96090d37598e2549e4db4de3766590fa0433e149c5e025cf2e4445e78e5db1e1"
+    },
+    "novaOS/libs/catalogue-pilotes/PHASE4B1.md": {
+      "digest_mentions": [
+        "components/novadrivers.lock.json",
+        "components/raccordement/novadrivers/consumers.json"
+      ],
+      "links": [
+        {
+          "action": "removed-document",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/libs/catalogue-pilotes/qualification-4b1.txt",
+          "line": 5,
+          "original": "qualification-4b1.txt",
+          "provider": null,
+          "target": "novaOS/libs/catalogue-pilotes/qualification-4b1.txt"
+        },
+        {
+          "action": "removed-document",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/libs/catalogue-pilotes/qualification.txt",
+          "line": 5,
+          "original": "qualification.txt",
+          "provider": null,
+          "target": "novaOS/libs/catalogue-pilotes/qualification.txt"
+        },
+        {
+          "action": "removed-document",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/libs/catalogue-pilotes/src/index.rs",
+          "line": 9,
+          "original": "src/index.rs",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/libs/catalogue-pilotes/src/index.rs",
+          "target": "novaOS/libs/catalogue-pilotes/src/index.rs"
+        },
+        {
+          "action": "removed-document",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/libs/catalogue-pilotes/src/admission.rs",
+          "line": 11,
+          "original": "src/admission.rs",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/libs/catalogue-pilotes/src/admission.rs",
+          "target": "novaOS/libs/catalogue-pilotes/src/admission.rs"
+        },
+        {
+          "action": "removed-document",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/libs/catalogue-pilotes/src/selection.rs",
+          "line": 11,
+          "original": "src/selection.rs",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/libs/catalogue-pilotes/src/selection.rs",
+          "target": "novaOS/libs/catalogue-pilotes/src/selection.rs"
+        },
+        {
+          "action": "removed-document",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/libs/catalogue-pilotes/src/document.rs",
+          "line": 17,
+          "original": "src/document.rs",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/libs/catalogue-pilotes/src/document.rs",
+          "target": "novaOS/libs/catalogue-pilotes/src/document.rs"
+        },
+        {
+          "action": "removed-document",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/libs/catalogue-pilotes/src/decode.rs",
+          "line": 17,
+          "original": "src/decode.rs",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/libs/catalogue-pilotes/src/decode.rs",
+          "target": "novaOS/libs/catalogue-pilotes/src/decode.rs"
+        },
+        {
+          "action": "removed-document",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/libs/catalogue-pilotes/src/bounded.rs",
+          "line": 19,
+          "original": "src/bounded.rs",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/libs/catalogue-pilotes/src/bounded.rs",
+          "target": "novaOS/libs/catalogue-pilotes/src/bounded.rs"
+        },
+        {
+          "action": "removed-document",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/libs/catalogue-pilotes/tests/allocations.rs",
+          "line": 19,
+          "original": "tests/allocations.rs",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/libs/catalogue-pilotes/tests/allocations.rs",
+          "target": "novaOS/libs/catalogue-pilotes/tests/allocations.rs"
+        },
+        {
+          "action": "removed-document",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/libs/catalogue-pilotes/SCHEMA.md",
+          "line": 23,
+          "original": "SCHEMA.md",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/libs/catalogue-pilotes/SCHEMA.md",
+          "target": "novaOS/libs/catalogue-pilotes/SCHEMA.md"
+        },
+        {
+          "action": "removed-document",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/libs/catalogue-pilotes/src/decode/tests.rs",
+          "line": 23,
+          "original": "src/decode/tests.rs",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/libs/catalogue-pilotes/src/decode/tests.rs",
+          "target": "novaOS/libs/catalogue-pilotes/src/decode/tests.rs"
+        },
+        {
+          "action": "removed-document",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/libs/catalogue-pilotes/examples/support/maximal.rs",
+          "line": 52,
+          "original": "examples/support/maximal.rs",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/libs/catalogue-pilotes/examples/support/maximal.rs",
+          "target": "novaOS/libs/catalogue-pilotes/examples/support/maximal.rs"
+        },
+        {
+          "action": "removed-document",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/libs/catalogue-pilotes/tests/plans.rs",
+          "line": 52,
+          "original": "tests/plans.rs",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/libs/catalogue-pilotes/tests/plans.rs",
+          "target": "novaOS/libs/catalogue-pilotes/tests/plans.rs"
+        },
+        {
+          "action": "removed-document",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/libs/catalogue-pilotes/qualification-4b1.txt",
+          "line": 56,
+          "original": "qualification-4b1.txt",
+          "provider": null,
+          "target": "novaOS/libs/catalogue-pilotes/qualification-4b1.txt"
+        },
+        {
+          "action": "removed-document",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/docs/gestionnaire-pilotes/budgets.md",
+          "line": 113,
+          "original": "../../docs/gestionnaire-pilotes/budgets.md",
+          "provider": null,
+          "target": "novaOS/docs/gestionnaire-pilotes/budgets.md"
+        },
+        {
+          "action": "removed-document",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/libs/catalogue-pilotes/AUTORITE.md",
+          "line": 117,
+          "original": "AUTORITE.md",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/libs/catalogue-pilotes/AUTORITE.md",
+          "target": "novaOS/libs/catalogue-pilotes/AUTORITE.md"
+        }
+      ],
+      "original_sha256": "b4464e287a7c05f96b0fad1de757450aaa30497c69a62b55d7649f741c4fd5cd"
+    },
+    "novaOS/libs/catalogue-pilotes/README.md": {
+      "digest_mentions": [
+        "components/novadrivers.lock.json",
+        "components/raccordement/novadrivers/consumers.json"
+      ],
+      "links": [
+        {
+          "action": "removed-document",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/libs/catalogue-pilotes/PHASE4B1.md",
+          "line": 3,
+          "original": "PHASE4B1.md",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/libs/catalogue-pilotes/PHASE4B1.md",
+          "target": "novaOS/libs/catalogue-pilotes/PHASE4B1.md"
+        },
+        {
+          "action": "removed-document",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/libs/catalogue-pilotes/SCHEMA.md",
+          "line": 7,
+          "original": "SCHEMA.md",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/libs/catalogue-pilotes/SCHEMA.md",
+          "target": "novaOS/libs/catalogue-pilotes/SCHEMA.md"
+        },
+        {
+          "action": "removed-document",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/libs/catalogue-pilotes/examples/selection.rs",
+          "line": 7,
+          "original": "examples/selection.rs",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/libs/catalogue-pilotes/examples/selection.rs",
+          "target": "novaOS/libs/catalogue-pilotes/examples/selection.rs"
+        },
+        {
+          "action": "removed-document",
+          "historical": "https://github.com/NaviStorm/NovaOS/tree/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/libs/catalogue-pilotes/vecteurs",
+          "line": 7,
+          "original": "vecteurs/",
+          "provider": null,
+          "target": "novaOS/libs/catalogue-pilotes/vecteurs"
+        },
+        {
+          "action": "removed-document",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/libs/catalogue-pilotes/AUTORITE.md",
+          "line": 7,
+          "original": "AUTORITE.md",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/libs/catalogue-pilotes/AUTORITE.md",
+          "target": "novaOS/libs/catalogue-pilotes/AUTORITE.md"
+        },
+        {
+          "action": "removed-document",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/docs/gestionnaire-pilotes/README.md",
+          "line": 7,
+          "original": "../../docs/gestionnaire-pilotes/README.md",
+          "provider": null,
+          "target": "novaOS/docs/gestionnaire-pilotes/README.md"
+        },
+        {
+          "action": "removed-document",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/libs/catalogue-pilotes/qualification.txt",
+          "line": 24,
+          "original": "qualification.txt",
+          "provider": null,
+          "target": "novaOS/libs/catalogue-pilotes/qualification.txt"
+        },
+        {
+          "action": "removed-document",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/libs/catalogue-pilotes/vecteurs/generer.py",
+          "line": 60,
+          "original": "vecteurs/generer.py",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/libs/catalogue-pilotes/vecteurs/generer.py",
+          "target": "novaOS/libs/catalogue-pilotes/vecteurs/generer.py"
+        },
+        {
+          "action": "removed-document",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/libs/catalogue-pilotes/AUTORITE.md",
+          "line": 60,
+          "original": "AUTORITE.md",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/libs/catalogue-pilotes/AUTORITE.md",
+          "target": "novaOS/libs/catalogue-pilotes/AUTORITE.md"
+        }
+      ],
+      "original_sha256": "e0c965f1f03b1016c90d1e243ce8a85f00841d4f952c7b79762ff9fd48b7fcb6"
+    },
+    "novaOS/libs/catalogue-pilotes/SCHEMA.md": {
+      "digest_mentions": [
+        "components/novadrivers.lock.json",
+        "components/raccordement/novadrivers/consumers.json"
+      ],
+      "links": [
+        {
+          "action": "removed-document",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/libs/catalogue-pilotes/vecteurs/pilote.toml",
+          "line": 3,
+          "original": "vecteurs/pilote.toml",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/libs/catalogue-pilotes/vecteurs/pilote.toml",
+          "target": "novaOS/libs/catalogue-pilotes/vecteurs/pilote.toml"
+        },
+        {
+          "action": "removed-document",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/libs/catalogue-pilotes/vecteurs/dist-pilote.toml",
+          "line": 3,
+          "original": "vecteurs/dist-pilote.toml",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/libs/catalogue-pilotes/vecteurs/dist-pilote.toml",
+          "target": "novaOS/libs/catalogue-pilotes/vecteurs/dist-pilote.toml"
+        },
+        {
+          "action": "removed-document",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/libs/catalogue-pilotes/src/lib.rs",
+          "line": 3,
+          "original": "src/lib.rs",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/libs/catalogue-pilotes/src/lib.rs",
+          "target": "novaOS/libs/catalogue-pilotes/src/lib.rs"
+        },
+        {
+          "action": "removed-document",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/libs/catalogue-pilotes/src/schema.rs",
+          "line": 3,
+          "original": "src/schema.rs",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/libs/catalogue-pilotes/src/schema.rs",
+          "target": "novaOS/libs/catalogue-pilotes/src/schema.rs"
+        },
+        {
+          "action": "removed-document",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/libs/catalogue-pilotes/src/admission.rs",
+          "line": 16,
+          "original": "src/admission.rs",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/libs/catalogue-pilotes/src/admission.rs",
+          "target": "novaOS/libs/catalogue-pilotes/src/admission.rs"
+        },
+        {
+          "action": "removed-document",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/user/novaauth/src/distribution.rs",
+          "line": 16,
+          "original": "../../user/novaauth/src/distribution.rs",
+          "provider": null,
+          "target": "novaOS/user/novaauth/src/distribution.rs"
+        },
+        {
+          "action": "removed-document",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/libs/catalogue-pilotes/vecteurs/profil.toml",
+          "line": 18,
+          "original": "vecteurs/profil.toml",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/libs/catalogue-pilotes/vecteurs/profil.toml",
+          "target": "novaOS/libs/catalogue-pilotes/vecteurs/profil.toml"
+        },
+        {
+          "action": "removed-document",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/libs/catalogue-pilotes/vecteurs/generer.py",
+          "line": 22,
+          "original": "vecteurs/generer.py",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/libs/catalogue-pilotes/vecteurs/generer.py",
+          "target": "novaOS/libs/catalogue-pilotes/vecteurs/generer.py"
+        }
+      ],
+      "original_sha256": "d93a0a16adb991d7b37ea4b98ce31ed011ee32d63bc6716c4783b5022206ef1c"
+    },
+    "novaOS/libs/gestionnaire-pilotes/BUDGET.md": {
+      "digest_mentions": [
+        "components/novadrivers.lock.json",
+        "components/raccordement/novadrivers/consumers.json"
+      ],
+      "links": [
+        {
+          "action": "removed-document",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/libs/gestionnaire-pilotes/qualification.txt",
+          "line": 3,
+          "original": "qualification.txt",
+          "provider": null,
+          "target": "novaOS/libs/gestionnaire-pilotes/qualification.txt"
+        },
+        {
+          "action": "removed-document",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/docs/gestionnaire-pilotes/budgets.md",
+          "line": 3,
+          "original": "../../docs/gestionnaire-pilotes/budgets.md",
+          "provider": null,
+          "target": "novaOS/docs/gestionnaire-pilotes/budgets.md"
+        },
+        {
+          "action": "removed-document",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/libs/catalogue-pilotes/PHASE4B1.md",
+          "line": 3,
+          "original": "../catalogue-pilotes/PHASE4B1.md",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/libs/catalogue-pilotes/PHASE4B1.md",
+          "target": "novaOS/libs/catalogue-pilotes/PHASE4B1.md"
+        },
+        {
+          "action": "removed-document",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/libs/gestionnaire-pilotes/tests/memoire.rs",
+          "line": 26,
+          "original": "tests/memoire.rs",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/libs/gestionnaire-pilotes/tests/memoire.rs",
+          "target": "novaOS/libs/gestionnaire-pilotes/tests/memoire.rs"
+        },
+        {
+          "action": "removed-document",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/libs/gestionnaire-pilotes/qualifier.py",
+          "line": 37,
+          "original": "qualifier.py",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/libs/gestionnaire-pilotes/qualifier.py",
+          "target": "novaOS/libs/gestionnaire-pilotes/qualifier.py"
+        },
+        {
+          "action": "removed-document",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/libs/gestionnaire-pilotes/src/manager.rs",
+          "line": 55,
+          "original": "src/manager.rs",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/libs/gestionnaire-pilotes/src/manager.rs",
+          "target": "novaOS/libs/gestionnaire-pilotes/src/manager.rs"
+        },
+        {
+          "action": "removed-document",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/libs/gestionnaire-pilotes/src/ipc.rs",
+          "line": 55,
+          "original": "src/ipc.rs",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/libs/gestionnaire-pilotes/src/ipc.rs",
+          "target": "novaOS/libs/gestionnaire-pilotes/src/ipc.rs"
+        },
+        {
+          "action": "removed-document",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/libs/catalogue-pilotes/PHASE4B1.md",
+          "line": 73,
+          "original": "../catalogue-pilotes/PHASE4B1.md",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/libs/catalogue-pilotes/PHASE4B1.md",
+          "target": "novaOS/libs/catalogue-pilotes/PHASE4B1.md"
+        }
+      ],
+      "original_sha256": "e8ac28d215e5bc6ee85b4ac09a5982b17b370712c2a9aea1b4ff9c9451bb6cfd"
+    },
+    "novaOS/libs/gestionnaire-pilotes/README.md": {
+      "digest_mentions": [
+        "components/novadrivers.lock.json",
+        "components/raccordement/novadrivers/consumers.json"
+      ],
+      "links": [
+        {
+          "action": "removed-document",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/libs/gestionnaire-pilotes/qualification.txt",
+          "line": 3,
+          "original": "qualification.txt",
+          "provider": null,
+          "target": "novaOS/libs/gestionnaire-pilotes/qualification.txt"
+        },
+        {
+          "action": "removed-document",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/libs/gestionnaire-pilotes/BUDGET.md",
+          "line": 3,
+          "original": "BUDGET.md",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/libs/gestionnaire-pilotes/BUDGET.md",
+          "target": "novaOS/libs/gestionnaire-pilotes/BUDGET.md"
+        },
+        {
+          "action": "removed-document",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/docs/gestionnaire-pilotes/README.md",
+          "line": 7,
+          "original": "../../docs/gestionnaire-pilotes/README.md",
+          "provider": null,
+          "target": "novaOS/docs/gestionnaire-pilotes/README.md"
+        },
+        {
+          "action": "removed-document",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/libs/catalogue-pilotes/PHASE4B1.md",
+          "line": 7,
+          "original": "../catalogue-pilotes/PHASE4B1.md",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/libs/catalogue-pilotes/PHASE4B1.md",
+          "target": "novaOS/libs/catalogue-pilotes/PHASE4B1.md"
+        },
+        {
+          "action": "removed-document",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/libs/gestionnaire-pilotes/src/inventory.rs",
+          "line": 9,
+          "original": "src/inventory.rs",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/libs/gestionnaire-pilotes/src/inventory.rs",
+          "target": "novaOS/libs/gestionnaire-pilotes/src/inventory.rs"
+        },
+        {
+          "action": "removed-document",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/libs/gestionnaire-pilotes/src/manager.rs",
+          "line": 10,
+          "original": "src/manager.rs",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/libs/gestionnaire-pilotes/src/manager.rs",
+          "target": "novaOS/libs/gestionnaire-pilotes/src/manager.rs"
+        },
+        {
+          "action": "removed-document",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/libs/gestionnaire-pilotes/tests/inventaire.rs",
+          "line": 10,
+          "original": "tests/inventaire.rs",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/libs/gestionnaire-pilotes/tests/inventaire.rs",
+          "target": "novaOS/libs/gestionnaire-pilotes/tests/inventaire.rs"
+        },
+        {
+          "action": "removed-document",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/libs/gestionnaire-pilotes/src/plan_wire.rs",
+          "line": 11,
+          "original": "src/plan_wire.rs",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/libs/gestionnaire-pilotes/src/plan_wire.rs",
+          "target": "novaOS/libs/gestionnaire-pilotes/src/plan_wire.rs"
+        },
+        {
+          "action": "removed-document",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/libs/gestionnaire-pilotes/tests/groupes.rs",
+          "line": 11,
+          "original": "tests/groupes.rs",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/libs/gestionnaire-pilotes/tests/groupes.rs",
+          "target": "novaOS/libs/gestionnaire-pilotes/tests/groupes.rs"
+        },
+        {
+          "action": "removed-document",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/libs/gestionnaire-pilotes/src/lifecycle.rs",
+          "line": 12,
+          "original": "src/lifecycle.rs",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/libs/gestionnaire-pilotes/src/lifecycle.rs",
+          "target": "novaOS/libs/gestionnaire-pilotes/src/lifecycle.rs"
+        },
+        {
+          "action": "removed-document",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/libs/gestionnaire-pilotes/tests/cycle.rs",
+          "line": 12,
+          "original": "tests/cycle.rs",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/libs/gestionnaire-pilotes/tests/cycle.rs",
+          "target": "novaOS/libs/gestionnaire-pilotes/tests/cycle.rs"
+        },
+        {
+          "action": "removed-document",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/libs/gestionnaire-pilotes/tests/groupes.rs",
+          "line": 13,
+          "original": "tests/groupes.rs",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/libs/gestionnaire-pilotes/tests/groupes.rs",
+          "target": "novaOS/libs/gestionnaire-pilotes/tests/groupes.rs"
+        },
+        {
+          "action": "removed-document",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/libs/gestionnaire-pilotes/tests/cycle.rs",
+          "line": 13,
+          "original": "tests/cycle.rs",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/libs/gestionnaire-pilotes/tests/cycle.rs",
+          "target": "novaOS/libs/gestionnaire-pilotes/tests/cycle.rs"
+        },
+        {
+          "action": "removed-document",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/libs/gestionnaire-pilotes/src/ipc.rs",
+          "line": 17,
+          "original": "src/ipc.rs",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/libs/gestionnaire-pilotes/src/ipc.rs",
+          "target": "novaOS/libs/gestionnaire-pilotes/src/ipc.rs"
+        },
+        {
+          "action": "removed-document",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/libs/gestionnaire-pilotes/src/control.rs",
+          "line": 28,
+          "original": "src/control.rs",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/libs/gestionnaire-pilotes/src/control.rs",
+          "target": "novaOS/libs/gestionnaire-pilotes/src/control.rs"
+        },
+        {
+          "action": "removed-document",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/libs/gestionnaire-pilotes/vecteurs/reserver.data",
+          "line": 28,
+          "original": "vecteurs/reserver.data",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/libs/gestionnaire-pilotes/vecteurs/reserver.data",
+          "target": "novaOS/libs/gestionnaire-pilotes/vecteurs/reserver.data"
+        },
+        {
+          "action": "removed-document",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/libs/gestionnaire-pilotes/vecteurs/confirme.data",
+          "line": 28,
+          "original": "vecteurs/confirme.data",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/libs/gestionnaire-pilotes/vecteurs/confirme.data",
+          "target": "novaOS/libs/gestionnaire-pilotes/vecteurs/confirme.data"
+        },
+        {
+          "action": "removed-document",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/libs/gestionnaire-pilotes/vecteurs/generer.py",
+          "line": 28,
+          "original": "vecteurs/generer.py",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/libs/gestionnaire-pilotes/vecteurs/generer.py",
+          "target": "novaOS/libs/gestionnaire-pilotes/vecteurs/generer.py"
+        },
+        {
+          "action": "removed-document",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/libs/gestionnaire-pilotes/tests/groupes.rs",
+          "line": 34,
+          "original": "tests/groupes.rs",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/libs/gestionnaire-pilotes/tests/groupes.rs",
+          "target": "novaOS/libs/gestionnaire-pilotes/tests/groupes.rs"
+        },
+        {
+          "action": "removed-document",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/libs/gestionnaire-pilotes/src/resources.rs",
+          "line": 46,
+          "original": "src/resources.rs",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/libs/gestionnaire-pilotes/src/resources.rs",
+          "target": "novaOS/libs/gestionnaire-pilotes/src/resources.rs"
+        },
+        {
+          "action": "removed-document",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/libs/gestionnaire-pilotes/tests/controle.rs",
+          "line": 46,
+          "original": "tests/controle.rs",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/libs/gestionnaire-pilotes/tests/controle.rs",
+          "target": "novaOS/libs/gestionnaire-pilotes/tests/controle.rs"
+        },
+        {
+          "action": "removed-document",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/docs/gestionnaire-pilotes/qualification.md",
+          "line": 60,
+          "original": "../../docs/gestionnaire-pilotes/qualification.md",
+          "provider": null,
+          "target": "novaOS/docs/gestionnaire-pilotes/qualification.md"
+        },
+        {
+          "action": "removed-document",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/libs/gestionnaire-pilotes/qualification.txt",
+          "line": 60,
+          "original": "qualification.txt",
+          "provider": null,
+          "target": "novaOS/libs/gestionnaire-pilotes/qualification.txt"
+        },
+        {
+          "action": "removed-document",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/libs/gestionnaire-pilotes/tests/memoire.rs",
+          "line": 64,
+          "original": "tests/memoire.rs",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/libs/gestionnaire-pilotes/tests/memoire.rs",
+          "target": "novaOS/libs/gestionnaire-pilotes/tests/memoire.rs"
+        },
+        {
+          "action": "removed-document",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/libs/gestionnaire-pilotes/qualification.txt",
+          "line": 64,
+          "original": "qualification.txt",
+          "provider": null,
+          "target": "novaOS/libs/gestionnaire-pilotes/qualification.txt"
+        },
+        {
+          "action": "removed-document",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/libs/gestionnaire-pilotes/qualifier.py",
+          "line": 87,
+          "original": "qualifier.py",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/libs/gestionnaire-pilotes/qualifier.py",
+          "target": "novaOS/libs/gestionnaire-pilotes/qualifier.py"
+        },
+        {
+          "action": "removed-document",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/libs/gestionnaire-pilotes/BUDGET.md",
+          "line": 96,
+          "original": "BUDGET.md",
+          "provider": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/libs/gestionnaire-pilotes/BUDGET.md",
+          "target": "novaOS/libs/gestionnaire-pilotes/BUDGET.md"
+        },
+        {
+          "action": "removed-document",
+          "historical": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/docs/gestionnaire-pilotes/qualification.md",
+          "line": 96,
+          "original": "../../docs/gestionnaire-pilotes/qualification.md",
+          "provider": null,
+          "target": "novaOS/docs/gestionnaire-pilotes/qualification.md"
+        }
+      ],
+      "original_sha256": "c01e49c96cd249ccb9db074372689b403a101a8cfc8eaea063147235f57e1fae"
+    }
+  },
+  "report_links": 8
+}
