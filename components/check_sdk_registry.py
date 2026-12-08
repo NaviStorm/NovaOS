@@ -66,7 +66,7 @@ def check(history):
         driver_count = len(expected.intersection(drivers["files"]))
         shell_count = len(expected.intersection(shell["files"]))
         print(f"Selector scan: {len(indexed)} paths including {sdk_count} SDK paths, "
-              f"{kernel_count} Kernel paths and {driver_count} Drivers paths "
+              f"{kernel_count} Kernel paths and {driver_count} Drivers paths, "
               f"{shell_count} Shell paths and {len(expected.intersection(network['files']))} Net paths", flush=True)
         for args in (["novaOS/tests/abi_registre.py", "-v"],
                      ["novaOS/scripts/controle_api_publiques.py"],

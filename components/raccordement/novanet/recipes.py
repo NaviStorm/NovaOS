@@ -8,7 +8,12 @@ import shutil
 import subprocess as sp
 import sys
 
-ROOT = Path(__file__).absolute().parents[3]
+# Make calls ../components from novaOS. Normalize ".." lexically but still
+# reject links, including a linked directory traversed before "..".
+ENTRY = Path(os.path.abspath(__file__))
+if ENTRY != Path(__file__).resolve(strict=True) or ENTRY != ENTRY.resolve(strict=True):
+    raise SystemExit("linked recipe entry")
+ROOT = ENTRY.parents[3]
 sys.path.insert(0, str(ROOT / "components"))
 import novacoreutils as nc
 
