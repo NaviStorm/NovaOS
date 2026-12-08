@@ -2,6 +2,7 @@
 set -eu
 here=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 nova=$(cd "$here/../.." && pwd)
+python3 -B "$nova/../components/novacoreutils.py" check
 : "${NOVAOS_TMPDIR:?indiquer le répertoire temporaire privé NovaOS}"
 export TMPDIR="$NOVAOS_TMPDIR/"
 export RUSTC="$(rustup which --toolchain stable rustc)"

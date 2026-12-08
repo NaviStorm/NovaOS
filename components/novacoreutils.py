@@ -68,11 +68,27 @@ def verify(parent, cut=False):
     receipt = parent / ".novacoreutils.json"
     require(not receipt.is_symlink() and receipt.is_file() and receipt.stat().st_nlink == 1,
             "No prepared sources. Run make assemble COREUTILS_REPO=... NOVAFS_REPO=... NOVASDK_REPO=... NOVAKERNEL_REPO=... ASSEMBLY=... first")
-    recorded = json.loads(receipt.read_text())
+    raw = receipt.read_bytes()
+    recorded = json.loads(raw, object_pairs_hook=kernel.unique)
     validate(parent, recorded, cut)
+    # Detect accidental substitution even by another well-formed integrator SHA.
+    # This local checksum is not a signature. The assembly requires a trusted writer.
+    checksum = receipt.with_suffix(".sha256")
+    require(not checksum.is_symlink() and checksum.is_file() and checksum.stat().st_nlink == 1
+            and checksum.read_bytes() == receipt_digest(raw), "Wrong or missing assembly receipt digest")
+
+
+def receipt_digest(raw):
+    return (hashlib.sha256(raw).hexdigest() + "\n").encode("ascii")
 
 
 def validate(parent, recorded, cut):
+    expected = {"novaOS", "coreutils", "novaFS", "novaSDK", "novaKernel"}
+    require(isinstance(recorded, dict) and set(recorded) in (expected, expected | {"cut"}),
+            "Invalid assembly receipt fields")
+    revision = recorded["novaOS"]
+    require(isinstance(revision, str) and re.fullmatch("[0-9a-f]{40}", revision)
+            and revision != "0" * 40, "Invalid NovaOS revision")
     locked = pins()
     for name in (["coreutils", "cut"] if cut or "cut" in recorded or os.path.lexists(parent / "cut") else ["coreutils"]):
         require(recorded.get(name) == locked[name], f"Wrong revision for {name}")
@@ -167,6 +183,8 @@ def assemble(repo, output, revision, cut, fs_repo, sdk_repo, kernel_repo):
         pending = Path(tmp) / "receipt"
         with pending.open("x") as f:
             json.dump(receipt, f)
+        with (output / relative).with_suffix(".sha256").open("xb") as f:
+            f.write(receipt_digest(pending.read_bytes()))
         # Exclusive publication on the same filesystem, only after all four checks.
         os.link(pending, output / relative)
         pending.unlink()

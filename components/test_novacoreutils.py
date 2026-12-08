@@ -221,7 +221,8 @@ class LockTests(unittest.TestCase):
         run(False)
         nc.export(args.repo, components, "coreutils", self.pin)
         run(False)
-        good = {"coreutils": self.pin, "novaFS": fs.pin()}
+        good = {"novaOS": nc.git(nc.HERE.parent, "rev-parse", "HEAD").decode().strip(),
+                "coreutils": self.pin, "novaFS": fs.pin()}
         receipt.write_text(json.dumps(good))
         run(False)
         fs.export(args.novafs, self.base, fs.pin(), nc.git)
@@ -231,6 +232,30 @@ class LockTests(unittest.TestCase):
         run(False)
         good["novaKernel"] = nc.kernel.receipt(package)
         receipt.write_text(json.dumps(good))
+        checksum = receipt.with_suffix(".sha256")
+        # A partial publication and invalid JSON provenance must stop parallel Make.
+        run(False)
+        valid = receipt.read_bytes()
+        for invalid in (
+            json.dumps({k: v for k, v in good.items() if k != "novaOS"}).encode(),
+            json.dumps(dict(good, novaOS="invalid")).encode(),
+            json.dumps(dict(good, novaOS="0" * 40)).encode(),
+            json.dumps(dict(good, unexpected=True)).encode(),
+            b'{"novaOS":"other",' + valid[1:],
+        ):
+            receipt.write_bytes(invalid)
+            checksum.write_bytes(nc.receipt_digest(invalid))
+            run(False)
+        checksum.write_bytes(nc.receipt_digest(valid))
+        receipt.write_text(json.dumps(dict(good, novaOS="1" * 40)))
+        run(False)
+        receipt.write_bytes(valid)
+        saved_checksum = self.base / "saved-checksum"
+        checksum.rename(saved_checksum)
+        checksum.symlink_to(saved_checksum)
+        run(False)
+        checksum.unlink()
+        saved_checksum.rename(checksum)
         run(True)
         receipt.write_text(json.dumps(dict(good, novaSDK=dict(good["novaSDK"], commit="0" * 40))))
         run(False)
