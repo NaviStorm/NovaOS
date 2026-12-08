@@ -54,6 +54,14 @@ def test(utils, fs, sdk, scratch):
             raise RuntimeError("wrong restored blob")
         out = make("valid", bare)
         nc.verify(out / "components")
+        # Exercise the actual registry scan with an index that includes imported
+        # paths. The ordinary checkout index no longer covers the SDK.
+        registry = out / "components/check_sdk_registry.py"
+        py = sys.executable
+        run(py, "-B", ROOT / "components/check_sdk_registry.py", ROOT, fail=b"No prepared sources")
+        run(py, "-B", registry, bare, fail=b"error:")
+        if b"SDK paths" not in run(py, "-B", registry, ROOT):
+            raise RuntimeError("SDK missing from selector scan")
         receipt = out / "components/.novacoreutils.json"
         previous = receipt.read_bytes()
         run("make", "-j8", "-C", "novaOS", "assemble", "ASSEMBLY=" + str(out),

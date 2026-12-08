@@ -25,12 +25,17 @@ def sha(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def compare(old, new, first, second):
+def compare(old, new, first, second, *, integrated=False):
     lock = nc.sdk.pin()
     nc.verify(new / "components")
     before = read(old / "components/.novacoreutils.json")
     after = read(new / "components/.novacoreutils.json")
-    same(before["novaOS"], lock["source"], "baseline")
+    if integrated:
+        same(before["novaOS"], "ee372d682aa18fe2322f0659c8d142e2ecc3adb9", "03B baseline")
+        nc.verify(old / "components")
+        same(before["novaSDK"], after["novaSDK"], "SDK provenance")
+    else:
+        same(before["novaOS"], lock["source"], "baseline")
     for name in ("coreutils", "novaFS"):
         same(before[name], after[name], name)
     for name, spec in lock["files"].items():
@@ -78,6 +83,7 @@ def compare(old, new, first, second):
 
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("--integrated", action="store_true", help="Compare against integrated lot 03B")
     for name in ("old", "new", "first", "second"):
         cli.add_argument(name, type=Path)
     print(json.dumps(compare(**vars(cli.parse_args())), indent=2, sort_keys=True))

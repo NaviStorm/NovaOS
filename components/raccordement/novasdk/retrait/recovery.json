@@ -1,0 +1,23 @@
+{
+  "base": "ee372d682aa18fe2322f0659c8d142e2ecc3adb9",
+  "lock_sha256": "b67121704d8f48dbac649e05deba6032b70cb5b31435f45e89b009bb9f1dc339",
+  "projection": "dc2ca03b52bbeecee491ffa21120b813ab8876e9",
+  "restored": {
+    "bundle": {
+      "archive": "NovaSDK-main.bundle.gpg",
+      "bundle_sha256": "fcb7382d784fddcb211d8eff376b8ebe7a95387b0cbf612e256359da04838373",
+      "bytes": 898932,
+      "commits": 79,
+      "encrypted_sha256": "2554e4c6e541621181d050f0b93e9dfc12a1a1a84cd02ef189a177d3fad1628f",
+      "fsck_strict": 0,
+      "main": "df8e59aafca7ca75aa57413f09644721fd7a99ec",
+      "objects": 827,
+      "utc": "2026-12-08T05:25:56.156506+00:00"
+    },
+    "files": 123,
+    "strict": true,
+    "utc": "2026-12-08T06:20:55.737341+00:00"
+  },
+  "sdk": "df8e59aafca7ca75aa57413f09644721fd7a99ec",
+  "verified": "independent encrypted SSD bundle, fresh bare restore, fsck --full --strict, 123 mode/blob/content checks"
+}
