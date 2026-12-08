@@ -85,9 +85,12 @@ def distinct(lock, sdk, kernel, drivers):
 def checked_receipt(root, lock):
     projection.check_files(root, lock)
     # Check actual directory entries even on a case-insensitive volume.
-    for directory, names in (("", {"components", "novaOS"}),
-                             ("components", {"shell", "vi", "LICENSE"}),
-                             ("novaOS", {"tests"}), ("novaOS/tests", {Path(WITNESS).name})):
+    entries = {}
+    for name in (*lock["files"], NOTICE, *MIXED):
+        for part in (Path(name), *Path(name).parents):
+            if part != Path("."):
+                entries.setdefault(str(part.parent), set()).add(part.name)
+    for directory, names in entries.items():
         wanted = {n.casefold() for n in names}
         actual = {p.name for p in (root / directory).iterdir() if p.name.casefold() in wanted}
         require(actual == names, f"non-canonical path spelling in {directory or '.'}")
