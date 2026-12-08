@@ -1,0 +1,161 @@
+{
+  "abi": 9,
+  "base": "9ac2510853d98149863b2eb6079dd919a4e34ca8",
+  "common": [
+    "test_modified_missing_extra_and_link",
+    "test_no_checkout_overwrite",
+    "test_offline_objects_including_separate_cut",
+    "test_parallel_make_gates_sdk_consumers",
+    "test_sdk_locked_objects_and_no_fallback",
+    "test_sdk_occupied_and_symlink",
+    "test_storage_commit_tree_and_digest",
+    "test_storage_modes_config_and_outputs",
+    "test_wrong_commit_tree_or_digest_leaves_no_output"
+  ],
+  "date": "2026-12-08T09:11:03.071215+00:00",
+  "delivery": "e362d17a641f6885f64853c5bf73e39f9bcebe25",
+  "gates": {
+    "negative": 41,
+    "positive": 7,
+    "sha256_before_and_after": "a0a11f21ab36f9d922c95cc9ac13ebf2918a56bf6524a7b19ccdff39a5e9c3a9"
+  },
+  "global_restore_repeated": false,
+  "guards": {
+    "incoming_path_symlinks": 0,
+    "literal_target_matches": 0,
+    "mac_metadata_recorded_privately": 165,
+    "open_local": 0,
+    "path_hint_files": 2324,
+    "regular_single_link": 165,
+    "reviewed_name_hits": [
+      "documentation_catalogue.rs outside projection",
+      "transport_qemu/adaptateur.rs outside projection"
+    ],
+    "scoped_recipe_files": 374486,
+    "secondary_own_path_counts": [
+      14,
+      14,
+      14,
+      19,
+      137,
+      137,
+      137,
+      137,
+      165
+    ],
+    "unrelated_smb_warning": true
+  },
+  "interruption": "Exclusive creation of a private timing record collided with the existing vector evidence. No overwrite. The vector check was repeated under vectors-after and both outputs agree.",
+  "jobs": {
+    "before-negative": {
+      "rc": 0,
+      "seconds": 44.051
+    },
+    "before-unit": {
+      "rc": 0,
+      "seconds": 25.134
+    },
+    "candidate": {
+      "rc": 0,
+      "seconds": 6.993
+    },
+    "decisions": {
+      "rc": 0,
+      "seconds": 2.283
+    },
+    "export": {
+      "rc": 0,
+      "seconds": 0.149
+    },
+    "make": {
+      "rc": 0,
+      "seconds": 0.141
+    },
+    "navigation": {
+      "rc": 0,
+      "seconds": 6.363
+    },
+    "negative": {
+      "rc": 0,
+      "seconds": 43.245
+    },
+    "origin": {
+      "rc": 0,
+      "seconds": 13.503
+    },
+    "products": {
+      "rc": 0,
+      "seconds": 4.777
+    },
+    "reference": {
+      "rc": 0,
+      "seconds": 8.306
+    },
+    "registry": {
+      "rc": 0,
+      "seconds": 1.57
+    },
+    "unit": {
+      "rc": 0,
+      "seconds": 25.446
+    },
+    "vectors-after": {
+      "rc": 0,
+      "seconds": 0.043
+    }
+  },
+  "locked": {
+    "components/novacoreutils.lock.json": "277a41f0eab5d924ca9c3c749da2968290156cfc430a3b2c7b7803b15175656b",
+    "components/novadrivers.lock.json": "86780e72329dadf8901e6e9ff5e17b392e2940b8b6e90c0ee6e948c709bac730",
+    "components/novafs.lock.json": "529926060bb8eb6b1aaf3bdcd4d984d49672a051f7b9eca085fd4cbb6075a002",
+    "components/novakernel.lock.json": "b94b3de897d5d4939f1dca52ce432bc85707347a8ff2f1feeef0fac07b228607",
+    "components/novasdk.lock.json": "b67121704d8f48dbac649e05deba6032b70cb5b31435f45e89b009bb9f1dc339"
+  },
+  "main": "53b4f40a147224782073e83781da569dac354ca0",
+  "metadata_compared": 14,
+  "negative_assembly_no_receipt": true,
+  "not_run": [
+    "new product builds",
+    "new signing or generation of supplied vectors",
+    "QEMU",
+    "physical hardware",
+    "performance",
+    "historical full campaigns"
+  ],
+  "private_records_rechecked": {
+    "05A": 145,
+    "05B": 80
+  },
+  "record_pairs": 12,
+  "record_tests": 5,
+  "registry_private_index_unchanged": true,
+  "resources": {
+    "active": 1,
+    "github": 50,
+    "initial_build_kib": 305008,
+    "initial_free_gib": 515.0116348266602,
+    "interim_free_gib": 511.16943359375,
+    "interim_lot_kib": 1658092,
+    "local": 69,
+    "reserve_gib": 30,
+    "trees": 10
+  },
+  "restoration": {
+    "checked_encrypted": 3,
+    "commit": "e362d17a641f6885f64853c5bf73e39f9bcebe25",
+    "commits": 57,
+    "entries": 200,
+    "fsck": "full strict",
+    "manifest": "0562f52390bd6e8a7fecd6cef4f6d752b68c479ba9e493938ee769370cf5f7ce",
+    "matching_paths": 166,
+    "metadata_archive_checked": true,
+    "metadata_files": 14,
+    "objects": 656,
+    "tree": "ebb480e87735611de257ebf0da54a7d14d546c84",
+    "unlinked": true,
+    "utc": "2026-12-08T08:52:54.979085+00:00"
+  },
+  "selectors": 48,
+  "tested": "a863a01b669991e73988872da5eaa3acf41ba210",
+  "tree": "5da9aaae8370f93cf37bf9ff4963ca2c6562f1a4"
+}

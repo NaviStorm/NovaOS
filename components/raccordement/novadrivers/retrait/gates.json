@@ -1,0 +1,272 @@
+[
+  {
+    "case": "no-argument",
+    "expected": "NOVADRIVERS_REPO",
+    "invoked": false,
+    "status": 2
+  },
+  {
+    "case": "absent",
+    "expected": "missing",
+    "invoked": false,
+    "status": 2
+  },
+  {
+    "case": "wrong-repository",
+    "expected": "e362d17a641f6885f64853c5bf73e39f9bcebe25",
+    "invoked": false,
+    "status": 2
+  },
+  {
+    "case": "missing-object",
+    "expected": "100a967087557555c4df76e7f08a4345d7d73b1d",
+    "invoked": false,
+    "status": 2
+  },
+  {
+    "case": "altered-object",
+    "expected": "content novaOS/user/device_inventory.rs",
+    "invoked": false,
+    "status": 2
+  },
+  {
+    "case": "missing-sdk-object",
+    "expected": "a654bf0f68246b9d0e31cbfb1a2f6740dfba1dbc",
+    "invoked": false,
+    "status": 2
+  },
+  {
+    "case": "valid-objects",
+    "expected": null,
+    "invoked": false,
+    "status": 0
+  },
+  {
+    "case": "occupied",
+    "expected": "already exists",
+    "invoked": false,
+    "status": 2
+  },
+  {
+    "case": "wrong-commit",
+    "rejected": "wrong commit or tree"
+  },
+  {
+    "case": "wrong-tree",
+    "rejected": "wrong commit or tree"
+  },
+  {
+    "case": "wrong-projection",
+    "rejected": "unexpected projection paths"
+  },
+  {
+    "case": "wrong-inventory",
+    "rejected": "inventory"
+  },
+  {
+    "case": "wrong-manifest",
+    "rejected": "manifest"
+  },
+  {
+    "case": "overlap-SDK",
+    "rejected": "novaOS/user/gate.rs"
+  },
+  {
+    "case": "overlap-Kernel",
+    "rejected": "novaOS/boot/diagnostic-5e/topologie5i.rs"
+  },
+  {
+    "case": "overlap-CoreUtils",
+    "rejected": "components/coreutils/cat.rs"
+  },
+  {
+    "case": "overlap-FS",
+    "rejected": "novaFS/Cargo.toml"
+  },
+  {
+    "case": "valid-parallel",
+    "expected": "Error",
+    "invoked": true,
+    "status": 2
+  },
+  {
+    "case": "valid-direct",
+    "expected": "returned non-zero",
+    "invoked": true,
+    "status": 1
+  },
+  {
+    "case": "valid-5W",
+    "expected": "sentinel exit",
+    "invoked": true,
+    "status": 91
+  },
+  {
+    "case": "raw-checkout",
+    "expected": "No prepared sources",
+    "invoked": false,
+    "status": 1
+  },
+  {
+    "case": "missing-receipt",
+    "expected": "No prepared sources",
+    "invoked": false,
+    "status": 2
+  },
+  {
+    "case": "wrong-receipt",
+    "expected": "NovaDrivers provenance",
+    "invoked": false,
+    "status": 2
+  },
+  {
+    "case": "missing-provider",
+    "expected": "receipt fields",
+    "invoked": false,
+    "status": 2
+  },
+  {
+    "case": "duplicate",
+    "expected": "duplicate key",
+    "invoked": false,
+    "status": 2
+  },
+  {
+    "case": "wrong-checksum",
+    "expected": "receipt digest",
+    "invoked": false,
+    "status": 2
+  },
+  {
+    "case": "altered",
+    "expected": "content novaOS/user/device_inventory.rs",
+    "invoked": false,
+    "status": 2
+  },
+  {
+    "case": "registry",
+    "expected": "content novaOS/user/device_inventory.rs",
+    "invoked": false,
+    "status": 2
+  },
+  {
+    "case": "5W",
+    "expected": "content novaOS/user/device_inventory.rs",
+    "invoked": false,
+    "status": 1
+  },
+  {
+    "case": "catalogue",
+    "expected": "content novaOS/user/device_inventory.rs",
+    "invoked": false,
+    "status": 1
+  },
+  {
+    "case": "manager",
+    "expected": "content novaOS/user/device_inventory.rs",
+    "invoked": false,
+    "status": 1
+  },
+  {
+    "case": "4D",
+    "expected": "content novaOS/user/device_inventory.rs",
+    "invoked": false,
+    "status": 1
+  },
+  {
+    "case": "E2400",
+    "expected": "content novaOS/user/device_inventory.rs",
+    "invoked": false,
+    "status": 1
+  },
+  {
+    "case": "model",
+    "expected": "content novaOS/user/device_inventory.rs",
+    "invoked": false,
+    "status": 1
+  },
+  {
+    "case": "package",
+    "expected": "content novaOS/user/device_inventory.rs",
+    "invoked": false,
+    "status": 1
+  },
+  {
+    "case": "mode",
+    "expected": "mode novaOS/user/device_inventory.rs",
+    "invoked": false,
+    "status": 2
+  },
+  {
+    "case": "changed-case",
+    "expected": "non-canonical path spelling",
+    "invoked": false,
+    "status": 2
+  },
+  {
+    "case": "canonical-ancestors",
+    "expected": null,
+    "invoked": false,
+    "status": 0
+  },
+  {
+    "case": "missing",
+    "expected": "device_inventory.rs",
+    "invoked": false,
+    "status": 2
+  },
+  {
+    "case": "symlink",
+    "expected": "linked path",
+    "invoked": false,
+    "status": 2
+  },
+  {
+    "case": "hardlink",
+    "expected": "type novaOS/user/device_inventory.rs",
+    "invoked": false,
+    "status": 2
+  },
+  {
+    "case": "extra-private",
+    "expected": "extra path",
+    "invoked": false,
+    "status": 2
+  },
+  {
+    "case": "extra-mixed",
+    "expected": "NovaDrivers provenance",
+    "invoked": false,
+    "status": 2
+  },
+  {
+    "case": "linked-entry",
+    "expected": "Linked assembly entry point",
+    "invoked": false,
+    "status": 1
+  },
+  {
+    "case": "notice",
+    "expected": "novaOS/LICENSE",
+    "invoked": false,
+    "status": 2
+  },
+  {
+    "case": "restored",
+    "expected": null,
+    "invoked": false,
+    "status": 0
+  },
+  {
+    "case": "optional-cut",
+    "expected": null,
+    "invoked": false,
+    "status": 0
+  },
+  {
+    "case": "altered-cut",
+    "expected": "Source mismatch",
+    "invoked": false,
+    "status": 1
+  }
+]
