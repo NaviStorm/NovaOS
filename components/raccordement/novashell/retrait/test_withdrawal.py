@@ -33,6 +33,7 @@ def test(args, scratch):
     parallel = ["make", "-j8", "-C", "novaOS", "kernel", "vi-memoire-test"]
     commands = {
         "make": parallel,
+        "network_readers": [sys.executable, "-IB", out / "components/raccordement/novashell/readers.py", out],
         "nsh": [*gate, "run", "--", "cargo", "build", "--manifest-path", "components/Cargo.toml", "--bin", "nsh"],
         "vi": [*gate, "run", "--", "cargo", "build", "--manifest-path", "components/Cargo.toml", "--bin", "vi"],
         "vi_memoire": [*gate, "run", "--", "rustc", "--test", "novaOS/tests/vi_memoire.rs"],
@@ -42,6 +43,10 @@ def test(args, scratch):
         result = sp.run(command, cwd=out, env=env, capture_output=True)
         require(result.returncode and marker.exists() and set(marker.read_text().splitlines()) == {"true"}, key)
     marker.unlink()
+    sys.path.insert(0, str(out / "components"))
+    import novacoreutils as nc
+    require(nc.HERE == out / "components", "isolated checks")
+    receipt = json.loads((nc.HERE / ".novacoreutils.json").read_bytes())
     rejected = {}
     for name in sorted(files):
         path = out / name
@@ -51,9 +56,25 @@ def test(args, scratch):
         try:
             result = sp.run(parallel, cwd=out, env=env, capture_output=True)
             reason = result.stdout + result.stderr
-            require(result.returncode and not marker.exists() and path.name.encode() in reason,
-                    (name, reason[-350:]))
-            rejected[name] = result.returncode
+            require(result.returncode and not marker.exists(), name)
+            if name == "novaOS/tests/vi_memoire.rs":
+                # Removing this neighbour changes the earlier Drivers gate as well.
+                require(b"Missing or wrong NovaDrivers provenance" in reason, name)
+                drivers = nc.drivers.checked_receipt(out, nc.drivers.pin())
+                old = receipt["novaDrivers"]
+                require({k for k in old.keys() | drivers.keys() if old.get(k) != drivers.get(k)}
+                        == {"neighbours_sha256"}, "unexpected Drivers delta")
+                first = "NovaDrivers neighbours"
+            else:
+                require(path.name.encode() in reason, (name, reason[-350:]))
+                first = "NovaShell"
+            try:
+                nc.shell.checked_receipt(out, nc.shell.pin())
+            except FileNotFoundError as error:
+                require(Path(error.filename) == path, name)
+            else:
+                raise ValueError("provider accepted missing " + name)
+            rejected[name] = dict(exit=result.returncode, first=first, provider_missing=True)
         finally:
             saved.rename(path)
     sp.run([*gate, "check"], cwd=out, env=env, check=True)

@@ -81,11 +81,19 @@ def verify(root, old, shell, rev):
             "six providers")
     old_id = historical.source_identity(old)
     require(old_id == dict(files=8162, sha256=BASE_INPUTS), "06B final inputs")
+    require(digest((old / RECEIPT).read_bytes()) ==
+            "0c265e1db10c089b08f676ede7e3025b08c6c0ca9706dc0ae0f73f1c033db764", "06B final receipt")
     previous, current = historical.inputs_tree(old), historical.inputs_tree(root)
     delta = sorted(changes(previous, current))
     require(all(n in (GUIDE, "components/.novacoreutils.sha256") or n.startswith(PREFIX) for n in delta),
             "unexpected assembly difference")
     require(all(n in current for n in previous), "missing assembly path")
+    require("components/README.md" not in set().union(*(set(row["inputs"]) for row in network.values())),
+            "guide used by network build")
+    for n in ("novaOS/kernel/build.rs", "novaOS/Makefile", "components/Cargo.toml",
+              "components/Cargo.lock", "components/raccordement/novashell/readers.py",
+              "novaOS/tests/documentation_catalogue.rs", "components/shell/doc_options.rs"):
+        require(current[n] == previous[n], n)
     for n, spec in (lock["files"] | lock["notices"]).items():
         require(previous[n] == current[n] == [spec["mode"], spec["sha256"]], n)
         require((root / n).read_bytes() == blob(n, SHELL, shell), n)
@@ -120,9 +128,19 @@ def verify(root, old, shell, rev):
         require("components/shell/netctl_command.rs" in row["inputs"], name)
         for n, h in row["inputs"].items():
             require(previous[n] == current[n] and current[n][1] == h, n)
+    sdk = json.loads(blob("components/novasdk.lock.json"))
+    dual = {}
     for n, item in consumers["linked_documents"].items():
-        require(previous[n] == current[n] and current[n][1] == item["sha256"], n)
-    return dict(base=BASE, revision=rev, withdrawal=removal, manifest_06b=MANIFEST, before=old_id,
+        require(digest(blob(n)) == digest(blob(n, rev)) == item["sha256"], n)
+        require(previous[n] == current[n], n)
+        if n in sdk["files"]:
+            spec = sdk["files"][n]
+            require(current[n] == [spec["mode"], spec["sha256"]], n)
+            dual[n] = dict(historical=item["sha256"], assembled=spec["sha256"], provider=sdk["commit"])
+        else:
+            require(current[n][1] == item["sha256"], n)
+    require(len(dual) == 4, "SDK documentation scope")
+    return dict(base=BASE, revision=rev, withdrawal=removal, sdk_documents=dual, manifest_06b=MANIFEST, before=old_id,
                 after=historical.source_identity(root), changed_assembly_paths=delta, tools=versions,
                 receipt=digest((root / RECEIPT).read_bytes()), providers=checks["pins"], targets=targets,
                 network_reused={n: {k: item[k] for k in ("elf", "sdk", "cfg")} for n, item in network.items()},
