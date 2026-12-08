@@ -1,6 +1,8 @@
-# Assemblage hors ligne de NovaCoreUtils, NovaFS, NovaSDK, NovaKernel, NovaDrivers, NovaShell, NovaNet et NovaAuth
+# Assemblage hors ligne de NovaCoreUtils, NovaFS, NovaSDK, NovaKernel, NovaDrivers, NovaShell, NovaNet, NovaAuth et NovaKeyStore
 
-[NovaAuth 08C](novaauth/retrait/README.md) · [Verrou](../novaauth.lock.json) · [Rejeu](novaauth/retrait/replay.md) · [Index historique](novaauth/retrait/index.md). Créer un assemblage neuf à huit fournisseurs. Seuls les objets verrouillés de NovaAuth fournissent les 113 chemins retirés. Garder les sorties Cargo et Python hors du répertoire partagé. Pour les preuves et commandes à sept fournisseurs, ouvrir [la base 07C](https://github.com/NaviStorm/NovaOS/tree/af302a9b0b63df88b9b808914c21ad4ffd4691de/components/raccordement).
+[NovaKeyStore 09B](novakeystore/README.md) · [Verrou NovaKeyStore](../novakeystore.lock.json). Les deux contrats proviennent des objets du dépôt privé verrouillé. NovaSDK fournit la notice MIT. Les copies historiques restent suivies. Depuis l’assemblage, ajouter `--catalogue` au contrôle du registre pour exercer aussi le catalogue complet. Cette commande échoue lors de la vérification des pages générées sur les deux révisions. Consulter le [guide à huit fournisseurs](https://github.com/NaviStorm/NovaOS/blob/23a80e9e43ec57871b0205628e01f20d03eb3257/components/raccordement/README.md) pour les campagnes antérieures.
+
+[NovaAuth 08C](novaauth/retrait/README.md) · [Verrou](../novaauth.lock.json) · [Rejeu](novaauth/retrait/replay.md) · [Index historique](novaauth/retrait/index.md). Créer un assemblage neuf à neuf fournisseurs. Seuls les objets verrouillés de NovaAuth fournissent les 113 chemins retirés. Garder les sorties Cargo et Python hors du répertoire partagé. Pour les preuves et commandes à sept fournisseurs, ouvrir [la base 07C](https://github.com/NaviStorm/NovaOS/tree/af302a9b0b63df88b9b808914c21ad4ffd4691de/components/raccordement).
 
 [NovaNet 07C](novanet/retrait/README.md) · [Verrou](../novanet.lock.json) · [Index historique](novanet/retrait/index.md) · [Contrôles](novanet/retrait/replay.md). Recréer les anciens assemblages. Les 71 chemins retirés du checkout proviennent de NovaNet dans l’assemblage. Les documents de campagne gardent leurs liens d’origine. Pour vérifier le manifeste 07B, consulter les [preuves et guides à leur révision](https://github.com/NaviStorm/NovaOS/tree/cebbfd50aafe000a883280943764f1b243cb7ea3/components/raccordement).
 
@@ -20,7 +22,7 @@ NovaCoreUtils fournit les commandes migrées. Cette branche propose aussi le [ra
 
 ### Construction hors ligne
 
-Partir de la racine de cette révision de NovaOS. Prévoir Python 3.12 ou ultérieur avec le filtre d’extraction `data`, Git, Make, Rust stable, les deux cibles bare metal et les dépendances Cargo déjà en cache. Les huit dépôts Foundation doivent être disponibles localement avec les objets verrouillés. Les dépôts Foundation nus conviennent à l’assemblage. Après un clonage superficiel limité à main, CUT peut manquer. Toute récupération réseau préalable est une action explicite de l’opérateur.
+Partir de la racine de cette révision de NovaOS. Prévoir Python 3.12 ou ultérieur avec le filtre d’extraction `data`, Git, Make, Rust stable, les deux cibles bare metal et les dépendances Cargo déjà en cache. Les neuf dépôts Foundation doivent être disponibles localement avec les objets verrouillés. Les dépôts Foundation nus conviennent à l’assemblage. Après un clonage superficiel limité à main, CUT peut manquer. Toute récupération réseau préalable est une action explicite de l’opérateur.
 
 ```sh
 set -eu
@@ -33,6 +35,7 @@ drivers=$(cd ../OS-Foundation/repos/NovaDrivers && pwd -P)
 shell_repo=$(cd ../OS-Foundation/repos/NovaShell && pwd -P)
 net_repo=$(cd ../OS-Foundation/repos/NovaNet && pwd -P)
 auth_repo=$(cd ../OS-Foundation/repos/NovaAuth && pwd -P)
+keys_repo=$(cd ../OS-Foundation/repos/NovaKeyStore && pwd -P)
 mkdir -p ../OS-build/assemblage
 build=$(cd ../OS-build/assemblage && pwd -P)
 work=$(mktemp -d "$build/assemblage.XXXXXXXX")
@@ -40,8 +43,8 @@ export CARGO_NET_OFFLINE=true CARGO_INCREMENTAL=0 PYTHONDONTWRITEBYTECODE=1
 export TMPDIR="$work/" NOVAOS_TMPDIR="$work"
 unset CARGO_TARGET_DIR
 git rev-parse HEAD
-python3 -B components/test_novacoreutils.py "$utils" "$work" --novafs "$fs" --novasdk "$sdk" --novakernel "$kernel" --novadrivers "$drivers" --novashell "$shell_repo" --novanet "$net_repo" --novaauth "$auth_repo"
-make -C novaOS assemble COREUTILS_REPO="$utils" NOVAFS_REPO="$fs" NOVASDK_REPO="$sdk" NOVAKERNEL_REPO="$kernel" NOVADRIVERS_REPO="$drivers" NOVASHELL_REPO="$shell_repo" NOVANET_REPO="$net_repo" NOVAAUTH_REPO="$auth_repo" ASSEMBLY="$work/os"
+python3 -B components/test_novacoreutils.py "$utils" "$work" --novafs "$fs" --novasdk "$sdk" --novakernel "$kernel" --novadrivers "$drivers" --novashell "$shell_repo" --novanet "$net_repo" --novaauth "$auth_repo" --novakeystore "$keys_repo"
+make -C novaOS assemble COREUTILS_REPO="$utils" NOVAFS_REPO="$fs" NOVASDK_REPO="$sdk" NOVAKERNEL_REPO="$kernel" NOVADRIVERS_REPO="$drivers" NOVASHELL_REPO="$shell_repo" NOVANET_REPO="$net_repo" NOVAAUTH_REPO="$auth_repo" NOVAKEYSTORE_REPO="$keys_repo" ASSEMBLY="$work/os"
 cd "$work/os"
 make -C novaOS sources-check
 # Registre sur macOS avec Apple Clang. Conserver Python 3.12+ pour les scripts.
@@ -51,18 +54,18 @@ make -j8 -C novaOS ARCH=aarch64 kernel
 make -j8 -C novaOS ARCH=x86_64 kernel
 ```
 
-Les variables de chemin peuvent désigner d’autres répertoires. Utiliser des chemins compatibles avec les anciens outils de liaison, sans espaces ni virgules. L’export prend les fichiers **committés** de HEAD. Les modifications locales restent sur place. La destination doit être neuve, hors des huit dépôts. En cas d’échec, examiner le dossier incomplet et repartir dans un autre emplacement. Aucun écrasement ni mise à jour en place.
+Les variables de chemin peuvent désigner d’autres répertoires. Utiliser des chemins compatibles avec les anciens outils de liaison, sans espaces ni virgules. L’export prend les fichiers **committés** de HEAD. Les modifications locales restent sur place. La destination doit être neuve, hors des neuf dépôts. En cas d’échec, examiner le dossier incomplet et repartir dans un autre emplacement. Aucun écrasement ni mise à jour en place.
 
 Pour reconstituer aussi les sources du laboratoire CUT, remplacer la commande `make ... assemble` par la première commande ci-dessous, avant de changer de répertoire. La seconde contrôle aussi CUT.
 
 ```sh
-python3 -B "$os/components/novacoreutils.py" assemble "$utils" "$work/os" --novafs-repo "$fs" --novasdk-repo "$sdk" --novakernel-repo "$kernel" --novadrivers-repo "$drivers" --novashell-repo "$shell_repo" --novanet-repo "$net_repo" --novaauth-repo "$auth_repo" --with-cut
+python3 -B "$os/components/novacoreutils.py" assemble "$utils" "$work/os" --novafs-repo "$fs" --novasdk-repo "$sdk" --novakernel-repo "$kernel" --novadrivers-repo "$drivers" --novashell-repo "$shell_repo" --novanet-repo "$net_repo" --novaauth-repo "$auth_repo" --novakeystore-repo "$keys_repo" --with-cut
 python3 -B "$work/os/components/novacoreutils.py" check --with-cut
 ```
 
 ### Frontière de confiance
 
-Le verrou revu dans NovaOS fixe pour chaque import le commit, l’arbre Git et une empreinte SHA-256 de la liste triée des chemins et empreintes de fichiers. Pour NovaFS, NovaSDK, NovaKernel, NovaDrivers, NovaShell, NovaNet et NovaAuth, chaque entrée inclut également le mode Git. L’assembleur lit les objets locaux de ces commits avec les remplacements Git et les transports désactivés. Il ignore les modifications des checkouts Foundation. Il exclut les anciennes copies de l’export NovaOS et refuse liens, modes inattendus et contenus divergents. Le reçu local n’est écrit qu’après les contrôles. Il indique la provenance de construction et ne constitue pas une signature.
+Le verrou revu dans NovaOS fixe pour chaque import le commit, l’arbre Git et une empreinte SHA-256 de la liste triée des chemins et empreintes de fichiers. Pour NovaFS, NovaSDK, NovaKernel, NovaDrivers, NovaShell, NovaNet, NovaAuth et NovaKeyStore, chaque entrée inclut également le mode Git. L’assembleur lit les objets locaux de ces commits avec les remplacements Git et les transports désactivés. Il ignore les modifications des checkouts Foundation. Il exclut les anciennes copies de l’export NovaOS et refuse liens, modes inattendus et contenus divergents. Le reçu local n’est écrit qu’après les contrôles. Il indique la provenance de construction et ne constitue pas une signature.
 
 Les modèles `vi-memoire-test`, `materiel-modeles-test`, `mount-progress-test` et `instances-modele-test` contrôlent eux aussi les sources avant rustc. Les cibles Make `kernel`, `cli-image`, `threads-test`, `materiel-pilote-test` et `vtd-edu-test` exigent le reçu conforme au verrou et recalculent l’empreinte avant leur recette Cargo, même en parallèle. Un assemblage absent ou modifié bloque la construction. Pour une invocation directe actuelle, utiliser `python3 -B components/novacoreutils.py run -- commande arguments` à la racine de l’assemblage. Cargo seul n’appelle pas cette porte Make. Protéger le répertoire contre les modifications concurrentes. Une recette historique modifiant les sources doit rester sur sa révision instrumentée et déclarer son écart.
 
