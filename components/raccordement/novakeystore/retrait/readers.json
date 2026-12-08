@@ -1,0 +1,515 @@
+{
+  "anchor": "cc4f80099881c580d7c8d3632b55a0ee641fa7be",
+  "decisions": {
+    "novaOS/docs/novakeystore/contrat.en.md": {
+      "access": "verified assembly and private registry index",
+      "action": "remove integrator copy only",
+      "blob": "73d6e980c30ae30229c37313fffc7d8812cbfb56",
+      "bytes": 13496,
+      "delivery": "435c7db3051354460eed9dd3ee752c371e109763",
+      "mode": "100644",
+      "owner": "NovaKeyStore",
+      "public": "https://github.com/NaviStorm/NovaOS/blob/86942c20123ca37da584fd06e4e4466c6173f367/novaOS/docs/novakeystore/contrat.en.md",
+      "readers": [
+        "novaOS/tests/registre_api_publiques.py"
+      ],
+      "reason": "restored object, unchanged assembled path, no unresolved active checkout reader",
+      "sha256": "3e6ab71c941425c9c8eb8cf59bb34bfdb131d433517ba06698b1c50143388ce6"
+    },
+    "novaOS/docs/novakeystore/contrat.fr.md": {
+      "access": "verified assembly and private registry index",
+      "action": "remove integrator copy only",
+      "blob": "111f67416ed3b04abac41c75d196c7f7af217d71",
+      "bytes": 15890,
+      "delivery": "435c7db3051354460eed9dd3ee752c371e109763",
+      "mode": "100644",
+      "owner": "NovaKeyStore",
+      "public": "https://github.com/NaviStorm/NovaOS/blob/86942c20123ca37da584fd06e4e4466c6173f367/novaOS/docs/novakeystore/contrat.fr.md",
+      "readers": [
+        "novaOS/tests/registre_api_publiques.py",
+        "novaOS/scripts/controle_api_publiques.py (registre.csv evidence)"
+      ],
+      "reason": "restored object, unchanged assembled path, no unresolved active checkout reader",
+      "sha256": "d9f7a71eb38462661744b9a4c461302ff8d45aa2db28f59b4f14ea30932392dd"
+    }
+  },
+  "historical_inventory": "https://github.com/NaviStorm/NovaOS/blob/86942c20123ca37da584fd06e4e4466c6173f367/components/raccordement/novakeystore/evidence/readers.json",
+  "inspected": "86942c20123ca37da584fd06e4e4466c6173f367",
+  "limits": [
+    "Static references do not establish execution. Last path changes are not campaign revisions.",
+    "Use the original revision of each historical report. Raw commands outside the verified assembly have no provenance guarantee.",
+    "Nine secondary trees preserved. Eight lack both paths and one uses two older local versions.",
+    "Full catalogue verification fails historically. Preserve this exception through consolidation."
+  ],
+  "scripts": {
+    "components/check_sdk_registry.py": {
+      "group": "original 33",
+      "inspected": "https://github.com/NaviStorm/NovaOS/blob/86942c20123ca37da584fd06e4e4466c6173f367/components/check_sdk_registry.py",
+      "last_path_change": "73f96604bc3d48fdf009a7f29d1fabcfbffc5b60",
+      "lines": [
+        16,
+        44,
+        45,
+        84,
+        86,
+        87,
+        91,
+        92
+      ],
+      "role": "verified entry and private index",
+      "sha256": "dc55be11ec63257574d3aff4c10555e641c221332d67f679034c7f30dd48798d"
+    },
+    "components/novacoreutils.py": {
+      "group": "additional at 09B",
+      "inspected": "https://github.com/NaviStorm/NovaOS/blob/86942c20123ca37da584fd06e4e4466c6173f367/components/novacoreutils.py",
+      "last_path_change": "73f96604bc3d48fdf009a7f29d1fabcfbffc5b60",
+      "lines": [
+        3,
+        15,
+        77,
+        93,
+        132,
+        133,
+        137,
+        242,
+        257,
+        273,
+        285
+      ],
+      "role": "exports integrator without contract copies and installs pinned documentation",
+      "sha256": "7b250f64dd81438d3339845044fef9839748f5d1b26e213b9646c00c08af201e"
+    },
+    "components/novakeystore_source.py": {
+      "group": "additional at 09B",
+      "inspected": "https://github.com/NaviStorm/NovaOS/blob/86942c20123ca37da584fd06e4e4466c6173f367/components/novakeystore_source.py",
+      "last_path_change": "73f96604bc3d48fdf009a7f29d1fabcfbffc5b60",
+      "lines": [
+        10,
+        11,
+        12,
+        16,
+        23,
+        91
+      ],
+      "role": "checks both pinned inputs, ownership, notice and neighbours",
+      "sha256": "a3337e44f39105e617214f045a44bcbeb368e7f36fc4106af2aeffc2abd5a823"
+    },
+    "components/raccordement/novaauth/compare.py": {
+      "group": "original 33",
+      "inspected": "https://github.com/NaviStorm/NovaOS/blob/86942c20123ca37da584fd06e4e4466c6173f367/components/raccordement/novaauth/compare.py",
+      "last_path_change": "fc3eb91de09812b9c208f09d6d700fc64536802f",
+      "lines": [
+        25
+      ],
+      "role": "historical audit, comparison or path inventory",
+      "sha256": "beec7109bd0676da7190ba00caf7bb7ab8fccd38962c777e4e70a2fce0c5296e"
+    },
+    "components/raccordement/novaauth/test_assembly.py": {
+      "group": "original 33",
+      "inspected": "https://github.com/NaviStorm/NovaOS/blob/86942c20123ca37da584fd06e4e4466c6173f367/components/raccordement/novaauth/test_assembly.py",
+      "last_path_change": "63c9a97284bc7325486a21bc8746229080efbd49",
+      "lines": [
+        56
+      ],
+      "role": "historical assembly probe invoking or intercepting the registry route",
+      "sha256": "c2d5c85a9405a83f583a8df00a56245a394915fd57b10ff8beb039b17c34b2ea"
+    },
+    "components/raccordement/novadrivers/compare.py": {
+      "group": "original 33",
+      "inspected": "https://github.com/NaviStorm/NovaOS/blob/86942c20123ca37da584fd06e4e4466c6173f367/components/raccordement/novadrivers/compare.py",
+      "last_path_change": "9ac2510853d98149863b2eb6079dd919a4e34ca8",
+      "lines": [
+        70
+      ],
+      "role": "historical audit, comparison or path inventory",
+      "sha256": "869f6d9569c2bd4e8b623194c8df0d8e18f12b06347e19d992c2e03862c9cbe6"
+    },
+    "components/raccordement/novadrivers/inventory.py": {
+      "group": "original 33",
+      "inspected": "https://github.com/NaviStorm/NovaOS/blob/86942c20123ca37da584fd06e4e4466c6173f367/components/raccordement/novadrivers/inventory.py",
+      "last_path_change": "9ac2510853d98149863b2eb6079dd919a4e34ca8",
+      "lines": [
+        153
+      ],
+      "role": "historical audit, comparison or path inventory",
+      "sha256": "c530e8b35ef8062cc7f109014ba635417c5210be37e4623556ac28d5517eb401"
+    },
+    "components/raccordement/novadrivers/test_assembly.py": {
+      "group": "original 33",
+      "inspected": "https://github.com/NaviStorm/NovaOS/blob/86942c20123ca37da584fd06e4e4466c6173f367/components/raccordement/novadrivers/test_assembly.py",
+      "last_path_change": "d2edc5e3e6480b1e9734132c6ae67a0d01704f7f",
+      "lines": [
+        131
+      ],
+      "role": "historical assembly probe invoking or intercepting the registry route",
+      "sha256": "4e6225adb5751250af4b6888b46a04c9333ce42d35456714019add46018cf768"
+    },
+    "components/raccordement/novafs/retrait/verify.py": {
+      "group": "original 33",
+      "inspected": "https://github.com/NaviStorm/NovaOS/blob/86942c20123ca37da584fd06e4e4466c6173f367/components/raccordement/novafs/retrait/verify.py",
+      "last_path_change": "ba398f73d57c37738fabfc0e0f1fae6bbee55532",
+      "lines": [
+        18
+      ],
+      "role": "historical audit, comparison or path inventory",
+      "sha256": "0bc18b883f19ac542dd4ee354025b4a87c127c75d75dabb09434cdeb9991d5b9"
+    },
+    "components/raccordement/novakernel/audit.py": {
+      "group": "original 33",
+      "inspected": "https://github.com/NaviStorm/NovaOS/blob/86942c20123ca37da584fd06e4e4466c6173f367/components/raccordement/novakernel/audit.py",
+      "last_path_change": "05f1e7351da45de46abeb91574fc68f985ae815c",
+      "lines": [
+        17
+      ],
+      "role": "historical audit, comparison or path inventory",
+      "sha256": "87531575fafe9bb3ab74963da8015e2a913d0359d5804a4b20651c7042e43c9e"
+    },
+    "components/raccordement/novakernel/compare.py": {
+      "group": "original 33",
+      "inspected": "https://github.com/NaviStorm/NovaOS/blob/86942c20123ca37da584fd06e4e4466c6173f367/components/raccordement/novakernel/compare.py",
+      "last_path_change": "05f1e7351da45de46abeb91574fc68f985ae815c",
+      "lines": [
+        144
+      ],
+      "role": "historical audit, comparison or path inventory",
+      "sha256": "da33dd207e1925a695c7543c6d373ee161cfc2a4c5f2ca7228cd0133602a9f79"
+    },
+    "components/raccordement/novakernel/retrait/decisions.py": {
+      "group": "original 33",
+      "inspected": "https://github.com/NaviStorm/NovaOS/blob/86942c20123ca37da584fd06e4e4466c6173f367/components/raccordement/novakernel/retrait/decisions.py",
+      "last_path_change": "6d8cd83f5317b04e6680f3cddabcf989c78ad764",
+      "lines": [
+        34
+      ],
+      "role": "historical audit, comparison or path inventory",
+      "sha256": "a20b3a8d849a480a22848022e16ce60f851bb7cf5c468ee93e439cad129a6477"
+    },
+    "components/raccordement/novakeystore/compare.py": {
+      "group": "additional at 09B",
+      "inspected": "https://github.com/NaviStorm/NovaOS/blob/86942c20123ca37da584fd06e4e4466c6173f367/components/raccordement/novakeystore/compare.py",
+      "last_path_change": "d52ab2c650c8574c712674fefdd30b61a50cb0d4",
+      "lines": [
+        23,
+        25,
+        26,
+        72,
+        100,
+        101,
+        102,
+        130,
+        135,
+        136,
+        163,
+        172,
+        173,
+        176
+      ],
+      "role": "09B comparison fixed to the eight-provider base. 09C reuses its inventory and catalogue helpers only in their documented context",
+      "sha256": "6a70e022ec0b63569af1026de72fcc6d285a64d8534d24e29e98613b7215574d"
+    },
+    "components/raccordement/novakeystore/inventory.py": {
+      "group": "additional at 09B",
+      "inspected": "https://github.com/NaviStorm/NovaOS/blob/86942c20123ca37da584fd06e4e4466c6173f367/components/raccordement/novakeystore/inventory.py",
+      "last_path_change": "d52ab2c650c8574c712674fefdd30b61a50cb0d4",
+      "lines": [
+        38,
+        43,
+        56,
+        58,
+        84,
+        85,
+        90,
+        92,
+        94
+      ],
+      "role": "historical scan of Git objects at the pre-09B base",
+      "sha256": "9bf9a4912c7274b7b28a48526166333a57648a16c9055a6044111ddb5258364d"
+    },
+    "components/raccordement/novakeystore/prove.py": {
+      "group": "additional at 09B",
+      "inspected": "https://github.com/NaviStorm/NovaOS/blob/86942c20123ca37da584fd06e4e4466c6173f367/components/raccordement/novakeystore/prove.py",
+      "last_path_change": "d52ab2c650c8574c712674fefdd30b61a50cb0d4",
+      "lines": [
+        169,
+        170,
+        175,
+        260,
+        263,
+        265,
+        268,
+        270,
+        274,
+        285,
+        292
+      ],
+      "role": "09B checkout witness replaced by pinned historical objects and the assembled pair in 09C",
+      "sha256": "7d78b9c25d6d748d4b1acf7431ebff0fda043eae7f87dba70ddf91c8bd657077"
+    },
+    "components/raccordement/novanet/compare.py": {
+      "group": "original 33",
+      "inspected": "https://github.com/NaviStorm/NovaOS/blob/86942c20123ca37da584fd06e4e4466c6173f367/components/raccordement/novanet/compare.py",
+      "last_path_change": "9b93622a1dba9362e59a7997d04cd0a46cfcc568",
+      "lines": [
+        22
+      ],
+      "role": "historical audit, comparison or path inventory",
+      "sha256": "b83d945952c3dc6f7a358701e99bb39ec92a73f61ac9d5c71340f02f28ed2b9c"
+    },
+    "components/raccordement/novanet/test_assembly.py": {
+      "group": "original 33",
+      "inspected": "https://github.com/NaviStorm/NovaOS/blob/86942c20123ca37da584fd06e4e4466c6173f367/components/raccordement/novanet/test_assembly.py",
+      "last_path_change": "9b93622a1dba9362e59a7997d04cd0a46cfcc568",
+      "lines": [
+        58
+      ],
+      "role": "historical assembly probe invoking or intercepting the registry route",
+      "sha256": "c36af06678ef7062570b53a3051d07e72146c387141bead263be9df4ad7e0775"
+    },
+    "components/raccordement/novasdk/test_assembly.py": {
+      "group": "original 33",
+      "inspected": "https://github.com/NaviStorm/NovaOS/blob/86942c20123ca37da584fd06e4e4466c6173f367/components/raccordement/novasdk/test_assembly.py",
+      "last_path_change": "380e86b638edbd07afb22a839a0f09092de2e451",
+      "lines": [
+        61,
+        63
+      ],
+      "role": "historical assembly probe invoking or intercepting the registry route",
+      "sha256": "9ba96fab2799d2eaa6088670246bc3a76111278f7e7dd9e4756e4fa623068894"
+    },
+    "components/raccordement/novashell/compare.py": {
+      "group": "original 33",
+      "inspected": "https://github.com/NaviStorm/NovaOS/blob/86942c20123ca37da584fd06e4e4466c6173f367/components/raccordement/novashell/compare.py",
+      "last_path_change": "1311086c7189b156b9ad3d6402cd023a43f6548c",
+      "lines": [
+        59
+      ],
+      "role": "historical audit, comparison or path inventory",
+      "sha256": "f90fb9464dff55ea234687765d0149a7d88eea699c721d72ea99f908871df728"
+    },
+    "components/raccordement/novashell/retrait/audit.py": {
+      "group": "original 33",
+      "inspected": "https://github.com/NaviStorm/NovaOS/blob/86942c20123ca37da584fd06e4e4466c6173f367/components/raccordement/novashell/retrait/audit.py",
+      "last_path_change": "585f10714208a1ad992384fceffb1fda733422b5",
+      "lines": [
+        71
+      ],
+      "role": "historical audit, comparison or path inventory",
+      "sha256": "8eab1a4a33427748357134688c5a32c322935a5385952d37ed22dc9782c54291"
+    },
+    "components/raccordement/novashell/test_assembly.py": {
+      "group": "original 33",
+      "inspected": "https://github.com/NaviStorm/NovaOS/blob/86942c20123ca37da584fd06e4e4466c6173f367/components/raccordement/novashell/test_assembly.py",
+      "last_path_change": "154cb7b39a393b66988cd84520d65c7f1323ab09",
+      "lines": [
+        126,
+        148
+      ],
+      "role": "historical assembly probe invoking or intercepting the registry route",
+      "sha256": "0bbc912c6905914efdafb720a9b732356449f725c3b8a9f2853d74272418b159"
+    },
+    "components/raccordement/novashell/verify.py": {
+      "group": "original 33",
+      "inspected": "https://github.com/NaviStorm/NovaOS/blob/86942c20123ca37da584fd06e4e4466c6173f367/components/raccordement/novashell/verify.py",
+      "last_path_change": "1311086c7189b156b9ad3d6402cd023a43f6548c",
+      "lines": [
+        49
+      ],
+      "role": "historical audit, comparison or path inventory",
+      "sha256": "7a08ff12bb182849ce6319715c25cbf056db9177e5393b39f37214fdf5b6e45c"
+    },
+    "components/test_novacoreutils.py": {
+      "group": "additional at 09B",
+      "inspected": "https://github.com/NaviStorm/NovaOS/blob/86942c20123ca37da584fd06e4e4466c6173f367/components/test_novacoreutils.py",
+      "last_path_change": "73f96604bc3d48fdf009a7f29d1fabcfbffc5b60",
+      "lines": [
+        64,
+        116,
+        149,
+        182,
+        288,
+        368
+      ],
+      "role": "shared assembly controls",
+      "sha256": "e20e37342495a8b90b7666ce05754b99de234f15141798f303118fe84e8b1434"
+    },
+    "novaOS/Makefile": {
+      "group": "additional at 09B",
+      "inspected": "https://github.com/NaviStorm/NovaOS/blob/86942c20123ca37da584fd06e4e4466c6173f367/novaOS/Makefile",
+      "last_path_change": "73f96604bc3d48fdf009a7f29d1fabcfbffc5b60",
+      "lines": [
+        21,
+        22
+      ],
+      "role": "passes provider to the offline assembly",
+      "sha256": "14fc709e13e161a45d77f924c34ea323d1517a4aa9ce8fe14db8726e5d82604b"
+    },
+    "novaOS/scripts/catalogue_api_externes.py": {
+      "group": "original 33",
+      "inspected": "https://github.com/NaviStorm/NovaOS/blob/86942c20123ca37da584fd06e4e4466c6173f367/novaOS/scripts/catalogue_api_externes.py",
+      "last_path_change": "995aad4dbec8d722f276ac0f9134917738189e86",
+      "lines": [
+        10,
+        53
+      ],
+      "role": "catalogue entry, reads registry, full page verification fails",
+      "sha256": "de72fc0b64cf15cf918f8c09062002cff07c2338c220aa1d637da78ffb40eb9a"
+    },
+    "novaOS/scripts/controle_api_publiques.py": {
+      "group": "original 33",
+      "inspected": "https://github.com/NaviStorm/NovaOS/blob/86942c20123ca37da584fd06e4e4466c6173f367/novaOS/scripts/controle_api_publiques.py",
+      "last_path_change": "27e7d821e580714f7bd503ef215e880979664fe5",
+      "lines": [
+        147,
+        168
+      ],
+      "role": "checks existence of the FR evidence path for 15 proposals and identity.crypto",
+      "sha256": "f241388b3b60054319c8503ed8253995d308bcbc3c7d959d316150b5a91cb83c"
+    },
+    "novaOS/scripts/inventaire_externe/auto_natif.py": {
+      "group": "original 33",
+      "inspected": "https://github.com/NaviStorm/NovaOS/blob/86942c20123ca37da584fd06e4e4466c6173f367/novaOS/scripts/inventaire_externe/auto_natif.py",
+      "last_path_change": "48f4367cefcf1d483a1f46a85c1c5d679702f85c",
+      "lines": [
+        9
+      ],
+      "role": "catalogue data or policy reader via the registry, no new contract authority",
+      "sha256": "8ed130de5f78d280f8039f6ce30009b714146a4450781fcb42b0d8bc895286c1"
+    },
+    "novaOS/scripts/inventaire_externe/config_natif.py": {
+      "group": "original 33",
+      "inspected": "https://github.com/NaviStorm/NovaOS/blob/86942c20123ca37da584fd06e4e4466c6173f367/novaOS/scripts/inventaire_externe/config_natif.py",
+      "last_path_change": "48f4367cefcf1d483a1f46a85c1c5d679702f85c",
+      "lines": [
+        9
+      ],
+      "role": "catalogue data or policy reader via the registry, no new contract authority",
+      "sha256": "726059e5c1e3f6bf5a89cd2d802e6584cdde0f2ebbdcbfe8f55ebdd14355767b"
+    },
+    "novaOS/scripts/inventaire_externe/controle.py": {
+      "group": "original 33",
+      "inspected": "https://github.com/NaviStorm/NovaOS/blob/86942c20123ca37da584fd06e4e4466c6173f367/novaOS/scripts/inventaire_externe/controle.py",
+      "last_path_change": "995aad4dbec8d722f276ac0f9134917738189e86",
+      "lines": [
+        43,
+        81
+      ],
+      "role": "catalogue data or policy reader via the registry, no new contract authority",
+      "sha256": "c619e75acb230b987b21f3b8a5ac2c3a564a24cd60de83e5bd9f93aec4ca9e9f"
+    },
+    "novaOS/scripts/inventaire_externe/natif.py": {
+      "group": "original 33",
+      "inspected": "https://github.com/NaviStorm/NovaOS/blob/86942c20123ca37da584fd06e4e4466c6173f367/novaOS/scripts/inventaire_externe/natif.py",
+      "last_path_change": "995aad4dbec8d722f276ac0f9134917738189e86",
+      "lines": [
+        23
+      ],
+      "role": "catalogue data or policy reader via the registry, no new contract authority",
+      "sha256": "03f6d3f0180b9f4286aa42f0d70dad391ae14242f64cd238442d101b9fca61b2"
+    },
+    "novaOS/scripts/inventaire_externe/politique.py": {
+      "group": "original 33",
+      "inspected": "https://github.com/NaviStorm/NovaOS/blob/86942c20123ca37da584fd06e4e4466c6173f367/novaOS/scripts/inventaire_externe/politique.py",
+      "last_path_change": "995aad4dbec8d722f276ac0f9134917738189e86",
+      "lines": [
+        248
+      ],
+      "role": "catalogue data or policy reader via the registry, no new contract authority",
+      "sha256": "141da331e322b74baf497a452e70002c95665f51749e2e66e02ad8662753b1e4"
+    },
+    "novaOS/scripts/inventaire_externe/reference_model.py": {
+      "group": "original 33",
+      "inspected": "https://github.com/NaviStorm/NovaOS/blob/86942c20123ca37da584fd06e4e4466c6173f367/novaOS/scripts/inventaire_externe/reference_model.py",
+      "last_path_change": "995aad4dbec8d722f276ac0f9134917738189e86",
+      "lines": [
+        235
+      ],
+      "role": "catalogue data or policy reader via the registry, no new contract authority",
+      "sha256": "137913acdb46e310f44c62ff9ac5cf5f9aa199fc634ce8786e683559294f7faa"
+    },
+    "novaOS/scripts/inventaire_externe/tcp_natif.py": {
+      "group": "original 33",
+      "inspected": "https://github.com/NaviStorm/NovaOS/blob/86942c20123ca37da584fd06e4e4466c6173f367/novaOS/scripts/inventaire_externe/tcp_natif.py",
+      "last_path_change": "2fa57e6163e54c33b7d4ce8cd44f68442841ae60",
+      "lines": [
+        21
+      ],
+      "role": "catalogue data or policy reader via the registry, no new contract authority",
+      "sha256": "3ffb84d0342c9aad39fee0b11f5dfda14cb5e9b485eb69f2bdc504a5b755bf97"
+    },
+    "novaOS/scripts/inventaire_externe/udp_natif.py": {
+      "group": "original 33",
+      "inspected": "https://github.com/NaviStorm/NovaOS/blob/86942c20123ca37da584fd06e4e4466c6173f367/novaOS/scripts/inventaire_externe/udp_natif.py",
+      "last_path_change": "2fa57e6163e54c33b7d4ce8cd44f68442841ae60",
+      "lines": [
+        41
+      ],
+      "role": "catalogue data or policy reader via the registry, no new contract authority",
+      "sha256": "d77ce7e20c2870635e3420c450d65b062a41b9ba5b6e289d9d72e7c189f09470"
+    },
+    "novaOS/tests/cycles_catalogue.py": {
+      "group": "original 33",
+      "inspected": "https://github.com/NaviStorm/NovaOS/blob/86942c20123ca37da584fd06e4e4466c6173f367/novaOS/tests/cycles_catalogue.py",
+      "last_path_change": "995aad4dbec8d722f276ac0f9134917738189e86",
+      "lines": [
+        127,
+        186
+      ],
+      "role": "cycle tests and registry data",
+      "sha256": "944dd9bf21f5b79e4ab7e75115f57294bee9efab24149a1436d48350f91fed2b"
+    },
+    "novaOS/tests/input_6d/campagne.sh": {
+      "group": "original 33",
+      "inspected": "https://github.com/NaviStorm/NovaOS/blob/86942c20123ca37da584fd06e4e4466c6173f367/novaOS/tests/input_6d/campagne.sh",
+      "last_path_change": "27e7d821e580714f7bd503ef215e880979664fe5",
+      "lines": [
+        39
+      ],
+      "role": "historical campaign calling the registry checker, use the original campaign revision",
+      "sha256": "b4426fbeedcb523481a32cc9ec1507c7bfcbc8fc0f77f0e9f048b5c51ea66428"
+    },
+    "novaOS/tests/novafs_t3/host.sh": {
+      "group": "original 33",
+      "inspected": "https://github.com/NaviStorm/NovaOS/blob/86942c20123ca37da584fd06e4e4466c6173f367/novaOS/tests/novafs_t3/host.sh",
+      "last_path_change": "26414c40dcd3ed919e6f183dbe1d2228fc64f3fd",
+      "lines": [
+        34
+      ],
+      "role": "historical campaign calling the registry checker, use the original campaign revision",
+      "sha256": "e30f078c62dc4338652be392a02b0aa3f86a2e5cc00a4035238bc9d33096a708"
+    },
+    "novaOS/tests/novafs_t5/campaign.sh": {
+      "group": "original 33",
+      "inspected": "https://github.com/NaviStorm/NovaOS/blob/86942c20123ca37da584fd06e4e4466c6173f367/novaOS/tests/novafs_t5/campaign.sh",
+      "last_path_change": "7677bdf0090d9f559d508e4930253a11d8cc14dd",
+      "lines": [
+        28
+      ],
+      "role": "historical campaign calling the registry checker, use the original campaign revision",
+      "sha256": "3f1a8856e7a5145bf3dade201d6e660c0667cbc6625c964165d3a6b6bf36af02"
+    },
+    "novaOS/tests/nsh_6f/host.sh": {
+      "group": "original 33",
+      "inspected": "https://github.com/NaviStorm/NovaOS/blob/86942c20123ca37da584fd06e4e4466c6173f367/novaOS/tests/nsh_6f/host.sh",
+      "last_path_change": "34c0e63661c83bbdb5be5d5acb13910f095b7dc0",
+      "lines": [
+        10
+      ],
+      "role": "historical campaign calling the registry checker, use the original campaign revision",
+      "sha256": "6d5bc2fb514534fd6b6ba731c4a363dd7824609c637bb2c94b23266b493911e3"
+    },
+    "novaOS/tests/registre_api_publiques.py": {
+      "group": "original 33",
+      "inspected": "https://github.com/NaviStorm/NovaOS/blob/86942c20123ca37da584fd06e4e4466c6173f367/novaOS/tests/registre_api_publiques.py",
+      "last_path_change": "995aad4dbec8d722f276ac0f9134917738189e86",
+      "lines": [
+        13,
+        21,
+        52,
+        58,
+        59
+      ],
+      "role": "opens FR and EN and compares their operation tables",
+      "sha256": "291addc5927fd9b0c5c27d8c127746e7e64350c1a1f6bbc9c22cedf5c92104ac"
+    }
+  }
+}
