@@ -2,7 +2,7 @@
 
 [Retrait NovaSDK 03C, décisions et rejeu](novasdk/retrait/README.md). Les chemins relatifs du SDK, les contrats et les clients existent dans l’assemblage. Exécuter les commandes directes uniquement après `python3 -B components/novacoreutils.py check` réussi dans cet arbre privé. Les anciennes recettes qui exportent Git exigent leur révision originale.
 
-[English](README.en.md) · [NovaSDK 03B, preuves et limites](novasdk/README.md) · [Verrou SDK](../novasdk.lock.json) · [Qualification et inventaire](bilan.md) · [Verrou](../novacoreutils.lock.json)
+[English](README.en.md) · [NovaSDK 03B, preuves et limites](https://github.com/NaviStorm/NovaOS/blob/ee372d682aa18fe2322f0659c8d142e2ecc3adb9/components/raccordement/novasdk/README.md) · [Verrou SDK](../novasdk.lock.json) · [Qualification et inventaire](bilan.md) · [Verrou](../novacoreutils.lock.json)
 
 NovaCoreUtils fournit les commandes migrées. Cette branche propose aussi le [raccordement NovaFS](novafs/README.md) par [verrou distinct](../novafs.lock.json). Le [bilan 01B](bilan.md) décrit la qualification antérieure. Le [lot 02C](novafs/retrait/README.md) retire la copie historique. Les commandes qui lisent `novaFS/` partent de l’assemblage. Les recettes figées gardent leur révision d’origine.
 

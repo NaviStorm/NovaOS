@@ -1,0 +1,3302 @@
+{
+  "base_only": [],
+  "cargo_depfiles": {
+    "aarch64-unknown-none-softfloat": {
+      "libnova_system.d": [
+        "novaOS/abi/bulk_call.rs",
+        "novaOS/abi/file_tx.rs",
+        "novaOS/abi/files.rs",
+        "novaOS/abi/native.rs",
+        "novaOS/abi/tcp.rs",
+        "novaOS/abi/udp.rs",
+        "novaOS/libs/nova-system/src/files.rs",
+        "novaOS/libs/nova-system/src/files/transactions.rs",
+        "novaOS/libs/nova-system/src/ipc.rs",
+        "novaOS/libs/nova-system/src/lib.rs",
+        "novaOS/libs/nova-system/src/process.rs",
+        "novaOS/libs/nova-system/src/sync.rs",
+        "novaOS/libs/nova-system/src/tcp.rs",
+        "novaOS/libs/nova-system/src/thread.rs",
+        "novaOS/libs/nova-system/src/udp.rs",
+        "novaOS/user/gate.rs",
+        "novaOS/user/storage/client_io.rs",
+        "novaOS/user/storage/file_transactions.rs",
+        "novaOS/user/storage/fileapi.rs"
+      ],
+      "novaos.d": [
+        "novaOS/abi/block.rs",
+        "novaOS/abi/block_stream.rs",
+        "novaOS/abi/cache.rs",
+        "novaOS/abi/files.rs",
+        "novaOS/abi/generated/block.rs",
+        "novaOS/abi/generated/cache.rs",
+        "novaOS/abi/generated/instances.rs",
+        "novaOS/abi/generated/terminal.rs",
+        "novaOS/abi/generated/tmp.rs",
+        "novaOS/abi/installation.rs",
+        "novaOS/abi/instances.rs",
+        "novaOS/abi/native.rs",
+        "novaOS/abi/service_caps.rs",
+        "novaOS/abi/service_process.rs",
+        "novaOS/abi/terminal.rs",
+        "novaOS/abi/tmp.rs"
+      ]
+    },
+    "x86_64-unknown-none": {
+      "libnova_system.d": [
+        "novaOS/abi/bulk_call.rs",
+        "novaOS/abi/file_tx.rs",
+        "novaOS/abi/files.rs",
+        "novaOS/abi/native.rs",
+        "novaOS/abi/tcp.rs",
+        "novaOS/abi/udp.rs",
+        "novaOS/libs/nova-system/src/files.rs",
+        "novaOS/libs/nova-system/src/files/transactions.rs",
+        "novaOS/libs/nova-system/src/ipc.rs",
+        "novaOS/libs/nova-system/src/lib.rs",
+        "novaOS/libs/nova-system/src/process.rs",
+        "novaOS/libs/nova-system/src/sync.rs",
+        "novaOS/libs/nova-system/src/tcp.rs",
+        "novaOS/libs/nova-system/src/thread.rs",
+        "novaOS/libs/nova-system/src/udp.rs",
+        "novaOS/user/gate.rs",
+        "novaOS/user/storage/client_io.rs",
+        "novaOS/user/storage/file_transactions.rs",
+        "novaOS/user/storage/fileapi.rs"
+      ],
+      "novaos.d": [
+        "novaOS/abi/block.rs",
+        "novaOS/abi/block_stream.rs",
+        "novaOS/abi/cache.rs",
+        "novaOS/abi/files.rs",
+        "novaOS/abi/generated/block.rs",
+        "novaOS/abi/generated/cache.rs",
+        "novaOS/abi/generated/instances.rs",
+        "novaOS/abi/generated/terminal.rs",
+        "novaOS/abi/generated/tmp.rs",
+        "novaOS/abi/installation.rs",
+        "novaOS/abi/instances.rs",
+        "novaOS/abi/native.rs",
+        "novaOS/abi/service_caps.rs",
+        "novaOS/abi/service_process.rs",
+        "novaOS/abi/terminal.rs",
+        "novaOS/abi/tmp.rs"
+      ]
+    }
+  },
+  "external_tokens": {
+    "components/coreutils": {
+      "components/coreutils/cat.rs": [
+        "nova_cli"
+      ],
+      "components/coreutils/common.rs": [
+        "nova_cli"
+      ],
+      "components/coreutils/copy.rs": [
+        "nova_cli"
+      ],
+      "components/coreutils/count.rs": [
+        "nova_cli"
+      ],
+      "components/coreutils/cp.rs": [
+        "nova_cli"
+      ],
+      "components/coreutils/head.rs": [
+        "nova_cli"
+      ],
+      "components/coreutils/ls.rs": [
+        "nova_cli"
+      ],
+      "components/coreutils/mkdir.rs": [
+        "nova_cli"
+      ],
+      "components/coreutils/more.rs": [
+        "nova_cli"
+      ],
+      "components/coreutils/move_file.rs": [
+        "nova_cli"
+      ],
+      "components/coreutils/mv.rs": [
+        "nova_cli"
+      ],
+      "components/coreutils/pager.rs": [
+        "nova_cli"
+      ],
+      "components/coreutils/probe.rs": [
+        "nova_cli"
+      ],
+      "components/coreutils/pwd.rs": [
+        "nova_cli"
+      ],
+      "components/coreutils/removal.rs": [
+        "nova_cli"
+      ],
+      "components/coreutils/rm.rs": [
+        "nova_cli"
+      ],
+      "components/coreutils/rmdir.rs": [
+        "nova_cli"
+      ],
+      "components/coreutils/stamp.rs": [
+        "nova_cli"
+      ],
+      "components/coreutils/tail.rs": [
+        "nova_cli"
+      ],
+      "components/coreutils/text.rs": [
+        "nova_cli"
+      ],
+      "components/coreutils/touch.rs": [
+        "nova_cli"
+      ],
+      "components/coreutils/transfer.rs": [
+        "nova_cli"
+      ],
+      "components/coreutils/wc.rs": [
+        "nova_cli"
+      ]
+    },
+    "novaFS": {}
+  },
+  "revision": "169ee2d85f0e4df7e3b6c64842a6d4d4045e9cfd",
+  "scope": "Static leads only. Routes give the supported context, not a claim of execution. Git text can include comments. Replay frozen campaigns at their recorded revision.",
+  "sources": {
+    "components/Cargo.toml": {
+      "distance": 2,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [
+        "crate"
+      ],
+      "via": [
+        "components/libraries/lib.rs",
+        "components/shell/main.rs"
+      ]
+    },
+    "components/check_sdk_registry.py": {
+      "distance": 1,
+      "git_text_lines": [
+        21,
+        24,
+        26,
+        28,
+        32,
+        33,
+        36,
+        39,
+        40
+      ],
+      "route": "temporary-index",
+      "tokens": [],
+      "via": [
+        "novaOS/tests/abi_registre.py"
+      ]
+    },
+    "components/libraries/lib.rs": {
+      "distance": 1,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [],
+      "via": [
+        "components/libraries/vi_wire.rs",
+        "novaOS/abi/files.rs",
+        "novaOS/abi/terminal.rs",
+        "novaOS/user/storage/fileapi.rs",
+        "novaOS/user/storage/runtime.rs"
+      ]
+    },
+    "components/libraries/terminal_decode.rs": {
+      "distance": 1,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [],
+      "via": [
+        "novaOS/abi/input.rs"
+      ]
+    },
+    "components/novasdk_source.py": {
+      "distance": null,
+      "git_text_lines": [
+        10,
+        63,
+        64,
+        67,
+        68,
+        69,
+        70,
+        72,
+        79,
+        90
+      ],
+      "route": "integration-or-versioned-replay",
+      "tokens": [
+        "crate"
+      ],
+      "via": []
+    },
+    "components/raccordement/novafs/compare.py": {
+      "distance": 1,
+      "git_text_lines": [],
+      "route": "integration-or-versioned-replay",
+      "tokens": [
+        "abi"
+      ],
+      "via": [
+        "novaOS/abi/syscalls.toml"
+      ]
+    },
+    "components/raccordement/novasdk/compare.py": {
+      "distance": null,
+      "git_text_lines": [],
+      "route": "integration-or-versioned-replay",
+      "tokens": [
+        "crate"
+      ],
+      "via": []
+    },
+    "components/raccordement/novasdk/inventory.py": {
+      "distance": null,
+      "git_text_lines": [
+        32,
+        33,
+        34,
+        46,
+        74
+      ],
+      "route": "integration-or-versioned-replay",
+      "tokens": [
+        "crate",
+        "abi",
+        "generator"
+      ],
+      "via": []
+    },
+    "components/raccordement/novasdk/test_assembly.py": {
+      "distance": 1,
+      "git_text_lines": [
+        45,
+        47,
+        48,
+        50,
+        52,
+        54,
+        55
+      ],
+      "route": "integration-or-versioned-replay",
+      "tokens": [
+        "gate"
+      ],
+      "via": [
+        "novaOS/user/gate.rs"
+      ]
+    },
+    "components/shell/main.rs": {
+      "distance": 1,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [],
+      "via": [
+        "novaOS/abi/instances.rs",
+        "novaOS/abi/service_process.rs"
+      ]
+    },
+    "components/shell/netctl.rs": {
+      "distance": null,
+      "git_text_lines": [],
+      "route": "token-only-review",
+      "tokens": [
+        "crate"
+      ],
+      "via": []
+    },
+    "components/shell/netctl_command.rs": {
+      "distance": null,
+      "git_text_lines": [],
+      "route": "token-only-review",
+      "tokens": [
+        "crate"
+      ],
+      "via": []
+    },
+    "components/shell/services.rs": {
+      "distance": 2,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [],
+      "via": [
+        "novaOS/user/services/protocol.rs"
+      ]
+    },
+    "components/test_novacoreutils.py": {
+      "distance": 1,
+      "git_text_lines": [
+        70,
+        73,
+        74,
+        76,
+        80,
+        118,
+        119,
+        121,
+        126,
+        129,
+        132,
+        135,
+        137,
+        139,
+        153,
+        164,
+        217
+      ],
+      "route": "integration-or-versioned-replay",
+      "tokens": [
+        "crate",
+        "abi",
+        "gate",
+        "generator",
+        "build"
+      ],
+      "via": [
+        "novaOS/abi/services.toml",
+        "novaOS/abi/syscalls.toml",
+        "novaOS/scripts/generate_abi.py",
+        "novaOS/user/gate.rs"
+      ]
+    },
+    "novaOS/Cargo.toml": {
+      "distance": null,
+      "git_text_lines": [],
+      "route": "token-only-review",
+      "tokens": [
+        "crate"
+      ],
+      "via": []
+    },
+    "novaOS/Makefile": {
+      "distance": 1,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [
+        "generator",
+        "build"
+      ],
+      "via": [
+        "novaOS/scripts/generate_abi.py"
+      ]
+    },
+    "novaOS/boot/collecte-pci/construire-lecteurs.sh": {
+      "distance": null,
+      "git_text_lines": [],
+      "route": "historical-revision",
+      "tokens": [
+        "build"
+      ],
+      "via": []
+    },
+    "novaOS/boot/collecte-pci/mesurer_photos.py": {
+      "distance": null,
+      "git_text_lines": [],
+      "route": "historical-revision",
+      "tokens": [
+        "build"
+      ],
+      "via": []
+    },
+    "novaOS/boot/collecte-pci/verifier_planche.py": {
+      "distance": null,
+      "git_text_lines": [],
+      "route": "historical-revision",
+      "tokens": [
+        "build"
+      ],
+      "via": []
+    },
+    "novaOS/boot/diagnostic-5e/construire.sh": {
+      "distance": null,
+      "git_text_lines": [],
+      "route": "historical-revision",
+      "tokens": [
+        "build"
+      ],
+      "via": []
+    },
+    "novaOS/boot/diagnostic-5e/regression.sh": {
+      "distance": null,
+      "git_text_lines": [],
+      "route": "historical-revision",
+      "tokens": [
+        "build"
+      ],
+      "via": []
+    },
+    "novaOS/boot/diagnostic-5j/supports.sh": {
+      "distance": null,
+      "git_text_lines": [],
+      "route": "historical-revision",
+      "tokens": [
+        "build"
+      ],
+      "via": []
+    },
+    "novaOS/boot/diagnostic-5l/rejouer-stockage.sh": {
+      "distance": 4,
+      "git_text_lines": [],
+      "route": "historical-revision",
+      "tokens": [],
+      "via": [
+        "novaOS/tests/ethernet_v1/port_construire_q35.py"
+      ]
+    },
+    "novaOS/boot/diagnostic-5m/construire.sh": {
+      "distance": null,
+      "git_text_lines": [],
+      "route": "historical-revision",
+      "tokens": [
+        "build"
+      ],
+      "via": []
+    },
+    "novaOS/boot/diagnostic-5o/construire.py": {
+      "distance": null,
+      "git_text_lines": [
+        27,
+        53,
+        60
+      ],
+      "route": "historical-revision",
+      "tokens": [
+        "build"
+      ],
+      "via": []
+    },
+    "novaOS/boot/diagnostic-5o/construire.sh": {
+      "distance": null,
+      "git_text_lines": [],
+      "route": "historical-revision",
+      "tokens": [
+        "build"
+      ],
+      "via": []
+    },
+    "novaOS/boot/diagnostic-5q/compiler-signature.sh": {
+      "distance": null,
+      "git_text_lines": [],
+      "route": "historical-revision",
+      "tokens": [
+        "build"
+      ],
+      "via": []
+    },
+    "novaOS/boot/diagnostic-5r/build.rs": {
+      "distance": null,
+      "git_text_lines": [],
+      "route": "historical-revision",
+      "tokens": [
+        "build"
+      ],
+      "via": []
+    },
+    "novaOS/boot/diagnostic-5r/construire.sh": {
+      "distance": null,
+      "git_text_lines": [],
+      "route": "historical-revision",
+      "tokens": [
+        "build"
+      ],
+      "via": []
+    },
+    "novaOS/boot/diagnostic-5u/qualifier.sh": {
+      "distance": 1,
+      "git_text_lines": [],
+      "route": "historical-revision",
+      "tokens": [
+        "abi",
+        "build"
+      ],
+      "via": [
+        "novaOS/abi/syscalls.toml"
+      ]
+    },
+    "novaOS/boot/diagnostic-5w/construire.sh": {
+      "distance": null,
+      "git_text_lines": [],
+      "route": "historical-revision",
+      "tokens": [
+        "build"
+      ],
+      "via": []
+    },
+    "novaOS/boot/live-5z/construire.sh": {
+      "distance": null,
+      "git_text_lines": [],
+      "route": "historical-revision",
+      "tokens": [
+        "build"
+      ],
+      "via": []
+    },
+    "novaOS/boot/novalogs/observateur.py": {
+      "distance": null,
+      "git_text_lines": [],
+      "route": "historical-revision",
+      "tokens": [
+        "build"
+      ],
+      "via": []
+    },
+    "novaOS/boot/novalogs/q35.py": {
+      "distance": null,
+      "git_text_lines": [],
+      "route": "historical-revision",
+      "tokens": [
+        "build"
+      ],
+      "via": []
+    },
+    "novaOS/boot/novalogs/usb/contre_epreuve_hhdm.py": {
+      "distance": null,
+      "git_text_lines": [],
+      "route": "historical-revision",
+      "tokens": [
+        "build"
+      ],
+      "via": []
+    },
+    "novaOS/boot/novalogs/usb/q35_natif.py": {
+      "distance": null,
+      "git_text_lines": [],
+      "route": "historical-revision",
+      "tokens": [
+        "build"
+      ],
+      "via": []
+    },
+    "novaOS/boot/novalogs/usb/qualifier_photo.py": {
+      "distance": null,
+      "git_text_lines": [],
+      "route": "historical-revision",
+      "tokens": [
+        "build"
+      ],
+      "via": []
+    },
+    "novaOS/boot/novalogs/usb/r05_q35.py": {
+      "distance": null,
+      "git_text_lines": [],
+      "route": "historical-revision",
+      "tokens": [
+        "build"
+      ],
+      "via": []
+    },
+    "novaOS/boot/novalogs/usb/reconstruction.py": {
+      "distance": null,
+      "git_text_lines": [],
+      "route": "historical-revision",
+      "tokens": [
+        "build"
+      ],
+      "via": []
+    },
+    "novaOS/boot/novalogs/usb/temoin_aperture.py": {
+      "distance": null,
+      "git_text_lines": [],
+      "route": "historical-revision",
+      "tokens": [
+        "build"
+      ],
+      "via": []
+    },
+    "novaOS/boot/preparation-a8/banc_a8.py": {
+      "distance": null,
+      "git_text_lines": [],
+      "route": "historical-revision",
+      "tokens": [
+        "build"
+      ],
+      "via": []
+    },
+    "novaOS/boot/preparation-a8/candidat.py": {
+      "distance": 3,
+      "git_text_lines": [],
+      "route": "historical-revision",
+      "tokens": [
+        "build"
+      ],
+      "via": [
+        "novaOS/user/gestionnaire-4d/Cargo.toml"
+      ]
+    },
+    "novaOS/boot/preparation-a8/comparer_arm.py": {
+      "distance": 1,
+      "git_text_lines": [
+        42,
+        137,
+        147
+      ],
+      "route": "historical-revision",
+      "tokens": [
+        "crate",
+        "build"
+      ],
+      "via": [
+        "novaOS/libs/nova-system/Cargo.toml",
+        "novaOS/libs/nova-system/src/lib.rs"
+      ]
+    },
+    "novaOS/boot/preparation-a8/hotes_console.sh": {
+      "distance": null,
+      "git_text_lines": [],
+      "route": "historical-revision",
+      "tokens": [
+        "build"
+      ],
+      "via": []
+    },
+    "novaOS/boot/preparation-a8/preuves.py": {
+      "distance": 2,
+      "git_text_lines": [],
+      "route": "historical-revision",
+      "tokens": [],
+      "via": [
+        "README.md",
+        "novaOS/README.md"
+      ]
+    },
+    "novaOS/boot/preparation-a8/qualifier-pci-gcd.sh": {
+      "distance": null,
+      "git_text_lines": [],
+      "route": "historical-revision",
+      "tokens": [
+        "abi",
+        "build"
+      ],
+      "via": []
+    },
+    "novaOS/boot/preparation-a8/regression.py": {
+      "distance": null,
+      "git_text_lines": [],
+      "route": "historical-revision",
+      "tokens": [
+        "build"
+      ],
+      "via": []
+    },
+    "novaOS/boot/preparation-a8/test_pixels_regression.py": {
+      "distance": null,
+      "git_text_lines": [],
+      "route": "historical-revision",
+      "tokens": [
+        "build"
+      ],
+      "via": []
+    },
+    "novaOS/docs/api-publiques/fiches/input/compose/en.toml": {
+      "distance": 3,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [],
+      "via": [
+        "novaOS/docs/api-publiques/fiches/input/compose/exemple.rs"
+      ]
+    },
+    "novaOS/docs/api-publiques/fiches/input/compose/exemple.rs": {
+      "distance": 2,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [],
+      "via": [
+        "novaOS/user/input/hid.rs"
+      ]
+    },
+    "novaOS/docs/api-publiques/fiches/input/compose/fr.toml": {
+      "distance": 3,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [],
+      "via": [
+        "novaOS/docs/api-publiques/fiches/input/compose/exemple.rs"
+      ]
+    },
+    "novaOS/docs/api-publiques/fiches/input/events/en.toml": {
+      "distance": 2,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [],
+      "via": [
+        "novaOS/docs/api-publiques/fiches/input/events/exemple.rs"
+      ]
+    },
+    "novaOS/docs/api-publiques/fiches/input/events/exemple.rs": {
+      "distance": 1,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [],
+      "via": [
+        "novaOS/abi/input.rs"
+      ]
+    },
+    "novaOS/docs/api-publiques/fiches/input/events/fr.toml": {
+      "distance": 2,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [],
+      "via": [
+        "novaOS/docs/api-publiques/fiches/input/events/exemple.rs"
+      ]
+    },
+    "novaOS/docs/api-publiques/reference/exemples/nova-system-0.2.0/examples/threads/main.rs": {
+      "distance": null,
+      "git_text_lines": [],
+      "route": "token-only-review",
+      "tokens": [
+        "crate"
+      ],
+      "via": []
+    },
+    "novaOS/docs/killer-e2400-5c/verifier.py": {
+      "distance": 1,
+      "git_text_lines": [
+        51
+      ],
+      "route": "history-sensitive-review-before-use",
+      "tokens": [
+        "abi"
+      ],
+      "via": [
+        "novaOS/abi/syscalls.toml"
+      ]
+    },
+    "novaOS/docs/reconciliation-v0300/cryptographie/dependances.py": {
+      "distance": null,
+      "git_text_lines": [
+        33
+      ],
+      "route": "history-sensitive-review-before-use",
+      "tokens": [
+        "build"
+      ],
+      "via": []
+    },
+    "novaOS/docs/reconciliation-v0300/cryptographie/mesurer.sh": {
+      "distance": null,
+      "git_text_lines": [],
+      "route": "token-only-review",
+      "tokens": [
+        "build"
+      ],
+      "via": []
+    },
+    "novaOS/docs/validation/v025-confinement/verifier_dossier.py": {
+      "distance": null,
+      "git_text_lines": [],
+      "route": "historical-revision",
+      "tokens": [
+        "build"
+      ],
+      "via": []
+    },
+    "novaOS/docs/validation/v025-courtier-ethernet/controle.py": {
+      "distance": 1,
+      "git_text_lines": [],
+      "route": "historical-revision",
+      "tokens": [
+        "abi"
+      ],
+      "via": [
+        "novaOS/abi/syscalls.toml"
+      ]
+    },
+    "novaOS/docs/validation/v025-courtier-ethernet/rassembler.py": {
+      "distance": 1,
+      "git_text_lines": [
+        38
+      ],
+      "route": "historical-revision",
+      "tokens": [
+        "abi"
+      ],
+      "via": [
+        "novaOS/abi/syscalls.toml"
+      ]
+    },
+    "novaOS/docs/validation/v025-delegation-ethernet/controle.py": {
+      "distance": 1,
+      "git_text_lines": [],
+      "route": "historical-revision",
+      "tokens": [
+        "abi"
+      ],
+      "via": [
+        "novaOS/abi/syscalls.toml"
+      ]
+    },
+    "novaOS/docs/validation/v025-remise-ethernet/controle.py": {
+      "distance": 1,
+      "git_text_lines": [],
+      "route": "historical-revision",
+      "tokens": [
+        "abi"
+      ],
+      "via": [
+        "novaOS/abi/syscalls.toml"
+      ]
+    },
+    "novaOS/kernel/Cargo.toml": {
+      "distance": 2,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [],
+      "via": [
+        "novaOS/kernel/src/main.rs"
+      ]
+    },
+    "novaOS/kernel/build.rs": {
+      "distance": 1,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [
+        "crate",
+        "gate",
+        "build"
+      ],
+      "via": [
+        "novaOS/abi/file_tx.rs",
+        "novaOS/abi/input.rs",
+        "novaOS/abi/installation.rs",
+        "novaOS/abi/instances.rs",
+        "novaOS/libs/nova-system/src/lib.rs",
+        "novaOS/tests/novafs_t3/build_peer.py",
+        "novaOS/user/gate.rs",
+        "novaOS/user/novafs/service.ld",
+        "novaOS/user/storage/runtime.rs"
+      ]
+    },
+    "novaOS/kernel/src/hardware/block/lease.rs": {
+      "distance": 1,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [],
+      "via": [
+        "novaOS/abi/block.rs"
+      ]
+    },
+    "novaOS/kernel/src/hardware/block/mod.rs": {
+      "distance": 2,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [],
+      "via": [
+        "novaOS/kernel/src/hardware/block/lease.rs"
+      ]
+    },
+    "novaOS/kernel/src/hardware/mod.rs": {
+      "distance": 3,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [],
+      "via": [
+        "novaOS/kernel/src/hardware/block/mod.rs"
+      ]
+    },
+    "novaOS/kernel/src/main.rs": {
+      "distance": 1,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [
+        "abi"
+      ],
+      "via": [
+        "novaOS/abi/instances.rs",
+        "novaOS/abi/native.rs",
+        "novaOS/abi/terminal.rs"
+      ]
+    },
+    "novaOS/kernel/src/sched/mod.rs": {
+      "distance": 2,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [],
+      "via": [
+        "novaOS/kernel/src/sched/process.rs"
+      ]
+    },
+    "novaOS/kernel/src/sched/process.rs": {
+      "distance": 1,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [],
+      "via": [
+        "novaOS/abi/service_caps.rs"
+      ]
+    },
+    "novaOS/kernel/src/sched/process/cache.rs": {
+      "distance": 1,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [],
+      "via": [
+        "novaOS/abi/cache.rs",
+        "novaOS/abi/files.rs"
+      ]
+    },
+    "novaOS/kernel/src/sched/process/ipc/input.rs": {
+      "distance": 2,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [],
+      "via": [
+        "novaOS/user/input/hid.rs"
+      ]
+    },
+    "novaOS/kernel/src/sched/process/ipc/mod.rs": {
+      "distance": 2,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [],
+      "via": [
+        "novaOS/kernel/src/sched/process/ipc/service.rs"
+      ]
+    },
+    "novaOS/kernel/src/sched/process/ipc/service.rs": {
+      "distance": 1,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [],
+      "via": [
+        "novaOS/abi/service_process.rs"
+      ]
+    },
+    "novaOS/kernel/src/sched/process/nvme.rs": {
+      "distance": 2,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [],
+      "via": [
+        "novaOS/user/nvme_protocol.rs"
+      ]
+    },
+    "novaOS/kernel/src/sched/process/tmp.rs": {
+      "distance": 1,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [],
+      "via": [
+        "novaOS/abi/files.rs",
+        "novaOS/abi/tmp.rs"
+      ]
+    },
+    "novaOS/libs/catalogue-pilotes/comparer.py": {
+      "distance": null,
+      "git_text_lines": [
+        51,
+        65
+      ],
+      "route": "history-sensitive-review-before-use",
+      "tokens": [
+        "build"
+      ],
+      "via": []
+    },
+    "novaOS/libs/catalogue-pilotes/qualifier.py": {
+      "distance": null,
+      "git_text_lines": [],
+      "route": "token-only-review",
+      "tokens": [
+        "build"
+      ],
+      "via": []
+    },
+    "novaOS/libs/gestionnaire-pilotes/qualifier.py": {
+      "distance": 1,
+      "git_text_lines": [
+        87,
+        99
+      ],
+      "route": "history-sensitive-review-before-use",
+      "tokens": [
+        "abi",
+        "build"
+      ],
+      "via": [
+        "novaOS/abi/syscalls.toml"
+      ]
+    },
+    "novaOS/libs/gestionnaire-pilotes/tests/cycle.rs": {
+      "distance": 2,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [],
+      "via": [
+        "novaOS/docs/gestionnaire-pilotes/cycle-et-ipc.md"
+      ]
+    },
+    "novaOS/scripts/construire-relais-bootid.sh": {
+      "distance": null,
+      "git_text_lines": [],
+      "route": "token-only-review",
+      "tokens": [
+        "build"
+      ],
+      "via": []
+    },
+    "novaOS/scripts/controle_api_publiques.py": {
+      "distance": 1,
+      "git_text_lines": [
+        48
+      ],
+      "route": "temporary-index",
+      "tokens": [
+        "abi"
+      ],
+      "via": [
+        "novaOS/abi/syscalls.toml"
+      ]
+    },
+    "novaOS/scripts/inventaire_externe/auto_natif.py": {
+      "distance": 1,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [
+        "crate",
+        "abi",
+        "ffi"
+      ],
+      "via": [
+        "novaOS/abi/services.toml"
+      ]
+    },
+    "novaOS/scripts/inventaire_externe/config_natif.py": {
+      "distance": 1,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [
+        "crate",
+        "ffi"
+      ],
+      "via": [
+        "novaOS/abi/net_config.rs"
+      ]
+    },
+    "novaOS/scripts/inventaire_externe/historique.py": {
+      "distance": null,
+      "git_text_lines": [],
+      "route": "token-only-review",
+      "tokens": [
+        "crate"
+      ],
+      "via": []
+    },
+    "novaOS/scripts/inventaire_externe/natif.py": {
+      "distance": 1,
+      "git_text_lines": [
+        28
+      ],
+      "route": "history-sensitive-review-before-use",
+      "tokens": [
+        "abi"
+      ],
+      "via": [
+        "novaOS/abi/services.toml",
+        "novaOS/abi/syscalls.toml"
+      ]
+    },
+    "novaOS/scripts/inventaire_externe/reference_api.py": {
+      "distance": null,
+      "git_text_lines": [],
+      "route": "token-only-review",
+      "tokens": [
+        "crate"
+      ],
+      "via": []
+    },
+    "novaOS/scripts/inventaire_externe/reference_model.py": {
+      "distance": null,
+      "git_text_lines": [],
+      "route": "token-only-review",
+      "tokens": [
+        "crate"
+      ],
+      "via": []
+    },
+    "novaOS/scripts/inventaire_externe/sdk_nova.py": {
+      "distance": 1,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [
+        "crate"
+      ],
+      "via": [
+        "novaOS/libs/nova-system/src/lib.rs"
+      ]
+    },
+    "novaOS/scripts/inventaire_externe/tcp_natif.py": {
+      "distance": 1,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [
+        "crate",
+        "abi",
+        "ffi"
+      ],
+      "via": [
+        "novaOS/abi/services.toml",
+        "novaOS/abi/tcp.rs",
+        "novaOS/libs/nova-system/include/nova_tcp_v1.h",
+        "novaOS/libs/nova-system/include/nova_tcp_v1.hpp",
+        "novaOS/libs/nova-system/src/tcp.rs"
+      ]
+    },
+    "novaOS/scripts/inventaire_externe/udp_natif.py": {
+      "distance": 1,
+      "git_text_lines": [
+        35,
+        72
+      ],
+      "route": "history-sensitive-review-before-use",
+      "tokens": [
+        "crate",
+        "abi",
+        "ffi"
+      ],
+      "via": [
+        "novaOS/abi/services.toml",
+        "novaOS/abi/udp.rs",
+        "novaOS/libs/nova-system/include/nova_udp_v1.h",
+        "novaOS/libs/nova-system/include/nova_udp_v1.hpp",
+        "novaOS/libs/nova-system/src/udp.rs"
+      ]
+    },
+    "novaOS/scripts/licences_service.py": {
+      "distance": null,
+      "git_text_lines": [],
+      "route": "token-only-review",
+      "tokens": [
+        "crate",
+        "build"
+      ],
+      "via": []
+    },
+    "novaOS/tests/cache_stockage.sh": {
+      "distance": 2,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [],
+      "via": [
+        "AGENTS.md",
+        "novaOS/AGENTS.md"
+      ]
+    },
+    "novaOS/tests/compat_rust.py": {
+      "distance": 1,
+      "git_text_lines": [
+        30,
+        44,
+        103
+      ],
+      "route": "history-sensitive-review-before-use",
+      "tokens": [
+        "crate",
+        "abi",
+        "build"
+      ],
+      "via": [
+        "novaOS/abi/native.rs",
+        "novaOS/tests/compat-rust-0200/client.rs",
+        "novaOS/user/novafs/service.ld"
+      ]
+    },
+    "novaOS/tests/cycles_catalogue.py": {
+      "distance": 2,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [],
+      "via": [
+        "README.md",
+        "novaOS/README.md"
+      ]
+    },
+    "novaOS/tests/dma_propriete.py": {
+      "distance": 2,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [],
+      "via": [
+        "novaOS/user/storage/disk.rs"
+      ]
+    },
+    "novaOS/tests/dma_propriete_invite.rs": {
+      "distance": 3,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [],
+      "via": [
+        "novaOS/tests/dma_propriete.py"
+      ]
+    },
+    "novaOS/tests/documentation_catalogue.rs": {
+      "distance": 1,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [],
+      "via": [
+        "novaOS/abi/terminal.rs"
+      ]
+    },
+    "novaOS/tests/ethernet_pci/construire.py": {
+      "distance": null,
+      "git_text_lines": [],
+      "route": "token-only-review",
+      "tokens": [
+        "build"
+      ],
+      "via": []
+    },
+    "novaOS/tests/ethernet_pci/courtier_invite.rs": {
+      "distance": 1,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [],
+      "via": [
+        "novaOS/user/storage/runtime.rs"
+      ]
+    },
+    "novaOS/tests/ethernet_pci/hotes.py": {
+      "distance": null,
+      "git_text_lines": [],
+      "route": "token-only-review",
+      "tokens": [
+        "build"
+      ],
+      "via": []
+    },
+    "novaOS/tests/ethernet_pci/invite.py": {
+      "distance": 2,
+      "git_text_lines": [
+        28
+      ],
+      "route": "history-sensitive-review-before-use",
+      "tokens": [
+        "build"
+      ],
+      "via": [
+        "novaOS/tests/ethernet_pci/courtier_invite.rs",
+        "novaOS/tests/ethernet_pci/relais_invite.rs"
+      ]
+    },
+    "novaOS/tests/ethernet_pci/preuves.py": {
+      "distance": 2,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [],
+      "via": [
+        "README.md",
+        "novaOS/README.md"
+      ]
+    },
+    "novaOS/tests/ethernet_pci/refus.py": {
+      "distance": null,
+      "git_text_lines": [],
+      "route": "token-only-review",
+      "tokens": [
+        "build"
+      ],
+      "via": []
+    },
+    "novaOS/tests/ethernet_pci/relais_invite.rs": {
+      "distance": 1,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [],
+      "via": [
+        "novaOS/user/storage/runtime.rs"
+      ]
+    },
+    "novaOS/tests/ethernet_pci/secure_boot.py": {
+      "distance": null,
+      "git_text_lines": [],
+      "route": "token-only-review",
+      "tokens": [
+        "build"
+      ],
+      "via": []
+    },
+    "novaOS/tests/ethernet_v1/auto_tests.rs": {
+      "distance": 1,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [
+        "abi"
+      ],
+      "via": [
+        "novaOS/abi/native.rs",
+        "novaOS/abi/net_auto.rs",
+        "novaOS/abi/net_config.rs",
+        "novaOS/abi/tcp.rs",
+        "novaOS/abi/udp.rs"
+      ]
+    },
+    "novaOS/tests/ethernet_v1/bilan_phase3e.py": {
+      "distance": 3,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [],
+      "via": [
+        "novaOS/kernel/src/sched/process/nvme.rs"
+      ]
+    },
+    "novaOS/tests/ethernet_v1/bilan_retrait_duo.py": {
+      "distance": 3,
+      "git_text_lines": [
+        18,
+        215,
+        216
+      ],
+      "route": "history-sensitive-review-before-use",
+      "tokens": [],
+      "via": [
+        "novaOS/kernel/Cargo.toml"
+      ]
+    },
+    "novaOS/tests/ethernet_v1/config_tests.rs": {
+      "distance": 1,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [
+        "abi"
+      ],
+      "via": [
+        "novaOS/abi/native.rs",
+        "novaOS/abi/net_config.rs"
+      ]
+    },
+    "novaOS/tests/ethernet_v1/hote_retrait.py": {
+      "distance": 1,
+      "git_text_lines": [
+        13,
+        34,
+        42
+      ],
+      "route": "history-sensitive-review-before-use",
+      "tokens": [
+        "abi",
+        "generator"
+      ],
+      "via": [
+        "novaOS/abi/syscalls.toml",
+        "novaOS/scripts/generate_abi.py",
+        "novaOS/tests/abi_registre.py"
+      ]
+    },
+    "novaOS/tests/ethernet_v1/performance.py": {
+      "distance": null,
+      "git_text_lines": [
+        19,
+        20,
+        21,
+        26,
+        41,
+        42,
+        47,
+        48
+      ],
+      "route": "history-sensitive-review-before-use",
+      "tokens": [
+        "build"
+      ],
+      "via": []
+    },
+    "novaOS/tests/ethernet_v1/phase2b/bilan.py": {
+      "distance": 1,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [
+        "abi"
+      ],
+      "via": [
+        "novaOS/abi/syscalls.toml"
+      ]
+    },
+    "novaOS/tests/ethernet_v1/port_construire_q35.py": {
+      "distance": 3,
+      "git_text_lines": [
+        37,
+        38,
+        42,
+        46,
+        48,
+        49,
+        51,
+        88,
+        98,
+        107,
+        111,
+        112,
+        120,
+        124,
+        125,
+        128,
+        129,
+        134,
+        146,
+        156,
+        159,
+        201
+      ],
+      "route": "history-sensitive-review-before-use",
+      "tokens": [
+        "build"
+      ],
+      "via": [
+        "novaOS/kernel/Cargo.toml",
+        "novaOS/kernel/src/sched/process/nvme.rs"
+      ]
+    },
+    "novaOS/tests/ethernet_v1/preuves_auto.py": {
+      "distance": null,
+      "git_text_lines": [
+        34
+      ],
+      "route": "history-sensitive-review-before-use",
+      "tokens": [
+        "crate"
+      ],
+      "via": []
+    },
+    "novaOS/tests/ethernet_v1/preuves_config.py": {
+      "distance": null,
+      "git_text_lines": [
+        42
+      ],
+      "route": "history-sensitive-review-before-use",
+      "tokens": [
+        "crate"
+      ],
+      "via": []
+    },
+    "novaOS/tests/ethernet_v1/preuves_tcp.py": {
+      "distance": null,
+      "git_text_lines": [
+        36
+      ],
+      "route": "history-sensitive-review-before-use",
+      "tokens": [
+        "crate"
+      ],
+      "via": []
+    },
+    "novaOS/tests/ethernet_v1/preuves_udp.py": {
+      "distance": null,
+      "git_text_lines": [],
+      "route": "token-only-review",
+      "tokens": [
+        "crate"
+      ],
+      "via": []
+    },
+    "novaOS/tests/ethernet_v1/qualifier_ipv4.py": {
+      "distance": null,
+      "git_text_lines": [],
+      "route": "token-only-review",
+      "tokens": [
+        "build"
+      ],
+      "via": []
+    },
+    "novaOS/tests/ethernet_v1/qualifier_tcp_hote.py": {
+      "distance": 1,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [],
+      "via": [
+        "novaOS/tests/ethernet_v1/sdk_udp.py"
+      ]
+    },
+    "novaOS/tests/ethernet_v1/rejouer_phase3d.py": {
+      "distance": 2,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [],
+      "via": [
+        "novaOS/tests/ethernet_v1/hote_retrait.py"
+      ]
+    },
+    "novaOS/tests/ethernet_v1/rejouer_phase3e.py": {
+      "distance": 2,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [],
+      "via": [
+        "novaOS/tests/ethernet_v1/hote_retrait.py"
+      ]
+    },
+    "novaOS/tests/ethernet_v1/reproduire_auto.py": {
+      "distance": 1,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [],
+      "via": [
+        "novaOS/tests/ethernet_v1/sdk_udp.py"
+      ]
+    },
+    "novaOS/tests/ethernet_v1/tcp_host.rs": {
+      "distance": 1,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [
+        "crate",
+        "abi"
+      ],
+      "via": [
+        "novaOS/abi/native.rs",
+        "novaOS/abi/tcp.rs",
+        "novaOS/abi/udp.rs",
+        "novaOS/libs/nova-system/src/tcp.rs"
+      ]
+    },
+    "novaOS/tests/ethernet_v1/tcp_tests.rs": {
+      "distance": 1,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [
+        "abi"
+      ],
+      "via": [
+        "novaOS/abi/native.rs",
+        "novaOS/abi/tcp.rs",
+        "novaOS/abi/udp.rs"
+      ]
+    },
+    "novaOS/tests/ethernet_v1/udp_tests.rs": {
+      "distance": 1,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [
+        "abi"
+      ],
+      "via": [
+        "novaOS/abi/native.rs",
+        "novaOS/abi/udp.rs"
+      ]
+    },
+    "novaOS/tests/exemple_api_publique.py": {
+      "distance": 1,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [
+        "crate"
+      ],
+      "via": [
+        "novaOS/docs/api-publiques/fiches/process/self/exemple.rs",
+        "novaOS/libs/nova-system/src/lib.rs"
+      ]
+    },
+    "novaOS/tests/gestionnaire_4d/objets.py": {
+      "distance": 1,
+      "git_text_lines": [
+        25,
+        26,
+        27,
+        32
+      ],
+      "route": "history-sensitive-review-before-use",
+      "tokens": [
+        "abi"
+      ],
+      "via": [
+        "novaOS/abi/syscalls.toml"
+      ]
+    },
+    "novaOS/tests/gestionnaire_4d/qualifier.py": {
+      "distance": null,
+      "git_text_lines": [
+        59,
+        101,
+        102,
+        177
+      ],
+      "route": "history-sensitive-review-before-use",
+      "tokens": [
+        "build"
+      ],
+      "via": []
+    },
+    "novaOS/tests/gestionnaire_4e1/controleur.py": {
+      "distance": 3,
+      "git_text_lines": [
+        49
+      ],
+      "route": "history-sensitive-review-before-use",
+      "tokens": [
+        "build"
+      ],
+      "via": [
+        "components/Cargo.toml"
+      ]
+    },
+    "novaOS/tests/gestionnaire_4e1/hotes.py": {
+      "distance": 1,
+      "git_text_lines": [
+        24
+      ],
+      "route": "history-sensitive-review-before-use",
+      "tokens": [
+        "abi"
+      ],
+      "via": [
+        "novaOS/abi/syscalls.toml"
+      ]
+    },
+    "novaOS/tests/gestionnaire_4f/hotes.py": {
+      "distance": 1,
+      "git_text_lines": [
+        33,
+        70
+      ],
+      "route": "history-sensitive-review-before-use",
+      "tokens": [
+        "abi"
+      ],
+      "via": [
+        "novaOS/abi/syscalls.toml"
+      ]
+    },
+    "novaOS/tests/gestionnaire_4f/qualifier.py": {
+      "distance": null,
+      "git_text_lines": [
+        31,
+        39,
+        41
+      ],
+      "route": "history-sensitive-review-before-use",
+      "tokens": [
+        "build"
+      ],
+      "via": []
+    },
+    "novaOS/tests/input_6d/campagne.sh": {
+      "distance": 1,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [
+        "generator",
+        "build"
+      ],
+      "via": [
+        "novaOS/scripts/generate_abi.py",
+        "novaOS/tests/abi_registre.py"
+      ]
+    },
+    "novaOS/tests/input_6d/host.rs": {
+      "distance": 2,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [],
+      "via": [
+        "novaOS/user/input/hid.rs"
+      ]
+    },
+    "novaOS/tests/input_6d/proof.py": {
+      "distance": null,
+      "git_text_lines": [],
+      "route": "token-only-review",
+      "tokens": [
+        "build"
+      ],
+      "via": []
+    },
+    "novaOS/tests/input_6d/series.py": {
+      "distance": null,
+      "git_text_lines": [],
+      "route": "token-only-review",
+      "tokens": [
+        "build"
+      ],
+      "via": []
+    },
+    "novaOS/tests/instances_modele.rs": {
+      "distance": 1,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [],
+      "via": [
+        "novaOS/abi/installation.rs",
+        "novaOS/abi/instances.rs"
+      ]
+    },
+    "novaOS/tests/integration_interfaces.py": {
+      "distance": null,
+      "git_text_lines": [
+        232,
+        259,
+        260
+      ],
+      "route": "history-sensitive-review-before-use",
+      "tokens": [
+        "build"
+      ],
+      "via": []
+    },
+    "novaOS/tests/integration_main_performances.py": {
+      "distance": null,
+      "git_text_lines": [
+        23,
+        27
+      ],
+      "route": "history-sensitive-review-before-use",
+      "tokens": [
+        "build"
+      ],
+      "via": []
+    },
+    "novaOS/tests/ipc_phase4_ablations.py": {
+      "distance": null,
+      "git_text_lines": [
+        32,
+        39,
+        41,
+        42,
+        44
+      ],
+      "route": "history-sensitive-review-before-use",
+      "tokens": [
+        "build"
+      ],
+      "via": []
+    },
+    "novaOS/tests/ipc_phase4_performances.py": {
+      "distance": 2,
+      "git_text_lines": [
+        31,
+        39
+      ],
+      "route": "history-sensitive-review-before-use",
+      "tokens": [
+        "build"
+      ],
+      "via": [
+        "novaOS/user/ipc.rs"
+      ]
+    },
+    "novaOS/tests/ipc_phase4_sites.py": {
+      "distance": null,
+      "git_text_lines": [
+        36,
+        43
+      ],
+      "route": "history-sensitive-review-before-use",
+      "tokens": [
+        "build"
+      ],
+      "via": []
+    },
+    "novaOS/tests/journal_service.rs": {
+      "distance": 1,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [
+        "abi"
+      ],
+      "via": [
+        "novaOS/abi/files.rs",
+        "novaOS/abi/native.rs"
+      ]
+    },
+    "novaOS/tests/journal_stockage.sh": {
+      "distance": 2,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [],
+      "via": [
+        "AGENTS.md",
+        "novaOS/AGENTS.md"
+      ]
+    },
+    "novaOS/tests/journal_transport.rs": {
+      "distance": 1,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [
+        "abi"
+      ],
+      "via": [
+        "novaOS/abi/files.rs",
+        "novaOS/abi/native.rs"
+      ]
+    },
+    "novaOS/tests/killer_e2400/Cargo.toml": {
+      "distance": 2,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [],
+      "via": [
+        "novaOS/tests/killer_e2400/acteur_5b.rs"
+      ]
+    },
+    "novaOS/tests/killer_e2400/acteur_5b.rs": {
+      "distance": 1,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [],
+      "via": [
+        "novaOS/user/storage/runtime.rs"
+      ]
+    },
+    "novaOS/tests/killer_e2400/hotes.py": {
+      "distance": 1,
+      "git_text_lines": [
+        41,
+        54
+      ],
+      "route": "history-sensitive-review-before-use",
+      "tokens": [
+        "abi",
+        "build"
+      ],
+      "via": [
+        "novaOS/abi/syscalls.toml"
+      ]
+    },
+    "novaOS/tests/killer_e2400/hotes_5b.py": {
+      "distance": 1,
+      "git_text_lines": [
+        41,
+        45
+      ],
+      "route": "history-sensitive-review-before-use",
+      "tokens": [
+        "abi",
+        "build"
+      ],
+      "via": [
+        "novaOS/abi/syscalls.toml"
+      ]
+    },
+    "novaOS/tests/killer_e2400/invite.py": {
+      "distance": 3,
+      "git_text_lines": [
+        36,
+        72
+      ],
+      "route": "history-sensitive-review-before-use",
+      "tokens": [
+        "build"
+      ],
+      "via": [
+        "novaOS/tests/killer_e2400/Cargo.toml"
+      ]
+    },
+    "novaOS/tests/killer_e2400/invite_5b.py": {
+      "distance": 3,
+      "git_text_lines": [
+        50
+      ],
+      "route": "history-sensitive-review-before-use",
+      "tokens": [
+        "build"
+      ],
+      "via": [
+        "novaOS/tests/killer_e2400/Cargo.toml"
+      ]
+    },
+    "novaOS/tests/novafs_t3/archive.py": {
+      "distance": null,
+      "git_text_lines": [],
+      "route": "token-only-review",
+      "tokens": [
+        "build"
+      ],
+      "via": []
+    },
+    "novaOS/tests/novafs_t3/campaign.sh": {
+      "distance": null,
+      "git_text_lines": [
+        5
+      ],
+      "route": "history-sensitive-review-before-use",
+      "tokens": [
+        "build"
+      ],
+      "via": []
+    },
+    "novaOS/tests/novafs_t3/host.sh": {
+      "distance": 2,
+      "git_text_lines": [
+        5
+      ],
+      "route": "history-sensitive-review-before-use",
+      "tokens": [
+        "build"
+      ],
+      "via": [
+        "novaOS/scripts/controle_api_publiques.py"
+      ]
+    },
+    "novaOS/tests/novafs_t4/build.sh": {
+      "distance": null,
+      "git_text_lines": [
+        5
+      ],
+      "route": "history-sensitive-review-before-use",
+      "tokens": [
+        "build"
+      ],
+      "via": []
+    },
+    "novaOS/tests/novafs_t4/campaign.sh": {
+      "distance": 3,
+      "git_text_lines": [
+        5
+      ],
+      "route": "history-sensitive-review-before-use",
+      "tokens": [],
+      "via": [
+        "novaOS/tests/novafs_t3/host.sh"
+      ]
+    },
+    "novaOS/tests/novafs_t5/block_wire_test.rs": {
+      "distance": 1,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [],
+      "via": [
+        "novaOS/abi/block.rs"
+      ]
+    },
+    "novaOS/tests/novafs_t5/build.sh": {
+      "distance": null,
+      "git_text_lines": [
+        4
+      ],
+      "route": "history-sensitive-review-before-use",
+      "tokens": [
+        "build"
+      ],
+      "via": []
+    },
+    "novaOS/tests/novafs_t5/campaign.sh": {
+      "distance": 1,
+      "git_text_lines": [
+        4
+      ],
+      "route": "history-sensitive-review-before-use",
+      "tokens": [],
+      "via": [
+        "novaOS/tests/abi_registre.py"
+      ]
+    },
+    "novaOS/tests/novafs_t5/meters.py": {
+      "distance": 3,
+      "git_text_lines": [
+        27,
+        34,
+        35,
+        50
+      ],
+      "route": "history-sensitive-review-before-use",
+      "tokens": [],
+      "via": [
+        "novaOS/tests/nsh_6f/meters.sh"
+      ]
+    },
+    "novaOS/tests/novafs_t5/trace_before.py": {
+      "distance": 2,
+      "git_text_lines": [
+        17
+      ],
+      "route": "history-sensitive-review-before-use",
+      "tokens": [
+        "build"
+      ],
+      "via": [
+        "novaOS/user/novafs/files/temporary.rs"
+      ]
+    },
+    "novaOS/tests/nsh_6e/archive.py": {
+      "distance": null,
+      "git_text_lines": [],
+      "route": "token-only-review",
+      "tokens": [
+        "build"
+      ],
+      "via": []
+    },
+    "novaOS/tests/nsh_6e/build.sh": {
+      "distance": null,
+      "git_text_lines": [],
+      "route": "token-only-review",
+      "tokens": [
+        "build"
+      ],
+      "via": []
+    },
+    "novaOS/tests/nsh_6e/campagne.sh": {
+      "distance": null,
+      "git_text_lines": [],
+      "route": "token-only-review",
+      "tokens": [
+        "build"
+      ],
+      "via": []
+    },
+    "novaOS/tests/nsh_6e/decoder.rs": {
+      "distance": 1,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [
+        "abi"
+      ],
+      "via": [
+        "novaOS/abi/input.rs",
+        "novaOS/abi/native.rs",
+        "novaOS/abi/terminal.rs"
+      ]
+    },
+    "novaOS/tests/nsh_6e/host.sh": {
+      "distance": 2,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [
+        "build"
+      ],
+      "via": [
+        "novaOS/tests/input_6d/campagne.sh",
+        "novaOS/tests/nsh_6e/decoder.rs"
+      ]
+    },
+    "novaOS/tests/nsh_6e/legacy.sh": {
+      "distance": null,
+      "git_text_lines": [],
+      "route": "token-only-review",
+      "tokens": [
+        "build"
+      ],
+      "via": []
+    },
+    "novaOS/tests/nsh_6e/proof.py": {
+      "distance": null,
+      "git_text_lines": [],
+      "route": "token-only-review",
+      "tokens": [
+        "build"
+      ],
+      "via": []
+    },
+    "novaOS/tests/nsh_6e/session.py": {
+      "distance": null,
+      "git_text_lines": [],
+      "route": "token-only-review",
+      "tokens": [
+        "build"
+      ],
+      "via": []
+    },
+    "novaOS/tests/nsh_6f/archive.py": {
+      "distance": null,
+      "git_text_lines": [],
+      "route": "token-only-review",
+      "tokens": [
+        "build"
+      ],
+      "via": []
+    },
+    "novaOS/tests/nsh_6f/build.sh": {
+      "distance": null,
+      "git_text_lines": [],
+      "route": "token-only-review",
+      "tokens": [
+        "build"
+      ],
+      "via": []
+    },
+    "novaOS/tests/nsh_6f/campaign.sh": {
+      "distance": null,
+      "git_text_lines": [],
+      "route": "token-only-review",
+      "tokens": [
+        "build"
+      ],
+      "via": []
+    },
+    "novaOS/tests/nsh_6f/console_test.py": {
+      "distance": null,
+      "git_text_lines": [],
+      "route": "token-only-review",
+      "tokens": [
+        "build"
+      ],
+      "via": []
+    },
+    "novaOS/tests/nsh_6f/evidence.py": {
+      "distance": null,
+      "git_text_lines": [],
+      "route": "token-only-review",
+      "tokens": [
+        "build"
+      ],
+      "via": []
+    },
+    "novaOS/tests/nsh_6f/faults.py": {
+      "distance": null,
+      "git_text_lines": [],
+      "route": "token-only-review",
+      "tokens": [
+        "build"
+      ],
+      "via": []
+    },
+    "novaOS/tests/nsh_6f/framed.py": {
+      "distance": null,
+      "git_text_lines": [],
+      "route": "token-only-review",
+      "tokens": [
+        "build"
+      ],
+      "via": []
+    },
+    "novaOS/tests/nsh_6f/host.sh": {
+      "distance": 2,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [
+        "build"
+      ],
+      "via": [
+        "novaOS/scripts/controle_api_publiques.py"
+      ]
+    },
+    "novaOS/tests/nsh_6f/meters.sh": {
+      "distance": 2,
+      "git_text_lines": [
+        14,
+        16
+      ],
+      "route": "history-sensitive-review-before-use",
+      "tokens": [
+        "build"
+      ],
+      "via": [
+        "novaOS/kernel/src/main.rs"
+      ]
+    },
+    "novaOS/tests/nsh_6f/native.py": {
+      "distance": null,
+      "git_text_lines": [],
+      "route": "token-only-review",
+      "tokens": [
+        "build"
+      ],
+      "via": []
+    },
+    "novaOS/tests/nsh_6f/witness.py": {
+      "distance": null,
+      "git_text_lines": [],
+      "route": "token-only-review",
+      "tokens": [
+        "build"
+      ],
+      "via": []
+    },
+    "novaOS/tests/nsh_6f1/archive.py": {
+      "distance": null,
+      "git_text_lines": [],
+      "route": "token-only-review",
+      "tokens": [
+        "build"
+      ],
+      "via": []
+    },
+    "novaOS/tests/nsh_6f1/campaign.sh": {
+      "distance": 3,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [
+        "build"
+      ],
+      "via": [
+        "novaOS/tests/nsh_6e/host.sh"
+      ]
+    },
+    "novaOS/tests/nsh_6f1/evidence.py": {
+      "distance": null,
+      "git_text_lines": [],
+      "route": "token-only-review",
+      "tokens": [
+        "build"
+      ],
+      "via": []
+    },
+    "novaOS/tests/nsh_6f1/refusals.py": {
+      "distance": null,
+      "git_text_lines": [],
+      "route": "token-only-review",
+      "tokens": [
+        "build"
+      ],
+      "via": []
+    },
+    "novaOS/tests/nsh_6f1/run.py": {
+      "distance": null,
+      "git_text_lines": [],
+      "route": "token-only-review",
+      "tokens": [
+        "build"
+      ],
+      "via": []
+    },
+    "novaOS/tests/progression_montage.rs": {
+      "distance": 1,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [
+        "abi"
+      ],
+      "via": [
+        "novaOS/abi/bulk_call.rs",
+        "novaOS/abi/files.rs",
+        "novaOS/abi/native.rs",
+        "novaOS/user/storage/fileapi.rs"
+      ]
+    },
+    "novaOS/tests/qualifier_decouverte.py": {
+      "distance": 1,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [
+        "abi"
+      ],
+      "via": [
+        "components/libraries/vi_wire.rs",
+        "novaOS/abi/block.rs",
+        "novaOS/abi/files.rs",
+        "novaOS/abi/native.rs"
+      ]
+    },
+    "novaOS/tests/reconstruire_es_0166.py": {
+      "distance": null,
+      "git_text_lines": [
+        80,
+        148,
+        153
+      ],
+      "route": "history-sensitive-review-before-use",
+      "tokens": [
+        "build"
+      ],
+      "via": []
+    },
+    "novaOS/tests/registre_api_publiques.py": {
+      "distance": 1,
+      "git_text_lines": [],
+      "route": "temporary-index",
+      "tokens": [
+        "abi"
+      ],
+      "via": [
+        "novaOS/abi/syscalls.toml"
+      ]
+    },
+    "novaOS/tests/saturation_lot.py": {
+      "distance": null,
+      "git_text_lines": [
+        106,
+        110
+      ],
+      "route": "history-sensitive-review-before-use",
+      "tokens": [
+        "build"
+      ],
+      "via": []
+    },
+    "novaOS/tests/services_config_stockage.sh": {
+      "distance": 2,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [],
+      "via": [
+        "AGENTS.md",
+        "novaOS/AGENTS.md"
+      ]
+    },
+    "novaOS/tests/services_configuration.rs": {
+      "distance": 2,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [],
+      "via": [
+        "novaOS/user/services/catalog.rs"
+      ]
+    },
+    "novaOS/tests/services_configuration_fixture.rs": {
+      "distance": 2,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [],
+      "via": [
+        "novaOS/user/services/catalog.rs"
+      ]
+    },
+    "novaOS/tests/services_politique.rs": {
+      "distance": 2,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [],
+      "via": [
+        "novaOS/user/services/catalog.rs"
+      ]
+    },
+    "novaOS/tests/stockage_smp_montage.py": {
+      "distance": null,
+      "git_text_lines": [
+        18,
+        23,
+        56
+      ],
+      "route": "history-sensitive-review-before-use",
+      "tokens": [
+        "build"
+      ],
+      "via": []
+    },
+    "novaOS/tests/threads.py": {
+      "distance": 1,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [
+        "crate",
+        "build"
+      ],
+      "via": [
+        "distribution/scripts/sdk_rust.py",
+        "novaOS/libs/nova-system/Cargo.toml"
+      ]
+    },
+    "novaOS/tests/tmp_prive_stockage.sh": {
+      "distance": 2,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [],
+      "via": [
+        "AGENTS.md",
+        "novaOS/AGENTS.md"
+      ]
+    },
+    "novaOS/tests/uefi_phases.py": {
+      "distance": null,
+      "git_text_lines": [],
+      "route": "token-only-review",
+      "tokens": [
+        "build"
+      ],
+      "via": []
+    },
+    "novaOS/tests/vtd_natif/archives.py": {
+      "distance": null,
+      "git_text_lines": [],
+      "route": "token-only-review",
+      "tokens": [
+        "build"
+      ],
+      "via": []
+    },
+    "novaOS/tests/vtd_natif/archives_console.py": {
+      "distance": null,
+      "git_text_lines": [],
+      "route": "token-only-review",
+      "tokens": [
+        "build"
+      ],
+      "via": []
+    },
+    "novaOS/tests/vtd_natif/archives_mmio.py": {
+      "distance": null,
+      "git_text_lines": [],
+      "route": "token-only-review",
+      "tokens": [
+        "build"
+      ],
+      "via": []
+    },
+    "novaOS/tests/vtd_natif/archives_multi.py": {
+      "distance": null,
+      "git_text_lines": [],
+      "route": "token-only-review",
+      "tokens": [
+        "build"
+      ],
+      "via": []
+    },
+    "novaOS/tests/vtd_natif/archives_normalisation.py": {
+      "distance": null,
+      "git_text_lines": [],
+      "route": "token-only-review",
+      "tokens": [
+        "build"
+      ],
+      "via": []
+    },
+    "novaOS/tests/vtd_natif/archives_remise.py": {
+      "distance": null,
+      "git_text_lines": [],
+      "route": "token-only-review",
+      "tokens": [
+        "build"
+      ],
+      "via": []
+    },
+    "novaOS/tests/vtd_natif/banc.py": {
+      "distance": null,
+      "git_text_lines": [],
+      "route": "token-only-review",
+      "tokens": [
+        "build"
+      ],
+      "via": []
+    },
+    "novaOS/tests/vtd_natif/matrice_console.py": {
+      "distance": 3,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [],
+      "via": [
+        "novaOS/tests/vtd_natif/mmio.py"
+      ]
+    },
+    "novaOS/tests/vtd_natif/mmio.py": {
+      "distance": 2,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [],
+      "via": [
+        "AGENTS.md",
+        "novaOS/AGENTS.md"
+      ]
+    },
+    "novaOS/tests/vtd_natif/modele_flux.rs": {
+      "distance": 1,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [
+        "abi"
+      ],
+      "via": [
+        "novaOS/abi/native.rs",
+        "novaOS/abi/tcp.rs",
+        "novaOS/abi/udp.rs"
+      ]
+    },
+    "novaOS/tests/vtd_natif/pilote.py": {
+      "distance": 1,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [
+        "crate"
+      ],
+      "via": [
+        "novaOS/libs/nova-system/src/lib.rs"
+      ]
+    },
+    "novaOS/tests/vtd_natif/verifier_bar.py": {
+      "distance": 2,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [],
+      "via": [
+        "novaOS/tests/ethernet_pci/courtier_invite.rs",
+        "novaOS/tests/vtd_natif/modele_flux.rs"
+      ]
+    },
+    "novaOS/user/cache_client_test.rs": {
+      "distance": 1,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [],
+      "via": [
+        "novaOS/abi/cache.rs",
+        "novaOS/abi/files.rs",
+        "novaOS/abi/instances.rs",
+        "novaOS/abi/service_process.rs",
+        "novaOS/user/storage/fileapi.rs",
+        "novaOS/user/storage/runtime.rs"
+      ]
+    },
+    "novaOS/user/demo.rs": {
+      "distance": 1,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [
+        "abi"
+      ],
+      "via": [
+        "novaOS/abi/native.rs",
+        "novaOS/user/gate.rs"
+      ]
+    },
+    "novaOS/user/devices.rs": {
+      "distance": 1,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [
+        "abi"
+      ],
+      "via": [
+        "novaOS/abi/block.rs",
+        "novaOS/abi/native.rs",
+        "novaOS/user/gate.rs"
+      ]
+    },
+    "novaOS/user/edu.rs": {
+      "distance": 1,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [],
+      "via": [
+        "novaOS/user/storage/runtime.rs"
+      ]
+    },
+    "novaOS/user/edu_dma.rs": {
+      "distance": 1,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [],
+      "via": [
+        "novaOS/user/storage/runtime.rs"
+      ]
+    },
+    "novaOS/user/ethernet-pci/acteur.rs": {
+      "distance": 1,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [],
+      "via": [
+        "novaOS/user/storage/runtime.rs"
+      ]
+    },
+    "novaOS/user/ethernet-pci/natif.rs": {
+      "distance": 1,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [
+        "abi"
+      ],
+      "via": [
+        "novaOS/abi/generated/block.rs"
+      ]
+    },
+    "novaOS/user/ethernet/application_pci.rs": {
+      "distance": 1,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [
+        "crate"
+      ],
+      "via": [
+        "novaOS/user/storage/runtime.rs"
+      ]
+    },
+    "novaOS/user/ethernet/client.rs": {
+      "distance": 1,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [],
+      "via": [
+        "novaOS/abi/net_auto.rs",
+        "novaOS/abi/net_config.rs",
+        "novaOS/abi/tcp.rs",
+        "novaOS/abi/udp.rs",
+        "novaOS/user/storage/runtime.rs"
+      ]
+    },
+    "novaOS/user/ethernet/config_app.rs": {
+      "distance": null,
+      "git_text_lines": [],
+      "route": "token-only-review",
+      "tokens": [
+        "crate"
+      ],
+      "via": []
+    },
+    "novaOS/user/ethernet/dialogue_pci.rs": {
+      "distance": 1,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [],
+      "via": [
+        "novaOS/abi/tcp.rs"
+      ]
+    },
+    "novaOS/user/ethernet/echo.rs": {
+      "distance": null,
+      "git_text_lines": [],
+      "route": "token-only-review",
+      "tokens": [
+        "crate"
+      ],
+      "via": []
+    },
+    "novaOS/user/ethernet/service.rs": {
+      "distance": 1,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [],
+      "via": [
+        "novaOS/abi/net_config.rs",
+        "novaOS/user/storage/runtime.rs"
+      ]
+    },
+    "novaOS/user/gestionnaire-4d/Cargo.toml": {
+      "distance": 2,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [],
+      "via": [
+        "novaOS/user/gestionnaire-4d/acteur.rs",
+        "novaOS/user/gestionnaire-4d/inventaire.rs",
+        "novaOS/user/gestionnaire-4d/pair.rs"
+      ]
+    },
+    "novaOS/user/gestionnaire-4d/acteur.rs": {
+      "distance": 1,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [],
+      "via": [
+        "novaOS/user/storage/runtime.rs"
+      ]
+    },
+    "novaOS/user/gestionnaire-4d/inventaire.rs": {
+      "distance": 1,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [],
+      "via": [
+        "novaOS/user/storage/runtime.rs"
+      ]
+    },
+    "novaOS/user/gestionnaire-4d/pair.rs": {
+      "distance": 1,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [],
+      "via": [
+        "novaOS/user/storage/runtime.rs"
+      ]
+    },
+    "novaOS/user/input/driver.rs": {
+      "distance": 1,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [],
+      "via": [
+        "novaOS/abi/terminal.rs",
+        "novaOS/user/storage/runtime.rs"
+      ]
+    },
+    "novaOS/user/input/hid.rs": {
+      "distance": 1,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [],
+      "via": [
+        "novaOS/abi/input.rs"
+      ]
+    },
+    "novaOS/user/input/session.rs": {
+      "distance": 1,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [],
+      "via": [
+        "novaOS/abi/terminal.rs",
+        "novaOS/user/storage/runtime.rs"
+      ]
+    },
+    "novaOS/user/instance_manager.rs": {
+      "distance": 1,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [
+        "abi"
+      ],
+      "via": [
+        "novaOS/abi/installation.rs",
+        "novaOS/abi/instances.rs",
+        "novaOS/abi/native.rs",
+        "novaOS/user/gate.rs"
+      ]
+    },
+    "novaOS/user/instance_sample.rs": {
+      "distance": 1,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [
+        "abi"
+      ],
+      "via": [
+        "novaOS/abi/instances.rs",
+        "novaOS/abi/native.rs",
+        "novaOS/abi/terminal.rs",
+        "novaOS/user/gate.rs"
+      ]
+    },
+    "novaOS/user/ipc.rs": {
+      "distance": 1,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [
+        "abi"
+      ],
+      "via": [
+        "novaOS/abi/native.rs",
+        "novaOS/user/gate.rs"
+      ]
+    },
+    "novaOS/user/journal_service.rs": {
+      "distance": 1,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [],
+      "via": [
+        "novaOS/abi/files.rs",
+        "novaOS/abi/instances.rs",
+        "novaOS/user/storage/runtime.rs"
+      ]
+    },
+    "novaOS/user/killer-e2400/acteur.rs": {
+      "distance": 1,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [],
+      "via": [
+        "novaOS/user/storage/runtime.rs"
+      ]
+    },
+    "novaOS/user/net_preparation.rs": {
+      "distance": 1,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [],
+      "via": [
+        "novaOS/user/storage/runtime.rs"
+      ]
+    },
+    "novaOS/user/novaauth/autorite_qemu/test_ipc_deadline.py": {
+      "distance": 3,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [],
+      "via": [
+        "novaOS/kernel/src/sched/mod.rs"
+      ]
+    },
+    "novaOS/user/novaauth/service/Cargo.toml": {
+      "distance": 2,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [],
+      "via": [
+        "novaOS/user/novaauth/service/src/bin/client.rs",
+        "novaOS/user/novaauth/service/src/bin/exec-relay.rs",
+        "novaOS/user/novaauth/service/src/bin/policy-app.rs",
+        "novaOS/user/novaauth/service/src/bin/policy-update.rs",
+        "novaOS/user/novaauth/service/src/bin/recovery-alice.rs",
+        "novaOS/user/novaauth/service/src/bin/recovery-bob.rs",
+        "novaOS/user/novaauth/service/src/bin/registre-incarnation.rs",
+        "novaOS/user/novaauth/service/src/bin/shell-signer.rs",
+        "novaOS/user/novaauth/service/src/bin/sign-alice.rs",
+        "novaOS/user/novaauth/service/src/bin/sign-bob.rs",
+        "novaOS/user/novaauth/service/src/bin/signataire-incarnation.rs",
+        "novaOS/user/novaauth/service/src/bin/verifier.rs"
+      ]
+    },
+    "novaOS/user/novaauth/service/exec_admission_profile.py": {
+      "distance": 2,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [],
+      "via": [
+        "components/shell/main.rs",
+        "novaOS/kernel/build.rs",
+        "novaOS/kernel/src/sched/process.rs",
+        "novaOS/kernel/src/sched/process/ipc/service.rs",
+        "novaOS/user/novaauth/service/src/bin/verifier.rs",
+        "novaOS/user/novafs/files/temporary.rs",
+        "novaOS/user/novafs/main.rs",
+        "novaOS/user/service_manager.rs"
+      ]
+    },
+    "novaOS/user/novaauth/service/launcher.rs": {
+      "distance": 1,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [],
+      "via": [
+        "novaOS/abi/files.rs"
+      ]
+    },
+    "novaOS/user/novaauth/service/policy_launcher.rs": {
+      "distance": 1,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [],
+      "via": [
+        "novaOS/abi/files.rs"
+      ]
+    },
+    "novaOS/user/novaauth/service/profile.py": {
+      "distance": 1,
+      "git_text_lines": [
+        23,
+        31,
+        93,
+        97,
+        98
+      ],
+      "route": "history-sensitive-review-before-use",
+      "tokens": [
+        "generator"
+      ],
+      "via": [
+        "novaOS/docs/registre-abi.md",
+        "novaOS/scripts/generate_abi.py"
+      ]
+    },
+    "novaOS/user/novaauth/service/src/bin/client.rs": {
+      "distance": 1,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [],
+      "via": [
+        "novaOS/abi/files.rs",
+        "novaOS/abi/instances.rs",
+        "novaOS/abi/service_process.rs",
+        "novaOS/abi/tmp.rs",
+        "novaOS/user/storage/runtime.rs"
+      ]
+    },
+    "novaOS/user/novaauth/service/src/bin/common/canal.rs": {
+      "distance": 1,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [],
+      "via": [
+        "novaOS/abi/instances.rs",
+        "novaOS/abi/service_process.rs"
+      ]
+    },
+    "novaOS/user/novaauth/service/src/bin/exec-relay.rs": {
+      "distance": 1,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [],
+      "via": [
+        "novaOS/user/storage/runtime.rs"
+      ]
+    },
+    "novaOS/user/novaauth/service/src/bin/policy-app.rs": {
+      "distance": 1,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [],
+      "via": [
+        "novaOS/abi/files.rs",
+        "novaOS/user/storage/runtime.rs"
+      ]
+    },
+    "novaOS/user/novaauth/service/src/bin/policy-update.rs": {
+      "distance": 1,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [],
+      "via": [
+        "novaOS/abi/files.rs",
+        "novaOS/user/storage/runtime.rs"
+      ]
+    },
+    "novaOS/user/novaauth/service/src/bin/recovery-alice.rs": {
+      "distance": 1,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [],
+      "via": [
+        "novaOS/abi/files.rs",
+        "novaOS/user/storage/runtime.rs"
+      ]
+    },
+    "novaOS/user/novaauth/service/src/bin/recovery-bob.rs": {
+      "distance": 1,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [],
+      "via": [
+        "novaOS/abi/files.rs",
+        "novaOS/user/storage/runtime.rs"
+      ]
+    },
+    "novaOS/user/novaauth/service/src/bin/registre-incarnation.rs": {
+      "distance": 1,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [],
+      "via": [
+        "novaOS/user/storage/runtime.rs"
+      ]
+    },
+    "novaOS/user/novaauth/service/src/bin/shell-signer.rs": {
+      "distance": 1,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [],
+      "via": [
+        "novaOS/user/storage/runtime.rs"
+      ]
+    },
+    "novaOS/user/novaauth/service/src/bin/sign-alice.rs": {
+      "distance": 1,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [],
+      "via": [
+        "novaOS/abi/files.rs",
+        "novaOS/user/storage/runtime.rs"
+      ]
+    },
+    "novaOS/user/novaauth/service/src/bin/sign-bob.rs": {
+      "distance": 1,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [],
+      "via": [
+        "novaOS/abi/files.rs",
+        "novaOS/user/storage/runtime.rs"
+      ]
+    },
+    "novaOS/user/novaauth/service/src/bin/signataire-incarnation.rs": {
+      "distance": 1,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [],
+      "via": [
+        "novaOS/user/storage/runtime.rs"
+      ]
+    },
+    "novaOS/user/novaauth/service/src/bin/verifier.rs": {
+      "distance": 1,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [],
+      "via": [
+        "novaOS/abi/files.rs",
+        "novaOS/abi/instances.rs",
+        "novaOS/abi/service_process.rs",
+        "novaOS/user/storage/runtime.rs"
+      ]
+    },
+    "novaOS/user/novafs/Cargo.toml": {
+      "distance": 2,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [],
+      "via": [
+        "novaOS/user/novafs/main.rs"
+      ]
+    },
+    "novaOS/user/novafs/files.rs": {
+      "distance": 2,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [],
+      "via": [
+        "novaOS/user/novafs/files/cache.rs",
+        "novaOS/user/novafs/files/temporary.rs"
+      ]
+    },
+    "novaOS/user/novafs/files/cache.rs": {
+      "distance": 1,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [],
+      "via": [
+        "novaOS/abi/cache.rs"
+      ]
+    },
+    "novaOS/user/novafs/files/temporary.rs": {
+      "distance": 1,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [],
+      "via": [
+        "novaOS/abi/tmp.rs"
+      ]
+    },
+    "novaOS/user/novafs/main.rs": {
+      "distance": 1,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [],
+      "via": [
+        "novaOS/abi/file_tx.rs",
+        "novaOS/abi/files.rs",
+        "novaOS/abi/instances.rs",
+        "novaOS/user/storage/runtime.rs"
+      ]
+    },
+    "novaOS/user/nvme_block.rs": {
+      "distance": 1,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [],
+      "via": [
+        "novaOS/user/storage/runtime.rs"
+      ]
+    },
+    "novaOS/user/nvme_client.rs": {
+      "distance": 1,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [],
+      "via": [
+        "novaOS/user/storage/runtime.rs"
+      ]
+    },
+    "novaOS/user/nvme_driver.rs": {
+      "distance": 1,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [],
+      "via": [
+        "novaOS/user/storage/runtime.rs"
+      ]
+    },
+    "novaOS/user/nvme_manager.rs": {
+      "distance": 1,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [],
+      "via": [
+        "novaOS/user/storage/runtime.rs"
+      ]
+    },
+    "novaOS/user/nvme_protocol.rs": {
+      "distance": 1,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [],
+      "via": [
+        "novaOS/abi/files.rs"
+      ]
+    },
+    "novaOS/user/nvme_rw_block.rs": {
+      "distance": 1,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [],
+      "via": [
+        "novaOS/abi/block.rs",
+        "novaOS/abi/files.rs",
+        "novaOS/user/storage/runtime.rs"
+      ]
+    },
+    "novaOS/user/service_control_test.rs": {
+      "distance": 1,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [],
+      "via": [
+        "novaOS/abi/files.rs",
+        "novaOS/abi/instances.rs",
+        "novaOS/abi/service_process.rs",
+        "novaOS/user/storage/fileapi.rs",
+        "novaOS/user/storage/runtime.rs"
+      ]
+    },
+    "novaOS/user/service_manager.rs": {
+      "distance": 1,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [],
+      "via": [
+        "novaOS/abi/instances.rs",
+        "novaOS/abi/service_process.rs",
+        "novaOS/user/storage/runtime.rs"
+      ]
+    },
+    "novaOS/user/services/cache_actor.rs": {
+      "distance": 1,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [],
+      "via": [
+        "novaOS/abi/cache.rs",
+        "novaOS/abi/files.rs",
+        "novaOS/abi/tmp.rs"
+      ]
+    },
+    "novaOS/user/services/catalog.rs": {
+      "distance": 1,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [],
+      "via": [
+        "novaOS/abi/service_caps.rs"
+      ]
+    },
+    "novaOS/user/services/config_client.rs": {
+      "distance": 1,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [],
+      "via": [
+        "novaOS/abi/files.rs"
+      ]
+    },
+    "novaOS/user/services/journal_backend.rs": {
+      "distance": 1,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [],
+      "via": [
+        "novaOS/abi/files.rs"
+      ]
+    },
+    "novaOS/user/services/node.rs": {
+      "distance": 1,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [],
+      "via": [
+        "novaOS/abi/files.rs",
+        "novaOS/abi/instances.rs",
+        "novaOS/abi/tmp.rs"
+      ]
+    },
+    "novaOS/user/services/protocol.rs": {
+      "distance": 1,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [],
+      "via": [
+        "novaOS/abi/service_caps.rs"
+      ]
+    },
+    "novaOS/user/storage/client.rs": {
+      "distance": 1,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [],
+      "via": [
+        "novaOS/user/storage/runtime.rs"
+      ]
+    },
+    "novaOS/user/storage/contention.rs": {
+      "distance": 1,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [],
+      "via": [
+        "novaOS/abi/terminal.rs"
+      ]
+    },
+    "novaOS/user/storage/control.rs": {
+      "distance": 1,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [],
+      "via": [
+        "novaOS/user/storage/runtime.rs"
+      ]
+    },
+    "novaOS/user/storage/disk.rs": {
+      "distance": 1,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [],
+      "via": [
+        "novaOS/abi/block.rs",
+        "novaOS/user/storage/runtime.rs"
+      ]
+    },
+    "novaOS/user/storage/failure.rs": {
+      "distance": 1,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [],
+      "via": [
+        "novaOS/user/storage/runtime.rs"
+      ]
+    },
+    "novaOS/user/storage/fileclient.rs": {
+      "distance": 1,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [],
+      "via": [
+        "novaOS/abi/files.rs",
+        "novaOS/user/storage/fileapi.rs",
+        "novaOS/user/storage/runtime.rs"
+      ]
+    },
+    "novaOS/user/storage/medium.rs": {
+      "distance": 1,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [],
+      "via": [
+        "novaOS/abi/block.rs"
+      ]
+    },
+    "novaOS/user/storage/relay.rs": {
+      "distance": 1,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [],
+      "via": [
+        "novaOS/abi/block.rs",
+        "novaOS/user/storage/runtime.rs"
+      ]
+    },
+    "novaOS/user/storage/requester.rs": {
+      "distance": 1,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [],
+      "via": [
+        "novaOS/abi/block.rs",
+        "novaOS/user/storage/runtime.rs"
+      ]
+    },
+    "novaOS/user/storage/service.rs": {
+      "distance": 1,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [],
+      "via": [
+        "novaOS/abi/service_process.rs",
+        "novaOS/user/storage/runtime.rs"
+      ]
+    },
+    "novaOS/user/system_service.rs": {
+      "distance": 1,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [],
+      "via": [
+        "novaOS/abi/service_process.rs",
+        "novaOS/user/storage/runtime.rs"
+      ]
+    },
+    "novaOS/user/tmp_sample.rs": {
+      "distance": 1,
+      "git_text_lines": [],
+      "route": "assembly-relative",
+      "tokens": [],
+      "via": [
+        "novaOS/abi/files.rs",
+        "novaOS/abi/instances.rs",
+        "novaOS/abi/terminal.rs",
+        "novaOS/abi/tmp.rs",
+        "novaOS/user/storage/runtime.rs"
+      ]
+    }
+  }
+}

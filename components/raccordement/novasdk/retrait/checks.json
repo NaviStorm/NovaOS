@@ -1,0 +1,405 @@
+{
+  "assembly": [
+    "test_modified_missing_extra_and_link",
+    "test_no_checkout_overwrite",
+    "test_offline_objects_including_separate_cut",
+    "test_parallel_make_gates_sdk_consumers",
+    "test_sdk_locked_objects_and_no_fallback",
+    "test_sdk_occupied_and_symlink",
+    "test_storage_commit_tree_and_digest",
+    "test_storage_modes_config_and_outputs",
+    "test_wrong_commit_tree_or_digest_leaves_no_output"
+  ],
+  "base": "ee372d682aa18fe2322f0659c8d142e2ecc3adb9",
+  "black_box": [
+    "PASS missing argument, repository, individual blob, no failed receipt, bare repository without refs, occupied destination, optional CUT export"
+  ],
+  "catalog": "257 functions, 17 domains, 48 selectors, 12 bilingual pairs, exact regenerated matrix",
+  "changed_through_compiled_revision": [
+    "M\tAGENTS.md",
+    "M\tCHANGELOG.md",
+    "M\tREADME.md",
+    "A\tcomponents/check_sdk_registry.py",
+    "D\tcomponents/libraries/vi_wire.rs",
+    "M\tcomponents/raccordement/README.en.md",
+    "M\tcomponents/raccordement/README.md",
+    "M\tcomponents/raccordement/novasdk/compare.py",
+    "M\tcomponents/raccordement/novasdk/inventory.py",
+    "A\tcomponents/raccordement/novasdk/retrait/audit.py",
+    "A\tcomponents/raccordement/novasdk/retrait/files.json",
+    "A\tcomponents/raccordement/novasdk/retrait/links.py",
+    "A\tcomponents/raccordement/novasdk/retrait/recovery.json",
+    "M\tcomponents/raccordement/novasdk/test_assembly.py",
+    "M\tcomponents/test_novacoreutils.py",
+    "M\tdistribution/README.md",
+    "M\tnovaOS/AGENTS.md",
+    "M\tnovaOS/README.md",
+    "D\tnovaOS/abi/.gitattributes",
+    "D\tnovaOS/abi/block.rs",
+    "D\tnovaOS/abi/block_stream.rs",
+    "D\tnovaOS/abi/bulk_call.rs",
+    "D\tnovaOS/abi/cache.rs",
+    "D\tnovaOS/abi/file_tx.rs",
+    "D\tnovaOS/abi/files.rs",
+    "D\tnovaOS/abi/generated/block.rs",
+    "D\tnovaOS/abi/generated/cache.rs",
+    "D\tnovaOS/abi/generated/instances.rs",
+    "D\tnovaOS/abi/generated/nova_abi.h",
+    "D\tnovaOS/abi/generated/terminal.rs",
+    "D\tnovaOS/abi/generated/tmp.rs",
+    "D\tnovaOS/abi/input.rs",
+    "D\tnovaOS/abi/installation.rs",
+    "D\tnovaOS/abi/instances.rs",
+    "D\tnovaOS/abi/native.rs",
+    "D\tnovaOS/abi/native.rs.in",
+    "D\tnovaOS/abi/net_auto.rs",
+    "D\tnovaOS/abi/net_config.rs",
+    "D\tnovaOS/abi/service_caps.rs",
+    "D\tnovaOS/abi/service_process.rs",
+    "D\tnovaOS/abi/services.toml",
+    "D\tnovaOS/abi/syscalls.toml",
+    "D\tnovaOS/abi/tcp.rs",
+    "D\tnovaOS/abi/terminal.rs",
+    "D\tnovaOS/abi/tmp.rs",
+    "D\tnovaOS/abi/udp.rs",
+    "M\tnovaOS/docs/abi.md",
+    "M\tnovaOS/docs/api-publiques/README.en.md",
+    "M\tnovaOS/docs/api-publiques/README.md",
+    "M\tnovaOS/docs/api-publiques/contrat.en.md",
+    "M\tnovaOS/docs/api-publiques/contrat.fr.md",
+    "M\tnovaOS/docs/api-publiques/recette.md",
+    "M\tnovaOS/docs/architecture-ethernet/README.md",
+    "M\tnovaOS/docs/architecture-ethernet/dhcp-dns.en.md",
+    "M\tnovaOS/docs/architecture-ethernet/dhcp-dns.md",
+    "M\tnovaOS/docs/architecture-ethernet/phase2b.md",
+    "M\tnovaOS/docs/architecture-ethernet/port-et-ipc.md",
+    "M\tnovaOS/docs/architecture-ethernet/reseau-configurable.en.md",
+    "M\tnovaOS/docs/architecture-ethernet/reseau-configurable.md",
+    "M\tnovaOS/docs/architecture-ethernet/tcp-natif.en.md",
+    "M\tnovaOS/docs/architecture-ethernet/tcp-natif.md",
+    "M\tnovaOS/docs/architecture-ethernet/udp-natif.en.md",
+    "M\tnovaOS/docs/architecture-ethernet/udp-natif.md",
+    "M\tnovaOS/docs/audit-0220-abi-livraisons.md",
+    "M\tnovaOS/docs/audit-0220-phase3-stockage.md",
+    "M\tnovaOS/docs/bootid-phase1-v0.21.0.md",
+    "M\tnovaOS/docs/cache-prive-phase4-v0.21.0.md",
+    "M\tnovaOS/docs/capacites-services-v0.22.0.md",
+    "M\tnovaOS/docs/clavier-6d.en.md",
+    "M\tnovaOS/docs/clavier-6d.md",
+    "M\tnovaOS/docs/cli-v0.15.1.md",
+    "M\tnovaOS/docs/cloture-0210/abi-distribution.md",
+    "M\tnovaOS/docs/cloture-0210/identites-temporaire.md",
+    "M\tnovaOS/docs/compat-rust-sdk-v0.20.0.md",
+    "M\tnovaOS/docs/contrat-flux-arc027-v0.23.x.md",
+    "M\tnovaOS/docs/contrat-public-rust-v0.20.0.md",
+    "M\tnovaOS/docs/contrat-tmp-prive-v0.21.0.md",
+    "M\tnovaOS/docs/documentation-v0.23.0-phase2.md",
+    "M\tnovaOS/docs/es-v0.16.5.md",
+    "M\tnovaOS/docs/es-v0.16.6-correctifs.md",
+    "M\tnovaOS/docs/es-v0.16.6-integration-interfaces.md",
+    "M\tnovaOS/docs/es-v0.16.6-negociation.md",
+    "M\tnovaOS/docs/es-v0.16.6.md",
+    "M\tnovaOS/docs/gestionnaire-pilotes/budgets.md",
+    "M\tnovaOS/docs/gestionnaire-pilotes/cycle-et-ipc.md",
+    "M\tnovaOS/docs/instances-phase1-v0.21.0.md",
+    "M\tnovaOS/docs/integration-abi-tmp-v0.21.0.md",
+    "M\tnovaOS/docs/integration-v0.16.6-performances.md",
+    "M\tnovaOS/docs/integration-v0.16.6.md",
+    "M\tnovaOS/docs/ipc-abi.md",
+    "M\tnovaOS/docs/lancement-generique-utilitaires-recette.md",
+    "M\tnovaOS/docs/lancement-generique-utilitaires.md",
+    "M\tnovaOS/docs/materiel-v0.18.0.md",
+    "M\tnovaOS/docs/namespace-v0.12.0.md",
+    "M\tnovaOS/docs/novaauth-stabilisation-stockage-v0.24.0-phase3.md",
+    "M\tnovaOS/docs/novafs-integration-v0.11.0.md",
+    "M\tnovaOS/docs/novafs-integration-v0.9.0.md",
+    "M\tnovaOS/docs/nsh-scripts-v0.16.0.md",
+    "M\tnovaOS/docs/nvme-phase2-contrats.md",
+    "M\tnovaOS/docs/nvme-phase2-service-bloc.md",
+    "M\tnovaOS/docs/nvme-v0.19.0-contrats.md",
+    "M\tnovaOS/docs/pipe-natif-v0.23.x.md",
+    "M\tnovaOS/docs/qualification-registre-abi-v1.md",
+    "M\tnovaOS/docs/qualification-rust-threads-v0.20.0.md",
+    "M\tnovaOS/docs/reconciliation-v0300/applications.md",
+    "M\tnovaOS/docs/reconciliation-v0300/contrat-instances-services.md",
+    "M\tnovaOS/docs/reconciliation-v0300/contrat-rust-threads.md",
+    "M\tnovaOS/docs/reconciliation-v0300/socle.md",
+    "M\tnovaOS/docs/registre-abi.md",
+    "M\tnovaOS/docs/rust-sdk-phase2-v0.20.0.md",
+    "M\tnovaOS/docs/rust-threads-v0.20.0.md",
+    "M\tnovaOS/docs/services-phase3-v0.21.0.md",
+    "M\tnovaOS/docs/stockage-bloc-v0.10.0.md",
+    "M\tnovaOS/docs/vi-v0.16.0.md",
+    "M\tnovaOS/docs/vi-v0.16.1.md",
+    "M\tnovaOS/docs/vi-v0.16.2.md",
+    "M\tnovaOS/docs/vi-v0.16.4-lecture-groupee.md",
+    "D\tnovaOS/libs/nova-system/Cargo.toml",
+    "D\tnovaOS/libs/nova-system/build.py",
+    "D\tnovaOS/libs/nova-system/include/nova_net_v1.h",
+    "D\tnovaOS/libs/nova-system/include/nova_net_v1.hpp",
+    "D\tnovaOS/libs/nova-system/include/nova_tcp_v1.h",
+    "D\tnovaOS/libs/nova-system/include/nova_tcp_v1.hpp",
+    "D\tnovaOS/libs/nova-system/include/nova_udp_v1.h",
+    "D\tnovaOS/libs/nova-system/include/nova_udp_v1.hpp",
+    "D\tnovaOS/libs/nova-system/include/novafs_t3.h",
+    "D\tnovaOS/libs/nova-system/include/novafs_t3.hpp",
+    "D\tnovaOS/libs/nova-system/src/files.rs",
+    "D\tnovaOS/libs/nova-system/src/files/transactions.rs",
+    "D\tnovaOS/libs/nova-system/src/ipc.rs",
+    "D\tnovaOS/libs/nova-system/src/lib.rs",
+    "D\tnovaOS/libs/nova-system/src/network.rs",
+    "D\tnovaOS/libs/nova-system/src/process.rs",
+    "D\tnovaOS/libs/nova-system/src/socket_ffi.rs",
+    "D\tnovaOS/libs/nova-system/src/sync.rs",
+    "D\tnovaOS/libs/nova-system/src/tcp.rs",
+    "D\tnovaOS/libs/nova-system/src/tcp_ffi.rs",
+    "D\tnovaOS/libs/nova-system/src/thread.rs",
+    "D\tnovaOS/libs/nova-system/src/transactions_ffi.rs",
+    "D\tnovaOS/libs/nova-system/src/udp.rs",
+    "D\tnovaOS/libs/nova-system/src/udp_ffi.rs",
+    "D\tnovaOS/scripts/generate_abi.py",
+    "D\tnovaOS/tests/abi_registre.py",
+    "D\tnovaOS/tests/compat-rust-0200/client.rs",
+    "D\tnovaOS/tests/ethernet_v1/config_client.c",
+    "D\tnovaOS/tests/ethernet_v1/config_client.hpp",
+    "D\tnovaOS/tests/ethernet_v1/sdk_udp.py",
+    "D\tnovaOS/tests/ethernet_v1/tcp_app_b.cpp",
+    "D\tnovaOS/tests/ethernet_v1/tcp_client_c.c",
+    "D\tnovaOS/tests/ethernet_v1/udp_app_b.cpp",
+    "D\tnovaOS/tests/ethernet_v1/udp_app_c.c",
+    "D\tnovaOS/tests/external-threads/Cargo.lock",
+    "D\tnovaOS/tests/external-threads/Cargo.toml",
+    "D\tnovaOS/tests/external-threads/checks.rs",
+    "D\tnovaOS/tests/external-threads/fp_aarch64.S",
+    "D\tnovaOS/tests/external-threads/fp_x86_64.S",
+    "D\tnovaOS/tests/external-threads/main.rs",
+    "D\tnovaOS/tests/novafs_t3/build_peer.py",
+    "D\tnovaOS/tests/novafs_t3/peer.rs",
+    "D\tnovaOS/tests/novafs_t3/reader.c",
+    "D\tnovaOS/tests/novafs_t3/reader.cpp",
+    "D\tnovaOS/user/ethernet/config_observer.rs",
+    "D\tnovaOS/user/ethernet/tcp_app.rs",
+    "D\tnovaOS/user/ethernet/udp_app.rs",
+    "D\tnovaOS/user/ethernet/udp_app_b.rs",
+    "D\tnovaOS/user/gate.rs",
+    "D\tnovaOS/user/novafs/service.ld",
+    "D\tnovaOS/user/storage/client_io.rs",
+    "D\tnovaOS/user/storage/file_transactions.rs",
+    "D\tnovaOS/user/storage/fileapi.rs",
+    "D\tnovaOS/user/storage/runtime.rs"
+  ],
+  "commits": [
+    "072e5e82e389e8905693148d46f8bf4c6e6e325e",
+    "5ba7961e35bc32ccdd5a7927404d06fedb825c4e",
+    "380e86b638edbd07afb22a839a0f09092de2e451",
+    "169ee2d85f0e4df7e3b6c64842a6d4d4045e9cfd"
+  ],
+  "compiled": "169ee2d85f0e4df7e3b6c64842a6d4d4045e9cfd",
+  "example": [
+    "aarch64-unknown-none-softfloat : exemple vérifié, ELF64 ET_REL e_machine=183",
+    "x86_64-unknown-none : exemple vérifié, ELF64 ET_REL e_machine=62"
+  ],
+  "guest_runs": 0,
+  "initial_failures": [
+    "Baseline timing output collided with pre-existing state filename after builds. Preserved original state and validated all products from their bytes.",
+    "System Python too old for tarfile filter. Use Python 3.15.2.",
+    "Homebrew clang++ 23.1.7 libc++ availability/thread errors in freestanding C++11 also on baseline. Registry uses Apple Clang 21.0.0.",
+    "Standalone card tests lacked historical Git objects. Included in temporary-index runner and rerun successfully."
+  ],
+  "layouts": {
+    "aarch64": {
+      "nf_t3_id": [
+        40,
+        8
+      ],
+      "nf_t3_reply": [
+        128,
+        1
+      ],
+      "nf_t3_session": [
+        64,
+        8
+      ],
+      "nova_BulkV1": [
+        32,
+        8
+      ],
+      "nova_GiveV1": [
+        48,
+        8
+      ],
+      "nova_ReceiveV1": [
+        184,
+        8
+      ],
+      "nova_Reply": [
+        16,
+        8
+      ],
+      "nova_SendV1": [
+        160,
+        8
+      ],
+      "nova_WaitInfo": [
+        32,
+        8
+      ],
+      "nova_net_v1_frame": [
+        64,
+        1
+      ],
+      "nova_net_v1_session": [
+        24,
+        8
+      ],
+      "nova_tcp_v1_info": [
+        16,
+        8
+      ],
+      "nova_tcp_v1_session": [
+        24,
+        8
+      ],
+      "nova_udp_v1_endpoint": [
+        20,
+        2
+      ],
+      "nova_udp_v1_info": [
+        24,
+        8
+      ],
+      "nova_udp_v1_session": [
+        24,
+        8
+      ]
+    },
+    "x86_64": {
+      "nf_t3_id": [
+        40,
+        8
+      ],
+      "nf_t3_reply": [
+        128,
+        1
+      ],
+      "nf_t3_session": [
+        64,
+        8
+      ],
+      "nova_BulkV1": [
+        32,
+        8
+      ],
+      "nova_GiveV1": [
+        48,
+        8
+      ],
+      "nova_ReceiveV1": [
+        184,
+        8
+      ],
+      "nova_Reply": [
+        16,
+        8
+      ],
+      "nova_SendV1": [
+        160,
+        8
+      ],
+      "nova_WaitInfo": [
+        32,
+        8
+      ],
+      "nova_net_v1_frame": [
+        64,
+        1
+      ],
+      "nova_net_v1_session": [
+        24,
+        8
+      ],
+      "nova_tcp_v1_info": [
+        16,
+        8
+      ],
+      "nova_tcp_v1_session": [
+        24,
+        8
+      ],
+      "nova_udp_v1_endpoint": [
+        20,
+        2
+      ],
+      "nova_udp_v1_info": [
+        24,
+        8
+      ],
+      "nova_udp_v1_session": [
+        24,
+        8
+      ]
+    }
+  },
+  "locks_and_boundaries": {
+    "components/novacoreutils.lock.json": "277a41f0eab5d924ca9c3c749da2968290156cfc430a3b2c7b7803b15175656b",
+    "components/novafs.lock.json": "529926060bb8eb6b1aaf3bdcd4d984d49672a051f7b9eca085fd4cbb6075a002",
+    "components/novasdk.lock.json": "b67121704d8f48dbac649e05deba6032b70cb5b31435f45e89b009bb9f1dc339",
+    "novaOS/Makefile": "6ed0940d64e4ac625a879dbb8e882fce808cd47c4ebe7979ad96e288ea8896f7",
+    "novaOS/kernel/build.rs": "490fa7402bb09cfd2644fa2b17fb0938ee1646d686d3cde1b94d5c68bf2fe161"
+  },
+  "physical_runs": 0,
+  "registry": [
+    "test_entetes_c_cpp",
+    "test_exports_tmp",
+    "test_extension_services",
+    "test_invalides",
+    "test_portes_et_dispatch",
+    "test_regeneration",
+    "test_selecteurs_litteraux",
+    "test_signatures_historiques",
+    "test_statut_tmp_call",
+    "test_contrat_novakeystore_dans_les_deux_langues",
+    "test_parite_sans_modifier_les_sources",
+    "test_preavis_calendaire_et_derogation",
+    "test_refus_declarations",
+    "test_sources_et_matrice"
+  ],
+  "release_check": "0d5808c80bdc948f298d3a8e308954b110fbab3f --check only",
+  "release_sha256": "6feff113b64eef2352c430fc5c64fc2f1f865cfe40339ecbec5e6a4f3ff469a4",
+  "restore": [
+    "Verified 123 restored inputs, 83 withdrawals, 40 retained"
+  ],
+  "same_path_matches_03B": "f336cb599bbed3f3c0758f839b0eddcb045341d3ae20465a7a720e2940f91403",
+  "scan": "Selector scan: 862 paths including 55 SDK paths",
+  "seconds": {
+    "first_checks": {
+      "audit": 0.861,
+      "comparison": 0.184,
+      "guards": 12.547,
+      "inventory": 1.027,
+      "layout": 0.398,
+      "negative": 14.316,
+      "registry": 0.892
+    },
+    "first_withdrawal": {
+      "aarch64": 15.539,
+      "assemble": 3.557,
+      "check": 0.06,
+      "sdk": 8.468,
+      "x86_64": 16.019
+    },
+    "reviewed": {
+      "aarch64": 15.69,
+      "base": 1.022,
+      "candidate": 1.003,
+      "comparison": 0.19,
+      "sdk": 8.404,
+      "system": 0.06,
+      "x86_64": 15.579
+    },
+    "reviewed_assembly": 3.611,
+    "reviewed_black_box": 12.926,
+    "reviewed_registry": 1.081
+  },
+  "tree": "d21e9ef10da21def3f53d9042c31f860cc391fd3"
+}
