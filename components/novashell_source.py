@@ -10,7 +10,7 @@ import projection_source as projection
 LOCK = Path(__file__).resolve().with_name("novashell.lock.json")
 URL = "https://github.com/NovaOS-Foundation/NovaShell.git"
 NOTICE = "components/LICENSE"
-# Integrator inputs bound by the receipt, never imported from NovaShell.
+# Integrator inputs bound by the receipt. NovaNet now checks both network readers.
 MIXED = (
     "components/Cargo.lock",
     "components/Cargo.toml",
@@ -27,8 +27,6 @@ MIXED = (
     "components/libraries/terminal_decode.rs",
     "components/libraries/terminal_key.rs",
     "novaOS/tests/documentation_catalogue.rs",
-    "novaOS/user/ethernet/client.rs",
-    "novaOS/user/ethernet/config_app.rs",
     "novaOS/user/heap.rs",
     "novaOS/user/input/layout.rs",
     "novaOS/user/services/journal_wire.rs",

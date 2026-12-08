@@ -30,12 +30,17 @@ def check(history):
     shell = nc.shell.pin()
     nc.require(nc.git(history, "show", revision + ":components/" + nc.shell.LOCK.name)
                == nc.shell.LOCK.read_bytes(), "NovaShell lock and history disagree")
+    network = nc.net.pin()
+    nc.require(nc.git(history, "show", revision + ":components/" + nc.net.LOCK.name)
+               == nc.net.LOCK.read_bytes(), "NovaNet lock and history disagree")
+    recorded = json.loads((nc.HERE / ".novacoreutils.json").read_bytes(), object_pairs_hook=nc.kernel.unique)
+    nc.net.check_history(history, revision, recorded["novaNet"], nc.git)
     sdk_files = nc.sdk.pin()["files"]
     nc.require(not sdk_files.keys() & kernel["files"].keys(), "Duplicate registry input")
-    files = sdk_files | kernel["files"] | drivers["files"] | shell["files"]
+    files = sdk_files | kernel["files"] | drivers["files"] | shell["files"] | network["files"]
     directory = nc.git(history, "rev-parse", "--absolute-git-dir").decode().strip()
     with tempfile.TemporaryDirectory(prefix="registry-", dir=root.parent) as tmp:
-        # git show needs history. git ls-files needs the four imported projections, including
+        # git show needs history. git ls-files needs the five imported projections, including
         # files no longer tracked by NovaOS. Never touch the developer's index.
         env = dict(nc.ENV, GIT_DIR=directory, GIT_WORK_TREE=str(root),
                    GIT_INDEX_FILE=str(Path(tmp) / "index"), CARGO_NET_OFFLINE="true",
@@ -49,16 +54,20 @@ def check(history):
         rows = b"".join(f"{row['mode']} {row['blob']}\t{name}\0".encode()
                         for name, row in files.items())
         git("update-index", "-z", "--index-info", data=rows)
+        actual = dict(item.rsplit(b"\t", 1)[::-1] for item in git("ls-files", "--stage", "-z").split(b"\0") if item)
+        for path, row in files.items():
+            nc.require(actual.get(path.encode()) == f"{row['mode']} {row['blob']} 0".encode(),
+                       f"Wrong private index entry {path}")
         indexed = set(git("ls-files", "-z", "--", "*.rs", "*.S", "*.s").decode().split("\0")) - {""}
         expected = {p for p in files if p.endswith((".rs", ".S", ".s"))}
-        nc.require(expected <= indexed, "Incomplete SDK, Kernel, Drivers or Shell selector scan")
+        nc.require(expected <= indexed, "Incomplete SDK, Kernel, Drivers, Shell or Net selector scan")
         sdk_count = len(expected.intersection(sdk_files))
         kernel_count = len(expected.intersection(kernel["files"]))
         driver_count = len(expected.intersection(drivers["files"]))
         shell_count = len(expected.intersection(shell["files"]))
         print(f"Selector scan: {len(indexed)} paths including {sdk_count} SDK paths, "
               f"{kernel_count} Kernel paths and {driver_count} Drivers paths "
-              f"and {shell_count} Shell paths", flush=True)
+              f"{shell_count} Shell paths and {len(expected.intersection(network['files']))} Net paths", flush=True)
         for args in (["novaOS/tests/abi_registre.py", "-v"],
                      ["novaOS/scripts/controle_api_publiques.py"],
                      ["novaOS/tests/registre_api_publiques.py", "-v"]):
