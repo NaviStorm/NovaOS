@@ -12,4 +12,4 @@ Seven names are reserved for future work. They are NovaCompatPOSIX, NovaCompatDa
 
 ## Reading the evidence
 
-The [public assembly guide](https://github.com/NaviStorm/NovaOS/blob/accf28479ba381577ac6ab9e572b28e95fdbc26c/components/raccordement/README.en.md) describes the dependencies at that revision. Reading the public documents does not require access to the repositories needed to reproduce the complete assembly.
+The [public assembly guide](https://github.com/NaviStorm/NovaOS/blob/accf28479ba381577ac6ab9e572b28e95fdbc26c/components/raccordement/README.en.md) describes the dependencies at that revision. The NovaOS Foundation development repositories are private. Reproducing the complete assembly requires authorized access to them. Public documents and evidence remain available without that access.

@@ -12,4 +12,4 @@ Sept noms sont réservés pour des travaux futurs. Il s’agit de NovaCompatPOSI
 
 ## Consulter les preuves
 
-Le [guide public d’assemblage](https://github.com/NaviStorm/NovaOS/blob/accf28479ba381577ac6ab9e572b28e95fdbc26c/components/raccordement/README.md) décrit les dépendances de cette révision. La consultation des documents publics est indépendante de l’accès aux dépôts nécessaires pour reconstituer l’assemblage complet.
+Le [guide public d’assemblage](https://github.com/NaviStorm/NovaOS/blob/accf28479ba381577ac6ab9e572b28e95fdbc26c/components/raccordement/README.md) décrit les dépendances de cette révision. Les dépôts de développement de NovaOS Foundation sont privés et leur accès nécessite une autorisation. Cet accès est nécessaire pour reconstituer l’assemblage complet. Les documents et les preuves publics restent consultables sans cette autorisation.
