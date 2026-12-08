@@ -71,14 +71,18 @@ def neighbours(root, files):
     # Inspect only directories on an imported path, below novaOS/. Build products
     # and caches belong outside them. A new sibling requires a fresh assembly.
     dirs = {str(p) for s in files for p in Path(s).parents if len(p.parts) >= 2}
-    expected = dirs | files.keys()
+    expected = dirs | files.keys() | {"novaOS"}
     adjacent = {}
     seen = set()
-    for directory in sorted(dirs):
+    # Also visit the two ancestors to check the spelling of novaOS and its
+    # children. Unrelated siblings here include normal build outputs.
+    for directory in ["", "novaOS", *sorted(dirs)]:
         for path in (root / directory).iterdir():
             name = path.relative_to(root).as_posix()
             if name in expected:
                 seen.add(name)
+                continue
+            if directory in ("", "novaOS"):
                 continue
             rel = path.relative_to(root / "novaOS").as_posix()
             require(rel in REPORTS or not rel.startswith(tuple(p + "/" for p in PRIVATE)),
