@@ -1,5 +1,7 @@
 # Offline assembly of NovaCoreUtils, NovaFS, NovaSDK, NovaKernel, NovaDrivers, NovaShell, NovaNet, NovaAuth and NovaKeyStore
 
+[Consolidation, nova-cli ownership and historical objects](../consolidation/README.en.md)
+
 [NovaKeyStore 09C](novakeystore/retrait/index.md) · [Public contract EN](https://github.com/NaviStorm/NovaOS/blob/86942c20123ca37da584fd06e4e4466c6173f367/novaOS/docs/novakeystore/contrat.en.md) · [FR](https://github.com/NaviStorm/NovaOS/blob/86942c20123ca37da584fd06e4e4466c6173f367/novaOS/docs/novakeystore/contrat.fr.md) · [Lock](../novakeystore.lock.json). Both contracts are available together in the assembly from the private provider. NovaSDK supplies the MIT notice. For earlier evidence see the [09B guide](https://github.com/NaviStorm/NovaOS/blob/86942c20123ca37da584fd06e4e4466c6173f367/components/raccordement/README.en.md). The registry option `--catalogue` retains the historical failure when checking generated pages.
 
 [NovaAuth 08C](novaauth/retrait/README.en.md) · [Lock](../novaauth.lock.json) · [Replay](novaauth/retrait/replay.md) · [Historical index](novaauth/retrait/index.md). Create a fresh nine-provider assembly. Only locked NovaAuth objects supply the 113 removed paths. Keep Cargo and Python outputs outside the shared directory. Use the [07C base](https://github.com/NaviStorm/NovaOS/tree/af302a9b0b63df88b9b808914c21ad4ffd4691de/components/raccordement) for seven-provider evidence and recipes.

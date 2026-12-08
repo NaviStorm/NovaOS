@@ -1,5 +1,7 @@
 # Composants utilisateur
 
+[Responsabilité durable de nova-cli et reprise hors ligne](consolidation/README.md) · [English](consolidation/README.en.md)
+
 [NovaShell 06C](raccordement/novashell/retrait/README.md) · [English](raccordement/novashell/retrait/README.en.md) · [Index des sources et des preuves historiques](raccordement/novashell/retrait/index.md)
 
 Le [verrou NovaShell](novashell.lock.json) fournit `shell/`, `vi/` et le témoin mémoire dans l’assemblage. Le dépôt fournisseur est privé. Les 40 fichiers ne figurent plus dans le checkout NovaOS. Utiliser les [commandes d’assemblage](raccordement/README.md) avant Cargo ou rustc. Pour les rapports 06B et les recettes antérieures, suivre les révisions de campagne indiquées dans le dossier 06C.

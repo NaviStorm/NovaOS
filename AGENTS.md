@@ -1,5 +1,7 @@
 # Consignes communes au monorepo
 
+NovaOS conserve les douze modules de `nova-cli`, le manifeste et le verrou Cargo de `components/`. Modifier `vi_wire.rs` exclusivement chez NovaSDK. Voir les [responsabilités et la reprise hors ligne](components/consolidation/README.md).
+
 Pour [NovaAuth 08C](components/raccordement/novaauth/retrait/README.md), modifier les 113 sources chez NovaAuth puis revoir le verrou. Les retrouver aux chemins usuels dans l’assemblage contrôlé. Ne pas recréer les copies dans NovaOS. Les 79 voisins, dont neuf témoins réservés, restent chez NovaOS. Garder les sorties hors du répertoire mixte.
 
 Pour NovaSDK, modifier les sources dans le dépôt Foundation et revoir explicitement le verrou. Exécuter les recettes courantes dans l’[assemblage vérifié](components/raccordement/README.md). Le [registre ABI](components/raccordement/novasdk/retrait/README.md) exige aussi les objets historiques de NovaOS et un index temporaire incluant les sources importées.

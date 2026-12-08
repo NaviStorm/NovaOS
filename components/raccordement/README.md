@@ -1,5 +1,7 @@
 # Assemblage hors ligne de NovaCoreUtils, NovaFS, NovaSDK, NovaKernel, NovaDrivers, NovaShell, NovaNet, NovaAuth et NovaKeyStore
 
+[Consolidation, propriété de nova-cli et objets historiques](../consolidation/README.md)
+
 [NovaKeyStore 09C](novakeystore/retrait/index.md) · [Contrat public FR](https://github.com/NaviStorm/NovaOS/blob/86942c20123ca37da584fd06e4e4466c6173f367/novaOS/docs/novakeystore/contrat.fr.md) · [EN](https://github.com/NaviStorm/NovaOS/blob/86942c20123ca37da584fd06e4e4466c6173f367/novaOS/docs/novakeystore/contrat.en.md) · [Verrou](../novakeystore.lock.json). Les deux contrats sont disponibles ensemble dans l’assemblage depuis le fournisseur privé. NovaSDK fournit la notice MIT. Pour les preuves antérieures, consulter le [guide 09B](https://github.com/NaviStorm/NovaOS/blob/86942c20123ca37da584fd06e4e4466c6173f367/components/raccordement/README.md). L’option `--catalogue` du registre conserve l’échec historique de vérification des pages générées.
 
 [NovaAuth 08C](novaauth/retrait/README.md) · [Verrou](../novaauth.lock.json) · [Rejeu](novaauth/retrait/replay.md) · [Index historique](novaauth/retrait/index.md). Créer un assemblage neuf à neuf fournisseurs. Seuls les objets verrouillés de NovaAuth fournissent les 113 chemins retirés. Garder les sorties Cargo et Python hors du répertoire partagé. Pour les preuves et commandes à sept fournisseurs, ouvrir [la base 07C](https://github.com/NaviStorm/NovaOS/tree/af302a9b0b63df88b9b808914c21ad4ffd4691de/components/raccordement).
