@@ -1,30 +1,45 @@
 # Native API manual in Markdown
 
-479 identifiers. Declarations and technical metadata retain their source language.
+609 identifiers. Declarations and technical metadata retain their source language.
 
 [Back to index](index.en.html)
 
 ## Alphabetical index
 
+- [ABORT](#ref-e3280e8e16665d2313b2) · nova.ipc.configuration\_ip.ABORT
+- [ACCEPT](#ref-ffc6a28c3602cfb66aa1) · nova.ipc.flux\_tcp.ACCEPT
 - [additional.audio](#ref-d90d009b35bc89da5e5a) · nova.additional.audio
 - [additional.camera](#ref-d2069a124671fc124996) · nova.additional.camera
 - [additional.printing](#ref-9a7ba3997499d4abee67) · nova.additional.printing
 - [additional.service-discovery](#ref-f0dbccd85aedcc249aa5) · nova.additional.service-discovery
 - [additional.timezones](#ref-edea7abec1963f823a38) · nova.additional.timezones
+- [ADDRESS](#ref-abc5aeb23f8d68007d01) · nova.ipc.configuration\_ip.ADDRESS
+- [APPEND](#ref-db4cb1b5dff39469984e) · nova.ipc.datagrammes.APPEND
 - [AUTO\_PURGE](#ref-926ec220e69604a0183c) · nova.ipc.cache.AUTO\_PURGE
+- [BEGIN](#ref-e491968a9e71a44e1c23) · nova.ipc.configuration\_ip.BEGIN
 - [BEGIN](#ref-d8f9fd176b660c7e2287) · nova.ipc.edition.BEGIN
+- [BIND](#ref-8fd2115d0c0826763d37) · nova.ipc.datagrammes.BIND
+- [BIND](#ref-d86b2b5c8b96a843fba4) · nova.ipc.flux\_tcp.BIND
+- [BOUND\_PORT](#ref-409cf903ebc53dd0b220) · nova.ipc.configuration\_ip.BOUND\_PORT
 - [CACHE\_CONTROL](#ref-2f8c5ccdf6c0e9c7e4f1) · nova.sys.CACHE\_CONTROL
+- [CAPS](#ref-28629b22816b004b991f) · nova.ipc.datagrammes.CAPS
 - [CHDIR](#ref-499adedbcfdfb6c6cbb6) · nova.ipc.fichiers.CHDIR
 - [CLEAR\_TAIL](#ref-0b8e68f75c0b4975983f) · nova.ipc.edition.CLEAR\_TAIL
 - [clock::utc\_seconds](#ref-f1ef41dd31e5d20fc3b0) · nova.sdk.rust.clock::utc\_seconds
 - [CLOCK\_UTC](#ref-7cf379a312e0fa895254) · nova.sys.CLOCK\_UTC
 - [CLOSE](#ref-e72552da2b03b6740a9e) · nova.ipc.bloc.CLOSE
+- [CLOSE](#ref-de43eef961b2aeffeeb9) · nova.ipc.configuration\_ip.CLOSE
+- [CLOSE](#ref-8ac9ba13118a86614147) · nova.ipc.datagrammes.CLOSE
 - [CLOSE](#ref-3b6cd456dcc49a4ab633) · nova.ipc.fichiers.CLOSE
+- [CLOSE](#ref-a0249807d4b0ca7da752) · nova.ipc.flux\_tcp.CLOSE
+- [COMMIT](#ref-9388f1f12a440b8eea89) · nova.ipc.configuration\_ip.COMMIT
 - [compat.darwin](#ref-15462a47df889f3b49a2) · nova.compat.darwin
 - [compat.posix](#ref-ad02c4fa3c4eb9cfdf5c) · nova.compat.posix
 - [compat.win32](#ref-8c7ff031979c8c1b20c3) · nova.compat.win32
 - [COMPLETE](#ref-8833fd2d40833f900dab) · nova.ipc.cache.COMPLETE
+- [CONNECT](#ref-5c833d6502747450bf03) · nova.ipc.flux\_tcp.CONNECT
 - [CONSOLE](#ref-26cedeebb5256169267c) · nova.sys.CONSOLE
+- [CONSUME](#ref-7cabe4a81fd45474be80) · nova.ipc.datagrammes.CONSUME
 - [COPY\_RANGE](#ref-e6552c180930209d360e) · nova.ipc.fichiers.COPY\_RANGE
 - [cpu.affinity](#ref-403cc1119cb753e6ae6d) · nova.cpu.affinity
 - [cpu.caches](#ref-f25201f51c7e13a3d081) · nova.cpu.caches
@@ -45,6 +60,7 @@
 - [cpu.thermal](#ref-eb857beb1859042d85e7) · nova.cpu.thermal
 - [cpu.topology](#ref-fbdf21ab4a2a7df32534) · nova.cpu.topology
 - [cpu.utilization](#ref-56ebcf926af7a3be4a4d) · nova.cpu.utilization
+- [CREATE](#ref-14c440f4ba427e437cd6) · nova.ipc.datagrammes.CREATE
 - [CREATE](#ref-2fcbc6008a771bbb4902) · nova.ipc.tmp.CREATE
 - [CREATE\_NEW](#ref-b0b71e554799d8039afb) · nova.ipc.fichiers.CREATE\_NEW
 - [DEBUG\_WRITE](#ref-1497282d75a54e2ae9a7) · nova.sys.DEBUG\_WRITE
@@ -70,7 +86,9 @@
 - [devices.raw](#ref-823280b59499d68ffa92) · nova.devices.raw
 - [DIR\_CLOSE](#ref-c2e5a083cb8a79f44edb) · nova.ipc.fichiers.DIR\_CLOSE
 - [DIR\_OPEN](#ref-3c1d502650a78494660d) · nova.ipc.fichiers.DIR\_OPEN
+- [DISARM](#ref-9bd191a16ca0c733c2d1) · nova.ipc.datagrammes.DISARM
 - [DISCOVER](#ref-03260cc4eae0a737de1d) · nova.ipc.bloc.DISCOVER
+- [DISCOVER](#ref-d8cfa2cab19d316dd4a6) · nova.ipc.configuration\_ip.DISCOVER
 - [endpoint](#ref-666fe2fc274f9f9a2800) · nova.ipc.endpoint
 - [Error](#ref-a7dad8d07e338339b59a) · nova.sdk.rust.Error
 - [Error::0](#ref-a33da2fdff41eaf842fc) · nova.sdk.rust.Error::0
@@ -122,6 +140,9 @@
 - [INFO](#ref-0de08f058599efca0d6e) · nova.ipc.edition.INFO
 - [INFO](#ref-d333222f5721a28d2514) · nova.ipc.fichiers.INFO
 - [INFO](#ref-ba278b878fa35bfc8fef) · nova.sys.INFO
+- [INSTALL](#ref-b7331b960ab921f1bb93) · nova.ipc.configuration\_ip.INSTALL
+- [INTERFACE4](#ref-608220cb25e126b2a1a5) · nova.ipc.configuration\_ip.INTERFACE4
+- [INTERFACE6](#ref-195f3e1ecff86bbeb85a) · nova.ipc.configuration\_ip.INTERFACE6
 - [IO](#ref-267ea2e89f9a48e695d8) · nova.ipc.tmp.IO
 - [ipc::Endpoint](#ref-0d7497d243e8d7f199f0) · nova.sdk.rust.ipc::Endpoint
 - [ipc::Endpoint::close](#ref-7fb9e698519419751622) · nova.sdk.rust.ipc::Endpoint::close
@@ -178,7 +199,10 @@
 - [keystore.revoke](#ref-d524bc6bf04de30e74a3) · nova.keystore.revoke
 - [keystore.rotate](#ref-f7332321adb0e29a6d29) · nova.keystore.rotate
 - [keystore.use](#ref-efe6e290da3b9201ba33) · nova.keystore.use
+- [LEASE](#ref-cee6fecc0a0c19281dd2) · nova.ipc.reseau\_automatique.LEASE
+- [LISTEN](#ref-694b76550cd3573eae82) · nova.ipc.flux\_tcp.LISTEN
 - [LOCATE](#ref-d85758b9fb9229ce74b3) · nova.ipc.edition.LOCATE
+- [LOOKUP](#ref-2f66ccb023ce3ed354fe) · nova.ipc.reseau\_automatique.LOOKUP
 - [LOOKUP\_AT](#ref-ebedbe4e62738108cb38) · nova.ipc.fichiers.LOOKUP\_AT
 - [memory.address](#ref-1a81a0c954cdff24d054) · nova.memory.address
 - [memory.alloc](#ref-076886d9542338aa05bb) · nova.memory.alloc
@@ -197,6 +221,9 @@
 - [MOUNT](#ref-f82abd33b3f70e35a54d) · nova.ipc.fichiers.MOUNT
 - [MOVE\_SELECTED](#ref-575ad966b0d3c75b74d8) · nova.ipc.fichiers.MOVE\_SELECTED
 - [NAME](#ref-5ff78a9ed106579a869d) · nova.ipc.edition.NAME
+- [NAME\_END](#ref-97173c2b859346d935dc) · nova.ipc.reseau\_automatique.NAME\_END
+- [NAME\_MORE](#ref-3a760fc10b7f7fbd89a2) · nova.ipc.reseau\_automatique.NAME\_MORE
+- [NAME\_START](#ref-d7a73ae3fdbc5d1683ec) · nova.ipc.reseau\_automatique.NAME\_START
 - [network.bonding](#ref-9c8686bbc22c9d8fb2e4) · nova.network.bonding
 - [network.dhcp](#ref-b09539489b69c3637bf9) · nova.network.dhcp
 - [network.diag](#ref-9cf793357102ef6b5830) · nova.network.diag
@@ -242,6 +269,16 @@
 - [network.web](#ref-491bb2bae27fc7428733) · nova.network.web
 - [network.webdav](#ref-634d7905559c05a18351) · nova.network.webdav
 - [network.wireguard](#ref-6291e8665314e1b145b8) · nova.network.wireguard
+- [network::Frame::decode](#ref-8da2ca5a7dd69addde8d) · nova.sdk.rust.network::Frame::decode
+- [network::Frame::encode](#ref-3bc5a10112a158b73011) · nova.sdk.rust.network::Frame::encode
+- [network::Frame::new](#ref-d81bca4578f998d79eab) · nova.sdk.rust.network::Frame::new
+- [network::Frame::valid\_request](#ref-e6933328cde38792fc9b) · nova.sdk.rust.network::Frame::valid\_request
+- [network::Session::automatic](#ref-b729df610d161f8baabf) · nova.sdk.rust.network::Session::automatic
+- [network::Session::channels](#ref-91dfed9bec7b7700d107) · nova.sdk.rust.network::Session::channels
+- [network::Session::discover](#ref-5d20dc067824ab40b316) · nova.sdk.rust.network::Session::discover
+- [network::Session::from\_launch](#ref-d2f8e7ec3f0b09493166) · nova.sdk.rust.network::Session::from\_launch
+- [network::Session::request](#ref-d1407e1ef422f08c9a0c) · nova.sdk.rust.network::Session::request
+- [network::Session::resolve](#ref-da7691445ba18afa08a6) · nova.sdk.rust.network::Session::resolve
 - [NEXT](#ref-0ac2d948834a4b291fbf) · nova.ipc.cache.NEXT
 - [notify](#ref-5ef70f91d8afcd475754) · nova.ipc.notify
 - [OFFER\_STOP](#ref-f80c108728718b17dec1) · nova.sys.OFFER\_STOP
@@ -261,6 +298,7 @@
 - [platform.timers](#ref-bc5cfe10a4a63bc00442) · nova.platform.timers
 - [platform.virt](#ref-cf3cc8478adfc8ed1cdf) · nova.platform.virt
 - [PORTAL](#ref-64944621c65c76f5cb9d) · nova.sys.PORTAL
+- [PREFIX](#ref-040fbb40850cb33b94eb) · nova.ipc.reseau\_automatique.PREFIX
 - [PRESSURE](#ref-d0993440ac4d6ee0f3da) · nova.ipc.cache.PRESSURE
 - [process.affinity](#ref-3b4b1472b570920192f7) · nova.process.affinity
 - [process.debug](#ref-d12948de5b98dc7ee446) · nova.process.debug
@@ -387,23 +425,86 @@
 - [raw::WOULD\_BLOCK](#ref-c10f9e75280aa74fc920) · nova.sdk.rust.raw::WOULD\_BLOCK
 - [READ](#ref-b670fbec7ca551e91dd4) · nova.ipc.bloc.READ
 - [READ](#ref-9add227e6149d381380a) · nova.ipc.cache.READ
+- [READ](#ref-60af0dc96efe82b98dd6) · nova.ipc.datagrammes.READ
 - [READ](#ref-74c85e921ed1a54059e2) · nova.ipc.edition.READ
 - [READ](#ref-1f2ba136f6febf814cad) · nova.ipc.fichiers.READ
 - [READ\_PAGE](#ref-cab809b7749217675291) · nova.ipc.fichiers.READ\_PAGE
 - [READDIR](#ref-633cafe2c525d898fdbe) · nova.ipc.fichiers.READDIR
 - [RECOVER](#ref-6218508ed1cecbe16b99) · nova.ipc.cache.RECOVER
+- [RECV](#ref-ac2eedca86e03846c4a8) · nova.ipc.flux\_tcp.RECV
+- [RELEASE](#ref-5a062c72279891fad304) · nova.ipc.reseau\_automatique.RELEASE
+- [REMOVE](#ref-9b32b51de218bc14c96a) · nova.ipc.configuration\_ip.REMOVE
 - [REMOVE](#ref-efc8848f8df2e4e3ae91) · nova.ipc.tmp.REMOVE
 - [RENAME\_AT](#ref-5de084b71ca7fbe990c3) · nova.ipc.fichiers.RENAME\_AT
+- [RENEW](#ref-8233be43f8a82d4256d7) · nova.ipc.reseau\_automatique.RENEW
 - [Result](#ref-e41c78a8553bdf15ab14) · nova.sdk.rust.Result
+- [REVOKE](#ref-90787fe28e82af423823) · nova.ipc.datagrammes.REVOKE
+- [REVOKE](#ref-34b7b20232752c446514) · nova.ipc.flux\_tcp.REVOKE
 - [RMDIR](#ref-cd30c282f058161acba0) · nova.ipc.fichiers.RMDIR
+- [ROUTE](#ref-24fb0741ae84ddd476ec) · nova.ipc.configuration\_ip.ROUTE
 - [SAVE](#ref-0f9e0817df3dc110a951) · nova.ipc.edition.SAVE
 - [sdk.bindings](#ref-aab1ee255f9e9f4f862c) · nova.sdk.bindings
 - [sdk.c](#ref-9da9661e76f549cdd7fc) · nova.sdk.c
+- [sdk.c.nova\_dns\_v1\_resolve](#ref-28d131aa808d41f587d6) · nova.sdk.c.nova\_dns\_v1\_resolve
+- [sdk.c.nova\_net\_v1\_channels](#ref-15490a2a85b36809cc53) · nova.sdk.c.nova\_net\_v1\_channels
+- [sdk.c.nova\_net\_v1\_discover](#ref-2b88e8276a229cfda7a8) · nova.sdk.c.nova\_net\_v1\_discover
+- [sdk.c.nova\_net\_v1\_generation](#ref-f2bac95109b2cd538585) · nova.sdk.c.nova\_net\_v1\_generation
+- [sdk.c.nova\_net\_v1\_message](#ref-aa0e9a43ccf71beb945c) · nova.sdk.c.nova\_net\_v1\_message
+- [sdk.c.nova\_net\_v1\_request](#ref-7690e3b0bf02701b1597) · nova.sdk.c.nova\_net\_v1\_request
+- [sdk.c.nova\_net\_v1\_value](#ref-d43430e6372a297614b1) · nova.sdk.c.nova\_net\_v1\_value
+- [sdk.c.nova\_tcp\_v1\_accept](#ref-b9a0f8d8d6cfd9b74104) · nova.sdk.c.nova\_tcp\_v1\_accept
+- [sdk.c.nova\_tcp\_v1\_bind](#ref-94705d99db2786cfe949) · nova.sdk.c.nova\_tcp\_v1\_bind
+- [sdk.c.nova\_tcp\_v1\_close](#ref-94cb82e0c56bfcdc96a3) · nova.sdk.c.nova\_tcp\_v1\_close
+- [sdk.c.nova\_tcp\_v1\_connect](#ref-1fb24668aff2913d4cdf) · nova.sdk.c.nova\_tcp\_v1\_connect
+- [sdk.c.nova\_tcp\_v1\_init](#ref-77c641d03b39019fda86) · nova.sdk.c.nova\_tcp\_v1\_init
+- [sdk.c.nova\_tcp\_v1\_listen](#ref-9e4af605232d586bdab1) · nova.sdk.c.nova\_tcp\_v1\_listen
+- [sdk.c.nova\_tcp\_v1\_recv](#ref-6805b7011f216569f460) · nova.sdk.c.nova\_tcp\_v1\_recv
+- [sdk.c.nova\_tcp\_v1\_revoke](#ref-85a605773c3d1fe726ed) · nova.sdk.c.nova\_tcp\_v1\_revoke
+- [sdk.c.nova\_tcp\_v1\_send](#ref-d88e9a6e7b7d26c71900) · nova.sdk.c.nova\_tcp\_v1\_send
+- [sdk.c.nova\_tcp\_v1\_shutdown](#ref-7718de2fe829fa387a5a) · nova.sdk.c.nova\_tcp\_v1\_shutdown
+- [sdk.c.nova\_tcp\_v1\_socket](#ref-c95acce2bae0e9e94e3e) · nova.sdk.c.nova\_tcp\_v1\_socket
+- [sdk.c.nova\_tcp\_v1\_status](#ref-b5b2ea122ee29b3ed007) · nova.sdk.c.nova\_tcp\_v1\_status
+- [sdk.c.nova\_tcp\_v1\_wait](#ref-65b729143c96d309f232) · nova.sdk.c.nova\_tcp\_v1\_wait
+- [sdk.c.nova\_udp\_v1\_bind](#ref-6c18027a477b64434080) · nova.sdk.c.nova\_udp\_v1\_bind
+- [sdk.c.nova\_udp\_v1\_capabilities](#ref-e153ef51f7655d1814c1) · nova.sdk.c.nova\_udp\_v1\_capabilities
+- [sdk.c.nova\_udp\_v1\_close](#ref-354520ef925d1c07b2d1) · nova.sdk.c.nova\_udp\_v1\_close
+- [sdk.c.nova\_udp\_v1\_create](#ref-33934a37d97e679e3da1) · nova.sdk.c.nova\_udp\_v1\_create
+- [sdk.c.nova\_udp\_v1\_init](#ref-cb9e9ba2024950a06468) · nova.sdk.c.nova\_udp\_v1\_init
+- [sdk.c.nova\_udp\_v1\_receive](#ref-0d61e00a4e5baa482ef7) · nova.sdk.c.nova\_udp\_v1\_receive
+- [sdk.c.nova\_udp\_v1\_revoke](#ref-6ee7f1e16d25f2452960) · nova.sdk.c.nova\_udp\_v1\_revoke
+- [sdk.c.nova\_udp\_v1\_send](#ref-2081505ca4be72cb5056) · nova.sdk.c.nova\_udp\_v1\_send
 - [sdk.compilers](#ref-2e1e1b1d0b8192258f47) · nova.sdk.compilers
 - [sdk.cpp](#ref-a3a7822596fe0caa09de) · nova.sdk.cpp
+- [sdk.cpp.nova::network::session::channels](#ref-ff05fa04c29950a4852d) · nova.sdk.cpp.nova::network::session::channels
+- [sdk.cpp.nova::network::session::discover](#ref-b7b35f241dd03cf90bc8) · nova.sdk.cpp.nova::network::session::discover
+- [sdk.cpp.nova::network::session::native\_handle](#ref-ed7dd9185ebd0563064f) · nova.sdk.cpp.nova::network::session::native\_handle
+- [sdk.cpp.nova::network::session::request](#ref-ace2c6206e1755a933bc) · nova.sdk.cpp.nova::network::session::request
+- [sdk.cpp.nova::network::session::resolve](#ref-45d061741123aae83265) · nova.sdk.cpp.nova::network::session::resolve
+- [sdk.cpp.nova::tcp::session::accept](#ref-7d0c7705893a5072db92) · nova.sdk.cpp.nova::tcp::session::accept
+- [sdk.cpp.nova::tcp::session::bind](#ref-c9db2eeb3298a717789b) · nova.sdk.cpp.nova::tcp::session::bind
+- [sdk.cpp.nova::tcp::session::close](#ref-31317d5add6c44cc2031) · nova.sdk.cpp.nova::tcp::session::close
+- [sdk.cpp.nova::tcp::session::connect](#ref-12ea13ad2da8a1ce729d) · nova.sdk.cpp.nova::tcp::session::connect
+- [sdk.cpp.nova::tcp::session::init](#ref-b1bda2ae5517e2c71a1f) · nova.sdk.cpp.nova::tcp::session::init
+- [sdk.cpp.nova::tcp::session::listen](#ref-514de310cb7c2f052d75) · nova.sdk.cpp.nova::tcp::session::listen
+- [sdk.cpp.nova::tcp::session::recv](#ref-3cd3ac69f397847d4765) · nova.sdk.cpp.nova::tcp::session::recv
+- [sdk.cpp.nova::tcp::session::revoke](#ref-1d89f8edb1f006398fd9) · nova.sdk.cpp.nova::tcp::session::revoke
+- [sdk.cpp.nova::tcp::session::send](#ref-655cae008e4ccd34e813) · nova.sdk.cpp.nova::tcp::session::send
+- [sdk.cpp.nova::tcp::session::shutdown](#ref-ceac44ec0946875feee0) · nova.sdk.cpp.nova::tcp::session::shutdown
+- [sdk.cpp.nova::tcp::session::socket](#ref-00f99939c98377d52428) · nova.sdk.cpp.nova::tcp::session::socket
+- [sdk.cpp.nova::tcp::session::status](#ref-5902db60abc41120c930) · nova.sdk.cpp.nova::tcp::session::status
+- [sdk.cpp.nova::tcp::session::wait](#ref-da6341191ecf6c0587e5) · nova.sdk.cpp.nova::tcp::session::wait
+- [sdk.cpp.nova::udp\_v1::socket::bind](#ref-1a7242918d256a6a0ce2) · nova.sdk.cpp.nova::udp\_v1::socket::bind
+- [sdk.cpp.nova::udp\_v1::socket::capabilities](#ref-5fea852cc785d195405b) · nova.sdk.cpp.nova::udp\_v1::socket::capabilities
+- [sdk.cpp.nova::udp\_v1::socket::close](#ref-6d7c70fca81f3627d3d4) · nova.sdk.cpp.nova::udp\_v1::socket::close
+- [sdk.cpp.nova::udp\_v1::socket::create](#ref-f29317dfba72ab891263) · nova.sdk.cpp.nova::udp\_v1::socket::create
+- [sdk.cpp.nova::udp\_v1::socket::receive](#ref-d76078b49df79c7dd59c) · nova.sdk.cpp.nova::udp\_v1::socket::receive
+- [sdk.cpp.nova::udp\_v1::socket::revoke](#ref-47c809e7cbc53574deb2) · nova.sdk.cpp.nova::udp\_v1::socket::revoke
+- [sdk.cpp.nova::udp\_v1::socket::send\_to](#ref-f4b464a7cc9be7eb3b91) · nova.sdk.cpp.nova::udp\_v1::socket::send\_to
 - [sdk.docs](#ref-5d1075663b14fcc37e68) · nova.sdk.docs
 - [sdk.python](#ref-afdf3cfe9abe6f6584c1) · nova.sdk.python
 - [sdk.rust](#ref-d51a995b0d3f6aacc188) · nova.sdk.rust
+- [SEND](#ref-5db8e7f63bde268ece56) · nova.ipc.flux\_tcp.SEND
+- [SERVERS](#ref-0819658751416b02f2de) · nova.ipc.reseau\_automatique.SERVERS
 - [SERVICE\_PROCESS](#ref-0ae79678c2d47b5c3ed7) · nova.sys.SERVICE\_PROCESS
 - [services.crash](#ref-9334ba96c182e6daab9e) · nova.services.crash
 - [services.entropy](#ref-ab9c6b0a0bd3781efb12) · nova.services.entropy
@@ -416,9 +517,15 @@
 - [services.terminal](#ref-24a4cb5a8b7b4636c883) · nova.services.terminal
 - [services.tracing](#ref-7246569d22388a681d6c) · nova.services.tracing
 - [services.updates](#ref-c40b0edff716830d0528) · nova.services.updates
+- [SET](#ref-7c5b96be5b127de49569) · nova.ipc.reseau\_automatique.SET
+- [SHUTDOWN](#ref-6d1835580b00c03c5151) · nova.ipc.flux\_tcp.SHUTDOWN
+- [SLICE](#ref-41c3b9a39f31cadd3ca7) · nova.ipc.datagrammes.SLICE
+- [SOCKET](#ref-f6b2711375efce63e024) · nova.ipc.flux\_tcp.SOCKET
 - [SPAWN](#ref-dab8d00ced4533355158) · nova.sys.SPAWN
 - [STAGE](#ref-e5ef58c2618e9835c7aa) · nova.ipc.fichiers.STAGE
+- [START\_TX](#ref-8796780c2f8fd4d493c9) · nova.ipc.datagrammes.START\_TX
 - [STAT](#ref-857db5e7e764ed0dd9ea) · nova.ipc.fichiers.STAT
+- [STATUS](#ref-52557319afd436fed80d) · nova.ipc.flux\_tcp.STATUS
 - [STOP](#ref-756c9bb8c15d30114073) · nova.sys.STOP
 - [storage.async-io](#ref-827e310d81edcd792215) · nova.storage.async-io
 - [storage.backup](#ref-757c1b558adb07787894) · nova.storage.backup
@@ -443,6 +550,19 @@
 - [sync::MutexGuard](#ref-162861135b51e90dc200) · nova.sdk.rust.sync::MutexGuard
 - [sync::notify](#ref-55700230fa4fba048a79) · nova.sdk.rust.sync::notify
 - [sync::wait](#ref-e94827e4033352253c98) · nova.sdk.rust.sync::wait
+- [tcp::Session::accept](#ref-0c61707bfbcf3f498925) · nova.sdk.rust.tcp::Session::accept
+- [tcp::Session::bind](#ref-560cd17bb1dd3c54039b) · nova.sdk.rust.tcp::Session::bind
+- [tcp::Session::close](#ref-2fc0bae3255fb6bae245) · nova.sdk.rust.tcp::Session::close
+- [tcp::Session::connect](#ref-79c5764e83f55491c9b5) · nova.sdk.rust.tcp::Session::connect
+- [tcp::Session::listen](#ref-00a22088431ed13278f6) · nova.sdk.rust.tcp::Session::listen
+- [tcp::Session::new](#ref-1d824297b0733d422c74) · nova.sdk.rust.tcp::Session::new
+- [tcp::Session::recv](#ref-f0cece83b2649cda456d) · nova.sdk.rust.tcp::Session::recv
+- [tcp::Session::revoke](#ref-f2477461e24012989e5f) · nova.sdk.rust.tcp::Session::revoke
+- [tcp::Session::send](#ref-729f4366777ad62bd6ba) · nova.sdk.rust.tcp::Session::send
+- [tcp::Session::shutdown](#ref-0797dfa0b64136244cc4) · nova.sdk.rust.tcp::Session::shutdown
+- [tcp::Session::socket](#ref-83f2fcf8c3e4a9ccb207) · nova.sdk.rust.tcp::Session::socket
+- [tcp::Session::status](#ref-2353a26d871f857ea3a1) · nova.sdk.rust.tcp::Session::status
+- [tcp::Session::wait](#ref-937145690f93b1d5d7da) · nova.sdk.rust.tcp::Session::wait
 - [TEST\_PURGE\_PENDING](#ref-5828cd75b741d1656dce) · nova.ipc.cache.TEST\_PURGE\_PENDING
 - [TEST\_WRITE\_SENT](#ref-73ab5d126015cabbf364) · nova.ipc.cache.TEST\_WRITE\_SENT
 - [TEXT](#ref-8ea8473b76d413c585dc) · nova.ipc.edition.TEXT
@@ -477,14 +597,106 @@
 - [TMP\_WORKER](#ref-85924ffdceb9d64be46c) · nova.sys.TMP\_WORKER
 - [TOUCH\_SELECTED](#ref-968103eec9d63324d550) · nova.ipc.fichiers.TOUCH\_SELECTED
 - [transfer](#ref-2213bd0d58ef4642174e) · nova.ipc.transfer
+- [TRANSMIT](#ref-7d042b9202c9b11d6932) · nova.ipc.datagrammes.TRANSMIT
+- [udp::Session::bind](#ref-68d926dd0a991987e5b6) · nova.sdk.rust.udp::Session::bind
+- [udp::Session::capabilities](#ref-cb81c97f55d040beb420) · nova.sdk.rust.udp::Session::capabilities
+- [udp::Session::close](#ref-ee8474085d83d3f8317b) · nova.sdk.rust.udp::Session::close
+- [udp::Session::create](#ref-5ecce60acdaf9f29ed56) · nova.sdk.rust.udp::Session::create
+- [udp::Session::new](#ref-6f12cc7ac12bf9aae901) · nova.sdk.rust.udp::Session::new
+- [udp::Session::recv\_from](#ref-b5fe63921a8432058920) · nova.sdk.rust.udp::Session::recv\_from
+- [udp::Session::revoke](#ref-c0069db7685b59d0622f) · nova.sdk.rust.udp::Session::revoke
+- [udp::Session::send\_to](#ref-5ba025e9d5cfc249da14) · nova.sdk.rust.udp::Session::send\_to
 - [UNLINK\_AT](#ref-519cdf6e679ba9303fcc) · nova.ipc.fichiers.UNLINK\_AT
 - [VERIFY](#ref-08150fe0866a5ce6a6fe) · nova.ipc.edition.VERIFY
 - [VIEW](#ref-9d87b6530d992d74b655) · nova.ipc.edition.VIEW
+- [WAIT](#ref-9c7babfa86a4a5dd6353) · nova.ipc.flux\_tcp.WAIT
 - [WATCH](#ref-f20b763e7717d79f3d13) · nova.sys.WATCH
 - [WORKER](#ref-c588a63fa8d0ac6c7d2e) · nova.sys.WORKER
 - [WRITE](#ref-9d2b8d3f74e5fd30d3cf) · nova.ipc.bloc.WRITE
 - [WRITE](#ref-028fd7cefc5c3b1dd6ac) · nova.ipc.cache.WRITE
 - [WRITE](#ref-5c4bbde5dd64be0501df) · nova.ipc.fichiers.WRITE
+
+<a id="ref-e3280e8e16665d2313b2"></a>
+
+## ABORT
+
+Stable identifier · [nova.ipc.configuration\_ip.ABORT](index.en.html#id=nova.ipc.configuration_ip.ABORT)
+
+### NovaOS revision · v0.25.0-config-lab · configuration\_ip · x86\_64+aarch64
+
+- **System or platform** · NovaOS
+- **Component** · NovaOS
+- **Catalogue module** · configuration\_ip
+- **Domain** · Networking and protocols
+- **Entry kind** · message
+- **Architectures in the documented profile** · x86\_64+aarch64
+- **Edition source** · NovaOS revision
+- **Observed edition** · v0.25.0-config-lab
+- **Availability evidence** · Laboratory
+- Not documented in the catalogue — Documented library or framework.
+
+- **Catalogue or wire notation**
+
+  ```
+  pub const ABORT: u8 = 10;
+  ```
+- **Availability profile and conditions** · config-lab / QEMU
+- **Source restrictions or metadata** · session SEND/RECEIVE; CONFIGURE
+- Not documented in the catalogue — Functional description, Documented signature or declaration, Declared parameters or inputs, Documented return type, value or outputs, Documented error codes, Usage example.
+
+- **Lifecycle version axis** · NovaOS
+- **Lifecycle state** · Pre-stable
+- Not documented in the catalogue — Introduction version, First effective availability, Stabilization version, Deprecation version, Deprecation date, Planned removal version, Actual removal version, Replacement API, Planned target.
+
+- **Corresponding or candidate native API** · [nova.network.config-abort](https://github.com/NaviStorm/NovaOS/blob/accf28479ba381577ac6ab9e572b28e95fdbc26c/novaOS/docs/api-publiques/registre.csv#L245) (Registry at the linked revision, with no corresponding historical card. The row status does not establish availability in this edition.)
+- **NovaOS native or adapter implementation** · Laboratory
+- **NovaOS native or adapter qualification** · qemu-both-lab
+- Not documented in the catalogue — Equivalence assessment, Porting contract differences.
+
+- **Official reference** · <https://api.github.com/repos/NaviStorm/NovaOS/git/blobs/1d7d228f2161ca3d725242af5e8078d48bfaae55>
+- **Observation provenance** · sha256:980a2c60a51a6abed261d7a6371a10001cdce1836ab609d92c2e74b6ca318882:novaOS/abi/net\_config.rs
+
+
+<a id="ref-ffc6a28c3602cfb66aa1"></a>
+
+## ACCEPT
+
+Stable identifier · [nova.ipc.flux\_tcp.ACCEPT](index.en.html#id=nova.ipc.flux_tcp.ACCEPT)
+
+### NovaOS revision · v0.25.0-tcp-lab · flux\_tcp · x86\_64+aarch64
+
+- **System or platform** · NovaOS
+- **Component** · NovaOS
+- **Catalogue module** · flux\_tcp
+- **Domain** · Networking and protocols
+- **Entry kind** · message
+- **Architectures in the documented profile** · x86\_64+aarch64
+- **Edition source** · NovaOS revision
+- **Observed edition** · v0.25.0-tcp-lab
+- **Availability evidence** · Laboratory
+- Not documented in the catalogue — Documented library or framework.
+
+- **Catalogue or wire notation**
+
+  ```
+  pub const ACCEPT: u8 = 4;
+  ```
+- **Availability profile and conditions** · tcp-lab / QEMU
+- **Source restrictions or metadata** · session SEND/RECEIVE; socket RX/TX
+- Not documented in the catalogue — Functional description, Documented signature or declaration, Declared parameters or inputs, Documented return type, value or outputs, Documented error codes, Usage example.
+
+- **Lifecycle version axis** · NovaOS
+- **Lifecycle state** · Pre-stable
+- Not documented in the catalogue — Introduction version, First effective availability, Stabilization version, Deprecation version, Deprecation date, Planned removal version, Actual removal version, Replacement API, Planned target.
+
+- **Corresponding or candidate native API** · [nova.network.tcp-accept](https://github.com/NaviStorm/NovaOS/blob/accf28479ba381577ac6ab9e572b28e95fdbc26c/novaOS/docs/api-publiques/registre.csv#L226) (Registry at the linked revision, with no corresponding historical card. The row status does not establish availability in this edition.)
+- **NovaOS native or adapter implementation** · Laboratory
+- **NovaOS native or adapter qualification** · qemu-both-lab
+- Not documented in the catalogue — Equivalence assessment, Porting contract differences.
+
+- **Official reference** · <https://api.github.com/repos/NaviStorm/NovaOS/git/blobs/46e3de49198649a16277d36056d3b6b1852a1c23>
+- **Observation provenance** · sha256:2babd96f025f8343680dc59cf2296eb60289761926682de38bc5cc194643a46c:novaOS/abi/tcp.rs
+
 
 <a id="ref-d90d009b35bc89da5e5a"></a>
 
@@ -701,6 +913,88 @@ Stable identifier · [nova.additional.timezones](index.en.html#id=nova.additiona
 - **Observation provenance** · cc4f80099881c580d7c8d3632b55a0ee641fa7be:novaOS/docs/api-publiques/registre.csv
 
 
+<a id="ref-abc5aeb23f8d68007d01"></a>
+
+## ADDRESS
+
+Stable identifier · [nova.ipc.configuration\_ip.ADDRESS](index.en.html#id=nova.ipc.configuration_ip.ADDRESS)
+
+### NovaOS revision · v0.25.0-config-lab · configuration\_ip · x86\_64+aarch64
+
+- **System or platform** · NovaOS
+- **Component** · NovaOS
+- **Catalogue module** · configuration\_ip
+- **Domain** · Networking and protocols
+- **Entry kind** · message
+- **Architectures in the documented profile** · x86\_64+aarch64
+- **Edition source** · NovaOS revision
+- **Observed edition** · v0.25.0-config-lab
+- **Availability evidence** · Laboratory
+- Not documented in the catalogue — Documented library or framework.
+
+- **Catalogue or wire notation**
+
+  ```
+  pub const ADDRESS: u8 = 6;
+  ```
+- **Availability profile and conditions** · config-lab / QEMU
+- **Source restrictions or metadata** · session SEND/RECEIVE; CONFIGURE
+- Not documented in the catalogue — Functional description, Documented signature or declaration, Declared parameters or inputs, Documented return type, value or outputs, Documented error codes, Usage example.
+
+- **Lifecycle version axis** · NovaOS
+- **Lifecycle state** · Pre-stable
+- Not documented in the catalogue — Introduction version, First effective availability, Stabilization version, Deprecation version, Deprecation date, Planned removal version, Actual removal version, Replacement API, Planned target.
+
+- **Corresponding or candidate native API** · [nova.network.config-address](https://github.com/NaviStorm/NovaOS/blob/accf28479ba381577ac6ab9e572b28e95fdbc26c/novaOS/docs/api-publiques/registre.csv#L241) (Registry at the linked revision, with no corresponding historical card. The row status does not establish availability in this edition.)
+- **NovaOS native or adapter implementation** · Laboratory
+- **NovaOS native or adapter qualification** · qemu-both-lab
+- Not documented in the catalogue — Equivalence assessment, Porting contract differences.
+
+- **Official reference** · <https://api.github.com/repos/NaviStorm/NovaOS/git/blobs/1d7d228f2161ca3d725242af5e8078d48bfaae55>
+- **Observation provenance** · sha256:980a2c60a51a6abed261d7a6371a10001cdce1836ab609d92c2e74b6ca318882:novaOS/abi/net\_config.rs
+
+
+<a id="ref-db4cb1b5dff39469984e"></a>
+
+## APPEND
+
+Stable identifier · [nova.ipc.datagrammes.APPEND](index.en.html#id=nova.ipc.datagrammes.APPEND)
+
+### NovaOS revision · v0.25.0-udp-lab · datagrammes · x86\_64+aarch64
+
+- **System or platform** · NovaOS
+- **Component** · NovaOS
+- **Catalogue module** · datagrammes
+- **Domain** · Networking and protocols
+- **Entry kind** · message
+- **Architectures in the documented profile** · x86\_64+aarch64
+- **Edition source** · NovaOS revision
+- **Observed edition** · v0.25.0-udp-lab
+- **Availability evidence** · Laboratory
+- Not documented in the catalogue — Documented library or framework.
+
+- **Catalogue or wire notation**
+
+  ```
+  APPEND = 4 (u8)
+  ```
+- **Availability profile and conditions** · udp-lab / QEMU
+- **Source restrictions or metadata** · session SEND/RECEIVE; socket RX/TX
+- Not documented in the catalogue — Functional description, Documented signature or declaration, Declared parameters or inputs, Documented return type, value or outputs, Documented error codes, Usage example.
+
+- **Lifecycle version axis** · NovaOS
+- **Lifecycle state** · Pre-stable
+- Not documented in the catalogue — Introduction version, First effective availability, Stabilization version, Deprecation version, Deprecation date, Planned removal version, Actual removal version, Replacement API, Planned target.
+
+- **Corresponding or candidate native API** · [nova.network.udp-send-to](https://github.com/NaviStorm/NovaOS/blob/accf28479ba381577ac6ab9e572b28e95fdbc26c/novaOS/docs/api-publiques/registre.csv#L78) (Registry at the linked revision, with no corresponding historical card. The row status does not establish availability in this edition.)
+- **NovaOS native or adapter implementation** · Laboratory
+- **NovaOS native or adapter qualification** · qemu-both-lab
+- Not documented in the catalogue — Equivalence assessment, Porting contract differences.
+
+- **Official reference** · <https://api.github.com/repos/NaviStorm/NovaOS/git/blobs/6172cfe3d64fa33b6e1108725fd1a766fc77aa49>
+- **Observation provenance** · sha256:693d67a234694f971b06366d16a40b9f68183220587fbdb1731596998866b69d:novaOS/abi/udp.rs
+
+
 <a id="ref-926ec220e69604a0183c"></a>
 
 ## AUTO\_PURGE
@@ -828,6 +1122,47 @@ Stable identifier · [nova.ipc.cache.AUTO\_PURGE](index.en.html#id=nova.ipc.cach
 - **Observation provenance** · 1ea146d1a4451cac5ef9698f00f3efb0894053c9:novaOS/abi/cache.rs
 
 
+<a id="ref-e491968a9e71a44e1c23"></a>
+
+## BEGIN
+
+Stable identifier · [nova.ipc.configuration\_ip.BEGIN](index.en.html#id=nova.ipc.configuration_ip.BEGIN)
+
+### NovaOS revision · v0.25.0-config-lab · configuration\_ip · x86\_64+aarch64
+
+- **System or platform** · NovaOS
+- **Component** · NovaOS
+- **Catalogue module** · configuration\_ip
+- **Domain** · Networking and protocols
+- **Entry kind** · message
+- **Architectures in the documented profile** · x86\_64+aarch64
+- **Edition source** · NovaOS revision
+- **Observed edition** · v0.25.0-config-lab
+- **Availability evidence** · Laboratory
+- Not documented in the catalogue — Documented library or framework.
+
+- **Catalogue or wire notation**
+
+  ```
+  pub const BEGIN: u8 = 5;
+  ```
+- **Availability profile and conditions** · config-lab / QEMU
+- **Source restrictions or metadata** · session SEND/RECEIVE; CONFIGURE
+- Not documented in the catalogue — Functional description, Documented signature or declaration, Declared parameters or inputs, Documented return type, value or outputs, Documented error codes, Usage example.
+
+- **Lifecycle version axis** · NovaOS
+- **Lifecycle state** · Pre-stable
+- Not documented in the catalogue — Introduction version, First effective availability, Stabilization version, Deprecation version, Deprecation date, Planned removal version, Actual removal version, Replacement API, Planned target.
+
+- **Corresponding or candidate native API** · [nova.network.config-begin](https://github.com/NaviStorm/NovaOS/blob/accf28479ba381577ac6ab9e572b28e95fdbc26c/novaOS/docs/api-publiques/registre.csv#L240) (Registry at the linked revision, with no corresponding historical card. The row status does not establish availability in this edition.)
+- **NovaOS native or adapter implementation** · Laboratory
+- **NovaOS native or adapter qualification** · qemu-both-lab
+- Not documented in the catalogue — Equivalence assessment, Porting contract differences.
+
+- **Official reference** · <https://api.github.com/repos/NaviStorm/NovaOS/git/blobs/1d7d228f2161ca3d725242af5e8078d48bfaae55>
+- **Observation provenance** · sha256:980a2c60a51a6abed261d7a6371a10001cdce1836ab609d92c2e74b6ca318882:novaOS/abi/net\_config.rs
+
+
 <a id="ref-d8f9fd176b660c7e2287"></a>
 
 ## BEGIN
@@ -953,6 +1288,129 @@ Stable identifier · [nova.ipc.edition.BEGIN](index.en.html#id=nova.ipc.edition.
 
 - **Official reference** · <https://github.com/NaviStorm/NovaOS/blob/1ea146d1a4451cac5ef9698f00f3efb0894053c9/components/libraries/vi_wire.rs>
 - **Observation provenance** · 1ea146d1a4451cac5ef9698f00f3efb0894053c9:components/libraries/vi\_wire.rs
+
+
+<a id="ref-8fd2115d0c0826763d37"></a>
+
+## BIND
+
+Stable identifier · [nova.ipc.datagrammes.BIND](index.en.html#id=nova.ipc.datagrammes.BIND)
+
+### NovaOS revision · v0.25.0-udp-lab · datagrammes · x86\_64+aarch64
+
+- **System or platform** · NovaOS
+- **Component** · NovaOS
+- **Catalogue module** · datagrammes
+- **Domain** · Networking and protocols
+- **Entry kind** · message
+- **Architectures in the documented profile** · x86\_64+aarch64
+- **Edition source** · NovaOS revision
+- **Observed edition** · v0.25.0-udp-lab
+- **Availability evidence** · Laboratory
+- Not documented in the catalogue — Documented library or framework.
+
+- **Catalogue or wire notation**
+
+  ```
+  BIND = 2 (u8)
+  ```
+- **Availability profile and conditions** · udp-lab / QEMU
+- **Source restrictions or metadata** · session SEND/RECEIVE; socket RX/TX
+- Not documented in the catalogue — Functional description, Documented signature or declaration, Declared parameters or inputs, Documented return type, value or outputs, Documented error codes, Usage example.
+
+- **Lifecycle version axis** · NovaOS
+- **Lifecycle state** · Pre-stable
+- Not documented in the catalogue — Introduction version, First effective availability, Stabilization version, Deprecation version, Deprecation date, Planned removal version, Actual removal version, Replacement API, Planned target.
+
+- **Corresponding or candidate native API** · [nova.network.udp-bind](https://github.com/NaviStorm/NovaOS/blob/accf28479ba381577ac6ab9e572b28e95fdbc26c/novaOS/docs/api-publiques/registre.csv#L77) (Registry at the linked revision, with no corresponding historical card. The row status does not establish availability in this edition.)
+- **NovaOS native or adapter implementation** · Laboratory
+- **NovaOS native or adapter qualification** · qemu-both-lab
+- Not documented in the catalogue — Equivalence assessment, Porting contract differences.
+
+- **Official reference** · <https://api.github.com/repos/NaviStorm/NovaOS/git/blobs/6172cfe3d64fa33b6e1108725fd1a766fc77aa49>
+- **Observation provenance** · sha256:693d67a234694f971b06366d16a40b9f68183220587fbdb1731596998866b69d:novaOS/abi/udp.rs
+
+
+<a id="ref-d86b2b5c8b96a843fba4"></a>
+
+## BIND
+
+Stable identifier · [nova.ipc.flux\_tcp.BIND](index.en.html#id=nova.ipc.flux_tcp.BIND)
+
+### NovaOS revision · v0.25.0-tcp-lab · flux\_tcp · x86\_64+aarch64
+
+- **System or platform** · NovaOS
+- **Component** · NovaOS
+- **Catalogue module** · flux\_tcp
+- **Domain** · Networking and protocols
+- **Entry kind** · message
+- **Architectures in the documented profile** · x86\_64+aarch64
+- **Edition source** · NovaOS revision
+- **Observed edition** · v0.25.0-tcp-lab
+- **Availability evidence** · Laboratory
+- Not documented in the catalogue — Documented library or framework.
+
+- **Catalogue or wire notation**
+
+  ```
+  pub const BIND: u8 = 2;
+  ```
+- **Availability profile and conditions** · tcp-lab / QEMU
+- **Source restrictions or metadata** · session SEND/RECEIVE; socket RX/TX
+- Not documented in the catalogue — Functional description, Documented signature or declaration, Declared parameters or inputs, Documented return type, value or outputs, Documented error codes, Usage example.
+
+- **Lifecycle version axis** · NovaOS
+- **Lifecycle state** · Pre-stable
+- Not documented in the catalogue — Introduction version, First effective availability, Stabilization version, Deprecation version, Deprecation date, Planned removal version, Actual removal version, Replacement API, Planned target.
+
+- **Corresponding or candidate native API** · [nova.network.tcp-bind](https://github.com/NaviStorm/NovaOS/blob/accf28479ba381577ac6ab9e572b28e95fdbc26c/novaOS/docs/api-publiques/registre.csv#L224) (Registry at the linked revision, with no corresponding historical card. The row status does not establish availability in this edition.)
+- **NovaOS native or adapter implementation** · Laboratory
+- **NovaOS native or adapter qualification** · qemu-both-lab
+- Not documented in the catalogue — Equivalence assessment, Porting contract differences.
+
+- **Official reference** · <https://api.github.com/repos/NaviStorm/NovaOS/git/blobs/46e3de49198649a16277d36056d3b6b1852a1c23>
+- **Observation provenance** · sha256:2babd96f025f8343680dc59cf2296eb60289761926682de38bc5cc194643a46c:novaOS/abi/tcp.rs
+
+
+<a id="ref-409cf903ebc53dd0b220"></a>
+
+## BOUND\_PORT
+
+Stable identifier · [nova.ipc.configuration\_ip.BOUND\_PORT](index.en.html#id=nova.ipc.configuration_ip.BOUND_PORT)
+
+### NovaOS revision · v0.25.0-config-lab · configuration\_ip · x86\_64+aarch64
+
+- **System or platform** · NovaOS
+- **Component** · NovaOS
+- **Catalogue module** · configuration\_ip
+- **Domain** · Networking and protocols
+- **Entry kind** · message
+- **Architectures in the documented profile** · x86\_64+aarch64
+- **Edition source** · NovaOS revision
+- **Observed edition** · v0.25.0-config-lab
+- **Availability evidence** · Laboratory
+- Not documented in the catalogue — Documented library or framework.
+
+- **Catalogue or wire notation**
+
+  ```
+  pub const BOUND_PORT: u8 = 11;
+  ```
+- **Availability profile and conditions** · config-lab / QEMU
+- **Source restrictions or metadata** · session SEND/RECEIVE; LISTEN ou TRANSMIT
+- Not documented in the catalogue — Functional description, Documented signature or declaration, Declared parameters or inputs, Documented return type, value or outputs, Documented error codes, Usage example.
+
+- **Lifecycle version axis** · NovaOS
+- **Lifecycle state** · Pre-stable
+- Not documented in the catalogue — Introduction version, First effective availability, Stabilization version, Deprecation version, Deprecation date, Planned removal version, Actual removal version, Replacement API, Planned target.
+
+- **Corresponding or candidate native API** · [nova.network.config-bound-port](https://github.com/NaviStorm/NovaOS/blob/accf28479ba381577ac6ab9e572b28e95fdbc26c/novaOS/docs/api-publiques/registre.csv#L247) (Registry at the linked revision, with no corresponding historical card. The row status does not establish availability in this edition.)
+- **NovaOS native or adapter implementation** · Laboratory
+- **NovaOS native or adapter qualification** · qemu-both-lab
+- Not documented in the catalogue — Equivalence assessment, Porting contract differences.
+
+- **Official reference** · <https://api.github.com/repos/NaviStorm/NovaOS/git/blobs/1d7d228f2161ca3d725242af5e8078d48bfaae55>
+- **Observation provenance** · sha256:980a2c60a51a6abed261d7a6371a10001cdce1836ab609d92c2e74b6ca318882:novaOS/abi/net\_config.rs
 
 
 <a id="ref-2f8c5ccdf6c0e9c7e4f1"></a>
@@ -1104,6 +1562,47 @@ Stable identifier · [nova.sys.CACHE\_CONTROL](index.en.html#id=nova.sys.CACHE_C
 
 - **Official reference** · <https://github.com/NaviStorm/NovaOS/blob/1ea146d1a4451cac5ef9698f00f3efb0894053c9/novaOS/abi/syscalls.toml>
 - **Observation provenance** · 1ea146d1a4451cac5ef9698f00f3efb0894053c9:novaOS/abi/syscalls.toml
+
+
+<a id="ref-28629b22816b004b991f"></a>
+
+## CAPS
+
+Stable identifier · [nova.ipc.datagrammes.CAPS](index.en.html#id=nova.ipc.datagrammes.CAPS)
+
+### NovaOS revision · v0.25.0-udp-lab · datagrammes · x86\_64+aarch64
+
+- **System or platform** · NovaOS
+- **Component** · NovaOS
+- **Catalogue module** · datagrammes
+- **Domain** · Networking and protocols
+- **Entry kind** · message
+- **Architectures in the documented profile** · x86\_64+aarch64
+- **Edition source** · NovaOS revision
+- **Observed edition** · v0.25.0-udp-lab
+- **Availability evidence** · Laboratory
+- Not documented in the catalogue — Documented library or framework.
+
+- **Catalogue or wire notation**
+
+  ```
+  CAPS = 11 (u8)
+  ```
+- **Availability profile and conditions** · udp-lab / QEMU
+- **Source restrictions or metadata** · session SEND/RECEIVE; socket RX/TX
+- Not documented in the catalogue — Functional description, Documented signature or declaration, Declared parameters or inputs, Documented return type, value or outputs, Documented error codes, Usage example.
+
+- **Lifecycle version axis** · NovaOS
+- **Lifecycle state** · Pre-stable
+- Not documented in the catalogue — Introduction version, First effective availability, Stabilization version, Deprecation version, Deprecation date, Planned removal version, Actual removal version, Replacement API, Planned target.
+
+- **Corresponding or candidate native API** · [nova.network.udp-capabilities](https://github.com/NaviStorm/NovaOS/blob/accf28479ba381577ac6ab9e572b28e95fdbc26c/novaOS/docs/api-publiques/registre.csv#L80) (Registry at the linked revision, with no corresponding historical card. The row status does not establish availability in this edition.)
+- **NovaOS native or adapter implementation** · Laboratory
+- **NovaOS native or adapter qualification** · qemu-both-lab
+- Not documented in the catalogue — Equivalence assessment, Porting contract differences.
+
+- **Official reference** · <https://api.github.com/repos/NaviStorm/NovaOS/git/blobs/6172cfe3d64fa33b6e1108725fd1a766fc77aa49>
+- **Observation provenance** · sha256:693d67a234694f971b06366d16a40b9f68183220587fbdb1731596998866b69d:novaOS/abi/udp.rs
 
 
 <a id="ref-499adedbcfdfb6c6cbb6"></a>
@@ -1711,6 +2210,88 @@ Stable identifier · [nova.ipc.bloc.CLOSE](index.en.html#id=nova.ipc.bloc.CLOSE)
 - **Observation provenance** · 1ea146d1a4451cac5ef9698f00f3efb0894053c9:novaOS/abi/block.rs
 
 
+<a id="ref-de43eef961b2aeffeeb9"></a>
+
+## CLOSE
+
+Stable identifier · [nova.ipc.configuration\_ip.CLOSE](index.en.html#id=nova.ipc.configuration_ip.CLOSE)
+
+### NovaOS revision · v0.25.0-config-lab · configuration\_ip · x86\_64+aarch64
+
+- **System or platform** · NovaOS
+- **Component** · NovaOS
+- **Catalogue module** · configuration\_ip
+- **Domain** · Networking and protocols
+- **Entry kind** · message
+- **Architectures in the documented profile** · x86\_64+aarch64
+- **Edition source** · NovaOS revision
+- **Observed edition** · v0.25.0-config-lab
+- **Availability evidence** · Laboratory
+- Not documented in the catalogue — Documented library or framework.
+
+- **Catalogue or wire notation**
+
+  ```
+  pub const CLOSE: u8 = 12;
+  ```
+- **Availability profile and conditions** · config-lab / QEMU
+- **Source restrictions or metadata** · session SEND/RECEIVE; canaux délégués
+- Not documented in the catalogue — Functional description, Documented signature or declaration, Declared parameters or inputs, Documented return type, value or outputs, Documented error codes, Usage example.
+
+- **Lifecycle version axis** · NovaOS
+- **Lifecycle state** · Pre-stable
+- Not documented in the catalogue — Introduction version, First effective availability, Stabilization version, Deprecation version, Deprecation date, Planned removal version, Actual removal version, Replacement API, Planned target.
+
+- **Corresponding or candidate native API** · [nova.network.config-close](https://github.com/NaviStorm/NovaOS/blob/accf28479ba381577ac6ab9e572b28e95fdbc26c/novaOS/docs/api-publiques/registre.csv#L248) (Registry at the linked revision, with no corresponding historical card. The row status does not establish availability in this edition.)
+- **NovaOS native or adapter implementation** · Laboratory
+- **NovaOS native or adapter qualification** · qemu-both-lab
+- Not documented in the catalogue — Equivalence assessment, Porting contract differences.
+
+- **Official reference** · <https://api.github.com/repos/NaviStorm/NovaOS/git/blobs/1d7d228f2161ca3d725242af5e8078d48bfaae55>
+- **Observation provenance** · sha256:980a2c60a51a6abed261d7a6371a10001cdce1836ab609d92c2e74b6ca318882:novaOS/abi/net\_config.rs
+
+
+<a id="ref-8ac9ba13118a86614147"></a>
+
+## CLOSE
+
+Stable identifier · [nova.ipc.datagrammes.CLOSE](index.en.html#id=nova.ipc.datagrammes.CLOSE)
+
+### NovaOS revision · v0.25.0-udp-lab · datagrammes · x86\_64+aarch64
+
+- **System or platform** · NovaOS
+- **Component** · NovaOS
+- **Catalogue module** · datagrammes
+- **Domain** · Networking and protocols
+- **Entry kind** · message
+- **Architectures in the documented profile** · x86\_64+aarch64
+- **Edition source** · NovaOS revision
+- **Observed edition** · v0.25.0-udp-lab
+- **Availability evidence** · Laboratory
+- Not documented in the catalogue — Documented library or framework.
+
+- **Catalogue or wire notation**
+
+  ```
+  CLOSE = 9 (u8)
+  ```
+- **Availability profile and conditions** · udp-lab / QEMU
+- **Source restrictions or metadata** · session SEND/RECEIVE; socket RX/TX
+- Not documented in the catalogue — Functional description, Documented signature or declaration, Declared parameters or inputs, Documented return type, value or outputs, Documented error codes, Usage example.
+
+- **Lifecycle version axis** · NovaOS
+- **Lifecycle state** · Pre-stable
+- Not documented in the catalogue — Introduction version, First effective availability, Stabilization version, Deprecation version, Deprecation date, Planned removal version, Actual removal version, Replacement API, Planned target.
+
+- **Corresponding or candidate native API** · [nova.network.udp-close](https://github.com/NaviStorm/NovaOS/blob/accf28479ba381577ac6ab9e572b28e95fdbc26c/novaOS/docs/api-publiques/registre.csv#L81) (Registry at the linked revision, with no corresponding historical card. The row status does not establish availability in this edition.)
+- **NovaOS native or adapter implementation** · Laboratory
+- **NovaOS native or adapter qualification** · qemu-both-lab
+- Not documented in the catalogue — Equivalence assessment, Porting contract differences.
+
+- **Official reference** · <https://api.github.com/repos/NaviStorm/NovaOS/git/blobs/6172cfe3d64fa33b6e1108725fd1a766fc77aa49>
+- **Observation provenance** · sha256:693d67a234694f971b06366d16a40b9f68183220587fbdb1731596998866b69d:novaOS/abi/udp.rs
+
+
 <a id="ref-3b6cd456dcc49a4ab633"></a>
 
 ## CLOSE
@@ -1840,6 +2421,88 @@ Stable identifier · [nova.ipc.fichiers.CLOSE](index.en.html#id=nova.ipc.fichier
 
 - **Official reference** · <https://github.com/NaviStorm/NovaOS/blob/1ea146d1a4451cac5ef9698f00f3efb0894053c9/novaOS/abi/files.rs>
 - **Observation provenance** · 1ea146d1a4451cac5ef9698f00f3efb0894053c9:novaOS/abi/files.rs
+
+
+<a id="ref-a0249807d4b0ca7da752"></a>
+
+## CLOSE
+
+Stable identifier · [nova.ipc.flux\_tcp.CLOSE](index.en.html#id=nova.ipc.flux_tcp.CLOSE)
+
+### NovaOS revision · v0.25.0-tcp-lab · flux\_tcp · x86\_64+aarch64
+
+- **System or platform** · NovaOS
+- **Component** · NovaOS
+- **Catalogue module** · flux\_tcp
+- **Domain** · Networking and protocols
+- **Entry kind** · message
+- **Architectures in the documented profile** · x86\_64+aarch64
+- **Edition source** · NovaOS revision
+- **Observed edition** · v0.25.0-tcp-lab
+- **Availability evidence** · Laboratory
+- Not documented in the catalogue — Documented library or framework.
+
+- **Catalogue or wire notation**
+
+  ```
+  pub const CLOSE: u8 = 9;
+  ```
+- **Availability profile and conditions** · tcp-lab / QEMU
+- **Source restrictions or metadata** · session SEND/RECEIVE; socket RX/TX
+- Not documented in the catalogue — Functional description, Documented signature or declaration, Declared parameters or inputs, Documented return type, value or outputs, Documented error codes, Usage example.
+
+- **Lifecycle version axis** · NovaOS
+- **Lifecycle state** · Pre-stable
+- Not documented in the catalogue — Introduction version, First effective availability, Stabilization version, Deprecation version, Deprecation date, Planned removal version, Actual removal version, Replacement API, Planned target.
+
+- **Corresponding or candidate native API** · [nova.network.tcp-close](https://github.com/NaviStorm/NovaOS/blob/accf28479ba381577ac6ab9e572b28e95fdbc26c/novaOS/docs/api-publiques/registre.csv#L231) (Registry at the linked revision, with no corresponding historical card. The row status does not establish availability in this edition.)
+- **NovaOS native or adapter implementation** · Laboratory
+- **NovaOS native or adapter qualification** · qemu-both-lab
+- Not documented in the catalogue — Equivalence assessment, Porting contract differences.
+
+- **Official reference** · <https://api.github.com/repos/NaviStorm/NovaOS/git/blobs/46e3de49198649a16277d36056d3b6b1852a1c23>
+- **Observation provenance** · sha256:2babd96f025f8343680dc59cf2296eb60289761926682de38bc5cc194643a46c:novaOS/abi/tcp.rs
+
+
+<a id="ref-9388f1f12a440b8eea89"></a>
+
+## COMMIT
+
+Stable identifier · [nova.ipc.configuration\_ip.COMMIT](index.en.html#id=nova.ipc.configuration_ip.COMMIT)
+
+### NovaOS revision · v0.25.0-config-lab · configuration\_ip · x86\_64+aarch64
+
+- **System or platform** · NovaOS
+- **Component** · NovaOS
+- **Catalogue module** · configuration\_ip
+- **Domain** · Networking and protocols
+- **Entry kind** · message
+- **Architectures in the documented profile** · x86\_64+aarch64
+- **Edition source** · NovaOS revision
+- **Observed edition** · v0.25.0-config-lab
+- **Availability evidence** · Laboratory
+- Not documented in the catalogue — Documented library or framework.
+
+- **Catalogue or wire notation**
+
+  ```
+  pub const COMMIT: u8 = 9;
+  ```
+- **Availability profile and conditions** · config-lab / QEMU
+- **Source restrictions or metadata** · session SEND/RECEIVE; CONFIGURE
+- Not documented in the catalogue — Functional description, Documented signature or declaration, Declared parameters or inputs, Documented return type, value or outputs, Documented error codes, Usage example.
+
+- **Lifecycle version axis** · NovaOS
+- **Lifecycle state** · Pre-stable
+- Not documented in the catalogue — Introduction version, First effective availability, Stabilization version, Deprecation version, Deprecation date, Planned removal version, Actual removal version, Replacement API, Planned target.
+
+- **Corresponding or candidate native API** · [nova.network.config-commit](https://github.com/NaviStorm/NovaOS/blob/accf28479ba381577ac6ab9e572b28e95fdbc26c/novaOS/docs/api-publiques/registre.csv#L244) (Registry at the linked revision, with no corresponding historical card. The row status does not establish availability in this edition.)
+- **NovaOS native or adapter implementation** · Laboratory
+- **NovaOS native or adapter qualification** · qemu-both-lab
+- Not documented in the catalogue — Equivalence assessment, Porting contract differences.
+
+- **Official reference** · <https://api.github.com/repos/NaviStorm/NovaOS/git/blobs/1d7d228f2161ca3d725242af5e8078d48bfaae55>
+- **Observation provenance** · sha256:980a2c60a51a6abed261d7a6371a10001cdce1836ab609d92c2e74b6ca318882:novaOS/abi/net\_config.rs
 
 
 <a id="ref-15462a47df889f3b49a2"></a>
@@ -2098,6 +2761,47 @@ Stable identifier · [nova.ipc.cache.COMPLETE](index.en.html#id=nova.ipc.cache.C
 - **Observation provenance** · 1ea146d1a4451cac5ef9698f00f3efb0894053c9:novaOS/abi/cache.rs
 
 
+<a id="ref-5c833d6502747450bf03"></a>
+
+## CONNECT
+
+Stable identifier · [nova.ipc.flux\_tcp.CONNECT](index.en.html#id=nova.ipc.flux_tcp.CONNECT)
+
+### NovaOS revision · v0.25.0-tcp-lab · flux\_tcp · x86\_64+aarch64
+
+- **System or platform** · NovaOS
+- **Component** · NovaOS
+- **Catalogue module** · flux\_tcp
+- **Domain** · Networking and protocols
+- **Entry kind** · message
+- **Architectures in the documented profile** · x86\_64+aarch64
+- **Edition source** · NovaOS revision
+- **Observed edition** · v0.25.0-tcp-lab
+- **Availability evidence** · Laboratory
+- Not documented in the catalogue — Documented library or framework.
+
+- **Catalogue or wire notation**
+
+  ```
+  pub const CONNECT: u8 = 5;
+  ```
+- **Availability profile and conditions** · tcp-lab / QEMU
+- **Source restrictions or metadata** · session SEND/RECEIVE; socket RX/TX
+- Not documented in the catalogue — Functional description, Documented signature or declaration, Declared parameters or inputs, Documented return type, value or outputs, Documented error codes, Usage example.
+
+- **Lifecycle version axis** · NovaOS
+- **Lifecycle state** · Pre-stable
+- Not documented in the catalogue — Introduction version, First effective availability, Stabilization version, Deprecation version, Deprecation date, Planned removal version, Actual removal version, Replacement API, Planned target.
+
+- **Corresponding or candidate native API** · [nova.network.tcp-connect](https://github.com/NaviStorm/NovaOS/blob/accf28479ba381577ac6ab9e572b28e95fdbc26c/novaOS/docs/api-publiques/registre.csv#L227) (Registry at the linked revision, with no corresponding historical card. The row status does not establish availability in this edition.)
+- **NovaOS native or adapter implementation** · Laboratory
+- **NovaOS native or adapter qualification** · qemu-both-lab
+- Not documented in the catalogue — Equivalence assessment, Porting contract differences.
+
+- **Official reference** · <https://api.github.com/repos/NaviStorm/NovaOS/git/blobs/46e3de49198649a16277d36056d3b6b1852a1c23>
+- **Observation provenance** · sha256:2babd96f025f8343680dc59cf2296eb60289761926682de38bc5cc194643a46c:novaOS/abi/tcp.rs
+
+
 <a id="ref-26cedeebb5256169267c"></a>
 
 ## CONSOLE
@@ -2247,6 +2951,47 @@ Stable identifier · [nova.sys.CONSOLE](index.en.html#id=nova.sys.CONSOLE)
 
 - **Official reference** · <https://github.com/NaviStorm/NovaOS/blob/1ea146d1a4451cac5ef9698f00f3efb0894053c9/novaOS/abi/syscalls.toml>
 - **Observation provenance** · 1ea146d1a4451cac5ef9698f00f3efb0894053c9:novaOS/abi/syscalls.toml
+
+
+<a id="ref-7cabe4a81fd45474be80"></a>
+
+## CONSUME
+
+Stable identifier · [nova.ipc.datagrammes.CONSUME](index.en.html#id=nova.ipc.datagrammes.CONSUME)
+
+### NovaOS revision · v0.25.0-udp-lab · datagrammes · x86\_64+aarch64
+
+- **System or platform** · NovaOS
+- **Component** · NovaOS
+- **Catalogue module** · datagrammes
+- **Domain** · Networking and protocols
+- **Entry kind** · message
+- **Architectures in the documented profile** · x86\_64+aarch64
+- **Edition source** · NovaOS revision
+- **Observed edition** · v0.25.0-udp-lab
+- **Availability evidence** · Laboratory
+- Not documented in the catalogue — Documented library or framework.
+
+- **Catalogue or wire notation**
+
+  ```
+  CONSUME = 8 (u8)
+  ```
+- **Availability profile and conditions** · udp-lab / QEMU
+- **Source restrictions or metadata** · session SEND/RECEIVE; socket RX/TX
+- Not documented in the catalogue — Functional description, Documented signature or declaration, Declared parameters or inputs, Documented return type, value or outputs, Documented error codes, Usage example.
+
+- **Lifecycle version axis** · NovaOS
+- **Lifecycle state** · Pre-stable
+- Not documented in the catalogue — Introduction version, First effective availability, Stabilization version, Deprecation version, Deprecation date, Planned removal version, Actual removal version, Replacement API, Planned target.
+
+- **Corresponding or candidate native API** · [nova.network.udp-recv-from](https://github.com/NaviStorm/NovaOS/blob/accf28479ba381577ac6ab9e572b28e95fdbc26c/novaOS/docs/api-publiques/registre.csv#L79) (Registry at the linked revision, with no corresponding historical card. The row status does not establish availability in this edition.)
+- **NovaOS native or adapter implementation** · Laboratory
+- **NovaOS native or adapter qualification** · qemu-both-lab
+- Not documented in the catalogue — Equivalence assessment, Porting contract differences.
+
+- **Official reference** · <https://api.github.com/repos/NaviStorm/NovaOS/git/blobs/6172cfe3d64fa33b6e1108725fd1a766fc77aa49>
+- **Observation provenance** · sha256:693d67a234694f971b06366d16a40b9f68183220587fbdb1731596998866b69d:novaOS/abi/udp.rs
 
 
 <a id="ref-e6552c180930209d360e"></a>
@@ -3191,6 +3936,47 @@ Stable identifier · [nova.cpu.utilization](index.en.html#id=nova.cpu.utilizatio
 
 - **Official reference** · <https://github.com/NaviStorm/NovaOS/blob/cc4f80099881c580d7c8d3632b55a0ee641fa7be/novaOS/docs/api-publiques/registre.csv>
 - **Observation provenance** · cc4f80099881c580d7c8d3632b55a0ee641fa7be:novaOS/docs/api-publiques/registre.csv
+
+
+<a id="ref-14c440f4ba427e437cd6"></a>
+
+## CREATE
+
+Stable identifier · [nova.ipc.datagrammes.CREATE](index.en.html#id=nova.ipc.datagrammes.CREATE)
+
+### NovaOS revision · v0.25.0-udp-lab · datagrammes · x86\_64+aarch64
+
+- **System or platform** · NovaOS
+- **Component** · NovaOS
+- **Catalogue module** · datagrammes
+- **Domain** · Networking and protocols
+- **Entry kind** · message
+- **Architectures in the documented profile** · x86\_64+aarch64
+- **Edition source** · NovaOS revision
+- **Observed edition** · v0.25.0-udp-lab
+- **Availability evidence** · Laboratory
+- Not documented in the catalogue — Documented library or framework.
+
+- **Catalogue or wire notation**
+
+  ```
+  CREATE = 1 (u8)
+  ```
+- **Availability profile and conditions** · udp-lab / QEMU
+- **Source restrictions or metadata** · session SEND/RECEIVE; socket RX/TX
+- Not documented in the catalogue — Functional description, Documented signature or declaration, Declared parameters or inputs, Documented return type, value or outputs, Documented error codes, Usage example.
+
+- **Lifecycle version axis** · NovaOS
+- **Lifecycle state** · Pre-stable
+- Not documented in the catalogue — Introduction version, First effective availability, Stabilization version, Deprecation version, Deprecation date, Planned removal version, Actual removal version, Replacement API, Planned target.
+
+- **Corresponding or candidate native API** · [nova.network.udp-create](https://github.com/NaviStorm/NovaOS/blob/accf28479ba381577ac6ab9e572b28e95fdbc26c/novaOS/docs/api-publiques/registre.csv#L76) (Registry at the linked revision, with no corresponding historical card. The row status does not establish availability in this edition.)
+- **NovaOS native or adapter implementation** · Laboratory
+- **NovaOS native or adapter qualification** · qemu-both-lab
+- Not documented in the catalogue — Equivalence assessment, Porting contract differences.
+
+- **Official reference** · <https://api.github.com/repos/NaviStorm/NovaOS/git/blobs/6172cfe3d64fa33b6e1108725fd1a766fc77aa49>
+- **Observation provenance** · sha256:693d67a234694f971b06366d16a40b9f68183220587fbdb1731596998866b69d:novaOS/abi/udp.rs
 
 
 <a id="ref-2fcbc6008a771bbb4902"></a>
@@ -4803,6 +5589,47 @@ Stable identifier · [nova.ipc.fichiers.DIR\_OPEN](index.en.html#id=nova.ipc.fic
 - **Observation provenance** · 1ea146d1a4451cac5ef9698f00f3efb0894053c9:novaOS/abi/files.rs
 
 
+<a id="ref-9bd191a16ca0c733c2d1"></a>
+
+## DISARM
+
+Stable identifier · [nova.ipc.datagrammes.DISARM](index.en.html#id=nova.ipc.datagrammes.DISARM)
+
+### NovaOS revision · v0.25.0-udp-lab · datagrammes · x86\_64+aarch64
+
+- **System or platform** · NovaOS
+- **Component** · NovaOS
+- **Catalogue module** · datagrammes
+- **Domain** · Networking and protocols
+- **Entry kind** · message
+- **Architectures in the documented profile** · x86\_64+aarch64
+- **Edition source** · NovaOS revision
+- **Observed edition** · v0.25.0-udp-lab
+- **Availability evidence** · Laboratory
+- Not documented in the catalogue — Documented library or framework.
+
+- **Catalogue or wire notation**
+
+  ```
+  DISARM = 12 (u8)
+  ```
+- **Availability profile and conditions** · udp-lab / QEMU
+- **Source restrictions or metadata** · session SEND/RECEIVE; socket RX/TX
+- Not documented in the catalogue — Functional description, Documented signature or declaration, Declared parameters or inputs, Documented return type, value or outputs, Documented error codes, Usage example.
+
+- **Lifecycle version axis** · NovaOS
+- **Lifecycle state** · Pre-stable
+- Not documented in the catalogue — Introduction version, First effective availability, Stabilization version, Deprecation version, Deprecation date, Planned removal version, Actual removal version, Replacement API, Planned target.
+
+- **Corresponding or candidate native API** · [nova.network.udp-recv-from](https://github.com/NaviStorm/NovaOS/blob/accf28479ba381577ac6ab9e572b28e95fdbc26c/novaOS/docs/api-publiques/registre.csv#L79) (Registry at the linked revision, with no corresponding historical card. The row status does not establish availability in this edition.)
+- **NovaOS native or adapter implementation** · Laboratory
+- **NovaOS native or adapter qualification** · qemu-both-lab
+- Not documented in the catalogue — Equivalence assessment, Porting contract differences.
+
+- **Official reference** · <https://api.github.com/repos/NaviStorm/NovaOS/git/blobs/6172cfe3d64fa33b6e1108725fd1a766fc77aa49>
+- **Observation provenance** · sha256:693d67a234694f971b06366d16a40b9f68183220587fbdb1731596998866b69d:novaOS/abi/udp.rs
+
+
 <a id="ref-03260cc4eae0a737de1d"></a>
 
 ## DISCOVER
@@ -4928,6 +5755,47 @@ Stable identifier · [nova.ipc.bloc.DISCOVER](index.en.html#id=nova.ipc.bloc.DIS
 
 - **Official reference** · <https://github.com/NaviStorm/NovaOS/blob/1ea146d1a4451cac5ef9698f00f3efb0894053c9/novaOS/abi/block.rs>
 - **Observation provenance** · 1ea146d1a4451cac5ef9698f00f3efb0894053c9:novaOS/abi/block.rs
+
+
+<a id="ref-d8cfa2cab19d316dd4a6"></a>
+
+## DISCOVER
+
+Stable identifier · [nova.ipc.configuration\_ip.DISCOVER](index.en.html#id=nova.ipc.configuration_ip.DISCOVER)
+
+### NovaOS revision · v0.25.0-config-lab · configuration\_ip · x86\_64+aarch64
+
+- **System or platform** · NovaOS
+- **Component** · NovaOS
+- **Catalogue module** · configuration\_ip
+- **Domain** · Networking and protocols
+- **Entry kind** · message
+- **Architectures in the documented profile** · x86\_64+aarch64
+- **Edition source** · NovaOS revision
+- **Observed edition** · v0.25.0-config-lab
+- **Availability evidence** · Laboratory
+- Not documented in the catalogue — Documented library or framework.
+
+- **Catalogue or wire notation**
+
+  ```
+  pub const DISCOVER: u8 = 1;
+  ```
+- **Availability profile and conditions** · config-lab / QEMU
+- **Source restrictions or metadata** · session SEND/RECEIVE; canaux délégués
+- Not documented in the catalogue — Functional description, Documented signature or declaration, Declared parameters or inputs, Documented return type, value or outputs, Documented error codes, Usage example.
+
+- **Lifecycle version axis** · NovaOS
+- **Lifecycle state** · Pre-stable
+- Not documented in the catalogue — Introduction version, First effective availability, Stabilization version, Deprecation version, Deprecation date, Planned removal version, Actual removal version, Replacement API, Planned target.
+
+- **Corresponding or candidate native API** · [nova.network.config-discover](https://github.com/NaviStorm/NovaOS/blob/accf28479ba381577ac6ab9e572b28e95fdbc26c/novaOS/docs/api-publiques/registre.csv#L235) (Registry at the linked revision, with no corresponding historical card. The row status does not establish availability in this edition.)
+- **NovaOS native or adapter implementation** · Laboratory
+- **NovaOS native or adapter qualification** · qemu-both-lab
+- Not documented in the catalogue — Equivalence assessment, Porting contract differences.
+
+- **Official reference** · <https://api.github.com/repos/NaviStorm/NovaOS/git/blobs/1d7d228f2161ca3d725242af5e8078d48bfaae55>
+- **Observation provenance** · sha256:980a2c60a51a6abed261d7a6371a10001cdce1836ab609d92c2e74b6ca318882:novaOS/abi/net\_config.rs
 
 
 <a id="ref-666fe2fc274f9f9a2800"></a>
@@ -8483,6 +9351,129 @@ Stable identifier · [nova.sys.INFO](index.en.html#id=nova.sys.INFO)
 
 - **Official reference** · <https://github.com/NaviStorm/NovaOS/blob/1ea146d1a4451cac5ef9698f00f3efb0894053c9/novaOS/abi/syscalls.toml>
 - **Observation provenance** · 1ea146d1a4451cac5ef9698f00f3efb0894053c9:novaOS/abi/syscalls.toml
+
+
+<a id="ref-b7331b960ab921f1bb93"></a>
+
+## INSTALL
+
+Stable identifier · [nova.ipc.configuration\_ip.INSTALL](index.en.html#id=nova.ipc.configuration_ip.INSTALL)
+
+### NovaOS revision · v0.25.0-config-lab · configuration\_ip · x86\_64+aarch64
+
+- **System or platform** · NovaOS
+- **Component** · NovaOS
+- **Catalogue module** · configuration\_ip
+- **Domain** · Networking and protocols
+- **Entry kind** · message
+- **Architectures in the documented profile** · x86\_64+aarch64
+- **Edition source** · NovaOS revision
+- **Observed edition** · v0.25.0-config-lab
+- **Availability evidence** · Laboratory
+- Not documented in the catalogue — Documented library or framework.
+
+- **Catalogue or wire notation**
+
+  ```
+  pub const INSTALL: u8 = 7;
+  ```
+- **Availability profile and conditions** · config-lab / QEMU
+- **Source restrictions or metadata** · session SEND/RECEIVE; CONFIGURE
+- Not documented in the catalogue — Functional description, Documented signature or declaration, Declared parameters or inputs, Documented return type, value or outputs, Documented error codes, Usage example.
+
+- **Lifecycle version axis** · NovaOS
+- **Lifecycle state** · Pre-stable
+- Not documented in the catalogue — Introduction version, First effective availability, Stabilization version, Deprecation version, Deprecation date, Planned removal version, Actual removal version, Replacement API, Planned target.
+
+- **Corresponding or candidate native API** · [nova.network.config-install](https://github.com/NaviStorm/NovaOS/blob/accf28479ba381577ac6ab9e572b28e95fdbc26c/novaOS/docs/api-publiques/registre.csv#L242) (Registry at the linked revision, with no corresponding historical card. The row status does not establish availability in this edition.)
+- **NovaOS native or adapter implementation** · Laboratory
+- **NovaOS native or adapter qualification** · qemu-both-lab
+- Not documented in the catalogue — Equivalence assessment, Porting contract differences.
+
+- **Official reference** · <https://api.github.com/repos/NaviStorm/NovaOS/git/blobs/1d7d228f2161ca3d725242af5e8078d48bfaae55>
+- **Observation provenance** · sha256:980a2c60a51a6abed261d7a6371a10001cdce1836ab609d92c2e74b6ca318882:novaOS/abi/net\_config.rs
+
+
+<a id="ref-608220cb25e126b2a1a5"></a>
+
+## INTERFACE4
+
+Stable identifier · [nova.ipc.configuration\_ip.INTERFACE4](index.en.html#id=nova.ipc.configuration_ip.INTERFACE4)
+
+### NovaOS revision · v0.25.0-config-lab · configuration\_ip · x86\_64+aarch64
+
+- **System or platform** · NovaOS
+- **Component** · NovaOS
+- **Catalogue module** · configuration\_ip
+- **Domain** · Networking and protocols
+- **Entry kind** · message
+- **Architectures in the documented profile** · x86\_64+aarch64
+- **Edition source** · NovaOS revision
+- **Observed edition** · v0.25.0-config-lab
+- **Availability evidence** · Laboratory
+- Not documented in the catalogue — Documented library or framework.
+
+- **Catalogue or wire notation**
+
+  ```
+  pub const INTERFACE4: u8 = 2;
+  ```
+- **Availability profile and conditions** · config-lab / QEMU
+- **Source restrictions or metadata** · session SEND/RECEIVE; OBSERVE
+- Not documented in the catalogue — Functional description, Documented signature or declaration, Declared parameters or inputs, Documented return type, value or outputs, Documented error codes, Usage example.
+
+- **Lifecycle version axis** · NovaOS
+- **Lifecycle state** · Pre-stable
+- Not documented in the catalogue — Introduction version, First effective availability, Stabilization version, Deprecation version, Deprecation date, Planned removal version, Actual removal version, Replacement API, Planned target.
+
+- **Corresponding or candidate native API** · [nova.network.config-interface](https://github.com/NaviStorm/NovaOS/blob/accf28479ba381577ac6ab9e572b28e95fdbc26c/novaOS/docs/api-publiques/registre.csv#L238) (Registry at the linked revision, with no corresponding historical card. The row status does not establish availability in this edition.)
+- **NovaOS native or adapter implementation** · Laboratory
+- **NovaOS native or adapter qualification** · qemu-both-lab
+- Not documented in the catalogue — Equivalence assessment, Porting contract differences.
+
+- **Official reference** · <https://api.github.com/repos/NaviStorm/NovaOS/git/blobs/1d7d228f2161ca3d725242af5e8078d48bfaae55>
+- **Observation provenance** · sha256:980a2c60a51a6abed261d7a6371a10001cdce1836ab609d92c2e74b6ca318882:novaOS/abi/net\_config.rs
+
+
+<a id="ref-195f3e1ecff86bbeb85a"></a>
+
+## INTERFACE6
+
+Stable identifier · [nova.ipc.configuration\_ip.INTERFACE6](index.en.html#id=nova.ipc.configuration_ip.INTERFACE6)
+
+### NovaOS revision · v0.25.0-config-lab · configuration\_ip · x86\_64+aarch64
+
+- **System or platform** · NovaOS
+- **Component** · NovaOS
+- **Catalogue module** · configuration\_ip
+- **Domain** · Networking and protocols
+- **Entry kind** · message
+- **Architectures in the documented profile** · x86\_64+aarch64
+- **Edition source** · NovaOS revision
+- **Observed edition** · v0.25.0-config-lab
+- **Availability evidence** · Laboratory
+- Not documented in the catalogue — Documented library or framework.
+
+- **Catalogue or wire notation**
+
+  ```
+  pub const INTERFACE6: u8 = 3;
+  ```
+- **Availability profile and conditions** · config-lab / QEMU
+- **Source restrictions or metadata** · session SEND/RECEIVE; OBSERVE
+- Not documented in the catalogue — Functional description, Documented signature or declaration, Declared parameters or inputs, Documented return type, value or outputs, Documented error codes, Usage example.
+
+- **Lifecycle version axis** · NovaOS
+- **Lifecycle state** · Pre-stable
+- Not documented in the catalogue — Introduction version, First effective availability, Stabilization version, Deprecation version, Deprecation date, Planned removal version, Actual removal version, Replacement API, Planned target.
+
+- **Corresponding or candidate native API** · [nova.network.config-interface](https://github.com/NaviStorm/NovaOS/blob/accf28479ba381577ac6ab9e572b28e95fdbc26c/novaOS/docs/api-publiques/registre.csv#L238) (Registry at the linked revision, with no corresponding historical card. The row status does not establish availability in this edition.)
+- **NovaOS native or adapter implementation** · Laboratory
+- **NovaOS native or adapter qualification** · qemu-both-lab
+- Not documented in the catalogue — Equivalence assessment, Porting contract differences.
+
+- **Official reference** · <https://api.github.com/repos/NaviStorm/NovaOS/git/blobs/1d7d228f2161ca3d725242af5e8078d48bfaae55>
+- **Observation provenance** · sha256:980a2c60a51a6abed261d7a6371a10001cdce1836ab609d92c2e74b6ca318882:novaOS/abi/net\_config.rs
 
 
 <a id="ref-267ea2e89f9a48e695d8"></a>
@@ -13177,6 +14168,88 @@ Stable identifier · [nova.keystore.use](index.en.html#id=nova.keystore.use)
 - **Observation provenance** · cc4f80099881c580d7c8d3632b55a0ee641fa7be:novaOS/docs/api-publiques/registre.csv
 
 
+<a id="ref-cee6fecc0a0c19281dd2"></a>
+
+## LEASE
+
+Stable identifier · [nova.ipc.reseau\_automatique.LEASE](index.en.html#id=nova.ipc.reseau_automatique.LEASE)
+
+### NovaOS revision · v0.25.0-auto-lab · reseau\_automatique · x86\_64+aarch64
+
+- **System or platform** · NovaOS
+- **Component** · NovaOS
+- **Catalogue module** · reseau\_automatique
+- **Domain** · Networking and protocols
+- **Entry kind** · message
+- **Architectures in the documented profile** · x86\_64+aarch64
+- **Edition source** · NovaOS revision
+- **Observed edition** · v0.25.0-auto-lab
+- **Availability evidence** · Laboratory
+- Not documented in the catalogue — Documented library or framework.
+
+- **Catalogue or wire notation**
+
+  ```
+  pub const LEASE: u8 = 1;
+  ```
+- **Availability profile and conditions** · auto-lab / QEMU
+- **Source restrictions or metadata** · OBSERVE
+- Not documented in the catalogue — Functional description, Documented signature or declaration, Declared parameters or inputs, Documented return type, value or outputs, Documented error codes, Usage example.
+
+- **Lifecycle version axis** · NovaOS
+- **Lifecycle state** · Pre-stable
+- Not documented in the catalogue — Introduction version, First effective availability, Stabilization version, Deprecation version, Deprecation date, Planned removal version, Actual removal version, Replacement API, Planned target.
+
+- **Corresponding or candidate native API** · [nova.network.auto-lease](https://github.com/NaviStorm/NovaOS/blob/accf28479ba381577ac6ab9e572b28e95fdbc26c/novaOS/docs/api-publiques/registre.csv#L251) (Registry at the linked revision, with no corresponding historical card. The row status does not establish availability in this edition.)
+- **NovaOS native or adapter implementation** · Laboratory
+- **NovaOS native or adapter qualification** · qemu-both-lab
+- Not documented in the catalogue — Equivalence assessment, Porting contract differences.
+
+- **Official reference** · <https://api.github.com/repos/NaviStorm/NovaOS/git/blobs/5bd04a59f64794772f78b668db608bf3da10674a>
+- **Observation provenance** · sha256:036521f02154bb98349bee7c14b71402bb50c5e100939e776f1d8337ac4127ae:novaOS/abi/net\_auto.rs
+
+
+<a id="ref-694b76550cd3573eae82"></a>
+
+## LISTEN
+
+Stable identifier · [nova.ipc.flux\_tcp.LISTEN](index.en.html#id=nova.ipc.flux_tcp.LISTEN)
+
+### NovaOS revision · v0.25.0-tcp-lab · flux\_tcp · x86\_64+aarch64
+
+- **System or platform** · NovaOS
+- **Component** · NovaOS
+- **Catalogue module** · flux\_tcp
+- **Domain** · Networking and protocols
+- **Entry kind** · message
+- **Architectures in the documented profile** · x86\_64+aarch64
+- **Edition source** · NovaOS revision
+- **Observed edition** · v0.25.0-tcp-lab
+- **Availability evidence** · Laboratory
+- Not documented in the catalogue — Documented library or framework.
+
+- **Catalogue or wire notation**
+
+  ```
+  pub const LISTEN: u8 = 3;
+  ```
+- **Availability profile and conditions** · tcp-lab / QEMU
+- **Source restrictions or metadata** · session SEND/RECEIVE; socket RX/TX
+- Not documented in the catalogue — Functional description, Documented signature or declaration, Declared parameters or inputs, Documented return type, value or outputs, Documented error codes, Usage example.
+
+- **Lifecycle version axis** · NovaOS
+- **Lifecycle state** · Pre-stable
+- Not documented in the catalogue — Introduction version, First effective availability, Stabilization version, Deprecation version, Deprecation date, Planned removal version, Actual removal version, Replacement API, Planned target.
+
+- **Corresponding or candidate native API** · [nova.network.tcp-listen](https://github.com/NaviStorm/NovaOS/blob/accf28479ba381577ac6ab9e572b28e95fdbc26c/novaOS/docs/api-publiques/registre.csv#L225) (Registry at the linked revision, with no corresponding historical card. The row status does not establish availability in this edition.)
+- **NovaOS native or adapter implementation** · Laboratory
+- **NovaOS native or adapter qualification** · qemu-both-lab
+- Not documented in the catalogue — Equivalence assessment, Porting contract differences.
+
+- **Official reference** · <https://api.github.com/repos/NaviStorm/NovaOS/git/blobs/46e3de49198649a16277d36056d3b6b1852a1c23>
+- **Observation provenance** · sha256:2babd96f025f8343680dc59cf2296eb60289761926682de38bc5cc194643a46c:novaOS/abi/tcp.rs
+
+
 <a id="ref-d85758b9fb9229ce74b3"></a>
 
 ## LOCATE
@@ -13302,6 +14375,47 @@ Stable identifier · [nova.ipc.edition.LOCATE](index.en.html#id=nova.ipc.edition
 
 - **Official reference** · <https://github.com/NaviStorm/NovaOS/blob/1ea146d1a4451cac5ef9698f00f3efb0894053c9/components/libraries/vi_wire.rs>
 - **Observation provenance** · 1ea146d1a4451cac5ef9698f00f3efb0894053c9:components/libraries/vi\_wire.rs
+
+
+<a id="ref-2f66ccb023ce3ed354fe"></a>
+
+## LOOKUP
+
+Stable identifier · [nova.ipc.reseau\_automatique.LOOKUP](index.en.html#id=nova.ipc.reseau_automatique.LOOKUP)
+
+### NovaOS revision · v0.25.0-auto-lab · reseau\_automatique · x86\_64+aarch64
+
+- **System or platform** · NovaOS
+- **Component** · NovaOS
+- **Catalogue module** · reseau\_automatique
+- **Domain** · Networking and protocols
+- **Entry kind** · message
+- **Architectures in the documented profile** · x86\_64+aarch64
+- **Edition source** · NovaOS revision
+- **Observed edition** · v0.25.0-auto-lab
+- **Availability evidence** · Laboratory
+- Not documented in the catalogue — Documented library or framework.
+
+- **Catalogue or wire notation**
+
+  ```
+  pub const LOOKUP: u8 = 6;
+  ```
+- **Availability profile and conditions** · auto-lab / QEMU
+- **Source restrictions or metadata** · RESOLVE
+- Not documented in the catalogue — Functional description, Documented signature or declaration, Declared parameters or inputs, Documented return type, value or outputs, Documented error codes, Usage example.
+
+- **Lifecycle version axis** · NovaOS
+- **Lifecycle state** · Pre-stable
+- Not documented in the catalogue — Introduction version, First effective availability, Stabilization version, Deprecation version, Deprecation date, Planned removal version, Actual removal version, Replacement API, Planned target.
+
+- **Corresponding or candidate native API** · [nova.network.auto-resolve](https://github.com/NaviStorm/NovaOS/blob/accf28479ba381577ac6ab9e572b28e95fdbc26c/novaOS/docs/api-publiques/registre.csv#L257) (Registry at the linked revision, with no corresponding historical card. The row status does not establish availability in this edition.)
+- **NovaOS native or adapter implementation** · Laboratory
+- **NovaOS native or adapter qualification** · qemu-both-lab
+- Not documented in the catalogue — Equivalence assessment, Porting contract differences.
+
+- **Official reference** · <https://api.github.com/repos/NaviStorm/NovaOS/git/blobs/5bd04a59f64794772f78b668db608bf3da10674a>
+- **Observation provenance** · sha256:036521f02154bb98349bee7c14b71402bb50c5e100939e776f1d8337ac4127ae:novaOS/abi/net\_auto.rs
 
 
 <a id="ref-ebedbe4e62738108cb38"></a>
@@ -14556,6 +15670,129 @@ Stable identifier · [nova.ipc.edition.NAME](index.en.html#id=nova.ipc.edition.N
 
 - **Official reference** · <https://github.com/NaviStorm/NovaOS/blob/1ea146d1a4451cac5ef9698f00f3efb0894053c9/components/libraries/vi_wire.rs>
 - **Observation provenance** · 1ea146d1a4451cac5ef9698f00f3efb0894053c9:components/libraries/vi\_wire.rs
+
+
+<a id="ref-97173c2b859346d935dc"></a>
+
+## NAME\_END
+
+Stable identifier · [nova.ipc.reseau\_automatique.NAME\_END](index.en.html#id=nova.ipc.reseau_automatique.NAME_END)
+
+### NovaOS revision · v0.25.0-auto-lab · reseau\_automatique · x86\_64+aarch64
+
+- **System or platform** · NovaOS
+- **Component** · NovaOS
+- **Catalogue module** · reseau\_automatique
+- **Domain** · Networking and protocols
+- **Entry kind** · message
+- **Architectures in the documented profile** · x86\_64+aarch64
+- **Edition source** · NovaOS revision
+- **Observed edition** · v0.25.0-auto-lab
+- **Availability evidence** · Laboratory
+- Not documented in the catalogue — Documented library or framework.
+
+- **Catalogue or wire notation**
+
+  ```
+  pub const NAME_END: u8 = 9;
+  ```
+- **Availability profile and conditions** · auto-lab / QEMU
+- **Source restrictions or metadata** · RESOLVE
+- Not documented in the catalogue — Functional description, Documented signature or declaration, Declared parameters or inputs, Documented return type, value or outputs, Documented error codes, Usage example.
+
+- **Lifecycle version axis** · NovaOS
+- **Lifecycle state** · Pre-stable
+- Not documented in the catalogue — Introduction version, First effective availability, Stabilization version, Deprecation version, Deprecation date, Planned removal version, Actual removal version, Replacement API, Planned target.
+
+- **Corresponding or candidate native API** · [nova.network.auto-resolve](https://github.com/NaviStorm/NovaOS/blob/accf28479ba381577ac6ab9e572b28e95fdbc26c/novaOS/docs/api-publiques/registre.csv#L257) (Registry at the linked revision, with no corresponding historical card. The row status does not establish availability in this edition.)
+- **NovaOS native or adapter implementation** · Laboratory
+- **NovaOS native or adapter qualification** · qemu-both-lab
+- Not documented in the catalogue — Equivalence assessment, Porting contract differences.
+
+- **Official reference** · <https://api.github.com/repos/NaviStorm/NovaOS/git/blobs/5bd04a59f64794772f78b668db608bf3da10674a>
+- **Observation provenance** · sha256:036521f02154bb98349bee7c14b71402bb50c5e100939e776f1d8337ac4127ae:novaOS/abi/net\_auto.rs
+
+
+<a id="ref-3a760fc10b7f7fbd89a2"></a>
+
+## NAME\_MORE
+
+Stable identifier · [nova.ipc.reseau\_automatique.NAME\_MORE](index.en.html#id=nova.ipc.reseau_automatique.NAME_MORE)
+
+### NovaOS revision · v0.25.0-auto-lab · reseau\_automatique · x86\_64+aarch64
+
+- **System or platform** · NovaOS
+- **Component** · NovaOS
+- **Catalogue module** · reseau\_automatique
+- **Domain** · Networking and protocols
+- **Entry kind** · message
+- **Architectures in the documented profile** · x86\_64+aarch64
+- **Edition source** · NovaOS revision
+- **Observed edition** · v0.25.0-auto-lab
+- **Availability evidence** · Laboratory
+- Not documented in the catalogue — Documented library or framework.
+
+- **Catalogue or wire notation**
+
+  ```
+  pub const NAME_MORE: u8 = 8;
+  ```
+- **Availability profile and conditions** · auto-lab / QEMU
+- **Source restrictions or metadata** · RESOLVE
+- Not documented in the catalogue — Functional description, Documented signature or declaration, Declared parameters or inputs, Documented return type, value or outputs, Documented error codes, Usage example.
+
+- **Lifecycle version axis** · NovaOS
+- **Lifecycle state** · Pre-stable
+- Not documented in the catalogue — Introduction version, First effective availability, Stabilization version, Deprecation version, Deprecation date, Planned removal version, Actual removal version, Replacement API, Planned target.
+
+- **Corresponding or candidate native API** · [nova.network.auto-resolve](https://github.com/NaviStorm/NovaOS/blob/accf28479ba381577ac6ab9e572b28e95fdbc26c/novaOS/docs/api-publiques/registre.csv#L257) (Registry at the linked revision, with no corresponding historical card. The row status does not establish availability in this edition.)
+- **NovaOS native or adapter implementation** · Laboratory
+- **NovaOS native or adapter qualification** · qemu-both-lab
+- Not documented in the catalogue — Equivalence assessment, Porting contract differences.
+
+- **Official reference** · <https://api.github.com/repos/NaviStorm/NovaOS/git/blobs/5bd04a59f64794772f78b668db608bf3da10674a>
+- **Observation provenance** · sha256:036521f02154bb98349bee7c14b71402bb50c5e100939e776f1d8337ac4127ae:novaOS/abi/net\_auto.rs
+
+
+<a id="ref-d7a73ae3fdbc5d1683ec"></a>
+
+## NAME\_START
+
+Stable identifier · [nova.ipc.reseau\_automatique.NAME\_START](index.en.html#id=nova.ipc.reseau_automatique.NAME_START)
+
+### NovaOS revision · v0.25.0-auto-lab · reseau\_automatique · x86\_64+aarch64
+
+- **System or platform** · NovaOS
+- **Component** · NovaOS
+- **Catalogue module** · reseau\_automatique
+- **Domain** · Networking and protocols
+- **Entry kind** · message
+- **Architectures in the documented profile** · x86\_64+aarch64
+- **Edition source** · NovaOS revision
+- **Observed edition** · v0.25.0-auto-lab
+- **Availability evidence** · Laboratory
+- Not documented in the catalogue — Documented library or framework.
+
+- **Catalogue or wire notation**
+
+  ```
+  pub const NAME_START: u8 = 7;
+  ```
+- **Availability profile and conditions** · auto-lab / QEMU
+- **Source restrictions or metadata** · RESOLVE
+- Not documented in the catalogue — Functional description, Documented signature or declaration, Declared parameters or inputs, Documented return type, value or outputs, Documented error codes, Usage example.
+
+- **Lifecycle version axis** · NovaOS
+- **Lifecycle state** · Pre-stable
+- Not documented in the catalogue — Introduction version, First effective availability, Stabilization version, Deprecation version, Deprecation date, Planned removal version, Actual removal version, Replacement API, Planned target.
+
+- **Corresponding or candidate native API** · [nova.network.auto-resolve](https://github.com/NaviStorm/NovaOS/blob/accf28479ba381577ac6ab9e572b28e95fdbc26c/novaOS/docs/api-publiques/registre.csv#L257) (Registry at the linked revision, with no corresponding historical card. The row status does not establish availability in this edition.)
+- **NovaOS native or adapter implementation** · Laboratory
+- **NovaOS native or adapter qualification** · qemu-both-lab
+- Not documented in the catalogue — Equivalence assessment, Porting contract differences.
+
+- **Official reference** · <https://api.github.com/repos/NaviStorm/NovaOS/git/blobs/5bd04a59f64794772f78b668db608bf3da10674a>
+- **Observation provenance** · sha256:036521f02154bb98349bee7c14b71402bb50c5e100939e776f1d8337ac4127ae:novaOS/abi/net\_auto.rs
 
 
 <a id="ref-9c8686bbc22c9d8fb2e4"></a>
@@ -16482,6 +17719,436 @@ Stable identifier · [nova.network.wireguard](index.en.html#id=nova.network.wire
 - **Observation provenance** · cc4f80099881c580d7c8d3632b55a0ee641fa7be:novaOS/docs/api-publiques/registre.csv
 
 
+<a id="ref-8da2ca5a7dd69addde8d"></a>
+
+## network::Frame::decode
+
+Stable identifier · [nova.sdk.rust.network::Frame::decode](index.en.html#id=nova.sdk.rust.network%3A%3AFrame%3A%3Adecode)
+
+### NovaOS revision · v0.25.0-config-lab · nova-system/network-rust · x86\_64+aarch64
+
+- **System or platform** · NovaOS
+- **Component** · NovaOS
+- **Catalogue module** · nova-system/network-rust
+- **Domain** · Networking and protocols
+- **Entry kind** · Method
+- **Architectures in the documented profile** · x86\_64+aarch64
+- **Edition source** · NovaOS revision
+- **Observed edition** · v0.25.0-config-lab
+- **Availability evidence** · Laboratory
+- Not documented in the catalogue — Documented library or framework.
+
+- **Documented signature or declaration**
+
+  ```
+  pub fn decode(b: &[u8]) -> Option<Self>
+  ```
+- **Declared parameters or inputs** · b: &amp;\[u8\]
+- **Documented return type, value or outputs** · Option&lt;Self&gt;
+- **Availability profile and conditions** · config-lab / QEMU
+- **Source restrictions or metadata** · mémoire locale du processus
+- Not documented in the catalogue — Functional description, Documented error codes, Usage example.
+
+- **Lifecycle version axis** · NovaOS
+- **Lifecycle state** · Pre-stable
+- Not documented in the catalogue — Introduction version, First effective availability, Stabilization version, Deprecation version, Deprecation date, Planned removal version, Actual removal version, Replacement API, Planned target.
+
+- **Corresponding or candidate native API** · [nova.network.config-frame](https://github.com/NaviStorm/NovaOS/blob/accf28479ba381577ac6ab9e572b28e95fdbc26c/novaOS/docs/api-publiques/registre.csv#L249) (Registry at the linked revision, with no corresponding historical card. The row status does not establish availability in this edition.)
+- **NovaOS native or adapter implementation** · Laboratory
+- **NovaOS native or adapter qualification** · qemu-both-lab
+- Not documented in the catalogue — Equivalence assessment, Porting contract differences.
+
+- **Official reference** · <https://api.github.com/repos/NaviStorm/NovaOS/git/blobs/1d7d228f2161ca3d725242af5e8078d48bfaae55>
+- **Observation provenance** · sha256:980a2c60a51a6abed261d7a6371a10001cdce1836ab609d92c2e74b6ca318882:novaOS/abi/net\_config.rs
+
+
+<a id="ref-3bc5a10112a158b73011"></a>
+
+## network::Frame::encode
+
+Stable identifier · [nova.sdk.rust.network::Frame::encode](index.en.html#id=nova.sdk.rust.network%3A%3AFrame%3A%3Aencode)
+
+### NovaOS revision · v0.25.0-config-lab · nova-system/network-rust · x86\_64+aarch64
+
+- **System or platform** · NovaOS
+- **Component** · NovaOS
+- **Catalogue module** · nova-system/network-rust
+- **Domain** · Networking and protocols
+- **Entry kind** · Method
+- **Architectures in the documented profile** · x86\_64+aarch64
+- **Edition source** · NovaOS revision
+- **Observed edition** · v0.25.0-config-lab
+- **Availability evidence** · Laboratory
+- Not documented in the catalogue — Documented library or framework.
+
+- **Documented signature or declaration**
+
+  ```
+  pub fn encode(self) -> [u8; SIZE]
+  ```
+- **Declared parameters or inputs** · self
+- **Documented return type, value or outputs** · \[u8; SIZE\]
+- **Availability profile and conditions** · config-lab / QEMU
+- **Source restrictions or metadata** · mémoire locale du processus
+- Not documented in the catalogue — Functional description, Documented error codes, Usage example.
+
+- **Lifecycle version axis** · NovaOS
+- **Lifecycle state** · Pre-stable
+- Not documented in the catalogue — Introduction version, First effective availability, Stabilization version, Deprecation version, Deprecation date, Planned removal version, Actual removal version, Replacement API, Planned target.
+
+- **Corresponding or candidate native API** · [nova.network.config-frame](https://github.com/NaviStorm/NovaOS/blob/accf28479ba381577ac6ab9e572b28e95fdbc26c/novaOS/docs/api-publiques/registre.csv#L249) (Registry at the linked revision, with no corresponding historical card. The row status does not establish availability in this edition.)
+- **NovaOS native or adapter implementation** · Laboratory
+- **NovaOS native or adapter qualification** · qemu-both-lab
+- Not documented in the catalogue — Equivalence assessment, Porting contract differences.
+
+- **Official reference** · <https://api.github.com/repos/NaviStorm/NovaOS/git/blobs/1d7d228f2161ca3d725242af5e8078d48bfaae55>
+- **Observation provenance** · sha256:980a2c60a51a6abed261d7a6371a10001cdce1836ab609d92c2e74b6ca318882:novaOS/abi/net\_config.rs
+
+
+<a id="ref-d81bca4578f998d79eab"></a>
+
+## network::Frame::new
+
+Stable identifier · [nova.sdk.rust.network::Frame::new](index.en.html#id=nova.sdk.rust.network%3A%3AFrame%3A%3Anew)
+
+### NovaOS revision · v0.25.0-config-lab · nova-system/network-rust · x86\_64+aarch64
+
+- **System or platform** · NovaOS
+- **Component** · NovaOS
+- **Catalogue module** · nova-system/network-rust
+- **Domain** · Networking and protocols
+- **Entry kind** · Method
+- **Architectures in the documented profile** · x86\_64+aarch64
+- **Edition source** · NovaOS revision
+- **Observed edition** · v0.25.0-config-lab
+- **Availability evidence** · Laboratory
+- Not documented in the catalogue — Documented library or framework.
+
+- **Documented signature or declaration**
+
+  ```
+  pub fn new(op: Op) -> Self
+  ```
+- **Declared parameters or inputs** · op: Op
+- **Documented return type, value or outputs** · Self
+- **Availability profile and conditions** · config-lab / QEMU
+- **Source restrictions or metadata** · mémoire locale du processus
+- Not documented in the catalogue — Functional description, Documented error codes, Usage example.
+
+- **Lifecycle version axis** · NovaOS
+- **Lifecycle state** · Pre-stable
+- Not documented in the catalogue — Introduction version, First effective availability, Stabilization version, Deprecation version, Deprecation date, Planned removal version, Actual removal version, Replacement API, Planned target.
+
+- **Corresponding or candidate native API** · [nova.network.config-frame](https://github.com/NaviStorm/NovaOS/blob/accf28479ba381577ac6ab9e572b28e95fdbc26c/novaOS/docs/api-publiques/registre.csv#L249) (Registry at the linked revision, with no corresponding historical card. The row status does not establish availability in this edition.)
+- **NovaOS native or adapter implementation** · Laboratory
+- **NovaOS native or adapter qualification** · qemu-both-lab
+- Not documented in the catalogue — Equivalence assessment, Porting contract differences.
+
+- **Official reference** · <https://api.github.com/repos/NaviStorm/NovaOS/git/blobs/1d7d228f2161ca3d725242af5e8078d48bfaae55>
+- **Observation provenance** · sha256:980a2c60a51a6abed261d7a6371a10001cdce1836ab609d92c2e74b6ca318882:novaOS/abi/net\_config.rs
+
+
+<a id="ref-e6933328cde38792fc9b"></a>
+
+## network::Frame::valid\_request
+
+Stable identifier · [nova.sdk.rust.network::Frame::valid\_request](index.en.html#id=nova.sdk.rust.network%3A%3AFrame%3A%3Avalid_request)
+
+### NovaOS revision · v0.25.0-config-lab · nova-system/network-rust · x86\_64+aarch64
+
+- **System or platform** · NovaOS
+- **Component** · NovaOS
+- **Catalogue module** · nova-system/network-rust
+- **Domain** · Networking and protocols
+- **Entry kind** · Method
+- **Architectures in the documented profile** · x86\_64+aarch64
+- **Edition source** · NovaOS revision
+- **Observed edition** · v0.25.0-config-lab
+- **Availability evidence** · Laboratory
+- Not documented in the catalogue — Documented library or framework.
+
+- **Documented signature or declaration**
+
+  ```
+  pub fn valid_request(&self) -> bool
+  ```
+- **Declared parameters or inputs** · &amp;self
+- **Documented return type, value or outputs** · bool
+- **Availability profile and conditions** · config-lab / QEMU
+- **Source restrictions or metadata** · mémoire locale du processus
+- Not documented in the catalogue — Functional description, Documented error codes, Usage example.
+
+- **Lifecycle version axis** · NovaOS
+- **Lifecycle state** · Pre-stable
+- Not documented in the catalogue — Introduction version, First effective availability, Stabilization version, Deprecation version, Deprecation date, Planned removal version, Actual removal version, Replacement API, Planned target.
+
+- **Corresponding or candidate native API** · [nova.network.config-frame](https://github.com/NaviStorm/NovaOS/blob/accf28479ba381577ac6ab9e572b28e95fdbc26c/novaOS/docs/api-publiques/registre.csv#L249) (Registry at the linked revision, with no corresponding historical card. The row status does not establish availability in this edition.)
+- **NovaOS native or adapter implementation** · Laboratory
+- **NovaOS native or adapter qualification** · qemu-both-lab
+- Not documented in the catalogue — Equivalence assessment, Porting contract differences.
+
+- **Official reference** · <https://api.github.com/repos/NaviStorm/NovaOS/git/blobs/1d7d228f2161ca3d725242af5e8078d48bfaae55>
+- **Observation provenance** · sha256:980a2c60a51a6abed261d7a6371a10001cdce1836ab609d92c2e74b6ca318882:novaOS/abi/net\_config.rs
+
+
+<a id="ref-b729df610d161f8baabf"></a>
+
+## network::Session::automatic
+
+Stable identifier · [nova.sdk.rust.network::Session::automatic](index.en.html#id=nova.sdk.rust.network%3A%3ASession%3A%3Aautomatic)
+
+### NovaOS revision · v0.25.0-auto-lab · network-rust · x86\_64+aarch64
+
+- **System or platform** · NovaOS
+- **Component** · NovaOS
+- **Catalogue module** · network-rust
+- **Domain** · Networking and protocols
+- **Entry kind** · Method
+- **Architectures in the documented profile** · x86\_64+aarch64
+- **Edition source** · NovaOS revision
+- **Observed edition** · v0.25.0-auto-lab
+- **Availability evidence** · Laboratory
+- Not documented in the catalogue — Documented library or framework.
+
+- **Documented signature or declaration**
+
+  ```
+  pub fn automatic(&mut self, op: u8, arg: u8, data: &[u8]) -> Result<automatic::ResultRow, u64>
+  ```
+- **Declared parameters or inputs** · &amp;mut self, op: u8, arg: u8, data: &amp;\[u8\]
+- **Documented return type, value or outputs** · Result&lt;automatic::ResultRow, u64&gt;
+- **Availability profile and conditions** · auto-lab / QEMU
+- **Source restrictions or metadata** · OBSERVE / CONFIGURE / RESOLVE selon opération
+- Not documented in the catalogue — Functional description, Documented error codes, Usage example.
+
+- **Lifecycle version axis** · NovaOS
+- **Lifecycle state** · Pre-stable
+- Not documented in the catalogue — Introduction version, First effective availability, Stabilization version, Deprecation version, Deprecation date, Planned removal version, Actual removal version, Replacement API, Planned target.
+
+- **Corresponding or candidate native API** · [nova.network.auto-automatic](https://github.com/NaviStorm/NovaOS/blob/accf28479ba381577ac6ab9e572b28e95fdbc26c/novaOS/docs/api-publiques/registre.csv#L258) (Registry at the linked revision, with no corresponding historical card. The row status does not establish availability in this edition.)
+- **NovaOS native or adapter implementation** · Laboratory
+- **NovaOS native or adapter qualification** · qemu-both-lab
+- Not documented in the catalogue — Equivalence assessment, Porting contract differences.
+
+- **Official reference** · <https://api.github.com/repos/NaviStorm/NovaOS/git/blobs/a14c72e4c4c75ca3b43dc09e74229a879aed33e9>
+- **Observation provenance** · sha256:39b859021a76aa718cba7a33aa108923824313d44926b712ec21d508dfdd72fd:novaOS/libs/nova-system/src/network.rs
+
+
+<a id="ref-91dfed9bec7b7700d107"></a>
+
+## network::Session::channels
+
+Stable identifier · [nova.sdk.rust.network::Session::channels](index.en.html#id=nova.sdk.rust.network%3A%3ASession%3A%3Achannels)
+
+### NovaOS revision · v0.25.0-config-lab · nova-system/network-rust · x86\_64+aarch64
+
+- **System or platform** · NovaOS
+- **Component** · NovaOS
+- **Catalogue module** · nova-system/network-rust
+- **Domain** · Networking and protocols
+- **Entry kind** · Method
+- **Architectures in the documented profile** · x86\_64+aarch64
+- **Edition source** · NovaOS revision
+- **Observed edition** · v0.25.0-config-lab
+- **Availability evidence** · Laboratory
+- Not documented in the catalogue — Documented library or framework.
+
+- **Documented signature or declaration**
+
+  ```
+  pub fn channels(&self) -> (u64, u64)
+  ```
+- **Declared parameters or inputs** · &amp;self
+- **Documented return type, value or outputs** · (u64, u64)
+- **Availability profile and conditions** · config-lab / QEMU
+- **Source restrictions or metadata** · session SEND/RECEIVE; canaux délégués
+- Not documented in the catalogue — Functional description, Documented error codes, Usage example.
+
+- **Lifecycle version axis** · NovaOS
+- **Lifecycle state** · Pre-stable
+- Not documented in the catalogue — Introduction version, First effective availability, Stabilization version, Deprecation version, Deprecation date, Planned removal version, Actual removal version, Replacement API, Planned target.
+
+- **Corresponding or candidate native API** · [nova.network.config-channels](https://github.com/NaviStorm/NovaOS/blob/accf28479ba381577ac6ab9e572b28e95fdbc26c/novaOS/docs/api-publiques/registre.csv#L236) (Registry at the linked revision, with no corresponding historical card. The row status does not establish availability in this edition.)
+- **NovaOS native or adapter implementation** · Laboratory
+- **NovaOS native or adapter qualification** · qemu-both-lab
+- Not documented in the catalogue — Equivalence assessment, Porting contract differences.
+
+- **Official reference** · <https://api.github.com/repos/NaviStorm/NovaOS/git/blobs/6af6d17fa45a3f8a784f49760809e58ae76e85ce>
+- **Observation provenance** · sha256:b97a522d1a64731243e4b0602404d85127dc5a88600c058470832f95372dd0c7:novaOS/libs/nova-system/src/network.rs
+
+
+<a id="ref-5d20dc067824ab40b316"></a>
+
+## network::Session::discover
+
+Stable identifier · [nova.sdk.rust.network::Session::discover](index.en.html#id=nova.sdk.rust.network%3A%3ASession%3A%3Adiscover)
+
+### NovaOS revision · v0.25.0-config-lab · nova-system/network-rust · x86\_64+aarch64
+
+- **System or platform** · NovaOS
+- **Component** · NovaOS
+- **Catalogue module** · nova-system/network-rust
+- **Domain** · Networking and protocols
+- **Entry kind** · Method
+- **Architectures in the documented profile** · x86\_64+aarch64
+- **Edition source** · NovaOS revision
+- **Observed edition** · v0.25.0-config-lab
+- **Availability evidence** · Laboratory
+- Not documented in the catalogue — Documented library or framework.
+
+- **Documented signature or declaration**
+
+  ```
+  pub fn discover(requests: u64, replies: u64) -> Result<(Self, Frame), u64>
+  ```
+- **Declared parameters or inputs** · requests: u64, replies: u64
+- **Documented return type, value or outputs** · Result&lt;(Self, Frame), u64&gt;
+- **Availability profile and conditions** · config-lab / QEMU
+- **Source restrictions or metadata** · session SEND/RECEIVE; canaux délégués
+- Not documented in the catalogue — Functional description, Documented error codes, Usage example.
+
+- **Lifecycle version axis** · NovaOS
+- **Lifecycle state** · Pre-stable
+- Not documented in the catalogue — Introduction version, First effective availability, Stabilization version, Deprecation version, Deprecation date, Planned removal version, Actual removal version, Replacement API, Planned target.
+
+- **Corresponding or candidate native API** · [nova.network.config-discover](https://github.com/NaviStorm/NovaOS/blob/accf28479ba381577ac6ab9e572b28e95fdbc26c/novaOS/docs/api-publiques/registre.csv#L235) (Registry at the linked revision, with no corresponding historical card. The row status does not establish availability in this edition.)
+- **NovaOS native or adapter implementation** · Laboratory
+- **NovaOS native or adapter qualification** · qemu-both-lab
+- Not documented in the catalogue — Equivalence assessment, Porting contract differences.
+
+- **Official reference** · <https://api.github.com/repos/NaviStorm/NovaOS/git/blobs/6af6d17fa45a3f8a784f49760809e58ae76e85ce>
+- **Observation provenance** · sha256:b97a522d1a64731243e4b0602404d85127dc5a88600c058470832f95372dd0c7:novaOS/libs/nova-system/src/network.rs
+
+
+<a id="ref-d2f8e7ec3f0b09493166"></a>
+
+## network::Session::from\_launch
+
+Stable identifier · [nova.sdk.rust.network::Session::from\_launch](index.en.html#id=nova.sdk.rust.network%3A%3ASession%3A%3Afrom_launch)
+
+### NovaOS revision · v0.25.0-config-lab · nova-system/network-rust · x86\_64+aarch64
+
+- **System or platform** · NovaOS
+- **Component** · NovaOS
+- **Catalogue module** · nova-system/network-rust
+- **Domain** · Networking and protocols
+- **Entry kind** · Method
+- **Architectures in the documented profile** · x86\_64+aarch64
+- **Edition source** · NovaOS revision
+- **Observed edition** · v0.25.0-config-lab
+- **Availability evidence** · Laboratory
+- Not documented in the catalogue — Documented library or framework.
+
+- **Documented signature or declaration**
+
+  ```
+  pub fn from_launch() -> Result<(Self, Frame), u64>
+  ```
+- **Declared parameters or inputs** · No declared parameters
+- **Documented return type, value or outputs** · Result&lt;(Self, Frame), u64&gt;
+- **Availability profile and conditions** · config-lab / QEMU
+- **Source restrictions or metadata** · session SEND/RECEIVE; canaux délégués
+- Not documented in the catalogue — Functional description, Documented error codes, Usage example.
+
+- **Lifecycle version axis** · NovaOS
+- **Lifecycle state** · Pre-stable
+- Not documented in the catalogue — Introduction version, First effective availability, Stabilization version, Deprecation version, Deprecation date, Planned removal version, Actual removal version, Replacement API, Planned target.
+
+- **Corresponding or candidate native API** · [nova.network.config-discover](https://github.com/NaviStorm/NovaOS/blob/accf28479ba381577ac6ab9e572b28e95fdbc26c/novaOS/docs/api-publiques/registre.csv#L235) (Registry at the linked revision, with no corresponding historical card. The row status does not establish availability in this edition.)
+- **NovaOS native or adapter implementation** · Laboratory
+- **NovaOS native or adapter qualification** · qemu-both-lab
+- Not documented in the catalogue — Equivalence assessment, Porting contract differences.
+
+- **Official reference** · <https://api.github.com/repos/NaviStorm/NovaOS/git/blobs/6af6d17fa45a3f8a784f49760809e58ae76e85ce>
+- **Observation provenance** · sha256:b97a522d1a64731243e4b0602404d85127dc5a88600c058470832f95372dd0c7:novaOS/libs/nova-system/src/network.rs
+
+
+<a id="ref-d1407e1ef422f08c9a0c"></a>
+
+## network::Session::request
+
+Stable identifier · [nova.sdk.rust.network::Session::request](index.en.html#id=nova.sdk.rust.network%3A%3ASession%3A%3Arequest)
+
+### NovaOS revision · v0.25.0-config-lab · nova-system/network-rust · x86\_64+aarch64
+
+- **System or platform** · NovaOS
+- **Component** · NovaOS
+- **Catalogue module** · nova-system/network-rust
+- **Domain** · Networking and protocols
+- **Entry kind** · Method
+- **Architectures in the documented profile** · x86\_64+aarch64
+- **Edition source** · NovaOS revision
+- **Observed edition** · v0.25.0-config-lab
+- **Availability evidence** · Laboratory
+- Not documented in the catalogue — Documented library or framework.
+
+- **Documented signature or declaration**
+
+  ```
+  pub fn request(&mut self, m: Frame) -> Result<Frame, u64>
+  ```
+- **Declared parameters or inputs** · &amp;mut self, m: Frame
+- **Documented return type, value or outputs** · Result&lt;Frame, u64&gt;
+- **Availability profile and conditions** · config-lab / QEMU
+- **Source restrictions or metadata** · session SEND/RECEIVE; par opération
+- Not documented in the catalogue — Functional description, Documented error codes, Usage example.
+
+- **Lifecycle version axis** · NovaOS
+- **Lifecycle state** · Pre-stable
+- Not documented in the catalogue — Introduction version, First effective availability, Stabilization version, Deprecation version, Deprecation date, Planned removal version, Actual removal version, Replacement API, Planned target.
+
+- **Corresponding or candidate native API** · [nova.network.config-request](https://github.com/NaviStorm/NovaOS/blob/accf28479ba381577ac6ab9e572b28e95fdbc26c/novaOS/docs/api-publiques/registre.csv#L237) (Registry at the linked revision, with no corresponding historical card. The row status does not establish availability in this edition.)
+- **NovaOS native or adapter implementation** · Laboratory
+- **NovaOS native or adapter qualification** · qemu-both-lab
+- Not documented in the catalogue — Equivalence assessment, Porting contract differences.
+
+- **Official reference** · <https://api.github.com/repos/NaviStorm/NovaOS/git/blobs/6af6d17fa45a3f8a784f49760809e58ae76e85ce>
+- **Observation provenance** · sha256:b97a522d1a64731243e4b0602404d85127dc5a88600c058470832f95372dd0c7:novaOS/libs/nova-system/src/network.rs
+
+
+<a id="ref-da7691445ba18afa08a6"></a>
+
+## network::Session::resolve
+
+Stable identifier · [nova.sdk.rust.network::Session::resolve](index.en.html#id=nova.sdk.rust.network%3A%3ASession%3A%3Aresolve)
+
+### NovaOS revision · v0.25.0-auto-lab · network-rust · x86\_64+aarch64
+
+- **System or platform** · NovaOS
+- **Component** · NovaOS
+- **Catalogue module** · network-rust
+- **Domain** · Networking and protocols
+- **Entry kind** · Method
+- **Architectures in the documented profile** · x86\_64+aarch64
+- **Edition source** · NovaOS revision
+- **Observed edition** · v0.25.0-auto-lab
+- **Availability evidence** · Laboratory
+- Not documented in the catalogue — Documented library or framework.
+
+- **Documented signature or declaration**
+
+  ```
+  pub fn resolve(&mut self, name: &str, ipv6: bool) -> Result<(core::net::IpAddr, u32), u64>
+  ```
+- **Declared parameters or inputs** · &amp;mut self, name: &amp;str, ipv6: bool
+- **Documented return type, value or outputs** · Result&lt;(core::net::IpAddr, u32), u64&gt;
+- **Availability profile and conditions** · auto-lab / QEMU
+- **Source restrictions or metadata** · RESOLVE
+- Not documented in the catalogue — Functional description, Documented error codes, Usage example.
+
+- **Lifecycle version axis** · NovaOS
+- **Lifecycle state** · Pre-stable
+- Not documented in the catalogue — Introduction version, First effective availability, Stabilization version, Deprecation version, Deprecation date, Planned removal version, Actual removal version, Replacement API, Planned target.
+
+- **Corresponding or candidate native API** · [nova.network.auto-resolve](https://github.com/NaviStorm/NovaOS/blob/accf28479ba381577ac6ab9e572b28e95fdbc26c/novaOS/docs/api-publiques/registre.csv#L257) (Registry at the linked revision, with no corresponding historical card. The row status does not establish availability in this edition.)
+- **NovaOS native or adapter implementation** · Laboratory
+- **NovaOS native or adapter qualification** · qemu-both-lab
+- Not documented in the catalogue — Equivalence assessment, Porting contract differences.
+
+- **Official reference** · <https://api.github.com/repos/NaviStorm/NovaOS/git/blobs/a14c72e4c4c75ca3b43dc09e74229a879aed33e9>
+- **Observation provenance** · sha256:39b859021a76aa718cba7a33aa108923824313d44926b712ec21d508dfdd72fd:novaOS/libs/nova-system/src/network.rs
+
+
 <a id="ref-0ac2d948834a4b291fbf"></a>
 
 ## NEXT
@@ -18153,6 +19820,47 @@ Stable identifier · [nova.sys.PORTAL](index.en.html#id=nova.sys.PORTAL)
 
 - **Official reference** · <https://github.com/NaviStorm/NovaOS/blob/1ea146d1a4451cac5ef9698f00f3efb0894053c9/novaOS/abi/syscalls.toml>
 - **Observation provenance** · 1ea146d1a4451cac5ef9698f00f3efb0894053c9:novaOS/abi/syscalls.toml
+
+
+<a id="ref-040fbb40850cb33b94eb"></a>
+
+## PREFIX
+
+Stable identifier · [nova.ipc.reseau\_automatique.PREFIX](index.en.html#id=nova.ipc.reseau_automatique.PREFIX)
+
+### NovaOS revision · v0.25.0-auto-lab · reseau\_automatique · x86\_64+aarch64
+
+- **System or platform** · NovaOS
+- **Component** · NovaOS
+- **Catalogue module** · reseau\_automatique
+- **Domain** · Networking and protocols
+- **Entry kind** · message
+- **Architectures in the documented profile** · x86\_64+aarch64
+- **Edition source** · NovaOS revision
+- **Observed edition** · v0.25.0-auto-lab
+- **Availability evidence** · Laboratory
+- Not documented in the catalogue — Documented library or framework.
+
+- **Catalogue or wire notation**
+
+  ```
+  pub const PREFIX: u8 = 10;
+  ```
+- **Availability profile and conditions** · auto-lab / QEMU
+- **Source restrictions or metadata** · OBSERVE
+- Not documented in the catalogue — Functional description, Documented signature or declaration, Declared parameters or inputs, Documented return type, value or outputs, Documented error codes, Usage example.
+
+- **Lifecycle version axis** · NovaOS
+- **Lifecycle state** · Pre-stable
+- Not documented in the catalogue — Introduction version, First effective availability, Stabilization version, Deprecation version, Deprecation date, Planned removal version, Actual removal version, Replacement API, Planned target.
+
+- **Corresponding or candidate native API** · [nova.network.auto-prefix](https://github.com/NaviStorm/NovaOS/blob/accf28479ba381577ac6ab9e572b28e95fdbc26c/novaOS/docs/api-publiques/registre.csv#L256) (Registry at the linked revision, with no corresponding historical card. The row status does not establish availability in this edition.)
+- **NovaOS native or adapter implementation** · Laboratory
+- **NovaOS native or adapter qualification** · qemu-both-lab
+- Not documented in the catalogue — Equivalence assessment, Porting contract differences.
+
+- **Official reference** · <https://api.github.com/repos/NaviStorm/NovaOS/git/blobs/5bd04a59f64794772f78b668db608bf3da10674a>
+- **Observation provenance** · sha256:036521f02154bb98349bee7c14b71402bb50c5e100939e776f1d8337ac4127ae:novaOS/abi/net\_auto.rs
 
 
 <a id="ref-d0993440ac4d6ee0f3da"></a>
@@ -27311,6 +29019,47 @@ Stable identifier · [nova.ipc.cache.READ](index.en.html#id=nova.ipc.cache.READ)
 - **Observation provenance** · 1ea146d1a4451cac5ef9698f00f3efb0894053c9:novaOS/abi/cache.rs
 
 
+<a id="ref-60af0dc96efe82b98dd6"></a>
+
+## READ
+
+Stable identifier · [nova.ipc.datagrammes.READ](index.en.html#id=nova.ipc.datagrammes.READ)
+
+### NovaOS revision · v0.25.0-udp-lab · datagrammes · x86\_64+aarch64
+
+- **System or platform** · NovaOS
+- **Component** · NovaOS
+- **Catalogue module** · datagrammes
+- **Domain** · Networking and protocols
+- **Entry kind** · message
+- **Architectures in the documented profile** · x86\_64+aarch64
+- **Edition source** · NovaOS revision
+- **Observed edition** · v0.25.0-udp-lab
+- **Availability evidence** · Laboratory
+- Not documented in the catalogue — Documented library or framework.
+
+- **Catalogue or wire notation**
+
+  ```
+  READ = 6 (u8)
+  ```
+- **Availability profile and conditions** · udp-lab / QEMU
+- **Source restrictions or metadata** · session SEND/RECEIVE; socket RX/TX
+- Not documented in the catalogue — Functional description, Documented signature or declaration, Declared parameters or inputs, Documented return type, value or outputs, Documented error codes, Usage example.
+
+- **Lifecycle version axis** · NovaOS
+- **Lifecycle state** · Pre-stable
+- Not documented in the catalogue — Introduction version, First effective availability, Stabilization version, Deprecation version, Deprecation date, Planned removal version, Actual removal version, Replacement API, Planned target.
+
+- **Corresponding or candidate native API** · [nova.network.udp-recv-from](https://github.com/NaviStorm/NovaOS/blob/accf28479ba381577ac6ab9e572b28e95fdbc26c/novaOS/docs/api-publiques/registre.csv#L79) (Registry at the linked revision, with no corresponding historical card. The row status does not establish availability in this edition.)
+- **NovaOS native or adapter implementation** · Laboratory
+- **NovaOS native or adapter qualification** · qemu-both-lab
+- Not documented in the catalogue — Equivalence assessment, Porting contract differences.
+
+- **Official reference** · <https://api.github.com/repos/NaviStorm/NovaOS/git/blobs/6172cfe3d64fa33b6e1108725fd1a766fc77aa49>
+- **Observation provenance** · sha256:693d67a234694f971b06366d16a40b9f68183220587fbdb1731596998866b69d:novaOS/abi/udp.rs
+
+
 <a id="ref-74c85e921ed1a54059e2"></a>
 
 ## READ
@@ -27954,6 +29703,129 @@ Stable identifier · [nova.ipc.cache.RECOVER](index.en.html#id=nova.ipc.cache.RE
 - **Observation provenance** · 1ea146d1a4451cac5ef9698f00f3efb0894053c9:novaOS/abi/cache.rs
 
 
+<a id="ref-ac2eedca86e03846c4a8"></a>
+
+## RECV
+
+Stable identifier · [nova.ipc.flux\_tcp.RECV](index.en.html#id=nova.ipc.flux_tcp.RECV)
+
+### NovaOS revision · v0.25.0-tcp-lab · flux\_tcp · x86\_64+aarch64
+
+- **System or platform** · NovaOS
+- **Component** · NovaOS
+- **Catalogue module** · flux\_tcp
+- **Domain** · Networking and protocols
+- **Entry kind** · message
+- **Architectures in the documented profile** · x86\_64+aarch64
+- **Edition source** · NovaOS revision
+- **Observed edition** · v0.25.0-tcp-lab
+- **Availability evidence** · Laboratory
+- Not documented in the catalogue — Documented library or framework.
+
+- **Catalogue or wire notation**
+
+  ```
+  pub const RECV: u8 = 7;
+  ```
+- **Availability profile and conditions** · tcp-lab / QEMU
+- **Source restrictions or metadata** · session SEND/RECEIVE; socket RX/TX
+- Not documented in the catalogue — Functional description, Documented signature or declaration, Declared parameters or inputs, Documented return type, value or outputs, Documented error codes, Usage example.
+
+- **Lifecycle version axis** · NovaOS
+- **Lifecycle state** · Pre-stable
+- Not documented in the catalogue — Introduction version, First effective availability, Stabilization version, Deprecation version, Deprecation date, Planned removal version, Actual removal version, Replacement API, Planned target.
+
+- **Corresponding or candidate native API** · [nova.network.tcp-recv](https://github.com/NaviStorm/NovaOS/blob/accf28479ba381577ac6ab9e572b28e95fdbc26c/novaOS/docs/api-publiques/registre.csv#L229) (Registry at the linked revision, with no corresponding historical card. The row status does not establish availability in this edition.)
+- **NovaOS native or adapter implementation** · Laboratory
+- **NovaOS native or adapter qualification** · qemu-both-lab
+- Not documented in the catalogue — Equivalence assessment, Porting contract differences.
+
+- **Official reference** · <https://api.github.com/repos/NaviStorm/NovaOS/git/blobs/46e3de49198649a16277d36056d3b6b1852a1c23>
+- **Observation provenance** · sha256:2babd96f025f8343680dc59cf2296eb60289761926682de38bc5cc194643a46c:novaOS/abi/tcp.rs
+
+
+<a id="ref-5a062c72279891fad304"></a>
+
+## RELEASE
+
+Stable identifier · [nova.ipc.reseau\_automatique.RELEASE](index.en.html#id=nova.ipc.reseau_automatique.RELEASE)
+
+### NovaOS revision · v0.25.0-auto-lab · reseau\_automatique · x86\_64+aarch64
+
+- **System or platform** · NovaOS
+- **Component** · NovaOS
+- **Catalogue module** · reseau\_automatique
+- **Domain** · Networking and protocols
+- **Entry kind** · message
+- **Architectures in the documented profile** · x86\_64+aarch64
+- **Edition source** · NovaOS revision
+- **Observed edition** · v0.25.0-auto-lab
+- **Availability evidence** · Laboratory
+- Not documented in the catalogue — Documented library or framework.
+
+- **Catalogue or wire notation**
+
+  ```
+  pub const RELEASE: u8 = 3;
+  ```
+- **Availability profile and conditions** · auto-lab / QEMU
+- **Source restrictions or metadata** · CONFIGURE
+- Not documented in the catalogue — Functional description, Documented signature or declaration, Declared parameters or inputs, Documented return type, value or outputs, Documented error codes, Usage example.
+
+- **Lifecycle version axis** · NovaOS
+- **Lifecycle state** · Pre-stable
+- Not documented in the catalogue — Introduction version, First effective availability, Stabilization version, Deprecation version, Deprecation date, Planned removal version, Actual removal version, Replacement API, Planned target.
+
+- **Corresponding or candidate native API** · [nova.network.auto-release](https://github.com/NaviStorm/NovaOS/blob/accf28479ba381577ac6ab9e572b28e95fdbc26c/novaOS/docs/api-publiques/registre.csv#L253) (Registry at the linked revision, with no corresponding historical card. The row status does not establish availability in this edition.)
+- **NovaOS native or adapter implementation** · Laboratory
+- **NovaOS native or adapter qualification** · qemu-both-lab
+- Not documented in the catalogue — Equivalence assessment, Porting contract differences.
+
+- **Official reference** · <https://api.github.com/repos/NaviStorm/NovaOS/git/blobs/5bd04a59f64794772f78b668db608bf3da10674a>
+- **Observation provenance** · sha256:036521f02154bb98349bee7c14b71402bb50c5e100939e776f1d8337ac4127ae:novaOS/abi/net\_auto.rs
+
+
+<a id="ref-9b32b51de218bc14c96a"></a>
+
+## REMOVE
+
+Stable identifier · [nova.ipc.configuration\_ip.REMOVE](index.en.html#id=nova.ipc.configuration_ip.REMOVE)
+
+### NovaOS revision · v0.25.0-config-lab · configuration\_ip · x86\_64+aarch64
+
+- **System or platform** · NovaOS
+- **Component** · NovaOS
+- **Catalogue module** · configuration\_ip
+- **Domain** · Networking and protocols
+- **Entry kind** · message
+- **Architectures in the documented profile** · x86\_64+aarch64
+- **Edition source** · NovaOS revision
+- **Observed edition** · v0.25.0-config-lab
+- **Availability evidence** · Laboratory
+- Not documented in the catalogue — Documented library or framework.
+
+- **Catalogue or wire notation**
+
+  ```
+  pub const REMOVE: u8 = 8;
+  ```
+- **Availability profile and conditions** · config-lab / QEMU
+- **Source restrictions or metadata** · session SEND/RECEIVE; CONFIGURE
+- Not documented in the catalogue — Functional description, Documented signature or declaration, Declared parameters or inputs, Documented return type, value or outputs, Documented error codes, Usage example.
+
+- **Lifecycle version axis** · NovaOS
+- **Lifecycle state** · Pre-stable
+- Not documented in the catalogue — Introduction version, First effective availability, Stabilization version, Deprecation version, Deprecation date, Planned removal version, Actual removal version, Replacement API, Planned target.
+
+- **Corresponding or candidate native API** · [nova.network.config-remove](https://github.com/NaviStorm/NovaOS/blob/accf28479ba381577ac6ab9e572b28e95fdbc26c/novaOS/docs/api-publiques/registre.csv#L243) (Registry at the linked revision, with no corresponding historical card. The row status does not establish availability in this edition.)
+- **NovaOS native or adapter implementation** · Laboratory
+- **NovaOS native or adapter qualification** · qemu-both-lab
+- Not documented in the catalogue — Equivalence assessment, Porting contract differences.
+
+- **Official reference** · <https://api.github.com/repos/NaviStorm/NovaOS/git/blobs/1d7d228f2161ca3d725242af5e8078d48bfaae55>
+- **Observation provenance** · sha256:980a2c60a51a6abed261d7a6371a10001cdce1836ab609d92c2e74b6ca318882:novaOS/abi/net\_config.rs
+
+
 <a id="ref-efc8848f8df2e4e3ae91"></a>
 
 ## REMOVE
@@ -28208,6 +30080,47 @@ Stable identifier · [nova.ipc.fichiers.RENAME\_AT](index.en.html#id=nova.ipc.fi
 - **Observation provenance** · 1ea146d1a4451cac5ef9698f00f3efb0894053c9:novaOS/abi/files.rs
 
 
+<a id="ref-8233be43f8a82d4256d7"></a>
+
+## RENEW
+
+Stable identifier · [nova.ipc.reseau\_automatique.RENEW](index.en.html#id=nova.ipc.reseau_automatique.RENEW)
+
+### NovaOS revision · v0.25.0-auto-lab · reseau\_automatique · x86\_64+aarch64
+
+- **System or platform** · NovaOS
+- **Component** · NovaOS
+- **Catalogue module** · reseau\_automatique
+- **Domain** · Networking and protocols
+- **Entry kind** · message
+- **Architectures in the documented profile** · x86\_64+aarch64
+- **Edition source** · NovaOS revision
+- **Observed edition** · v0.25.0-auto-lab
+- **Availability evidence** · Laboratory
+- Not documented in the catalogue — Documented library or framework.
+
+- **Catalogue or wire notation**
+
+  ```
+  pub const RENEW: u8 = 2;
+  ```
+- **Availability profile and conditions** · auto-lab / QEMU
+- **Source restrictions or metadata** · CONFIGURE
+- Not documented in the catalogue — Functional description, Documented signature or declaration, Declared parameters or inputs, Documented return type, value or outputs, Documented error codes, Usage example.
+
+- **Lifecycle version axis** · NovaOS
+- **Lifecycle state** · Pre-stable
+- Not documented in the catalogue — Introduction version, First effective availability, Stabilization version, Deprecation version, Deprecation date, Planned removal version, Actual removal version, Replacement API, Planned target.
+
+- **Corresponding or candidate native API** · [nova.network.auto-renew](https://github.com/NaviStorm/NovaOS/blob/accf28479ba381577ac6ab9e572b28e95fdbc26c/novaOS/docs/api-publiques/registre.csv#L252) (Registry at the linked revision, with no corresponding historical card. The row status does not establish availability in this edition.)
+- **NovaOS native or adapter implementation** · Laboratory
+- **NovaOS native or adapter qualification** · qemu-both-lab
+- Not documented in the catalogue — Equivalence assessment, Porting contract differences.
+
+- **Official reference** · <https://api.github.com/repos/NaviStorm/NovaOS/git/blobs/5bd04a59f64794772f78b668db608bf3da10674a>
+- **Observation provenance** · sha256:036521f02154bb98349bee7c14b71402bb50c5e100939e776f1d8337ac4127ae:novaOS/abi/net\_auto.rs
+
+
 <a id="ref-e41c78a8553bdf15ab14"></a>
 
 ## Result
@@ -28275,6 +30188,88 @@ Stable identifier · [nova.sdk.rust.Result](index.en.html#id=nova.sdk.rust.Resul
 
 - **Official reference** · <https://github.com/NaviStorm/NovaOS/blob/cc4f80099881c580d7c8d3632b55a0ee641fa7be/distribution/manifests/novaos-0.20.0-sdk.json>
 - **Observation provenance** · 6feff113b64eef2352c430fc5c64fc2f1f865cfe40339ecbec5e6a4f3ff469a4:distribution/sdk/nova-system-0.2.0.tar.gz
+
+
+<a id="ref-90787fe28e82af423823"></a>
+
+## REVOKE
+
+Stable identifier · [nova.ipc.datagrammes.REVOKE](index.en.html#id=nova.ipc.datagrammes.REVOKE)
+
+### NovaOS revision · v0.25.0-udp-lab · datagrammes · x86\_64+aarch64
+
+- **System or platform** · NovaOS
+- **Component** · NovaOS
+- **Catalogue module** · datagrammes
+- **Domain** · Networking and protocols
+- **Entry kind** · message
+- **Architectures in the documented profile** · x86\_64+aarch64
+- **Edition source** · NovaOS revision
+- **Observed edition** · v0.25.0-udp-lab
+- **Availability evidence** · Laboratory
+- Not documented in the catalogue — Documented library or framework.
+
+- **Catalogue or wire notation**
+
+  ```
+  REVOKE = 10 (u8)
+  ```
+- **Availability profile and conditions** · udp-lab / QEMU
+- **Source restrictions or metadata** · session SEND/RECEIVE; socket RX/TX
+- Not documented in the catalogue — Functional description, Documented signature or declaration, Declared parameters or inputs, Documented return type, value or outputs, Documented error codes, Usage example.
+
+- **Lifecycle version axis** · NovaOS
+- **Lifecycle state** · Pre-stable
+- Not documented in the catalogue — Introduction version, First effective availability, Stabilization version, Deprecation version, Deprecation date, Planned removal version, Actual removal version, Replacement API, Planned target.
+
+- **Corresponding or candidate native API** · [nova.network.udp-revoke](https://github.com/NaviStorm/NovaOS/blob/accf28479ba381577ac6ab9e572b28e95fdbc26c/novaOS/docs/api-publiques/registre.csv#L82) (Registry at the linked revision, with no corresponding historical card. The row status does not establish availability in this edition.)
+- **NovaOS native or adapter implementation** · Laboratory
+- **NovaOS native or adapter qualification** · qemu-both-lab
+- Not documented in the catalogue — Equivalence assessment, Porting contract differences.
+
+- **Official reference** · <https://api.github.com/repos/NaviStorm/NovaOS/git/blobs/6172cfe3d64fa33b6e1108725fd1a766fc77aa49>
+- **Observation provenance** · sha256:693d67a234694f971b06366d16a40b9f68183220587fbdb1731596998866b69d:novaOS/abi/udp.rs
+
+
+<a id="ref-34b7b20232752c446514"></a>
+
+## REVOKE
+
+Stable identifier · [nova.ipc.flux\_tcp.REVOKE](index.en.html#id=nova.ipc.flux_tcp.REVOKE)
+
+### NovaOS revision · v0.25.0-tcp-lab · flux\_tcp · x86\_64+aarch64
+
+- **System or platform** · NovaOS
+- **Component** · NovaOS
+- **Catalogue module** · flux\_tcp
+- **Domain** · Networking and protocols
+- **Entry kind** · message
+- **Architectures in the documented profile** · x86\_64+aarch64
+- **Edition source** · NovaOS revision
+- **Observed edition** · v0.25.0-tcp-lab
+- **Availability evidence** · Laboratory
+- Not documented in the catalogue — Documented library or framework.
+
+- **Catalogue or wire notation**
+
+  ```
+  pub const REVOKE: u8 = 11;
+  ```
+- **Availability profile and conditions** · tcp-lab / QEMU
+- **Source restrictions or metadata** · session SEND/RECEIVE; socket RX/TX
+- Not documented in the catalogue — Functional description, Documented signature or declaration, Declared parameters or inputs, Documented return type, value or outputs, Documented error codes, Usage example.
+
+- **Lifecycle version axis** · NovaOS
+- **Lifecycle state** · Pre-stable
+- Not documented in the catalogue — Introduction version, First effective availability, Stabilization version, Deprecation version, Deprecation date, Planned removal version, Actual removal version, Replacement API, Planned target.
+
+- **Corresponding or candidate native API** · [nova.network.tcp-revoke](https://github.com/NaviStorm/NovaOS/blob/accf28479ba381577ac6ab9e572b28e95fdbc26c/novaOS/docs/api-publiques/registre.csv#L233) (Registry at the linked revision, with no corresponding historical card. The row status does not establish availability in this edition.)
+- **NovaOS native or adapter implementation** · Laboratory
+- **NovaOS native or adapter qualification** · qemu-both-lab
+- Not documented in the catalogue — Equivalence assessment, Porting contract differences.
+
+- **Official reference** · <https://api.github.com/repos/NaviStorm/NovaOS/git/blobs/46e3de49198649a16277d36056d3b6b1852a1c23>
+- **Observation provenance** · sha256:2babd96f025f8343680dc59cf2296eb60289761926682de38bc5cc194643a46c:novaOS/abi/tcp.rs
 
 
 <a id="ref-cd30c282f058161acba0"></a>
@@ -28402,6 +30397,47 @@ Stable identifier · [nova.ipc.fichiers.RMDIR](index.en.html#id=nova.ipc.fichier
 
 - **Official reference** · <https://github.com/NaviStorm/NovaOS/blob/1ea146d1a4451cac5ef9698f00f3efb0894053c9/novaOS/abi/files.rs>
 - **Observation provenance** · 1ea146d1a4451cac5ef9698f00f3efb0894053c9:novaOS/abi/files.rs
+
+
+<a id="ref-24fb0741ae84ddd476ec"></a>
+
+## ROUTE
+
+Stable identifier · [nova.ipc.configuration\_ip.ROUTE](index.en.html#id=nova.ipc.configuration_ip.ROUTE)
+
+### NovaOS revision · v0.25.0-config-lab · configuration\_ip · x86\_64+aarch64
+
+- **System or platform** · NovaOS
+- **Component** · NovaOS
+- **Catalogue module** · configuration\_ip
+- **Domain** · Networking and protocols
+- **Entry kind** · message
+- **Architectures in the documented profile** · x86\_64+aarch64
+- **Edition source** · NovaOS revision
+- **Observed edition** · v0.25.0-config-lab
+- **Availability evidence** · Laboratory
+- Not documented in the catalogue — Documented library or framework.
+
+- **Catalogue or wire notation**
+
+  ```
+  pub const ROUTE: u8 = 4;
+  ```
+- **Availability profile and conditions** · config-lab / QEMU
+- **Source restrictions or metadata** · session SEND/RECEIVE; OBSERVE
+- Not documented in the catalogue — Functional description, Documented signature or declaration, Declared parameters or inputs, Documented return type, value or outputs, Documented error codes, Usage example.
+
+- **Lifecycle version axis** · NovaOS
+- **Lifecycle state** · Pre-stable
+- Not documented in the catalogue — Introduction version, First effective availability, Stabilization version, Deprecation version, Deprecation date, Planned removal version, Actual removal version, Replacement API, Planned target.
+
+- **Corresponding or candidate native API** · [nova.network.config-route](https://github.com/NaviStorm/NovaOS/blob/accf28479ba381577ac6ab9e572b28e95fdbc26c/novaOS/docs/api-publiques/registre.csv#L239) (Registry at the linked revision, with no corresponding historical card. The row status does not establish availability in this edition.)
+- **NovaOS native or adapter implementation** · Laboratory
+- **NovaOS native or adapter qualification** · qemu-both-lab
+- Not documented in the catalogue — Equivalence assessment, Porting contract differences.
+
+- **Official reference** · <https://api.github.com/repos/NaviStorm/NovaOS/git/blobs/1d7d228f2161ca3d725242af5e8078d48bfaae55>
+- **Observation provenance** · sha256:980a2c60a51a6abed261d7a6371a10001cdce1836ab609d92c2e74b6ca318882:novaOS/abi/net\_config.rs
 
 
 <a id="ref-0f9e0817df3dc110a951"></a>
@@ -28617,6 +30653,1182 @@ Stable identifier · [nova.sdk.c](index.en.html#id=nova.sdk.c)
 - **Observation provenance** · cc4f80099881c580d7c8d3632b55a0ee641fa7be:novaOS/docs/api-publiques/registre.csv
 
 
+<a id="ref-28d131aa808d41f587d6"></a>
+
+## sdk.c.nova\_dns\_v1\_resolve
+
+Stable identifier · [nova.sdk.c.nova\_dns\_v1\_resolve](index.en.html#id=nova.sdk.c.nova_dns_v1_resolve)
+
+### NovaOS revision · v0.25.0-auto-lab · network-c · x86\_64+aarch64
+
+- **System or platform** · NovaOS
+- **Component** · NovaOS
+- **Catalogue module** · network-c
+- **Domain** · Networking and protocols
+- **Entry kind** · Function
+- **Architectures in the documented profile** · x86\_64+aarch64
+- **Edition source** · NovaOS revision
+- **Observed edition** · v0.25.0-auto-lab
+- **Availability evidence** · Laboratory
+- Not documented in the catalogue — Documented library or framework.
+
+- **Documented signature or declaration**
+
+  ```
+  uint64_t nova_dns_v1_resolve(nova_net_v1_session *session, const uint8_t *name, size_t length, uint8_t kind, uint8_t address[17], uint32_t *ttl);
+  ```
+- **Declared parameters or inputs** · nova\_net\_v1\_session \*session, const uint8\_t \*name, size\_t length, uint8\_t kind, uint8\_t address\[17\], uint32\_t \*ttl
+- **Availability profile and conditions** · auto-lab / QEMU
+- **Source restrictions or metadata** · RESOLVE
+- Not documented in the catalogue — Functional description, Documented return type, value or outputs, Documented error codes, Usage example.
+
+- **Lifecycle version axis** · NovaOS
+- **Lifecycle state** · Pre-stable
+- Not documented in the catalogue — Introduction version, First effective availability, Stabilization version, Deprecation version, Deprecation date, Planned removal version, Actual removal version, Replacement API, Planned target.
+
+- **Corresponding or candidate native API** · [nova.network.auto-resolve](https://github.com/NaviStorm/NovaOS/blob/accf28479ba381577ac6ab9e572b28e95fdbc26c/novaOS/docs/api-publiques/registre.csv#L257) (Registry at the linked revision, with no corresponding historical card. The row status does not establish availability in this edition.)
+- **NovaOS native or adapter implementation** · Laboratory
+- **NovaOS native or adapter qualification** · qemu-both-lab
+- Not documented in the catalogue — Equivalence assessment, Porting contract differences.
+
+- **Official reference** · <https://api.github.com/repos/NaviStorm/NovaOS/git/blobs/6d3cda2d8414db9722b17b8d5d09b9a6d5a954fa>
+- **Observation provenance** · sha256:6eb0c657d64c0c653fc1cfd9a8b88ed049bc27af9fb40d6ee23d5f41b470403f:novaOS/libs/nova-system/include/nova\_net\_v1.h
+
+
+<a id="ref-15490a2a85b36809cc53"></a>
+
+## sdk.c.nova\_net\_v1\_channels
+
+Stable identifier · [nova.sdk.c.nova\_net\_v1\_channels](index.en.html#id=nova.sdk.c.nova_net_v1_channels)
+
+### NovaOS revision · v0.25.0-config-lab · nova-system/network-c · x86\_64+aarch64
+
+- **System or platform** · NovaOS
+- **Component** · NovaOS
+- **Catalogue module** · nova-system/network-c
+- **Domain** · Networking and protocols
+- **Entry kind** · Function
+- **Architectures in the documented profile** · x86\_64+aarch64
+- **Edition source** · NovaOS revision
+- **Observed edition** · v0.25.0-config-lab
+- **Availability evidence** · Laboratory
+- Not documented in the catalogue — Documented library or framework.
+
+- **Documented signature or declaration**
+
+  ```
+  uint64_t nova_net_v1_channels(const nova_net_v1_session *, uint64_t *requests, uint64_t *replies);
+  ```
+- **Declared parameters or inputs** · const nova\_net\_v1\_session \*, uint64\_t \*requests, uint64\_t \*replies
+- **Availability profile and conditions** · config-lab / QEMU
+- **Source restrictions or metadata** · session SEND/RECEIVE; canaux délégués
+- Not documented in the catalogue — Functional description, Documented return type, value or outputs, Documented error codes, Usage example.
+
+- **Lifecycle version axis** · NovaOS
+- **Lifecycle state** · Pre-stable
+- Not documented in the catalogue — Introduction version, First effective availability, Stabilization version, Deprecation version, Deprecation date, Planned removal version, Actual removal version, Replacement API, Planned target.
+
+- **Corresponding or candidate native API** · [nova.network.config-channels](https://github.com/NaviStorm/NovaOS/blob/accf28479ba381577ac6ab9e572b28e95fdbc26c/novaOS/docs/api-publiques/registre.csv#L236) (Registry at the linked revision, with no corresponding historical card. The row status does not establish availability in this edition.)
+- **NovaOS native or adapter implementation** · Laboratory
+- **NovaOS native or adapter qualification** · qemu-both-lab
+- Not documented in the catalogue — Equivalence assessment, Porting contract differences.
+
+- **Official reference** · <https://api.github.com/repos/NaviStorm/NovaOS/git/blobs/b6dc9e914ddb3d63e29934997ef98694bdde399e>
+- **Observation provenance** · sha256:80979198f7866321bc770ae7001ef3369bc05d9dd88dab7b056ad827db69c29f:novaOS/libs/nova-system/include/nova\_net\_v1.h
+
+
+<a id="ref-2b88e8276a229cfda7a8"></a>
+
+## sdk.c.nova\_net\_v1\_discover
+
+Stable identifier · [nova.sdk.c.nova\_net\_v1\_discover](index.en.html#id=nova.sdk.c.nova_net_v1_discover)
+
+### NovaOS revision · v0.25.0-config-lab · nova-system/network-c · x86\_64+aarch64
+
+- **System or platform** · NovaOS
+- **Component** · NovaOS
+- **Catalogue module** · nova-system/network-c
+- **Domain** · Networking and protocols
+- **Entry kind** · Function
+- **Architectures in the documented profile** · x86\_64+aarch64
+- **Edition source** · NovaOS revision
+- **Observed edition** · v0.25.0-config-lab
+- **Availability evidence** · Laboratory
+- Not documented in the catalogue — Documented library or framework.
+
+- **Documented signature or declaration**
+
+  ```
+  uint64_t nova_net_v1_discover(nova_net_v1_session *, nova_net_v1_frame *);
+  ```
+- **Declared parameters or inputs** · nova\_net\_v1\_session \*, nova\_net\_v1\_frame \*
+- **Availability profile and conditions** · config-lab / QEMU
+- **Source restrictions or metadata** · session SEND/RECEIVE; canaux délégués
+- Not documented in the catalogue — Functional description, Documented return type, value or outputs, Documented error codes, Usage example.
+
+- **Lifecycle version axis** · NovaOS
+- **Lifecycle state** · Pre-stable
+- Not documented in the catalogue — Introduction version, First effective availability, Stabilization version, Deprecation version, Deprecation date, Planned removal version, Actual removal version, Replacement API, Planned target.
+
+- **Corresponding or candidate native API** · [nova.network.config-discover](https://github.com/NaviStorm/NovaOS/blob/accf28479ba381577ac6ab9e572b28e95fdbc26c/novaOS/docs/api-publiques/registre.csv#L235) (Registry at the linked revision, with no corresponding historical card. The row status does not establish availability in this edition.)
+- **NovaOS native or adapter implementation** · Laboratory
+- **NovaOS native or adapter qualification** · qemu-both-lab
+- Not documented in the catalogue — Equivalence assessment, Porting contract differences.
+
+- **Official reference** · <https://api.github.com/repos/NaviStorm/NovaOS/git/blobs/b6dc9e914ddb3d63e29934997ef98694bdde399e>
+- **Observation provenance** · sha256:80979198f7866321bc770ae7001ef3369bc05d9dd88dab7b056ad827db69c29f:novaOS/libs/nova-system/include/nova\_net\_v1.h
+
+
+<a id="ref-f2bac95109b2cd538585"></a>
+
+## sdk.c.nova\_net\_v1\_generation
+
+Stable identifier · [nova.sdk.c.nova\_net\_v1\_generation](index.en.html#id=nova.sdk.c.nova_net_v1_generation)
+
+### NovaOS revision · v0.25.0-config-lab · nova-system/network-c · x86\_64+aarch64
+
+- **System or platform** · NovaOS
+- **Component** · NovaOS
+- **Catalogue module** · nova-system/network-c
+- **Domain** · Networking and protocols
+- **Entry kind** · Function
+- **Architectures in the documented profile** · x86\_64+aarch64
+- **Edition source** · NovaOS revision
+- **Observed edition** · v0.25.0-config-lab
+- **Availability evidence** · Laboratory
+- Not documented in the catalogue — Documented library or framework.
+
+- **Documented signature or declaration**
+
+  ```
+  static inline uint64_t nova_net_v1_generation(const nova_net_v1_frame *f)
+  ```
+- **Declared parameters or inputs** · const nova\_net\_v1\_frame \*f
+- **Availability profile and conditions** · config-lab / QEMU
+- **Source restrictions or metadata** · mémoire locale du processus
+- Not documented in the catalogue — Functional description, Documented return type, value or outputs, Documented error codes, Usage example.
+
+- **Lifecycle version axis** · NovaOS
+- **Lifecycle state** · Pre-stable
+- Not documented in the catalogue — Introduction version, First effective availability, Stabilization version, Deprecation version, Deprecation date, Planned removal version, Actual removal version, Replacement API, Planned target.
+
+- **Corresponding or candidate native API** · [nova.network.config-frame](https://github.com/NaviStorm/NovaOS/blob/accf28479ba381577ac6ab9e572b28e95fdbc26c/novaOS/docs/api-publiques/registre.csv#L249) (Registry at the linked revision, with no corresponding historical card. The row status does not establish availability in this edition.)
+- **NovaOS native or adapter implementation** · Laboratory
+- **NovaOS native or adapter qualification** · qemu-both-lab
+- Not documented in the catalogue — Equivalence assessment, Porting contract differences.
+
+- **Official reference** · <https://api.github.com/repos/NaviStorm/NovaOS/git/blobs/b6dc9e914ddb3d63e29934997ef98694bdde399e>
+- **Observation provenance** · sha256:80979198f7866321bc770ae7001ef3369bc05d9dd88dab7b056ad827db69c29f:novaOS/libs/nova-system/include/nova\_net\_v1.h
+
+
+<a id="ref-aa0e9a43ccf71beb945c"></a>
+
+## sdk.c.nova\_net\_v1\_message
+
+Stable identifier · [nova.sdk.c.nova\_net\_v1\_message](index.en.html#id=nova.sdk.c.nova_net_v1_message)
+
+### NovaOS revision · v0.25.0-config-lab · nova-system/network-c · x86\_64+aarch64
+
+- **System or platform** · NovaOS
+- **Component** · NovaOS
+- **Catalogue module** · nova-system/network-c
+- **Domain** · Networking and protocols
+- **Entry kind** · Function
+- **Architectures in the documented profile** · x86\_64+aarch64
+- **Edition source** · NovaOS revision
+- **Observed edition** · v0.25.0-config-lab
+- **Availability evidence** · Laboratory
+- Not documented in the catalogue — Documented library or framework.
+
+- **Documented signature or declaration**
+
+  ```
+  static inline nova_net_v1_frame nova_net_v1_message(enum nova_net_v1_op op, uint64_t generation)
+  ```
+- **Declared parameters or inputs** · enum nova\_net\_v1\_op op, uint64\_t generation
+- **Availability profile and conditions** · config-lab / QEMU
+- **Source restrictions or metadata** · mémoire locale du processus
+- Not documented in the catalogue — Functional description, Documented return type, value or outputs, Documented error codes, Usage example.
+
+- **Lifecycle version axis** · NovaOS
+- **Lifecycle state** · Pre-stable
+- Not documented in the catalogue — Introduction version, First effective availability, Stabilization version, Deprecation version, Deprecation date, Planned removal version, Actual removal version, Replacement API, Planned target.
+
+- **Corresponding or candidate native API** · [nova.network.config-frame](https://github.com/NaviStorm/NovaOS/blob/accf28479ba381577ac6ab9e572b28e95fdbc26c/novaOS/docs/api-publiques/registre.csv#L249) (Registry at the linked revision, with no corresponding historical card. The row status does not establish availability in this edition.)
+- **NovaOS native or adapter implementation** · Laboratory
+- **NovaOS native or adapter qualification** · qemu-both-lab
+- Not documented in the catalogue — Equivalence assessment, Porting contract differences.
+
+- **Official reference** · <https://api.github.com/repos/NaviStorm/NovaOS/git/blobs/b6dc9e914ddb3d63e29934997ef98694bdde399e>
+- **Observation provenance** · sha256:80979198f7866321bc770ae7001ef3369bc05d9dd88dab7b056ad827db69c29f:novaOS/libs/nova-system/include/nova\_net\_v1.h
+
+
+<a id="ref-7690e3b0bf02701b1597"></a>
+
+## sdk.c.nova\_net\_v1\_request
+
+Stable identifier · [nova.sdk.c.nova\_net\_v1\_request](index.en.html#id=nova.sdk.c.nova_net_v1_request)
+
+### NovaOS revision · v0.25.0-config-lab · nova-system/network-c · x86\_64+aarch64
+
+- **System or platform** · NovaOS
+- **Component** · NovaOS
+- **Catalogue module** · nova-system/network-c
+- **Domain** · Networking and protocols
+- **Entry kind** · Function
+- **Architectures in the documented profile** · x86\_64+aarch64
+- **Edition source** · NovaOS revision
+- **Observed edition** · v0.25.0-config-lab
+- **Availability evidence** · Laboratory
+- Not documented in the catalogue — Documented library or framework.
+
+- **Documented signature or declaration**
+
+  ```
+  uint64_t nova_net_v1_request(nova_net_v1_session *, nova_net_v1_frame *);
+  ```
+- **Declared parameters or inputs** · nova\_net\_v1\_session \*, nova\_net\_v1\_frame \*
+- **Availability profile and conditions** · config-lab / QEMU
+- **Source restrictions or metadata** · session SEND/RECEIVE; par opération
+- Not documented in the catalogue — Functional description, Documented return type, value or outputs, Documented error codes, Usage example.
+
+- **Lifecycle version axis** · NovaOS
+- **Lifecycle state** · Pre-stable
+- Not documented in the catalogue — Introduction version, First effective availability, Stabilization version, Deprecation version, Deprecation date, Planned removal version, Actual removal version, Replacement API, Planned target.
+
+- **Corresponding or candidate native API** · [nova.network.config-request](https://github.com/NaviStorm/NovaOS/blob/accf28479ba381577ac6ab9e572b28e95fdbc26c/novaOS/docs/api-publiques/registre.csv#L237) (Registry at the linked revision, with no corresponding historical card. The row status does not establish availability in this edition.)
+- **NovaOS native or adapter implementation** · Laboratory
+- **NovaOS native or adapter qualification** · qemu-both-lab
+- Not documented in the catalogue — Equivalence assessment, Porting contract differences.
+
+- **Official reference** · <https://api.github.com/repos/NaviStorm/NovaOS/git/blobs/b6dc9e914ddb3d63e29934997ef98694bdde399e>
+- **Observation provenance** · sha256:80979198f7866321bc770ae7001ef3369bc05d9dd88dab7b056ad827db69c29f:novaOS/libs/nova-system/include/nova\_net\_v1.h
+
+
+<a id="ref-d43430e6372a297614b1"></a>
+
+## sdk.c.nova\_net\_v1\_value
+
+Stable identifier · [nova.sdk.c.nova\_net\_v1\_value](index.en.html#id=nova.sdk.c.nova_net_v1_value)
+
+### NovaOS revision · v0.25.0-config-lab · nova-system/network-c · x86\_64+aarch64
+
+- **System or platform** · NovaOS
+- **Component** · NovaOS
+- **Catalogue module** · nova-system/network-c
+- **Domain** · Networking and protocols
+- **Entry kind** · Function
+- **Architectures in the documented profile** · x86\_64+aarch64
+- **Edition source** · NovaOS revision
+- **Observed edition** · v0.25.0-config-lab
+- **Availability evidence** · Laboratory
+- Not documented in the catalogue — Documented library or framework.
+
+- **Documented signature or declaration**
+
+  ```
+  static inline uint16_t nova_net_v1_value(const nova_net_v1_frame *f)
+  ```
+- **Declared parameters or inputs** · const nova\_net\_v1\_frame \*f
+- **Availability profile and conditions** · config-lab / QEMU
+- **Source restrictions or metadata** · mémoire locale du processus
+- Not documented in the catalogue — Functional description, Documented return type, value or outputs, Documented error codes, Usage example.
+
+- **Lifecycle version axis** · NovaOS
+- **Lifecycle state** · Pre-stable
+- Not documented in the catalogue — Introduction version, First effective availability, Stabilization version, Deprecation version, Deprecation date, Planned removal version, Actual removal version, Replacement API, Planned target.
+
+- **Corresponding or candidate native API** · [nova.network.config-frame](https://github.com/NaviStorm/NovaOS/blob/accf28479ba381577ac6ab9e572b28e95fdbc26c/novaOS/docs/api-publiques/registre.csv#L249) (Registry at the linked revision, with no corresponding historical card. The row status does not establish availability in this edition.)
+- **NovaOS native or adapter implementation** · Laboratory
+- **NovaOS native or adapter qualification** · qemu-both-lab
+- Not documented in the catalogue — Equivalence assessment, Porting contract differences.
+
+- **Official reference** · <https://api.github.com/repos/NaviStorm/NovaOS/git/blobs/b6dc9e914ddb3d63e29934997ef98694bdde399e>
+- **Observation provenance** · sha256:80979198f7866321bc770ae7001ef3369bc05d9dd88dab7b056ad827db69c29f:novaOS/libs/nova-system/include/nova\_net\_v1.h
+
+
+<a id="ref-b9a0f8d8d6cfd9b74104"></a>
+
+## sdk.c.nova\_tcp\_v1\_accept
+
+Stable identifier · [nova.sdk.c.nova\_tcp\_v1\_accept](index.en.html#id=nova.sdk.c.nova_tcp_v1_accept)
+
+### NovaOS revision · v0.25.0-tcp-lab · nova-system/tcp-c · x86\_64+aarch64
+
+- **System or platform** · NovaOS
+- **Component** · NovaOS
+- **Catalogue module** · nova-system/tcp-c
+- **Domain** · Networking and protocols
+- **Entry kind** · Function
+- **Architectures in the documented profile** · x86\_64+aarch64
+- **Edition source** · NovaOS revision
+- **Observed edition** · v0.25.0-tcp-lab
+- **Availability evidence** · Laboratory
+- Not documented in the catalogue — Documented library or framework.
+
+- **Documented signature or declaration**
+
+  ```
+  uint64_t nova_tcp_v1_accept(nova_tcp_v1_session *,uint64_t,uint64_t *,nova_tcp_v1_endpoint *);
+  ```
+- **Declared parameters or inputs** · nova\_tcp\_v1\_session \*,uint64\_t,uint64\_t \*,nova\_tcp\_v1\_endpoint \*
+- **Availability profile and conditions** · tcp-lab / QEMU
+- **Source restrictions or metadata** · session SEND/RECEIVE; socket RX/TX
+- Not documented in the catalogue — Functional description, Documented return type, value or outputs, Documented error codes, Usage example.
+
+- **Lifecycle version axis** · NovaOS
+- **Lifecycle state** · Pre-stable
+- Not documented in the catalogue — Introduction version, First effective availability, Stabilization version, Deprecation version, Deprecation date, Planned removal version, Actual removal version, Replacement API, Planned target.
+
+- **Corresponding or candidate native API** · [nova.network.tcp-accept](https://github.com/NaviStorm/NovaOS/blob/accf28479ba381577ac6ab9e572b28e95fdbc26c/novaOS/docs/api-publiques/registre.csv#L226) (Registry at the linked revision, with no corresponding historical card. The row status does not establish availability in this edition.)
+- **NovaOS native or adapter implementation** · Laboratory
+- **NovaOS native or adapter qualification** · qemu-both-lab
+- Not documented in the catalogue — Equivalence assessment, Porting contract differences.
+
+- **Official reference** · <https://api.github.com/repos/NaviStorm/NovaOS/git/blobs/2505d1b7d57847e381a679d75c34390b1ac1ddec>
+- **Observation provenance** · sha256:c0c3bf3d7fcc7afa233f3745ef5e6d867c6bbf33152a116541938fdca833cfde:novaOS/libs/nova-system/include/nova\_tcp\_v1.h
+
+
+<a id="ref-94705d99db2786cfe949"></a>
+
+## sdk.c.nova\_tcp\_v1\_bind
+
+Stable identifier · [nova.sdk.c.nova\_tcp\_v1\_bind](index.en.html#id=nova.sdk.c.nova_tcp_v1_bind)
+
+### NovaOS revision · v0.25.0-tcp-lab · nova-system/tcp-c · x86\_64+aarch64
+
+- **System or platform** · NovaOS
+- **Component** · NovaOS
+- **Catalogue module** · nova-system/tcp-c
+- **Domain** · Networking and protocols
+- **Entry kind** · Function
+- **Architectures in the documented profile** · x86\_64+aarch64
+- **Edition source** · NovaOS revision
+- **Observed edition** · v0.25.0-tcp-lab
+- **Availability evidence** · Laboratory
+- Not documented in the catalogue — Documented library or framework.
+
+- **Documented signature or declaration**
+
+  ```
+  uint64_t nova_tcp_v1_bind(nova_tcp_v1_session *,uint64_t,const nova_tcp_v1_endpoint *);
+  ```
+- **Declared parameters or inputs** · nova\_tcp\_v1\_session \*,uint64\_t,const nova\_tcp\_v1\_endpoint \*
+- **Availability profile and conditions** · tcp-lab / QEMU
+- **Source restrictions or metadata** · session SEND/RECEIVE; socket RX/TX
+- Not documented in the catalogue — Functional description, Documented return type, value or outputs, Documented error codes, Usage example.
+
+- **Lifecycle version axis** · NovaOS
+- **Lifecycle state** · Pre-stable
+- Not documented in the catalogue — Introduction version, First effective availability, Stabilization version, Deprecation version, Deprecation date, Planned removal version, Actual removal version, Replacement API, Planned target.
+
+- **Corresponding or candidate native API** · [nova.network.tcp-bind](https://github.com/NaviStorm/NovaOS/blob/accf28479ba381577ac6ab9e572b28e95fdbc26c/novaOS/docs/api-publiques/registre.csv#L224) (Registry at the linked revision, with no corresponding historical card. The row status does not establish availability in this edition.)
+- **NovaOS native or adapter implementation** · Laboratory
+- **NovaOS native or adapter qualification** · qemu-both-lab
+- Not documented in the catalogue — Equivalence assessment, Porting contract differences.
+
+- **Official reference** · <https://api.github.com/repos/NaviStorm/NovaOS/git/blobs/2505d1b7d57847e381a679d75c34390b1ac1ddec>
+- **Observation provenance** · sha256:c0c3bf3d7fcc7afa233f3745ef5e6d867c6bbf33152a116541938fdca833cfde:novaOS/libs/nova-system/include/nova\_tcp\_v1.h
+
+
+<a id="ref-94cb82e0c56bfcdc96a3"></a>
+
+## sdk.c.nova\_tcp\_v1\_close
+
+Stable identifier · [nova.sdk.c.nova\_tcp\_v1\_close](index.en.html#id=nova.sdk.c.nova_tcp_v1_close)
+
+### NovaOS revision · v0.25.0-tcp-lab · nova-system/tcp-c · x86\_64+aarch64
+
+- **System or platform** · NovaOS
+- **Component** · NovaOS
+- **Catalogue module** · nova-system/tcp-c
+- **Domain** · Networking and protocols
+- **Entry kind** · Function
+- **Architectures in the documented profile** · x86\_64+aarch64
+- **Edition source** · NovaOS revision
+- **Observed edition** · v0.25.0-tcp-lab
+- **Availability evidence** · Laboratory
+- Not documented in the catalogue — Documented library or framework.
+
+- **Documented signature or declaration**
+
+  ```
+  uint64_t nova_tcp_v1_close(nova_tcp_v1_session *,uint64_t);
+  ```
+- **Declared parameters or inputs** · nova\_tcp\_v1\_session \*,uint64\_t
+- **Availability profile and conditions** · tcp-lab / QEMU
+- **Source restrictions or metadata** · session SEND/RECEIVE; socket RX/TX
+- Not documented in the catalogue — Functional description, Documented return type, value or outputs, Documented error codes, Usage example.
+
+- **Lifecycle version axis** · NovaOS
+- **Lifecycle state** · Pre-stable
+- Not documented in the catalogue — Introduction version, First effective availability, Stabilization version, Deprecation version, Deprecation date, Planned removal version, Actual removal version, Replacement API, Planned target.
+
+- **Corresponding or candidate native API** · [nova.network.tcp-close](https://github.com/NaviStorm/NovaOS/blob/accf28479ba381577ac6ab9e572b28e95fdbc26c/novaOS/docs/api-publiques/registre.csv#L231) (Registry at the linked revision, with no corresponding historical card. The row status does not establish availability in this edition.)
+- **NovaOS native or adapter implementation** · Laboratory
+- **NovaOS native or adapter qualification** · qemu-both-lab
+- Not documented in the catalogue — Equivalence assessment, Porting contract differences.
+
+- **Official reference** · <https://api.github.com/repos/NaviStorm/NovaOS/git/blobs/2505d1b7d57847e381a679d75c34390b1ac1ddec>
+- **Observation provenance** · sha256:c0c3bf3d7fcc7afa233f3745ef5e6d867c6bbf33152a116541938fdca833cfde:novaOS/libs/nova-system/include/nova\_tcp\_v1.h
+
+
+<a id="ref-1fb24668aff2913d4cdf"></a>
+
+## sdk.c.nova\_tcp\_v1\_connect
+
+Stable identifier · [nova.sdk.c.nova\_tcp\_v1\_connect](index.en.html#id=nova.sdk.c.nova_tcp_v1_connect)
+
+### NovaOS revision · v0.25.0-tcp-lab · nova-system/tcp-c · x86\_64+aarch64
+
+- **System or platform** · NovaOS
+- **Component** · NovaOS
+- **Catalogue module** · nova-system/tcp-c
+- **Domain** · Networking and protocols
+- **Entry kind** · Function
+- **Architectures in the documented profile** · x86\_64+aarch64
+- **Edition source** · NovaOS revision
+- **Observed edition** · v0.25.0-tcp-lab
+- **Availability evidence** · Laboratory
+- Not documented in the catalogue — Documented library or framework.
+
+- **Documented signature or declaration**
+
+  ```
+  uint64_t nova_tcp_v1_connect(nova_tcp_v1_session *,uint64_t,const nova_tcp_v1_endpoint *);
+  ```
+- **Declared parameters or inputs** · nova\_tcp\_v1\_session \*,uint64\_t,const nova\_tcp\_v1\_endpoint \*
+- **Availability profile and conditions** · tcp-lab / QEMU
+- **Source restrictions or metadata** · session SEND/RECEIVE; socket RX/TX
+- Not documented in the catalogue — Functional description, Documented return type, value or outputs, Documented error codes, Usage example.
+
+- **Lifecycle version axis** · NovaOS
+- **Lifecycle state** · Pre-stable
+- Not documented in the catalogue — Introduction version, First effective availability, Stabilization version, Deprecation version, Deprecation date, Planned removal version, Actual removal version, Replacement API, Planned target.
+
+- **Corresponding or candidate native API** · [nova.network.tcp-connect](https://github.com/NaviStorm/NovaOS/blob/accf28479ba381577ac6ab9e572b28e95fdbc26c/novaOS/docs/api-publiques/registre.csv#L227) (Registry at the linked revision, with no corresponding historical card. The row status does not establish availability in this edition.)
+- **NovaOS native or adapter implementation** · Laboratory
+- **NovaOS native or adapter qualification** · qemu-both-lab
+- Not documented in the catalogue — Equivalence assessment, Porting contract differences.
+
+- **Official reference** · <https://api.github.com/repos/NaviStorm/NovaOS/git/blobs/2505d1b7d57847e381a679d75c34390b1ac1ddec>
+- **Observation provenance** · sha256:c0c3bf3d7fcc7afa233f3745ef5e6d867c6bbf33152a116541938fdca833cfde:novaOS/libs/nova-system/include/nova\_tcp\_v1.h
+
+
+<a id="ref-77c641d03b39019fda86"></a>
+
+## sdk.c.nova\_tcp\_v1\_init
+
+Stable identifier · [nova.sdk.c.nova\_tcp\_v1\_init](index.en.html#id=nova.sdk.c.nova_tcp_v1_init)
+
+### NovaOS revision · v0.25.0-tcp-lab · nova-system/tcp-c · x86\_64+aarch64
+
+- **System or platform** · NovaOS
+- **Component** · NovaOS
+- **Catalogue module** · nova-system/tcp-c
+- **Domain** · Networking and protocols
+- **Entry kind** · Function
+- **Architectures in the documented profile** · x86\_64+aarch64
+- **Edition source** · NovaOS revision
+- **Observed edition** · v0.25.0-tcp-lab
+- **Availability evidence** · Laboratory
+- Not documented in the catalogue — Documented library or framework.
+
+- **Documented signature or declaration**
+
+  ```
+  uint64_t nova_tcp_v1_init(nova_tcp_v1_session *, uint64_t requests, uint64_t replies);
+  ```
+- **Declared parameters or inputs** · nova\_tcp\_v1\_session \*, uint64\_t requests, uint64\_t replies
+- **Availability profile and conditions** · tcp-lab / QEMU
+- **Source restrictions or metadata** · session SEND/RECEIVE; socket RX/TX
+- Not documented in the catalogue — Functional description, Documented return type, value or outputs, Documented error codes, Usage example.
+
+- **Lifecycle version axis** · NovaOS
+- **Lifecycle state** · Pre-stable
+- Not documented in the catalogue — Introduction version, First effective availability, Stabilization version, Deprecation version, Deprecation date, Planned removal version, Actual removal version, Replacement API, Planned target.
+
+- **Corresponding or candidate native API** · [nova.network.tcp-new](https://github.com/NaviStorm/NovaOS/blob/accf28479ba381577ac6ab9e572b28e95fdbc26c/novaOS/docs/api-publiques/registre.csv#L222) (Registry at the linked revision, with no corresponding historical card. The row status does not establish availability in this edition.)
+- **NovaOS native or adapter implementation** · Laboratory
+- **NovaOS native or adapter qualification** · qemu-both-lab
+- Not documented in the catalogue — Equivalence assessment, Porting contract differences.
+
+- **Official reference** · <https://api.github.com/repos/NaviStorm/NovaOS/git/blobs/2505d1b7d57847e381a679d75c34390b1ac1ddec>
+- **Observation provenance** · sha256:c0c3bf3d7fcc7afa233f3745ef5e6d867c6bbf33152a116541938fdca833cfde:novaOS/libs/nova-system/include/nova\_tcp\_v1.h
+
+
+<a id="ref-9e4af605232d586bdab1"></a>
+
+## sdk.c.nova\_tcp\_v1\_listen
+
+Stable identifier · [nova.sdk.c.nova\_tcp\_v1\_listen](index.en.html#id=nova.sdk.c.nova_tcp_v1_listen)
+
+### NovaOS revision · v0.25.0-tcp-lab · nova-system/tcp-c · x86\_64+aarch64
+
+- **System or platform** · NovaOS
+- **Component** · NovaOS
+- **Catalogue module** · nova-system/tcp-c
+- **Domain** · Networking and protocols
+- **Entry kind** · Function
+- **Architectures in the documented profile** · x86\_64+aarch64
+- **Edition source** · NovaOS revision
+- **Observed edition** · v0.25.0-tcp-lab
+- **Availability evidence** · Laboratory
+- Not documented in the catalogue — Documented library or framework.
+
+- **Documented signature or declaration**
+
+  ```
+  uint64_t nova_tcp_v1_listen(nova_tcp_v1_session *,uint64_t);
+  ```
+- **Declared parameters or inputs** · nova\_tcp\_v1\_session \*,uint64\_t
+- **Availability profile and conditions** · tcp-lab / QEMU
+- **Source restrictions or metadata** · session SEND/RECEIVE; socket RX/TX
+- Not documented in the catalogue — Functional description, Documented return type, value or outputs, Documented error codes, Usage example.
+
+- **Lifecycle version axis** · NovaOS
+- **Lifecycle state** · Pre-stable
+- Not documented in the catalogue — Introduction version, First effective availability, Stabilization version, Deprecation version, Deprecation date, Planned removal version, Actual removal version, Replacement API, Planned target.
+
+- **Corresponding or candidate native API** · [nova.network.tcp-listen](https://github.com/NaviStorm/NovaOS/blob/accf28479ba381577ac6ab9e572b28e95fdbc26c/novaOS/docs/api-publiques/registre.csv#L225) (Registry at the linked revision, with no corresponding historical card. The row status does not establish availability in this edition.)
+- **NovaOS native or adapter implementation** · Laboratory
+- **NovaOS native or adapter qualification** · qemu-both-lab
+- Not documented in the catalogue — Equivalence assessment, Porting contract differences.
+
+- **Official reference** · <https://api.github.com/repos/NaviStorm/NovaOS/git/blobs/2505d1b7d57847e381a679d75c34390b1ac1ddec>
+- **Observation provenance** · sha256:c0c3bf3d7fcc7afa233f3745ef5e6d867c6bbf33152a116541938fdca833cfde:novaOS/libs/nova-system/include/nova\_tcp\_v1.h
+
+
+<a id="ref-6805b7011f216569f460"></a>
+
+## sdk.c.nova\_tcp\_v1\_recv
+
+Stable identifier · [nova.sdk.c.nova\_tcp\_v1\_recv](index.en.html#id=nova.sdk.c.nova_tcp_v1_recv)
+
+### NovaOS revision · v0.25.0-tcp-lab · nova-system/tcp-c · x86\_64+aarch64
+
+- **System or platform** · NovaOS
+- **Component** · NovaOS
+- **Catalogue module** · nova-system/tcp-c
+- **Domain** · Networking and protocols
+- **Entry kind** · Function
+- **Architectures in the documented profile** · x86\_64+aarch64
+- **Edition source** · NovaOS revision
+- **Observed edition** · v0.25.0-tcp-lab
+- **Availability evidence** · Laboratory
+- Not documented in the catalogue — Documented library or framework.
+
+- **Documented signature or declaration**
+
+  ```
+  uint64_t nova_tcp_v1_recv(nova_tcp_v1_session *,uint64_t,uint8_t *,size_t,size_t *);
+  ```
+- **Declared parameters or inputs** · nova\_tcp\_v1\_session \*,uint64\_t,uint8\_t \*,size\_t,size\_t \*
+- **Availability profile and conditions** · tcp-lab / QEMU
+- **Source restrictions or metadata** · session SEND/RECEIVE; socket RX/TX
+- Not documented in the catalogue — Functional description, Documented return type, value or outputs, Documented error codes, Usage example.
+
+- **Lifecycle version axis** · NovaOS
+- **Lifecycle state** · Pre-stable
+- Not documented in the catalogue — Introduction version, First effective availability, Stabilization version, Deprecation version, Deprecation date, Planned removal version, Actual removal version, Replacement API, Planned target.
+
+- **Corresponding or candidate native API** · [nova.network.tcp-recv](https://github.com/NaviStorm/NovaOS/blob/accf28479ba381577ac6ab9e572b28e95fdbc26c/novaOS/docs/api-publiques/registre.csv#L229) (Registry at the linked revision, with no corresponding historical card. The row status does not establish availability in this edition.)
+- **NovaOS native or adapter implementation** · Laboratory
+- **NovaOS native or adapter qualification** · qemu-both-lab
+- Not documented in the catalogue — Equivalence assessment, Porting contract differences.
+
+- **Official reference** · <https://api.github.com/repos/NaviStorm/NovaOS/git/blobs/2505d1b7d57847e381a679d75c34390b1ac1ddec>
+- **Observation provenance** · sha256:c0c3bf3d7fcc7afa233f3745ef5e6d867c6bbf33152a116541938fdca833cfde:novaOS/libs/nova-system/include/nova\_tcp\_v1.h
+
+
+<a id="ref-85a605773c3d1fe726ed"></a>
+
+## sdk.c.nova\_tcp\_v1\_revoke
+
+Stable identifier · [nova.sdk.c.nova\_tcp\_v1\_revoke](index.en.html#id=nova.sdk.c.nova_tcp_v1_revoke)
+
+### NovaOS revision · v0.25.0-tcp-lab · nova-system/tcp-c · x86\_64+aarch64
+
+- **System or platform** · NovaOS
+- **Component** · NovaOS
+- **Catalogue module** · nova-system/tcp-c
+- **Domain** · Networking and protocols
+- **Entry kind** · Function
+- **Architectures in the documented profile** · x86\_64+aarch64
+- **Edition source** · NovaOS revision
+- **Observed edition** · v0.25.0-tcp-lab
+- **Availability evidence** · Laboratory
+- Not documented in the catalogue — Documented library or framework.
+
+- **Documented signature or declaration**
+
+  ```
+  uint64_t nova_tcp_v1_revoke(nova_tcp_v1_session *,uint64_t);
+  ```
+- **Declared parameters or inputs** · nova\_tcp\_v1\_session \*,uint64\_t
+- **Availability profile and conditions** · tcp-lab / QEMU
+- **Source restrictions or metadata** · session SEND/RECEIVE; socket RX/TX
+- Not documented in the catalogue — Functional description, Documented return type, value or outputs, Documented error codes, Usage example.
+
+- **Lifecycle version axis** · NovaOS
+- **Lifecycle state** · Pre-stable
+- Not documented in the catalogue — Introduction version, First effective availability, Stabilization version, Deprecation version, Deprecation date, Planned removal version, Actual removal version, Replacement API, Planned target.
+
+- **Corresponding or candidate native API** · [nova.network.tcp-revoke](https://github.com/NaviStorm/NovaOS/blob/accf28479ba381577ac6ab9e572b28e95fdbc26c/novaOS/docs/api-publiques/registre.csv#L233) (Registry at the linked revision, with no corresponding historical card. The row status does not establish availability in this edition.)
+- **NovaOS native or adapter implementation** · Laboratory
+- **NovaOS native or adapter qualification** · qemu-both-lab
+- Not documented in the catalogue — Equivalence assessment, Porting contract differences.
+
+- **Official reference** · <https://api.github.com/repos/NaviStorm/NovaOS/git/blobs/2505d1b7d57847e381a679d75c34390b1ac1ddec>
+- **Observation provenance** · sha256:c0c3bf3d7fcc7afa233f3745ef5e6d867c6bbf33152a116541938fdca833cfde:novaOS/libs/nova-system/include/nova\_tcp\_v1.h
+
+
+<a id="ref-d88e9a6e7b7d26c71900"></a>
+
+## sdk.c.nova\_tcp\_v1\_send
+
+Stable identifier · [nova.sdk.c.nova\_tcp\_v1\_send](index.en.html#id=nova.sdk.c.nova_tcp_v1_send)
+
+### NovaOS revision · v0.25.0-tcp-lab · nova-system/tcp-c · x86\_64+aarch64
+
+- **System or platform** · NovaOS
+- **Component** · NovaOS
+- **Catalogue module** · nova-system/tcp-c
+- **Domain** · Networking and protocols
+- **Entry kind** · Function
+- **Architectures in the documented profile** · x86\_64+aarch64
+- **Edition source** · NovaOS revision
+- **Observed edition** · v0.25.0-tcp-lab
+- **Availability evidence** · Laboratory
+- Not documented in the catalogue — Documented library or framework.
+
+- **Documented signature or declaration**
+
+  ```
+  uint64_t nova_tcp_v1_send(nova_tcp_v1_session *,uint64_t,const uint8_t *,size_t,size_t *);
+  ```
+- **Declared parameters or inputs** · nova\_tcp\_v1\_session \*,uint64\_t,const uint8\_t \*,size\_t,size\_t \*
+- **Availability profile and conditions** · tcp-lab / QEMU
+- **Source restrictions or metadata** · session SEND/RECEIVE; socket RX/TX
+- Not documented in the catalogue — Functional description, Documented return type, value or outputs, Documented error codes, Usage example.
+
+- **Lifecycle version axis** · NovaOS
+- **Lifecycle state** · Pre-stable
+- Not documented in the catalogue — Introduction version, First effective availability, Stabilization version, Deprecation version, Deprecation date, Planned removal version, Actual removal version, Replacement API, Planned target.
+
+- **Corresponding or candidate native API** · [nova.network.tcp-send](https://github.com/NaviStorm/NovaOS/blob/accf28479ba381577ac6ab9e572b28e95fdbc26c/novaOS/docs/api-publiques/registre.csv#L228) (Registry at the linked revision, with no corresponding historical card. The row status does not establish availability in this edition.)
+- **NovaOS native or adapter implementation** · Laboratory
+- **NovaOS native or adapter qualification** · qemu-both-lab
+- Not documented in the catalogue — Equivalence assessment, Porting contract differences.
+
+- **Official reference** · <https://api.github.com/repos/NaviStorm/NovaOS/git/blobs/2505d1b7d57847e381a679d75c34390b1ac1ddec>
+- **Observation provenance** · sha256:c0c3bf3d7fcc7afa233f3745ef5e6d867c6bbf33152a116541938fdca833cfde:novaOS/libs/nova-system/include/nova\_tcp\_v1.h
+
+
+<a id="ref-7718de2fe829fa387a5a"></a>
+
+## sdk.c.nova\_tcp\_v1\_shutdown
+
+Stable identifier · [nova.sdk.c.nova\_tcp\_v1\_shutdown](index.en.html#id=nova.sdk.c.nova_tcp_v1_shutdown)
+
+### NovaOS revision · v0.25.0-tcp-lab · nova-system/tcp-c · x86\_64+aarch64
+
+- **System or platform** · NovaOS
+- **Component** · NovaOS
+- **Catalogue module** · nova-system/tcp-c
+- **Domain** · Networking and protocols
+- **Entry kind** · Function
+- **Architectures in the documented profile** · x86\_64+aarch64
+- **Edition source** · NovaOS revision
+- **Observed edition** · v0.25.0-tcp-lab
+- **Availability evidence** · Laboratory
+- Not documented in the catalogue — Documented library or framework.
+
+- **Documented signature or declaration**
+
+  ```
+  uint64_t nova_tcp_v1_shutdown(nova_tcp_v1_session *,uint64_t);
+  ```
+- **Declared parameters or inputs** · nova\_tcp\_v1\_session \*,uint64\_t
+- **Availability profile and conditions** · tcp-lab / QEMU
+- **Source restrictions or metadata** · session SEND/RECEIVE; socket RX/TX
+- Not documented in the catalogue — Functional description, Documented return type, value or outputs, Documented error codes, Usage example.
+
+- **Lifecycle version axis** · NovaOS
+- **Lifecycle state** · Pre-stable
+- Not documented in the catalogue — Introduction version, First effective availability, Stabilization version, Deprecation version, Deprecation date, Planned removal version, Actual removal version, Replacement API, Planned target.
+
+- **Corresponding or candidate native API** · [nova.network.tcp-shutdown](https://github.com/NaviStorm/NovaOS/blob/accf28479ba381577ac6ab9e572b28e95fdbc26c/novaOS/docs/api-publiques/registre.csv#L230) (Registry at the linked revision, with no corresponding historical card. The row status does not establish availability in this edition.)
+- **NovaOS native or adapter implementation** · Laboratory
+- **NovaOS native or adapter qualification** · qemu-both-lab
+- Not documented in the catalogue — Equivalence assessment, Porting contract differences.
+
+- **Official reference** · <https://api.github.com/repos/NaviStorm/NovaOS/git/blobs/2505d1b7d57847e381a679d75c34390b1ac1ddec>
+- **Observation provenance** · sha256:c0c3bf3d7fcc7afa233f3745ef5e6d867c6bbf33152a116541938fdca833cfde:novaOS/libs/nova-system/include/nova\_tcp\_v1.h
+
+
+<a id="ref-c95acce2bae0e9e94e3e"></a>
+
+## sdk.c.nova\_tcp\_v1\_socket
+
+Stable identifier · [nova.sdk.c.nova\_tcp\_v1\_socket](index.en.html#id=nova.sdk.c.nova_tcp_v1_socket)
+
+### NovaOS revision · v0.25.0-tcp-lab · nova-system/tcp-c · x86\_64+aarch64
+
+- **System or platform** · NovaOS
+- **Component** · NovaOS
+- **Catalogue module** · nova-system/tcp-c
+- **Domain** · Networking and protocols
+- **Entry kind** · Function
+- **Architectures in the documented profile** · x86\_64+aarch64
+- **Edition source** · NovaOS revision
+- **Observed edition** · v0.25.0-tcp-lab
+- **Availability evidence** · Laboratory
+- Not documented in the catalogue — Documented library or framework.
+
+- **Documented signature or declaration**
+
+  ```
+  uint64_t nova_tcp_v1_socket(nova_tcp_v1_session *, uint16_t rights, uint64_t *handle);
+  ```
+- **Declared parameters or inputs** · nova\_tcp\_v1\_session \*, uint16\_t rights, uint64\_t \*handle
+- **Availability profile and conditions** · tcp-lab / QEMU
+- **Source restrictions or metadata** · session SEND/RECEIVE; socket RX/TX
+- Not documented in the catalogue — Functional description, Documented return type, value or outputs, Documented error codes, Usage example.
+
+- **Lifecycle version axis** · NovaOS
+- **Lifecycle state** · Pre-stable
+- Not documented in the catalogue — Introduction version, First effective availability, Stabilization version, Deprecation version, Deprecation date, Planned removal version, Actual removal version, Replacement API, Planned target.
+
+- **Corresponding or candidate native API** · [nova.network.tcp-socket](https://github.com/NaviStorm/NovaOS/blob/accf28479ba381577ac6ab9e572b28e95fdbc26c/novaOS/docs/api-publiques/registre.csv#L223) (Registry at the linked revision, with no corresponding historical card. The row status does not establish availability in this edition.)
+- **NovaOS native or adapter implementation** · Laboratory
+- **NovaOS native or adapter qualification** · qemu-both-lab
+- Not documented in the catalogue — Equivalence assessment, Porting contract differences.
+
+- **Official reference** · <https://api.github.com/repos/NaviStorm/NovaOS/git/blobs/2505d1b7d57847e381a679d75c34390b1ac1ddec>
+- **Observation provenance** · sha256:c0c3bf3d7fcc7afa233f3745ef5e6d867c6bbf33152a116541938fdca833cfde:novaOS/libs/nova-system/include/nova\_tcp\_v1.h
+
+
+<a id="ref-b5b2ea122ee29b3ed007"></a>
+
+## sdk.c.nova\_tcp\_v1\_status
+
+Stable identifier · [nova.sdk.c.nova\_tcp\_v1\_status](index.en.html#id=nova.sdk.c.nova_tcp_v1_status)
+
+### NovaOS revision · v0.25.0-tcp-lab · nova-system/tcp-c · x86\_64+aarch64
+
+- **System or platform** · NovaOS
+- **Component** · NovaOS
+- **Catalogue module** · nova-system/tcp-c
+- **Domain** · Networking and protocols
+- **Entry kind** · Function
+- **Architectures in the documented profile** · x86\_64+aarch64
+- **Edition source** · NovaOS revision
+- **Observed edition** · v0.25.0-tcp-lab
+- **Availability evidence** · Laboratory
+- Not documented in the catalogue — Documented library or framework.
+
+- **Documented signature or declaration**
+
+  ```
+  uint64_t nova_tcp_v1_status(nova_tcp_v1_session *,uint64_t,nova_tcp_v1_info *);
+  ```
+- **Declared parameters or inputs** · nova\_tcp\_v1\_session \*,uint64\_t,nova\_tcp\_v1\_info \*
+- **Availability profile and conditions** · tcp-lab / QEMU
+- **Source restrictions or metadata** · session SEND/RECEIVE; socket RX/TX
+- Not documented in the catalogue — Functional description, Documented return type, value or outputs, Documented error codes, Usage example.
+
+- **Lifecycle version axis** · NovaOS
+- **Lifecycle state** · Pre-stable
+- Not documented in the catalogue — Introduction version, First effective availability, Stabilization version, Deprecation version, Deprecation date, Planned removal version, Actual removal version, Replacement API, Planned target.
+
+- **Corresponding or candidate native API** · [nova.network.tcp-status](https://github.com/NaviStorm/NovaOS/blob/accf28479ba381577ac6ab9e572b28e95fdbc26c/novaOS/docs/api-publiques/registre.csv#L232) (Registry at the linked revision, with no corresponding historical card. The row status does not establish availability in this edition.)
+- **NovaOS native or adapter implementation** · Laboratory
+- **NovaOS native or adapter qualification** · qemu-both-lab
+- Not documented in the catalogue — Equivalence assessment, Porting contract differences.
+
+- **Official reference** · <https://api.github.com/repos/NaviStorm/NovaOS/git/blobs/2505d1b7d57847e381a679d75c34390b1ac1ddec>
+- **Observation provenance** · sha256:c0c3bf3d7fcc7afa233f3745ef5e6d867c6bbf33152a116541938fdca833cfde:novaOS/libs/nova-system/include/nova\_tcp\_v1.h
+
+
+<a id="ref-65b729143c96d309f232"></a>
+
+## sdk.c.nova\_tcp\_v1\_wait
+
+Stable identifier · [nova.sdk.c.nova\_tcp\_v1\_wait](index.en.html#id=nova.sdk.c.nova_tcp_v1_wait)
+
+### NovaOS revision · v0.25.0-tcp-lab · nova-system/tcp-c · x86\_64+aarch64
+
+- **System or platform** · NovaOS
+- **Component** · NovaOS
+- **Catalogue module** · nova-system/tcp-c
+- **Domain** · Networking and protocols
+- **Entry kind** · Function
+- **Architectures in the documented profile** · x86\_64+aarch64
+- **Edition source** · NovaOS revision
+- **Observed edition** · v0.25.0-tcp-lab
+- **Availability evidence** · Laboratory
+- Not documented in the catalogue — Documented library or framework.
+
+- **Documented signature or declaration**
+
+  ```
+  uint64_t nova_tcp_v1_wait(nova_tcp_v1_session *,uint64_t,uint16_t events,uint16_t ticks,uint16_t *ready);
+  ```
+- **Declared parameters or inputs** · nova\_tcp\_v1\_session \*,uint64\_t,uint16\_t events,uint16\_t ticks,uint16\_t \*ready
+- **Availability profile and conditions** · tcp-lab / QEMU
+- **Source restrictions or metadata** · session SEND/RECEIVE; socket RX/TX
+- Not documented in the catalogue — Functional description, Documented return type, value or outputs, Documented error codes, Usage example.
+
+- **Lifecycle version axis** · NovaOS
+- **Lifecycle state** · Pre-stable
+- Not documented in the catalogue — Introduction version, First effective availability, Stabilization version, Deprecation version, Deprecation date, Planned removal version, Actual removal version, Replacement API, Planned target.
+
+- **Corresponding or candidate native API** · [nova.network.tcp-wait](https://github.com/NaviStorm/NovaOS/blob/accf28479ba381577ac6ab9e572b28e95fdbc26c/novaOS/docs/api-publiques/registre.csv#L234) (Registry at the linked revision, with no corresponding historical card. The row status does not establish availability in this edition.)
+- **NovaOS native or adapter implementation** · Laboratory
+- **NovaOS native or adapter qualification** · qemu-both-lab
+- Not documented in the catalogue — Equivalence assessment, Porting contract differences.
+
+- **Official reference** · <https://api.github.com/repos/NaviStorm/NovaOS/git/blobs/2505d1b7d57847e381a679d75c34390b1ac1ddec>
+- **Observation provenance** · sha256:c0c3bf3d7fcc7afa233f3745ef5e6d867c6bbf33152a116541938fdca833cfde:novaOS/libs/nova-system/include/nova\_tcp\_v1.h
+
+
+<a id="ref-6c18027a477b64434080"></a>
+
+## sdk.c.nova\_udp\_v1\_bind
+
+Stable identifier · [nova.sdk.c.nova\_udp\_v1\_bind](index.en.html#id=nova.sdk.c.nova_udp_v1_bind)
+
+### NovaOS revision · v0.25.0-udp-lab · nova-system/udp-c · x86\_64+aarch64
+
+- **System or platform** · NovaOS
+- **Component** · NovaOS
+- **Catalogue module** · nova-system/udp-c
+- **Domain** · Networking and protocols
+- **Entry kind** · Function
+- **Architectures in the documented profile** · x86\_64+aarch64
+- **Edition source** · NovaOS revision
+- **Observed edition** · v0.25.0-udp-lab
+- **Availability evidence** · Laboratory
+- Not documented in the catalogue — Documented library or framework.
+
+- **Documented signature or declaration**
+
+  ```
+  uint64_t nova_udp_v1_bind(nova_udp_v1_session *, uint64_t socket, const nova_udp_v1_endpoint *);
+  ```
+- **Declared parameters or inputs** · nova\_udp\_v1\_session \*, uint64\_t socket, const nova\_udp\_v1\_endpoint \*
+- **Availability profile and conditions** · udp-lab / QEMU
+- **Source restrictions or metadata** · session SEND/RECEIVE; socket RX/TX
+- Not documented in the catalogue — Functional description, Documented return type, value or outputs, Documented error codes, Usage example.
+
+- **Lifecycle version axis** · NovaOS
+- **Lifecycle state** · Pre-stable
+- Not documented in the catalogue — Introduction version, First effective availability, Stabilization version, Deprecation version, Deprecation date, Planned removal version, Actual removal version, Replacement API, Planned target.
+
+- **Corresponding or candidate native API** · [nova.network.udp-bind](https://github.com/NaviStorm/NovaOS/blob/accf28479ba381577ac6ab9e572b28e95fdbc26c/novaOS/docs/api-publiques/registre.csv#L77) (Registry at the linked revision, with no corresponding historical card. The row status does not establish availability in this edition.)
+- **NovaOS native or adapter implementation** · Laboratory
+- **NovaOS native or adapter qualification** · qemu-both-lab
+- Not documented in the catalogue — Equivalence assessment, Porting contract differences.
+
+- **Official reference** · <https://api.github.com/repos/NaviStorm/NovaOS/git/blobs/c8e47a696681f7bdd8123d92a35531f67bdc6df9>
+- **Observation provenance** · sha256:00a4f88c4568ef013f495bd37bd0c6e00348702ec6be21f77e00b625a8aa2f4d:novaOS/libs/nova-system/include/nova\_udp\_v1.h
+
+
+<a id="ref-e153ef51f7655d1814c1"></a>
+
+## sdk.c.nova\_udp\_v1\_capabilities
+
+Stable identifier · [nova.sdk.c.nova\_udp\_v1\_capabilities](index.en.html#id=nova.sdk.c.nova_udp_v1_capabilities)
+
+### NovaOS revision · v0.25.0-udp-lab · nova-system/udp-c · x86\_64+aarch64
+
+- **System or platform** · NovaOS
+- **Component** · NovaOS
+- **Catalogue module** · nova-system/udp-c
+- **Domain** · Networking and protocols
+- **Entry kind** · Function
+- **Architectures in the documented profile** · x86\_64+aarch64
+- **Edition source** · NovaOS revision
+- **Observed edition** · v0.25.0-udp-lab
+- **Availability evidence** · Laboratory
+- Not documented in the catalogue — Documented library or framework.
+
+- **Documented signature or declaration**
+
+  ```
+  uint64_t nova_udp_v1_capabilities(nova_udp_v1_session *, uint64_t socket, nova_udp_v1_info *);
+  ```
+- **Declared parameters or inputs** · nova\_udp\_v1\_session \*, uint64\_t socket, nova\_udp\_v1\_info \*
+- **Availability profile and conditions** · udp-lab / QEMU
+- **Source restrictions or metadata** · session SEND/RECEIVE; socket RX/TX
+- Not documented in the catalogue — Functional description, Documented return type, value or outputs, Documented error codes, Usage example.
+
+- **Lifecycle version axis** · NovaOS
+- **Lifecycle state** · Pre-stable
+- Not documented in the catalogue — Introduction version, First effective availability, Stabilization version, Deprecation version, Deprecation date, Planned removal version, Actual removal version, Replacement API, Planned target.
+
+- **Corresponding or candidate native API** · [nova.network.udp-capabilities](https://github.com/NaviStorm/NovaOS/blob/accf28479ba381577ac6ab9e572b28e95fdbc26c/novaOS/docs/api-publiques/registre.csv#L80) (Registry at the linked revision, with no corresponding historical card. The row status does not establish availability in this edition.)
+- **NovaOS native or adapter implementation** · Laboratory
+- **NovaOS native or adapter qualification** · qemu-both-lab
+- Not documented in the catalogue — Equivalence assessment, Porting contract differences.
+
+- **Official reference** · <https://api.github.com/repos/NaviStorm/NovaOS/git/blobs/c8e47a696681f7bdd8123d92a35531f67bdc6df9>
+- **Observation provenance** · sha256:00a4f88c4568ef013f495bd37bd0c6e00348702ec6be21f77e00b625a8aa2f4d:novaOS/libs/nova-system/include/nova\_udp\_v1.h
+
+
+<a id="ref-354520ef925d1c07b2d1"></a>
+
+## sdk.c.nova\_udp\_v1\_close
+
+Stable identifier · [nova.sdk.c.nova\_udp\_v1\_close](index.en.html#id=nova.sdk.c.nova_udp_v1_close)
+
+### NovaOS revision · v0.25.0-udp-lab · nova-system/udp-c · x86\_64+aarch64
+
+- **System or platform** · NovaOS
+- **Component** · NovaOS
+- **Catalogue module** · nova-system/udp-c
+- **Domain** · Networking and protocols
+- **Entry kind** · Function
+- **Architectures in the documented profile** · x86\_64+aarch64
+- **Edition source** · NovaOS revision
+- **Observed edition** · v0.25.0-udp-lab
+- **Availability evidence** · Laboratory
+- Not documented in the catalogue — Documented library or framework.
+
+- **Documented signature or declaration**
+
+  ```
+  uint64_t nova_udp_v1_close(nova_udp_v1_session *, uint64_t socket);
+  ```
+- **Declared parameters or inputs** · nova\_udp\_v1\_session \*, uint64\_t socket
+- **Availability profile and conditions** · udp-lab / QEMU
+- **Source restrictions or metadata** · session SEND/RECEIVE; socket RX/TX
+- Not documented in the catalogue — Functional description, Documented return type, value or outputs, Documented error codes, Usage example.
+
+- **Lifecycle version axis** · NovaOS
+- **Lifecycle state** · Pre-stable
+- Not documented in the catalogue — Introduction version, First effective availability, Stabilization version, Deprecation version, Deprecation date, Planned removal version, Actual removal version, Replacement API, Planned target.
+
+- **Corresponding or candidate native API** · [nova.network.udp-close](https://github.com/NaviStorm/NovaOS/blob/accf28479ba381577ac6ab9e572b28e95fdbc26c/novaOS/docs/api-publiques/registre.csv#L81) (Registry at the linked revision, with no corresponding historical card. The row status does not establish availability in this edition.)
+- **NovaOS native or adapter implementation** · Laboratory
+- **NovaOS native or adapter qualification** · qemu-both-lab
+- Not documented in the catalogue — Equivalence assessment, Porting contract differences.
+
+- **Official reference** · <https://api.github.com/repos/NaviStorm/NovaOS/git/blobs/c8e47a696681f7bdd8123d92a35531f67bdc6df9>
+- **Observation provenance** · sha256:00a4f88c4568ef013f495bd37bd0c6e00348702ec6be21f77e00b625a8aa2f4d:novaOS/libs/nova-system/include/nova\_udp\_v1.h
+
+
+<a id="ref-33934a37d97e679e3da1"></a>
+
+## sdk.c.nova\_udp\_v1\_create
+
+Stable identifier · [nova.sdk.c.nova\_udp\_v1\_create](index.en.html#id=nova.sdk.c.nova_udp_v1_create)
+
+### NovaOS revision · v0.25.0-udp-lab · nova-system/udp-c · x86\_64+aarch64
+
+- **System or platform** · NovaOS
+- **Component** · NovaOS
+- **Catalogue module** · nova-system/udp-c
+- **Domain** · Networking and protocols
+- **Entry kind** · Function
+- **Architectures in the documented profile** · x86\_64+aarch64
+- **Edition source** · NovaOS revision
+- **Observed edition** · v0.25.0-udp-lab
+- **Availability evidence** · Laboratory
+- Not documented in the catalogue — Documented library or framework.
+
+- **Documented signature or declaration**
+
+  ```
+  uint64_t nova_udp_v1_create(nova_udp_v1_session *, uint16_t rights, uint64_t *socket);
+  ```
+- **Declared parameters or inputs** · nova\_udp\_v1\_session \*, uint16\_t rights, uint64\_t \*socket
+- **Availability profile and conditions** · udp-lab / QEMU
+- **Source restrictions or metadata** · session SEND/RECEIVE; socket RX/TX
+- Not documented in the catalogue — Functional description, Documented return type, value or outputs, Documented error codes, Usage example.
+
+- **Lifecycle version axis** · NovaOS
+- **Lifecycle state** · Pre-stable
+- Not documented in the catalogue — Introduction version, First effective availability, Stabilization version, Deprecation version, Deprecation date, Planned removal version, Actual removal version, Replacement API, Planned target.
+
+- **Corresponding or candidate native API** · [nova.network.udp-create](https://github.com/NaviStorm/NovaOS/blob/accf28479ba381577ac6ab9e572b28e95fdbc26c/novaOS/docs/api-publiques/registre.csv#L76) (Registry at the linked revision, with no corresponding historical card. The row status does not establish availability in this edition.)
+- **NovaOS native or adapter implementation** · Laboratory
+- **NovaOS native or adapter qualification** · qemu-both-lab
+- Not documented in the catalogue — Equivalence assessment, Porting contract differences.
+
+- **Official reference** · <https://api.github.com/repos/NaviStorm/NovaOS/git/blobs/c8e47a696681f7bdd8123d92a35531f67bdc6df9>
+- **Observation provenance** · sha256:00a4f88c4568ef013f495bd37bd0c6e00348702ec6be21f77e00b625a8aa2f4d:novaOS/libs/nova-system/include/nova\_udp\_v1.h
+
+
+<a id="ref-cb9e9ba2024950a06468"></a>
+
+## sdk.c.nova\_udp\_v1\_init
+
+Stable identifier · [nova.sdk.c.nova\_udp\_v1\_init](index.en.html#id=nova.sdk.c.nova_udp_v1_init)
+
+### NovaOS revision · v0.25.0-udp-lab · nova-system/udp-c · x86\_64+aarch64
+
+- **System or platform** · NovaOS
+- **Component** · NovaOS
+- **Catalogue module** · nova-system/udp-c
+- **Domain** · Networking and protocols
+- **Entry kind** · Function
+- **Architectures in the documented profile** · x86\_64+aarch64
+- **Edition source** · NovaOS revision
+- **Observed edition** · v0.25.0-udp-lab
+- **Availability evidence** · Laboratory
+- Not documented in the catalogue — Documented library or framework.
+
+- **Documented signature or declaration**
+
+  ```
+  uint64_t nova_udp_v1_init(nova_udp_v1_session *, uint64_t requests, uint64_t replies);
+  ```
+- **Declared parameters or inputs** · nova\_udp\_v1\_session \*, uint64\_t requests, uint64\_t replies
+- **Availability profile and conditions** · udp-lab / QEMU
+- **Source restrictions or metadata** · session SEND/RECEIVE; socket RX/TX
+- Not documented in the catalogue — Functional description, Documented return type, value or outputs, Documented error codes, Usage example.
+
+- **Lifecycle version axis** · NovaOS
+- **Lifecycle state** · Pre-stable
+- Not documented in the catalogue — Introduction version, First effective availability, Stabilization version, Deprecation version, Deprecation date, Planned removal version, Actual removal version, Replacement API, Planned target.
+
+- **Corresponding or candidate native API** · [nova.network.udp-new](https://github.com/NaviStorm/NovaOS/blob/accf28479ba381577ac6ab9e572b28e95fdbc26c/novaOS/docs/api-publiques/registre.csv#L75) (Registry at the linked revision, with no corresponding historical card. The row status does not establish availability in this edition.)
+- **NovaOS native or adapter implementation** · Laboratory
+- **NovaOS native or adapter qualification** · qemu-both-lab
+- Not documented in the catalogue — Equivalence assessment, Porting contract differences.
+
+- **Official reference** · <https://api.github.com/repos/NaviStorm/NovaOS/git/blobs/c8e47a696681f7bdd8123d92a35531f67bdc6df9>
+- **Observation provenance** · sha256:00a4f88c4568ef013f495bd37bd0c6e00348702ec6be21f77e00b625a8aa2f4d:novaOS/libs/nova-system/include/nova\_udp\_v1.h
+
+
+<a id="ref-0d61e00a4e5baa482ef7"></a>
+
+## sdk.c.nova\_udp\_v1\_receive
+
+Stable identifier · [nova.sdk.c.nova\_udp\_v1\_receive](index.en.html#id=nova.sdk.c.nova_udp_v1_receive)
+
+### NovaOS revision · v0.25.0-udp-lab · nova-system/udp-c · x86\_64+aarch64
+
+- **System or platform** · NovaOS
+- **Component** · NovaOS
+- **Catalogue module** · nova-system/udp-c
+- **Domain** · Networking and protocols
+- **Entry kind** · Function
+- **Architectures in the documented profile** · x86\_64+aarch64
+- **Edition source** · NovaOS revision
+- **Observed edition** · v0.25.0-udp-lab
+- **Availability evidence** · Laboratory
+- Not documented in the catalogue — Documented library or framework.
+
+- **Documented signature or declaration**
+
+  ```
+  uint64_t nova_udp_v1_receive(nova_udp_v1_session *, uint64_t socket, nova_udp_v1_endpoint *, uint8_t *, uint64_t capacity, uint64_t ticks, uint64_t *received);
+  ```
+- **Declared parameters or inputs** · nova\_udp\_v1\_session \*, uint64\_t socket, nova\_udp\_v1\_endpoint \*, uint8\_t \*, uint64\_t capacity, uint64\_t ticks, uint64\_t \*received
+- **Availability profile and conditions** · udp-lab / QEMU
+- **Source restrictions or metadata** · session SEND/RECEIVE; socket RX/TX
+- Not documented in the catalogue — Functional description, Documented return type, value or outputs, Documented error codes, Usage example.
+
+- **Lifecycle version axis** · NovaOS
+- **Lifecycle state** · Pre-stable
+- Not documented in the catalogue — Introduction version, First effective availability, Stabilization version, Deprecation version, Deprecation date, Planned removal version, Actual removal version, Replacement API, Planned target.
+
+- **Corresponding or candidate native API** · [nova.network.udp-recv-from](https://github.com/NaviStorm/NovaOS/blob/accf28479ba381577ac6ab9e572b28e95fdbc26c/novaOS/docs/api-publiques/registre.csv#L79) (Registry at the linked revision, with no corresponding historical card. The row status does not establish availability in this edition.)
+- **NovaOS native or adapter implementation** · Laboratory
+- **NovaOS native or adapter qualification** · qemu-both-lab
+- Not documented in the catalogue — Equivalence assessment, Porting contract differences.
+
+- **Official reference** · <https://api.github.com/repos/NaviStorm/NovaOS/git/blobs/c8e47a696681f7bdd8123d92a35531f67bdc6df9>
+- **Observation provenance** · sha256:00a4f88c4568ef013f495bd37bd0c6e00348702ec6be21f77e00b625a8aa2f4d:novaOS/libs/nova-system/include/nova\_udp\_v1.h
+
+
+<a id="ref-6ee7f1e16d25f2452960"></a>
+
+## sdk.c.nova\_udp\_v1\_revoke
+
+Stable identifier · [nova.sdk.c.nova\_udp\_v1\_revoke](index.en.html#id=nova.sdk.c.nova_udp_v1_revoke)
+
+### NovaOS revision · v0.25.0-udp-lab · nova-system/udp-c · x86\_64+aarch64
+
+- **System or platform** · NovaOS
+- **Component** · NovaOS
+- **Catalogue module** · nova-system/udp-c
+- **Domain** · Networking and protocols
+- **Entry kind** · Function
+- **Architectures in the documented profile** · x86\_64+aarch64
+- **Edition source** · NovaOS revision
+- **Observed edition** · v0.25.0-udp-lab
+- **Availability evidence** · Laboratory
+- Not documented in the catalogue — Documented library or framework.
+
+- **Documented signature or declaration**
+
+  ```
+  uint64_t nova_udp_v1_revoke(nova_udp_v1_session *, uint64_t socket);
+  ```
+- **Declared parameters or inputs** · nova\_udp\_v1\_session \*, uint64\_t socket
+- **Availability profile and conditions** · udp-lab / QEMU
+- **Source restrictions or metadata** · session SEND/RECEIVE; socket RX/TX
+- Not documented in the catalogue — Functional description, Documented return type, value or outputs, Documented error codes, Usage example.
+
+- **Lifecycle version axis** · NovaOS
+- **Lifecycle state** · Pre-stable
+- Not documented in the catalogue — Introduction version, First effective availability, Stabilization version, Deprecation version, Deprecation date, Planned removal version, Actual removal version, Replacement API, Planned target.
+
+- **Corresponding or candidate native API** · [nova.network.udp-revoke](https://github.com/NaviStorm/NovaOS/blob/accf28479ba381577ac6ab9e572b28e95fdbc26c/novaOS/docs/api-publiques/registre.csv#L82) (Registry at the linked revision, with no corresponding historical card. The row status does not establish availability in this edition.)
+- **NovaOS native or adapter implementation** · Laboratory
+- **NovaOS native or adapter qualification** · qemu-both-lab
+- Not documented in the catalogue — Equivalence assessment, Porting contract differences.
+
+- **Official reference** · <https://api.github.com/repos/NaviStorm/NovaOS/git/blobs/c8e47a696681f7bdd8123d92a35531f67bdc6df9>
+- **Observation provenance** · sha256:00a4f88c4568ef013f495bd37bd0c6e00348702ec6be21f77e00b625a8aa2f4d:novaOS/libs/nova-system/include/nova\_udp\_v1.h
+
+
+<a id="ref-2081505ca4be72cb5056"></a>
+
+## sdk.c.nova\_udp\_v1\_send
+
+Stable identifier · [nova.sdk.c.nova\_udp\_v1\_send](index.en.html#id=nova.sdk.c.nova_udp_v1_send)
+
+### NovaOS revision · v0.25.0-udp-lab · nova-system/udp-c · x86\_64+aarch64
+
+- **System or platform** · NovaOS
+- **Component** · NovaOS
+- **Catalogue module** · nova-system/udp-c
+- **Domain** · Networking and protocols
+- **Entry kind** · Function
+- **Architectures in the documented profile** · x86\_64+aarch64
+- **Edition source** · NovaOS revision
+- **Observed edition** · v0.25.0-udp-lab
+- **Availability evidence** · Laboratory
+- Not documented in the catalogue — Documented library or framework.
+
+- **Documented signature or declaration**
+
+  ```
+  uint64_t nova_udp_v1_send(nova_udp_v1_session *, uint64_t socket, const nova_udp_v1_endpoint *, const uint8_t *, uint64_t bytes);
+  ```
+- **Declared parameters or inputs** · nova\_udp\_v1\_session \*, uint64\_t socket, const nova\_udp\_v1\_endpoint \*, const uint8\_t \*, uint64\_t bytes
+- **Availability profile and conditions** · udp-lab / QEMU
+- **Source restrictions or metadata** · session SEND/RECEIVE; socket RX/TX
+- Not documented in the catalogue — Functional description, Documented return type, value or outputs, Documented error codes, Usage example.
+
+- **Lifecycle version axis** · NovaOS
+- **Lifecycle state** · Pre-stable
+- Not documented in the catalogue — Introduction version, First effective availability, Stabilization version, Deprecation version, Deprecation date, Planned removal version, Actual removal version, Replacement API, Planned target.
+
+- **Corresponding or candidate native API** · [nova.network.udp-send-to](https://github.com/NaviStorm/NovaOS/blob/accf28479ba381577ac6ab9e572b28e95fdbc26c/novaOS/docs/api-publiques/registre.csv#L78) (Registry at the linked revision, with no corresponding historical card. The row status does not establish availability in this edition.)
+- **NovaOS native or adapter implementation** · Laboratory
+- **NovaOS native or adapter qualification** · qemu-both-lab
+- Not documented in the catalogue — Equivalence assessment, Porting contract differences.
+
+- **Official reference** · <https://api.github.com/repos/NaviStorm/NovaOS/git/blobs/c8e47a696681f7bdd8123d92a35531f67bdc6df9>
+- **Observation provenance** · sha256:00a4f88c4568ef013f495bd37bd0c6e00348702ec6be21f77e00b625a8aa2f4d:novaOS/libs/nova-system/include/nova\_udp\_v1.h
+
+
 <a id="ref-2e1e1b1d0b8192258f47"></a>
 
 ## sdk.compilers
@@ -28701,6 +31913,1056 @@ Stable identifier · [nova.sdk.cpp](index.en.html#id=nova.sdk.cpp)
 
 - **Official reference** · <https://github.com/NaviStorm/NovaOS/blob/cc4f80099881c580d7c8d3632b55a0ee641fa7be/novaOS/docs/api-publiques/registre.csv>
 - **Observation provenance** · cc4f80099881c580d7c8d3632b55a0ee641fa7be:novaOS/docs/api-publiques/registre.csv
+
+
+<a id="ref-ff05fa04c29950a4852d"></a>
+
+## sdk.cpp.nova::network::session::channels
+
+Stable identifier · [nova.sdk.cpp.nova::network::session::channels](index.en.html#id=nova.sdk.cpp.nova%3A%3Anetwork%3A%3Asession%3A%3Achannels)
+
+### NovaOS revision · v0.25.0-config-lab · nova-system/network-cpp · x86\_64+aarch64
+
+- **System or platform** · NovaOS
+- **Component** · NovaOS
+- **Catalogue module** · nova-system/network-cpp
+- **Domain** · Networking and protocols
+- **Entry kind** · Method
+- **Architectures in the documented profile** · x86\_64+aarch64
+- **Edition source** · NovaOS revision
+- **Observed edition** · v0.25.0-config-lab
+- **Availability evidence** · Laboratory
+- Not documented in the catalogue — Documented library or framework.
+
+- **Documented signature or declaration**
+
+  ```
+  uint64_t channels(uint64_t &tx, uint64_t &rx) const
+  ```
+- **Declared parameters or inputs** · uint64\_t &amp;tx, uint64\_t &amp;rx
+- **Availability profile and conditions** · config-lab / QEMU
+- **Source restrictions or metadata** · session SEND/RECEIVE; canaux délégués
+- Not documented in the catalogue — Functional description, Documented return type, value or outputs, Documented error codes, Usage example.
+
+- **Lifecycle version axis** · NovaOS
+- **Lifecycle state** · Pre-stable
+- Not documented in the catalogue — Introduction version, First effective availability, Stabilization version, Deprecation version, Deprecation date, Planned removal version, Actual removal version, Replacement API, Planned target.
+
+- **Corresponding or candidate native API** · [nova.network.config-channels](https://github.com/NaviStorm/NovaOS/blob/accf28479ba381577ac6ab9e572b28e95fdbc26c/novaOS/docs/api-publiques/registre.csv#L236) (Registry at the linked revision, with no corresponding historical card. The row status does not establish availability in this edition.)
+- **NovaOS native or adapter implementation** · Laboratory
+- **NovaOS native or adapter qualification** · qemu-both-lab
+- Not documented in the catalogue — Equivalence assessment, Porting contract differences.
+
+- **Official reference** · <https://api.github.com/repos/NaviStorm/NovaOS/git/blobs/2763eb05d04379c9a9496827a574251093594071>
+- **Observation provenance** · sha256:e17ba3aade1e5eaafb16d89e6fae2438ff2dfefcb3160a7c4705d1148fc5c376:novaOS/libs/nova-system/include/nova\_net\_v1.hpp
+
+
+<a id="ref-b7b35f241dd03cf90bc8"></a>
+
+## sdk.cpp.nova::network::session::discover
+
+Stable identifier · [nova.sdk.cpp.nova::network::session::discover](index.en.html#id=nova.sdk.cpp.nova%3A%3Anetwork%3A%3Asession%3A%3Adiscover)
+
+### NovaOS revision · v0.25.0-config-lab · nova-system/network-cpp · x86\_64+aarch64
+
+- **System or platform** · NovaOS
+- **Component** · NovaOS
+- **Catalogue module** · nova-system/network-cpp
+- **Domain** · Networking and protocols
+- **Entry kind** · Method
+- **Architectures in the documented profile** · x86\_64+aarch64
+- **Edition source** · NovaOS revision
+- **Observed edition** · v0.25.0-config-lab
+- **Availability evidence** · Laboratory
+- Not documented in the catalogue — Documented library or framework.
+
+- **Documented signature or declaration**
+
+  ```
+  uint64_t discover(nova_net_v1_frame &info)
+  ```
+- **Declared parameters or inputs** · nova\_net\_v1\_frame &amp;info
+- **Availability profile and conditions** · config-lab / QEMU
+- **Source restrictions or metadata** · session SEND/RECEIVE; canaux délégués
+- Not documented in the catalogue — Functional description, Documented return type, value or outputs, Documented error codes, Usage example.
+
+- **Lifecycle version axis** · NovaOS
+- **Lifecycle state** · Pre-stable
+- Not documented in the catalogue — Introduction version, First effective availability, Stabilization version, Deprecation version, Deprecation date, Planned removal version, Actual removal version, Replacement API, Planned target.
+
+- **Corresponding or candidate native API** · [nova.network.config-discover](https://github.com/NaviStorm/NovaOS/blob/accf28479ba381577ac6ab9e572b28e95fdbc26c/novaOS/docs/api-publiques/registre.csv#L235) (Registry at the linked revision, with no corresponding historical card. The row status does not establish availability in this edition.)
+- **NovaOS native or adapter implementation** · Laboratory
+- **NovaOS native or adapter qualification** · qemu-both-lab
+- Not documented in the catalogue — Equivalence assessment, Porting contract differences.
+
+- **Official reference** · <https://api.github.com/repos/NaviStorm/NovaOS/git/blobs/2763eb05d04379c9a9496827a574251093594071>
+- **Observation provenance** · sha256:e17ba3aade1e5eaafb16d89e6fae2438ff2dfefcb3160a7c4705d1148fc5c376:novaOS/libs/nova-system/include/nova\_net\_v1.hpp
+
+
+<a id="ref-ed7dd9185ebd0563064f"></a>
+
+## sdk.cpp.nova::network::session::native\_handle
+
+Stable identifier · [nova.sdk.cpp.nova::network::session::native\_handle](index.en.html#id=nova.sdk.cpp.nova%3A%3Anetwork%3A%3Asession%3A%3Anative_handle)
+
+### NovaOS revision · v0.25.0-config-lab · nova-system/network-cpp · x86\_64+aarch64
+
+- **System or platform** · NovaOS
+- **Component** · NovaOS
+- **Catalogue module** · nova-system/network-cpp
+- **Domain** · Networking and protocols
+- **Entry kind** · Method
+- **Architectures in the documented profile** · x86\_64+aarch64
+- **Edition source** · NovaOS revision
+- **Observed edition** · v0.25.0-config-lab
+- **Availability evidence** · Laboratory
+- Not documented in the catalogue — Documented library or framework.
+
+- **Documented signature or declaration**
+
+  ```
+  nova_net_v1_session *native_handle()
+  ```
+- **Declared parameters or inputs** · No declared parameters
+- **Availability profile and conditions** · config-lab / QEMU
+- **Source restrictions or metadata** · mémoire locale du processus
+- Not documented in the catalogue — Functional description, Documented return type, value or outputs, Documented error codes, Usage example.
+
+- **Lifecycle version axis** · NovaOS
+- **Lifecycle state** · Pre-stable
+- Not documented in the catalogue — Introduction version, First effective availability, Stabilization version, Deprecation version, Deprecation date, Planned removal version, Actual removal version, Replacement API, Planned target.
+
+- **Corresponding or candidate native API** · [nova.network.config-native-handle](https://github.com/NaviStorm/NovaOS/blob/accf28479ba381577ac6ab9e572b28e95fdbc26c/novaOS/docs/api-publiques/registre.csv#L250) (Registry at the linked revision, with no corresponding historical card. The row status does not establish availability in this edition.)
+- **NovaOS native or adapter implementation** · Laboratory
+- **NovaOS native or adapter qualification** · qemu-both-lab
+- Not documented in the catalogue — Equivalence assessment, Porting contract differences.
+
+- **Official reference** · <https://api.github.com/repos/NaviStorm/NovaOS/git/blobs/2763eb05d04379c9a9496827a574251093594071>
+- **Observation provenance** · sha256:e17ba3aade1e5eaafb16d89e6fae2438ff2dfefcb3160a7c4705d1148fc5c376:novaOS/libs/nova-system/include/nova\_net\_v1.hpp
+
+
+<a id="ref-ace2c6206e1755a933bc"></a>
+
+## sdk.cpp.nova::network::session::request
+
+Stable identifier · [nova.sdk.cpp.nova::network::session::request](index.en.html#id=nova.sdk.cpp.nova%3A%3Anetwork%3A%3Asession%3A%3Arequest)
+
+### NovaOS revision · v0.25.0-config-lab · nova-system/network-cpp · x86\_64+aarch64
+
+- **System or platform** · NovaOS
+- **Component** · NovaOS
+- **Catalogue module** · nova-system/network-cpp
+- **Domain** · Networking and protocols
+- **Entry kind** · Method
+- **Architectures in the documented profile** · x86\_64+aarch64
+- **Edition source** · NovaOS revision
+- **Observed edition** · v0.25.0-config-lab
+- **Availability evidence** · Laboratory
+- Not documented in the catalogue — Documented library or framework.
+
+- **Documented signature or declaration**
+
+  ```
+  uint64_t request(nova_net_v1_frame &frame)
+  ```
+- **Declared parameters or inputs** · nova\_net\_v1\_frame &amp;frame
+- **Availability profile and conditions** · config-lab / QEMU
+- **Source restrictions or metadata** · session SEND/RECEIVE; par opération
+- Not documented in the catalogue — Functional description, Documented return type, value or outputs, Documented error codes, Usage example.
+
+- **Lifecycle version axis** · NovaOS
+- **Lifecycle state** · Pre-stable
+- Not documented in the catalogue — Introduction version, First effective availability, Stabilization version, Deprecation version, Deprecation date, Planned removal version, Actual removal version, Replacement API, Planned target.
+
+- **Corresponding or candidate native API** · [nova.network.config-request](https://github.com/NaviStorm/NovaOS/blob/accf28479ba381577ac6ab9e572b28e95fdbc26c/novaOS/docs/api-publiques/registre.csv#L237) (Registry at the linked revision, with no corresponding historical card. The row status does not establish availability in this edition.)
+- **NovaOS native or adapter implementation** · Laboratory
+- **NovaOS native or adapter qualification** · qemu-both-lab
+- Not documented in the catalogue — Equivalence assessment, Porting contract differences.
+
+- **Official reference** · <https://api.github.com/repos/NaviStorm/NovaOS/git/blobs/2763eb05d04379c9a9496827a574251093594071>
+- **Observation provenance** · sha256:e17ba3aade1e5eaafb16d89e6fae2438ff2dfefcb3160a7c4705d1148fc5c376:novaOS/libs/nova-system/include/nova\_net\_v1.hpp
+
+
+<a id="ref-45d061741123aae83265"></a>
+
+## sdk.cpp.nova::network::session::resolve
+
+Stable identifier · [nova.sdk.cpp.nova::network::session::resolve](index.en.html#id=nova.sdk.cpp.nova%3A%3Anetwork%3A%3Asession%3A%3Aresolve)
+
+### NovaOS revision · v0.25.0-auto-lab · network-cpp · x86\_64+aarch64
+
+- **System or platform** · NovaOS
+- **Component** · NovaOS
+- **Catalogue module** · network-cpp
+- **Domain** · Networking and protocols
+- **Entry kind** · Method
+- **Architectures in the documented profile** · x86\_64+aarch64
+- **Edition source** · NovaOS revision
+- **Observed edition** · v0.25.0-auto-lab
+- **Availability evidence** · Laboratory
+- Not documented in the catalogue — Documented library or framework.
+
+- **Documented signature or declaration**
+
+  ```
+  uint64_t resolve(const char *name, size_t length, bool ipv6, uint8_t (&address)[17], uint32_t &ttl)
+  ```
+- **Declared parameters or inputs** · const char \*name, size\_t length, bool ipv6, uint8\_t (&amp;address)\[17\], uint32\_t &amp;ttl
+- **Availability profile and conditions** · auto-lab / QEMU
+- **Source restrictions or metadata** · RESOLVE
+- Not documented in the catalogue — Functional description, Documented return type, value or outputs, Documented error codes, Usage example.
+
+- **Lifecycle version axis** · NovaOS
+- **Lifecycle state** · Pre-stable
+- Not documented in the catalogue — Introduction version, First effective availability, Stabilization version, Deprecation version, Deprecation date, Planned removal version, Actual removal version, Replacement API, Planned target.
+
+- **Corresponding or candidate native API** · [nova.network.auto-resolve](https://github.com/NaviStorm/NovaOS/blob/accf28479ba381577ac6ab9e572b28e95fdbc26c/novaOS/docs/api-publiques/registre.csv#L257) (Registry at the linked revision, with no corresponding historical card. The row status does not establish availability in this edition.)
+- **NovaOS native or adapter implementation** · Laboratory
+- **NovaOS native or adapter qualification** · qemu-both-lab
+- Not documented in the catalogue — Equivalence assessment, Porting contract differences.
+
+- **Official reference** · <https://api.github.com/repos/NaviStorm/NovaOS/git/blobs/58af50fa8220a57c716e71d50f5c84cd1d8c9db1>
+- **Observation provenance** · sha256:1aac318a2734dfbb8502c8095fd434849922e5665a9007dd8c6cf6a85901abed:novaOS/libs/nova-system/include/nova\_net\_v1.hpp
+
+
+<a id="ref-7d0c7705893a5072db92"></a>
+
+## sdk.cpp.nova::tcp::session::accept
+
+Stable identifier · [nova.sdk.cpp.nova::tcp::session::accept](index.en.html#id=nova.sdk.cpp.nova%3A%3Atcp%3A%3Asession%3A%3Aaccept)
+
+### NovaOS revision · v0.25.0-tcp-lab · nova-system/tcp-cpp · x86\_64+aarch64
+
+- **System or platform** · NovaOS
+- **Component** · NovaOS
+- **Catalogue module** · nova-system/tcp-cpp
+- **Domain** · Networking and protocols
+- **Entry kind** · Method
+- **Architectures in the documented profile** · x86\_64+aarch64
+- **Edition source** · NovaOS revision
+- **Observed edition** · v0.25.0-tcp-lab
+- **Availability evidence** · Laboratory
+- Not documented in the catalogue — Documented library or framework.
+
+- **Documented signature or declaration**
+
+  ```
+  uint64_t accept(uint64_t h,uint64_t& child,endpoint& e)
+  ```
+- **Declared parameters or inputs** · uint64\_t h,uint64\_t&amp; child,endpoint&amp; e
+- **Availability profile and conditions** · tcp-lab / QEMU
+- **Source restrictions or metadata** · session SEND/RECEIVE; socket RX/TX
+- Not documented in the catalogue — Functional description, Documented return type, value or outputs, Documented error codes, Usage example.
+
+- **Lifecycle version axis** · NovaOS
+- **Lifecycle state** · Pre-stable
+- Not documented in the catalogue — Introduction version, First effective availability, Stabilization version, Deprecation version, Deprecation date, Planned removal version, Actual removal version, Replacement API, Planned target.
+
+- **Corresponding or candidate native API** · [nova.network.tcp-accept](https://github.com/NaviStorm/NovaOS/blob/accf28479ba381577ac6ab9e572b28e95fdbc26c/novaOS/docs/api-publiques/registre.csv#L226) (Registry at the linked revision, with no corresponding historical card. The row status does not establish availability in this edition.)
+- **NovaOS native or adapter implementation** · Laboratory
+- **NovaOS native or adapter qualification** · qemu-both-lab
+- Not documented in the catalogue — Equivalence assessment, Porting contract differences.
+
+- **Official reference** · <https://api.github.com/repos/NaviStorm/NovaOS/git/blobs/6224731e9adebb7075a536fc005f6a2ad71ce33d>
+- **Observation provenance** · sha256:764006d01071593da50d50fcc453274b25572445dc70d486f37e76b5305fcc26:novaOS/libs/nova-system/include/nova\_tcp\_v1.hpp
+
+
+<a id="ref-c9db2eeb3298a717789b"></a>
+
+## sdk.cpp.nova::tcp::session::bind
+
+Stable identifier · [nova.sdk.cpp.nova::tcp::session::bind](index.en.html#id=nova.sdk.cpp.nova%3A%3Atcp%3A%3Asession%3A%3Abind)
+
+### NovaOS revision · v0.25.0-tcp-lab · nova-system/tcp-cpp · x86\_64+aarch64
+
+- **System or platform** · NovaOS
+- **Component** · NovaOS
+- **Catalogue module** · nova-system/tcp-cpp
+- **Domain** · Networking and protocols
+- **Entry kind** · Method
+- **Architectures in the documented profile** · x86\_64+aarch64
+- **Edition source** · NovaOS revision
+- **Observed edition** · v0.25.0-tcp-lab
+- **Availability evidence** · Laboratory
+- Not documented in the catalogue — Documented library or framework.
+
+- **Documented signature or declaration**
+
+  ```
+  uint64_t bind(uint64_t h,const endpoint& e)
+  ```
+- **Declared parameters or inputs** · uint64\_t h,const endpoint&amp; e
+- **Availability profile and conditions** · tcp-lab / QEMU
+- **Source restrictions or metadata** · session SEND/RECEIVE; socket RX/TX
+- Not documented in the catalogue — Functional description, Documented return type, value or outputs, Documented error codes, Usage example.
+
+- **Lifecycle version axis** · NovaOS
+- **Lifecycle state** · Pre-stable
+- Not documented in the catalogue — Introduction version, First effective availability, Stabilization version, Deprecation version, Deprecation date, Planned removal version, Actual removal version, Replacement API, Planned target.
+
+- **Corresponding or candidate native API** · [nova.network.tcp-bind](https://github.com/NaviStorm/NovaOS/blob/accf28479ba381577ac6ab9e572b28e95fdbc26c/novaOS/docs/api-publiques/registre.csv#L224) (Registry at the linked revision, with no corresponding historical card. The row status does not establish availability in this edition.)
+- **NovaOS native or adapter implementation** · Laboratory
+- **NovaOS native or adapter qualification** · qemu-both-lab
+- Not documented in the catalogue — Equivalence assessment, Porting contract differences.
+
+- **Official reference** · <https://api.github.com/repos/NaviStorm/NovaOS/git/blobs/6224731e9adebb7075a536fc005f6a2ad71ce33d>
+- **Observation provenance** · sha256:764006d01071593da50d50fcc453274b25572445dc70d486f37e76b5305fcc26:novaOS/libs/nova-system/include/nova\_tcp\_v1.hpp
+
+
+<a id="ref-31317d5add6c44cc2031"></a>
+
+## sdk.cpp.nova::tcp::session::close
+
+Stable identifier · [nova.sdk.cpp.nova::tcp::session::close](index.en.html#id=nova.sdk.cpp.nova%3A%3Atcp%3A%3Asession%3A%3Aclose)
+
+### NovaOS revision · v0.25.0-tcp-lab · nova-system/tcp-cpp · x86\_64+aarch64
+
+- **System or platform** · NovaOS
+- **Component** · NovaOS
+- **Catalogue module** · nova-system/tcp-cpp
+- **Domain** · Networking and protocols
+- **Entry kind** · Method
+- **Architectures in the documented profile** · x86\_64+aarch64
+- **Edition source** · NovaOS revision
+- **Observed edition** · v0.25.0-tcp-lab
+- **Availability evidence** · Laboratory
+- Not documented in the catalogue — Documented library or framework.
+
+- **Documented signature or declaration**
+
+  ```
+  uint64_t close(uint64_t h)
+  ```
+- **Declared parameters or inputs** · uint64\_t h
+- **Availability profile and conditions** · tcp-lab / QEMU
+- **Source restrictions or metadata** · session SEND/RECEIVE; socket RX/TX
+- Not documented in the catalogue — Functional description, Documented return type, value or outputs, Documented error codes, Usage example.
+
+- **Lifecycle version axis** · NovaOS
+- **Lifecycle state** · Pre-stable
+- Not documented in the catalogue — Introduction version, First effective availability, Stabilization version, Deprecation version, Deprecation date, Planned removal version, Actual removal version, Replacement API, Planned target.
+
+- **Corresponding or candidate native API** · [nova.network.tcp-close](https://github.com/NaviStorm/NovaOS/blob/accf28479ba381577ac6ab9e572b28e95fdbc26c/novaOS/docs/api-publiques/registre.csv#L231) (Registry at the linked revision, with no corresponding historical card. The row status does not establish availability in this edition.)
+- **NovaOS native or adapter implementation** · Laboratory
+- **NovaOS native or adapter qualification** · qemu-both-lab
+- Not documented in the catalogue — Equivalence assessment, Porting contract differences.
+
+- **Official reference** · <https://api.github.com/repos/NaviStorm/NovaOS/git/blobs/6224731e9adebb7075a536fc005f6a2ad71ce33d>
+- **Observation provenance** · sha256:764006d01071593da50d50fcc453274b25572445dc70d486f37e76b5305fcc26:novaOS/libs/nova-system/include/nova\_tcp\_v1.hpp
+
+
+<a id="ref-12ea13ad2da8a1ce729d"></a>
+
+## sdk.cpp.nova::tcp::session::connect
+
+Stable identifier · [nova.sdk.cpp.nova::tcp::session::connect](index.en.html#id=nova.sdk.cpp.nova%3A%3Atcp%3A%3Asession%3A%3Aconnect)
+
+### NovaOS revision · v0.25.0-tcp-lab · nova-system/tcp-cpp · x86\_64+aarch64
+
+- **System or platform** · NovaOS
+- **Component** · NovaOS
+- **Catalogue module** · nova-system/tcp-cpp
+- **Domain** · Networking and protocols
+- **Entry kind** · Method
+- **Architectures in the documented profile** · x86\_64+aarch64
+- **Edition source** · NovaOS revision
+- **Observed edition** · v0.25.0-tcp-lab
+- **Availability evidence** · Laboratory
+- Not documented in the catalogue — Documented library or framework.
+
+- **Documented signature or declaration**
+
+  ```
+  uint64_t connect(uint64_t h,const endpoint& e)
+  ```
+- **Declared parameters or inputs** · uint64\_t h,const endpoint&amp; e
+- **Availability profile and conditions** · tcp-lab / QEMU
+- **Source restrictions or metadata** · session SEND/RECEIVE; socket RX/TX
+- Not documented in the catalogue — Functional description, Documented return type, value or outputs, Documented error codes, Usage example.
+
+- **Lifecycle version axis** · NovaOS
+- **Lifecycle state** · Pre-stable
+- Not documented in the catalogue — Introduction version, First effective availability, Stabilization version, Deprecation version, Deprecation date, Planned removal version, Actual removal version, Replacement API, Planned target.
+
+- **Corresponding or candidate native API** · [nova.network.tcp-connect](https://github.com/NaviStorm/NovaOS/blob/accf28479ba381577ac6ab9e572b28e95fdbc26c/novaOS/docs/api-publiques/registre.csv#L227) (Registry at the linked revision, with no corresponding historical card. The row status does not establish availability in this edition.)
+- **NovaOS native or adapter implementation** · Laboratory
+- **NovaOS native or adapter qualification** · qemu-both-lab
+- Not documented in the catalogue — Equivalence assessment, Porting contract differences.
+
+- **Official reference** · <https://api.github.com/repos/NaviStorm/NovaOS/git/blobs/6224731e9adebb7075a536fc005f6a2ad71ce33d>
+- **Observation provenance** · sha256:764006d01071593da50d50fcc453274b25572445dc70d486f37e76b5305fcc26:novaOS/libs/nova-system/include/nova\_tcp\_v1.hpp
+
+
+<a id="ref-b1bda2ae5517e2c71a1f"></a>
+
+## sdk.cpp.nova::tcp::session::init
+
+Stable identifier · [nova.sdk.cpp.nova::tcp::session::init](index.en.html#id=nova.sdk.cpp.nova%3A%3Atcp%3A%3Asession%3A%3Ainit)
+
+### NovaOS revision · v0.25.0-tcp-lab · nova-system/tcp-cpp · x86\_64+aarch64
+
+- **System or platform** · NovaOS
+- **Component** · NovaOS
+- **Catalogue module** · nova-system/tcp-cpp
+- **Domain** · Networking and protocols
+- **Entry kind** · Method
+- **Architectures in the documented profile** · x86\_64+aarch64
+- **Edition source** · NovaOS revision
+- **Observed edition** · v0.25.0-tcp-lab
+- **Availability evidence** · Laboratory
+- Not documented in the catalogue — Documented library or framework.
+
+- **Documented signature or declaration**
+
+  ```
+  uint64_t init(uint64_t tx,uint64_t rx)
+  ```
+- **Declared parameters or inputs** · uint64\_t tx,uint64\_t rx
+- **Availability profile and conditions** · tcp-lab / QEMU
+- **Source restrictions or metadata** · session SEND/RECEIVE; socket RX/TX
+- Not documented in the catalogue — Functional description, Documented return type, value or outputs, Documented error codes, Usage example.
+
+- **Lifecycle version axis** · NovaOS
+- **Lifecycle state** · Pre-stable
+- Not documented in the catalogue — Introduction version, First effective availability, Stabilization version, Deprecation version, Deprecation date, Planned removal version, Actual removal version, Replacement API, Planned target.
+
+- **Corresponding or candidate native API** · [nova.network.tcp-new](https://github.com/NaviStorm/NovaOS/blob/accf28479ba381577ac6ab9e572b28e95fdbc26c/novaOS/docs/api-publiques/registre.csv#L222) (Registry at the linked revision, with no corresponding historical card. The row status does not establish availability in this edition.)
+- **NovaOS native or adapter implementation** · Laboratory
+- **NovaOS native or adapter qualification** · qemu-both-lab
+- Not documented in the catalogue — Equivalence assessment, Porting contract differences.
+
+- **Official reference** · <https://api.github.com/repos/NaviStorm/NovaOS/git/blobs/6224731e9adebb7075a536fc005f6a2ad71ce33d>
+- **Observation provenance** · sha256:764006d01071593da50d50fcc453274b25572445dc70d486f37e76b5305fcc26:novaOS/libs/nova-system/include/nova\_tcp\_v1.hpp
+
+
+<a id="ref-514de310cb7c2f052d75"></a>
+
+## sdk.cpp.nova::tcp::session::listen
+
+Stable identifier · [nova.sdk.cpp.nova::tcp::session::listen](index.en.html#id=nova.sdk.cpp.nova%3A%3Atcp%3A%3Asession%3A%3Alisten)
+
+### NovaOS revision · v0.25.0-tcp-lab · nova-system/tcp-cpp · x86\_64+aarch64
+
+- **System or platform** · NovaOS
+- **Component** · NovaOS
+- **Catalogue module** · nova-system/tcp-cpp
+- **Domain** · Networking and protocols
+- **Entry kind** · Method
+- **Architectures in the documented profile** · x86\_64+aarch64
+- **Edition source** · NovaOS revision
+- **Observed edition** · v0.25.0-tcp-lab
+- **Availability evidence** · Laboratory
+- Not documented in the catalogue — Documented library or framework.
+
+- **Documented signature or declaration**
+
+  ```
+  uint64_t listen(uint64_t h)
+  ```
+- **Declared parameters or inputs** · uint64\_t h
+- **Availability profile and conditions** · tcp-lab / QEMU
+- **Source restrictions or metadata** · session SEND/RECEIVE; socket RX/TX
+- Not documented in the catalogue — Functional description, Documented return type, value or outputs, Documented error codes, Usage example.
+
+- **Lifecycle version axis** · NovaOS
+- **Lifecycle state** · Pre-stable
+- Not documented in the catalogue — Introduction version, First effective availability, Stabilization version, Deprecation version, Deprecation date, Planned removal version, Actual removal version, Replacement API, Planned target.
+
+- **Corresponding or candidate native API** · [nova.network.tcp-listen](https://github.com/NaviStorm/NovaOS/blob/accf28479ba381577ac6ab9e572b28e95fdbc26c/novaOS/docs/api-publiques/registre.csv#L225) (Registry at the linked revision, with no corresponding historical card. The row status does not establish availability in this edition.)
+- **NovaOS native or adapter implementation** · Laboratory
+- **NovaOS native or adapter qualification** · qemu-both-lab
+- Not documented in the catalogue — Equivalence assessment, Porting contract differences.
+
+- **Official reference** · <https://api.github.com/repos/NaviStorm/NovaOS/git/blobs/6224731e9adebb7075a536fc005f6a2ad71ce33d>
+- **Observation provenance** · sha256:764006d01071593da50d50fcc453274b25572445dc70d486f37e76b5305fcc26:novaOS/libs/nova-system/include/nova\_tcp\_v1.hpp
+
+
+<a id="ref-3cd3ac69f397847d4765"></a>
+
+## sdk.cpp.nova::tcp::session::recv
+
+Stable identifier · [nova.sdk.cpp.nova::tcp::session::recv](index.en.html#id=nova.sdk.cpp.nova%3A%3Atcp%3A%3Asession%3A%3Arecv)
+
+### NovaOS revision · v0.25.0-tcp-lab · nova-system/tcp-cpp · x86\_64+aarch64
+
+- **System or platform** · NovaOS
+- **Component** · NovaOS
+- **Catalogue module** · nova-system/tcp-cpp
+- **Domain** · Networking and protocols
+- **Entry kind** · Method
+- **Architectures in the documented profile** · x86\_64+aarch64
+- **Edition source** · NovaOS revision
+- **Observed edition** · v0.25.0-tcp-lab
+- **Availability evidence** · Laboratory
+- Not documented in the catalogue — Documented library or framework.
+
+- **Documented signature or declaration**
+
+  ```
+  uint64_t recv(uint64_t h,uint8_t* p,size_t n,size_t& used)
+  ```
+- **Declared parameters or inputs** · uint64\_t h,uint8\_t\* p,size\_t n,size\_t&amp; used
+- **Availability profile and conditions** · tcp-lab / QEMU
+- **Source restrictions or metadata** · session SEND/RECEIVE; socket RX/TX
+- Not documented in the catalogue — Functional description, Documented return type, value or outputs, Documented error codes, Usage example.
+
+- **Lifecycle version axis** · NovaOS
+- **Lifecycle state** · Pre-stable
+- Not documented in the catalogue — Introduction version, First effective availability, Stabilization version, Deprecation version, Deprecation date, Planned removal version, Actual removal version, Replacement API, Planned target.
+
+- **Corresponding or candidate native API** · [nova.network.tcp-recv](https://github.com/NaviStorm/NovaOS/blob/accf28479ba381577ac6ab9e572b28e95fdbc26c/novaOS/docs/api-publiques/registre.csv#L229) (Registry at the linked revision, with no corresponding historical card. The row status does not establish availability in this edition.)
+- **NovaOS native or adapter implementation** · Laboratory
+- **NovaOS native or adapter qualification** · qemu-both-lab
+- Not documented in the catalogue — Equivalence assessment, Porting contract differences.
+
+- **Official reference** · <https://api.github.com/repos/NaviStorm/NovaOS/git/blobs/6224731e9adebb7075a536fc005f6a2ad71ce33d>
+- **Observation provenance** · sha256:764006d01071593da50d50fcc453274b25572445dc70d486f37e76b5305fcc26:novaOS/libs/nova-system/include/nova\_tcp\_v1.hpp
+
+
+<a id="ref-1d89f8edb1f006398fd9"></a>
+
+## sdk.cpp.nova::tcp::session::revoke
+
+Stable identifier · [nova.sdk.cpp.nova::tcp::session::revoke](index.en.html#id=nova.sdk.cpp.nova%3A%3Atcp%3A%3Asession%3A%3Arevoke)
+
+### NovaOS revision · v0.25.0-tcp-lab · nova-system/tcp-cpp · x86\_64+aarch64
+
+- **System or platform** · NovaOS
+- **Component** · NovaOS
+- **Catalogue module** · nova-system/tcp-cpp
+- **Domain** · Networking and protocols
+- **Entry kind** · Method
+- **Architectures in the documented profile** · x86\_64+aarch64
+- **Edition source** · NovaOS revision
+- **Observed edition** · v0.25.0-tcp-lab
+- **Availability evidence** · Laboratory
+- Not documented in the catalogue — Documented library or framework.
+
+- **Documented signature or declaration**
+
+  ```
+  uint64_t revoke(uint64_t h)
+  ```
+- **Declared parameters or inputs** · uint64\_t h
+- **Availability profile and conditions** · tcp-lab / QEMU
+- **Source restrictions or metadata** · session SEND/RECEIVE; socket RX/TX
+- Not documented in the catalogue — Functional description, Documented return type, value or outputs, Documented error codes, Usage example.
+
+- **Lifecycle version axis** · NovaOS
+- **Lifecycle state** · Pre-stable
+- Not documented in the catalogue — Introduction version, First effective availability, Stabilization version, Deprecation version, Deprecation date, Planned removal version, Actual removal version, Replacement API, Planned target.
+
+- **Corresponding or candidate native API** · [nova.network.tcp-revoke](https://github.com/NaviStorm/NovaOS/blob/accf28479ba381577ac6ab9e572b28e95fdbc26c/novaOS/docs/api-publiques/registre.csv#L233) (Registry at the linked revision, with no corresponding historical card. The row status does not establish availability in this edition.)
+- **NovaOS native or adapter implementation** · Laboratory
+- **NovaOS native or adapter qualification** · qemu-both-lab
+- Not documented in the catalogue — Equivalence assessment, Porting contract differences.
+
+- **Official reference** · <https://api.github.com/repos/NaviStorm/NovaOS/git/blobs/6224731e9adebb7075a536fc005f6a2ad71ce33d>
+- **Observation provenance** · sha256:764006d01071593da50d50fcc453274b25572445dc70d486f37e76b5305fcc26:novaOS/libs/nova-system/include/nova\_tcp\_v1.hpp
+
+
+<a id="ref-655cae008e4ccd34e813"></a>
+
+## sdk.cpp.nova::tcp::session::send
+
+Stable identifier · [nova.sdk.cpp.nova::tcp::session::send](index.en.html#id=nova.sdk.cpp.nova%3A%3Atcp%3A%3Asession%3A%3Asend)
+
+### NovaOS revision · v0.25.0-tcp-lab · nova-system/tcp-cpp · x86\_64+aarch64
+
+- **System or platform** · NovaOS
+- **Component** · NovaOS
+- **Catalogue module** · nova-system/tcp-cpp
+- **Domain** · Networking and protocols
+- **Entry kind** · Method
+- **Architectures in the documented profile** · x86\_64+aarch64
+- **Edition source** · NovaOS revision
+- **Observed edition** · v0.25.0-tcp-lab
+- **Availability evidence** · Laboratory
+- Not documented in the catalogue — Documented library or framework.
+
+- **Documented signature or declaration**
+
+  ```
+  uint64_t send(uint64_t h,const uint8_t* p,size_t n,size_t& used)
+  ```
+- **Declared parameters or inputs** · uint64\_t h,const uint8\_t\* p,size\_t n,size\_t&amp; used
+- **Availability profile and conditions** · tcp-lab / QEMU
+- **Source restrictions or metadata** · session SEND/RECEIVE; socket RX/TX
+- Not documented in the catalogue — Functional description, Documented return type, value or outputs, Documented error codes, Usage example.
+
+- **Lifecycle version axis** · NovaOS
+- **Lifecycle state** · Pre-stable
+- Not documented in the catalogue — Introduction version, First effective availability, Stabilization version, Deprecation version, Deprecation date, Planned removal version, Actual removal version, Replacement API, Planned target.
+
+- **Corresponding or candidate native API** · [nova.network.tcp-send](https://github.com/NaviStorm/NovaOS/blob/accf28479ba381577ac6ab9e572b28e95fdbc26c/novaOS/docs/api-publiques/registre.csv#L228) (Registry at the linked revision, with no corresponding historical card. The row status does not establish availability in this edition.)
+- **NovaOS native or adapter implementation** · Laboratory
+- **NovaOS native or adapter qualification** · qemu-both-lab
+- Not documented in the catalogue — Equivalence assessment, Porting contract differences.
+
+- **Official reference** · <https://api.github.com/repos/NaviStorm/NovaOS/git/blobs/6224731e9adebb7075a536fc005f6a2ad71ce33d>
+- **Observation provenance** · sha256:764006d01071593da50d50fcc453274b25572445dc70d486f37e76b5305fcc26:novaOS/libs/nova-system/include/nova\_tcp\_v1.hpp
+
+
+<a id="ref-ceac44ec0946875feee0"></a>
+
+## sdk.cpp.nova::tcp::session::shutdown
+
+Stable identifier · [nova.sdk.cpp.nova::tcp::session::shutdown](index.en.html#id=nova.sdk.cpp.nova%3A%3Atcp%3A%3Asession%3A%3Ashutdown)
+
+### NovaOS revision · v0.25.0-tcp-lab · nova-system/tcp-cpp · x86\_64+aarch64
+
+- **System or platform** · NovaOS
+- **Component** · NovaOS
+- **Catalogue module** · nova-system/tcp-cpp
+- **Domain** · Networking and protocols
+- **Entry kind** · Method
+- **Architectures in the documented profile** · x86\_64+aarch64
+- **Edition source** · NovaOS revision
+- **Observed edition** · v0.25.0-tcp-lab
+- **Availability evidence** · Laboratory
+- Not documented in the catalogue — Documented library or framework.
+
+- **Documented signature or declaration**
+
+  ```
+  uint64_t shutdown(uint64_t h)
+  ```
+- **Declared parameters or inputs** · uint64\_t h
+- **Availability profile and conditions** · tcp-lab / QEMU
+- **Source restrictions or metadata** · session SEND/RECEIVE; socket RX/TX
+- Not documented in the catalogue — Functional description, Documented return type, value or outputs, Documented error codes, Usage example.
+
+- **Lifecycle version axis** · NovaOS
+- **Lifecycle state** · Pre-stable
+- Not documented in the catalogue — Introduction version, First effective availability, Stabilization version, Deprecation version, Deprecation date, Planned removal version, Actual removal version, Replacement API, Planned target.
+
+- **Corresponding or candidate native API** · [nova.network.tcp-shutdown](https://github.com/NaviStorm/NovaOS/blob/accf28479ba381577ac6ab9e572b28e95fdbc26c/novaOS/docs/api-publiques/registre.csv#L230) (Registry at the linked revision, with no corresponding historical card. The row status does not establish availability in this edition.)
+- **NovaOS native or adapter implementation** · Laboratory
+- **NovaOS native or adapter qualification** · qemu-both-lab
+- Not documented in the catalogue — Equivalence assessment, Porting contract differences.
+
+- **Official reference** · <https://api.github.com/repos/NaviStorm/NovaOS/git/blobs/6224731e9adebb7075a536fc005f6a2ad71ce33d>
+- **Observation provenance** · sha256:764006d01071593da50d50fcc453274b25572445dc70d486f37e76b5305fcc26:novaOS/libs/nova-system/include/nova\_tcp\_v1.hpp
+
+
+<a id="ref-00f99939c98377d52428"></a>
+
+## sdk.cpp.nova::tcp::session::socket
+
+Stable identifier · [nova.sdk.cpp.nova::tcp::session::socket](index.en.html#id=nova.sdk.cpp.nova%3A%3Atcp%3A%3Asession%3A%3Asocket)
+
+### NovaOS revision · v0.25.0-tcp-lab · nova-system/tcp-cpp · x86\_64+aarch64
+
+- **System or platform** · NovaOS
+- **Component** · NovaOS
+- **Catalogue module** · nova-system/tcp-cpp
+- **Domain** · Networking and protocols
+- **Entry kind** · Method
+- **Architectures in the documented profile** · x86\_64+aarch64
+- **Edition source** · NovaOS revision
+- **Observed edition** · v0.25.0-tcp-lab
+- **Availability evidence** · Laboratory
+- Not documented in the catalogue — Documented library or framework.
+
+- **Documented signature or declaration**
+
+  ```
+  uint64_t socket(uint16_t rights,uint64_t& h)
+  ```
+- **Declared parameters or inputs** · uint16\_t rights,uint64\_t&amp; h
+- **Availability profile and conditions** · tcp-lab / QEMU
+- **Source restrictions or metadata** · session SEND/RECEIVE; socket RX/TX
+- Not documented in the catalogue — Functional description, Documented return type, value or outputs, Documented error codes, Usage example.
+
+- **Lifecycle version axis** · NovaOS
+- **Lifecycle state** · Pre-stable
+- Not documented in the catalogue — Introduction version, First effective availability, Stabilization version, Deprecation version, Deprecation date, Planned removal version, Actual removal version, Replacement API, Planned target.
+
+- **Corresponding or candidate native API** · [nova.network.tcp-socket](https://github.com/NaviStorm/NovaOS/blob/accf28479ba381577ac6ab9e572b28e95fdbc26c/novaOS/docs/api-publiques/registre.csv#L223) (Registry at the linked revision, with no corresponding historical card. The row status does not establish availability in this edition.)
+- **NovaOS native or adapter implementation** · Laboratory
+- **NovaOS native or adapter qualification** · qemu-both-lab
+- Not documented in the catalogue — Equivalence assessment, Porting contract differences.
+
+- **Official reference** · <https://api.github.com/repos/NaviStorm/NovaOS/git/blobs/6224731e9adebb7075a536fc005f6a2ad71ce33d>
+- **Observation provenance** · sha256:764006d01071593da50d50fcc453274b25572445dc70d486f37e76b5305fcc26:novaOS/libs/nova-system/include/nova\_tcp\_v1.hpp
+
+
+<a id="ref-5902db60abc41120c930"></a>
+
+## sdk.cpp.nova::tcp::session::status
+
+Stable identifier · [nova.sdk.cpp.nova::tcp::session::status](index.en.html#id=nova.sdk.cpp.nova%3A%3Atcp%3A%3Asession%3A%3Astatus)
+
+### NovaOS revision · v0.25.0-tcp-lab · nova-system/tcp-cpp · x86\_64+aarch64
+
+- **System or platform** · NovaOS
+- **Component** · NovaOS
+- **Catalogue module** · nova-system/tcp-cpp
+- **Domain** · Networking and protocols
+- **Entry kind** · Method
+- **Architectures in the documented profile** · x86\_64+aarch64
+- **Edition source** · NovaOS revision
+- **Observed edition** · v0.25.0-tcp-lab
+- **Availability evidence** · Laboratory
+- Not documented in the catalogue — Documented library or framework.
+
+- **Documented signature or declaration**
+
+  ```
+  uint64_t status(uint64_t h,info& result)
+  ```
+- **Declared parameters or inputs** · uint64\_t h,info&amp; result
+- **Availability profile and conditions** · tcp-lab / QEMU
+- **Source restrictions or metadata** · session SEND/RECEIVE; socket RX/TX
+- Not documented in the catalogue — Functional description, Documented return type, value or outputs, Documented error codes, Usage example.
+
+- **Lifecycle version axis** · NovaOS
+- **Lifecycle state** · Pre-stable
+- Not documented in the catalogue — Introduction version, First effective availability, Stabilization version, Deprecation version, Deprecation date, Planned removal version, Actual removal version, Replacement API, Planned target.
+
+- **Corresponding or candidate native API** · [nova.network.tcp-status](https://github.com/NaviStorm/NovaOS/blob/accf28479ba381577ac6ab9e572b28e95fdbc26c/novaOS/docs/api-publiques/registre.csv#L232) (Registry at the linked revision, with no corresponding historical card. The row status does not establish availability in this edition.)
+- **NovaOS native or adapter implementation** · Laboratory
+- **NovaOS native or adapter qualification** · qemu-both-lab
+- Not documented in the catalogue — Equivalence assessment, Porting contract differences.
+
+- **Official reference** · <https://api.github.com/repos/NaviStorm/NovaOS/git/blobs/6224731e9adebb7075a536fc005f6a2ad71ce33d>
+- **Observation provenance** · sha256:764006d01071593da50d50fcc453274b25572445dc70d486f37e76b5305fcc26:novaOS/libs/nova-system/include/nova\_tcp\_v1.hpp
+
+
+<a id="ref-da6341191ecf6c0587e5"></a>
+
+## sdk.cpp.nova::tcp::session::wait
+
+Stable identifier · [nova.sdk.cpp.nova::tcp::session::wait](index.en.html#id=nova.sdk.cpp.nova%3A%3Atcp%3A%3Asession%3A%3Await)
+
+### NovaOS revision · v0.25.0-tcp-lab · nova-system/tcp-cpp · x86\_64+aarch64
+
+- **System or platform** · NovaOS
+- **Component** · NovaOS
+- **Catalogue module** · nova-system/tcp-cpp
+- **Domain** · Networking and protocols
+- **Entry kind** · Method
+- **Architectures in the documented profile** · x86\_64+aarch64
+- **Edition source** · NovaOS revision
+- **Observed edition** · v0.25.0-tcp-lab
+- **Availability evidence** · Laboratory
+- Not documented in the catalogue — Documented library or framework.
+
+- **Documented signature or declaration**
+
+  ```
+  uint64_t wait(uint64_t h,uint16_t events,uint16_t ticks,uint16_t& ready)
+  ```
+- **Declared parameters or inputs** · uint64\_t h,uint16\_t events,uint16\_t ticks,uint16\_t&amp; ready
+- **Availability profile and conditions** · tcp-lab / QEMU
+- **Source restrictions or metadata** · session SEND/RECEIVE; socket RX/TX
+- Not documented in the catalogue — Functional description, Documented return type, value or outputs, Documented error codes, Usage example.
+
+- **Lifecycle version axis** · NovaOS
+- **Lifecycle state** · Pre-stable
+- Not documented in the catalogue — Introduction version, First effective availability, Stabilization version, Deprecation version, Deprecation date, Planned removal version, Actual removal version, Replacement API, Planned target.
+
+- **Corresponding or candidate native API** · [nova.network.tcp-wait](https://github.com/NaviStorm/NovaOS/blob/accf28479ba381577ac6ab9e572b28e95fdbc26c/novaOS/docs/api-publiques/registre.csv#L234) (Registry at the linked revision, with no corresponding historical card. The row status does not establish availability in this edition.)
+- **NovaOS native or adapter implementation** · Laboratory
+- **NovaOS native or adapter qualification** · qemu-both-lab
+- Not documented in the catalogue — Equivalence assessment, Porting contract differences.
+
+- **Official reference** · <https://api.github.com/repos/NaviStorm/NovaOS/git/blobs/6224731e9adebb7075a536fc005f6a2ad71ce33d>
+- **Observation provenance** · sha256:764006d01071593da50d50fcc453274b25572445dc70d486f37e76b5305fcc26:novaOS/libs/nova-system/include/nova\_tcp\_v1.hpp
+
+
+<a id="ref-1a7242918d256a6a0ce2"></a>
+
+## sdk.cpp.nova::udp\_v1::socket::bind
+
+Stable identifier · [nova.sdk.cpp.nova::udp\_v1::socket::bind](index.en.html#id=nova.sdk.cpp.nova%3A%3Audp_v1%3A%3Asocket%3A%3Abind)
+
+### NovaOS revision · v0.25.0-udp-lab · nova-system/udp-cpp · x86\_64+aarch64
+
+- **System or platform** · NovaOS
+- **Component** · NovaOS
+- **Catalogue module** · nova-system/udp-cpp
+- **Domain** · Networking and protocols
+- **Entry kind** · Method
+- **Architectures in the documented profile** · x86\_64+aarch64
+- **Edition source** · NovaOS revision
+- **Observed edition** · v0.25.0-udp-lab
+- **Availability evidence** · Laboratory
+- Not documented in the catalogue — Documented library or framework.
+
+- **Documented signature or declaration**
+
+  ```
+  uint64_t bind(const nova_udp_v1_endpoint &local) noexcept
+  ```
+- **Declared parameters or inputs** · const nova\_udp\_v1\_endpoint &amp;local
+- **Availability profile and conditions** · udp-lab / QEMU
+- **Source restrictions or metadata** · session SEND/RECEIVE; socket RX/TX
+- Not documented in the catalogue — Functional description, Documented return type, value or outputs, Documented error codes, Usage example.
+
+- **Lifecycle version axis** · NovaOS
+- **Lifecycle state** · Pre-stable
+- Not documented in the catalogue — Introduction version, First effective availability, Stabilization version, Deprecation version, Deprecation date, Planned removal version, Actual removal version, Replacement API, Planned target.
+
+- **Corresponding or candidate native API** · [nova.network.udp-bind](https://github.com/NaviStorm/NovaOS/blob/accf28479ba381577ac6ab9e572b28e95fdbc26c/novaOS/docs/api-publiques/registre.csv#L77) (Registry at the linked revision, with no corresponding historical card. The row status does not establish availability in this edition.)
+- **NovaOS native or adapter implementation** · Laboratory
+- **NovaOS native or adapter qualification** · qemu-both-lab
+- Not documented in the catalogue — Equivalence assessment, Porting contract differences.
+
+- **Official reference** · <https://api.github.com/repos/NaviStorm/NovaOS/git/blobs/9ec1592a4eb8b34152a55a87c3e7024d9afac720>
+- **Observation provenance** · sha256:11fc78b77470ad6034ca53e1a71a3b8a03f8c6e0933f2d2094c087cdf52cda35:novaOS/libs/nova-system/include/nova\_udp\_v1.hpp
+
+
+<a id="ref-5fea852cc785d195405b"></a>
+
+## sdk.cpp.nova::udp\_v1::socket::capabilities
+
+Stable identifier · [nova.sdk.cpp.nova::udp\_v1::socket::capabilities](index.en.html#id=nova.sdk.cpp.nova%3A%3Audp_v1%3A%3Asocket%3A%3Acapabilities)
+
+### NovaOS revision · v0.25.0-udp-lab · nova-system/udp-cpp · x86\_64+aarch64
+
+- **System or platform** · NovaOS
+- **Component** · NovaOS
+- **Catalogue module** · nova-system/udp-cpp
+- **Domain** · Networking and protocols
+- **Entry kind** · Method
+- **Architectures in the documented profile** · x86\_64+aarch64
+- **Edition source** · NovaOS revision
+- **Observed edition** · v0.25.0-udp-lab
+- **Availability evidence** · Laboratory
+- Not documented in the catalogue — Documented library or framework.
+
+- **Documented signature or declaration**
+
+  ```
+  uint64_t capabilities(nova_udp_v1_info &info) noexcept
+  ```
+- **Declared parameters or inputs** · nova\_udp\_v1\_info &amp;info
+- **Availability profile and conditions** · udp-lab / QEMU
+- **Source restrictions or metadata** · session SEND/RECEIVE; socket RX/TX
+- Not documented in the catalogue — Functional description, Documented return type, value or outputs, Documented error codes, Usage example.
+
+- **Lifecycle version axis** · NovaOS
+- **Lifecycle state** · Pre-stable
+- Not documented in the catalogue — Introduction version, First effective availability, Stabilization version, Deprecation version, Deprecation date, Planned removal version, Actual removal version, Replacement API, Planned target.
+
+- **Corresponding or candidate native API** · [nova.network.udp-capabilities](https://github.com/NaviStorm/NovaOS/blob/accf28479ba381577ac6ab9e572b28e95fdbc26c/novaOS/docs/api-publiques/registre.csv#L80) (Registry at the linked revision, with no corresponding historical card. The row status does not establish availability in this edition.)
+- **NovaOS native or adapter implementation** · Laboratory
+- **NovaOS native or adapter qualification** · qemu-both-lab
+- Not documented in the catalogue — Equivalence assessment, Porting contract differences.
+
+- **Official reference** · <https://api.github.com/repos/NaviStorm/NovaOS/git/blobs/9ec1592a4eb8b34152a55a87c3e7024d9afac720>
+- **Observation provenance** · sha256:11fc78b77470ad6034ca53e1a71a3b8a03f8c6e0933f2d2094c087cdf52cda35:novaOS/libs/nova-system/include/nova\_udp\_v1.hpp
+
+
+<a id="ref-6d7c70fca81f3627d3d4"></a>
+
+## sdk.cpp.nova::udp\_v1::socket::close
+
+Stable identifier · [nova.sdk.cpp.nova::udp\_v1::socket::close](index.en.html#id=nova.sdk.cpp.nova%3A%3Audp_v1%3A%3Asocket%3A%3Aclose)
+
+### NovaOS revision · v0.25.0-udp-lab · nova-system/udp-cpp · x86\_64+aarch64
+
+- **System or platform** · NovaOS
+- **Component** · NovaOS
+- **Catalogue module** · nova-system/udp-cpp
+- **Domain** · Networking and protocols
+- **Entry kind** · Method
+- **Architectures in the documented profile** · x86\_64+aarch64
+- **Edition source** · NovaOS revision
+- **Observed edition** · v0.25.0-udp-lab
+- **Availability evidence** · Laboratory
+- Not documented in the catalogue — Documented library or framework.
+
+- **Documented signature or declaration**
+
+  ```
+  uint64_t close() noexcept
+  ```
+- **Declared parameters or inputs** · No declared parameters
+- **Availability profile and conditions** · udp-lab / QEMU
+- **Source restrictions or metadata** · session SEND/RECEIVE; socket RX/TX
+- Not documented in the catalogue — Functional description, Documented return type, value or outputs, Documented error codes, Usage example.
+
+- **Lifecycle version axis** · NovaOS
+- **Lifecycle state** · Pre-stable
+- Not documented in the catalogue — Introduction version, First effective availability, Stabilization version, Deprecation version, Deprecation date, Planned removal version, Actual removal version, Replacement API, Planned target.
+
+- **Corresponding or candidate native API** · [nova.network.udp-close](https://github.com/NaviStorm/NovaOS/blob/accf28479ba381577ac6ab9e572b28e95fdbc26c/novaOS/docs/api-publiques/registre.csv#L81) (Registry at the linked revision, with no corresponding historical card. The row status does not establish availability in this edition.)
+- **NovaOS native or adapter implementation** · Laboratory
+- **NovaOS native or adapter qualification** · qemu-both-lab
+- Not documented in the catalogue — Equivalence assessment, Porting contract differences.
+
+- **Official reference** · <https://api.github.com/repos/NaviStorm/NovaOS/git/blobs/9ec1592a4eb8b34152a55a87c3e7024d9afac720>
+- **Observation provenance** · sha256:11fc78b77470ad6034ca53e1a71a3b8a03f8c6e0933f2d2094c087cdf52cda35:novaOS/libs/nova-system/include/nova\_udp\_v1.hpp
+
+
+<a id="ref-f29317dfba72ab891263"></a>
+
+## sdk.cpp.nova::udp\_v1::socket::create
+
+Stable identifier · [nova.sdk.cpp.nova::udp\_v1::socket::create](index.en.html#id=nova.sdk.cpp.nova%3A%3Audp_v1%3A%3Asocket%3A%3Acreate)
+
+### NovaOS revision · v0.25.0-udp-lab · nova-system/udp-cpp · x86\_64+aarch64
+
+- **System or platform** · NovaOS
+- **Component** · NovaOS
+- **Catalogue module** · nova-system/udp-cpp
+- **Domain** · Networking and protocols
+- **Entry kind** · Method
+- **Architectures in the documented profile** · x86\_64+aarch64
+- **Edition source** · NovaOS revision
+- **Observed edition** · v0.25.0-udp-lab
+- **Availability evidence** · Laboratory
+- Not documented in the catalogue — Documented library or framework.
+
+- **Documented signature or declaration**
+
+  ```
+  uint64_t create(uint16_t rights) noexcept
+  ```
+- **Declared parameters or inputs** · uint16\_t rights
+- **Availability profile and conditions** · udp-lab / QEMU
+- **Source restrictions or metadata** · session SEND/RECEIVE; socket RX/TX
+- Not documented in the catalogue — Functional description, Documented return type, value or outputs, Documented error codes, Usage example.
+
+- **Lifecycle version axis** · NovaOS
+- **Lifecycle state** · Pre-stable
+- Not documented in the catalogue — Introduction version, First effective availability, Stabilization version, Deprecation version, Deprecation date, Planned removal version, Actual removal version, Replacement API, Planned target.
+
+- **Corresponding or candidate native API** · [nova.network.udp-create](https://github.com/NaviStorm/NovaOS/blob/accf28479ba381577ac6ab9e572b28e95fdbc26c/novaOS/docs/api-publiques/registre.csv#L76) (Registry at the linked revision, with no corresponding historical card. The row status does not establish availability in this edition.)
+- **NovaOS native or adapter implementation** · Laboratory
+- **NovaOS native or adapter qualification** · qemu-both-lab
+- Not documented in the catalogue — Equivalence assessment, Porting contract differences.
+
+- **Official reference** · <https://api.github.com/repos/NaviStorm/NovaOS/git/blobs/9ec1592a4eb8b34152a55a87c3e7024d9afac720>
+- **Observation provenance** · sha256:11fc78b77470ad6034ca53e1a71a3b8a03f8c6e0933f2d2094c087cdf52cda35:novaOS/libs/nova-system/include/nova\_udp\_v1.hpp
+
+
+<a id="ref-d76078b49df79c7dd59c"></a>
+
+## sdk.cpp.nova::udp\_v1::socket::receive
+
+Stable identifier · [nova.sdk.cpp.nova::udp\_v1::socket::receive](index.en.html#id=nova.sdk.cpp.nova%3A%3Audp_v1%3A%3Asocket%3A%3Areceive)
+
+### NovaOS revision · v0.25.0-udp-lab · nova-system/udp-cpp · x86\_64+aarch64
+
+- **System or platform** · NovaOS
+- **Component** · NovaOS
+- **Catalogue module** · nova-system/udp-cpp
+- **Domain** · Networking and protocols
+- **Entry kind** · Method
+- **Architectures in the documented profile** · x86\_64+aarch64
+- **Edition source** · NovaOS revision
+- **Observed edition** · v0.25.0-udp-lab
+- **Availability evidence** · Laboratory
+- Not documented in the catalogue — Documented library or framework.
+
+- **Documented signature or declaration**
+
+  ```
+  uint64_t receive(nova_udp_v1_endpoint &source, uint8_t *out, uint64_t n, uint64_t ticks, uint64_t &received) noexcept
+  ```
+- **Declared parameters or inputs** · nova\_udp\_v1\_endpoint &amp;source, uint8\_t \*out, uint64\_t n, uint64\_t ticks, uint64\_t &amp;received
+- **Availability profile and conditions** · udp-lab / QEMU
+- **Source restrictions or metadata** · session SEND/RECEIVE; socket RX/TX
+- Not documented in the catalogue — Functional description, Documented return type, value or outputs, Documented error codes, Usage example.
+
+- **Lifecycle version axis** · NovaOS
+- **Lifecycle state** · Pre-stable
+- Not documented in the catalogue — Introduction version, First effective availability, Stabilization version, Deprecation version, Deprecation date, Planned removal version, Actual removal version, Replacement API, Planned target.
+
+- **Corresponding or candidate native API** · [nova.network.udp-recv-from](https://github.com/NaviStorm/NovaOS/blob/accf28479ba381577ac6ab9e572b28e95fdbc26c/novaOS/docs/api-publiques/registre.csv#L79) (Registry at the linked revision, with no corresponding historical card. The row status does not establish availability in this edition.)
+- **NovaOS native or adapter implementation** · Laboratory
+- **NovaOS native or adapter qualification** · qemu-both-lab
+- Not documented in the catalogue — Equivalence assessment, Porting contract differences.
+
+- **Official reference** · <https://api.github.com/repos/NaviStorm/NovaOS/git/blobs/9ec1592a4eb8b34152a55a87c3e7024d9afac720>
+- **Observation provenance** · sha256:11fc78b77470ad6034ca53e1a71a3b8a03f8c6e0933f2d2094c087cdf52cda35:novaOS/libs/nova-system/include/nova\_udp\_v1.hpp
+
+
+<a id="ref-47c809e7cbc53574deb2"></a>
+
+## sdk.cpp.nova::udp\_v1::socket::revoke
+
+Stable identifier · [nova.sdk.cpp.nova::udp\_v1::socket::revoke](index.en.html#id=nova.sdk.cpp.nova%3A%3Audp_v1%3A%3Asocket%3A%3Arevoke)
+
+### NovaOS revision · v0.25.0-udp-lab · nova-system/udp-cpp · x86\_64+aarch64
+
+- **System or platform** · NovaOS
+- **Component** · NovaOS
+- **Catalogue module** · nova-system/udp-cpp
+- **Domain** · Networking and protocols
+- **Entry kind** · Method
+- **Architectures in the documented profile** · x86\_64+aarch64
+- **Edition source** · NovaOS revision
+- **Observed edition** · v0.25.0-udp-lab
+- **Availability evidence** · Laboratory
+- Not documented in the catalogue — Documented library or framework.
+
+- **Documented signature or declaration**
+
+  ```
+  uint64_t revoke() noexcept
+  ```
+- **Declared parameters or inputs** · No declared parameters
+- **Availability profile and conditions** · udp-lab / QEMU
+- **Source restrictions or metadata** · session SEND/RECEIVE; socket RX/TX
+- Not documented in the catalogue — Functional description, Documented return type, value or outputs, Documented error codes, Usage example.
+
+- **Lifecycle version axis** · NovaOS
+- **Lifecycle state** · Pre-stable
+- Not documented in the catalogue — Introduction version, First effective availability, Stabilization version, Deprecation version, Deprecation date, Planned removal version, Actual removal version, Replacement API, Planned target.
+
+- **Corresponding or candidate native API** · [nova.network.udp-revoke](https://github.com/NaviStorm/NovaOS/blob/accf28479ba381577ac6ab9e572b28e95fdbc26c/novaOS/docs/api-publiques/registre.csv#L82) (Registry at the linked revision, with no corresponding historical card. The row status does not establish availability in this edition.)
+- **NovaOS native or adapter implementation** · Laboratory
+- **NovaOS native or adapter qualification** · qemu-both-lab
+- Not documented in the catalogue — Equivalence assessment, Porting contract differences.
+
+- **Official reference** · <https://api.github.com/repos/NaviStorm/NovaOS/git/blobs/9ec1592a4eb8b34152a55a87c3e7024d9afac720>
+- **Observation provenance** · sha256:11fc78b77470ad6034ca53e1a71a3b8a03f8c6e0933f2d2094c087cdf52cda35:novaOS/libs/nova-system/include/nova\_udp\_v1.hpp
+
+
+<a id="ref-f4b464a7cc9be7eb3b91"></a>
+
+## sdk.cpp.nova::udp\_v1::socket::send\_to
+
+Stable identifier · [nova.sdk.cpp.nova::udp\_v1::socket::send\_to](index.en.html#id=nova.sdk.cpp.nova%3A%3Audp_v1%3A%3Asocket%3A%3Asend_to)
+
+### NovaOS revision · v0.25.0-udp-lab · nova-system/udp-cpp · x86\_64+aarch64
+
+- **System or platform** · NovaOS
+- **Component** · NovaOS
+- **Catalogue module** · nova-system/udp-cpp
+- **Domain** · Networking and protocols
+- **Entry kind** · Method
+- **Architectures in the documented profile** · x86\_64+aarch64
+- **Edition source** · NovaOS revision
+- **Observed edition** · v0.25.0-udp-lab
+- **Availability evidence** · Laboratory
+- Not documented in the catalogue — Documented library or framework.
+
+- **Documented signature or declaration**
+
+  ```
+  uint64_t send_to(const nova_udp_v1_endpoint &dest, const uint8_t *data, uint64_t n) noexcept
+  ```
+- **Declared parameters or inputs** · const nova\_udp\_v1\_endpoint &amp;dest, const uint8\_t \*data, uint64\_t n
+- **Availability profile and conditions** · udp-lab / QEMU
+- **Source restrictions or metadata** · session SEND/RECEIVE; socket RX/TX
+- Not documented in the catalogue — Functional description, Documented return type, value or outputs, Documented error codes, Usage example.
+
+- **Lifecycle version axis** · NovaOS
+- **Lifecycle state** · Pre-stable
+- Not documented in the catalogue — Introduction version, First effective availability, Stabilization version, Deprecation version, Deprecation date, Planned removal version, Actual removal version, Replacement API, Planned target.
+
+- **Corresponding or candidate native API** · [nova.network.udp-send-to](https://github.com/NaviStorm/NovaOS/blob/accf28479ba381577ac6ab9e572b28e95fdbc26c/novaOS/docs/api-publiques/registre.csv#L78) (Registry at the linked revision, with no corresponding historical card. The row status does not establish availability in this edition.)
+- **NovaOS native or adapter implementation** · Laboratory
+- **NovaOS native or adapter qualification** · qemu-both-lab
+- Not documented in the catalogue — Equivalence assessment, Porting contract differences.
+
+- **Official reference** · <https://api.github.com/repos/NaviStorm/NovaOS/git/blobs/9ec1592a4eb8b34152a55a87c3e7024d9afac720>
+- **Observation provenance** · sha256:11fc78b77470ad6034ca53e1a71a3b8a03f8c6e0933f2d2094c087cdf52cda35:novaOS/libs/nova-system/include/nova\_udp\_v1.hpp
 
 
 <a id="ref-5d1075663b14fcc37e68"></a>
@@ -28830,6 +33092,88 @@ Stable identifier · [nova.sdk.rust](index.en.html#id=nova.sdk.rust)
 
 - **Official reference** · <https://github.com/NaviStorm/NovaOS/blob/cc4f80099881c580d7c8d3632b55a0ee641fa7be/novaOS/docs/api-publiques/registre.csv>
 - **Observation provenance** · cc4f80099881c580d7c8d3632b55a0ee641fa7be:novaOS/docs/api-publiques/registre.csv
+
+
+<a id="ref-5db8e7f63bde268ece56"></a>
+
+## SEND
+
+Stable identifier · [nova.ipc.flux\_tcp.SEND](index.en.html#id=nova.ipc.flux_tcp.SEND)
+
+### NovaOS revision · v0.25.0-tcp-lab · flux\_tcp · x86\_64+aarch64
+
+- **System or platform** · NovaOS
+- **Component** · NovaOS
+- **Catalogue module** · flux\_tcp
+- **Domain** · Networking and protocols
+- **Entry kind** · message
+- **Architectures in the documented profile** · x86\_64+aarch64
+- **Edition source** · NovaOS revision
+- **Observed edition** · v0.25.0-tcp-lab
+- **Availability evidence** · Laboratory
+- Not documented in the catalogue — Documented library or framework.
+
+- **Catalogue or wire notation**
+
+  ```
+  pub const SEND: u8 = 6;
+  ```
+- **Availability profile and conditions** · tcp-lab / QEMU
+- **Source restrictions or metadata** · session SEND/RECEIVE; socket RX/TX
+- Not documented in the catalogue — Functional description, Documented signature or declaration, Declared parameters or inputs, Documented return type, value or outputs, Documented error codes, Usage example.
+
+- **Lifecycle version axis** · NovaOS
+- **Lifecycle state** · Pre-stable
+- Not documented in the catalogue — Introduction version, First effective availability, Stabilization version, Deprecation version, Deprecation date, Planned removal version, Actual removal version, Replacement API, Planned target.
+
+- **Corresponding or candidate native API** · [nova.network.tcp-send](https://github.com/NaviStorm/NovaOS/blob/accf28479ba381577ac6ab9e572b28e95fdbc26c/novaOS/docs/api-publiques/registre.csv#L228) (Registry at the linked revision, with no corresponding historical card. The row status does not establish availability in this edition.)
+- **NovaOS native or adapter implementation** · Laboratory
+- **NovaOS native or adapter qualification** · qemu-both-lab
+- Not documented in the catalogue — Equivalence assessment, Porting contract differences.
+
+- **Official reference** · <https://api.github.com/repos/NaviStorm/NovaOS/git/blobs/46e3de49198649a16277d36056d3b6b1852a1c23>
+- **Observation provenance** · sha256:2babd96f025f8343680dc59cf2296eb60289761926682de38bc5cc194643a46c:novaOS/abi/tcp.rs
+
+
+<a id="ref-0819658751416b02f2de"></a>
+
+## SERVERS
+
+Stable identifier · [nova.ipc.reseau\_automatique.SERVERS](index.en.html#id=nova.ipc.reseau_automatique.SERVERS)
+
+### NovaOS revision · v0.25.0-auto-lab · reseau\_automatique · x86\_64+aarch64
+
+- **System or platform** · NovaOS
+- **Component** · NovaOS
+- **Catalogue module** · reseau\_automatique
+- **Domain** · Networking and protocols
+- **Entry kind** · message
+- **Architectures in the documented profile** · x86\_64+aarch64
+- **Edition source** · NovaOS revision
+- **Observed edition** · v0.25.0-auto-lab
+- **Availability evidence** · Laboratory
+- Not documented in the catalogue — Documented library or framework.
+
+- **Catalogue or wire notation**
+
+  ```
+  pub const SERVERS: u8 = 4;
+  ```
+- **Availability profile and conditions** · auto-lab / QEMU
+- **Source restrictions or metadata** · OBSERVE
+- Not documented in the catalogue — Functional description, Documented signature or declaration, Declared parameters or inputs, Documented return type, value or outputs, Documented error codes, Usage example.
+
+- **Lifecycle version axis** · NovaOS
+- **Lifecycle state** · Pre-stable
+- Not documented in the catalogue — Introduction version, First effective availability, Stabilization version, Deprecation version, Deprecation date, Planned removal version, Actual removal version, Replacement API, Planned target.
+
+- **Corresponding or candidate native API** · [nova.network.auto-servers](https://github.com/NaviStorm/NovaOS/blob/accf28479ba381577ac6ab9e572b28e95fdbc26c/novaOS/docs/api-publiques/registre.csv#L254) (Registry at the linked revision, with no corresponding historical card. The row status does not establish availability in this edition.)
+- **NovaOS native or adapter implementation** · Laboratory
+- **NovaOS native or adapter qualification** · qemu-both-lab
+- Not documented in the catalogue — Equivalence assessment, Porting contract differences.
+
+- **Official reference** · <https://api.github.com/repos/NaviStorm/NovaOS/git/blobs/5bd04a59f64794772f78b668db608bf3da10674a>
+- **Observation provenance** · sha256:036521f02154bb98349bee7c14b71402bb50c5e100939e776f1d8337ac4127ae:novaOS/abi/net\_auto.rs
 
 
 <a id="ref-0ae79678c2d47b5c3ed7"></a>
@@ -29456,6 +33800,170 @@ Stable identifier · [nova.services.updates](index.en.html#id=nova.services.upda
 - **Observation provenance** · cc4f80099881c580d7c8d3632b55a0ee641fa7be:novaOS/docs/api-publiques/registre.csv
 
 
+<a id="ref-7c5b96be5b127de49569"></a>
+
+## SET
+
+Stable identifier · [nova.ipc.reseau\_automatique.SET](index.en.html#id=nova.ipc.reseau_automatique.SET)
+
+### NovaOS revision · v0.25.0-auto-lab · reseau\_automatique · x86\_64+aarch64
+
+- **System or platform** · NovaOS
+- **Component** · NovaOS
+- **Catalogue module** · reseau\_automatique
+- **Domain** · Networking and protocols
+- **Entry kind** · message
+- **Architectures in the documented profile** · x86\_64+aarch64
+- **Edition source** · NovaOS revision
+- **Observed edition** · v0.25.0-auto-lab
+- **Availability evidence** · Laboratory
+- Not documented in the catalogue — Documented library or framework.
+
+- **Catalogue or wire notation**
+
+  ```
+  pub const SET: u8 = 5;
+  ```
+- **Availability profile and conditions** · auto-lab / QEMU
+- **Source restrictions or metadata** · CONFIGURE
+- Not documented in the catalogue — Functional description, Documented signature or declaration, Declared parameters or inputs, Documented return type, value or outputs, Documented error codes, Usage example.
+
+- **Lifecycle version axis** · NovaOS
+- **Lifecycle state** · Pre-stable
+- Not documented in the catalogue — Introduction version, First effective availability, Stabilization version, Deprecation version, Deprecation date, Planned removal version, Actual removal version, Replacement API, Planned target.
+
+- **Corresponding or candidate native API** · [nova.network.auto-set](https://github.com/NaviStorm/NovaOS/blob/accf28479ba381577ac6ab9e572b28e95fdbc26c/novaOS/docs/api-publiques/registre.csv#L255) (Registry at the linked revision, with no corresponding historical card. The row status does not establish availability in this edition.)
+- **NovaOS native or adapter implementation** · Laboratory
+- **NovaOS native or adapter qualification** · qemu-both-lab
+- Not documented in the catalogue — Equivalence assessment, Porting contract differences.
+
+- **Official reference** · <https://api.github.com/repos/NaviStorm/NovaOS/git/blobs/5bd04a59f64794772f78b668db608bf3da10674a>
+- **Observation provenance** · sha256:036521f02154bb98349bee7c14b71402bb50c5e100939e776f1d8337ac4127ae:novaOS/abi/net\_auto.rs
+
+
+<a id="ref-6d1835580b00c03c5151"></a>
+
+## SHUTDOWN
+
+Stable identifier · [nova.ipc.flux\_tcp.SHUTDOWN](index.en.html#id=nova.ipc.flux_tcp.SHUTDOWN)
+
+### NovaOS revision · v0.25.0-tcp-lab · flux\_tcp · x86\_64+aarch64
+
+- **System or platform** · NovaOS
+- **Component** · NovaOS
+- **Catalogue module** · flux\_tcp
+- **Domain** · Networking and protocols
+- **Entry kind** · message
+- **Architectures in the documented profile** · x86\_64+aarch64
+- **Edition source** · NovaOS revision
+- **Observed edition** · v0.25.0-tcp-lab
+- **Availability evidence** · Laboratory
+- Not documented in the catalogue — Documented library or framework.
+
+- **Catalogue or wire notation**
+
+  ```
+  pub const SHUTDOWN: u8 = 8;
+  ```
+- **Availability profile and conditions** · tcp-lab / QEMU
+- **Source restrictions or metadata** · session SEND/RECEIVE; socket RX/TX
+- Not documented in the catalogue — Functional description, Documented signature or declaration, Declared parameters or inputs, Documented return type, value or outputs, Documented error codes, Usage example.
+
+- **Lifecycle version axis** · NovaOS
+- **Lifecycle state** · Pre-stable
+- Not documented in the catalogue — Introduction version, First effective availability, Stabilization version, Deprecation version, Deprecation date, Planned removal version, Actual removal version, Replacement API, Planned target.
+
+- **Corresponding or candidate native API** · [nova.network.tcp-shutdown](https://github.com/NaviStorm/NovaOS/blob/accf28479ba381577ac6ab9e572b28e95fdbc26c/novaOS/docs/api-publiques/registre.csv#L230) (Registry at the linked revision, with no corresponding historical card. The row status does not establish availability in this edition.)
+- **NovaOS native or adapter implementation** · Laboratory
+- **NovaOS native or adapter qualification** · qemu-both-lab
+- Not documented in the catalogue — Equivalence assessment, Porting contract differences.
+
+- **Official reference** · <https://api.github.com/repos/NaviStorm/NovaOS/git/blobs/46e3de49198649a16277d36056d3b6b1852a1c23>
+- **Observation provenance** · sha256:2babd96f025f8343680dc59cf2296eb60289761926682de38bc5cc194643a46c:novaOS/abi/tcp.rs
+
+
+<a id="ref-41c3b9a39f31cadd3ca7"></a>
+
+## SLICE
+
+Stable identifier · [nova.ipc.datagrammes.SLICE](index.en.html#id=nova.ipc.datagrammes.SLICE)
+
+### NovaOS revision · v0.25.0-udp-lab · datagrammes · x86\_64+aarch64
+
+- **System or platform** · NovaOS
+- **Component** · NovaOS
+- **Catalogue module** · datagrammes
+- **Domain** · Networking and protocols
+- **Entry kind** · message
+- **Architectures in the documented profile** · x86\_64+aarch64
+- **Edition source** · NovaOS revision
+- **Observed edition** · v0.25.0-udp-lab
+- **Availability evidence** · Laboratory
+- Not documented in the catalogue — Documented library or framework.
+
+- **Catalogue or wire notation**
+
+  ```
+  SLICE = 7 (u8)
+  ```
+- **Availability profile and conditions** · udp-lab / QEMU
+- **Source restrictions or metadata** · session SEND/RECEIVE; socket RX/TX
+- Not documented in the catalogue — Functional description, Documented signature or declaration, Declared parameters or inputs, Documented return type, value or outputs, Documented error codes, Usage example.
+
+- **Lifecycle version axis** · NovaOS
+- **Lifecycle state** · Pre-stable
+- Not documented in the catalogue — Introduction version, First effective availability, Stabilization version, Deprecation version, Deprecation date, Planned removal version, Actual removal version, Replacement API, Planned target.
+
+- **Corresponding or candidate native API** · [nova.network.udp-recv-from](https://github.com/NaviStorm/NovaOS/blob/accf28479ba381577ac6ab9e572b28e95fdbc26c/novaOS/docs/api-publiques/registre.csv#L79) (Registry at the linked revision, with no corresponding historical card. The row status does not establish availability in this edition.)
+- **NovaOS native or adapter implementation** · Laboratory
+- **NovaOS native or adapter qualification** · qemu-both-lab
+- Not documented in the catalogue — Equivalence assessment, Porting contract differences.
+
+- **Official reference** · <https://api.github.com/repos/NaviStorm/NovaOS/git/blobs/6172cfe3d64fa33b6e1108725fd1a766fc77aa49>
+- **Observation provenance** · sha256:693d67a234694f971b06366d16a40b9f68183220587fbdb1731596998866b69d:novaOS/abi/udp.rs
+
+
+<a id="ref-f6b2711375efce63e024"></a>
+
+## SOCKET
+
+Stable identifier · [nova.ipc.flux\_tcp.SOCKET](index.en.html#id=nova.ipc.flux_tcp.SOCKET)
+
+### NovaOS revision · v0.25.0-tcp-lab · flux\_tcp · x86\_64+aarch64
+
+- **System or platform** · NovaOS
+- **Component** · NovaOS
+- **Catalogue module** · flux\_tcp
+- **Domain** · Networking and protocols
+- **Entry kind** · message
+- **Architectures in the documented profile** · x86\_64+aarch64
+- **Edition source** · NovaOS revision
+- **Observed edition** · v0.25.0-tcp-lab
+- **Availability evidence** · Laboratory
+- Not documented in the catalogue — Documented library or framework.
+
+- **Catalogue or wire notation**
+
+  ```
+  pub const SOCKET: u8 = 1;
+  ```
+- **Availability profile and conditions** · tcp-lab / QEMU
+- **Source restrictions or metadata** · session SEND/RECEIVE; socket RX/TX
+- Not documented in the catalogue — Functional description, Documented signature or declaration, Declared parameters or inputs, Documented return type, value or outputs, Documented error codes, Usage example.
+
+- **Lifecycle version axis** · NovaOS
+- **Lifecycle state** · Pre-stable
+- Not documented in the catalogue — Introduction version, First effective availability, Stabilization version, Deprecation version, Deprecation date, Planned removal version, Actual removal version, Replacement API, Planned target.
+
+- **Corresponding or candidate native API** · [nova.network.tcp-socket](https://github.com/NaviStorm/NovaOS/blob/accf28479ba381577ac6ab9e572b28e95fdbc26c/novaOS/docs/api-publiques/registre.csv#L223) (Registry at the linked revision, with no corresponding historical card. The row status does not establish availability in this edition.)
+- **NovaOS native or adapter implementation** · Laboratory
+- **NovaOS native or adapter qualification** · qemu-both-lab
+- Not documented in the catalogue — Equivalence assessment, Porting contract differences.
+
+- **Official reference** · <https://api.github.com/repos/NaviStorm/NovaOS/git/blobs/46e3de49198649a16277d36056d3b6b1852a1c23>
+- **Observation provenance** · sha256:2babd96f025f8343680dc59cf2296eb60289761926682de38bc5cc194643a46c:novaOS/abi/tcp.rs
+
+
 <a id="ref-dab8d00ced4533355158"></a>
 
 ## SPAWN
@@ -29800,6 +34308,47 @@ Stable identifier · [nova.ipc.fichiers.STAGE](index.en.html#id=nova.ipc.fichier
 - **Observation provenance** · 1ea146d1a4451cac5ef9698f00f3efb0894053c9:novaOS/abi/files.rs
 
 
+<a id="ref-8796780c2f8fd4d493c9"></a>
+
+## START\_TX
+
+Stable identifier · [nova.ipc.datagrammes.START\_TX](index.en.html#id=nova.ipc.datagrammes.START_TX)
+
+### NovaOS revision · v0.25.0-udp-lab · datagrammes · x86\_64+aarch64
+
+- **System or platform** · NovaOS
+- **Component** · NovaOS
+- **Catalogue module** · datagrammes
+- **Domain** · Networking and protocols
+- **Entry kind** · message
+- **Architectures in the documented profile** · x86\_64+aarch64
+- **Edition source** · NovaOS revision
+- **Observed edition** · v0.25.0-udp-lab
+- **Availability evidence** · Laboratory
+- Not documented in the catalogue — Documented library or framework.
+
+- **Catalogue or wire notation**
+
+  ```
+  START_TX = 3 (u8)
+  ```
+- **Availability profile and conditions** · udp-lab / QEMU
+- **Source restrictions or metadata** · session SEND/RECEIVE; socket RX/TX
+- Not documented in the catalogue — Functional description, Documented signature or declaration, Declared parameters or inputs, Documented return type, value or outputs, Documented error codes, Usage example.
+
+- **Lifecycle version axis** · NovaOS
+- **Lifecycle state** · Pre-stable
+- Not documented in the catalogue — Introduction version, First effective availability, Stabilization version, Deprecation version, Deprecation date, Planned removal version, Actual removal version, Replacement API, Planned target.
+
+- **Corresponding or candidate native API** · [nova.network.udp-send-to](https://github.com/NaviStorm/NovaOS/blob/accf28479ba381577ac6ab9e572b28e95fdbc26c/novaOS/docs/api-publiques/registre.csv#L78) (Registry at the linked revision, with no corresponding historical card. The row status does not establish availability in this edition.)
+- **NovaOS native or adapter implementation** · Laboratory
+- **NovaOS native or adapter qualification** · qemu-both-lab
+- Not documented in the catalogue — Equivalence assessment, Porting contract differences.
+
+- **Official reference** · <https://api.github.com/repos/NaviStorm/NovaOS/git/blobs/6172cfe3d64fa33b6e1108725fd1a766fc77aa49>
+- **Observation provenance** · sha256:693d67a234694f971b06366d16a40b9f68183220587fbdb1731596998866b69d:novaOS/abi/udp.rs
+
+
 <a id="ref-857db5e7e764ed0dd9ea"></a>
 
 ## STAT
@@ -29925,6 +34474,47 @@ Stable identifier · [nova.ipc.fichiers.STAT](index.en.html#id=nova.ipc.fichiers
 
 - **Official reference** · <https://github.com/NaviStorm/NovaOS/blob/1ea146d1a4451cac5ef9698f00f3efb0894053c9/novaOS/abi/files.rs>
 - **Observation provenance** · 1ea146d1a4451cac5ef9698f00f3efb0894053c9:novaOS/abi/files.rs
+
+
+<a id="ref-52557319afd436fed80d"></a>
+
+## STATUS
+
+Stable identifier · [nova.ipc.flux\_tcp.STATUS](index.en.html#id=nova.ipc.flux_tcp.STATUS)
+
+### NovaOS revision · v0.25.0-tcp-lab · flux\_tcp · x86\_64+aarch64
+
+- **System or platform** · NovaOS
+- **Component** · NovaOS
+- **Catalogue module** · flux\_tcp
+- **Domain** · Networking and protocols
+- **Entry kind** · message
+- **Architectures in the documented profile** · x86\_64+aarch64
+- **Edition source** · NovaOS revision
+- **Observed edition** · v0.25.0-tcp-lab
+- **Availability evidence** · Laboratory
+- Not documented in the catalogue — Documented library or framework.
+
+- **Catalogue or wire notation**
+
+  ```
+  pub const STATUS: u8 = 10;
+  ```
+- **Availability profile and conditions** · tcp-lab / QEMU
+- **Source restrictions or metadata** · session SEND/RECEIVE; socket RX/TX
+- Not documented in the catalogue — Functional description, Documented signature or declaration, Declared parameters or inputs, Documented return type, value or outputs, Documented error codes, Usage example.
+
+- **Lifecycle version axis** · NovaOS
+- **Lifecycle state** · Pre-stable
+- Not documented in the catalogue — Introduction version, First effective availability, Stabilization version, Deprecation version, Deprecation date, Planned removal version, Actual removal version, Replacement API, Planned target.
+
+- **Corresponding or candidate native API** · [nova.network.tcp-status](https://github.com/NaviStorm/NovaOS/blob/accf28479ba381577ac6ab9e572b28e95fdbc26c/novaOS/docs/api-publiques/registre.csv#L232) (Registry at the linked revision, with no corresponding historical card. The row status does not establish availability in this edition.)
+- **NovaOS native or adapter implementation** · Laboratory
+- **NovaOS native or adapter qualification** · qemu-both-lab
+- Not documented in the catalogue — Equivalence assessment, Porting contract differences.
+
+- **Official reference** · <https://api.github.com/repos/NaviStorm/NovaOS/git/blobs/46e3de49198649a16277d36056d3b6b1852a1c23>
+- **Observation provenance** · sha256:2babd96f025f8343680dc59cf2296eb60289761926682de38bc5cc194643a46c:novaOS/abi/tcp.rs
 
 
 <a id="ref-756c9bb8c15d30114073"></a>
@@ -31329,6 +35919,565 @@ Stable identifier · [nova.sdk.rust.sync::wait](index.en.html#id=nova.sdk.rust.s
 
 - **Official reference** · <https://github.com/NaviStorm/NovaOS/blob/cc4f80099881c580d7c8d3632b55a0ee641fa7be/distribution/manifests/novaos-0.20.0-sdk.json>
 - **Observation provenance** · 6feff113b64eef2352c430fc5c64fc2f1f865cfe40339ecbec5e6a4f3ff469a4:distribution/sdk/nova-system-0.2.0.tar.gz
+
+
+<a id="ref-0c61707bfbcf3f498925"></a>
+
+## tcp::Session::accept
+
+Stable identifier · [nova.sdk.rust.tcp::Session::accept](index.en.html#id=nova.sdk.rust.tcp%3A%3ASession%3A%3Aaccept)
+
+### NovaOS revision · v0.25.0-tcp-lab · nova-system/tcp-rust · x86\_64+aarch64
+
+- **System or platform** · NovaOS
+- **Component** · NovaOS
+- **Catalogue module** · nova-system/tcp-rust
+- **Domain** · Networking and protocols
+- **Entry kind** · Method
+- **Architectures in the documented profile** · x86\_64+aarch64
+- **Edition source** · NovaOS revision
+- **Observed edition** · v0.25.0-tcp-lab
+- **Availability evidence** · Laboratory
+- Not documented in the catalogue — Documented library or framework.
+
+- **Documented signature or declaration**
+
+  ```
+  pub fn accept(&mut self, s: Socket) -> Result<(Socket, Endpoint)>
+  ```
+- **Declared parameters or inputs** · &amp;mut self, s: Socket
+- **Documented return type, value or outputs** · Result&lt;(Socket, Endpoint)&gt;
+- **Availability profile and conditions** · tcp-lab / QEMU
+- **Source restrictions or metadata** · session SEND/RECEIVE; socket RX/TX
+- Not documented in the catalogue — Functional description, Documented error codes, Usage example.
+
+- **Lifecycle version axis** · NovaOS
+- **Lifecycle state** · Pre-stable
+- Not documented in the catalogue — Introduction version, First effective availability, Stabilization version, Deprecation version, Deprecation date, Planned removal version, Actual removal version, Replacement API, Planned target.
+
+- **Corresponding or candidate native API** · [nova.network.tcp-accept](https://github.com/NaviStorm/NovaOS/blob/accf28479ba381577ac6ab9e572b28e95fdbc26c/novaOS/docs/api-publiques/registre.csv#L226) (Registry at the linked revision, with no corresponding historical card. The row status does not establish availability in this edition.)
+- **NovaOS native or adapter implementation** · Laboratory
+- **NovaOS native or adapter qualification** · qemu-both-lab
+- Not documented in the catalogue — Equivalence assessment, Porting contract differences.
+
+- **Official reference** · <https://api.github.com/repos/NaviStorm/NovaOS/git/blobs/14d5289c2ce4668076ee8b4e3ecab5505ecca393>
+- **Observation provenance** · sha256:f83e546bf00d654308a28b0d675582c67d6549adde172e664fd3d4353e961dfb:novaOS/libs/nova-system/src/tcp.rs
+
+
+<a id="ref-560cd17bb1dd3c54039b"></a>
+
+## tcp::Session::bind
+
+Stable identifier · [nova.sdk.rust.tcp::Session::bind](index.en.html#id=nova.sdk.rust.tcp%3A%3ASession%3A%3Abind)
+
+### NovaOS revision · v0.25.0-tcp-lab · nova-system/tcp-rust · x86\_64+aarch64
+
+- **System or platform** · NovaOS
+- **Component** · NovaOS
+- **Catalogue module** · nova-system/tcp-rust
+- **Domain** · Networking and protocols
+- **Entry kind** · Method
+- **Architectures in the documented profile** · x86\_64+aarch64
+- **Edition source** · NovaOS revision
+- **Observed edition** · v0.25.0-tcp-lab
+- **Availability evidence** · Laboratory
+- Not documented in the catalogue — Documented library or framework.
+
+- **Documented signature or declaration**
+
+  ```
+  pub fn bind(&mut self, s: Socket, local: Endpoint) -> Result<()>
+  ```
+- **Declared parameters or inputs** · &amp;mut self, s: Socket, local: Endpoint
+- **Documented return type, value or outputs** · Result&lt;()&gt;
+- **Availability profile and conditions** · tcp-lab / QEMU
+- **Source restrictions or metadata** · session SEND/RECEIVE; socket RX/TX
+- Not documented in the catalogue — Functional description, Documented error codes, Usage example.
+
+- **Lifecycle version axis** · NovaOS
+- **Lifecycle state** · Pre-stable
+- Not documented in the catalogue — Introduction version, First effective availability, Stabilization version, Deprecation version, Deprecation date, Planned removal version, Actual removal version, Replacement API, Planned target.
+
+- **Corresponding or candidate native API** · [nova.network.tcp-bind](https://github.com/NaviStorm/NovaOS/blob/accf28479ba381577ac6ab9e572b28e95fdbc26c/novaOS/docs/api-publiques/registre.csv#L224) (Registry at the linked revision, with no corresponding historical card. The row status does not establish availability in this edition.)
+- **NovaOS native or adapter implementation** · Laboratory
+- **NovaOS native or adapter qualification** · qemu-both-lab
+- Not documented in the catalogue — Equivalence assessment, Porting contract differences.
+
+- **Official reference** · <https://api.github.com/repos/NaviStorm/NovaOS/git/blobs/14d5289c2ce4668076ee8b4e3ecab5505ecca393>
+- **Observation provenance** · sha256:f83e546bf00d654308a28b0d675582c67d6549adde172e664fd3d4353e961dfb:novaOS/libs/nova-system/src/tcp.rs
+
+
+<a id="ref-2fc0bae3255fb6bae245"></a>
+
+## tcp::Session::close
+
+Stable identifier · [nova.sdk.rust.tcp::Session::close](index.en.html#id=nova.sdk.rust.tcp%3A%3ASession%3A%3Aclose)
+
+### NovaOS revision · v0.25.0-tcp-lab · nova-system/tcp-rust · x86\_64+aarch64
+
+- **System or platform** · NovaOS
+- **Component** · NovaOS
+- **Catalogue module** · nova-system/tcp-rust
+- **Domain** · Networking and protocols
+- **Entry kind** · Method
+- **Architectures in the documented profile** · x86\_64+aarch64
+- **Edition source** · NovaOS revision
+- **Observed edition** · v0.25.0-tcp-lab
+- **Availability evidence** · Laboratory
+- Not documented in the catalogue — Documented library or framework.
+
+- **Documented signature or declaration**
+
+  ```
+  pub fn close(&mut self, s: Socket) -> Result<()>
+  ```
+- **Declared parameters or inputs** · &amp;mut self, s: Socket
+- **Documented return type, value or outputs** · Result&lt;()&gt;
+- **Availability profile and conditions** · tcp-lab / QEMU
+- **Source restrictions or metadata** · session SEND/RECEIVE; socket RX/TX
+- Not documented in the catalogue — Functional description, Documented error codes, Usage example.
+
+- **Lifecycle version axis** · NovaOS
+- **Lifecycle state** · Pre-stable
+- Not documented in the catalogue — Introduction version, First effective availability, Stabilization version, Deprecation version, Deprecation date, Planned removal version, Actual removal version, Replacement API, Planned target.
+
+- **Corresponding or candidate native API** · [nova.network.tcp-close](https://github.com/NaviStorm/NovaOS/blob/accf28479ba381577ac6ab9e572b28e95fdbc26c/novaOS/docs/api-publiques/registre.csv#L231) (Registry at the linked revision, with no corresponding historical card. The row status does not establish availability in this edition.)
+- **NovaOS native or adapter implementation** · Laboratory
+- **NovaOS native or adapter qualification** · qemu-both-lab
+- Not documented in the catalogue — Equivalence assessment, Porting contract differences.
+
+- **Official reference** · <https://api.github.com/repos/NaviStorm/NovaOS/git/blobs/14d5289c2ce4668076ee8b4e3ecab5505ecca393>
+- **Observation provenance** · sha256:f83e546bf00d654308a28b0d675582c67d6549adde172e664fd3d4353e961dfb:novaOS/libs/nova-system/src/tcp.rs
+
+
+<a id="ref-79c5764e83f55491c9b5"></a>
+
+## tcp::Session::connect
+
+Stable identifier · [nova.sdk.rust.tcp::Session::connect](index.en.html#id=nova.sdk.rust.tcp%3A%3ASession%3A%3Aconnect)
+
+### NovaOS revision · v0.25.0-tcp-lab · nova-system/tcp-rust · x86\_64+aarch64
+
+- **System or platform** · NovaOS
+- **Component** · NovaOS
+- **Catalogue module** · nova-system/tcp-rust
+- **Domain** · Networking and protocols
+- **Entry kind** · Method
+- **Architectures in the documented profile** · x86\_64+aarch64
+- **Edition source** · NovaOS revision
+- **Observed edition** · v0.25.0-tcp-lab
+- **Availability evidence** · Laboratory
+- Not documented in the catalogue — Documented library or framework.
+
+- **Documented signature or declaration**
+
+  ```
+  pub fn connect(&mut self, s: Socket, peer: Endpoint) -> Result<()>
+  ```
+- **Declared parameters or inputs** · &amp;mut self, s: Socket, peer: Endpoint
+- **Documented return type, value or outputs** · Result&lt;()&gt;
+- **Availability profile and conditions** · tcp-lab / QEMU
+- **Source restrictions or metadata** · session SEND/RECEIVE; socket RX/TX
+- Not documented in the catalogue — Functional description, Documented error codes, Usage example.
+
+- **Lifecycle version axis** · NovaOS
+- **Lifecycle state** · Pre-stable
+- Not documented in the catalogue — Introduction version, First effective availability, Stabilization version, Deprecation version, Deprecation date, Planned removal version, Actual removal version, Replacement API, Planned target.
+
+- **Corresponding or candidate native API** · [nova.network.tcp-connect](https://github.com/NaviStorm/NovaOS/blob/accf28479ba381577ac6ab9e572b28e95fdbc26c/novaOS/docs/api-publiques/registre.csv#L227) (Registry at the linked revision, with no corresponding historical card. The row status does not establish availability in this edition.)
+- **NovaOS native or adapter implementation** · Laboratory
+- **NovaOS native or adapter qualification** · qemu-both-lab
+- Not documented in the catalogue — Equivalence assessment, Porting contract differences.
+
+- **Official reference** · <https://api.github.com/repos/NaviStorm/NovaOS/git/blobs/14d5289c2ce4668076ee8b4e3ecab5505ecca393>
+- **Observation provenance** · sha256:f83e546bf00d654308a28b0d675582c67d6549adde172e664fd3d4353e961dfb:novaOS/libs/nova-system/src/tcp.rs
+
+
+<a id="ref-00a22088431ed13278f6"></a>
+
+## tcp::Session::listen
+
+Stable identifier · [nova.sdk.rust.tcp::Session::listen](index.en.html#id=nova.sdk.rust.tcp%3A%3ASession%3A%3Alisten)
+
+### NovaOS revision · v0.25.0-tcp-lab · nova-system/tcp-rust · x86\_64+aarch64
+
+- **System or platform** · NovaOS
+- **Component** · NovaOS
+- **Catalogue module** · nova-system/tcp-rust
+- **Domain** · Networking and protocols
+- **Entry kind** · Method
+- **Architectures in the documented profile** · x86\_64+aarch64
+- **Edition source** · NovaOS revision
+- **Observed edition** · v0.25.0-tcp-lab
+- **Availability evidence** · Laboratory
+- Not documented in the catalogue — Documented library or framework.
+
+- **Documented signature or declaration**
+
+  ```
+  pub fn listen(&mut self, s: Socket) -> Result<()>
+  ```
+- **Declared parameters or inputs** · &amp;mut self, s: Socket
+- **Documented return type, value or outputs** · Result&lt;()&gt;
+- **Availability profile and conditions** · tcp-lab / QEMU
+- **Source restrictions or metadata** · session SEND/RECEIVE; socket RX/TX
+- Not documented in the catalogue — Functional description, Documented error codes, Usage example.
+
+- **Lifecycle version axis** · NovaOS
+- **Lifecycle state** · Pre-stable
+- Not documented in the catalogue — Introduction version, First effective availability, Stabilization version, Deprecation version, Deprecation date, Planned removal version, Actual removal version, Replacement API, Planned target.
+
+- **Corresponding or candidate native API** · [nova.network.tcp-listen](https://github.com/NaviStorm/NovaOS/blob/accf28479ba381577ac6ab9e572b28e95fdbc26c/novaOS/docs/api-publiques/registre.csv#L225) (Registry at the linked revision, with no corresponding historical card. The row status does not establish availability in this edition.)
+- **NovaOS native or adapter implementation** · Laboratory
+- **NovaOS native or adapter qualification** · qemu-both-lab
+- Not documented in the catalogue — Equivalence assessment, Porting contract differences.
+
+- **Official reference** · <https://api.github.com/repos/NaviStorm/NovaOS/git/blobs/14d5289c2ce4668076ee8b4e3ecab5505ecca393>
+- **Observation provenance** · sha256:f83e546bf00d654308a28b0d675582c67d6549adde172e664fd3d4353e961dfb:novaOS/libs/nova-system/src/tcp.rs
+
+
+<a id="ref-1d824297b0733d422c74"></a>
+
+## tcp::Session::new
+
+Stable identifier · [nova.sdk.rust.tcp::Session::new](index.en.html#id=nova.sdk.rust.tcp%3A%3ASession%3A%3Anew)
+
+### NovaOS revision · v0.25.0-tcp-lab · nova-system/tcp-rust · x86\_64+aarch64
+
+- **System or platform** · NovaOS
+- **Component** · NovaOS
+- **Catalogue module** · nova-system/tcp-rust
+- **Domain** · Networking and protocols
+- **Entry kind** · Method
+- **Architectures in the documented profile** · x86\_64+aarch64
+- **Edition source** · NovaOS revision
+- **Observed edition** · v0.25.0-tcp-lab
+- **Availability evidence** · Laboratory
+- Not documented in the catalogue — Documented library or framework.
+
+- **Documented signature or declaration**
+
+  ```
+  pub fn new(requests: u64, replies: u64) -> Self
+  ```
+- **Declared parameters or inputs** · requests: u64, replies: u64
+- **Documented return type, value or outputs** · Self
+- **Availability profile and conditions** · tcp-lab / QEMU
+- **Source restrictions or metadata** · session SEND/RECEIVE; socket RX/TX
+- Not documented in the catalogue — Functional description, Documented error codes, Usage example.
+
+- **Lifecycle version axis** · NovaOS
+- **Lifecycle state** · Pre-stable
+- Not documented in the catalogue — Introduction version, First effective availability, Stabilization version, Deprecation version, Deprecation date, Planned removal version, Actual removal version, Replacement API, Planned target.
+
+- **Corresponding or candidate native API** · [nova.network.tcp-new](https://github.com/NaviStorm/NovaOS/blob/accf28479ba381577ac6ab9e572b28e95fdbc26c/novaOS/docs/api-publiques/registre.csv#L222) (Registry at the linked revision, with no corresponding historical card. The row status does not establish availability in this edition.)
+- **NovaOS native or adapter implementation** · Laboratory
+- **NovaOS native or adapter qualification** · qemu-both-lab
+- Not documented in the catalogue — Equivalence assessment, Porting contract differences.
+
+- **Official reference** · <https://api.github.com/repos/NaviStorm/NovaOS/git/blobs/14d5289c2ce4668076ee8b4e3ecab5505ecca393>
+- **Observation provenance** · sha256:f83e546bf00d654308a28b0d675582c67d6549adde172e664fd3d4353e961dfb:novaOS/libs/nova-system/src/tcp.rs
+
+
+<a id="ref-f0cece83b2649cda456d"></a>
+
+## tcp::Session::recv
+
+Stable identifier · [nova.sdk.rust.tcp::Session::recv](index.en.html#id=nova.sdk.rust.tcp%3A%3ASession%3A%3Arecv)
+
+### NovaOS revision · v0.25.0-tcp-lab · nova-system/tcp-rust · x86\_64+aarch64
+
+- **System or platform** · NovaOS
+- **Component** · NovaOS
+- **Catalogue module** · nova-system/tcp-rust
+- **Domain** · Networking and protocols
+- **Entry kind** · Method
+- **Architectures in the documented profile** · x86\_64+aarch64
+- **Edition source** · NovaOS revision
+- **Observed edition** · v0.25.0-tcp-lab
+- **Availability evidence** · Laboratory
+- Not documented in the catalogue — Documented library or framework.
+
+- **Documented signature or declaration**
+
+  ```
+  pub fn recv(&mut self, s: Socket, data: &mut [u8]) -> Result<usize>
+  ```
+- **Declared parameters or inputs** · &amp;mut self, s: Socket, data: &amp;mut \[u8\]
+- **Documented return type, value or outputs** · Result&lt;usize&gt;
+- **Availability profile and conditions** · tcp-lab / QEMU
+- **Source restrictions or metadata** · session SEND/RECEIVE; socket RX/TX
+- Not documented in the catalogue — Functional description, Documented error codes, Usage example.
+
+- **Lifecycle version axis** · NovaOS
+- **Lifecycle state** · Pre-stable
+- Not documented in the catalogue — Introduction version, First effective availability, Stabilization version, Deprecation version, Deprecation date, Planned removal version, Actual removal version, Replacement API, Planned target.
+
+- **Corresponding or candidate native API** · [nova.network.tcp-recv](https://github.com/NaviStorm/NovaOS/blob/accf28479ba381577ac6ab9e572b28e95fdbc26c/novaOS/docs/api-publiques/registre.csv#L229) (Registry at the linked revision, with no corresponding historical card. The row status does not establish availability in this edition.)
+- **NovaOS native or adapter implementation** · Laboratory
+- **NovaOS native or adapter qualification** · qemu-both-lab
+- Not documented in the catalogue — Equivalence assessment, Porting contract differences.
+
+- **Official reference** · <https://api.github.com/repos/NaviStorm/NovaOS/git/blobs/14d5289c2ce4668076ee8b4e3ecab5505ecca393>
+- **Observation provenance** · sha256:f83e546bf00d654308a28b0d675582c67d6549adde172e664fd3d4353e961dfb:novaOS/libs/nova-system/src/tcp.rs
+
+
+<a id="ref-f2477461e24012989e5f"></a>
+
+## tcp::Session::revoke
+
+Stable identifier · [nova.sdk.rust.tcp::Session::revoke](index.en.html#id=nova.sdk.rust.tcp%3A%3ASession%3A%3Arevoke)
+
+### NovaOS revision · v0.25.0-tcp-lab · nova-system/tcp-rust · x86\_64+aarch64
+
+- **System or platform** · NovaOS
+- **Component** · NovaOS
+- **Catalogue module** · nova-system/tcp-rust
+- **Domain** · Networking and protocols
+- **Entry kind** · Method
+- **Architectures in the documented profile** · x86\_64+aarch64
+- **Edition source** · NovaOS revision
+- **Observed edition** · v0.25.0-tcp-lab
+- **Availability evidence** · Laboratory
+- Not documented in the catalogue — Documented library or framework.
+
+- **Documented signature or declaration**
+
+  ```
+  pub fn revoke(&mut self, s: Socket) -> Result<()>
+  ```
+- **Declared parameters or inputs** · &amp;mut self, s: Socket
+- **Documented return type, value or outputs** · Result&lt;()&gt;
+- **Availability profile and conditions** · tcp-lab / QEMU
+- **Source restrictions or metadata** · session SEND/RECEIVE; socket RX/TX
+- Not documented in the catalogue — Functional description, Documented error codes, Usage example.
+
+- **Lifecycle version axis** · NovaOS
+- **Lifecycle state** · Pre-stable
+- Not documented in the catalogue — Introduction version, First effective availability, Stabilization version, Deprecation version, Deprecation date, Planned removal version, Actual removal version, Replacement API, Planned target.
+
+- **Corresponding or candidate native API** · [nova.network.tcp-revoke](https://github.com/NaviStorm/NovaOS/blob/accf28479ba381577ac6ab9e572b28e95fdbc26c/novaOS/docs/api-publiques/registre.csv#L233) (Registry at the linked revision, with no corresponding historical card. The row status does not establish availability in this edition.)
+- **NovaOS native or adapter implementation** · Laboratory
+- **NovaOS native or adapter qualification** · qemu-both-lab
+- Not documented in the catalogue — Equivalence assessment, Porting contract differences.
+
+- **Official reference** · <https://api.github.com/repos/NaviStorm/NovaOS/git/blobs/14d5289c2ce4668076ee8b4e3ecab5505ecca393>
+- **Observation provenance** · sha256:f83e546bf00d654308a28b0d675582c67d6549adde172e664fd3d4353e961dfb:novaOS/libs/nova-system/src/tcp.rs
+
+
+<a id="ref-729f4366777ad62bd6ba"></a>
+
+## tcp::Session::send
+
+Stable identifier · [nova.sdk.rust.tcp::Session::send](index.en.html#id=nova.sdk.rust.tcp%3A%3ASession%3A%3Asend)
+
+### NovaOS revision · v0.25.0-tcp-lab · nova-system/tcp-rust · x86\_64+aarch64
+
+- **System or platform** · NovaOS
+- **Component** · NovaOS
+- **Catalogue module** · nova-system/tcp-rust
+- **Domain** · Networking and protocols
+- **Entry kind** · Method
+- **Architectures in the documented profile** · x86\_64+aarch64
+- **Edition source** · NovaOS revision
+- **Observed edition** · v0.25.0-tcp-lab
+- **Availability evidence** · Laboratory
+- Not documented in the catalogue — Documented library or framework.
+
+- **Documented signature or declaration**
+
+  ```
+  pub fn send(&mut self, s: Socket, data: &[u8]) -> Result<usize>
+  ```
+- **Declared parameters or inputs** · &amp;mut self, s: Socket, data: &amp;\[u8\]
+- **Documented return type, value or outputs** · Result&lt;usize&gt;
+- **Availability profile and conditions** · tcp-lab / QEMU
+- **Source restrictions or metadata** · session SEND/RECEIVE; socket RX/TX
+- Not documented in the catalogue — Functional description, Documented error codes, Usage example.
+
+- **Lifecycle version axis** · NovaOS
+- **Lifecycle state** · Pre-stable
+- Not documented in the catalogue — Introduction version, First effective availability, Stabilization version, Deprecation version, Deprecation date, Planned removal version, Actual removal version, Replacement API, Planned target.
+
+- **Corresponding or candidate native API** · [nova.network.tcp-send](https://github.com/NaviStorm/NovaOS/blob/accf28479ba381577ac6ab9e572b28e95fdbc26c/novaOS/docs/api-publiques/registre.csv#L228) (Registry at the linked revision, with no corresponding historical card. The row status does not establish availability in this edition.)
+- **NovaOS native or adapter implementation** · Laboratory
+- **NovaOS native or adapter qualification** · qemu-both-lab
+- Not documented in the catalogue — Equivalence assessment, Porting contract differences.
+
+- **Official reference** · <https://api.github.com/repos/NaviStorm/NovaOS/git/blobs/14d5289c2ce4668076ee8b4e3ecab5505ecca393>
+- **Observation provenance** · sha256:f83e546bf00d654308a28b0d675582c67d6549adde172e664fd3d4353e961dfb:novaOS/libs/nova-system/src/tcp.rs
+
+
+<a id="ref-0797dfa0b64136244cc4"></a>
+
+## tcp::Session::shutdown
+
+Stable identifier · [nova.sdk.rust.tcp::Session::shutdown](index.en.html#id=nova.sdk.rust.tcp%3A%3ASession%3A%3Ashutdown)
+
+### NovaOS revision · v0.25.0-tcp-lab · nova-system/tcp-rust · x86\_64+aarch64
+
+- **System or platform** · NovaOS
+- **Component** · NovaOS
+- **Catalogue module** · nova-system/tcp-rust
+- **Domain** · Networking and protocols
+- **Entry kind** · Method
+- **Architectures in the documented profile** · x86\_64+aarch64
+- **Edition source** · NovaOS revision
+- **Observed edition** · v0.25.0-tcp-lab
+- **Availability evidence** · Laboratory
+- Not documented in the catalogue — Documented library or framework.
+
+- **Documented signature or declaration**
+
+  ```
+  pub fn shutdown(&mut self, s: Socket) -> Result<()>
+  ```
+- **Declared parameters or inputs** · &amp;mut self, s: Socket
+- **Documented return type, value or outputs** · Result&lt;()&gt;
+- **Availability profile and conditions** · tcp-lab / QEMU
+- **Source restrictions or metadata** · session SEND/RECEIVE; socket RX/TX
+- Not documented in the catalogue — Functional description, Documented error codes, Usage example.
+
+- **Lifecycle version axis** · NovaOS
+- **Lifecycle state** · Pre-stable
+- Not documented in the catalogue — Introduction version, First effective availability, Stabilization version, Deprecation version, Deprecation date, Planned removal version, Actual removal version, Replacement API, Planned target.
+
+- **Corresponding or candidate native API** · [nova.network.tcp-shutdown](https://github.com/NaviStorm/NovaOS/blob/accf28479ba381577ac6ab9e572b28e95fdbc26c/novaOS/docs/api-publiques/registre.csv#L230) (Registry at the linked revision, with no corresponding historical card. The row status does not establish availability in this edition.)
+- **NovaOS native or adapter implementation** · Laboratory
+- **NovaOS native or adapter qualification** · qemu-both-lab
+- Not documented in the catalogue — Equivalence assessment, Porting contract differences.
+
+- **Official reference** · <https://api.github.com/repos/NaviStorm/NovaOS/git/blobs/14d5289c2ce4668076ee8b4e3ecab5505ecca393>
+- **Observation provenance** · sha256:f83e546bf00d654308a28b0d675582c67d6549adde172e664fd3d4353e961dfb:novaOS/libs/nova-system/src/tcp.rs
+
+
+<a id="ref-83f2fcf8c3e4a9ccb207"></a>
+
+## tcp::Session::socket
+
+Stable identifier · [nova.sdk.rust.tcp::Session::socket](index.en.html#id=nova.sdk.rust.tcp%3A%3ASession%3A%3Asocket)
+
+### NovaOS revision · v0.25.0-tcp-lab · nova-system/tcp-rust · x86\_64+aarch64
+
+- **System or platform** · NovaOS
+- **Component** · NovaOS
+- **Catalogue module** · nova-system/tcp-rust
+- **Domain** · Networking and protocols
+- **Entry kind** · Method
+- **Architectures in the documented profile** · x86\_64+aarch64
+- **Edition source** · NovaOS revision
+- **Observed edition** · v0.25.0-tcp-lab
+- **Availability evidence** · Laboratory
+- Not documented in the catalogue — Documented library or framework.
+
+- **Documented signature or declaration**
+
+  ```
+  pub fn socket(&mut self, rights: u16) -> Result<Socket>
+  ```
+- **Declared parameters or inputs** · &amp;mut self, rights: u16
+- **Documented return type, value or outputs** · Result&lt;Socket&gt;
+- **Availability profile and conditions** · tcp-lab / QEMU
+- **Source restrictions or metadata** · session SEND/RECEIVE; socket RX/TX
+- Not documented in the catalogue — Functional description, Documented error codes, Usage example.
+
+- **Lifecycle version axis** · NovaOS
+- **Lifecycle state** · Pre-stable
+- Not documented in the catalogue — Introduction version, First effective availability, Stabilization version, Deprecation version, Deprecation date, Planned removal version, Actual removal version, Replacement API, Planned target.
+
+- **Corresponding or candidate native API** · [nova.network.tcp-socket](https://github.com/NaviStorm/NovaOS/blob/accf28479ba381577ac6ab9e572b28e95fdbc26c/novaOS/docs/api-publiques/registre.csv#L223) (Registry at the linked revision, with no corresponding historical card. The row status does not establish availability in this edition.)
+- **NovaOS native or adapter implementation** · Laboratory
+- **NovaOS native or adapter qualification** · qemu-both-lab
+- Not documented in the catalogue — Equivalence assessment, Porting contract differences.
+
+- **Official reference** · <https://api.github.com/repos/NaviStorm/NovaOS/git/blobs/14d5289c2ce4668076ee8b4e3ecab5505ecca393>
+- **Observation provenance** · sha256:f83e546bf00d654308a28b0d675582c67d6549adde172e664fd3d4353e961dfb:novaOS/libs/nova-system/src/tcp.rs
+
+
+<a id="ref-2353a26d871f857ea3a1"></a>
+
+## tcp::Session::status
+
+Stable identifier · [nova.sdk.rust.tcp::Session::status](index.en.html#id=nova.sdk.rust.tcp%3A%3ASession%3A%3Astatus)
+
+### NovaOS revision · v0.25.0-tcp-lab · nova-system/tcp-rust · x86\_64+aarch64
+
+- **System or platform** · NovaOS
+- **Component** · NovaOS
+- **Catalogue module** · nova-system/tcp-rust
+- **Domain** · Networking and protocols
+- **Entry kind** · Method
+- **Architectures in the documented profile** · x86\_64+aarch64
+- **Edition source** · NovaOS revision
+- **Observed edition** · v0.25.0-tcp-lab
+- **Availability evidence** · Laboratory
+- Not documented in the catalogue — Documented library or framework.
+
+- **Documented signature or declaration**
+
+  ```
+  pub fn status(&mut self, s: Socket) -> Result<Status>
+  ```
+- **Declared parameters or inputs** · &amp;mut self, s: Socket
+- **Documented return type, value or outputs** · Result&lt;Status&gt;
+- **Availability profile and conditions** · tcp-lab / QEMU
+- **Source restrictions or metadata** · session SEND/RECEIVE; socket RX/TX
+- Not documented in the catalogue — Functional description, Documented error codes, Usage example.
+
+- **Lifecycle version axis** · NovaOS
+- **Lifecycle state** · Pre-stable
+- Not documented in the catalogue — Introduction version, First effective availability, Stabilization version, Deprecation version, Deprecation date, Planned removal version, Actual removal version, Replacement API, Planned target.
+
+- **Corresponding or candidate native API** · [nova.network.tcp-status](https://github.com/NaviStorm/NovaOS/blob/accf28479ba381577ac6ab9e572b28e95fdbc26c/novaOS/docs/api-publiques/registre.csv#L232) (Registry at the linked revision, with no corresponding historical card. The row status does not establish availability in this edition.)
+- **NovaOS native or adapter implementation** · Laboratory
+- **NovaOS native or adapter qualification** · qemu-both-lab
+- Not documented in the catalogue — Equivalence assessment, Porting contract differences.
+
+- **Official reference** · <https://api.github.com/repos/NaviStorm/NovaOS/git/blobs/14d5289c2ce4668076ee8b4e3ecab5505ecca393>
+- **Observation provenance** · sha256:f83e546bf00d654308a28b0d675582c67d6549adde172e664fd3d4353e961dfb:novaOS/libs/nova-system/src/tcp.rs
+
+
+<a id="ref-937145690f93b1d5d7da"></a>
+
+## tcp::Session::wait
+
+Stable identifier · [nova.sdk.rust.tcp::Session::wait](index.en.html#id=nova.sdk.rust.tcp%3A%3ASession%3A%3Await)
+
+### NovaOS revision · v0.25.0-tcp-lab · nova-system/tcp-rust · x86\_64+aarch64
+
+- **System or platform** · NovaOS
+- **Component** · NovaOS
+- **Catalogue module** · nova-system/tcp-rust
+- **Domain** · Networking and protocols
+- **Entry kind** · Method
+- **Architectures in the documented profile** · x86\_64+aarch64
+- **Edition source** · NovaOS revision
+- **Observed edition** · v0.25.0-tcp-lab
+- **Availability evidence** · Laboratory
+- Not documented in the catalogue — Documented library or framework.
+
+- **Documented signature or declaration**
+
+  ```
+  pub fn wait(&mut self, s: Socket, events: u16, ticks: u16) -> Result<u16>
+  ```
+- **Declared parameters or inputs** · &amp;mut self, s: Socket, events: u16, ticks: u16
+- **Documented return type, value or outputs** · Result&lt;u16&gt;
+- **Availability profile and conditions** · tcp-lab / QEMU
+- **Source restrictions or metadata** · session SEND/RECEIVE; socket RX/TX
+- Not documented in the catalogue — Functional description, Documented error codes, Usage example.
+
+- **Lifecycle version axis** · NovaOS
+- **Lifecycle state** · Pre-stable
+- Not documented in the catalogue — Introduction version, First effective availability, Stabilization version, Deprecation version, Deprecation date, Planned removal version, Actual removal version, Replacement API, Planned target.
+
+- **Corresponding or candidate native API** · [nova.network.tcp-wait](https://github.com/NaviStorm/NovaOS/blob/accf28479ba381577ac6ab9e572b28e95fdbc26c/novaOS/docs/api-publiques/registre.csv#L234) (Registry at the linked revision, with no corresponding historical card. The row status does not establish availability in this edition.)
+- **NovaOS native or adapter implementation** · Laboratory
+- **NovaOS native or adapter qualification** · qemu-both-lab
+- Not documented in the catalogue — Equivalence assessment, Porting contract differences.
+
+- **Official reference** · <https://api.github.com/repos/NaviStorm/NovaOS/git/blobs/14d5289c2ce4668076ee8b4e3ecab5505ecca393>
+- **Observation provenance** · sha256:f83e546bf00d654308a28b0d675582c67d6549adde172e664fd3d4353e961dfb:novaOS/libs/nova-system/src/tcp.rs
 
 
 <a id="ref-5828cd75b741d1656dce"></a>
@@ -35243,6 +40392,391 @@ Stable identifier · [nova.ipc.transfer](index.en.html#id=nova.ipc.transfer)
 - **Observation provenance** · cc4f80099881c580d7c8d3632b55a0ee641fa7be:novaOS/docs/api-publiques/registre.csv
 
 
+<a id="ref-7d042b9202c9b11d6932"></a>
+
+## TRANSMIT
+
+Stable identifier · [nova.ipc.datagrammes.TRANSMIT](index.en.html#id=nova.ipc.datagrammes.TRANSMIT)
+
+### NovaOS revision · v0.25.0-udp-lab · datagrammes · x86\_64+aarch64
+
+- **System or platform** · NovaOS
+- **Component** · NovaOS
+- **Catalogue module** · datagrammes
+- **Domain** · Networking and protocols
+- **Entry kind** · message
+- **Architectures in the documented profile** · x86\_64+aarch64
+- **Edition source** · NovaOS revision
+- **Observed edition** · v0.25.0-udp-lab
+- **Availability evidence** · Laboratory
+- Not documented in the catalogue — Documented library or framework.
+
+- **Catalogue or wire notation**
+
+  ```
+  TRANSMIT = 5 (u8)
+  ```
+- **Availability profile and conditions** · udp-lab / QEMU
+- **Source restrictions or metadata** · session SEND/RECEIVE; socket RX/TX
+- Not documented in the catalogue — Functional description, Documented signature or declaration, Declared parameters or inputs, Documented return type, value or outputs, Documented error codes, Usage example.
+
+- **Lifecycle version axis** · NovaOS
+- **Lifecycle state** · Pre-stable
+- Not documented in the catalogue — Introduction version, First effective availability, Stabilization version, Deprecation version, Deprecation date, Planned removal version, Actual removal version, Replacement API, Planned target.
+
+- **Corresponding or candidate native API** · [nova.network.udp-send-to](https://github.com/NaviStorm/NovaOS/blob/accf28479ba381577ac6ab9e572b28e95fdbc26c/novaOS/docs/api-publiques/registre.csv#L78) (Registry at the linked revision, with no corresponding historical card. The row status does not establish availability in this edition.)
+- **NovaOS native or adapter implementation** · Laboratory
+- **NovaOS native or adapter qualification** · qemu-both-lab
+- Not documented in the catalogue — Equivalence assessment, Porting contract differences.
+
+- **Official reference** · <https://api.github.com/repos/NaviStorm/NovaOS/git/blobs/6172cfe3d64fa33b6e1108725fd1a766fc77aa49>
+- **Observation provenance** · sha256:693d67a234694f971b06366d16a40b9f68183220587fbdb1731596998866b69d:novaOS/abi/udp.rs
+
+
+<a id="ref-68d926dd0a991987e5b6"></a>
+
+## udp::Session::bind
+
+Stable identifier · [nova.sdk.rust.udp::Session::bind](index.en.html#id=nova.sdk.rust.udp%3A%3ASession%3A%3Abind)
+
+### NovaOS revision · v0.25.0-udp-lab · nova-system/udp · x86\_64+aarch64
+
+- **System or platform** · NovaOS
+- **Component** · NovaOS
+- **Catalogue module** · nova-system/udp
+- **Domain** · Networking and protocols
+- **Entry kind** · Method
+- **Architectures in the documented profile** · x86\_64+aarch64
+- **Edition source** · NovaOS revision
+- **Observed edition** · v0.25.0-udp-lab
+- **Availability evidence** · Laboratory
+- Not documented in the catalogue — Documented library or framework.
+
+- **Documented signature or declaration**
+
+  ```
+  pub fn bind(&mut self, s: Socket, local: Endpoint) -> Result<()>
+  ```
+- **Declared parameters or inputs** · &amp;mut self, s: Socket, local: Endpoint
+- **Documented return type, value or outputs** · Result&lt;()&gt;
+- **Availability profile and conditions** · udp-lab / QEMU
+- **Source restrictions or metadata** · session SEND/RECEIVE; socket RX/TX
+- Not documented in the catalogue — Functional description, Documented error codes, Usage example.
+
+- **Lifecycle version axis** · NovaOS
+- **Lifecycle state** · Pre-stable
+- Not documented in the catalogue — Introduction version, First effective availability, Stabilization version, Deprecation version, Deprecation date, Planned removal version, Actual removal version, Replacement API, Planned target.
+
+- **Corresponding or candidate native API** · [nova.network.udp-bind](https://github.com/NaviStorm/NovaOS/blob/accf28479ba381577ac6ab9e572b28e95fdbc26c/novaOS/docs/api-publiques/registre.csv#L77) (Registry at the linked revision, with no corresponding historical card. The row status does not establish availability in this edition.)
+- **NovaOS native or adapter implementation** · Laboratory
+- **NovaOS native or adapter qualification** · qemu-both-lab
+- Not documented in the catalogue — Equivalence assessment, Porting contract differences.
+
+- **Official reference** · <https://api.github.com/repos/NaviStorm/NovaOS/git/blobs/5b4b423e5677a4bbc59b96b65bd6f5ae5e3aeca3>
+- **Observation provenance** · sha256:3522335e129f1c4d765151fcc989f5c53710e3a8cb849b434320161e8a9bc7b1:novaOS/libs/nova-system/src/udp.rs
+
+
+<a id="ref-cb81c97f55d040beb420"></a>
+
+## udp::Session::capabilities
+
+Stable identifier · [nova.sdk.rust.udp::Session::capabilities](index.en.html#id=nova.sdk.rust.udp%3A%3ASession%3A%3Acapabilities)
+
+### NovaOS revision · v0.25.0-udp-lab · nova-system/udp · x86\_64+aarch64
+
+- **System or platform** · NovaOS
+- **Component** · NovaOS
+- **Catalogue module** · nova-system/udp
+- **Domain** · Networking and protocols
+- **Entry kind** · Method
+- **Architectures in the documented profile** · x86\_64+aarch64
+- **Edition source** · NovaOS revision
+- **Observed edition** · v0.25.0-udp-lab
+- **Availability evidence** · Laboratory
+- Not documented in the catalogue — Documented library or framework.
+
+- **Documented signature or declaration**
+
+  ```
+  pub fn capabilities(&mut self, s: Socket) -> Result<Capabilities>
+  ```
+- **Declared parameters or inputs** · &amp;mut self, s: Socket
+- **Documented return type, value or outputs** · Result&lt;Capabilities&gt;
+- **Availability profile and conditions** · udp-lab / QEMU
+- **Source restrictions or metadata** · session SEND/RECEIVE; socket RX/TX
+- Not documented in the catalogue — Functional description, Documented error codes, Usage example.
+
+- **Lifecycle version axis** · NovaOS
+- **Lifecycle state** · Pre-stable
+- Not documented in the catalogue — Introduction version, First effective availability, Stabilization version, Deprecation version, Deprecation date, Planned removal version, Actual removal version, Replacement API, Planned target.
+
+- **Corresponding or candidate native API** · [nova.network.udp-capabilities](https://github.com/NaviStorm/NovaOS/blob/accf28479ba381577ac6ab9e572b28e95fdbc26c/novaOS/docs/api-publiques/registre.csv#L80) (Registry at the linked revision, with no corresponding historical card. The row status does not establish availability in this edition.)
+- **NovaOS native or adapter implementation** · Laboratory
+- **NovaOS native or adapter qualification** · qemu-both-lab
+- Not documented in the catalogue — Equivalence assessment, Porting contract differences.
+
+- **Official reference** · <https://api.github.com/repos/NaviStorm/NovaOS/git/blobs/5b4b423e5677a4bbc59b96b65bd6f5ae5e3aeca3>
+- **Observation provenance** · sha256:3522335e129f1c4d765151fcc989f5c53710e3a8cb849b434320161e8a9bc7b1:novaOS/libs/nova-system/src/udp.rs
+
+
+<a id="ref-ee8474085d83d3f8317b"></a>
+
+## udp::Session::close
+
+Stable identifier · [nova.sdk.rust.udp::Session::close](index.en.html#id=nova.sdk.rust.udp%3A%3ASession%3A%3Aclose)
+
+### NovaOS revision · v0.25.0-udp-lab · nova-system/udp · x86\_64+aarch64
+
+- **System or platform** · NovaOS
+- **Component** · NovaOS
+- **Catalogue module** · nova-system/udp
+- **Domain** · Networking and protocols
+- **Entry kind** · Method
+- **Architectures in the documented profile** · x86\_64+aarch64
+- **Edition source** · NovaOS revision
+- **Observed edition** · v0.25.0-udp-lab
+- **Availability evidence** · Laboratory
+- Not documented in the catalogue — Documented library or framework.
+
+- **Documented signature or declaration**
+
+  ```
+  pub fn close(&mut self, s: Socket) -> Result<()>
+  ```
+- **Declared parameters or inputs** · &amp;mut self, s: Socket
+- **Documented return type, value or outputs** · Result&lt;()&gt;
+- **Availability profile and conditions** · udp-lab / QEMU
+- **Source restrictions or metadata** · session SEND/RECEIVE; socket RX/TX
+- Not documented in the catalogue — Functional description, Documented error codes, Usage example.
+
+- **Lifecycle version axis** · NovaOS
+- **Lifecycle state** · Pre-stable
+- Not documented in the catalogue — Introduction version, First effective availability, Stabilization version, Deprecation version, Deprecation date, Planned removal version, Actual removal version, Replacement API, Planned target.
+
+- **Corresponding or candidate native API** · [nova.network.udp-close](https://github.com/NaviStorm/NovaOS/blob/accf28479ba381577ac6ab9e572b28e95fdbc26c/novaOS/docs/api-publiques/registre.csv#L81) (Registry at the linked revision, with no corresponding historical card. The row status does not establish availability in this edition.)
+- **NovaOS native or adapter implementation** · Laboratory
+- **NovaOS native or adapter qualification** · qemu-both-lab
+- Not documented in the catalogue — Equivalence assessment, Porting contract differences.
+
+- **Official reference** · <https://api.github.com/repos/NaviStorm/NovaOS/git/blobs/5b4b423e5677a4bbc59b96b65bd6f5ae5e3aeca3>
+- **Observation provenance** · sha256:3522335e129f1c4d765151fcc989f5c53710e3a8cb849b434320161e8a9bc7b1:novaOS/libs/nova-system/src/udp.rs
+
+
+<a id="ref-5ecce60acdaf9f29ed56"></a>
+
+## udp::Session::create
+
+Stable identifier · [nova.sdk.rust.udp::Session::create](index.en.html#id=nova.sdk.rust.udp%3A%3ASession%3A%3Acreate)
+
+### NovaOS revision · v0.25.0-udp-lab · nova-system/udp · x86\_64+aarch64
+
+- **System or platform** · NovaOS
+- **Component** · NovaOS
+- **Catalogue module** · nova-system/udp
+- **Domain** · Networking and protocols
+- **Entry kind** · Method
+- **Architectures in the documented profile** · x86\_64+aarch64
+- **Edition source** · NovaOS revision
+- **Observed edition** · v0.25.0-udp-lab
+- **Availability evidence** · Laboratory
+- Not documented in the catalogue — Documented library or framework.
+
+- **Documented signature or declaration**
+
+  ```
+  pub fn create(&mut self, rights: u16) -> Result<Socket>
+  ```
+- **Declared parameters or inputs** · &amp;mut self, rights: u16
+- **Documented return type, value or outputs** · Result&lt;Socket&gt;
+- **Availability profile and conditions** · udp-lab / QEMU
+- **Source restrictions or metadata** · session SEND/RECEIVE; socket RX/TX
+- Not documented in the catalogue — Functional description, Documented error codes, Usage example.
+
+- **Lifecycle version axis** · NovaOS
+- **Lifecycle state** · Pre-stable
+- Not documented in the catalogue — Introduction version, First effective availability, Stabilization version, Deprecation version, Deprecation date, Planned removal version, Actual removal version, Replacement API, Planned target.
+
+- **Corresponding or candidate native API** · [nova.network.udp-create](https://github.com/NaviStorm/NovaOS/blob/accf28479ba381577ac6ab9e572b28e95fdbc26c/novaOS/docs/api-publiques/registre.csv#L76) (Registry at the linked revision, with no corresponding historical card. The row status does not establish availability in this edition.)
+- **NovaOS native or adapter implementation** · Laboratory
+- **NovaOS native or adapter qualification** · qemu-both-lab
+- Not documented in the catalogue — Equivalence assessment, Porting contract differences.
+
+- **Official reference** · <https://api.github.com/repos/NaviStorm/NovaOS/git/blobs/5b4b423e5677a4bbc59b96b65bd6f5ae5e3aeca3>
+- **Observation provenance** · sha256:3522335e129f1c4d765151fcc989f5c53710e3a8cb849b434320161e8a9bc7b1:novaOS/libs/nova-system/src/udp.rs
+
+
+<a id="ref-6f12cc7ac12bf9aae901"></a>
+
+## udp::Session::new
+
+Stable identifier · [nova.sdk.rust.udp::Session::new](index.en.html#id=nova.sdk.rust.udp%3A%3ASession%3A%3Anew)
+
+### NovaOS revision · v0.25.0-udp-lab · nova-system/udp · x86\_64+aarch64
+
+- **System or platform** · NovaOS
+- **Component** · NovaOS
+- **Catalogue module** · nova-system/udp
+- **Domain** · Networking and protocols
+- **Entry kind** · Method
+- **Architectures in the documented profile** · x86\_64+aarch64
+- **Edition source** · NovaOS revision
+- **Observed edition** · v0.25.0-udp-lab
+- **Availability evidence** · Laboratory
+- Not documented in the catalogue — Documented library or framework.
+
+- **Documented signature or declaration**
+
+  ```
+  pub fn new(requests: u64, replies: u64) -> Self
+  ```
+- **Declared parameters or inputs** · requests: u64, replies: u64
+- **Documented return type, value or outputs** · Self
+- **Availability profile and conditions** · udp-lab / QEMU
+- **Source restrictions or metadata** · session SEND/RECEIVE; socket RX/TX
+- Not documented in the catalogue — Functional description, Documented error codes, Usage example.
+
+- **Lifecycle version axis** · NovaOS
+- **Lifecycle state** · Pre-stable
+- Not documented in the catalogue — Introduction version, First effective availability, Stabilization version, Deprecation version, Deprecation date, Planned removal version, Actual removal version, Replacement API, Planned target.
+
+- **Corresponding or candidate native API** · [nova.network.udp-new](https://github.com/NaviStorm/NovaOS/blob/accf28479ba381577ac6ab9e572b28e95fdbc26c/novaOS/docs/api-publiques/registre.csv#L75) (Registry at the linked revision, with no corresponding historical card. The row status does not establish availability in this edition.)
+- **NovaOS native or adapter implementation** · Laboratory
+- **NovaOS native or adapter qualification** · qemu-both-lab
+- Not documented in the catalogue — Equivalence assessment, Porting contract differences.
+
+- **Official reference** · <https://api.github.com/repos/NaviStorm/NovaOS/git/blobs/5b4b423e5677a4bbc59b96b65bd6f5ae5e3aeca3>
+- **Observation provenance** · sha256:3522335e129f1c4d765151fcc989f5c53710e3a8cb849b434320161e8a9bc7b1:novaOS/libs/nova-system/src/udp.rs
+
+
+<a id="ref-b5fe63921a8432058920"></a>
+
+## udp::Session::recv\_from
+
+Stable identifier · [nova.sdk.rust.udp::Session::recv\_from](index.en.html#id=nova.sdk.rust.udp%3A%3ASession%3A%3Arecv_from)
+
+### NovaOS revision · v0.25.0-udp-lab · nova-system/udp · x86\_64+aarch64
+
+- **System or platform** · NovaOS
+- **Component** · NovaOS
+- **Catalogue module** · nova-system/udp
+- **Domain** · Networking and protocols
+- **Entry kind** · Method
+- **Architectures in the documented profile** · x86\_64+aarch64
+- **Edition source** · NovaOS revision
+- **Observed edition** · v0.25.0-udp-lab
+- **Availability evidence** · Laboratory
+- Not documented in the catalogue — Documented library or framework.
+
+- **Documented signature or declaration**
+
+  ```
+  pub fn recv_from( &mut self, s: Socket, out: &mut [u8], ticks: u64, ) -> Result<(Endpoint, usize)>
+  ```
+- **Declared parameters or inputs** ·  &amp;mut self, s: Socket, out: &amp;mut \[u8\], ticks: u64,
+- **Documented return type, value or outputs** · Result&lt;(Endpoint, usize)&gt;
+- **Availability profile and conditions** · udp-lab / QEMU
+- **Source restrictions or metadata** · session SEND/RECEIVE; socket RX/TX
+- Not documented in the catalogue — Functional description, Documented error codes, Usage example.
+
+- **Lifecycle version axis** · NovaOS
+- **Lifecycle state** · Pre-stable
+- Not documented in the catalogue — Introduction version, First effective availability, Stabilization version, Deprecation version, Deprecation date, Planned removal version, Actual removal version, Replacement API, Planned target.
+
+- **Corresponding or candidate native API** · [nova.network.udp-recv-from](https://github.com/NaviStorm/NovaOS/blob/accf28479ba381577ac6ab9e572b28e95fdbc26c/novaOS/docs/api-publiques/registre.csv#L79) (Registry at the linked revision, with no corresponding historical card. The row status does not establish availability in this edition.)
+- **NovaOS native or adapter implementation** · Laboratory
+- **NovaOS native or adapter qualification** · qemu-both-lab
+- Not documented in the catalogue — Equivalence assessment, Porting contract differences.
+
+- **Official reference** · <https://api.github.com/repos/NaviStorm/NovaOS/git/blobs/5b4b423e5677a4bbc59b96b65bd6f5ae5e3aeca3>
+- **Observation provenance** · sha256:3522335e129f1c4d765151fcc989f5c53710e3a8cb849b434320161e8a9bc7b1:novaOS/libs/nova-system/src/udp.rs
+
+
+<a id="ref-c0069db7685b59d0622f"></a>
+
+## udp::Session::revoke
+
+Stable identifier · [nova.sdk.rust.udp::Session::revoke](index.en.html#id=nova.sdk.rust.udp%3A%3ASession%3A%3Arevoke)
+
+### NovaOS revision · v0.25.0-udp-lab · nova-system/udp · x86\_64+aarch64
+
+- **System or platform** · NovaOS
+- **Component** · NovaOS
+- **Catalogue module** · nova-system/udp
+- **Domain** · Networking and protocols
+- **Entry kind** · Method
+- **Architectures in the documented profile** · x86\_64+aarch64
+- **Edition source** · NovaOS revision
+- **Observed edition** · v0.25.0-udp-lab
+- **Availability evidence** · Laboratory
+- Not documented in the catalogue — Documented library or framework.
+
+- **Documented signature or declaration**
+
+  ```
+  pub fn revoke(&mut self, s: Socket) -> Result<()>
+  ```
+- **Declared parameters or inputs** · &amp;mut self, s: Socket
+- **Documented return type, value or outputs** · Result&lt;()&gt;
+- **Availability profile and conditions** · udp-lab / QEMU
+- **Source restrictions or metadata** · session SEND/RECEIVE; socket RX/TX
+- Not documented in the catalogue — Functional description, Documented error codes, Usage example.
+
+- **Lifecycle version axis** · NovaOS
+- **Lifecycle state** · Pre-stable
+- Not documented in the catalogue — Introduction version, First effective availability, Stabilization version, Deprecation version, Deprecation date, Planned removal version, Actual removal version, Replacement API, Planned target.
+
+- **Corresponding or candidate native API** · [nova.network.udp-revoke](https://github.com/NaviStorm/NovaOS/blob/accf28479ba381577ac6ab9e572b28e95fdbc26c/novaOS/docs/api-publiques/registre.csv#L82) (Registry at the linked revision, with no corresponding historical card. The row status does not establish availability in this edition.)
+- **NovaOS native or adapter implementation** · Laboratory
+- **NovaOS native or adapter qualification** · qemu-both-lab
+- Not documented in the catalogue — Equivalence assessment, Porting contract differences.
+
+- **Official reference** · <https://api.github.com/repos/NaviStorm/NovaOS/git/blobs/5b4b423e5677a4bbc59b96b65bd6f5ae5e3aeca3>
+- **Observation provenance** · sha256:3522335e129f1c4d765151fcc989f5c53710e3a8cb849b434320161e8a9bc7b1:novaOS/libs/nova-system/src/udp.rs
+
+
+<a id="ref-5ba025e9d5cfc249da14"></a>
+
+## udp::Session::send\_to
+
+Stable identifier · [nova.sdk.rust.udp::Session::send\_to](index.en.html#id=nova.sdk.rust.udp%3A%3ASession%3A%3Asend_to)
+
+### NovaOS revision · v0.25.0-udp-lab · nova-system/udp · x86\_64+aarch64
+
+- **System or platform** · NovaOS
+- **Component** · NovaOS
+- **Catalogue module** · nova-system/udp
+- **Domain** · Networking and protocols
+- **Entry kind** · Method
+- **Architectures in the documented profile** · x86\_64+aarch64
+- **Edition source** · NovaOS revision
+- **Observed edition** · v0.25.0-udp-lab
+- **Availability evidence** · Laboratory
+- Not documented in the catalogue — Documented library or framework.
+
+- **Documented signature or declaration**
+
+  ```
+  pub fn send_to(&mut self, s: Socket, dest: Endpoint, data: &[u8]) -> Result<()>
+  ```
+- **Declared parameters or inputs** · &amp;mut self, s: Socket, dest: Endpoint, data: &amp;\[u8\]
+- **Documented return type, value or outputs** · Result&lt;()&gt;
+- **Availability profile and conditions** · udp-lab / QEMU
+- **Source restrictions or metadata** · session SEND/RECEIVE; socket RX/TX
+- Not documented in the catalogue — Functional description, Documented error codes, Usage example.
+
+- **Lifecycle version axis** · NovaOS
+- **Lifecycle state** · Pre-stable
+- Not documented in the catalogue — Introduction version, First effective availability, Stabilization version, Deprecation version, Deprecation date, Planned removal version, Actual removal version, Replacement API, Planned target.
+
+- **Corresponding or candidate native API** · [nova.network.udp-send-to](https://github.com/NaviStorm/NovaOS/blob/accf28479ba381577ac6ab9e572b28e95fdbc26c/novaOS/docs/api-publiques/registre.csv#L78) (Registry at the linked revision, with no corresponding historical card. The row status does not establish availability in this edition.)
+- **NovaOS native or adapter implementation** · Laboratory
+- **NovaOS native or adapter qualification** · qemu-both-lab
+- Not documented in the catalogue — Equivalence assessment, Porting contract differences.
+
+- **Official reference** · <https://api.github.com/repos/NaviStorm/NovaOS/git/blobs/5b4b423e5677a4bbc59b96b65bd6f5ae5e3aeca3>
+- **Observation provenance** · sha256:3522335e129f1c4d765151fcc989f5c53710e3a8cb849b434320161e8a9bc7b1:novaOS/libs/nova-system/src/udp.rs
+
+
 <a id="ref-519cdf6e679ba9303fcc"></a>
 
 ## UNLINK\_AT
@@ -35622,6 +41156,47 @@ Stable identifier · [nova.ipc.edition.VIEW](index.en.html#id=nova.ipc.edition.V
 
 - **Official reference** · <https://github.com/NaviStorm/NovaOS/blob/1ea146d1a4451cac5ef9698f00f3efb0894053c9/components/libraries/vi_wire.rs>
 - **Observation provenance** · 1ea146d1a4451cac5ef9698f00f3efb0894053c9:components/libraries/vi\_wire.rs
+
+
+<a id="ref-9c7babfa86a4a5dd6353"></a>
+
+## WAIT
+
+Stable identifier · [nova.ipc.flux\_tcp.WAIT](index.en.html#id=nova.ipc.flux_tcp.WAIT)
+
+### NovaOS revision · v0.25.0-tcp-lab · flux\_tcp · x86\_64+aarch64
+
+- **System or platform** · NovaOS
+- **Component** · NovaOS
+- **Catalogue module** · flux\_tcp
+- **Domain** · Networking and protocols
+- **Entry kind** · message
+- **Architectures in the documented profile** · x86\_64+aarch64
+- **Edition source** · NovaOS revision
+- **Observed edition** · v0.25.0-tcp-lab
+- **Availability evidence** · Laboratory
+- Not documented in the catalogue — Documented library or framework.
+
+- **Catalogue or wire notation**
+
+  ```
+  pub const WAIT: u8 = 12;
+  ```
+- **Availability profile and conditions** · tcp-lab / QEMU
+- **Source restrictions or metadata** · session SEND/RECEIVE; socket RX/TX
+- Not documented in the catalogue — Functional description, Documented signature or declaration, Declared parameters or inputs, Documented return type, value or outputs, Documented error codes, Usage example.
+
+- **Lifecycle version axis** · NovaOS
+- **Lifecycle state** · Pre-stable
+- Not documented in the catalogue — Introduction version, First effective availability, Stabilization version, Deprecation version, Deprecation date, Planned removal version, Actual removal version, Replacement API, Planned target.
+
+- **Corresponding or candidate native API** · [nova.network.tcp-wait](https://github.com/NaviStorm/NovaOS/blob/accf28479ba381577ac6ab9e572b28e95fdbc26c/novaOS/docs/api-publiques/registre.csv#L234) (Registry at the linked revision, with no corresponding historical card. The row status does not establish availability in this edition.)
+- **NovaOS native or adapter implementation** · Laboratory
+- **NovaOS native or adapter qualification** · qemu-both-lab
+- Not documented in the catalogue — Equivalence assessment, Porting contract differences.
+
+- **Official reference** · <https://api.github.com/repos/NaviStorm/NovaOS/git/blobs/46e3de49198649a16277d36056d3b6b1852a1c23>
+- **Observation provenance** · sha256:2babd96f025f8343680dc59cf2296eb60289761926682de38bc5cc194643a46c:novaOS/abi/tcp.rs
 
 
 <a id="ref-f20b763e7717d79f3d13"></a>
