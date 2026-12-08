@@ -1,0 +1,226 @@
+{
+  "abi_selectors": 48,
+  "assembly_tests": [
+    "test_modified_missing_extra_and_link",
+    "test_no_checkout_overwrite",
+    "test_offline_objects_including_separate_cut",
+    "test_parallel_make_gates_sdk_consumers",
+    "test_sdk_locked_objects_and_no_fallback",
+    "test_sdk_occupied_and_symlink",
+    "test_storage_commit_tree_and_digest",
+    "test_storage_modes_config_and_outputs",
+    "test_wrong_commit_tree_or_digest_leaves_no_output"
+  ],
+  "black_box": "PASS missing argument, repository, individual blob, no failed receipt, bare repository without refs, occupied destination, optional CUT export",
+  "checked_after_gate_extension": "69de8e7b06228b54399cc9ca245ff9d0a3ca9b75",
+  "checks_seconds": {
+    "layout": 0.359,
+    "registry": 0.638,
+    "verify": 1.855
+  },
+  "compiled": "0458fe51d44c8f79e27258734f15b7eaeacfa0a4",
+  "connected_seconds": {
+    "aarch64": 15.543,
+    "check": 0.055,
+    "sdk": 8.37,
+    "x86_64": 15.586
+  },
+  "git": "git version 2.56.1",
+  "guest_runs": 0,
+  "identical_at_common_path": {
+    "imported_files": 123,
+    "sdk": 64,
+    "system_including_two_catalogs": 84,
+    "workspace_rlib": 2
+  },
+  "layouts": {
+    "aarch64": {
+      "nf_t3_id": [
+        40,
+        8
+      ],
+      "nf_t3_reply": [
+        128,
+        1
+      ],
+      "nf_t3_session": [
+        64,
+        8
+      ],
+      "nova_BulkV1": [
+        32,
+        8
+      ],
+      "nova_GiveV1": [
+        48,
+        8
+      ],
+      "nova_ReceiveV1": [
+        184,
+        8
+      ],
+      "nova_Reply": [
+        16,
+        8
+      ],
+      "nova_SendV1": [
+        160,
+        8
+      ],
+      "nova_WaitInfo": [
+        32,
+        8
+      ],
+      "nova_net_v1_frame": [
+        64,
+        1
+      ],
+      "nova_net_v1_session": [
+        24,
+        8
+      ],
+      "nova_tcp_v1_info": [
+        16,
+        8
+      ],
+      "nova_tcp_v1_session": [
+        24,
+        8
+      ],
+      "nova_udp_v1_endpoint": [
+        20,
+        2
+      ],
+      "nova_udp_v1_info": [
+        24,
+        8
+      ],
+      "nova_udp_v1_session": [
+        24,
+        8
+      ]
+    },
+    "x86_64": {
+      "nf_t3_id": [
+        40,
+        8
+      ],
+      "nf_t3_reply": [
+        128,
+        1
+      ],
+      "nf_t3_session": [
+        64,
+        8
+      ],
+      "nova_BulkV1": [
+        32,
+        8
+      ],
+      "nova_GiveV1": [
+        48,
+        8
+      ],
+      "nova_ReceiveV1": [
+        184,
+        8
+      ],
+      "nova_Reply": [
+        16,
+        8
+      ],
+      "nova_SendV1": [
+        160,
+        8
+      ],
+      "nova_WaitInfo": [
+        32,
+        8
+      ],
+      "nova_net_v1_frame": [
+        64,
+        1
+      ],
+      "nova_net_v1_session": [
+        24,
+        8
+      ],
+      "nova_tcp_v1_info": [
+        16,
+        8
+      ],
+      "nova_tcp_v1_session": [
+        24,
+        8
+      ],
+      "nova_udp_v1_endpoint": [
+        20,
+        2
+      ],
+      "nova_udp_v1_info": [
+        24,
+        8
+      ],
+      "nova_udp_v1_session": [
+        24,
+        8
+      ]
+    }
+  },
+  "make_parallelism": 8,
+  "offline": true,
+  "old_seconds": {
+    "aarch64": 15.649,
+    "check": 0.057,
+    "sdk": 8.551,
+    "x86_64": 15.265
+  },
+  "path_sensitive_against_lot03": {
+    "aarch64-unknown-none-softfloat": [
+      "all.rlib",
+      "default.elf",
+      "layout.rmeta",
+      "libnova_system.rlib",
+      "libprocess_example.rlib",
+      "qualification.elf",
+      "t3/libnova_system_t3.rlib",
+      "t3/libt3_example.rlib",
+      "t3/t3-reader.elf"
+    ],
+    "x86_64-unknown-none": [
+      "all.rlib",
+      "default.elf",
+      "layout.rmeta",
+      "libnova_system.rlib",
+      "libprocess_example.rlib",
+      "qualification.elf",
+      "t3/libnova_system_t3.rlib",
+      "t3/libt3_example.rlib",
+      "t3/t3-reader.elf"
+    ]
+  },
+  "physical_runs": 0,
+  "python": "3.15.2",
+  "registry_tests": [
+    "test_entetes_c_cpp",
+    "test_exports_tmp",
+    "test_extension_services",
+    "test_invalides",
+    "test_portes_et_dispatch",
+    "test_regeneration",
+    "test_selecteurs_litteraux",
+    "test_signatures_historiques",
+    "test_statut_tmp_call"
+  ],
+  "sdk": "df8e59aafca7ca75aa57413f09644721fd7a99ec",
+  "sha256": {
+    "novaOS/kernel/build.rs": "490fa7402bb09cfd2644fa2b17fb0938ee1646d686d3cde1b94d5c68bf2fe161",
+    "sdk_lock": "b67121704d8f48dbac649e05deba6032b70cb5b31435f45e89b009bb9f1dc339",
+    "sdk_prior_evidence": "4b450e8a6c90a6b957d2a4fa59cfcd895a9add91c7467001a2e12e77a9d1517d"
+  },
+  "source": "ba398f73d57c37738fabfc0e0f1fae6bbee55532",
+  "verified_make_plans": [
+    "aarch64",
+    "x86_64"
+  ]
+}

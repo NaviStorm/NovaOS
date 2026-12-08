@@ -1,0 +1,297 @@
+{
+  "baseline": {
+    "coreutils": {
+      "commit": "543aeb997dc2edca011e4ed5123c615a3c9eeb27",
+      "sha256": "391876215aec010cf20f9860c28b77078b188df5b5f21fc2d2a238d8f815fda9",
+      "tree": "5427ca116f245d4c471066a6dd0d82f3d82942f8"
+    },
+    "novaFS": {
+      "commit": "f38b6404a2b0a7b14dabf732706744b76b408ebc",
+      "files": 544,
+      "repository": "https://github.com/NovaOS-Foundation/NovaFS.git",
+      "sha256": "4c2b739734ec058664cd14332a1a9a3440c00cca6f35c0cf8ca0f4d4b4d65aae",
+      "tree": "0abbc21df1c355a1b0fc1c17198bd59eab0a7587"
+    },
+    "novaOS": "ba398f73d57c37738fabfc0e0f1fae6bbee55532"
+  },
+  "connected": {
+    "coreutils": {
+      "commit": "543aeb997dc2edca011e4ed5123c615a3c9eeb27",
+      "sha256": "391876215aec010cf20f9860c28b77078b188df5b5f21fc2d2a238d8f815fda9",
+      "tree": "5427ca116f245d4c471066a6dd0d82f3d82942f8"
+    },
+    "novaFS": {
+      "commit": "f38b6404a2b0a7b14dabf732706744b76b408ebc",
+      "files": 544,
+      "repository": "https://github.com/NovaOS-Foundation/NovaFS.git",
+      "sha256": "4c2b739734ec058664cd14332a1a9a3440c00cca6f35c0cf8ca0f4d4b4d65aae",
+      "tree": "0abbc21df1c355a1b0fc1c17198bd59eab0a7587"
+    },
+    "novaOS": "0458fe51d44c8f79e27258734f15b7eaeacfa0a4",
+    "novaSDK": {
+      "commit": "df8e59aafca7ca75aa57413f09644721fd7a99ec",
+      "dependencies": {
+        "novacoreutils.lock.json": "277a41f0eab5d924ca9c3c749da2968290156cfc430a3b2c7b7803b15175656b",
+        "novafs.lock.json": "529926060bb8eb6b1aaf3bdcd4d984d49672a051f7b9eca085fd4cbb6075a002"
+      },
+      "files": 123,
+      "inventory_sha256": "96592451e80c5bbfd04e15d4f664da28ab18504725e0856668a862224306887f",
+      "lock_sha256": "b67121704d8f48dbac649e05deba6032b70cb5b31435f45e89b009bb9f1dc339",
+      "projection": "dc2ca03b52bbeecee491ffa21120b813ab8876e9",
+      "projection_tree": "2fd2b34ae206abd3e5579468eb5fdb3a92deccc1",
+      "repository": "https://github.com/NovaOS-Foundation/NovaSDK.git",
+      "source": "ba398f73d57c37738fabfc0e0f1fae6bbee55532",
+      "tree": "4c387c5f54ef47f8c1abaf9bffacda7998599914"
+    }
+  },
+  "differences_from_fixed_02C_path": {
+    "aarch64-unknown-none-softfloat": [],
+    "x86_64-unknown-none": []
+  },
+  "products": {
+    "aarch64-unknown-none-softfloat": {
+      "cache_client_test.bin": "a1e68109705b151263965031087834e9140fdfe246dc949b43d6cb9b82a57b2e",
+      "cat.elf": "f345ba012304af675fac65129b56f09d7dae9db51580e57dee6301fff2af13c5",
+      "cli_catalog.rs": "5ffa4ca74b68283dbc4b431c8deda9b0c00f7a2c84c67ee5028a7d3e922d45d8",
+      "cp.elf": "0375001d08c974d89b0dc12f9493c6b612b6cc4c811234b72212261be95559f4",
+      "demo.bin": "e50f2df82a645b5a39a4f7d0b25131111ec43b63afd2c5f4177ea4885800596c",
+      "devices.bin": "e88a070343f7ec35362c60d5cbdd672340f38d1b3420b2add01e92250c55e272",
+      "head.elf": "f96902204b628f217949fb2b80577e35fe3b07dad77acbfc03dbb70237246732",
+      "instance_manager.bin": "462c54bde536aaba37e956fea920eb92dac44f2772a793bfc358511717579275",
+      "instance_sample.bin": "afb90d2e734bdacacc794306be3876dda4f3636628286005bedb272077e763e5",
+      "ipc.bin": "bd08c9a700fe85c09dcdae449c0e912081e9ff2383cd3b4ff36d97ccf6747fb9",
+      "journal_service.bin": "24b30e1f06de03ed60ba4910ed5f4ec1ca9a1632845e80b213ae1dca141c3844",
+      "ls.elf": "c70820f1e476f4a84070d4a7a0075bd17a477020af758e4eb89361031662a1a9",
+      "mkdir.elf": "b82330eef2f9a718fc6309e1a7030049a2a9df0681afcc1aa6f697065fe8a8e8",
+      "more.elf": "fb5b948685f95bab157e6911e15599b045eb87768f162929d5964a2a1d1f3142",
+      "mv.elf": "03d19a547fe5db8cf991c220b49d14e28645e2b01d9ae509d9bd292ca3ad0f65",
+      "novaos": "3019e209007e324855d0a5bdfe7a41afa2f7963ab6eff48672dd27225cd2e8d8",
+      "nsh.elf": "960fadc7e3e37abac4ef5708bec3ef29f235efded65ed546fecd77e5c3bb9775",
+      "pipe_compute.bin": "7c608a545275c62c4bcc8bd96eea1a26b74d41e50a332f3d4ff343fbb5abf14f",
+      "probe.elf": "b116a38b0b925d6d4f090405d41541fff7333673edd42a7bf740eec30dbecaf3",
+      "pwd.elf": "4c3541b3501e7a40bba5b679955ea8ff3270fd7052cf555deac9d59561d0b94e",
+      "rm.elf": "951bb7dc65191961e62fc13ef4d0161f6198b80e92958dc26b49407ec1e70e99",
+      "rmdir.elf": "7d24dc6729c5780178201effdbcd5d454faaeedf0ac2cbf17a7ff6d0f9d00541",
+      "service_control_test.bin": "d8a4ef1532feda54fb2f51458f92073708244940144d41f1efaefeb1eec23496",
+      "service_manager.bin": "87c779103210404186e2152e5517ddb8f773765927ad8d519da34cfcc146a746",
+      "shell.elf": "960fadc7e3e37abac4ef5708bec3ef29f235efded65ed546fecd77e5c3bb9775",
+      "storage-client.bin": "8b898ca1da534c3366ec24c81cca587ee430dd0438b3e8ab9cea67a9c17e14a1",
+      "storage-control.bin": "19979b290ac3522945989e9f66d5d88166e5c68a8c3436d63c6f4da34e31ce14",
+      "storage-disk.bin": "4dc034e35599e4101cf2a1d12b0aa418bc94ffe8aa4c2fee707a5d18a8be424e",
+      "storage-failure.bin": "f15e4b93c4c323fa5ad69ff1e21909beea3ae74ad6a54def8b09bde8d622fa78",
+      "storage-fileclient.bin": "94a9eec05694a91f1c4069ae2604ab6e66fe9e7e3fb8db89220ab675d3f883a4",
+      "storage-managed.bin": "ce51cce1108ed0b826e3c7879ae37047aac0cc292e839f169f66fdb62f8a0e53",
+      "storage-media.bin": "bdab436d3b8742e42ef23b8ce1724b250518ff3d5c6e23f3b4f541adfc2c015c",
+      "storage-relay.bin": "64a4df500bbf56ec541948feb2da8e3b92eefaf9b9f441c0beb25c79ffdea2d4",
+      "storage-requester.bin": "609ac03cee4d8f7e1e58eee27599af24adb56a22a2e547d1e41a9fde7c746a8d",
+      "storage-service.bin": "41f87d02493f6879da747cc6012e19ecc6833cfac655c32c7c85a2196cf178e9",
+      "storage-stream_disk.bin": "354fcd6c0b340bac5f84b076e614c977cfb1d52352b6489cb209b74ca9a0829c",
+      "system_service.bin": "1ba0710ad59f6d7be0e50a61f31ccafdc64e393697b58a4f7f31435e947c713e",
+      "tail.elf": "b56ce30d9cdd8759b2fc79fef7c34b58cf74eaeb526cfb1ca03ae6b5c3473c58",
+      "tmp_sample.bin": "b3a5384690d1649ba49309e057c0f868add71dcf37d4ffc6c8d0bebb3ee99c1c",
+      "touch.elf": "04465457aa9f24f4303481da8e7216e4f9afdc5d553b47cd1c2473678d3e3d3f",
+      "vi.elf": "ff00113a1701b2478e9777d66048e95cde73a45d81ff631882e355cef5a7e7e0",
+      "wc.elf": "48114a991a5c3319371edd94cf31d28d37071ba94b4e00b4b7f5c12cde4bbcdd"
+    },
+    "x86_64-unknown-none": {
+      "cache_client_test.bin": "d084607ad358c0a7f009e1fbf092dc21b7fa8e3b80ce2e38afc5082e2b58ccce",
+      "cat.elf": "80c0ec5aca19f70f5113f0745de8319657d38ac60c501eede39a2b8c14075d71",
+      "cli_catalog.rs": "648e71a1b232c774b6ce84a3ffde5cb433c385daefab6971fbae187a7e1ef2b5",
+      "cp.elf": "07856121c2ff7f350aefb823e0a816557bb8485a71ff01ec04a45e4bd7fb59d0",
+      "demo.bin": "fb5d57263bc8d8f971eb8f70655975f41090129348b067b163d3b45e0dc6f3b3",
+      "devices.bin": "7203b28626458020ecc34e6863908df708f775de8223e5c45d4e0e2532cbc01e",
+      "head.elf": "1c1e0ab29304925de036c2d0a9029fc86b3d38759af87883e5439fc2f9afca91",
+      "instance_manager.bin": "cf512b8dabb18a8753b235ff281d25c2dc436ecffc284371026df9119200beb2",
+      "instance_sample.bin": "dc90e422a435e0c984b5a370d5af4484933ed028dcbd5f13e27a50e76d3550e8",
+      "ipc.bin": "40710a861f32a94b6085ce001bdb5f2bb643001b413c0f72b717d68c9d15dd21",
+      "journal_service.bin": "30a91bf0654cc96ac559757df21d0039c633959eeeccb506b193d6d3f90a8510",
+      "ls.elf": "3c664ea92e179997306372372986c8677315670db5e74484b943daa5b46fb007",
+      "mkdir.elf": "c793b1497005fcc7dbce62f22c144cdba5b0c8a588a1ffe022f71bae4efaadb0",
+      "more.elf": "1734f8561d60161a81a25ae51aa3741f8e1373a0b8e095083585e2e9d6294e55",
+      "mv.elf": "69adbf276a6a5428ef6c8fce468203b8f6fa59f2a9935c926973ac82f76d87be",
+      "novaos": "1f686c7e1f8bdc922c2c3c9949732317cc6bebd652c2425dd441726872aa9214",
+      "nsh.elf": "3ba4f27ecc58a188bbf73131879e2568e6424853cf1513fe6e699aeb58e369e4",
+      "pipe_compute.bin": "2f3b1d4bafc7bb57b20e1abce2dc66348f343103f6ed5303b773ec06575a3762",
+      "probe.elf": "32611d54658f86f8bd015a509b76327c6869be903efe94f0db66aff53ad6589a",
+      "pwd.elf": "f57404aeb38b7a39b7a214fc5fc50776233d030570828d24a0ded7aaf826f7f4",
+      "rm.elf": "a544fad7f88ec1e59351bebfe132a8527041b15b4d80672d49f9cdfee04e2bdd",
+      "rmdir.elf": "1d4173c838192e41139059d382c98a62e134156be4d710269d873edf3474c781",
+      "service_control_test.bin": "2a70f4882001bb6468d4d913bb84f076eca62fa1166e013e138b813fb7dd63be",
+      "service_manager.bin": "ecae0a2b8580fe3ad1c2ab9f0c5e9c50d0bf4bd2c860a34739ffc79983667c87",
+      "shell.elf": "3ba4f27ecc58a188bbf73131879e2568e6424853cf1513fe6e699aeb58e369e4",
+      "storage-client.bin": "2dc77e54609a21210ee63e7693d2e51694bc583647787944b29b2679f47c8d6d",
+      "storage-control.bin": "4367c4d86896c134b9db69bb5d64ff553227272f00b528ac73fa488af232c8ac",
+      "storage-disk.bin": "61e96d1eff1477e62da4484a20834867f1c30c1bebe8dd6f200c2ea6b5b23861",
+      "storage-failure.bin": "82ea8ed690f059bd5182181150ff66059a0cb7f318eaa8df168a3061e5381d17",
+      "storage-fileclient.bin": "d90a41a85027b289de16c850d497aab03d37f89f470bc8817f967c3f3685c56f",
+      "storage-managed.bin": "17e9b292da6040821e714cd141237e9f481c0e9c17991d21dbf58100976e71c2",
+      "storage-media.bin": "2188aa76bafbc43ff070c5fcdde79c9d075989ba4f6c775db1c0b5ee85b47988",
+      "storage-relay.bin": "131aa5991913eefd94857e35f8ce5056a4fce06317c498d2974304973c197b98",
+      "storage-requester.bin": "aa9b348f9f63e2a7f1196bb477bc34f33d5c03cbb3ad5df29dd93b1e895a57b3",
+      "storage-service.bin": "d90ae2cce8d46b999e5171df47f605e18f07c71282fce7a02debda5da274f1ac",
+      "storage-stream_disk.bin": "d85724858203c2c33ab7e3eb4259d2766ea2532229f7e35e92df6a3465343908",
+      "system_service.bin": "cd56cbc6241fbd03f4172c77c8be07429f8820ecf73b2f1a1c9bb677c3996e5b",
+      "tail.elf": "fc36e4deb6a6f958d50ff7d6d0e35c986e53b06b359ab54e6214c6bc137024b3",
+      "tmp_sample.bin": "21d13b7e5da099752d0a9a7d07a5d5705d4ee09dee69cf9387cb5af7c9c73ca2",
+      "touch.elf": "7cce68c5d52e1a6bd2d21d7a8b58df5071200c337f02433ada19cfd32877795c",
+      "vi.elf": "e4e0a755a2ac0d993506099cf137f135f54bad8d257f52ad0bfb627d52055d59",
+      "wc.elf": "8e7ea0b128ccddbef1b2a772f5cd212c880cfb6e47c61a950462671f332d4f28"
+    }
+  },
+  "sdk": {
+    "calling": {
+      "aarch64": {
+        "arguments": [
+          "x0",
+          "x1",
+          "x2"
+        ],
+        "instruction": "svc #0x4e",
+        "reply": [
+          "x0",
+          "x1"
+        ],
+        "selector": "x8"
+      },
+      "x86_64": {
+        "arguments": [
+          "RDI",
+          "RSI",
+          "RDX"
+        ],
+        "instruction": "syscall",
+        "reply": [
+          "RAX",
+          "RDX"
+        ],
+        "selector": "RAX"
+      }
+    },
+    "cargo": "cargo 1.99.1 (5f94df478 2026-08-27)",
+    "clang": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
+    "host_tests": [
+      "test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out;",
+      "test tests::errors_preserve_unknown_status_and_discard_value ... ok",
+      "test tests::refuses_oversized_ipc_payload_before_syscall ... ok",
+      "test tests::refuses_tls_index_outside_page_before_syscall ... ok"
+    ],
+    "kit_sha256": "fbdb9d4604e63c4bb0d132f030e6c542001ce51f5298ebb5927b806af02cf04e",
+    "layout": {
+      "BulkV1": [
+        32,
+        8
+      ],
+      "GiveV1": [
+        48,
+        8
+      ],
+      "ReceiveV1": [
+        184,
+        8
+      ],
+      "Reply": [
+        16,
+        8
+      ],
+      "SendV1": [
+        160,
+        8
+      ],
+      "WaitInfo": [
+        32,
+        8
+      ]
+    },
+    "rust": "rustc 1.99.1 (58cf8f9c3 2026-10-13)\nbinary: rustc\ncommit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67\ncommit-date: 2026-10-13\nhost: aarch64-apple-darwin\nrelease: 1.99.1\nLLVM version: 23.1.1",
+    "statuses": [
+      "OK",
+      "BAD_VERSION",
+      "UNKNOWN_CALL",
+      "BAD_ARGUMENT",
+      "BAD_ADDRESS",
+      "DENIED",
+      "LIMIT",
+      "WOULD_BLOCK",
+      "TIMED_OUT",
+      "CANCELLED",
+      "REVOKED",
+      "CLOSED",
+      "REFUSED",
+      "NO_MEMORY"
+    ],
+    "targets": {
+      "aarch64-unknown-none-softfloat": {
+        "all.rlib": "7b7cbb4e759d8730203bdfe74350fa0fa89059f973a2b42208a2f4ba7a786c78",
+        "auto/app-a.elf": "a9eb4be054922030675b7e899d56f35b142bb09ac8b5445285b55e911802a55c",
+        "auto/app-b.elf": "e28a2f1ae8940e264fcbb2db57f78000138d2adb9394bc36f1cc7961bc090941",
+        "auto/config_client.c.o": "6b8cbe76a5ac8239b3d53a81d0337ad6fa9d8b3ea796e81ede5d007cd5d7cc7e",
+        "auto/libnova_system_auto.rlib": "875e4345ec06c93e7704b4492c0b99a516c931182b4e14c386a2a8367fa437c2",
+        "auto/tcp_app_b.cpp.o": "23df6d6fb47ebaae149ea28f1191a835dd877b7ceaea0c7e1d3cb10f2f05e89f",
+        "compat.elf": "0e0349b4bfc500a568ac8309c3ab40e2198d2212ebc94ce2f5a94238830ba6a5",
+        "config/app-a.elf": "a9eb4be054922030675b7e899d56f35b142bb09ac8b5445285b55e911802a55c",
+        "config/app-b.elf": "221f37bc8b3f19c0f5974933f79aa3fcee4ef525c56c81092e467613c19c7d28",
+        "config/config_client.c.o": "a55906807ff47dba53ef6487031a35838e867ca110a1b9fc902ccb0ec15c7a28",
+        "config/libnova_system_config.rlib": "e9a9fe5412e009febda9a0b6069699ff8aab2f3c4f873206c0fb3a2bcd98e818",
+        "config/tcp_app_b.cpp.o": "bebe46801abbef9a109b6a05446de1be53cde3b4c94616c3f11fff478ef41071",
+        "default.elf": "62735c37cef7aa3c4756aa46452e75a180e407cf6252fa102cb5d56d17dca68b",
+        "layout.rmeta": "2796625aae22e1431d31c580eddc95c59761261c4ff315e3ab495398bee26096",
+        "libnova_system.rlib": "7e392d4e3183c5e9d3da06a58b4ef1c094b3ad32fdb5d56a8de3359b5d894237",
+        "libprocess_example.rlib": "9a3b40ba090afe0356e45f81da154d85ed909732d68dd34dd5e9e061d0a1eed3",
+        "qualification.elf": "3e9497eb344f8d3e9c4125db64b69660432deb0844c548efe1ea08a32ab75931",
+        "t3/libnova_system_t3.rlib": "eb9e3cd9ff068a46b60265f12782882844951c02f7f746a3dbfbc07499ee98b7",
+        "t3/libt3_example.rlib": "e7121de329d8154a483ddbddade0eac12f0febf2830838c3b42a4bbb765ba0f9",
+        "t3/reader-c.o": "c093ee0e25fe3f57d0fd6e04da8402bfad25c0a075b7a91f6a6adfd8656e3e17",
+        "t3/reader-cpp.o": "dd67d72c3b080d0791c1d2c9a718b38de6fa34c2f507e875f94886d7759ea806",
+        "t3/t3-reader.elf": "72fee317f4f05337df4143c8dd719aeb8fbbef875db3bf9885bcde88d519b0f9",
+        "tcp/app-a.elf": "17af4cca2112a980bb72ce9d3fb8dcc513807744b02f915b7ab1ea61a57da7d0",
+        "tcp/app-b.elf": "79c5198d6dcbcb3724fdafbbc4ee037b8baf52d93507665302da8ed1b0e45e91",
+        "tcp/libnova_system_tcp.rlib": "d97e32faa8f0b3f52ce561b11543ae7dbfa8e855f90b877f5e556441b17ea563",
+        "tcp/tcp_app_b.cpp.o": "cf0f8ada011ae7377e6510934c9c50f415a8e21caaf81d1db9159f0aa0853552",
+        "tcp/tcp_client_c.c.o": "9cf8fbf72c284f94e9327d5811f2f556b90ed7f7b330ffb253aad1281eba569d",
+        "udp/app-a.elf": "0a6f31df6788ca306e22802ea6082c6fab9578996222938b415e6aa18a18f096",
+        "udp/app-b.elf": "167f0c68246b3fac98865cc92f4db7d75a4d7907396f822e3f54e3b910ca0002",
+        "udp/libnova_system_udp.rlib": "be7ca126c909807110132eb2228a494790cbeb483de48580ca1780bf6c7fc45b",
+        "udp/udp_app_b.cpp.o": "caba5e33896f6952e2b1077e7dd79715bbda6ced68fb2684083e4c2a678124f5",
+        "udp/udp_app_c.c.o": "c9c89e58c66f9f2955cbe8897e0d26f30db362b4603a5b53aa706e5a342acc46"
+      },
+      "x86_64-unknown-none": {
+        "all.rlib": "7cf0a4e515b8584eb5c6cb5aa2fd0a4b13aa4db8fe2d4eb9de4dec2ef4f8131c",
+        "auto/app-a.elf": "4b5f832cc749f0f3a8962b12cc9bd78685bb3f8c96b942ce6c24b7b864968cc5",
+        "auto/app-b.elf": "eb73ef97ab83704a924baa4a2e0e0531bc14e540b7180ed0aa664f4854d8ffa1",
+        "auto/config_client.c.o": "45c1486105383b510298995d8ede14a5ca3c52d38d8803731985eaca97c9039b",
+        "auto/libnova_system_auto.rlib": "fc26a371c2e4d362ac2a2260edca1bd239028efedd182649899360c3008afc1a",
+        "auto/tcp_app_b.cpp.o": "e013767443b8fe6b1237e026823cf4185e45d1a3de4523df9c3f71e7121a391e",
+        "compat.elf": "50e70a4f38427cde29e3296e4f4f4f8eee824776522d8dd67b0b2eb75feeacd6",
+        "config/app-a.elf": "4b5f832cc749f0f3a8962b12cc9bd78685bb3f8c96b942ce6c24b7b864968cc5",
+        "config/app-b.elf": "17a3020cfecd15706a9c009448cebd84f6f0075df24bbb258745e07fe60eaf80",
+        "config/config_client.c.o": "73746a27025e3413b0531c96756740936300a9979659d72555ed30d4df21058e",
+        "config/libnova_system_config.rlib": "7e59595649fd64e5d1140d57aeb4a118a61ed53337cda29a4540f47455bbca71",
+        "config/tcp_app_b.cpp.o": "d367ad78ef73516ef9de2191921cfd6e8e525dbd1938542b38e19f5ab84a7fe0",
+        "default.elf": "cb917a72c21d2e64b1892633b4114b444bee687c845c47a107d7be65c4ecac07",
+        "layout.rmeta": "e540e878a5cb5edce913829a31f37f394988ce1bfa1a267ba65fac2504d36da8",
+        "libnova_system.rlib": "c0c6225e05479681647b52729c6ea0829e78bb0252ed9d9630c9f682fae816ab",
+        "libprocess_example.rlib": "76675ba2c68d889c2d44d5c47a2868a9558ab06feaaab37dc538596849ca5713",
+        "qualification.elf": "1309ea458c5b3c34260baf687c42f1151d83208b7577f32ea4d2e325e1e3a9e4",
+        "t3/libnova_system_t3.rlib": "2b52dc6dab39d1fd8f26d26c773db8d489254c470e4bdfd74126af92a287d93e",
+        "t3/libt3_example.rlib": "3a6aedb21d3a0ecb7b6863bd6a9da56219619eedfbd8924d0357d54a4e6a4b0e",
+        "t3/reader-c.o": "53846cb8849a7a7cda0f110898aef3edd2fbc838eadc31e4c4b19d62110e2c4b",
+        "t3/reader-cpp.o": "bcaadde11f4bf09a193f2121bb2b5192e0d66862f3213e7e274f55d78bdf1c33",
+        "t3/t3-reader.elf": "580a910555f1d5b8e6718c5ba4fdbbd323936c02b91829ff89e3b7b476f64f47",
+        "tcp/app-a.elf": "2356c0bfe71589feab96073fbbaca7ea66d03bcd1d9e8f6ff06aeba0b1a25103",
+        "tcp/app-b.elf": "0c065e4289fab381e7bf55d3c5550216459016a6f47e0b7e8bf9b8dfc9de302b",
+        "tcp/libnova_system_tcp.rlib": "1dbfac7166d22481720f440b4c228c4c7019a46f06b66296841ef1764e29e48f",
+        "tcp/tcp_app_b.cpp.o": "22f2fdc12df019eb8d3d4b3316bcdc70b5d9ab28dd28425eb8b874f28a682417",
+        "tcp/tcp_client_c.c.o": "13ec8683d3368b7d5304a1c4f16e32ba6cde25e34e8958af266d27c5ae4d2775",
+        "udp/app-a.elf": "1ffe8b760a48d7fb7ad839d66f069f0a3ba3cdb91ba23a64f545e375fc67e8e6",
+        "udp/app-b.elf": "ef0e4e298e443ded4b25e6a601db2aa8cd34b66a53040bdcfc30c2186f582bce",
+        "udp/libnova_system_udp.rlib": "69de26e6d066b66d434bc3bf89e47f11852598f4b5b83a4f9f903f720ae21395",
+        "udp/udp_app_b.cpp.o": "d84dbe461a59dcb1577efd9c73e8f53438ee64d5cabb62e2a881532819a3265a",
+        "udp/udp_app_c.c.o": "fc9de44c54de2221a2caf90c4b00be1b2fe4a1ce7c8dbfdfdcbcb6cc1b75257f"
+      }
+    }
+  },
+  "workspace_libraries": {
+    "aarch64-unknown-none-softfloat": "356cd8dd793c6ac40c9c290d93ce64df0e7b8e1670c4c074eb3eba4517d3aba6",
+    "x86_64-unknown-none": "e9744e309f42f698e5c516c8ce9c8fa28cd063c768ff77fafe54b39ff8e6490d"
+  }
+}
