@@ -7,10 +7,12 @@ from pathlib import Path
 import shutil
 import subprocess
 import tempfile
+import re
 import unittest
 
 import novacoreutils as nc
 import novafs_source as fs
+import novasdk_source as sdk
 
 
 class LockTests(unittest.TestCase):
@@ -59,7 +61,7 @@ class LockTests(unittest.TestCase):
     def test_no_checkout_overwrite(self):
         for dest in (args.repo, args.novafs, nc.HERE, self.base):
             with self.assertRaises(ValueError):
-                nc.assemble(args.repo, dest, "HEAD", False, args.novafs)
+                nc.assemble(args.repo, dest, "HEAD", False, args.novafs, args.novasdk)
 
     def test_storage_commit_tree_and_digest(self):
         for key, value in (("commit", "0" * 40), ("tree", "0" * 40),
@@ -106,6 +108,50 @@ class LockTests(unittest.TestCase):
             fs.check(root, pin)
         fs.check(root, pin, built=True)
 
+    def test_sdk_locked_objects_and_no_fallback(self):
+        lock = sdk.pin()
+        missing = self.base / "missing"
+        output = self.base / "assembly"
+        with self.assertRaises(FileNotFoundError):
+            nc.assemble(args.repo, output, "HEAD", False, args.novafs, missing)
+        self.assertFalse(output.exists())
+        empty = self.base / "empty.git"
+        subprocess.run(["git", "init", "-q", "--bare", empty], check=True)
+        with self.assertRaises(subprocess.CalledProcessError):
+            sdk.export(empty, self.base, lock, nc.git)
+        for key in ("commit", "tree", "projection", "projection_tree", "source"):
+            wrong = dict(lock)
+            wrong[key] = lock["projection"] if key == "commit" else "0" * 40
+            with self.subTest(key=key), self.assertRaises((ValueError, subprocess.CalledProcessError)):
+                sdk.export(args.novasdk, self.base, wrong, nc.git)
+        # A dirty checkout must not influence the locked Git export.
+        clone = self.base / "clone"
+        subprocess.run(["git", "clone", "--quiet", "--no-local", "--no-tags",
+                        str(args.novasdk.resolve()), clone], check=True,
+                       env=dict(nc.ENV, GIT_ALLOW_PROTOCOL="file"))
+        gate = "novaOS/user/gate.rs"
+        (clone / gate).write_bytes(b"not an SDK")
+        sdk.export(clone, self.base, lock, nc.git)
+        self.assertEqual((self.base / gate).read_bytes(),
+                         nc.git(clone, "cat-file", "blob", lock["files"][gate]["blob"]))
+        with self.assertRaises((OSError, ValueError)):
+            sdk.export(clone, self.base, lock, nc.git)
+
+    def test_sdk_occupied_and_symlink(self):
+        output = self.base / "occupied"
+        output.mkdir()
+        (output / "keep").write_text("unchanged")
+        link = self.base / "link"
+        link.symlink_to(output)
+        for p in (link, output):
+            with self.assertRaises(ValueError):
+                nc.assemble(args.repo, p, "HEAD", False, args.novafs, args.novasdk)
+        self.assertEqual((output / "keep").read_text(), "unchanged")
+        (self.base / "novaOS").symlink_to(output)
+        with self.assertRaises(ValueError):
+            sdk.export(args.novasdk, self.base, sdk.pin(), nc.git)
+        self.assertEqual(list(output.iterdir()), [output / "keep"])
+
     def test_parallel_make_gates_every_cargo_entry(self):
         # Isolated Makefile, real ABI checker, sentinel instead of the toolchain.
         osdir = self.base / "novaOS"
@@ -114,11 +160,22 @@ class LockTests(unittest.TestCase):
         components.mkdir()
         original = nc.HERE.parent / "novaOS"
         shutil.copyfile(original / "Makefile", osdir / "Makefile")
-        (osdir / "scripts").symlink_to(original / "scripts")
-        for p in (Path(nc.__file__), nc.LOCK, Path(fs.__file__), fs.LOCK):
+        sdk.export(args.novasdk, self.base, sdk.pin(), nc.git)
+        shutil.copyfile(original / "scripts/target.sh", osdir / "scripts/target.sh")
+        # Resolve the original generator's cross-references in this isolated
+        # fixture. Never replace a file that came from the SDK.
+        for table in ("abi/syscalls.toml", "abi/services.toml", "scripts/generate_abi.py"):
+            text = (osdir / table).read_text()
+            for name in re.findall(r"[a-zA-Z0-9_./-]+[.](?:rs|md)\b", text):
+                target = (osdir / name).resolve()
+                self.assertTrue(target.is_relative_to(self.base))
+                if not target.exists() and (original / name).is_file():
+                    target.parent.mkdir(parents=True, exist_ok=True)
+                    shutil.copyfile(original / name, target)
+        for p in (Path(nc.__file__), nc.LOCK, Path(fs.__file__), fs.LOCK, Path(sdk.__file__), sdk.LOCK):
             shutil.copyfile(p, components / p.name)
         # Stop at the boundary of the threads harness. No VM or real toolchain.
-        (osdir / "tests").mkdir()
+        (osdir / "tests").mkdir(exist_ok=True)
         (osdir / "tests/threads.py").write_text(
             'import subprocess\nsubprocess.run(["cargo", "build"], check=True)\n')
         marker = self.base / "called"
@@ -151,6 +208,36 @@ class LockTests(unittest.TestCase):
         receipt.write_text(json.dumps(good))
         run(False)
         fs.export(args.novafs, self.base, fs.pin(), nc.git)
+        run(False)  # No SDK receipt, even with correct historic bytes.
+        good["novaSDK"] = sdk.receipt(sdk.pin())
+        receipt.write_text(json.dumps(good))
+        run(True)
+        receipt.write_text(json.dumps(dict(good, novaSDK=dict(good["novaSDK"], commit="0" * 40))))
+        run(False)
+        receipt.write_text(json.dumps(good))
+        gate = osdir / "user/gate.rs"
+        saved = self.base / "saved-gate"
+        gate.rename(saved)
+        run(False)
+        gate.symlink_to(saved)
+        run(False)
+        gate.unlink()
+        os.link(saved, gate)
+        run(False)
+        gate.unlink()
+        saved.rename(gate)
+        mode = gate.stat().st_mode
+        gate.chmod(0o755)
+        run(False)
+        gate.chmod(mode)
+        data = gate.read_bytes()
+        gate.write_bytes(bytes([data[0] ^ 1]) + data[1:])
+        run(False)
+        gate.write_bytes(data)
+        extra = osdir / "libs/nova-system/build.rs"
+        extra.touch()
+        run(False)
+        extra.unlink()
         run(True)
         receipt.write_text(json.dumps(dict(good, novaFS=dict(fs.pin(), commit="f" * 40))))
         run(False)
@@ -172,5 +259,6 @@ if __name__ == "__main__":
     parser.add_argument("repo", type=Path)
     parser.add_argument("scratch", type=Path)
     parser.add_argument("--novafs", required=True, type=Path)
+    parser.add_argument("--novasdk", required=True, type=Path)
     args = parser.parse_args()
     unittest.main(argv=[__file__], verbosity=2)
