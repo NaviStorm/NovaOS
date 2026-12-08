@@ -25,6 +25,8 @@ def test(utils, fs, sdk, scratch):
         def run(*cmd, data=None, fail=None):
             p = sp.run(cmd, input=data, capture_output=True, env=env, cwd=ROOT)
             if fail is None:
+                if p.returncode:
+                    sys.stderr.buffer.write(p.stdout + p.stderr)
                 p.check_returncode()
             elif p.returncode == 0 or fail not in p.stdout + p.stderr:
                 raise RuntimeError((cmd, p.stdout, p.stderr))
@@ -60,7 +62,15 @@ def test(utils, fs, sdk, scratch):
         py = sys.executable
         run(py, "-B", ROOT / "components/check_sdk_registry.py", ROOT, fail=b"No prepared sources")
         run(py, "-B", registry, bare, fail=b"error:")
-        if b"SDK paths" not in run(py, "-B", registry, ROOT):
+        # Select the qualified registry compiler independently of the Python
+        # and build tools used by make. Never silently retry with another compiler.
+        saved = env["PATH"]
+        env["PATH"] = env.get("NOVA_REGISTRY_PATH", saved)
+        try:
+            scan = run(py, "-B", registry, ROOT)
+        finally:
+            env["PATH"] = saved
+        if b"SDK paths" not in scan:
             raise RuntimeError("SDK missing from selector scan")
         receipt = out / "components/.novacoreutils.json"
         previous = receipt.read_bytes()

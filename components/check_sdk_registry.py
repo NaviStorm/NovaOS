@@ -41,7 +41,9 @@ def check(history):
         expected = {p for p in files if p.endswith((".rs", ".S", ".s"))}
         nc.require(expected <= indexed, "Incomplete SDK selector scan")
         print(f"Selector scan: {len(indexed)} paths including {len(expected)} SDK paths", flush=True)
-        for args in (["novaOS/tests/abi_registre.py", "-v"], ["novaOS/scripts/controle_api_publiques.py"]):
+        for args in (["novaOS/tests/abi_registre.py", "-v"],
+                     ["novaOS/scripts/controle_api_publiques.py"],
+                     ["novaOS/tests/registre_api_publiques.py", "-v"]):
             sp.run([sys.executable, "-B", *args], cwd=root, env=env, check=True)
 
 

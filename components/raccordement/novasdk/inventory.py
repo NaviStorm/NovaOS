@@ -25,8 +25,10 @@ def category(n):
     return "sdk-library-generator-or-license"
 
 
-def inventory(assembly, original_path):
-    base = LOCK["source"]
+def inventory(assembly, original_path, revision=None):
+    base = LOCK["source"] if revision is None else revision
+    if not re.fullmatch("[0-9a-f]{40}", base):
+        raise ValueError("Expected complete NovaOS commit")
     def git(*args):
         return subprocess.check_output(["git", "-C", OS, *args])
     rows = git("ls-tree", "-rz", base).split(b"\0")
@@ -116,5 +118,6 @@ if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("assembly", type=Path)
     cli.add_argument("original_build_path", type=Path)
+    cli.add_argument("--revision", help="Scan this exact NovaOS commit, including consumers added after extraction")
     args = cli.parse_args()
-    print(json.dumps(inventory(args.assembly, args.original_build_path.resolve()), indent=2, sort_keys=True))
+    print(json.dumps(inventory(args.assembly, args.original_build_path.resolve(), args.revision), indent=2, sort_keys=True))
