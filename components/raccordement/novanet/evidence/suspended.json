@@ -1,0 +1,291 @@
+{
+  "by_path": {
+    "novaOS/tests/ethernet_v1/auto_tests.rs": {
+      "absent": 8,
+      "same": 1
+    },
+    "novaOS/tests/ethernet_v1/bench.rs": {
+      "absent": 4,
+      "same": 5
+    },
+    "novaOS/tests/ethernet_v1/config_tests.rs": {
+      "absent": 8,
+      "same": 1
+    },
+    "novaOS/tests/ethernet_v1/ipv4.rs": {
+      "absent": 8,
+      "same": 1
+    },
+    "novaOS/tests/ethernet_v1/lib.rs": {
+      "absent": 4,
+      "same": 5
+    },
+    "novaOS/tests/ethernet_v1/pair_config.py": {
+      "absent": 8,
+      "same": 1
+    },
+    "novaOS/tests/ethernet_v1/pair_ipv4.py": {
+      "absent": 8,
+      "same": 1
+    },
+    "novaOS/tests/ethernet_v1/pair_socle.py": {
+      "absent": 8,
+      "same": 1
+    },
+    "novaOS/tests/ethernet_v1/pair_tcp.py": {
+      "absent": 8,
+      "same": 1
+    },
+    "novaOS/tests/ethernet_v1/pair_udp.py": {
+      "absent": 8,
+      "same": 1
+    },
+    "novaOS/tests/ethernet_v1/protocol.rs": {
+      "absent": 4,
+      "same": 5
+    },
+    "novaOS/tests/ethernet_v1/relire_auto.py": {
+      "absent": 8,
+      "same": 1
+    },
+    "novaOS/tests/ethernet_v1/relire_config.py": {
+      "absent": 8,
+      "same": 1
+    },
+    "novaOS/tests/ethernet_v1/relire_ipv4.py": {
+      "absent": 8,
+      "same": 1
+    },
+    "novaOS/tests/ethernet_v1/relire_socle.py": {
+      "absent": 8,
+      "same": 1
+    },
+    "novaOS/tests/ethernet_v1/relire_tcp.py": {
+      "absent": 8,
+      "same": 1
+    },
+    "novaOS/tests/ethernet_v1/relire_udp.py": {
+      "absent": 8,
+      "same": 1
+    },
+    "novaOS/tests/ethernet_v1/socle.rs": {
+      "absent": 8,
+      "same": 1
+    },
+    "novaOS/tests/ethernet_v1/tcp_host.py": {
+      "absent": 8,
+      "same": 1
+    },
+    "novaOS/tests/ethernet_v1/tcp_host.rs": {
+      "absent": 8,
+      "same": 1
+    },
+    "novaOS/tests/ethernet_v1/tcp_interop.rs": {
+      "absent": 8,
+      "same": 1
+    },
+    "novaOS/tests/ethernet_v1/tcp_slirp.c": {
+      "absent": 8,
+      "same": 1
+    },
+    "novaOS/tests/ethernet_v1/tcp_tests.rs": {
+      "absent": 8,
+      "same": 1
+    },
+    "novaOS/tests/ethernet_v1/tests.rs": {
+      "absent": 4,
+      "same": 5
+    },
+    "novaOS/tests/ethernet_v1/transport.rs": {
+      "absent": 4,
+      "same": 5
+    },
+    "novaOS/tests/ethernet_v1/udp_tests.rs": {
+      "absent": 8,
+      "same": 1
+    },
+    "novaOS/tests/ethernet_v1/usage_darwin.c": {
+      "absent": 4,
+      "same": 5
+    },
+    "novaOS/tests/ethernet_v1/vecteurs.bin": {
+      "absent": 4,
+      "same": 5
+    },
+    "novaOS/tests/ethernet_v1/vecteurs.py": {
+      "absent": 4,
+      "same": 5
+    },
+    "novaOS/tests/ethernet_v1/wire.rs": {
+      "absent": 4,
+      "same": 5
+    },
+    "novaOS/user/ethernet/alea_transport.rs": {
+      "absent": 8,
+      "same": 1
+    },
+    "novaOS/user/ethernet/application_pci.rs": {
+      "absent": 8,
+      "same": 1
+    },
+    "novaOS/user/ethernet/auto_link.rs": {
+      "absent": 8,
+      "same": 1
+    },
+    "novaOS/user/ethernet/auto_service.rs": {
+      "absent": 8,
+      "same": 1
+    },
+    "novaOS/user/ethernet/backend.rs": {
+      "absent": 4,
+      "same": 5
+    },
+    "novaOS/user/ethernet/baux_pci.rs": {
+      "absent": 8,
+      "same": 1
+    },
+    "novaOS/user/ethernet/canal.rs": {
+      "absent": 4,
+      "same": 5
+    },
+    "novaOS/user/ethernet/client.rs": {
+      "absent": 4,
+      "different": 4,
+      "same": 1
+    },
+    "novaOS/user/ethernet/config_app.rs": {
+      "absent": 8,
+      "same": 1
+    },
+    "novaOS/user/ethernet/config_filter.rs": {
+      "absent": 8,
+      "same": 1
+    },
+    "novaOS/user/ethernet/config_hub.rs": {
+      "absent": 8,
+      "same": 1
+    },
+    "novaOS/user/ethernet/config_io.rs": {
+      "absent": 8,
+      "same": 1
+    },
+    "novaOS/user/ethernet/config_link.rs": {
+      "absent": 8,
+      "same": 1
+    },
+    "novaOS/user/ethernet/config_service.rs": {
+      "absent": 8,
+      "same": 1
+    },
+    "novaOS/user/ethernet/dhcp.rs": {
+      "absent": 8,
+      "same": 1
+    },
+    "novaOS/user/ethernet/dialogue_pci.rs": {
+      "absent": 8,
+      "same": 1
+    },
+    "novaOS/user/ethernet/dns.rs": {
+      "absent": 8,
+      "same": 1
+    },
+    "novaOS/user/ethernet/echo.rs": {
+      "absent": 8,
+      "same": 1
+    },
+    "novaOS/user/ethernet/echo_state.rs": {
+      "absent": 8,
+      "same": 1
+    },
+    "novaOS/user/ethernet/ecoute_pci.rs": {
+      "absent": 8,
+      "same": 1
+    },
+    "novaOS/user/ethernet/flux_pci.rs": {
+      "absent": 8,
+      "same": 1
+    },
+    "novaOS/user/ethernet/incidents.rs": {
+      "absent": 4,
+      "same": 5
+    },
+    "novaOS/user/ethernet/ipv4.rs": {
+      "absent": 8,
+      "same": 1
+    },
+    "novaOS/user/ethernet/lot.rs": {
+      "absent": 4,
+      "same": 5
+    },
+    "novaOS/user/ethernet/net_stack.rs": {
+      "absent": 8,
+      "same": 1
+    },
+    "novaOS/user/ethernet/net_wire.rs": {
+      "absent": 8,
+      "same": 1
+    },
+    "novaOS/user/ethernet/port_pool.rs": {
+      "absent": 8,
+      "same": 1
+    },
+    "novaOS/user/ethernet/routeur_pci.rs": {
+      "absent": 8,
+      "same": 1
+    },
+    "novaOS/user/ethernet/routing.rs": {
+      "absent": 8,
+      "same": 1
+    },
+    "novaOS/user/ethernet/service.rs": {
+      "absent": 4,
+      "different": 4,
+      "same": 1
+    },
+    "novaOS/user/ethernet/servir_backend.rs": {
+      "absent": 8,
+      "same": 1
+    },
+    "novaOS/user/ethernet/stack_actor.rs": {
+      "absent": 8,
+      "same": 1
+    },
+    "novaOS/user/ethernet/suite_82574.rs": {
+      "absent": 8,
+      "same": 1
+    },
+    "novaOS/user/ethernet/tcp_actor.rs": {
+      "absent": 8,
+      "same": 1
+    },
+    "novaOS/user/ethernet/tcp_session.rs": {
+      "absent": 8,
+      "same": 1
+    },
+    "novaOS/user/ethernet/tcp_stream.rs": {
+      "absent": 8,
+      "same": 1
+    },
+    "novaOS/user/ethernet/tcp_wire.rs": {
+      "absent": 8,
+      "same": 1
+    },
+    "novaOS/user/ethernet/udp_82574.rs": {
+      "absent": 8,
+      "same": 1
+    },
+    "novaOS/user/ethernet/udp_actor.rs": {
+      "absent": 8,
+      "same": 1
+    },
+    "novaOS/user/ethernet/udp_session.rs": {
+      "absent": 8,
+      "same": 1
+    },
+    "novaOS/user/ethernet/udp_wire.rs": {
+      "absent": 8,
+      "same": 1
+    }
+  },
+  "scope": "Nine suspended HEAD trees, paths and Git blobs only. No private references or contents exported. Preserve local changes and the corresponding historical recipes in place."
+}

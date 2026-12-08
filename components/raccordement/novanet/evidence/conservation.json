@@ -1,0 +1,38 @@
+{
+  "checked_ciphertext_in_07B": {
+    "NovaNet-07A.tar.gpg": "7521204d470a3c5d563b1bcac7d46f5d585f7cdbc3d1818046f953f34b2bd3cd",
+    "NovaNet-main.bundle.gpg": "388d91904332a817ca367ad8e4626df2a9847070c9a019285faea6c2ca05a2c7",
+    "procedures.tar.gpg": "d847dc01eaf9a34750735a3af9be707bc1490be14336187838c3701f351f6dfd"
+  },
+  "delivery": {
+    "alternates": false,
+    "commits": 25,
+    "fsck": "full strict",
+    "manifest": "ae70f200768086132f87da35b9bdf1b4fba3378739c8a125bd61199faccb7d9e",
+    "objects": 347,
+    "projection": "ca9b8dbff198fa36f43909d765cb23721d60a3f6",
+    "revision": "2ec802c3eac30bafda509eaa32a383b2714567de",
+    "tree": "b50fde6dbc3b2ba56b02c0bf73bcccf9ba1f10e1",
+    "verified": 100
+  },
+  "distinct_local_and_tracking_tips_at_base": 73,
+  "local_scan": "73 distinct pre-lot local and tracking tips. Nine suspended trees retain their own revisions. One has 71 identical files, four have 15 matching paths including two different blobs each, four have none. Tracked and nonignored untracked links and selected script paths reviewed. No demonstrated dependency on the active checkout. Dynamic or ignored paths require renewed review before any withdrawal.",
+  "original_evidence_sha256": "33e07e531eea8645c743d62d2fd819fb3abf50b8019f5a7c293ccd5f9d5be4a7",
+  "restore_phase": "07A only",
+  "retained_worktrees": 9,
+  "source": {
+    "commits": 1141,
+    "fsck": {
+      "exit": 0,
+      "stderr": "",
+      "stdout": ""
+    },
+    "increment": 109,
+    "independent": true,
+    "objects": 27892,
+    "private": 86,
+    "refs": 126,
+    "restored_paths": 72,
+    "trees": 10
+  }
+}

@@ -1,6 +1,8 @@
-# Assemblage hors ligne de NovaCoreUtils, NovaFS, NovaSDK, NovaKernel, NovaDrivers et NovaShell
+# Assemblage hors ligne de NovaCoreUtils, NovaFS, NovaSDK, NovaKernel, NovaDrivers, NovaShell et NovaNet
 
-[Raccordement NovaShell 06B](novashell/README.md) · [Verrou](../novashell.lock.json) · [Rejeu](novashell/replay.md). Recréer tout assemblage antérieur. Les 40 copies historiques restent dans NovaOS pendant la revue. Seuls les objets verrouillés alimentent l’assemblage. Les rapports précédents et leurs manifestes se consultent à leur révision de campagne.
+[NovaNet 07B](novanet/README.md) · [Verrou](../novanet.lock.json) · [Commandes et contrôles](novanet/replay.md). Recréer les anciens assemblages. Les 71 copies réseau restent dans NovaOS pendant la revue. Seuls les objets verrouillés de NovaNet les fournissent dans l’assemblage.
+
+[NovaShell 06C](novashell/retrait/README.md) a retiré les 40 copies du shell. Pour consulter les preuves et les anciennes commandes à six fournisseurs, utiliser le [guide à sa révision historique](https://github.com/NaviStorm/NovaOS/blob/18148241348f8cff5bb464efe467b39a5eb64349/components/raccordement/README.md).
 
 [Retrait NovaDrivers 05C](novadrivers/retrait/README.md) · [Index historique et liens corrigés](novadrivers/retrait/index.md) · [Verrou NovaDrivers](../novadrivers.lock.json). Les 165 chemins proviennent du dépôt verrouillé. La notice MIT commune vient du SDK. Recréer tout assemblage antérieur. Pour les preuves et les commandes de [05B](https://github.com/NaviStorm/NovaOS/tree/9ac2510853d98149863b2eb6079dd919a4e34ca8/components/raccordement/novadrivers), utiliser cette révision exacte.
 
@@ -16,7 +18,7 @@ NovaCoreUtils fournit les commandes migrées. Cette branche propose aussi le [ra
 
 ### Construction hors ligne
 
-Partir de la racine de cette révision de NovaOS. Prévoir Python 3.12 ou ultérieur avec le filtre d’extraction `data`, Git, Make, Rust stable, les deux cibles bare metal et les dépendances Cargo déjà en cache. Les six dépôts Foundation doivent être disponibles localement avec les objets verrouillés. Les dépôts Foundation nus conviennent à l’assemblage. Après un clonage superficiel limité à main, CUT peut manquer. Toute récupération réseau préalable est une action explicite de l’opérateur.
+Partir de la racine de cette révision de NovaOS. Prévoir Python 3.12 ou ultérieur avec le filtre d’extraction `data`, Git, Make, Rust stable, les deux cibles bare metal et les dépendances Cargo déjà en cache. Les sept dépôts Foundation doivent être disponibles localement avec les objets verrouillés. Les dépôts Foundation nus conviennent à l’assemblage. Après un clonage superficiel limité à main, CUT peut manquer. Toute récupération réseau préalable est une action explicite de l’opérateur.
 
 ```sh
 set -eu
@@ -27,15 +29,16 @@ sdk=$(cd ../OS-Foundation/repos/NovaSDK && pwd -P)
 kernel=$(cd ../OS-Foundation/repos/NovaKernel && pwd -P)
 drivers=$(cd ../OS-Foundation/repos/NovaDrivers && pwd -P)
 shell_repo=$(cd ../OS-Foundation/repos/NovaShell && pwd -P)
-mkdir -p ../OS-build/NovaShell
-build=$(cd ../OS-build/NovaShell && pwd -P)
+net_repo=$(cd ../OS-Foundation/repos/NovaNet && pwd -P)
+mkdir -p ../OS-build/NovaNet
+build=$(cd ../OS-build/NovaNet && pwd -P)
 work=$(mktemp -d "$build/assemblage.XXXXXXXX")
 export CARGO_NET_OFFLINE=true CARGO_INCREMENTAL=0 PYTHONDONTWRITEBYTECODE=1
 export TMPDIR="$work/" NOVAOS_TMPDIR="$work"
 unset CARGO_TARGET_DIR
 git rev-parse HEAD
-python3 -B components/test_novacoreutils.py "$utils" "$work" --novafs "$fs" --novasdk "$sdk" --novakernel "$kernel" --novadrivers "$drivers" --novashell "$shell_repo"
-make -C novaOS assemble COREUTILS_REPO="$utils" NOVAFS_REPO="$fs" NOVASDK_REPO="$sdk" NOVAKERNEL_REPO="$kernel" NOVADRIVERS_REPO="$drivers" NOVASHELL_REPO="$shell_repo" ASSEMBLY="$work/os"
+python3 -B components/test_novacoreutils.py "$utils" "$work" --novafs "$fs" --novasdk "$sdk" --novakernel "$kernel" --novadrivers "$drivers" --novashell "$shell_repo" --novanet "$net_repo"
+make -C novaOS assemble COREUTILS_REPO="$utils" NOVAFS_REPO="$fs" NOVASDK_REPO="$sdk" NOVAKERNEL_REPO="$kernel" NOVADRIVERS_REPO="$drivers" NOVASHELL_REPO="$shell_repo" NOVANET_REPO="$net_repo" ASSEMBLY="$work/os"
 cd "$work/os"
 make -C novaOS sources-check
 # Registre sur macOS avec Apple Clang. Conserver Python 3.12+ pour les scripts.
@@ -45,18 +48,18 @@ make -j8 -C novaOS ARCH=aarch64 kernel
 make -j8 -C novaOS ARCH=x86_64 kernel
 ```
 
-Les variables de chemin peuvent désigner d’autres répertoires. Utiliser des chemins compatibles avec les anciens outils de liaison, sans espaces ni virgules. L’export prend les fichiers **committés** de HEAD. Les modifications locales restent sur place. La destination doit être neuve, hors des sept dépôts. En cas d’échec, examiner le dossier incomplet et repartir dans un autre emplacement. Aucun écrasement ni mise à jour en place.
+Les variables de chemin peuvent désigner d’autres répertoires. Utiliser des chemins compatibles avec les anciens outils de liaison, sans espaces ni virgules. L’export prend les fichiers **committés** de HEAD. Les modifications locales restent sur place. La destination doit être neuve, hors des huit dépôts. En cas d’échec, examiner le dossier incomplet et repartir dans un autre emplacement. Aucun écrasement ni mise à jour en place.
 
 Pour reconstituer aussi les sources du laboratoire CUT, remplacer la commande `make ... assemble` par la première commande ci-dessous, avant de changer de répertoire. La seconde contrôle aussi CUT.
 
 ```sh
-python3 -B "$os/components/novacoreutils.py" assemble "$utils" "$work/os" --novafs-repo "$fs" --novasdk-repo "$sdk" --novakernel-repo "$kernel" --novadrivers-repo "$drivers" --novashell-repo "$shell_repo" --with-cut
+python3 -B "$os/components/novacoreutils.py" assemble "$utils" "$work/os" --novafs-repo "$fs" --novasdk-repo "$sdk" --novakernel-repo "$kernel" --novadrivers-repo "$drivers" --novashell-repo "$shell_repo" --novanet-repo "$net_repo" --with-cut
 python3 -B "$work/os/components/novacoreutils.py" check --with-cut
 ```
 
 ### Frontière de confiance
 
-Le verrou revu dans NovaOS fixe pour chaque import le commit, l’arbre Git et une empreinte SHA-256 de la liste triée des chemins et empreintes de fichiers. Pour NovaFS, NovaSDK, NovaKernel, NovaDrivers et NovaShell, chaque entrée inclut également le mode Git. L’assembleur lit les objets locaux de ces commits avec les remplacements Git et les transports désactivés. Il ignore les modifications des checkouts Foundation. Il exclut les anciennes copies de l’export NovaOS et refuse liens, modes inattendus et contenus divergents. Le reçu local n’est écrit qu’après les contrôles. Il indique la provenance de construction et ne constitue pas une signature.
+Le verrou revu dans NovaOS fixe pour chaque import le commit, l’arbre Git et une empreinte SHA-256 de la liste triée des chemins et empreintes de fichiers. Pour NovaFS, NovaSDK, NovaKernel, NovaDrivers, NovaShell et NovaNet, chaque entrée inclut également le mode Git. L’assembleur lit les objets locaux de ces commits avec les remplacements Git et les transports désactivés. Il ignore les modifications des checkouts Foundation. Il exclut les anciennes copies de l’export NovaOS et refuse liens, modes inattendus et contenus divergents. Le reçu local n’est écrit qu’après les contrôles. Il indique la provenance de construction et ne constitue pas une signature.
 
 Les modèles `vi-memoire-test`, `materiel-modeles-test`, `mount-progress-test` et `instances-modele-test` contrôlent eux aussi les sources avant rustc. Les cibles Make `kernel`, `cli-image`, `threads-test`, `materiel-pilote-test` et `vtd-edu-test` exigent le reçu conforme au verrou et recalculent l’empreinte avant leur recette Cargo, même en parallèle. Un assemblage absent ou modifié bloque la construction. Pour une invocation directe actuelle, utiliser `python3 -B components/novacoreutils.py run -- commande arguments` à la racine de l’assemblage. Cargo seul n’appelle pas cette porte Make. Protéger le répertoire contre les modifications concurrentes. Une recette historique modifiant les sources doit rester sur sa révision instrumentée et déclarer son écart.
 

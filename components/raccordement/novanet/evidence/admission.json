@@ -1,0 +1,377 @@
+[
+  {
+    "case": "absent",
+    "expected": "reject",
+    "invoked": false
+  },
+  {
+    "case": "empty",
+    "expected": "reject",
+    "invoked": false
+  },
+  {
+    "case": "missing provider blob",
+    "expected": "reject",
+    "invoked": false
+  },
+  {
+    "case": "corrupt provider blob",
+    "expected": "reject",
+    "invoked": false
+  },
+  {
+    "case": "forged commit",
+    "expected": "reject",
+    "invoked": false
+  },
+  {
+    "case": "forged tree",
+    "expected": "reject",
+    "invoked": false
+  },
+  {
+    "case": "forged projection",
+    "expected": "reject",
+    "invoked": false
+  },
+  {
+    "case": "forged projection_tree",
+    "expected": "reject",
+    "invoked": false
+  },
+  {
+    "case": "objects only",
+    "expected": "accept",
+    "invoked": false
+  },
+  {
+    "case": "occupied",
+    "expected": "reject",
+    "invoked": false
+  },
+  {
+    "case": "rehashed wrong novaOS",
+    "expected": "reject",
+    "invoked": false
+  },
+  {
+    "case": "rehashed wrong commit",
+    "expected": "reject",
+    "invoked": false
+  },
+  {
+    "case": "rehashed wrong tree",
+    "expected": "reject",
+    "invoked": false
+  },
+  {
+    "case": "rehashed wrong projection",
+    "expected": "reject",
+    "invoked": false
+  },
+  {
+    "case": "rehashed wrong projection_tree",
+    "expected": "reject",
+    "invoked": false
+  },
+  {
+    "case": "rehashed wrong files",
+    "expected": "reject",
+    "invoked": false
+  },
+  {
+    "case": "rehashed wrong mixed",
+    "expected": "reject",
+    "invoked": false
+  },
+  {
+    "case": "duplicate",
+    "expected": "reject",
+    "invoked": false
+  },
+  {
+    "case": "extra field",
+    "expected": "reject",
+    "invoked": false
+  },
+  {
+    "case": "missing provider",
+    "expected": "reject",
+    "invoked": false
+  },
+  {
+    "case": "stale checksum",
+    "expected": "reject",
+    "invoked": false
+  },
+  {
+    "case": "no receipt",
+    "expected": "reject",
+    "invoked": false
+  },
+  {
+    "case": "linked root",
+    "expected": "reject",
+    "invoked": false
+  },
+  {
+    "case": "linked recipe",
+    "expected": "reject",
+    "invoked": false
+  },
+  {
+    "case": "unassembled Make",
+    "expected": "reject",
+    "invoked": false
+  },
+  {
+    "case": "before kernel",
+    "expected": "reject",
+    "invoked": false
+  },
+  {
+    "case": "before parallel",
+    "expected": "reject",
+    "invoked": false
+  },
+  {
+    "case": "before arm",
+    "expected": "reject",
+    "invoked": false
+  },
+  {
+    "case": "before q35",
+    "expected": "reject",
+    "invoked": false
+  },
+  {
+    "case": "before pci",
+    "expected": "reject",
+    "invoked": false
+  },
+  {
+    "case": "before host-arm",
+    "expected": "reject",
+    "invoked": false
+  },
+  {
+    "case": "before host-x86",
+    "expected": "reject",
+    "invoked": false
+  },
+  {
+    "case": "before profile-direct",
+    "expected": "reject",
+    "invoked": false
+  },
+  {
+    "case": "before host-direct",
+    "expected": "reject",
+    "invoked": false
+  },
+  {
+    "case": "before cargo",
+    "expected": "reject",
+    "invoked": false
+  },
+  {
+    "case": "before rustc",
+    "expected": "reject",
+    "invoked": false
+  },
+  {
+    "case": "before sdk-shell-readers",
+    "expected": "reject",
+    "invoked": false
+  },
+  {
+    "case": "before registry",
+    "expected": "reject",
+    "invoked": false
+  },
+  {
+    "case": "mode novaOS/user/ethernet/config_app.rs",
+    "expected": "reject",
+    "invoked": false
+  },
+  {
+    "case": "absent novaOS/user/ethernet/config_app.rs",
+    "expected": "reject",
+    "invoked": false
+  },
+  {
+    "case": "symlink novaOS/user/ethernet/config_app.rs",
+    "expected": "reject",
+    "invoked": false
+  },
+  {
+    "case": "hardlink novaOS/user/ethernet/config_app.rs",
+    "expected": "reject",
+    "invoked": false
+  },
+  {
+    "case": "case novaOS/user/ethernet/config_app.rs",
+    "expected": "reject",
+    "invoked": false
+  },
+  {
+    "case": "extra novaOS/user/ethernet/config_app.rs",
+    "expected": "reject",
+    "invoked": false
+  },
+  {
+    "case": "extra directory novaOS/user/ethernet/config_app.rs",
+    "expected": "reject",
+    "invoked": false
+  },
+  {
+    "case": "content novaOS/tests/ethernet_v1/cycle_vie.py",
+    "expected": "reject",
+    "invoked": false
+  },
+  {
+    "case": "mode novaOS/tests/ethernet_v1/cycle_vie.py",
+    "expected": "reject",
+    "invoked": false
+  },
+  {
+    "case": "absent novaOS/tests/ethernet_v1/cycle_vie.py",
+    "expected": "reject",
+    "invoked": false
+  },
+  {
+    "case": "symlink novaOS/tests/ethernet_v1/cycle_vie.py",
+    "expected": "reject",
+    "invoked": false
+  },
+  {
+    "case": "hardlink novaOS/tests/ethernet_v1/cycle_vie.py",
+    "expected": "reject",
+    "invoked": false
+  },
+  {
+    "case": "case novaOS/tests/ethernet_v1/cycle_vie.py",
+    "expected": "reject",
+    "invoked": false
+  },
+  {
+    "case": "extra novaOS/tests/ethernet_v1/cycle_vie.py",
+    "expected": "reject",
+    "invoked": false
+  },
+  {
+    "case": "extra directory novaOS/tests/ethernet_v1/cycle_vie.py",
+    "expected": "reject",
+    "invoked": false
+  },
+  {
+    "case": "content novaOS/tests/ethernet_v1/phase2b/acteur.rs",
+    "expected": "reject",
+    "invoked": false
+  },
+  {
+    "case": "content novaOS/user/ethernet/tcp_app.rs",
+    "expected": "reject",
+    "invoked": false
+  },
+  {
+    "case": "content novaOS/user/ethernet/adaptateur.rs",
+    "expected": "reject",
+    "invoked": false
+  },
+  {
+    "case": "content novaOS/tests/ethernet_v1/vecteurs.bin",
+    "expected": "reject",
+    "invoked": false
+  },
+  {
+    "case": "content novaOS/LICENSE",
+    "expected": "reject",
+    "invoked": false
+  },
+  {
+    "case": "content components/shell/netctl_command.rs",
+    "expected": "reject",
+    "invoked": false
+  },
+  {
+    "case": "ownership novaOS/user/ethernet/config_app.rs",
+    "expected": "reject unit",
+    "invoked": false
+  },
+  {
+    "case": "ownership NOVAOS/USER/ETHERNET/CONFIG_APP.RS",
+    "expected": "reject unit",
+    "invoked": false
+  },
+  {
+    "case": "ownership novaOS/user/ethernet/config_app.rs/alias",
+    "expected": "reject unit",
+    "invoked": false
+  },
+  {
+    "case": "ownership novaOS/user",
+    "expected": "reject unit",
+    "invoked": false
+  },
+  {
+    "case": "valid kernel",
+    "expected": "sentinel",
+    "invoked": true
+  },
+  {
+    "case": "valid parallel",
+    "expected": "sentinel",
+    "invoked": true
+  },
+  {
+    "case": "valid arm",
+    "expected": "sentinel",
+    "invoked": true
+  },
+  {
+    "case": "valid q35",
+    "expected": "sentinel",
+    "invoked": true
+  },
+  {
+    "case": "valid pci",
+    "expected": "sentinel",
+    "invoked": true
+  },
+  {
+    "case": "valid host-arm",
+    "expected": "sentinel",
+    "invoked": true
+  },
+  {
+    "case": "valid host-x86",
+    "expected": "sentinel",
+    "invoked": true
+  },
+  {
+    "case": "valid profile-direct",
+    "expected": "sentinel",
+    "invoked": true
+  },
+  {
+    "case": "valid host-direct",
+    "expected": "sentinel",
+    "invoked": true
+  },
+  {
+    "case": "valid cargo",
+    "expected": "sentinel",
+    "invoked": true
+  },
+  {
+    "case": "valid rustc",
+    "expected": "sentinel",
+    "invoked": true
+  },
+  {
+    "case": "valid sdk-shell-readers",
+    "expected": "sentinel",
+    "invoked": true
+  }
+]

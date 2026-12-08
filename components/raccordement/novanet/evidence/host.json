@@ -1,0 +1,32 @@
+{
+  "aarch64": {
+    "commands_observed_only": 14,
+    "compiled": 0,
+    "corpus_checked": "eabdfadfaf11e3b6256518f93779dde1bc83fdbe840909339573908191653d8a",
+    "executed_suites": 0,
+    "suites": [
+      "lib",
+      "ipv4",
+      "socle",
+      "udp_tests",
+      "tcp_tests",
+      "config_tests",
+      "auto_tests"
+    ]
+  },
+  "x86_64": {
+    "commands_observed_only": 14,
+    "compiled": 0,
+    "corpus_checked": "eabdfadfaf11e3b6256518f93779dde1bc83fdbe840909339573908191653d8a",
+    "executed_suites": 0,
+    "suites": [
+      "lib",
+      "ipv4",
+      "socle",
+      "udp_tests",
+      "tcp_tests",
+      "config_tests",
+      "auto_tests"
+    ]
+  }
+}
