@@ -1,0 +1,4403 @@
+{
+  "base": "0a13fe404f891e7ddf6b88e80aa0db30d312ec5e",
+  "compiled_at": "18cbe6530a08a746096eed3d34dbcb39ce42512d",
+  "documents_to_review": [
+    "AGENTS.md",
+    "README.md",
+    "components/README.md",
+    "components/exec-client/README.md",
+    "components/raccordement/novafs/retrait/README.en.md",
+    "components/raccordement/novafs/retrait/README.md",
+    "components/raccordement/novakernel/retrait/historique.md",
+    "components/raccordement/novasdk/retrait/README.en.md",
+    "components/raccordement/novasdk/retrait/README.md",
+    "novaOS/AGENTS.md",
+    "novaOS/README.md",
+    "novaOS/docs/abi.md",
+    "novaOS/docs/api-publiques/README.en.md",
+    "novaOS/docs/api-publiques/README.md",
+    "novaOS/docs/api-publiques/recette.md",
+    "novaOS/docs/api-publiques/reference/manuel.en.md",
+    "novaOS/docs/api-publiques/reference/manuel.fr.md",
+    "novaOS/docs/api-publiques/validation.md",
+    "novaOS/docs/architecture-ethernet/capacite.md",
+    "novaOS/docs/architecture-ethernet/dhcp-dns.en.md",
+    "novaOS/docs/architecture-ethernet/dhcp-dns.md",
+    "novaOS/docs/architecture-ethernet/reseau-configurable.en.md",
+    "novaOS/docs/architecture-ethernet/reseau-configurable.md",
+    "novaOS/docs/audit-0220-abi-livraisons.md",
+    "novaOS/docs/audit-0220-phase1.md",
+    "novaOS/docs/audit-0220-phase2.md",
+    "novaOS/docs/audit-0220-phase3-stockage.md",
+    "novaOS/docs/audit-cloture-v0.23.0.md",
+    "novaOS/docs/bail-elf-reauthentification-v0.24.0.md",
+    "novaOS/docs/cache-prive-phase4-v0.21.0.md",
+    "novaOS/docs/capacites-services-v0.22.0.md",
+    "novaOS/docs/cli-v0.14.0.md",
+    "novaOS/docs/cli-v0.15.1.md",
+    "novaOS/docs/cloture-0210/abi-distribution.md",
+    "novaOS/docs/cloture-0210/perimetre.md",
+    "novaOS/docs/cloture-0210/services-cache.md",
+    "novaOS/docs/cloture-documentation-v0.23.0-phase1.md",
+    "novaOS/docs/cloture-rust-v0.20.0.md",
+    "novaOS/docs/cloture-v0.21.0.md",
+    "novaOS/docs/cloture-v0.22.0.md",
+    "novaOS/docs/compat-rust-sdk-v0.20.0.md",
+    "novaOS/docs/configuration-services-format-v0.22.0.md",
+    "novaOS/docs/contrat-flux-arc027-v0.23.x.md",
+    "novaOS/docs/contrat-plafond-ipc-nsh.md",
+    "novaOS/docs/contrat-tmp-prive-v0.21.0.md",
+    "novaOS/docs/contrat-volume-6f.en.md",
+    "novaOS/docs/contrat-volume-6f.md",
+    "novaOS/docs/diagnostic-racines-ipc-0240.md",
+    "novaOS/docs/documentation-v0.23.0-phase1.md",
+    "novaOS/docs/documentation-v0.23.0-phase2-plan.md",
+    "novaOS/docs/documentation-v0.23.0-phase2.md",
+    "novaOS/docs/es-v0.16.5.md",
+    "novaOS/docs/es-v0.16.6-correctifs.md",
+    "novaOS/docs/es-v0.16.6-cpu.md",
+    "novaOS/docs/es-v0.16.6-dma.md",
+    "novaOS/docs/es-v0.16.6-integration-interfaces.md",
+    "novaOS/docs/es-v0.16.6-integration.md",
+    "novaOS/docs/es-v0.16.6-irq-qemu.md",
+    "novaOS/docs/es-v0.16.6-irq.md",
+    "novaOS/docs/es-v0.16.6-negociation.md",
+    "novaOS/docs/es-v0.16.6-plages.md",
+    "novaOS/docs/es-v0.16.6-qualification.md",
+    "novaOS/docs/es-v0.16.6-vcpu-qemu.md",
+    "novaOS/docs/es-v0.16.6.md",
+    "novaOS/docs/fusion-smp-v0.17.0.md",
+    "novaOS/docs/integration-v0.16.6-performances.md",
+    "novaOS/docs/integration-v0.16.6.md",
+    "novaOS/docs/ipc-abi.md",
+    "novaOS/docs/ipc-smp-phase3-v0.17.0.md",
+    "novaOS/docs/journal-nsh-v0.22.0.md",
+    "novaOS/docs/journal-protocole-v0.22.0.md",
+    "novaOS/docs/journal-stockage-v0.22.0.md",
+    "novaOS/docs/journalisation-v0.22.0.md",
+    "novaOS/docs/lancement-generique-flux-redirections.md",
+    "novaOS/docs/lancement-generique-retrait.md",
+    "novaOS/docs/lancement-generique-tickets-tmp.md",
+    "novaOS/docs/lancement-generique-utilitaires-recette.md",
+    "novaOS/docs/lancement-generique-utilitaires.md",
+    "novaOS/docs/materiel-phase2-v0.18.0.md",
+    "novaOS/docs/novaauth-defis-traces-qualification-v0.24.0.md",
+    "novaOS/docs/novaauth-deux-vm-diagnostic-v0.24.0.md",
+    "novaOS/docs/novaauth-qualification-globale-v0.24.0.md",
+    "novaOS/docs/novaauth-raccord-registre-v0.24.0.md",
+    "novaOS/docs/novaauth-recette-v0.24.0.md",
+    "novaOS/docs/novaauth-recuperation-2-sur-2-v0.24.0.md",
+    "novaOS/docs/novaauth-recuperation-vfs-raccord-v0.24.0.md",
+    "novaOS/docs/novaauth-sonde-rejeu-reference-v0.24.0.md",
+    "novaOS/docs/novaauth-transport-autorite-v0.24.0.md",
+    "novaOS/docs/nsh-6e.en.md",
+    "novaOS/docs/nsh-6e.md",
+    "novaOS/docs/nsh-novafs-6f.en.md",
+    "novaOS/docs/nsh-novafs-6f.md",
+    "novaOS/docs/nsh-scripts-v0.16.0.md",
+    "novaOS/docs/nsh-v0.16.3.md",
+    "novaOS/docs/nvme-v0.19.0.md",
+    "novaOS/docs/pipe-head-v0.23.x.md",
+    "novaOS/docs/pipe-natif-v0.23.x.md",
+    "novaOS/docs/qualification-rust-threads-v0.20.0.md",
+    "novaOS/docs/qualification-stockage-v0.17.0.md",
+    "novaOS/docs/raccord-vfs-limine-qemu-0240.md",
+    "novaOS/docs/reconciliation-v0300/README.md",
+    "novaOS/docs/reconciliation-v0300/acceptation-serveur.md",
+    "novaOS/docs/reconciliation-v0300/applications.md",
+    "novaOS/docs/reconciliation-v0300/arbitrages.md",
+    "novaOS/docs/reconciliation-v0300/contrat-autorisations.md",
+    "novaOS/docs/reconciliation-v0300/contrat-instances-services.md",
+    "novaOS/docs/reconciliation-v0300/decisions.md",
+    "novaOS/docs/reconciliation-v0300/dependances-p9.md",
+    "novaOS/docs/reconciliation-v0300/exigences-serveur.md",
+    "novaOS/docs/reconciliation-v0300/inventaire-commandes.md",
+    "novaOS/docs/reconciliation-v0300/priorites-apres-t6.md",
+    "novaOS/docs/reconciliation-v0300/proposition.md",
+    "novaOS/docs/reconciliation-v0300/socle.md",
+    "novaOS/docs/registre-abi.md",
+    "novaOS/docs/reservations-dma-v0.17.0.md",
+    "novaOS/docs/retrait-service-tmp-v0.21.0.md",
+    "novaOS/docs/services-configuration-v0.22.0.md",
+    "novaOS/docs/services-phase3-v0.21.0.md",
+    "novaOS/docs/smp-phase2-v0.17.0.md",
+    "novaOS/docs/smp-phase4-regressions-v0.17.0.md",
+    "novaOS/docs/smp-v0.17.0.md",
+    "novaOS/docs/stabilisation-v0.23.x.md",
+    "novaOS/docs/stockage-smp-v0.16.7.md",
+    "novaOS/docs/tmp-prive-phase2-v0.21.0.md",
+    "novaOS/docs/validation/dhcp-dns/README.md",
+    "novaOS/docs/validation/ethernet-vtd-physique/README.en.md",
+    "novaOS/docs/validation/ethernet-vtd-physique/README.md",
+    "novaOS/docs/validation/mmio-vtd-remise-usb/README.en.md",
+    "novaOS/docs/validation/mmio-vtd-remise-usb/README.md",
+    "novaOS/docs/validation/novalogs-export-natif/README.en.md",
+    "novaOS/docs/validation/novalogs-export-natif/README.md",
+    "novaOS/docs/validation/novalogs-usb-physique/README.en.md",
+    "novaOS/docs/validation/novalogs-usb-physique/README.md",
+    "novaOS/docs/validation/nsh-6e/rapport.md",
+    "novaOS/docs/validation/nsh-6e/report.en.md",
+    "novaOS/docs/validation/nsh-6e/reproduction.md",
+    "novaOS/docs/validation/nsh-audit-v0.16.3.md",
+    "novaOS/docs/validation/nsh-novafs-6f/rapport.md",
+    "novaOS/docs/validation/nsh-novafs-6f/report.en.md",
+    "novaOS/docs/validation/nsh-novafs-6f/reproduction.md",
+    "novaOS/docs/validation/nsh-novafs-6f1/rapport.md",
+    "novaOS/docs/validation/nsh-novafs-6f1/report.en.md",
+    "novaOS/docs/validation/nsh-novafs-6f1/reproduction.md",
+    "novaOS/docs/validation/preparation-a8/README.en.md",
+    "novaOS/docs/validation/preparation-a8/README.md",
+    "novaOS/docs/validation/reseau-configurable/README.en.md",
+    "novaOS/docs/validation/reseau-configurable/README.md",
+    "novaOS/docs/validation/vtd-backend-production/README.en.md",
+    "novaOS/docs/validation/vtd-backend-production/README.md",
+    "novaOS/docs/validation/vtd-backend-production/rj45.md",
+    "novaOS/docs/validation/vtd-correction-descripteurs-reels/README.en.md",
+    "novaOS/docs/validation/vtd-correction-descripteurs-reels/README.md",
+    "novaOS/docs/validation/vtd-decodeurs-natifs/README.en.md",
+    "novaOS/docs/validation/vtd-decodeurs-natifs/README.md",
+    "novaOS/docs/validation/vtd-mmio-physique/README.en.md",
+    "novaOS/docs/validation/vtd-mmio-physique/README.md",
+    "novaOS/docs/validation/vtd-mmio-physique/reproduire.md",
+    "novaOS/docs/validation/vtd-multidomaines-physiques/README.en.md",
+    "novaOS/docs/validation/vtd-multidomaines-physiques/README.md",
+    "novaOS/docs/validation/vtd-normalisation-ressources/README.en.md",
+    "novaOS/docs/validation/vtd-normalisation-ressources/README.md",
+    "novaOS/docs/validation/vtd-normalisation-ressources/reproduire.md",
+    "novaOS/docs/validation/vtd-remise-materielle/README.en.md",
+    "novaOS/docs/validation/vtd-remise-materielle/README.md",
+    "novaOS/docs/validation/vtd-ressources-console/README.en.md",
+    "novaOS/docs/validation/vtd-ressources-console/README.md",
+    "novaOS/docs/vi-v0.16.0.md",
+    "novaOS/docs/vi-v0.16.1.md",
+    "novaOS/docs/vi-v0.16.2.md",
+    "novaOS/docs/vi-v0.16.4-lecture-groupee.md",
+    "novaOS/docs/vi-v0.16.4.md"
+  ],
+  "files": {
+    "components/shell/aliases.rs": {
+      "blob": "2d0b67c0de3f757ba263088e8800e4ba9efd3fdb",
+      "bytes": 2857,
+      "compiler_closure": {
+        "aarch64-unknown-none-softfloat": [
+          "nsh"
+        ],
+        "x86_64-unknown-none": [
+          "nsh"
+        ]
+      },
+      "decision": "keep unchanged in 06B",
+      "digest_mentions": [],
+      "import_commit": "b9e283e801f67ebc536d7ae235f768375cd03da3",
+      "linked_from": [
+        "novaOS/docs/cli-v0.14.0.md",
+        "novaOS/docs/documentation-v0.23.0-phase2-plan.md"
+      ],
+      "literal_mentions": [
+        "novaOS/docs/cli-v0.14.0.md",
+        "novaOS/docs/documentation-v0.23.0-phase2-plan.md"
+      ],
+      "mode": "100644",
+      "network_compile_only": [],
+      "next_review": "restore and check readers, citations and frozen profiles before any removal",
+      "original": "0a13fe404f891e7ddf6b88e80aa0db30d312ec5e",
+      "role": "shell",
+      "role_detail": "compiled input",
+      "sha256": "a509940b2c85e3a540fa22197fb17e806928180547d1f2dc934edb9d93c5ecfe",
+      "static_review": [
+        "components/shell/main.rs"
+      ]
+    },
+    "components/shell/bail_client_lab.rs": {
+      "blob": "efc3d15500456f86548b88784fd741d609459b29",
+      "bytes": 4941,
+      "compiler_closure": {
+        "aarch64-unknown-none-softfloat": [],
+        "x86_64-unknown-none": []
+      },
+      "decision": "keep unchanged in 06B",
+      "digest_mentions": [
+        "novaOS/docs/validation/tickets-incarnation-audit-v0.24.0.json"
+      ],
+      "import_commit": "b9e283e801f67ebc536d7ae235f768375cd03da3",
+      "linked_from": [
+        "novaOS/docs/bail-elf-reauthentification-v0.24.0.md"
+      ],
+      "literal_mentions": [
+        "novaOS/docs/bail-elf-reauthentification-v0.24.0.md",
+        "novaOS/docs/validation/tickets-incarnation-audit-v0.24.0.json"
+      ],
+      "mode": "100644",
+      "network_compile_only": [],
+      "next_review": "restore and check readers, citations and frozen profiles before any removal",
+      "original": "0a13fe404f891e7ddf6b88e80aa0db30d312ec5e",
+      "role": "shell",
+      "role_detail": "lease probe",
+      "sha256": "1c89a33de41d653b9c016702f3259399077ab7c62c95436e7075e9772d252aef",
+      "static_review": [
+        "novaOS/user/novaauth/service/bail.patch"
+      ]
+    },
+    "components/shell/builtins.rs": {
+      "blob": "3b37fb2aeb045b21850e07d8d7d9cba416a62b1a",
+      "bytes": 4271,
+      "compiler_closure": {
+        "aarch64-unknown-none-softfloat": [
+          "nsh"
+        ],
+        "x86_64-unknown-none": [
+          "nsh"
+        ]
+      },
+      "decision": "keep unchanged in 06B",
+      "digest_mentions": [],
+      "import_commit": "b9e283e801f67ebc536d7ae235f768375cd03da3",
+      "linked_from": [
+        "novaOS/docs/documentation-v0.23.0-phase2-plan.md",
+        "novaOS/docs/reconciliation-v0300/applications.md",
+        "novaOS/docs/reconciliation-v0300/exigences-serveur.md",
+        "novaOS/docs/reconciliation-v0300/inventaire-commandes.md",
+        "novaOS/docs/validation/nsh-audit-v0.16.3.md"
+      ],
+      "literal_mentions": [
+        "novaOS/docs/documentation-v0.23.0-phase2-plan.md",
+        "novaOS/docs/reconciliation-v0300/applications.md",
+        "novaOS/docs/reconciliation-v0300/exigences-serveur.md",
+        "novaOS/docs/reconciliation-v0300/inventaire-commandes.md",
+        "novaOS/docs/validation/nsh-audit-v0.16.3.md"
+      ],
+      "mode": "100644",
+      "network_compile_only": [],
+      "next_review": "restore and check readers, citations and frozen profiles before any removal",
+      "original": "0a13fe404f891e7ddf6b88e80aa0db30d312ec5e",
+      "role": "shell",
+      "role_detail": "compiled input",
+      "sha256": "f5bcb49e7999c3f10d62fc6166ecc41dded54d4b3cf4fd78bda2af51ff0dd7de",
+      "static_review": [
+        "components/shell/main.rs"
+      ]
+    },
+    "components/shell/capabilities.rs": {
+      "blob": "c79d600de6d73ac9a0b10afad9762810a2c8169e",
+      "bytes": 6332,
+      "compiler_closure": {
+        "aarch64-unknown-none-softfloat": [
+          "nsh"
+        ],
+        "x86_64-unknown-none": [
+          "nsh"
+        ]
+      },
+      "decision": "keep unchanged in 06B",
+      "digest_mentions": [],
+      "import_commit": "b9e283e801f67ebc536d7ae235f768375cd03da3",
+      "linked_from": [
+        "novaOS/docs/cli-v0.14.0.md",
+        "novaOS/docs/cli-v0.15.1.md",
+        "novaOS/docs/contrat-plafond-ipc-nsh.md",
+        "novaOS/docs/diagnostic-racines-ipc-0240.md",
+        "novaOS/docs/documentation-v0.23.0-phase2-plan.md",
+        "novaOS/docs/lancement-generique-utilitaires.md",
+        "novaOS/docs/nsh-scripts-v0.16.0.md",
+        "novaOS/docs/reconciliation-v0300/exigences-serveur.md",
+        "novaOS/docs/reconciliation-v0300/inventaire-commandes.md"
+      ],
+      "literal_mentions": [
+        "novaOS/docs/cli-v0.14.0.md",
+        "novaOS/docs/cli-v0.15.1.md",
+        "novaOS/docs/contrat-plafond-ipc-nsh.md",
+        "novaOS/docs/diagnostic-racines-ipc-0240.md",
+        "novaOS/docs/documentation-v0.23.0-phase2-plan.md",
+        "novaOS/docs/lancement-generique-utilitaires.md",
+        "novaOS/docs/nsh-scripts-v0.16.0.md",
+        "novaOS/docs/reconciliation-v0300/exigences-serveur.md",
+        "novaOS/docs/reconciliation-v0300/inventaire-commandes.md",
+        "novaOS/user/novaauth/service/lancement.patch"
+      ],
+      "mode": "100644",
+      "network_compile_only": [],
+      "next_review": "restore and check readers, citations and frozen profiles before any removal",
+      "original": "0a13fe404f891e7ddf6b88e80aa0db30d312ec5e",
+      "role": "shell",
+      "role_detail": "compiled input",
+      "sha256": "b60a62cbd78ce18cfe00b3ac46da4ffa167c68359af169498faf4a18d0afe5c5",
+      "static_review": [
+        "components/shell/main.rs",
+        "novaOS/user/novaauth/service/lancement.patch"
+      ]
+    },
+    "components/shell/completion.rs": {
+      "blob": "827f76409fdd11ea21994e1cbdd85ec77b563b79",
+      "bytes": 4603,
+      "compiler_closure": {
+        "aarch64-unknown-none-softfloat": [
+          "nsh"
+        ],
+        "x86_64-unknown-none": [
+          "nsh"
+        ]
+      },
+      "decision": "keep unchanged in 06B",
+      "digest_mentions": [],
+      "import_commit": "b9e283e801f67ebc536d7ae235f768375cd03da3",
+      "linked_from": [],
+      "literal_mentions": [],
+      "mode": "100644",
+      "network_compile_only": [],
+      "next_review": "restore and check readers, citations and frozen profiles before any removal",
+      "original": "0a13fe404f891e7ddf6b88e80aa0db30d312ec5e",
+      "role": "shell",
+      "role_detail": "compiled input",
+      "sha256": "2bc8138f8b273fbb810a88a6327569f40c1e64462891b9c7c98ea64fa9984392",
+      "static_review": [
+        "components/shell/main.rs"
+      ]
+    },
+    "components/shell/doc_options.rs": {
+      "blob": "2df7c7cafdb36fbeda845f26df67ed2ee1c29d8e",
+      "bytes": 4127,
+      "compiler_closure": {
+        "aarch64-unknown-none-softfloat": [
+          "nsh"
+        ],
+        "x86_64-unknown-none": [
+          "nsh"
+        ]
+      },
+      "decision": "keep unchanged in 06B",
+      "digest_mentions": [],
+      "import_commit": "b9e283e801f67ebc536d7ae235f768375cd03da3",
+      "linked_from": [
+        "novaOS/docs/documentation-v0.23.0-phase1.md",
+        "novaOS/docs/lancement-generique-utilitaires.md"
+      ],
+      "literal_mentions": [
+        "novaOS/docs/documentation-v0.23.0-phase1.md",
+        "novaOS/docs/lancement-generique-utilitaires.md",
+        "novaOS/tests/documentation_catalogue.rs"
+      ],
+      "mode": "100644",
+      "network_compile_only": [],
+      "next_review": "restore and check readers, citations and frozen profiles before any removal",
+      "original": "0a13fe404f891e7ddf6b88e80aa0db30d312ec5e",
+      "role": "shell",
+      "role_detail": "compiled input",
+      "sha256": "0f0d2ef73edd6cbfef39433a516b89987728e4de2d28a51bd8b657805f320c92",
+      "static_review": [
+        "components/shell/main.rs",
+        "novaOS/tests/documentation_catalogue.rs"
+      ]
+    },
+    "components/shell/exec_reference_lab.rs": {
+      "blob": "20229eb7c1471f66a75ffe5b5a3b91ca78c0f816",
+      "bytes": 1402,
+      "compiler_closure": {
+        "aarch64-unknown-none-softfloat": [],
+        "x86_64-unknown-none": []
+      },
+      "decision": "keep unchanged in 06B",
+      "digest_mentions": [
+        "novaOS/docs/validation/exec-sonde-rejeu-0240.json"
+      ],
+      "import_commit": "b9e283e801f67ebc536d7ae235f768375cd03da3",
+      "linked_from": [],
+      "literal_mentions": [
+        "novaOS/docs/novaauth-sonde-rejeu-reference-v0.24.0.md",
+        "novaOS/docs/validation/exec-sonde-rejeu-0240.json",
+        "novaOS/user/novaauth/autorite_qemu/test_sonde_reference.py"
+      ],
+      "mode": "100644",
+      "network_compile_only": [],
+      "next_review": "restore and check readers, citations and frozen profiles before any removal",
+      "original": "0a13fe404f891e7ddf6b88e80aa0db30d312ec5e",
+      "role": "shell",
+      "role_detail": "admission replay probe",
+      "sha256": "661d249ee8a25aceb39eeb990d6a63c5675c3aa5d7c586b684aee00698c8bbfd",
+      "static_review": [
+        "novaOS/user/novaauth/autorite_qemu/test_sonde_reference.py",
+        "novaOS/user/novaauth/service/exec_admission_profile.py"
+      ]
+    },
+    "components/shell/exec_threads_lab.rs": {
+      "blob": "c1ec47dbabb63eef10cd090385dfafdc8599f313",
+      "bytes": 3882,
+      "compiler_closure": {
+        "aarch64-unknown-none-softfloat": [],
+        "x86_64-unknown-none": []
+      },
+      "decision": "keep unchanged in 06B",
+      "digest_mentions": [
+        "novaOS/docs/validation/exec-sonde-rejeu-0240.json"
+      ],
+      "import_commit": "b9e283e801f67ebc536d7ae235f768375cd03da3",
+      "linked_from": [],
+      "literal_mentions": [
+        "novaOS/docs/validation/exec-sonde-rejeu-0240.json"
+      ],
+      "mode": "100644",
+      "network_compile_only": [],
+      "next_review": "restore and check readers, citations and frozen profiles before any removal",
+      "original": "0a13fe404f891e7ddf6b88e80aa0db30d312ec5e",
+      "role": "shell",
+      "role_detail": "admission thread probe",
+      "sha256": "07c34fea7a47912e72a708a36f7fc5b455d7568d3d00b2ee14ea308fef82caec",
+      "static_review": [
+        "novaOS/user/novaauth/service/exec_admission_profile.py"
+      ]
+    },
+    "components/shell/executor.rs": {
+      "blob": "eb8e929c805f0250d8c9375eca20a3f15aff7105",
+      "bytes": 10420,
+      "compiler_closure": {
+        "aarch64-unknown-none-softfloat": [
+          "nsh"
+        ],
+        "x86_64-unknown-none": [
+          "nsh"
+        ]
+      },
+      "decision": "keep unchanged in 06B",
+      "digest_mentions": [],
+      "import_commit": "b9e283e801f67ebc536d7ae235f768375cd03da3",
+      "linked_from": [
+        "novaOS/docs/contrat-flux-arc027-v0.23.x.md",
+        "novaOS/docs/contrat-plafond-ipc-nsh.md",
+        "novaOS/docs/lancement-generique-utilitaires.md",
+        "novaOS/docs/nsh-scripts-v0.16.0.md",
+        "novaOS/docs/pipe-head-v0.23.x.md",
+        "novaOS/docs/pipe-natif-v0.23.x.md",
+        "novaOS/docs/reconciliation-v0300/inventaire-commandes.md"
+      ],
+      "literal_mentions": [
+        "novaOS/docs/contrat-flux-arc027-v0.23.x.md",
+        "novaOS/docs/contrat-plafond-ipc-nsh.md",
+        "novaOS/docs/lancement-generique-utilitaires.md",
+        "novaOS/docs/nsh-scripts-v0.16.0.md",
+        "novaOS/docs/pipe-head-v0.23.x.md",
+        "novaOS/docs/pipe-natif-v0.23.x.md",
+        "novaOS/docs/reconciliation-v0300/inventaire-commandes.md",
+        "novaOS/tests/fixtures/nsh-incidents.patch"
+      ],
+      "mode": "100644",
+      "network_compile_only": [],
+      "next_review": "restore and check readers, citations and frozen profiles before any removal",
+      "original": "0a13fe404f891e7ddf6b88e80aa0db30d312ec5e",
+      "role": "shell",
+      "role_detail": "compiled input",
+      "sha256": "8f092851ac0bda9d0e19d49c1aafbfe35d811cefc735eff090b713a20d4656e6",
+      "static_review": [
+        "components/shell/main.rs",
+        "novaOS/tests/fixtures/nsh-incidents.patch"
+      ]
+    },
+    "components/shell/glob.rs": {
+      "blob": "718bdfeac3427f8ca8ae99d978993c238d711b88",
+      "bytes": 10364,
+      "compiler_closure": {
+        "aarch64-unknown-none-softfloat": [
+          "nsh"
+        ],
+        "x86_64-unknown-none": [
+          "nsh"
+        ]
+      },
+      "decision": "keep unchanged in 06B",
+      "digest_mentions": [],
+      "import_commit": "b9e283e801f67ebc536d7ae235f768375cd03da3",
+      "linked_from": [
+        "novaOS/docs/cli-v0.15.1.md"
+      ],
+      "literal_mentions": [
+        "novaOS/docs/cli-v0.15.1.md",
+        "novaOS/tests/fixtures/nsh-incidents.patch"
+      ],
+      "mode": "100644",
+      "network_compile_only": [],
+      "next_review": "restore and check readers, citations and frozen profiles before any removal",
+      "original": "0a13fe404f891e7ddf6b88e80aa0db30d312ec5e",
+      "role": "shell",
+      "role_detail": "compiled input",
+      "sha256": "751c8eff8d47ea2e011231d1623aa17c668904cc54975a9928c00d93200a43f3",
+      "static_review": [
+        "components/shell/main.rs",
+        "novaOS/tests/fixtures/nsh-incidents.patch"
+      ]
+    },
+    "components/shell/history.rs": {
+      "blob": "d4e924e7b646ef568d2a2233b506988ad9cbd50c",
+      "bytes": 1436,
+      "compiler_closure": {
+        "aarch64-unknown-none-softfloat": [
+          "nsh"
+        ],
+        "x86_64-unknown-none": [
+          "nsh"
+        ]
+      },
+      "decision": "keep unchanged in 06B",
+      "digest_mentions": [],
+      "import_commit": "b9e283e801f67ebc536d7ae235f768375cd03da3",
+      "linked_from": [],
+      "literal_mentions": [],
+      "mode": "100644",
+      "network_compile_only": [],
+      "next_review": "restore and check readers, citations and frozen profiles before any removal",
+      "original": "0a13fe404f891e7ddf6b88e80aa0db30d312ec5e",
+      "role": "shell",
+      "role_detail": "compiled input",
+      "sha256": "564797dec43bf365067e82e3dbe1fa9a40e0ebe5ff04e26c1c32d64cbc07022c",
+      "static_review": [
+        "components/shell/main.rs"
+      ]
+    },
+    "components/shell/input.rs": {
+      "blob": "cde514ad375c5b943beb3ab94abc943b47f925f2",
+      "bytes": 5084,
+      "compiler_closure": {
+        "aarch64-unknown-none-softfloat": [
+          "nsh"
+        ],
+        "x86_64-unknown-none": [
+          "nsh"
+        ]
+      },
+      "decision": "keep unchanged in 06B",
+      "digest_mentions": [],
+      "import_commit": "b9e283e801f67ebc536d7ae235f768375cd03da3",
+      "linked_from": [
+        "novaOS/docs/validation/nsh-audit-v0.16.3.md"
+      ],
+      "literal_mentions": [
+        "novaOS/docs/validation/nsh-audit-v0.16.3.md"
+      ],
+      "mode": "100644",
+      "network_compile_only": [],
+      "next_review": "restore and check readers, citations and frozen profiles before any removal",
+      "original": "0a13fe404f891e7ddf6b88e80aa0db30d312ec5e",
+      "role": "shell",
+      "role_detail": "compiled input",
+      "sha256": "f0aa41660512fd6441566a4c3bdcb2c72fd77cc218a0024e24357addbb7c4c92",
+      "static_review": [
+        "components/shell/main.rs"
+      ]
+    },
+    "components/shell/journal.rs": {
+      "blob": "fbba493fa4a6ddd49f61fee5831c7d5c8939fc65",
+      "bytes": 11663,
+      "compiler_closure": {
+        "aarch64-unknown-none-softfloat": [
+          "nsh"
+        ],
+        "x86_64-unknown-none": [
+          "nsh"
+        ]
+      },
+      "decision": "keep unchanged in 06B",
+      "digest_mentions": [],
+      "import_commit": "b9e283e801f67ebc536d7ae235f768375cd03da3",
+      "linked_from": [
+        "novaOS/docs/reconciliation-v0300/inventaire-commandes.md"
+      ],
+      "literal_mentions": [
+        "novaOS/docs/reconciliation-v0300/inventaire-commandes.md"
+      ],
+      "mode": "100644",
+      "network_compile_only": [],
+      "next_review": "restore and check readers, citations and frozen profiles before any removal",
+      "original": "0a13fe404f891e7ddf6b88e80aa0db30d312ec5e",
+      "role": "shell",
+      "role_detail": "compiled input",
+      "sha256": "fa33882931354ebf7e8cef55ddb8572aedbb9e9ffc73c18ec39248b907fb7a4c",
+      "static_review": [
+        "components/shell/main.rs"
+      ]
+    },
+    "components/shell/lexer.rs": {
+      "blob": "9a0179fdb5d258fbf96261d35f6aee163487e428",
+      "bytes": 5031,
+      "compiler_closure": {
+        "aarch64-unknown-none-softfloat": [
+          "nsh"
+        ],
+        "x86_64-unknown-none": [
+          "nsh"
+        ]
+      },
+      "decision": "keep unchanged in 06B",
+      "digest_mentions": [],
+      "import_commit": "b9e283e801f67ebc536d7ae235f768375cd03da3",
+      "linked_from": [
+        "novaOS/docs/cli-v0.15.1.md",
+        "novaOS/docs/nsh-scripts-v0.16.0.md"
+      ],
+      "literal_mentions": [
+        "novaOS/docs/cli-v0.15.1.md",
+        "novaOS/docs/nsh-scripts-v0.16.0.md",
+        "novaOS/user/novaauth/service/lancement.patch"
+      ],
+      "mode": "100644",
+      "network_compile_only": [],
+      "next_review": "restore and check readers, citations and frozen profiles before any removal",
+      "original": "0a13fe404f891e7ddf6b88e80aa0db30d312ec5e",
+      "role": "shell",
+      "role_detail": "compiled input",
+      "sha256": "76715b581e0f1881f219536ed556471cc5ef330a3b33673e485683e252827f18",
+      "static_review": [
+        "components/shell/main.rs",
+        "novaOS/user/novaauth/service/lancement.patch"
+      ]
+    },
+    "components/shell/line_editor.rs": {
+      "blob": "f97ea48911db8a20896fb23c0a57963f39c81551",
+      "bytes": 5636,
+      "compiler_closure": {
+        "aarch64-unknown-none-softfloat": [
+          "nsh"
+        ],
+        "x86_64-unknown-none": [
+          "nsh"
+        ]
+      },
+      "decision": "keep unchanged in 06B",
+      "digest_mentions": [],
+      "import_commit": "b9e283e801f67ebc536d7ae235f768375cd03da3",
+      "linked_from": [
+        "novaOS/docs/cli-v0.14.0.md",
+        "novaOS/docs/validation/nsh-audit-v0.16.3.md"
+      ],
+      "literal_mentions": [
+        "novaOS/docs/cli-v0.14.0.md",
+        "novaOS/docs/validation/nsh-audit-v0.16.3.md"
+      ],
+      "mode": "100644",
+      "network_compile_only": [],
+      "next_review": "restore and check readers, citations and frozen profiles before any removal",
+      "original": "0a13fe404f891e7ddf6b88e80aa0db30d312ec5e",
+      "role": "shell",
+      "role_detail": "compiled input",
+      "sha256": "3455f34ee3667013e980f980f762c5970857bb4c5e075398d0f982ceecf2404f",
+      "static_review": [
+        "components/shell/main.rs"
+      ]
+    },
+    "components/shell/main.rs": {
+      "blob": "ecb34078ce34ec29dce6b7cb02f87d699a9004c0",
+      "bytes": 7669,
+      "compiler_closure": {
+        "aarch64-unknown-none-softfloat": [
+          "nsh"
+        ],
+        "x86_64-unknown-none": [
+          "nsh"
+        ]
+      },
+      "decision": "keep unchanged in 06B",
+      "digest_mentions": [],
+      "import_commit": "b9e283e801f67ebc536d7ae235f768375cd03da3",
+      "linked_from": [
+        "novaOS/docs/validation/nsh-audit-v0.16.3.md"
+      ],
+      "literal_mentions": [
+        "components/raccordement/novasdk/consumers.json",
+        "components/raccordement/novasdk/retrait/consumers.json",
+        "components/raccordement/novasdk/retrait/files.json",
+        "novaOS/docs/validation/nsh-audit-v0.16.3.md",
+        "novaOS/user/novaauth/service/exec_admission_profile.py",
+        "novaOS/user/novaauth/service/lancement.patch",
+        "novaOS/user/novaauth/service/session-expiration.patch"
+      ],
+      "mode": "100644",
+      "network_compile_only": [],
+      "next_review": "restore and check readers, citations and frozen profiles before any removal",
+      "original": "0a13fe404f891e7ddf6b88e80aa0db30d312ec5e",
+      "role": "shell",
+      "role_detail": "compiled input",
+      "sha256": "c639f31d69ab96362f0503c44f33ff6cba707d8a713adc9cf7aa08b82d425505",
+      "static_review": [
+        "components/Cargo.toml#nsh",
+        "novaOS/user/novaauth/service/exec_admission_profile.py",
+        "novaOS/user/novaauth/service/lancement.patch",
+        "novaOS/user/novaauth/service/session-expiration.patch"
+      ]
+    },
+    "components/shell/manual.rs": {
+      "blob": "81f7ca6d5ce5e5ca1806a39c8f8c73ddd5da01c4",
+      "bytes": 5548,
+      "compiler_closure": {
+        "aarch64-unknown-none-softfloat": [
+          "nsh"
+        ],
+        "x86_64-unknown-none": [
+          "nsh"
+        ]
+      },
+      "decision": "keep unchanged in 06B",
+      "digest_mentions": [],
+      "import_commit": "b9e283e801f67ebc536d7ae235f768375cd03da3",
+      "linked_from": [
+        "novaOS/docs/documentation-v0.23.0-phase1.md"
+      ],
+      "literal_mentions": [
+        "novaOS/docs/documentation-v0.23.0-phase1.md"
+      ],
+      "mode": "100644",
+      "network_compile_only": [],
+      "next_review": "restore and check readers, citations and frozen profiles before any removal",
+      "original": "0a13fe404f891e7ddf6b88e80aa0db30d312ec5e",
+      "role": "shell",
+      "role_detail": "compiled input",
+      "sha256": "d7d43b5444ecd067392d2cd518c47509a82b715419a8ed0521fb3beda3f3253d",
+      "static_review": [
+        "components/shell/main.rs"
+      ]
+    },
+    "components/shell/netctl.rs": {
+      "blob": "80c82d2d851a68a40a83000eeb3234e90ccf05ee",
+      "bytes": 1793,
+      "compiler_closure": {
+        "aarch64-unknown-none-softfloat": [
+          "nsh"
+        ],
+        "x86_64-unknown-none": [
+          "nsh"
+        ]
+      },
+      "decision": "keep unchanged in 06B",
+      "digest_mentions": [],
+      "import_commit": "b9e283e801f67ebc536d7ae235f768375cd03da3",
+      "linked_from": [],
+      "literal_mentions": [
+        "components/raccordement/novasdk/consumers.json",
+        "components/raccordement/novasdk/retrait/consumers.json"
+      ],
+      "mode": "100644",
+      "network_compile_only": [],
+      "next_review": "restore and check readers, citations and frozen profiles before any removal",
+      "original": "0a13fe404f891e7ddf6b88e80aa0db30d312ec5e",
+      "role": "shell",
+      "role_detail": "compiled input",
+      "sha256": "5691bf54728007debd2bc367feb18b99e59e766e3bc084acd08264999d06d770",
+      "static_review": [
+        "components/shell/main.rs"
+      ]
+    },
+    "components/shell/netctl_command.rs": {
+      "blob": "a88934bf31189775f1089d62c45903c172b137a6",
+      "bytes": 10462,
+      "compiler_closure": {
+        "aarch64-unknown-none-softfloat": [
+          "nsh"
+        ],
+        "x86_64-unknown-none": [
+          "nsh"
+        ]
+      },
+      "decision": "keep unchanged in 06B",
+      "digest_mentions": [],
+      "import_commit": "b9e283e801f67ebc536d7ae235f768375cd03da3",
+      "linked_from": [
+        "novaOS/docs/architecture-ethernet/reseau-configurable.en.md",
+        "novaOS/docs/architecture-ethernet/reseau-configurable.md"
+      ],
+      "literal_mentions": [
+        "components/raccordement/novasdk/consumers.json",
+        "components/raccordement/novasdk/retrait/consumers.json",
+        "novaOS/docs/architecture-ethernet/reseau-configurable.en.md",
+        "novaOS/docs/architecture-ethernet/reseau-configurable.md",
+        "novaOS/user/ethernet/client.rs",
+        "novaOS/user/ethernet/config_app.rs"
+      ],
+      "mode": "100644",
+      "network_compile_only": [
+        "aarch64-unknown-none-softfloat/client",
+        "aarch64-unknown-none-softfloat/config_app",
+        "x86_64-unknown-none/client",
+        "x86_64-unknown-none/config_app"
+      ],
+      "next_review": "restore and check readers, citations and frozen profiles before any removal",
+      "original": "0a13fe404f891e7ddf6b88e80aa0db30d312ec5e",
+      "role": "shell",
+      "role_detail": "compiled input",
+      "sha256": "c7ac4dce8b5c46691f0fd71d7104579f646ef33ac3d7203ff900a5592d99a044",
+      "static_review": [
+        "components/shell/main.rs",
+        "novaOS/user/ethernet/client.rs",
+        "novaOS/user/ethernet/config_app.rs"
+      ]
+    },
+    "components/shell/parser.rs": {
+      "blob": "af8782b5ca948bd3f8e56e71cc7aa1747fa35524",
+      "bytes": 6354,
+      "compiler_closure": {
+        "aarch64-unknown-none-softfloat": [
+          "nsh"
+        ],
+        "x86_64-unknown-none": [
+          "nsh"
+        ]
+      },
+      "decision": "keep unchanged in 06B",
+      "digest_mentions": [],
+      "import_commit": "b9e283e801f67ebc536d7ae235f768375cd03da3",
+      "linked_from": [
+        "novaOS/docs/contrat-flux-arc027-v0.23.x.md",
+        "novaOS/docs/lancement-generique-utilitaires.md",
+        "novaOS/docs/nsh-scripts-v0.16.0.md"
+      ],
+      "literal_mentions": [
+        "novaOS/docs/contrat-flux-arc027-v0.23.x.md",
+        "novaOS/docs/lancement-generique-utilitaires.md",
+        "novaOS/docs/nsh-scripts-v0.16.0.md",
+        "novaOS/user/novaauth/service/lancement.patch"
+      ],
+      "mode": "100644",
+      "network_compile_only": [],
+      "next_review": "restore and check readers, citations and frozen profiles before any removal",
+      "original": "0a13fe404f891e7ddf6b88e80aa0db30d312ec5e",
+      "role": "shell",
+      "role_detail": "compiled input",
+      "sha256": "9f248751d9ccaabcc6ad125ac983070c2898936ae35ff840891b6bef9fb50688",
+      "static_review": [
+        "components/shell/main.rs",
+        "novaOS/user/novaauth/service/lancement.patch"
+      ]
+    },
+    "components/shell/paths.rs": {
+      "blob": "eeafc2d51d4ac253f2ecd6d2572a91fe72201b50",
+      "bytes": 4695,
+      "compiler_closure": {
+        "aarch64-unknown-none-softfloat": [
+          "nsh"
+        ],
+        "x86_64-unknown-none": [
+          "nsh"
+        ]
+      },
+      "decision": "keep unchanged in 06B",
+      "digest_mentions": [],
+      "import_commit": "b9e283e801f67ebc536d7ae235f768375cd03da3",
+      "linked_from": [
+        "novaOS/docs/cli-v0.15.1.md",
+        "novaOS/docs/nsh-scripts-v0.16.0.md",
+        "novaOS/docs/vi-v0.16.0.md",
+        "novaOS/docs/vi-v0.16.4-lecture-groupee.md"
+      ],
+      "literal_mentions": [
+        "novaOS/docs/cli-v0.15.1.md",
+        "novaOS/docs/nsh-scripts-v0.16.0.md",
+        "novaOS/docs/vi-v0.16.0.md",
+        "novaOS/docs/vi-v0.16.4-lecture-groupee.md",
+        "novaOS/tests/fixtures/vi-groupe-seul.patch"
+      ],
+      "mode": "100644",
+      "network_compile_only": [],
+      "next_review": "restore and check readers, citations and frozen profiles before any removal",
+      "original": "0a13fe404f891e7ddf6b88e80aa0db30d312ec5e",
+      "role": "shell",
+      "role_detail": "compiled input",
+      "sha256": "db5737f0f43b7ee4a222387f816bd5620d2bcfe3cfb3a04388955a412eb85fe9",
+      "static_review": [
+        "components/shell/main.rs",
+        "novaOS/tests/fixtures/vi-groupe-seul.patch"
+      ]
+    },
+    "components/shell/redirect_lab.rs": {
+      "blob": "856003ba9eb7d1a14c65a23ea73c84b83df0a049",
+      "bytes": 3161,
+      "compiler_closure": {
+        "aarch64-unknown-none-softfloat": [],
+        "x86_64-unknown-none": []
+      },
+      "decision": "keep unchanged in 06B",
+      "digest_mentions": [],
+      "import_commit": "b9e283e801f67ebc536d7ae235f768375cd03da3",
+      "linked_from": [],
+      "literal_mentions": [],
+      "mode": "100644",
+      "network_compile_only": [],
+      "next_review": "restore and check readers, citations and frozen profiles before any removal",
+      "original": "0a13fe404f891e7ddf6b88e80aa0db30d312ec5e",
+      "role": "shell",
+      "role_detail": "private stream handle probe used by session_auth_lab",
+      "sha256": "35b06b1c2419f15e1ffb169d19637aca46ea751c66f89b7a39efea58af433319",
+      "static_review": [
+        "components/shell/session_auth_lab.rs"
+      ]
+    },
+    "components/shell/screen_input.rs": {
+      "blob": "285328893cc08ed5c90a501a7aea398659440f0e",
+      "bytes": 3771,
+      "compiler_closure": {
+        "aarch64-unknown-none-softfloat": [
+          "nsh"
+        ],
+        "x86_64-unknown-none": [
+          "nsh"
+        ]
+      },
+      "decision": "keep unchanged in 06B",
+      "digest_mentions": [],
+      "import_commit": "b9e283e801f67ebc536d7ae235f768375cd03da3",
+      "linked_from": [
+        "novaOS/docs/documentation-v0.23.0-phase1.md"
+      ],
+      "literal_mentions": [
+        "novaOS/docs/documentation-v0.23.0-phase1.md"
+      ],
+      "mode": "100644",
+      "network_compile_only": [],
+      "next_review": "restore and check readers, citations and frozen profiles before any removal",
+      "original": "0a13fe404f891e7ddf6b88e80aa0db30d312ec5e",
+      "role": "shell",
+      "role_detail": "compiled input",
+      "sha256": "42176b5d3801ccc0ca93fbe5c544e3d8efda4721a9c89dab44a9980b81313f39",
+      "static_review": [
+        "components/shell/main.rs"
+      ]
+    },
+    "components/shell/script.rs": {
+      "blob": "f45311938fd51cac4149f44576ab20f0139b96a0",
+      "bytes": 24483,
+      "compiler_closure": {
+        "aarch64-unknown-none-softfloat": [
+          "nsh"
+        ],
+        "x86_64-unknown-none": [
+          "nsh"
+        ]
+      },
+      "decision": "keep unchanged in 06B",
+      "digest_mentions": [],
+      "import_commit": "b9e283e801f67ebc536d7ae235f768375cd03da3",
+      "linked_from": [
+        "novaOS/docs/documentation-v0.23.0-phase1.md",
+        "novaOS/docs/documentation-v0.23.0-phase2-plan.md",
+        "novaOS/docs/lancement-generique-utilitaires.md",
+        "novaOS/docs/nsh-scripts-v0.16.0.md",
+        "novaOS/docs/reconciliation-v0300/inventaire-commandes.md"
+      ],
+      "literal_mentions": [
+        "novaOS/docs/documentation-v0.23.0-phase1.md",
+        "novaOS/docs/documentation-v0.23.0-phase2-plan.md",
+        "novaOS/docs/lancement-generique-utilitaires.md",
+        "novaOS/docs/nsh-scripts-v0.16.0.md",
+        "novaOS/docs/reconciliation-v0300/inventaire-commandes.md",
+        "novaOS/user/novaauth/service/lancement.patch"
+      ],
+      "mode": "100644",
+      "network_compile_only": [],
+      "next_review": "restore and check readers, citations and frozen profiles before any removal",
+      "original": "0a13fe404f891e7ddf6b88e80aa0db30d312ec5e",
+      "role": "shell",
+      "role_detail": "compiled input",
+      "sha256": "4839df82f181b7499240744e658c0ee017f8ebe48f07c53625c911bdb3e2d15c",
+      "static_review": [
+        "components/shell/main.rs",
+        "novaOS/user/novaauth/service/lancement.patch"
+      ]
+    },
+    "components/shell/selection_vfs_lab.rs": {
+      "blob": "a2264cf7dc1b16a2a4a5961fcea62706009bd8e1",
+      "bytes": 6601,
+      "compiler_closure": {
+        "aarch64-unknown-none-softfloat": [],
+        "x86_64-unknown-none": []
+      },
+      "decision": "keep unchanged in 06B",
+      "digest_mentions": [],
+      "import_commit": "b9e283e801f67ebc536d7ae235f768375cd03da3",
+      "linked_from": [],
+      "literal_mentions": [
+        "novaOS/user/novaauth/service/selection-smp.patch"
+      ],
+      "mode": "100644",
+      "network_compile_only": [],
+      "next_review": "restore and check readers, citations and frozen profiles before any removal",
+      "original": "0a13fe404f891e7ddf6b88e80aa0db30d312ec5e",
+      "role": "shell",
+      "role_detail": "VFS selection probe",
+      "sha256": "07aed9de7acf5fb40255d84c4c8590c953c0a3140685ea9ce1d46c6c665ace38",
+      "static_review": [
+        "novaOS/user/novaauth/service/lancement.patch",
+        "novaOS/user/novaauth/service/selection-smp.patch"
+      ]
+    },
+    "components/shell/services.rs": {
+      "blob": "ff30ae45f5768551d21c5b5b0dddcde1adca3c12",
+      "bytes": 14158,
+      "compiler_closure": {
+        "aarch64-unknown-none-softfloat": [
+          "nsh"
+        ],
+        "x86_64-unknown-none": [
+          "nsh"
+        ]
+      },
+      "decision": "keep unchanged in 06B",
+      "digest_mentions": [],
+      "import_commit": "b9e283e801f67ebc536d7ae235f768375cd03da3",
+      "linked_from": [
+        "novaOS/docs/audit-0220-phase1.md",
+        "novaOS/docs/audit-0220-phase3-stockage.md",
+        "novaOS/docs/capacites-services-v0.22.0.md",
+        "novaOS/docs/reconciliation-v0300/exigences-serveur.md",
+        "novaOS/docs/reconciliation-v0300/inventaire-commandes.md",
+        "novaOS/docs/services-configuration-v0.22.0.md",
+        "novaOS/docs/services-phase3-v0.21.0.md"
+      ],
+      "literal_mentions": [
+        "components/raccordement/novasdk/consumers.json",
+        "components/raccordement/novasdk/retrait/consumers.json",
+        "components/raccordement/novasdk/retrait/files.json",
+        "novaOS/docs/audit-0220-phase1.md",
+        "novaOS/docs/audit-0220-phase3-stockage.md",
+        "novaOS/docs/capacites-services-v0.22.0.md",
+        "novaOS/docs/reconciliation-v0300/exigences-serveur.md",
+        "novaOS/docs/reconciliation-v0300/inventaire-commandes.md",
+        "novaOS/docs/services-configuration-v0.22.0.md",
+        "novaOS/docs/services-phase3-v0.21.0.md"
+      ],
+      "mode": "100644",
+      "network_compile_only": [],
+      "next_review": "restore and check readers, citations and frozen profiles before any removal",
+      "original": "0a13fe404f891e7ddf6b88e80aa0db30d312ec5e",
+      "role": "shell",
+      "role_detail": "compiled input",
+      "sha256": "c07e6ce5d81bc05bb12a8dca6450afcf1ed967adc806ada162b48a693ec80905",
+      "static_review": [
+        "components/shell/main.rs"
+      ]
+    },
+    "components/shell/session_auth_lab.rs": {
+      "blob": "d6e25565fccab516f39fbc3ec42abe957ae64c5f",
+      "bytes": 30445,
+      "compiler_closure": {
+        "aarch64-unknown-none-softfloat": [],
+        "x86_64-unknown-none": []
+      },
+      "decision": "keep unchanged in 06B",
+      "digest_mentions": [],
+      "import_commit": "b9e283e801f67ebc536d7ae235f768375cd03da3",
+      "linked_from": [
+        "novaOS/docs/contrat-plafond-ipc-nsh.md"
+      ],
+      "literal_mentions": [
+        "novaOS/docs/contrat-plafond-ipc-nsh.md",
+        "novaOS/user/novaauth/service/bail.patch",
+        "novaOS/user/novaauth/service/exec_admission_profile.py",
+        "novaOS/user/novaauth/service/lancement.patch",
+        "novaOS/user/novaauth/service/session-expiration.patch"
+      ],
+      "mode": "100644",
+      "network_compile_only": [],
+      "next_review": "restore and check readers, citations and frozen profiles before any removal",
+      "original": "0a13fe404f891e7ddf6b88e80aa0db30d312ec5e",
+      "role": "shell",
+      "role_detail": "authenticated launcher probe",
+      "sha256": "b4d760ec6fa1e9632822715ddcbb8edb3ce4d52bfbb338cdccf4f36ffdf07001",
+      "static_review": [
+        "novaOS/user/novaauth/service/bail.patch",
+        "novaOS/user/novaauth/service/exec_admission_profile.py",
+        "novaOS/user/novaauth/service/lancement.patch",
+        "novaOS/user/novaauth/service/session-expiration.patch"
+      ]
+    },
+    "components/shell/stream_display.rs": {
+      "blob": "dcde0c0978b8859b9be234483505f916761f24e4",
+      "bytes": 2796,
+      "compiler_closure": {
+        "aarch64-unknown-none-softfloat": [],
+        "x86_64-unknown-none": []
+      },
+      "decision": "keep unchanged in 06B",
+      "digest_mentions": [],
+      "import_commit": "b9e283e801f67ebc536d7ae235f768375cd03da3",
+      "linked_from": [],
+      "literal_mentions": [],
+      "mode": "100644",
+      "network_compile_only": [],
+      "next_review": "restore and check readers, citations and frozen profiles before any removal",
+      "original": "0a13fe404f891e7ddf6b88e80aa0db30d312ec5e",
+      "role": "shell",
+      "role_detail": "support for session_auth_lab, not an eighth probe",
+      "sha256": "62aaa5ad7c45494c087acff3124869bb8cccbcbadbe3929c5c45839c392828ac",
+      "static_review": [
+        "novaOS/user/novaauth/service/lancement.patch"
+      ]
+    },
+    "components/shell/transactions_probe.rs": {
+      "blob": "08e99e962603720091e93e6480abfdb681e07753",
+      "bytes": 10900,
+      "compiler_closure": {
+        "aarch64-unknown-none-softfloat": [],
+        "x86_64-unknown-none": []
+      },
+      "decision": "keep unchanged in 06B",
+      "digest_mentions": [],
+      "import_commit": "b9e283e801f67ebc536d7ae235f768375cd03da3",
+      "linked_from": [],
+      "literal_mentions": [],
+      "mode": "100644",
+      "network_compile_only": [],
+      "next_review": "restore and check readers, citations and frozen profiles before any removal",
+      "original": "0a13fe404f891e7ddf6b88e80aa0db30d312ec5e",
+      "role": "shell",
+      "role_detail": "transactions-t3-probe, including dependent profiles",
+      "sha256": "9d18d0bad5d5d48b7349a0a6a61baf3e78ab2f1debc2417c753a787e48b3d73a",
+      "static_review": [
+        "components/shell/main.rs"
+      ]
+    },
+    "components/shell/vi.rs": {
+      "blob": "03b74c12e01d6fb49ef2d76327a17a1f0ad6b2d7",
+      "bytes": 15562,
+      "compiler_closure": {
+        "aarch64-unknown-none-softfloat": [
+          "nsh"
+        ],
+        "x86_64-unknown-none": [
+          "nsh"
+        ]
+      },
+      "decision": "keep unchanged in 06B",
+      "digest_mentions": [],
+      "import_commit": "b9e283e801f67ebc536d7ae235f768375cd03da3",
+      "linked_from": [
+        "novaOS/docs/es-v0.16.6-integration-interfaces.md",
+        "novaOS/docs/registre-abi.md",
+        "novaOS/docs/vi-v0.16.0.md",
+        "novaOS/docs/vi-v0.16.1.md",
+        "novaOS/docs/vi-v0.16.2.md"
+      ],
+      "literal_mentions": [
+        "novaOS/docs/es-v0.16.6-integration-interfaces.md",
+        "novaOS/docs/registre-abi.md",
+        "novaOS/docs/validation/es-v0.16.6-cpu.json",
+        "novaOS/docs/validation/fusion-smp-v0.17.0/diagnostic-incident.json",
+        "novaOS/docs/vi-v0.16.0.md",
+        "novaOS/docs/vi-v0.16.1.md",
+        "novaOS/docs/vi-v0.16.2.md",
+        "novaOS/tests/fixtures/io-0165-contrats.patch",
+        "novaOS/tests/fixtures/io-0165-profil.patch",
+        "novaOS/tests/fixtures/io-0166-course-nom.patch",
+        "novaOS/tests/fixtures/io-0166-negociation.patch",
+        "novaOS/tests/fixtures/io-0166-plages.patch",
+        "novaOS/tests/fixtures/io-0166-prototype.patch",
+        "novaOS/tests/fixtures/vi-conflit-source.patch",
+        "novaOS/tests/fixtures/vi-groupe-seul.patch",
+        "novaOS/tests/fixtures/vi-profil-pages.patch",
+        "novaOS/tests/fixtures/vi-profil.patch"
+      ],
+      "mode": "100644",
+      "network_compile_only": [],
+      "next_review": "restore and check readers, citations and frozen profiles before any removal",
+      "original": "0a13fe404f891e7ddf6b88e80aa0db30d312ec5e",
+      "role": "shell",
+      "role_detail": "compiled input",
+      "sha256": "c25dd4bf07048e2b12fa26086597cb204494f8ea465af49ef7bfd43866b1474c",
+      "static_review": [
+        "components/shell/main.rs",
+        "novaOS/tests/fixtures/io-0165-contrats.patch",
+        "novaOS/tests/fixtures/io-0165-profil.patch",
+        "novaOS/tests/fixtures/io-0166-course-nom.patch",
+        "novaOS/tests/fixtures/io-0166-negociation.patch",
+        "novaOS/tests/fixtures/io-0166-plages.patch",
+        "novaOS/tests/fixtures/io-0166-prototype.patch",
+        "novaOS/tests/fixtures/vi-conflit-source.patch",
+        "novaOS/tests/fixtures/vi-groupe-seul.patch",
+        "novaOS/tests/fixtures/vi-profil-pages.patch",
+        "novaOS/tests/fixtures/vi-profil.patch"
+      ]
+    },
+    "components/shell/vi_source.rs": {
+      "blob": "112b0d88866f955c694cfc9c4638986443a2b816",
+      "bytes": 7047,
+      "compiler_closure": {
+        "aarch64-unknown-none-softfloat": [
+          "nsh"
+        ],
+        "x86_64-unknown-none": [
+          "nsh"
+        ]
+      },
+      "decision": "keep unchanged in 06B",
+      "digest_mentions": [],
+      "import_commit": "b9e283e801f67ebc536d7ae235f768375cd03da3",
+      "linked_from": [
+        "novaOS/docs/es-v0.16.6.md",
+        "novaOS/docs/vi-v0.16.4.md"
+      ],
+      "literal_mentions": [
+        "novaOS/docs/es-v0.16.6.md",
+        "novaOS/docs/validation/es-v0.16.6-cpu.json",
+        "novaOS/docs/vi-v0.16.4.md",
+        "novaOS/tests/fixtures/io-0165-contrats.patch",
+        "novaOS/tests/fixtures/io-0166-prototype.patch"
+      ],
+      "mode": "100644",
+      "network_compile_only": [],
+      "next_review": "restore and check readers, citations and frozen profiles before any removal",
+      "original": "0a13fe404f891e7ddf6b88e80aa0db30d312ec5e",
+      "role": "shell",
+      "role_detail": "compiled input",
+      "sha256": "f440d12d15b3eec8bc1e72c18c0b04c6448f01c4219bd420ce2e6612d7a39892",
+      "static_review": [
+        "components/shell/vi.rs",
+        "novaOS/tests/fixtures/io-0165-contrats.patch",
+        "novaOS/tests/fixtures/io-0166-prototype.patch"
+      ]
+    },
+    "components/vi/buffer.rs": {
+      "blob": "f5e31cd839cbafc77f24c2f18d03f42949302a1f",
+      "bytes": 9272,
+      "compiler_closure": {
+        "aarch64-unknown-none-softfloat": [
+          "vi",
+          "vi_memoire"
+        ],
+        "x86_64-unknown-none": [
+          "vi",
+          "vi_memoire"
+        ]
+      },
+      "decision": "keep unchanged in 06B",
+      "digest_mentions": [],
+      "import_commit": "b9e283e801f67ebc536d7ae235f768375cd03da3",
+      "linked_from": [
+        "novaOS/docs/vi-v0.16.1.md"
+      ],
+      "literal_mentions": [
+        "novaOS/docs/validation/es-v0.16.6-cpu.json",
+        "novaOS/docs/vi-v0.16.1.md",
+        "novaOS/tests/fixtures/io-0166-charge-4m.patch",
+        "novaOS/tests/fixtures/io-0166-charge-classique.patch",
+        "novaOS/tests/fixtures/io-0166-plages.patch",
+        "novaOS/tests/vi_memoire.rs"
+      ],
+      "mode": "100644",
+      "network_compile_only": [],
+      "next_review": "restore and check readers, citations and frozen profiles before any removal",
+      "original": "0a13fe404f891e7ddf6b88e80aa0db30d312ec5e",
+      "role": "shell",
+      "role_detail": "compiled input",
+      "sha256": "4a407ef783717642105b1a3a7a213624433eef64ad1ea41e57bf387d93f4cba2",
+      "static_review": [
+        "components/vi/main.rs",
+        "novaOS/tests/fixtures/io-0166-charge-4m.patch",
+        "novaOS/tests/fixtures/io-0166-charge-classique.patch",
+        "novaOS/tests/fixtures/io-0166-plages.patch",
+        "novaOS/tests/vi_memoire.rs"
+      ]
+    },
+    "components/vi/editor.rs": {
+      "blob": "165b9026268dcd28213256f27a2829bf21e5c51a",
+      "bytes": 8706,
+      "compiler_closure": {
+        "aarch64-unknown-none-softfloat": [
+          "vi"
+        ],
+        "x86_64-unknown-none": [
+          "vi"
+        ]
+      },
+      "decision": "keep unchanged in 06B",
+      "digest_mentions": [],
+      "import_commit": "b9e283e801f67ebc536d7ae235f768375cd03da3",
+      "linked_from": [
+        "novaOS/docs/qualification-stockage-v0.17.0.md",
+        "novaOS/docs/vi-v0.16.1.md"
+      ],
+      "literal_mentions": [
+        "novaOS/docs/qualification-stockage-v0.17.0.md",
+        "novaOS/docs/validation/es-v0.16.6-cpu.json",
+        "novaOS/docs/vi-v0.16.1.md",
+        "novaOS/tests/fixtures/io-0166-plages.patch",
+        "novaOS/tests/fixtures/stockage-0170-reponses.patch"
+      ],
+      "mode": "100644",
+      "network_compile_only": [],
+      "next_review": "restore and check readers, citations and frozen profiles before any removal",
+      "original": "0a13fe404f891e7ddf6b88e80aa0db30d312ec5e",
+      "role": "shell",
+      "role_detail": "compiled input",
+      "sha256": "f34388e43351ae2ca46245f5d6756f28f7197c68c763f5bf0f057535515dfbda",
+      "static_review": [
+        "components/vi/main.rs",
+        "novaOS/tests/fixtures/io-0166-plages.patch",
+        "novaOS/tests/fixtures/stockage-0170-reponses.patch"
+      ]
+    },
+    "components/vi/gap.rs": {
+      "blob": "1bf36340f8624d3f5abdf7b29ac0d08d11d19f77",
+      "bytes": 3820,
+      "compiler_closure": {
+        "aarch64-unknown-none-softfloat": [
+          "vi",
+          "vi_memoire"
+        ],
+        "x86_64-unknown-none": [
+          "vi",
+          "vi_memoire"
+        ]
+      },
+      "decision": "keep unchanged in 06B",
+      "digest_mentions": [],
+      "import_commit": "b9e283e801f67ebc536d7ae235f768375cd03da3",
+      "linked_from": [
+        "novaOS/docs/vi-v0.16.1.md"
+      ],
+      "literal_mentions": [
+        "novaOS/docs/validation/es-v0.16.6-cpu.json",
+        "novaOS/docs/vi-v0.16.1.md",
+        "novaOS/tests/fixtures/io-0166-plages.patch",
+        "novaOS/tests/vi_memoire.rs"
+      ],
+      "mode": "100644",
+      "network_compile_only": [],
+      "next_review": "restore and check readers, citations and frozen profiles before any removal",
+      "original": "0a13fe404f891e7ddf6b88e80aa0db30d312ec5e",
+      "role": "shell",
+      "role_detail": "compiled input",
+      "sha256": "78793ff92827acae49fbcf00b29c85087287d5ff438ade072b53a26f6df8b807",
+      "static_review": [
+        "components/vi/main.rs",
+        "novaOS/tests/fixtures/io-0166-plages.patch",
+        "novaOS/tests/vi_memoire.rs"
+      ]
+    },
+    "components/vi/history.rs": {
+      "blob": "d4951b6c9c859354ded02932884b83d78385cf4f",
+      "bytes": 6726,
+      "compiler_closure": {
+        "aarch64-unknown-none-softfloat": [
+          "vi",
+          "vi_memoire"
+        ],
+        "x86_64-unknown-none": [
+          "vi",
+          "vi_memoire"
+        ]
+      },
+      "decision": "keep unchanged in 06B",
+      "digest_mentions": [],
+      "import_commit": "b9e283e801f67ebc536d7ae235f768375cd03da3",
+      "linked_from": [
+        "novaOS/docs/vi-v0.16.1.md"
+      ],
+      "literal_mentions": [
+        "novaOS/docs/validation/es-v0.16.6-cpu.json",
+        "novaOS/docs/vi-v0.16.1.md",
+        "novaOS/tests/fixtures/io-0166-plages.patch",
+        "novaOS/tests/vi_memoire.rs"
+      ],
+      "mode": "100644",
+      "network_compile_only": [],
+      "next_review": "restore and check readers, citations and frozen profiles before any removal",
+      "original": "0a13fe404f891e7ddf6b88e80aa0db30d312ec5e",
+      "role": "shell",
+      "role_detail": "compiled input",
+      "sha256": "ff0eba303ba4537215e21514dc2facec49e2fa8d7eda6ba7218658aa02bb5a68",
+      "static_review": [
+        "components/vi/main.rs",
+        "novaOS/tests/fixtures/io-0166-plages.patch",
+        "novaOS/tests/vi_memoire.rs"
+      ]
+    },
+    "components/vi/main.rs": {
+      "blob": "aeb1a07feff446cd94adf404763fba7451330801",
+      "bytes": 3771,
+      "compiler_closure": {
+        "aarch64-unknown-none-softfloat": [
+          "vi"
+        ],
+        "x86_64-unknown-none": [
+          "vi"
+        ]
+      },
+      "decision": "keep unchanged in 06B",
+      "digest_mentions": [],
+      "import_commit": "b9e283e801f67ebc536d7ae235f768375cd03da3",
+      "linked_from": [
+        "novaOS/docs/es-v0.16.6-integration-interfaces.md",
+        "novaOS/docs/reconciliation-v0300/inventaire-commandes.md"
+      ],
+      "literal_mentions": [
+        "novaOS/docs/es-v0.16.6-integration-interfaces.md",
+        "novaOS/docs/reconciliation-v0300/inventaire-commandes.md",
+        "novaOS/docs/validation/es-v0.16.6-cpu.json",
+        "novaOS/tests/fixtures/io-0166-negociation.patch",
+        "novaOS/tests/fixtures/io-0166-plages-sonde.patch",
+        "novaOS/tests/fixtures/io-0166-plages.patch",
+        "novaOS/tests/fixtures/io-0166-prototype-sonde.patch",
+        "novaOS/tests/fixtures/io-0166-prototype.patch",
+        "novaOS/tests/fixtures/io-0166-sauvegarde.patch",
+        "novaOS/tests/fixtures/vi-profil-pages.patch",
+        "novaOS/tests/fixtures/vi-profil.patch",
+        "novaOS/tests/novafs_t5/meters.py",
+        "novaOS/tests/novafs_t5/probes.py"
+      ],
+      "mode": "100644",
+      "network_compile_only": [],
+      "next_review": "restore and check readers, citations and frozen profiles before any removal",
+      "original": "0a13fe404f891e7ddf6b88e80aa0db30d312ec5e",
+      "role": "shell",
+      "role_detail": "compiled input",
+      "sha256": "f051450d2a0cc307b14acea550a209ec498dfcb823d12c86c6e5ca7f377c8761",
+      "static_review": [
+        "components/Cargo.toml#vi",
+        "novaOS/tests/fixtures/io-0166-negociation.patch",
+        "novaOS/tests/fixtures/io-0166-plages-sonde.patch",
+        "novaOS/tests/fixtures/io-0166-plages.patch",
+        "novaOS/tests/fixtures/io-0166-prototype-sonde.patch",
+        "novaOS/tests/fixtures/io-0166-prototype.patch",
+        "novaOS/tests/fixtures/io-0166-sauvegarde.patch",
+        "novaOS/tests/fixtures/vi-profil-pages.patch",
+        "novaOS/tests/fixtures/vi-profil.patch",
+        "novaOS/tests/novafs_t5/meters.py",
+        "novaOS/tests/novafs_t5/probes.py"
+      ]
+    },
+    "components/vi/paging.rs": {
+      "blob": "ea7350522cbc73dde5b811e6775713698e49db9e",
+      "bytes": 8534,
+      "compiler_closure": {
+        "aarch64-unknown-none-softfloat": [
+          "vi"
+        ],
+        "x86_64-unknown-none": [
+          "vi"
+        ]
+      },
+      "decision": "keep unchanged in 06B",
+      "digest_mentions": [],
+      "import_commit": "b9e283e801f67ebc536d7ae235f768375cd03da3",
+      "linked_from": [
+        "novaOS/docs/vi-v0.16.4.md"
+      ],
+      "literal_mentions": [
+        "novaOS/docs/validation/es-v0.16.6-cpu.json",
+        "novaOS/docs/vi-v0.16.4.md",
+        "novaOS/tests/fixtures/io-0166-plages.patch",
+        "novaOS/tests/fixtures/vi-profil-pages.patch"
+      ],
+      "mode": "100644",
+      "network_compile_only": [],
+      "next_review": "restore and check readers, citations and frozen profiles before any removal",
+      "original": "0a13fe404f891e7ddf6b88e80aa0db30d312ec5e",
+      "role": "shell",
+      "role_detail": "compiled input",
+      "sha256": "65cfaad3fab8a2fd8059ff4eaa16e9e2aeb9a9b232faba03a33758f16a86d209",
+      "static_review": [
+        "components/vi/main.rs",
+        "novaOS/tests/fixtures/io-0166-plages.patch",
+        "novaOS/tests/fixtures/vi-profil-pages.patch"
+      ]
+    },
+    "components/vi/screen.rs": {
+      "blob": "2604af27475d22eb95a498e3731663afa2627715",
+      "bytes": 7899,
+      "compiler_closure": {
+        "aarch64-unknown-none-softfloat": [
+          "vi"
+        ],
+        "x86_64-unknown-none": [
+          "vi"
+        ]
+      },
+      "decision": "keep unchanged in 06B",
+      "digest_mentions": [],
+      "import_commit": "b9e283e801f67ebc536d7ae235f768375cd03da3",
+      "linked_from": [
+        "novaOS/docs/vi-v0.16.2.md",
+        "novaOS/docs/vi-v0.16.4-lecture-groupee.md"
+      ],
+      "literal_mentions": [
+        "novaOS/docs/validation/es-v0.16.6-cpu.json",
+        "novaOS/docs/vi-v0.16.2.md",
+        "novaOS/docs/vi-v0.16.4-lecture-groupee.md",
+        "novaOS/tests/fixtures/io-0166-invite.patch"
+      ],
+      "mode": "100644",
+      "network_compile_only": [],
+      "next_review": "restore and check readers, citations and frozen profiles before any removal",
+      "original": "0a13fe404f891e7ddf6b88e80aa0db30d312ec5e",
+      "role": "shell",
+      "role_detail": "compiled input",
+      "sha256": "ed6ee76b7be324ab0076f5ab54f490f93eea5b29eb9cf7f4ea4a4db93bafcb72",
+      "static_review": [
+        "components/vi/main.rs",
+        "novaOS/tests/fixtures/io-0166-invite.patch"
+      ]
+    },
+    "components/vi/terminal.rs": {
+      "blob": "17828827d6525293d4445a59767143eb19368e29",
+      "bytes": 5336,
+      "compiler_closure": {
+        "aarch64-unknown-none-softfloat": [
+          "vi"
+        ],
+        "x86_64-unknown-none": [
+          "vi"
+        ]
+      },
+      "decision": "keep unchanged in 06B",
+      "digest_mentions": [],
+      "import_commit": "b9e283e801f67ebc536d7ae235f768375cd03da3",
+      "linked_from": [],
+      "literal_mentions": [
+        "novaOS/docs/validation/es-v0.16.6-cpu.json",
+        "novaOS/tests/fixtures/io-0166-charge-4m.patch",
+        "novaOS/tests/fixtures/io-0166-charge-classique.patch",
+        "novaOS/tests/fixtures/io-0166-invite.patch",
+        "novaOS/tests/fixtures/vi-profil-pages.patch",
+        "novaOS/tests/fixtures/vi-profil.patch"
+      ],
+      "mode": "100644",
+      "network_compile_only": [],
+      "next_review": "restore and check readers, citations and frozen profiles before any removal",
+      "original": "0a13fe404f891e7ddf6b88e80aa0db30d312ec5e",
+      "role": "shell",
+      "role_detail": "compiled input",
+      "sha256": "820572b2263c3086335056b4cc98195d0bec08c7c6ca28a372b7a8ccf6276854",
+      "static_review": [
+        "components/vi/main.rs",
+        "novaOS/tests/fixtures/io-0166-charge-4m.patch",
+        "novaOS/tests/fixtures/io-0166-charge-classique.patch",
+        "novaOS/tests/fixtures/io-0166-invite.patch",
+        "novaOS/tests/fixtures/vi-profil-pages.patch",
+        "novaOS/tests/fixtures/vi-profil.patch"
+      ]
+    },
+    "novaOS/tests/vi_memoire.rs": {
+      "blob": "3e6707fe0b070384394b1d8dc6f021fb505ff14e",
+      "bytes": 7791,
+      "compiler_closure": {
+        "aarch64-unknown-none-softfloat": [
+          "vi_memoire"
+        ],
+        "x86_64-unknown-none": [
+          "vi_memoire"
+        ]
+      },
+      "decision": "keep unchanged in 06B",
+      "digest_mentions": [],
+      "import_commit": "b9e283e801f67ebc536d7ae235f768375cd03da3",
+      "linked_from": [
+        "novaOS/docs/vi-v0.16.1.md"
+      ],
+      "literal_mentions": [
+        "novaOS/docs/validation/es-v0.16.6-cpu.json",
+        "novaOS/tests/fixtures/io-0166-plages.patch"
+      ],
+      "mode": "100644",
+      "network_compile_only": [],
+      "next_review": "restore and check readers, citations and frozen profiles before any removal",
+      "original": "0a13fe404f891e7ddf6b88e80aa0db30d312ec5e",
+      "role": "shell",
+      "role_detail": "compiled input",
+      "sha256": "e2bd79555c1b527d202d33dae5299cf35d2529d0f5ab5f20fe9982b157b92732",
+      "static_review": [
+        "novaOS/Makefile",
+        "novaOS/Makefile#vi-memoire-test",
+        "novaOS/tests/fixtures/io-0166-plages.patch"
+      ]
+    }
+  },
+  "limits": "Static leads include inactive profiles and incidental mentions. Only dep-info measures compiled inputs. See report for dynamic, historical and suspended consumers.",
+  "linked_documents": {
+    "novaOS/docs/architecture-ethernet/reseau-configurable.en.md": {
+      "digest_mentions": [
+        "components/raccordement/novasdk/retrait/SHA256SUMS"
+      ],
+      "historical_url": "https://github.com/NaviStorm/NovaOS/blob/0a13fe404f891e7ddf6b88e80aa0db30d312ec5e/novaOS/docs/architecture-ethernet/reseau-configurable.en.md",
+      "sha256": "ff417292d4cb7c8f93e6ccdb621c7c1fd9941a1afce6e54ca649802a7d229c97"
+    },
+    "novaOS/docs/architecture-ethernet/reseau-configurable.md": {
+      "digest_mentions": [
+        "components/raccordement/novasdk/retrait/SHA256SUMS"
+      ],
+      "historical_url": "https://github.com/NaviStorm/NovaOS/blob/0a13fe404f891e7ddf6b88e80aa0db30d312ec5e/novaOS/docs/architecture-ethernet/reseau-configurable.md",
+      "sha256": "12f10272cc0ac39198ce555c8e422680c3b00b9964acb53ffac1244de4fee8b3"
+    },
+    "novaOS/docs/audit-0220-phase1.md": {
+      "digest_mentions": [
+        "components/raccordement/novakernel/retrait/SHA256SUMS"
+      ],
+      "historical_url": "https://github.com/NaviStorm/NovaOS/blob/0a13fe404f891e7ddf6b88e80aa0db30d312ec5e/novaOS/docs/audit-0220-phase1.md",
+      "sha256": "5dd53ed77482b1f797d15eb9b70a6065362873b5740054a95f591aa927aa14a7"
+    },
+    "novaOS/docs/audit-0220-phase3-stockage.md": {
+      "digest_mentions": [
+        "components/raccordement/novakernel/retrait/links.json",
+        "components/raccordement/novasdk/retrait/SHA256SUMS"
+      ],
+      "historical_url": "https://github.com/NaviStorm/NovaOS/blob/0a13fe404f891e7ddf6b88e80aa0db30d312ec5e/novaOS/docs/audit-0220-phase3-stockage.md",
+      "sha256": "753fddcd9acbc5c6706cd20d525a8571bac72f2060d90afcb465525748a54924"
+    },
+    "novaOS/docs/bail-elf-reauthentification-v0.24.0.md": {
+      "digest_mentions": [],
+      "historical_url": "https://github.com/NaviStorm/NovaOS/blob/0a13fe404f891e7ddf6b88e80aa0db30d312ec5e/novaOS/docs/bail-elf-reauthentification-v0.24.0.md",
+      "sha256": "4fff4f53335933b95b3499435528475067369cc8ee1d7c747579c859b32b563d"
+    },
+    "novaOS/docs/capacites-services-v0.22.0.md": {
+      "digest_mentions": [
+        "components/raccordement/novakernel/retrait/links.json",
+        "components/raccordement/novasdk/retrait/SHA256SUMS"
+      ],
+      "historical_url": "https://github.com/NaviStorm/NovaOS/blob/0a13fe404f891e7ddf6b88e80aa0db30d312ec5e/novaOS/docs/capacites-services-v0.22.0.md",
+      "sha256": "18c74e8f08b63d28a4f4478d5b21486a531d2a5914bb82822908f84b634efd89"
+    },
+    "novaOS/docs/cli-v0.14.0.md": {
+      "digest_mentions": [
+        "components/raccordement/novakernel/retrait/SHA256SUMS"
+      ],
+      "historical_url": "https://github.com/NaviStorm/NovaOS/blob/0a13fe404f891e7ddf6b88e80aa0db30d312ec5e/novaOS/docs/cli-v0.14.0.md",
+      "sha256": "fffb02f3452fff34af08e16d00707ed3b4fecbf8bd2bc220d113db618c4d574c"
+    },
+    "novaOS/docs/cli-v0.15.1.md": {
+      "digest_mentions": [
+        "components/raccordement/novakernel/retrait/links.json",
+        "components/raccordement/novasdk/retrait/SHA256SUMS"
+      ],
+      "historical_url": "https://github.com/NaviStorm/NovaOS/blob/0a13fe404f891e7ddf6b88e80aa0db30d312ec5e/novaOS/docs/cli-v0.15.1.md",
+      "sha256": "0baa9249018620260ed46ca7eecdade66e70c6389866a1a42e2a66e9c8881f22"
+    },
+    "novaOS/docs/contrat-flux-arc027-v0.23.x.md": {
+      "digest_mentions": [
+        "components/raccordement/novakernel/retrait/links.json",
+        "components/raccordement/novasdk/retrait/SHA256SUMS"
+      ],
+      "historical_url": "https://github.com/NaviStorm/NovaOS/blob/0a13fe404f891e7ddf6b88e80aa0db30d312ec5e/novaOS/docs/contrat-flux-arc027-v0.23.x.md",
+      "sha256": "c9a7c5513a5aa0eaefb6e377adf2fda9d12f02eec8590bc72523c480e840c78b"
+    },
+    "novaOS/docs/contrat-plafond-ipc-nsh.md": {
+      "digest_mentions": [
+        "components/raccordement/novakernel/retrait/SHA256SUMS"
+      ],
+      "historical_url": "https://github.com/NaviStorm/NovaOS/blob/0a13fe404f891e7ddf6b88e80aa0db30d312ec5e/novaOS/docs/contrat-plafond-ipc-nsh.md",
+      "sha256": "be26ee2e8e3a25af0eb59584fea9ca86bf86d850de71b4abb9787e3135296d91"
+    },
+    "novaOS/docs/diagnostic-racines-ipc-0240.md": {
+      "digest_mentions": [
+        "components/raccordement/novakernel/retrait/SHA256SUMS"
+      ],
+      "historical_url": "https://github.com/NaviStorm/NovaOS/blob/0a13fe404f891e7ddf6b88e80aa0db30d312ec5e/novaOS/docs/diagnostic-racines-ipc-0240.md",
+      "sha256": "067eb9fe6a69e0a6fed00f740a497f57324d73b55ba738ffa2446bb518a71ae5"
+    },
+    "novaOS/docs/documentation-v0.23.0-phase1.md": {
+      "digest_mentions": [
+        "components/raccordement/novakernel/retrait/SHA256SUMS"
+      ],
+      "historical_url": "https://github.com/NaviStorm/NovaOS/blob/0a13fe404f891e7ddf6b88e80aa0db30d312ec5e/novaOS/docs/documentation-v0.23.0-phase1.md",
+      "sha256": "2b96d5bd338cd0bf6b75ef03bd27f4b94eb077eae5d869161af8ee7408ffed70"
+    },
+    "novaOS/docs/documentation-v0.23.0-phase2-plan.md": {
+      "digest_mentions": [],
+      "historical_url": "https://github.com/NaviStorm/NovaOS/blob/0a13fe404f891e7ddf6b88e80aa0db30d312ec5e/novaOS/docs/documentation-v0.23.0-phase2-plan.md",
+      "sha256": "6598f703e48529176310d6bbf40aa88cb2691c9994e84b83d0b1da5e48f02f22"
+    },
+    "novaOS/docs/es-v0.16.6-integration-interfaces.md": {
+      "digest_mentions": [
+        "components/raccordement/novakernel/retrait/links.json",
+        "components/raccordement/novasdk/retrait/SHA256SUMS"
+      ],
+      "historical_url": "https://github.com/NaviStorm/NovaOS/blob/0a13fe404f891e7ddf6b88e80aa0db30d312ec5e/novaOS/docs/es-v0.16.6-integration-interfaces.md",
+      "sha256": "566d35f5cb6ad562eac9e833047d22fef57b3ca3022f27660be5a93e6f32d785"
+    },
+    "novaOS/docs/es-v0.16.6.md": {
+      "digest_mentions": [
+        "components/raccordement/novakernel/retrait/links.json",
+        "components/raccordement/novasdk/retrait/SHA256SUMS"
+      ],
+      "historical_url": "https://github.com/NaviStorm/NovaOS/blob/0a13fe404f891e7ddf6b88e80aa0db30d312ec5e/novaOS/docs/es-v0.16.6.md",
+      "sha256": "86b32986cab7b6726ff11d3816da6a14d16f3ca54165584989e380037d22fcc5"
+    },
+    "novaOS/docs/lancement-generique-utilitaires.md": {
+      "digest_mentions": [
+        "components/raccordement/novakernel/retrait/links.json",
+        "components/raccordement/novasdk/retrait/SHA256SUMS"
+      ],
+      "historical_url": "https://github.com/NaviStorm/NovaOS/blob/0a13fe404f891e7ddf6b88e80aa0db30d312ec5e/novaOS/docs/lancement-generique-utilitaires.md",
+      "sha256": "d305c965774b309fec5e086eee04d7c0b37dcb71f39d92c70bb534e2a65ed1ad"
+    },
+    "novaOS/docs/nsh-scripts-v0.16.0.md": {
+      "digest_mentions": [
+        "components/raccordement/novasdk/retrait/SHA256SUMS"
+      ],
+      "historical_url": "https://github.com/NaviStorm/NovaOS/blob/0a13fe404f891e7ddf6b88e80aa0db30d312ec5e/novaOS/docs/nsh-scripts-v0.16.0.md",
+      "sha256": "7131e16373a81413f385f002f36c56d6257c898944ee5e1639a28b917abb081e"
+    },
+    "novaOS/docs/pipe-head-v0.23.x.md": {
+      "digest_mentions": [
+        "components/raccordement/novakernel/retrait/SHA256SUMS"
+      ],
+      "historical_url": "https://github.com/NaviStorm/NovaOS/blob/0a13fe404f891e7ddf6b88e80aa0db30d312ec5e/novaOS/docs/pipe-head-v0.23.x.md",
+      "sha256": "96c9f110fcd25e9493fdf96d8150da38eb34f3547d472533ef9f4a348c4ace9c"
+    },
+    "novaOS/docs/pipe-natif-v0.23.x.md": {
+      "digest_mentions": [
+        "components/raccordement/novakernel/retrait/links.json",
+        "components/raccordement/novasdk/retrait/SHA256SUMS"
+      ],
+      "historical_url": "https://github.com/NaviStorm/NovaOS/blob/0a13fe404f891e7ddf6b88e80aa0db30d312ec5e/novaOS/docs/pipe-natif-v0.23.x.md",
+      "sha256": "23f4191bc87badc8001567589470f621740121618c43033ea98b98ffed451db3"
+    },
+    "novaOS/docs/qualification-stockage-v0.17.0.md": {
+      "digest_mentions": [
+        "components/raccordement/novakernel/retrait/SHA256SUMS"
+      ],
+      "historical_url": "https://github.com/NaviStorm/NovaOS/blob/0a13fe404f891e7ddf6b88e80aa0db30d312ec5e/novaOS/docs/qualification-stockage-v0.17.0.md",
+      "sha256": "8e6335b8fc7eaf3846b83e8a5ecde77d2ddbefa4c84add7474270ce178f85e02"
+    },
+    "novaOS/docs/reconciliation-v0300/applications.md": {
+      "digest_mentions": [
+        "components/raccordement/novakernel/retrait/links.json",
+        "components/raccordement/novasdk/retrait/SHA256SUMS"
+      ],
+      "historical_url": "https://github.com/NaviStorm/NovaOS/blob/0a13fe404f891e7ddf6b88e80aa0db30d312ec5e/novaOS/docs/reconciliation-v0300/applications.md",
+      "sha256": "e6518c920c4b9ae31bf582920a0ad643e8a23c0446d5fb1a6521a59b6848d65d"
+    },
+    "novaOS/docs/reconciliation-v0300/exigences-serveur.md": {
+      "digest_mentions": [],
+      "historical_url": "https://github.com/NaviStorm/NovaOS/blob/0a13fe404f891e7ddf6b88e80aa0db30d312ec5e/novaOS/docs/reconciliation-v0300/exigences-serveur.md",
+      "sha256": "38205f5478acd59fe08e4240545304bef708448e753d1ca522473faedaa30161"
+    },
+    "novaOS/docs/reconciliation-v0300/inventaire-commandes.md": {
+      "digest_mentions": [
+        "components/raccordement/novakernel/retrait/SHA256SUMS"
+      ],
+      "historical_url": "https://github.com/NaviStorm/NovaOS/blob/0a13fe404f891e7ddf6b88e80aa0db30d312ec5e/novaOS/docs/reconciliation-v0300/inventaire-commandes.md",
+      "sha256": "fb3770749999b969d07e84dbace44c11d20731fe856bcb7a99b1941e2aa10ae0"
+    },
+    "novaOS/docs/registre-abi.md": {
+      "digest_mentions": [
+        "components/raccordement/novakernel/retrait/links.json",
+        "components/raccordement/novasdk/retrait/SHA256SUMS"
+      ],
+      "historical_url": "https://github.com/NaviStorm/NovaOS/blob/0a13fe404f891e7ddf6b88e80aa0db30d312ec5e/novaOS/docs/registre-abi.md",
+      "sha256": "ab430a2102986766bff735818f8c651e844c3846b3942a11f0f7aa5459326b6a"
+    },
+    "novaOS/docs/services-configuration-v0.22.0.md": {
+      "digest_mentions": [
+        "components/raccordement/novakernel/retrait/SHA256SUMS"
+      ],
+      "historical_url": "https://github.com/NaviStorm/NovaOS/blob/0a13fe404f891e7ddf6b88e80aa0db30d312ec5e/novaOS/docs/services-configuration-v0.22.0.md",
+      "sha256": "3b9c4ed2b9717b8fb1efc9af960a11c19b4ba4db48c56fe82d0fc3fa3b8c667b"
+    },
+    "novaOS/docs/services-phase3-v0.21.0.md": {
+      "digest_mentions": [
+        "components/raccordement/novakernel/retrait/links.json",
+        "components/raccordement/novasdk/retrait/SHA256SUMS"
+      ],
+      "historical_url": "https://github.com/NaviStorm/NovaOS/blob/0a13fe404f891e7ddf6b88e80aa0db30d312ec5e/novaOS/docs/services-phase3-v0.21.0.md",
+      "sha256": "79856c4e95cdc4dc793aa65cfac72762c9447ee901653f15345c44723392689d"
+    },
+    "novaOS/docs/validation/nsh-audit-v0.16.3.md": {
+      "digest_mentions": [],
+      "historical_url": "https://github.com/NaviStorm/NovaOS/blob/0a13fe404f891e7ddf6b88e80aa0db30d312ec5e/novaOS/docs/validation/nsh-audit-v0.16.3.md",
+      "sha256": "3feb07c93c0d538bfdf953f306bd1303377d14d744b0393c5192e468f6e3c056"
+    },
+    "novaOS/docs/vi-v0.16.0.md": {
+      "digest_mentions": [
+        "components/raccordement/novasdk/retrait/SHA256SUMS"
+      ],
+      "historical_url": "https://github.com/NaviStorm/NovaOS/blob/0a13fe404f891e7ddf6b88e80aa0db30d312ec5e/novaOS/docs/vi-v0.16.0.md",
+      "sha256": "2df0fddde5a01ee92ac333341f64602f5c9e6ad870543c95e73c4c74bd721b04"
+    },
+    "novaOS/docs/vi-v0.16.1.md": {
+      "digest_mentions": [
+        "components/raccordement/novasdk/retrait/SHA256SUMS"
+      ],
+      "historical_url": "https://github.com/NaviStorm/NovaOS/blob/0a13fe404f891e7ddf6b88e80aa0db30d312ec5e/novaOS/docs/vi-v0.16.1.md",
+      "sha256": "473c7d9cdf5dee975210b24a4836598e7f2141c68933b65649342117ba18d9b8"
+    },
+    "novaOS/docs/vi-v0.16.2.md": {
+      "digest_mentions": [
+        "components/raccordement/novasdk/retrait/SHA256SUMS"
+      ],
+      "historical_url": "https://github.com/NaviStorm/NovaOS/blob/0a13fe404f891e7ddf6b88e80aa0db30d312ec5e/novaOS/docs/vi-v0.16.2.md",
+      "sha256": "91b9c5b88d9eb1887a0d5f61af0d073466d964f03dcf51577d120a9c9760562d"
+    },
+    "novaOS/docs/vi-v0.16.4-lecture-groupee.md": {
+      "digest_mentions": [
+        "components/raccordement/novasdk/retrait/SHA256SUMS"
+      ],
+      "historical_url": "https://github.com/NaviStorm/NovaOS/blob/0a13fe404f891e7ddf6b88e80aa0db30d312ec5e/novaOS/docs/vi-v0.16.4-lecture-groupee.md",
+      "sha256": "e423ce7ed6bbc3fa994229bd1d46087c433758a6de77805e1a3259c08efa217d"
+    },
+    "novaOS/docs/vi-v0.16.4.md": {
+      "digest_mentions": [],
+      "historical_url": "https://github.com/NaviStorm/NovaOS/blob/0a13fe404f891e7ddf6b88e80aa0db30d312ec5e/novaOS/docs/vi-v0.16.4.md",
+      "sha256": "9d8949fd32b84f49618ff11ce2ff714b94a68b36115e6ac489b012e0e6843ae0"
+    }
+  },
+  "links": [
+    {
+      "document": "novaOS/docs/architecture-ethernet/reseau-configurable.en.md",
+      "line": 18,
+      "original": "../../../components/shell/netctl_command.rs",
+      "review_url": "https://github.com/NovaOS-Foundation/NovaShell/blob/b9e283e801f67ebc536d7ae235f768375cd03da3/components/shell/netctl_command.rs",
+      "target": "components/shell/netctl_command.rs"
+    },
+    {
+      "document": "novaOS/docs/architecture-ethernet/reseau-configurable.md",
+      "line": 18,
+      "original": "../../../components/shell/netctl_command.rs",
+      "review_url": "https://github.com/NovaOS-Foundation/NovaShell/blob/b9e283e801f67ebc536d7ae235f768375cd03da3/components/shell/netctl_command.rs",
+      "target": "components/shell/netctl_command.rs"
+    },
+    {
+      "document": "novaOS/docs/audit-0220-phase1.md",
+      "line": 13,
+      "original": "../../components/shell/services.rs",
+      "review_url": "https://github.com/NovaOS-Foundation/NovaShell/blob/b9e283e801f67ebc536d7ae235f768375cd03da3/components/shell/services.rs",
+      "target": "components/shell/services.rs"
+    },
+    {
+      "document": "novaOS/docs/audit-0220-phase1.md",
+      "line": 18,
+      "original": "../../components/shell/services.rs",
+      "review_url": "https://github.com/NovaOS-Foundation/NovaShell/blob/b9e283e801f67ebc536d7ae235f768375cd03da3/components/shell/services.rs",
+      "target": "components/shell/services.rs"
+    },
+    {
+      "document": "novaOS/docs/audit-0220-phase1.md",
+      "line": 20,
+      "original": "../../components/shell/services.rs",
+      "review_url": "https://github.com/NovaOS-Foundation/NovaShell/blob/b9e283e801f67ebc536d7ae235f768375cd03da3/components/shell/services.rs",
+      "target": "components/shell/services.rs"
+    },
+    {
+      "document": "novaOS/docs/audit-0220-phase3-stockage.md",
+      "line": 12,
+      "original": "../../components/shell/services.rs",
+      "review_url": "https://github.com/NovaOS-Foundation/NovaShell/blob/b9e283e801f67ebc536d7ae235f768375cd03da3/components/shell/services.rs",
+      "target": "components/shell/services.rs"
+    },
+    {
+      "document": "novaOS/docs/audit-0220-phase3-stockage.md",
+      "line": 29,
+      "original": "../../components/shell/services.rs",
+      "review_url": "https://github.com/NovaOS-Foundation/NovaShell/blob/b9e283e801f67ebc536d7ae235f768375cd03da3/components/shell/services.rs",
+      "target": "components/shell/services.rs"
+    },
+    {
+      "document": "novaOS/docs/bail-elf-reauthentification-v0.24.0.md",
+      "line": 23,
+      "original": "../../components/shell/bail_client_lab.rs",
+      "review_url": "https://github.com/NovaOS-Foundation/NovaShell/blob/b9e283e801f67ebc536d7ae235f768375cd03da3/components/shell/bail_client_lab.rs",
+      "target": "components/shell/bail_client_lab.rs"
+    },
+    {
+      "document": "novaOS/docs/capacites-services-v0.22.0.md",
+      "line": 34,
+      "original": "../../components/shell/services.rs",
+      "review_url": "https://github.com/NovaOS-Foundation/NovaShell/blob/b9e283e801f67ebc536d7ae235f768375cd03da3/components/shell/services.rs",
+      "target": "components/shell/services.rs"
+    },
+    {
+      "document": "novaOS/docs/cli-v0.14.0.md",
+      "line": 21,
+      "original": "../../components/shell/capabilities.rs",
+      "review_url": "https://github.com/NovaOS-Foundation/NovaShell/blob/b9e283e801f67ebc536d7ae235f768375cd03da3/components/shell/capabilities.rs",
+      "target": "components/shell/capabilities.rs"
+    },
+    {
+      "document": "novaOS/docs/cli-v0.14.0.md",
+      "line": 54,
+      "original": "../../components/shell/line_editor.rs",
+      "review_url": "https://github.com/NovaOS-Foundation/NovaShell/blob/b9e283e801f67ebc536d7ae235f768375cd03da3/components/shell/line_editor.rs",
+      "target": "components/shell/line_editor.rs"
+    },
+    {
+      "document": "novaOS/docs/cli-v0.14.0.md",
+      "line": 54,
+      "original": "../../components/shell/aliases.rs",
+      "review_url": "https://github.com/NovaOS-Foundation/NovaShell/blob/b9e283e801f67ebc536d7ae235f768375cd03da3/components/shell/aliases.rs",
+      "target": "components/shell/aliases.rs"
+    },
+    {
+      "document": "novaOS/docs/cli-v0.15.1.md",
+      "line": 7,
+      "original": "../../components/shell/paths.rs",
+      "review_url": "https://github.com/NovaOS-Foundation/NovaShell/blob/b9e283e801f67ebc536d7ae235f768375cd03da3/components/shell/paths.rs",
+      "target": "components/shell/paths.rs"
+    },
+    {
+      "document": "novaOS/docs/cli-v0.15.1.md",
+      "line": 23,
+      "original": "../../components/shell/lexer.rs",
+      "review_url": "https://github.com/NovaOS-Foundation/NovaShell/blob/b9e283e801f67ebc536d7ae235f768375cd03da3/components/shell/lexer.rs",
+      "target": "components/shell/lexer.rs"
+    },
+    {
+      "document": "novaOS/docs/cli-v0.15.1.md",
+      "line": 23,
+      "original": "../../components/shell/glob.rs",
+      "review_url": "https://github.com/NovaOS-Foundation/NovaShell/blob/b9e283e801f67ebc536d7ae235f768375cd03da3/components/shell/glob.rs",
+      "target": "components/shell/glob.rs"
+    },
+    {
+      "document": "novaOS/docs/cli-v0.15.1.md",
+      "line": 34,
+      "original": "../../components/shell/capabilities.rs",
+      "review_url": "https://github.com/NovaOS-Foundation/NovaShell/blob/b9e283e801f67ebc536d7ae235f768375cd03da3/components/shell/capabilities.rs",
+      "target": "components/shell/capabilities.rs"
+    },
+    {
+      "document": "novaOS/docs/cli-v0.15.1.md",
+      "line": 229,
+      "original": "../../components/shell/capabilities.rs",
+      "review_url": "https://github.com/NovaOS-Foundation/NovaShell/blob/b9e283e801f67ebc536d7ae235f768375cd03da3/components/shell/capabilities.rs",
+      "target": "components/shell/capabilities.rs"
+    },
+    {
+      "document": "novaOS/docs/cli-v0.15.1.md",
+      "line": 295,
+      "original": "../../components/shell/lexer.rs",
+      "review_url": "https://github.com/NovaOS-Foundation/NovaShell/blob/b9e283e801f67ebc536d7ae235f768375cd03da3/components/shell/lexer.rs",
+      "target": "components/shell/lexer.rs"
+    },
+    {
+      "document": "novaOS/docs/contrat-flux-arc027-v0.23.x.md",
+      "line": 21,
+      "original": "../../components/shell/executor.rs",
+      "review_url": "https://github.com/NovaOS-Foundation/NovaShell/blob/b9e283e801f67ebc536d7ae235f768375cd03da3/components/shell/executor.rs",
+      "target": "components/shell/executor.rs"
+    },
+    {
+      "document": "novaOS/docs/contrat-flux-arc027-v0.23.x.md",
+      "line": 57,
+      "original": "../../components/shell/parser.rs",
+      "review_url": "https://github.com/NovaOS-Foundation/NovaShell/blob/b9e283e801f67ebc536d7ae235f768375cd03da3/components/shell/parser.rs",
+      "target": "components/shell/parser.rs"
+    },
+    {
+      "document": "novaOS/docs/contrat-plafond-ipc-nsh.md",
+      "line": 17,
+      "original": "../../components/shell/capabilities.rs",
+      "review_url": "https://github.com/NovaOS-Foundation/NovaShell/blob/b9e283e801f67ebc536d7ae235f768375cd03da3/components/shell/capabilities.rs",
+      "target": "components/shell/capabilities.rs"
+    },
+    {
+      "document": "novaOS/docs/contrat-plafond-ipc-nsh.md",
+      "line": 17,
+      "original": "../../components/shell/executor.rs",
+      "review_url": "https://github.com/NovaOS-Foundation/NovaShell/blob/b9e283e801f67ebc536d7ae235f768375cd03da3/components/shell/executor.rs",
+      "target": "components/shell/executor.rs"
+    },
+    {
+      "document": "novaOS/docs/contrat-plafond-ipc-nsh.md",
+      "line": 23,
+      "original": "../../components/shell/session_auth_lab.rs",
+      "review_url": "https://github.com/NovaOS-Foundation/NovaShell/blob/b9e283e801f67ebc536d7ae235f768375cd03da3/components/shell/session_auth_lab.rs",
+      "target": "components/shell/session_auth_lab.rs"
+    },
+    {
+      "document": "novaOS/docs/diagnostic-racines-ipc-0240.md",
+      "line": 23,
+      "original": "../../components/shell/capabilities.rs",
+      "review_url": "https://github.com/NovaOS-Foundation/NovaShell/blob/b9e283e801f67ebc536d7ae235f768375cd03da3/components/shell/capabilities.rs",
+      "target": "components/shell/capabilities.rs"
+    },
+    {
+      "document": "novaOS/docs/documentation-v0.23.0-phase1.md",
+      "line": 15,
+      "original": "../../components/shell/script.rs",
+      "review_url": "https://github.com/NovaOS-Foundation/NovaShell/blob/b9e283e801f67ebc536d7ae235f768375cd03da3/components/shell/script.rs",
+      "target": "components/shell/script.rs"
+    },
+    {
+      "document": "novaOS/docs/documentation-v0.23.0-phase1.md",
+      "line": 15,
+      "original": "../../components/shell/doc_options.rs",
+      "review_url": "https://github.com/NovaOS-Foundation/NovaShell/blob/b9e283e801f67ebc536d7ae235f768375cd03da3/components/shell/doc_options.rs",
+      "target": "components/shell/doc_options.rs"
+    },
+    {
+      "document": "novaOS/docs/documentation-v0.23.0-phase1.md",
+      "line": 17,
+      "original": "../../components/shell/manual.rs",
+      "review_url": "https://github.com/NovaOS-Foundation/NovaShell/blob/b9e283e801f67ebc536d7ae235f768375cd03da3/components/shell/manual.rs",
+      "target": "components/shell/manual.rs"
+    },
+    {
+      "document": "novaOS/docs/documentation-v0.23.0-phase1.md",
+      "line": 17,
+      "original": "../../components/shell/screen_input.rs",
+      "review_url": "https://github.com/NovaOS-Foundation/NovaShell/blob/b9e283e801f67ebc536d7ae235f768375cd03da3/components/shell/screen_input.rs",
+      "target": "components/shell/screen_input.rs"
+    },
+    {
+      "document": "novaOS/docs/documentation-v0.23.0-phase2-plan.md",
+      "line": 47,
+      "original": "../../components/shell/builtins.rs",
+      "review_url": "https://github.com/NovaOS-Foundation/NovaShell/blob/b9e283e801f67ebc536d7ae235f768375cd03da3/components/shell/builtins.rs",
+      "target": "components/shell/builtins.rs"
+    },
+    {
+      "document": "novaOS/docs/documentation-v0.23.0-phase2-plan.md",
+      "line": 47,
+      "original": "../../components/shell/capabilities.rs",
+      "review_url": "https://github.com/NovaOS-Foundation/NovaShell/blob/b9e283e801f67ebc536d7ae235f768375cd03da3/components/shell/capabilities.rs",
+      "target": "components/shell/capabilities.rs"
+    },
+    {
+      "document": "novaOS/docs/documentation-v0.23.0-phase2-plan.md",
+      "line": 47,
+      "original": "../../components/shell/script.rs",
+      "review_url": "https://github.com/NovaOS-Foundation/NovaShell/blob/b9e283e801f67ebc536d7ae235f768375cd03da3/components/shell/script.rs",
+      "target": "components/shell/script.rs"
+    },
+    {
+      "document": "novaOS/docs/documentation-v0.23.0-phase2-plan.md",
+      "line": 47,
+      "original": "../../components/shell/aliases.rs",
+      "review_url": "https://github.com/NovaOS-Foundation/NovaShell/blob/b9e283e801f67ebc536d7ae235f768375cd03da3/components/shell/aliases.rs",
+      "target": "components/shell/aliases.rs"
+    },
+    {
+      "document": "novaOS/docs/es-v0.16.6-integration-interfaces.md",
+      "line": 39,
+      "original": "../../components/vi/main.rs",
+      "review_url": "https://github.com/NovaOS-Foundation/NovaShell/blob/b9e283e801f67ebc536d7ae235f768375cd03da3/components/vi/main.rs",
+      "target": "components/vi/main.rs"
+    },
+    {
+      "document": "novaOS/docs/es-v0.16.6-integration-interfaces.md",
+      "line": 40,
+      "original": "../../components/shell/vi.rs",
+      "review_url": "https://github.com/NovaOS-Foundation/NovaShell/blob/b9e283e801f67ebc536d7ae235f768375cd03da3/components/shell/vi.rs",
+      "target": "components/shell/vi.rs"
+    },
+    {
+      "document": "novaOS/docs/es-v0.16.6.md",
+      "line": 62,
+      "original": "../../components/shell/vi_source.rs",
+      "review_url": "https://github.com/NovaOS-Foundation/NovaShell/blob/b9e283e801f67ebc536d7ae235f768375cd03da3/components/shell/vi_source.rs",
+      "target": "components/shell/vi_source.rs"
+    },
+    {
+      "document": "novaOS/docs/lancement-generique-utilitaires.md",
+      "line": 14,
+      "original": "../../components/shell/script.rs",
+      "review_url": "https://github.com/NovaOS-Foundation/NovaShell/blob/b9e283e801f67ebc536d7ae235f768375cd03da3/components/shell/script.rs",
+      "target": "components/shell/script.rs"
+    },
+    {
+      "document": "novaOS/docs/lancement-generique-utilitaires.md",
+      "line": 14,
+      "original": "../../components/shell/doc_options.rs",
+      "review_url": "https://github.com/NovaOS-Foundation/NovaShell/blob/b9e283e801f67ebc536d7ae235f768375cd03da3/components/shell/doc_options.rs",
+      "target": "components/shell/doc_options.rs"
+    },
+    {
+      "document": "novaOS/docs/lancement-generique-utilitaires.md",
+      "line": 15,
+      "original": "../../components/shell/capabilities.rs",
+      "review_url": "https://github.com/NovaOS-Foundation/NovaShell/blob/b9e283e801f67ebc536d7ae235f768375cd03da3/components/shell/capabilities.rs",
+      "target": "components/shell/capabilities.rs"
+    },
+    {
+      "document": "novaOS/docs/lancement-generique-utilitaires.md",
+      "line": 17,
+      "original": "../../components/shell/parser.rs",
+      "review_url": "https://github.com/NovaOS-Foundation/NovaShell/blob/b9e283e801f67ebc536d7ae235f768375cd03da3/components/shell/parser.rs",
+      "target": "components/shell/parser.rs"
+    },
+    {
+      "document": "novaOS/docs/lancement-generique-utilitaires.md",
+      "line": 17,
+      "original": "../../components/shell/executor.rs",
+      "review_url": "https://github.com/NovaOS-Foundation/NovaShell/blob/b9e283e801f67ebc536d7ae235f768375cd03da3/components/shell/executor.rs",
+      "target": "components/shell/executor.rs"
+    },
+    {
+      "document": "novaOS/docs/nsh-scripts-v0.16.0.md",
+      "line": 3,
+      "original": "../../components/shell/parser.rs",
+      "review_url": "https://github.com/NovaOS-Foundation/NovaShell/blob/b9e283e801f67ebc536d7ae235f768375cd03da3/components/shell/parser.rs",
+      "target": "components/shell/parser.rs"
+    },
+    {
+      "document": "novaOS/docs/nsh-scripts-v0.16.0.md",
+      "line": 3,
+      "original": "../../components/shell/script.rs",
+      "review_url": "https://github.com/NovaOS-Foundation/NovaShell/blob/b9e283e801f67ebc536d7ae235f768375cd03da3/components/shell/script.rs",
+      "target": "components/shell/script.rs"
+    },
+    {
+      "document": "novaOS/docs/nsh-scripts-v0.16.0.md",
+      "line": 24,
+      "original": "../../components/shell/lexer.rs",
+      "review_url": "https://github.com/NovaOS-Foundation/NovaShell/blob/b9e283e801f67ebc536d7ae235f768375cd03da3/components/shell/lexer.rs",
+      "target": "components/shell/lexer.rs"
+    },
+    {
+      "document": "novaOS/docs/nsh-scripts-v0.16.0.md",
+      "line": 24,
+      "original": "../../components/shell/parser.rs",
+      "review_url": "https://github.com/NovaOS-Foundation/NovaShell/blob/b9e283e801f67ebc536d7ae235f768375cd03da3/components/shell/parser.rs",
+      "target": "components/shell/parser.rs"
+    },
+    {
+      "document": "novaOS/docs/nsh-scripts-v0.16.0.md",
+      "line": 30,
+      "original": "../../components/shell/executor.rs",
+      "review_url": "https://github.com/NovaOS-Foundation/NovaShell/blob/b9e283e801f67ebc536d7ae235f768375cd03da3/components/shell/executor.rs",
+      "target": "components/shell/executor.rs"
+    },
+    {
+      "document": "novaOS/docs/nsh-scripts-v0.16.0.md",
+      "line": 86,
+      "original": "../../components/shell/capabilities.rs",
+      "review_url": "https://github.com/NovaOS-Foundation/NovaShell/blob/b9e283e801f67ebc536d7ae235f768375cd03da3/components/shell/capabilities.rs",
+      "target": "components/shell/capabilities.rs"
+    },
+    {
+      "document": "novaOS/docs/nsh-scripts-v0.16.0.md",
+      "line": 86,
+      "original": "../../components/shell/paths.rs",
+      "review_url": "https://github.com/NovaOS-Foundation/NovaShell/blob/b9e283e801f67ebc536d7ae235f768375cd03da3/components/shell/paths.rs",
+      "target": "components/shell/paths.rs"
+    },
+    {
+      "document": "novaOS/docs/pipe-head-v0.23.x.md",
+      "line": 7,
+      "original": "../../components/shell/executor.rs",
+      "review_url": "https://github.com/NovaOS-Foundation/NovaShell/blob/b9e283e801f67ebc536d7ae235f768375cd03da3/components/shell/executor.rs",
+      "target": "components/shell/executor.rs"
+    },
+    {
+      "document": "novaOS/docs/pipe-natif-v0.23.x.md",
+      "line": 14,
+      "original": "../../components/shell/executor.rs",
+      "review_url": "https://github.com/NovaOS-Foundation/NovaShell/blob/b9e283e801f67ebc536d7ae235f768375cd03da3/components/shell/executor.rs",
+      "target": "components/shell/executor.rs"
+    },
+    {
+      "document": "novaOS/docs/qualification-stockage-v0.17.0.md",
+      "line": 25,
+      "original": "../../components/vi/editor.rs",
+      "review_url": "https://github.com/NovaOS-Foundation/NovaShell/blob/b9e283e801f67ebc536d7ae235f768375cd03da3/components/vi/editor.rs",
+      "target": "components/vi/editor.rs"
+    },
+    {
+      "document": "novaOS/docs/reconciliation-v0300/applications.md",
+      "line": 54,
+      "original": "../../../components/shell/builtins.rs",
+      "review_url": "https://github.com/NovaOS-Foundation/NovaShell/blob/b9e283e801f67ebc536d7ae235f768375cd03da3/components/shell/builtins.rs",
+      "target": "components/shell/builtins.rs"
+    },
+    {
+      "document": "novaOS/docs/reconciliation-v0300/exigences-serveur.md",
+      "line": 55,
+      "original": "../../../components/shell/builtins.rs",
+      "review_url": "https://github.com/NovaOS-Foundation/NovaShell/blob/b9e283e801f67ebc536d7ae235f768375cd03da3/components/shell/builtins.rs",
+      "target": "components/shell/builtins.rs"
+    },
+    {
+      "document": "novaOS/docs/reconciliation-v0300/exigences-serveur.md",
+      "line": 55,
+      "original": "../../../components/shell/capabilities.rs",
+      "review_url": "https://github.com/NovaOS-Foundation/NovaShell/blob/b9e283e801f67ebc536d7ae235f768375cd03da3/components/shell/capabilities.rs",
+      "target": "components/shell/capabilities.rs"
+    },
+    {
+      "document": "novaOS/docs/reconciliation-v0300/exigences-serveur.md",
+      "line": 127,
+      "original": "../../../components/shell/services.rs",
+      "review_url": "https://github.com/NovaOS-Foundation/NovaShell/blob/b9e283e801f67ebc536d7ae235f768375cd03da3/components/shell/services.rs",
+      "target": "components/shell/services.rs"
+    },
+    {
+      "document": "novaOS/docs/reconciliation-v0300/exigences-serveur.md",
+      "line": 148,
+      "original": "../../../components/shell/services.rs",
+      "review_url": "https://github.com/NovaOS-Foundation/NovaShell/blob/b9e283e801f67ebc536d7ae235f768375cd03da3/components/shell/services.rs",
+      "target": "components/shell/services.rs"
+    },
+    {
+      "document": "novaOS/docs/reconciliation-v0300/exigences-serveur.md",
+      "line": 150,
+      "original": "../../../components/shell/builtins.rs",
+      "review_url": "https://github.com/NovaOS-Foundation/NovaShell/blob/b9e283e801f67ebc536d7ae235f768375cd03da3/components/shell/builtins.rs",
+      "target": "components/shell/builtins.rs"
+    },
+    {
+      "document": "novaOS/docs/reconciliation-v0300/exigences-serveur.md",
+      "line": 150,
+      "original": "../../../components/shell/services.rs",
+      "review_url": "https://github.com/NovaOS-Foundation/NovaShell/blob/b9e283e801f67ebc536d7ae235f768375cd03da3/components/shell/services.rs",
+      "target": "components/shell/services.rs"
+    },
+    {
+      "document": "novaOS/docs/reconciliation-v0300/inventaire-commandes.md",
+      "line": 30,
+      "original": "../../../components/shell/script.rs",
+      "review_url": "https://github.com/NovaOS-Foundation/NovaShell/blob/b9e283e801f67ebc536d7ae235f768375cd03da3/components/shell/script.rs",
+      "target": "components/shell/script.rs"
+    },
+    {
+      "document": "novaOS/docs/reconciliation-v0300/inventaire-commandes.md",
+      "line": 35,
+      "original": "../../../components/shell/builtins.rs",
+      "review_url": "https://github.com/NovaOS-Foundation/NovaShell/blob/b9e283e801f67ebc536d7ae235f768375cd03da3/components/shell/builtins.rs",
+      "target": "components/shell/builtins.rs"
+    },
+    {
+      "document": "novaOS/docs/reconciliation-v0300/inventaire-commandes.md",
+      "line": 74,
+      "original": "../../../components/shell/capabilities.rs",
+      "review_url": "https://github.com/NovaOS-Foundation/NovaShell/blob/b9e283e801f67ebc536d7ae235f768375cd03da3/components/shell/capabilities.rs",
+      "target": "components/shell/capabilities.rs"
+    },
+    {
+      "document": "novaOS/docs/reconciliation-v0300/inventaire-commandes.md",
+      "line": 74,
+      "original": "../../../components/shell/executor.rs",
+      "review_url": "https://github.com/NovaOS-Foundation/NovaShell/blob/b9e283e801f67ebc536d7ae235f768375cd03da3/components/shell/executor.rs",
+      "target": "components/shell/executor.rs"
+    },
+    {
+      "document": "novaOS/docs/reconciliation-v0300/inventaire-commandes.md",
+      "line": 74,
+      "original": "../../../components/vi/main.rs",
+      "review_url": "https://github.com/NovaOS-Foundation/NovaShell/blob/b9e283e801f67ebc536d7ae235f768375cd03da3/components/vi/main.rs",
+      "target": "components/vi/main.rs"
+    },
+    {
+      "document": "novaOS/docs/reconciliation-v0300/inventaire-commandes.md",
+      "line": 85,
+      "original": "../../../components/shell/services.rs",
+      "review_url": "https://github.com/NovaOS-Foundation/NovaShell/blob/b9e283e801f67ebc536d7ae235f768375cd03da3/components/shell/services.rs",
+      "target": "components/shell/services.rs"
+    },
+    {
+      "document": "novaOS/docs/reconciliation-v0300/inventaire-commandes.md",
+      "line": 85,
+      "original": "../../../components/shell/journal.rs",
+      "review_url": "https://github.com/NovaOS-Foundation/NovaShell/blob/b9e283e801f67ebc536d7ae235f768375cd03da3/components/shell/journal.rs",
+      "target": "components/shell/journal.rs"
+    },
+    {
+      "document": "novaOS/docs/reconciliation-v0300/inventaire-commandes.md",
+      "line": 107,
+      "original": "../../../components/shell/builtins.rs",
+      "review_url": "https://github.com/NovaOS-Foundation/NovaShell/blob/b9e283e801f67ebc536d7ae235f768375cd03da3/components/shell/builtins.rs",
+      "target": "components/shell/builtins.rs"
+    },
+    {
+      "document": "novaOS/docs/reconciliation-v0300/inventaire-commandes.md",
+      "line": 107,
+      "original": "../../../components/shell/services.rs",
+      "review_url": "https://github.com/NovaOS-Foundation/NovaShell/blob/b9e283e801f67ebc536d7ae235f768375cd03da3/components/shell/services.rs",
+      "target": "components/shell/services.rs"
+    },
+    {
+      "document": "novaOS/docs/registre-abi.md",
+      "line": 134,
+      "original": "../../components/shell/vi.rs#L197",
+      "review_url": "https://github.com/NovaOS-Foundation/NovaShell/blob/b9e283e801f67ebc536d7ae235f768375cd03da3/components/shell/vi.rs#L197",
+      "target": "components/shell/vi.rs"
+    },
+    {
+      "document": "novaOS/docs/registre-abi.md",
+      "line": 135,
+      "original": "../../components/shell/vi.rs#L197",
+      "review_url": "https://github.com/NovaOS-Foundation/NovaShell/blob/b9e283e801f67ebc536d7ae235f768375cd03da3/components/shell/vi.rs#L197",
+      "target": "components/shell/vi.rs"
+    },
+    {
+      "document": "novaOS/docs/registre-abi.md",
+      "line": 136,
+      "original": "../../components/shell/vi.rs#L197",
+      "review_url": "https://github.com/NovaOS-Foundation/NovaShell/blob/b9e283e801f67ebc536d7ae235f768375cd03da3/components/shell/vi.rs#L197",
+      "target": "components/shell/vi.rs"
+    },
+    {
+      "document": "novaOS/docs/registre-abi.md",
+      "line": 137,
+      "original": "../../components/shell/vi.rs#L197",
+      "review_url": "https://github.com/NovaOS-Foundation/NovaShell/blob/b9e283e801f67ebc536d7ae235f768375cd03da3/components/shell/vi.rs#L197",
+      "target": "components/shell/vi.rs"
+    },
+    {
+      "document": "novaOS/docs/registre-abi.md",
+      "line": 138,
+      "original": "../../components/shell/vi.rs#L197",
+      "review_url": "https://github.com/NovaOS-Foundation/NovaShell/blob/b9e283e801f67ebc536d7ae235f768375cd03da3/components/shell/vi.rs#L197",
+      "target": "components/shell/vi.rs"
+    },
+    {
+      "document": "novaOS/docs/registre-abi.md",
+      "line": 139,
+      "original": "../../components/shell/vi.rs#L197",
+      "review_url": "https://github.com/NovaOS-Foundation/NovaShell/blob/b9e283e801f67ebc536d7ae235f768375cd03da3/components/shell/vi.rs#L197",
+      "target": "components/shell/vi.rs"
+    },
+    {
+      "document": "novaOS/docs/registre-abi.md",
+      "line": 140,
+      "original": "../../components/shell/vi.rs#L197",
+      "review_url": "https://github.com/NovaOS-Foundation/NovaShell/blob/b9e283e801f67ebc536d7ae235f768375cd03da3/components/shell/vi.rs#L197",
+      "target": "components/shell/vi.rs"
+    },
+    {
+      "document": "novaOS/docs/registre-abi.md",
+      "line": 141,
+      "original": "../../components/shell/vi.rs#L197",
+      "review_url": "https://github.com/NovaOS-Foundation/NovaShell/blob/b9e283e801f67ebc536d7ae235f768375cd03da3/components/shell/vi.rs#L197",
+      "target": "components/shell/vi.rs"
+    },
+    {
+      "document": "novaOS/docs/registre-abi.md",
+      "line": 142,
+      "original": "../../components/shell/vi.rs#L197",
+      "review_url": "https://github.com/NovaOS-Foundation/NovaShell/blob/b9e283e801f67ebc536d7ae235f768375cd03da3/components/shell/vi.rs#L197",
+      "target": "components/shell/vi.rs"
+    },
+    {
+      "document": "novaOS/docs/registre-abi.md",
+      "line": 143,
+      "original": "../../components/shell/vi.rs#L197",
+      "review_url": "https://github.com/NovaOS-Foundation/NovaShell/blob/b9e283e801f67ebc536d7ae235f768375cd03da3/components/shell/vi.rs#L197",
+      "target": "components/shell/vi.rs"
+    },
+    {
+      "document": "novaOS/docs/registre-abi.md",
+      "line": 144,
+      "original": "../../components/shell/vi.rs#L197",
+      "review_url": "https://github.com/NovaOS-Foundation/NovaShell/blob/b9e283e801f67ebc536d7ae235f768375cd03da3/components/shell/vi.rs#L197",
+      "target": "components/shell/vi.rs"
+    },
+    {
+      "document": "novaOS/docs/registre-abi.md",
+      "line": 145,
+      "original": "../../components/shell/vi.rs#L197",
+      "review_url": "https://github.com/NovaOS-Foundation/NovaShell/blob/b9e283e801f67ebc536d7ae235f768375cd03da3/components/shell/vi.rs#L197",
+      "target": "components/shell/vi.rs"
+    },
+    {
+      "document": "novaOS/docs/registre-abi.md",
+      "line": 146,
+      "original": "../../components/shell/vi.rs#L197",
+      "review_url": "https://github.com/NovaOS-Foundation/NovaShell/blob/b9e283e801f67ebc536d7ae235f768375cd03da3/components/shell/vi.rs#L197",
+      "target": "components/shell/vi.rs"
+    },
+    {
+      "document": "novaOS/docs/registre-abi.md",
+      "line": 147,
+      "original": "../../components/shell/vi.rs#L197",
+      "review_url": "https://github.com/NovaOS-Foundation/NovaShell/blob/b9e283e801f67ebc536d7ae235f768375cd03da3/components/shell/vi.rs#L197",
+      "target": "components/shell/vi.rs"
+    },
+    {
+      "document": "novaOS/docs/services-configuration-v0.22.0.md",
+      "line": 54,
+      "original": "../../components/shell/services.rs",
+      "review_url": "https://github.com/NovaOS-Foundation/NovaShell/blob/b9e283e801f67ebc536d7ae235f768375cd03da3/components/shell/services.rs",
+      "target": "components/shell/services.rs"
+    },
+    {
+      "document": "novaOS/docs/services-phase3-v0.21.0.md",
+      "line": 37,
+      "original": "../../components/shell/services.rs",
+      "review_url": "https://github.com/NovaOS-Foundation/NovaShell/blob/b9e283e801f67ebc536d7ae235f768375cd03da3/components/shell/services.rs",
+      "target": "components/shell/services.rs"
+    },
+    {
+      "document": "novaOS/docs/validation/nsh-audit-v0.16.3.md",
+      "line": 31,
+      "original": "../../../components/shell/input.rs",
+      "review_url": "https://github.com/NovaOS-Foundation/NovaShell/blob/b9e283e801f67ebc536d7ae235f768375cd03da3/components/shell/input.rs",
+      "target": "components/shell/input.rs"
+    },
+    {
+      "document": "novaOS/docs/validation/nsh-audit-v0.16.3.md",
+      "line": 31,
+      "original": "../../../components/shell/line_editor.rs",
+      "review_url": "https://github.com/NovaOS-Foundation/NovaShell/blob/b9e283e801f67ebc536d7ae235f768375cd03da3/components/shell/line_editor.rs",
+      "target": "components/shell/line_editor.rs"
+    },
+    {
+      "document": "novaOS/docs/validation/nsh-audit-v0.16.3.md",
+      "line": 31,
+      "original": "../../../components/shell/main.rs",
+      "review_url": "https://github.com/NovaOS-Foundation/NovaShell/blob/b9e283e801f67ebc536d7ae235f768375cd03da3/components/shell/main.rs",
+      "target": "components/shell/main.rs"
+    },
+    {
+      "document": "novaOS/docs/validation/nsh-audit-v0.16.3.md",
+      "line": 31,
+      "original": "../../../components/shell/builtins.rs",
+      "review_url": "https://github.com/NovaOS-Foundation/NovaShell/blob/b9e283e801f67ebc536d7ae235f768375cd03da3/components/shell/builtins.rs",
+      "target": "components/shell/builtins.rs"
+    },
+    {
+      "document": "novaOS/docs/vi-v0.16.0.md",
+      "line": 40,
+      "original": "../../components/shell/paths.rs",
+      "review_url": "https://github.com/NovaOS-Foundation/NovaShell/blob/b9e283e801f67ebc536d7ae235f768375cd03da3/components/shell/paths.rs",
+      "target": "components/shell/paths.rs"
+    },
+    {
+      "document": "novaOS/docs/vi-v0.16.0.md",
+      "line": 40,
+      "original": "../../components/shell/vi.rs",
+      "review_url": "https://github.com/NovaOS-Foundation/NovaShell/blob/b9e283e801f67ebc536d7ae235f768375cd03da3/components/shell/vi.rs",
+      "target": "components/shell/vi.rs"
+    },
+    {
+      "document": "novaOS/docs/vi-v0.16.1.md",
+      "line": 21,
+      "original": "../../components/vi/buffer.rs",
+      "review_url": "https://github.com/NovaOS-Foundation/NovaShell/blob/b9e283e801f67ebc536d7ae235f768375cd03da3/components/vi/buffer.rs",
+      "target": "components/vi/buffer.rs"
+    },
+    {
+      "document": "novaOS/docs/vi-v0.16.1.md",
+      "line": 21,
+      "original": "../../components/vi/gap.rs",
+      "review_url": "https://github.com/NovaOS-Foundation/NovaShell/blob/b9e283e801f67ebc536d7ae235f768375cd03da3/components/vi/gap.rs",
+      "target": "components/vi/gap.rs"
+    },
+    {
+      "document": "novaOS/docs/vi-v0.16.1.md",
+      "line": 35,
+      "original": "../../components/vi/history.rs",
+      "review_url": "https://github.com/NovaOS-Foundation/NovaShell/blob/b9e283e801f67ebc536d7ae235f768375cd03da3/components/vi/history.rs",
+      "target": "components/vi/history.rs"
+    },
+    {
+      "document": "novaOS/docs/vi-v0.16.1.md",
+      "line": 35,
+      "original": "../../components/vi/editor.rs",
+      "review_url": "https://github.com/NovaOS-Foundation/NovaShell/blob/b9e283e801f67ebc536d7ae235f768375cd03da3/components/vi/editor.rs",
+      "target": "components/vi/editor.rs"
+    },
+    {
+      "document": "novaOS/docs/vi-v0.16.1.md",
+      "line": 41,
+      "original": "../../components/shell/vi.rs",
+      "review_url": "https://github.com/NovaOS-Foundation/NovaShell/blob/b9e283e801f67ebc536d7ae235f768375cd03da3/components/shell/vi.rs",
+      "target": "components/shell/vi.rs"
+    },
+    {
+      "document": "novaOS/docs/vi-v0.16.1.md",
+      "line": 72,
+      "original": "../tests/vi_memoire.rs",
+      "review_url": "https://github.com/NovaOS-Foundation/NovaShell/blob/b9e283e801f67ebc536d7ae235f768375cd03da3/novaOS/tests/vi_memoire.rs",
+      "target": "novaOS/tests/vi_memoire.rs"
+    },
+    {
+      "document": "novaOS/docs/vi-v0.16.2.md",
+      "line": 35,
+      "original": "../../components/shell/vi.rs",
+      "review_url": "https://github.com/NovaOS-Foundation/NovaShell/blob/b9e283e801f67ebc536d7ae235f768375cd03da3/components/shell/vi.rs",
+      "target": "components/shell/vi.rs"
+    },
+    {
+      "document": "novaOS/docs/vi-v0.16.2.md",
+      "line": 45,
+      "original": "../../components/vi/screen.rs",
+      "review_url": "https://github.com/NovaOS-Foundation/NovaShell/blob/b9e283e801f67ebc536d7ae235f768375cd03da3/components/vi/screen.rs",
+      "target": "components/vi/screen.rs"
+    },
+    {
+      "document": "novaOS/docs/vi-v0.16.4-lecture-groupee.md",
+      "line": 11,
+      "original": "../../components/shell/paths.rs",
+      "review_url": "https://github.com/NovaOS-Foundation/NovaShell/blob/b9e283e801f67ebc536d7ae235f768375cd03da3/components/shell/paths.rs",
+      "target": "components/shell/paths.rs"
+    },
+    {
+      "document": "novaOS/docs/vi-v0.16.4-lecture-groupee.md",
+      "line": 13,
+      "original": "../../components/vi/screen.rs",
+      "review_url": "https://github.com/NovaOS-Foundation/NovaShell/blob/b9e283e801f67ebc536d7ae235f768375cd03da3/components/vi/screen.rs",
+      "target": "components/vi/screen.rs"
+    },
+    {
+      "document": "novaOS/docs/vi-v0.16.4.md",
+      "line": 9,
+      "original": "../../components/shell/vi_source.rs",
+      "review_url": "https://github.com/NovaOS-Foundation/NovaShell/blob/b9e283e801f67ebc536d7ae235f768375cd03da3/components/shell/vi_source.rs",
+      "target": "components/shell/vi_source.rs"
+    },
+    {
+      "document": "novaOS/docs/vi-v0.16.4.md",
+      "line": 10,
+      "original": "../../components/vi/paging.rs",
+      "review_url": "https://github.com/NovaOS-Foundation/NovaShell/blob/b9e283e801f67ebc536d7ae235f768375cd03da3/components/vi/paging.rs",
+      "target": "components/vi/paging.rs"
+    }
+  ],
+  "other_inputs": {
+    "components/libraries/command.rs": {
+      "mode": "100644",
+      "owner": "NovaOS",
+      "sha256": "258df913bdac8a50baf7b14513fe720cd17fe6f7b0fbc2f238faaa1e9a983ce0"
+    },
+    "components/libraries/console.rs": {
+      "mode": "100644",
+      "owner": "NovaOS",
+      "sha256": "ec627d40cc5117046a7023cb85c0121cb33dd64d1856fade2ec2679479ca8078"
+    },
+    "components/libraries/directory.rs": {
+      "mode": "100644",
+      "owner": "NovaOS",
+      "sha256": "222bea8dc937db8aaebc14ed977c11a42ede5b768a8c04ea511aa782a0c11f08"
+    },
+    "components/libraries/documentation.rs": {
+      "mode": "100644",
+      "owner": "NovaOS",
+      "sha256": "347bfbdacb105bf4dbb1126f64043f7a1915adb5b073501ddc9971a499d04854"
+    },
+    "components/libraries/documentation_iana.rs": {
+      "mode": "100644",
+      "owner": "NovaOS",
+      "sha256": "c35f68e04eaf7298d8a205d2c680f7e9208c486c248ab10c7039c49dc1cccf80"
+    },
+    "components/libraries/documentation_locale.rs": {
+      "mode": "100644",
+      "owner": "NovaOS",
+      "sha256": "571d84ebce9734ed8cd46b8dc04d9ecca4045a22207fcab150ab50e95426083c"
+    },
+    "components/libraries/lib.rs": {
+      "mode": "100644",
+      "owner": "NovaOS",
+      "sha256": "0cc09db0e30fa7c199a8b0d9cf0b3a98ebf2d899deef1b6261739aa8398ce13f"
+    },
+    "components/libraries/options.rs": {
+      "mode": "100644",
+      "owner": "NovaOS",
+      "sha256": "a05a239dc072ff1de67e0bef36398bb16412417a4ce1b8b5480f47c409e180d1"
+    },
+    "components/libraries/process.rs": {
+      "mode": "100644",
+      "owner": "NovaOS",
+      "sha256": "003feb42a11a33ef0a71260e4501fcffd4e96fc11023f41ccc484ea2596af346"
+    },
+    "components/libraries/terminal_key.rs": {
+      "mode": "100644",
+      "owner": "NovaOS",
+      "sha256": "1990888129b9e7914f82afc2e189eb3d3016ebfced668b0b8b447cadd6aef3fa"
+    },
+    "components/libraries/vi_wire.rs": {
+      "mode": "100644",
+      "owner": "novasdk",
+      "sha256": "6bf62a3bfc8fed3630abeb88bc91d31709aa860d1a65b55975c37a1f09ecaac0"
+    },
+    "novaOS/abi/bulk_call.rs": {
+      "mode": "100644",
+      "owner": "novasdk",
+      "sha256": "593f687d53e409fc4f39495170fd8360959e8a55d0a10b098774459a0b44b6c3"
+    },
+    "novaOS/abi/file_tx.rs": {
+      "mode": "100644",
+      "owner": "novasdk",
+      "sha256": "887c3c0ed5c3066a6fb5e678a1c82c492c33850b8670708e53358f3e8be161b6"
+    },
+    "novaOS/abi/files.rs": {
+      "mode": "100644",
+      "owner": "novasdk",
+      "sha256": "a4d60efae254fc3db7d62ec2079d1d0262c647992ccb38c15dbfa4f218264d4b"
+    },
+    "novaOS/abi/generated/instances.rs": {
+      "mode": "100644",
+      "owner": "novasdk",
+      "sha256": "201c2fd600bb5f52163fa84b3ec0c2b70222feb48270378e74325d67ab71203e"
+    },
+    "novaOS/abi/generated/terminal.rs": {
+      "mode": "100644",
+      "owner": "novasdk",
+      "sha256": "5a874573804c8149c2c1c3589888cf57e0cfcffd673020d74b8b4cc3eff3023e"
+    },
+    "novaOS/abi/instances.rs": {
+      "mode": "100644",
+      "owner": "novasdk",
+      "sha256": "498b76618a60fe59784ff0e4258cd5e016754363cb9b9c03814b9922b7b5112e"
+    },
+    "novaOS/abi/native.rs": {
+      "mode": "100644",
+      "owner": "novasdk",
+      "sha256": "f12506b581f88eca89dea068dab0083e827171afb534ab76bc831cd2933350a7"
+    },
+    "novaOS/abi/net_auto.rs": {
+      "mode": "100644",
+      "owner": "novasdk",
+      "sha256": "036521f02154bb98349bee7c14b71402bb50c5e100939e776f1d8337ac4127ae"
+    },
+    "novaOS/abi/net_config.rs": {
+      "mode": "100644",
+      "owner": "novasdk",
+      "sha256": "e17a5e075fee2966d3add55e55c770e6bf88faa2e0026b735a06d000864f0926"
+    },
+    "novaOS/abi/service_caps.rs": {
+      "mode": "100644",
+      "owner": "novasdk",
+      "sha256": "e94e782ae9225ef758855ef4a27f01c707106039b2f22e2e1e6c8750e5ddc876"
+    },
+    "novaOS/abi/service_process.rs": {
+      "mode": "100644",
+      "owner": "novasdk",
+      "sha256": "2527242ef44157f7c0b0f00db89cccc5154dd0a6400d0e220cf661bab2ed5e2e"
+    },
+    "novaOS/abi/tcp.rs": {
+      "mode": "100644",
+      "owner": "novasdk",
+      "sha256": "2babd96f025f8343680dc59cf2296eb60289761926682de38bc5cc194643a46c"
+    },
+    "novaOS/abi/terminal.rs": {
+      "mode": "100644",
+      "owner": "novasdk",
+      "sha256": "10a674e5ade4f93d9a82d3e33bc8ee539443a32b2b116a33cffaa31c50aa4952"
+    },
+    "novaOS/abi/udp.rs": {
+      "mode": "100644",
+      "owner": "novasdk",
+      "sha256": "cbf6a9bc0dbabf9994901e5ac4d82d078a1981156db61841d328ff46e0687c54"
+    },
+    "novaOS/libs/nova-system/src/files.rs": {
+      "mode": "100644",
+      "owner": "novasdk",
+      "sha256": "140b4cedf74fb327b62632f6ce47136150530852804a04488f8fc095acf39246"
+    },
+    "novaOS/libs/nova-system/src/files/transactions.rs": {
+      "mode": "100644",
+      "owner": "novasdk",
+      "sha256": "ec4a34f362c7a3384644920ca0afa0780bbbf2a9de7010cac4a7e72f6b22ff0f"
+    },
+    "novaOS/libs/nova-system/src/ipc.rs": {
+      "mode": "100644",
+      "owner": "novasdk",
+      "sha256": "4f4abde92da3743005d5d19f4c8e993aaebc6ab43d9ecfd404d74986cd763883"
+    },
+    "novaOS/libs/nova-system/src/lib.rs": {
+      "mode": "100644",
+      "owner": "novasdk",
+      "sha256": "25203e80f1ed9309ebc14c9949ad96b8ab82f6813d51e7cb3af1340d7ecc574c"
+    },
+    "novaOS/libs/nova-system/src/network.rs": {
+      "mode": "100644",
+      "owner": "novasdk",
+      "sha256": "86c940d17c131170ff7a9e37a6c132aca7dad8d4f3e05829b3fbaacebaced890"
+    },
+    "novaOS/libs/nova-system/src/process.rs": {
+      "mode": "100644",
+      "owner": "novasdk",
+      "sha256": "971a14f198f9aeb7de4bf3fc2a771cf766a8b4572de287a43e96d10da32230a7"
+    },
+    "novaOS/libs/nova-system/src/sync.rs": {
+      "mode": "100644",
+      "owner": "novasdk",
+      "sha256": "4acfca08a0c33dbbdbd860440a8de446601f6cf7c5d264718e16745ad9279fe6"
+    },
+    "novaOS/libs/nova-system/src/tcp.rs": {
+      "mode": "100644",
+      "owner": "novasdk",
+      "sha256": "03ec603aa7795613ad11741455a4f6dcc622bc0d8fecaf5b10bc6c30874a033f"
+    },
+    "novaOS/libs/nova-system/src/thread.rs": {
+      "mode": "100644",
+      "owner": "novasdk",
+      "sha256": "ec0620fda4c42d7b7280ab5083c25361baa835703ce479e1c99dd3cb53d0dae7"
+    },
+    "novaOS/libs/nova-system/src/udp.rs": {
+      "mode": "100644",
+      "owner": "novasdk",
+      "sha256": "c6f1ce3ed9be660f4f62ad95b2da572f5fa1ab80dee10edbb0c7308a7e66cf33"
+    },
+    "novaOS/user/gate.rs": {
+      "mode": "100644",
+      "owner": "novasdk",
+      "sha256": "584b7c2828190c8b4a33a6722d948cb013454612016e1ec97dc315efef2b6b8e"
+    },
+    "novaOS/user/heap.rs": {
+      "mode": "100644",
+      "owner": "NovaOS",
+      "sha256": "dd44c5d0c16dcdc65f6b8ff5ca9d36408e7d1fbff22e67b6c5503e09a3c59524"
+    },
+    "novaOS/user/services/journal_wire.rs": {
+      "mode": "100644",
+      "owner": "NovaOS",
+      "sha256": "74934fbc75dde9dcc08ce43ce72281fb11a86003eb0f649bfa6800120126bc5b"
+    },
+    "novaOS/user/services/protocol.rs": {
+      "mode": "100644",
+      "owner": "NovaOS",
+      "sha256": "352566d9b732ef76aab8939cf9dc93a1ec48e971ef89e6f628c97c55ded5e454"
+    },
+    "novaOS/user/storage/client_io.rs": {
+      "mode": "100644",
+      "owner": "novasdk",
+      "sha256": "062f449a9dc6af93e38bbb5a0fdcecc087d5e3a409959dd322436892c58fd8f1"
+    },
+    "novaOS/user/storage/file_transactions.rs": {
+      "mode": "100644",
+      "owner": "novasdk",
+      "sha256": "22082ebd0161715691a07bff5e9ba7e75b4ead8501504610b9148b0d00003237"
+    },
+    "novaOS/user/storage/fileapi.rs": {
+      "mode": "100644",
+      "owner": "novasdk",
+      "sha256": "897467612cf6b90c9e8602e6878b732fa95601d03d0fd80453f64d00d6595afd"
+    },
+    "novaOS/user/storage/runtime.rs": {
+      "mode": "100644",
+      "owner": "novasdk",
+      "sha256": "50b4867206bb9567cc2ae716d600cbbb2a811c0989ae51fd35716be07dd19379"
+    }
+  },
+  "possible_records": [
+    "components/novasdk.lock.json",
+    "components/raccordement/evidence.json",
+    "components/raccordement/novadrivers/comparison.json",
+    "components/raccordement/novadrivers/retrait/comparison.json",
+    "components/raccordement/novafs/evidence.json",
+    "components/raccordement/novafs/references.json",
+    "components/raccordement/novafs/retrait/consumers.json",
+    "components/raccordement/novafs/retrait/evidence.json",
+    "components/raccordement/novafs/retrait/retained.json",
+    "components/raccordement/novakernel/comparison.json",
+    "components/raccordement/novakernel/consumers.json",
+    "components/raccordement/novakernel/retrait/SHA256SUMS",
+    "components/raccordement/novakernel/retrait/checks.json",
+    "components/raccordement/novakernel/retrait/comparison.json",
+    "components/raccordement/novakernel/retrait/files.json",
+    "components/raccordement/novakernel/retrait/links.json",
+    "components/raccordement/novakernel/retrait/protected.json",
+    "components/raccordement/novasdk/comparison.json",
+    "components/raccordement/novasdk/consumers.json",
+    "components/raccordement/novasdk/retrait/SHA256SUMS",
+    "components/raccordement/novasdk/retrait/checks.json",
+    "components/raccordement/novasdk/retrait/comparison.json",
+    "components/raccordement/novasdk/retrait/consumers.json",
+    "components/raccordement/novasdk/retrait/files.json",
+    "components/raccordement/novasdk/retrait/links.json",
+    "inventaire-branches-github.tsv",
+    "novaOS/docs/api-publiques/catalogue/historique-natif.csv",
+    "novaOS/docs/validation/audit-cloture-v0.23.0.json",
+    "novaOS/docs/validation/bail-elf-0240.json",
+    "novaOS/docs/validation/es-v0.16.5.json",
+    "novaOS/docs/validation/es-v0.16.6-correctifs-decouverte.json",
+    "novaOS/docs/validation/es-v0.16.6-correctifs-regressions.json",
+    "novaOS/docs/validation/es-v0.16.6-cpu.json",
+    "novaOS/docs/validation/es-v0.16.6-dma.json",
+    "novaOS/docs/validation/es-v0.16.6-elargie.json",
+    "novaOS/docs/validation/es-v0.16.6-integration-interfaces.json",
+    "novaOS/docs/validation/es-v0.16.6-integration-regressions.json",
+    "novaOS/docs/validation/es-v0.16.6-irq-regressions.json",
+    "novaOS/docs/validation/es-v0.16.6-main-compatibilite-dma.json",
+    "novaOS/docs/validation/es-v0.16.6-main-regressions.json",
+    "novaOS/docs/validation/es-v0.16.6-negociation-pages.json",
+    "novaOS/docs/validation/es-v0.16.6-negociation.json",
+    "novaOS/docs/validation/es-v0.16.6-plages.json",
+    "novaOS/docs/validation/es-v0.16.6-qos-regressions.json",
+    "novaOS/docs/validation/es-v0.16.6-vcpu-regressions.json",
+    "novaOS/docs/validation/es-v0.16.6-vcpu-utm.json",
+    "novaOS/docs/validation/es-v0.16.6.json",
+    "novaOS/docs/validation/exec-sonde-rejeu-0240.json",
+    "novaOS/docs/validation/fusion-materiel-0180-stockage.json",
+    "novaOS/docs/validation/fusion-smp-v0.17.0/diagnostic-incident.json",
+    "novaOS/docs/validation/fusion-smp-v0.17.0/installation-utm.json",
+    "novaOS/docs/validation/fusion-smp-v0.17.0/phases-stockage.json",
+    "novaOS/docs/validation/fusion-smp-v0.17.0/systeme.json",
+    "novaOS/docs/validation/integration-main-v0.16.6-livraison.json",
+    "novaOS/docs/validation/ipc-smp-phase3-v0.17.0.json",
+    "novaOS/docs/validation/lancement-generique-cli.sha256",
+    "novaOS/docs/validation/mmio-vtd-remise-usb/mesures.json",
+    "novaOS/docs/validation/mmio-vtd-remise-usb/reconstruction.json",
+    "novaOS/docs/validation/novaauth-qualification-globale-aa489ca.json",
+    "novaOS/docs/validation/nsh-6e/artefacts.json",
+    "novaOS/docs/validation/nsh-6e/cloture.json",
+    "novaOS/docs/validation/nsh-6e/contre-exemple-tab.json",
+    "novaOS/docs/validation/nsh-6e/resultats.json",
+    "novaOS/docs/validation/nsh-audit-v0.16.3/empreintes.tsv",
+    "novaOS/docs/validation/nsh-audit-v0.16.3/matrice.tsv",
+    "novaOS/docs/validation/nsh-novafs-6f/artefacts.json",
+    "novaOS/docs/validation/nsh-novafs-6f1/artefacts.json",
+    "novaOS/docs/validation/nsh-v0.16.0.json",
+    "novaOS/docs/validation/nsh-v0.16.3/resultats.json",
+    "novaOS/docs/validation/reservations-dma-v0.17.0/regressions.json",
+    "novaOS/docs/validation/smp-phase2-v0.17.0.json",
+    "novaOS/docs/validation/smp-phase4-regressions-v0.17.0.json",
+    "novaOS/docs/validation/smp-v0.17.0.json",
+    "novaOS/docs/validation/stockage-v0.16.7/compatibilite-dma.json",
+    "novaOS/docs/validation/stockage-v0.16.7/regressions.json",
+    "novaOS/docs/validation/tickets-incarnation-audit-v0.24.0.json",
+    "novaOS/docs/validation/vi-v0.16.0.json",
+    "novaOS/docs/validation/vi-v0.16.1.json",
+    "novaOS/docs/validation/vi-v0.16.2/resultats.json",
+    "novaOS/docs/validation/vi-v0.16.4-groupe.json",
+    "novaOS/docs/validation/vi-v0.16.4.json",
+    "novaOS/docs/validation/vtd-decodeurs-natifs/mesures.json",
+    "novaOS/docs/validation/vtd-mmio-physique/SHA256SUMS"
+  ],
+  "recipe_leads": {
+    "components/Cargo.toml": {
+      "git_hint": false,
+      "literal": [],
+      "policy": "manifest via checked assembly",
+      "scope": "shell lead"
+    },
+    "components/check_sdk_registry.py": {
+      "git_hint": true,
+      "literal": [],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "review whole-tree Git export"
+    },
+    "components/novacoreutils.py": {
+      "git_hint": true,
+      "literal": [],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "review whole-tree Git export"
+    },
+    "components/raccordement/novadrivers/inventory.py": {
+      "git_hint": true,
+      "literal": [],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "review whole-tree Git export"
+    },
+    "components/raccordement/novadrivers/retrait/check_export.py": {
+      "git_hint": true,
+      "literal": [],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "review whole-tree Git export"
+    },
+    "components/raccordement/novadrivers/retrait/decisions.py": {
+      "git_hint": true,
+      "literal": [],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "review whole-tree Git export"
+    },
+    "components/raccordement/novafs/retrait/verify.py": {
+      "git_hint": true,
+      "literal": [],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "review whole-tree Git export"
+    },
+    "components/raccordement/novakernel/audit.py": {
+      "git_hint": true,
+      "literal": [],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "review whole-tree Git export"
+    },
+    "components/raccordement/novakernel/retrait/decisions.py": {
+      "git_hint": true,
+      "literal": [],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "review whole-tree Git export"
+    },
+    "novaOS/Makefile": {
+      "git_hint": false,
+      "literal": [],
+      "policy": "checked Make targets",
+      "scope": "shell lead"
+    },
+    "novaOS/boot/preparation-a8/hotes.py": {
+      "git_hint": false,
+      "literal": [],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "shell lead"
+    },
+    "novaOS/scripts/iso.sh": {
+      "git_hint": false,
+      "literal": [],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "shell lead"
+    },
+    "novaOS/tests/cli.py": {
+      "git_hint": false,
+      "literal": [],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "shell lead"
+    },
+    "novaOS/tests/cli_p9.py": {
+      "git_hint": false,
+      "literal": [],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "shell lead"
+    },
+    "novaOS/tests/compat_rust.py": {
+      "git_hint": true,
+      "literal": [],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "shell lead"
+    },
+    "novaOS/tests/console_rapport/Cargo.toml": {
+      "git_hint": false,
+      "literal": [],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "shell lead"
+    },
+    "novaOS/tests/coupure_copie_plage.py": {
+      "git_hint": false,
+      "literal": [],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "shell lead"
+    },
+    "novaOS/tests/coupure_cow_groupee.py": {
+      "git_hint": false,
+      "literal": [],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "shell lead"
+    },
+    "novaOS/tests/documentation_cli.py": {
+      "git_hint": false,
+      "literal": [],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "shell lead"
+    },
+    "novaOS/tests/documentation_locales.py": {
+      "git_hint": false,
+      "literal": [],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "shell lead"
+    },
+    "novaOS/tests/documentation_lots.py": {
+      "git_hint": false,
+      "literal": [],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "shell lead"
+    },
+    "novaOS/tests/documentation_reprise.py": {
+      "git_hint": false,
+      "literal": [],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "shell lead"
+    },
+    "novaOS/tests/endurance_sessions.py": {
+      "git_hint": false,
+      "literal": [],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "shell lead"
+    },
+    "novaOS/tests/es_groupees_conflits.py": {
+      "git_hint": false,
+      "literal": [],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "shell lead"
+    },
+    "novaOS/tests/es_groupees_elargies.py": {
+      "git_hint": false,
+      "literal": [],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "shell lead"
+    },
+    "novaOS/tests/es_groupees_invite.py": {
+      "git_hint": false,
+      "literal": [],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "shell lead"
+    },
+    "novaOS/tests/es_groupees_moteur_utm.py": {
+      "git_hint": false,
+      "literal": [],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "shell lead"
+    },
+    "novaOS/tests/es_groupees_utm.py": {
+      "git_hint": false,
+      "literal": [],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "shell lead"
+    },
+    "novaOS/tests/ethernet_pci/invite.py": {
+      "git_hint": true,
+      "literal": [],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "review whole-tree Git export"
+    },
+    "novaOS/tests/ethernet_v1/bilan_retrait_duo.py": {
+      "git_hint": true,
+      "literal": [],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "review whole-tree Git export"
+    },
+    "novaOS/tests/ethernet_v1/config_console.py": {
+      "git_hint": false,
+      "literal": [],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "shell lead"
+    },
+    "novaOS/tests/ethernet_v1/performance.py": {
+      "git_hint": true,
+      "literal": [],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "review whole-tree Git export"
+    },
+    "novaOS/tests/ethernet_v1/port_construire_q35.py": {
+      "git_hint": true,
+      "literal": [],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "review whole-tree Git export"
+    },
+    "novaOS/tests/ethernet_v1/port_qemu.py": {
+      "git_hint": true,
+      "literal": [],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "shell lead"
+    },
+    "novaOS/tests/ethernet_v1/preuves_auto.py": {
+      "git_hint": true,
+      "literal": [],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "shell lead"
+    },
+    "novaOS/tests/ethernet_v1/preuves_config.py": {
+      "git_hint": true,
+      "literal": [],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "shell lead"
+    },
+    "novaOS/tests/ethernet_v1/qualifier_ipv4.py": {
+      "git_hint": false,
+      "literal": [],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "shell lead"
+    },
+    "novaOS/tests/fixtures/io-0165-contrats.patch": {
+      "git_hint": false,
+      "literal": [
+        "components/shell/vi.rs",
+        "components/shell/vi_source.rs"
+      ],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "shell lead"
+    },
+    "novaOS/tests/fixtures/io-0165-profil.patch": {
+      "git_hint": false,
+      "literal": [
+        "components/shell/vi.rs"
+      ],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "shell lead"
+    },
+    "novaOS/tests/fixtures/io-0166-charge-4m.patch": {
+      "git_hint": false,
+      "literal": [
+        "components/vi/buffer.rs",
+        "components/vi/terminal.rs"
+      ],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "shell lead"
+    },
+    "novaOS/tests/fixtures/io-0166-charge-classique.patch": {
+      "git_hint": false,
+      "literal": [
+        "components/vi/buffer.rs",
+        "components/vi/terminal.rs"
+      ],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "shell lead"
+    },
+    "novaOS/tests/fixtures/io-0166-course-nom.patch": {
+      "git_hint": false,
+      "literal": [
+        "components/shell/vi.rs"
+      ],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "shell lead"
+    },
+    "novaOS/tests/fixtures/io-0166-invite.patch": {
+      "git_hint": false,
+      "literal": [
+        "components/vi/screen.rs",
+        "components/vi/terminal.rs"
+      ],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "shell lead"
+    },
+    "novaOS/tests/fixtures/io-0166-negociation.patch": {
+      "git_hint": false,
+      "literal": [
+        "components/shell/vi.rs",
+        "components/vi/main.rs"
+      ],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "shell lead"
+    },
+    "novaOS/tests/fixtures/io-0166-plages-sonde.patch": {
+      "git_hint": false,
+      "literal": [
+        "components/vi/main.rs"
+      ],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "shell lead"
+    },
+    "novaOS/tests/fixtures/io-0166-plages.patch": {
+      "git_hint": false,
+      "literal": [
+        "components/shell/vi.rs",
+        "components/vi/buffer.rs",
+        "components/vi/editor.rs",
+        "components/vi/gap.rs",
+        "components/vi/history.rs",
+        "components/vi/main.rs",
+        "components/vi/paging.rs",
+        "novaOS/tests/vi_memoire.rs"
+      ],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "shell lead"
+    },
+    "novaOS/tests/fixtures/io-0166-prototype-sonde.patch": {
+      "git_hint": false,
+      "literal": [
+        "components/vi/main.rs"
+      ],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "shell lead"
+    },
+    "novaOS/tests/fixtures/io-0166-prototype.patch": {
+      "git_hint": false,
+      "literal": [
+        "components/shell/vi.rs",
+        "components/shell/vi_source.rs",
+        "components/vi/main.rs"
+      ],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "shell lead"
+    },
+    "novaOS/tests/fixtures/io-0166-sauvegarde.patch": {
+      "git_hint": false,
+      "literal": [
+        "components/vi/main.rs"
+      ],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "shell lead"
+    },
+    "novaOS/tests/fixtures/nsh-incidents.patch": {
+      "git_hint": false,
+      "literal": [
+        "components/shell/executor.rs",
+        "components/shell/glob.rs"
+      ],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "shell lead"
+    },
+    "novaOS/tests/fixtures/stockage-0170-reponses.patch": {
+      "git_hint": false,
+      "literal": [
+        "components/vi/editor.rs"
+      ],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "shell lead"
+    },
+    "novaOS/tests/fixtures/vi-conflit-source.patch": {
+      "git_hint": false,
+      "literal": [
+        "components/shell/vi.rs"
+      ],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "shell lead"
+    },
+    "novaOS/tests/fixtures/vi-groupe-seul.patch": {
+      "git_hint": true,
+      "literal": [
+        "components/shell/paths.rs",
+        "components/shell/vi.rs"
+      ],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "shell lead"
+    },
+    "novaOS/tests/fixtures/vi-profil-pages.patch": {
+      "git_hint": false,
+      "literal": [
+        "components/shell/vi.rs",
+        "components/vi/main.rs",
+        "components/vi/paging.rs",
+        "components/vi/terminal.rs"
+      ],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "shell lead"
+    },
+    "novaOS/tests/fixtures/vi-profil.patch": {
+      "git_hint": false,
+      "literal": [
+        "components/shell/vi.rs",
+        "components/vi/main.rs",
+        "components/vi/terminal.rs"
+      ],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "shell lead"
+    },
+    "novaOS/tests/gestionnaire_4d/objets.py": {
+      "git_hint": true,
+      "literal": [],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "review whole-tree Git export"
+    },
+    "novaOS/tests/gestionnaire_4e1/controleur.py": {
+      "git_hint": true,
+      "literal": [],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "shell lead"
+    },
+    "novaOS/tests/gestionnaire_4e1/preuves.py": {
+      "git_hint": true,
+      "literal": [],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "review whole-tree Git export"
+    },
+    "novaOS/tests/installation_gpt.py": {
+      "git_hint": false,
+      "literal": [],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "shell lead"
+    },
+    "novaOS/tests/installation_utm.py": {
+      "git_hint": false,
+      "literal": [],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "shell lead"
+    },
+    "novaOS/tests/integration_interfaces.py": {
+      "git_hint": true,
+      "literal": [],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "shell lead"
+    },
+    "novaOS/tests/integration_main_performances.py": {
+      "git_hint": true,
+      "literal": [],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "review whole-tree Git export"
+    },
+    "novaOS/tests/ipc_phase4_ablations.py": {
+      "git_hint": true,
+      "literal": [],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "review whole-tree Git export"
+    },
+    "novaOS/tests/ipc_phase4_performances.py": {
+      "git_hint": true,
+      "literal": [],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "review whole-tree Git export"
+    },
+    "novaOS/tests/ipc_phase4_sites.py": {
+      "git_hint": true,
+      "literal": [],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "review whole-tree Git export"
+    },
+    "novaOS/tests/journal_configuration.py": {
+      "git_hint": false,
+      "literal": [],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "shell lead"
+    },
+    "novaOS/tests/journal_pannes.py": {
+      "git_hint": false,
+      "literal": [],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "shell lead"
+    },
+    "novaOS/tests/journal_saturation.py": {
+      "git_hint": false,
+      "literal": [],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "shell lead"
+    },
+    "novaOS/tests/journalisation.py": {
+      "git_hint": false,
+      "literal": [],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "shell lead"
+    },
+    "novaOS/tests/killer_e2400/invite.py": {
+      "git_hint": true,
+      "literal": [],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "review whole-tree Git export"
+    },
+    "novaOS/tests/novafs_t3/archive.py": {
+      "git_hint": false,
+      "literal": [],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "shell lead"
+    },
+    "novaOS/tests/novafs_t3/campaign.sh": {
+      "git_hint": true,
+      "literal": [],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "shell lead"
+    },
+    "novaOS/tests/novafs_t3/host.sh": {
+      "git_hint": true,
+      "literal": [],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "shell lead"
+    },
+    "novaOS/tests/novafs_t4/build.sh": {
+      "git_hint": true,
+      "literal": [],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "shell lead"
+    },
+    "novaOS/tests/novafs_t5/build.sh": {
+      "git_hint": true,
+      "literal": [],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "shell lead"
+    },
+    "novaOS/tests/novafs_t5/measurements.py": {
+      "git_hint": false,
+      "literal": [],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "shell lead"
+    },
+    "novaOS/tests/novafs_t5/meters.py": {
+      "git_hint": true,
+      "literal": [
+        "components/vi/main.rs"
+      ],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "shell lead"
+    },
+    "novaOS/tests/novafs_t5/probes.py": {
+      "git_hint": false,
+      "literal": [
+        "components/vi/main.rs"
+      ],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "shell lead"
+    },
+    "novaOS/tests/novafs_t5/trace_before.py": {
+      "git_hint": true,
+      "literal": [],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "shell lead"
+    },
+    "novaOS/tests/novafs_t6/check.py": {
+      "git_hint": false,
+      "literal": [],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "shell lead"
+    },
+    "novaOS/tests/novafs_t6/reboot.py": {
+      "git_hint": false,
+      "literal": [],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "shell lead"
+    },
+    "novaOS/tests/nsh.py": {
+      "git_hint": false,
+      "literal": [],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "shell lead"
+    },
+    "novaOS/tests/nsh_6e/archive.py": {
+      "git_hint": false,
+      "literal": [],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "shell lead"
+    },
+    "novaOS/tests/nsh_6e/build.sh": {
+      "git_hint": false,
+      "literal": [],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "shell lead"
+    },
+    "novaOS/tests/nsh_6e/fixtures.py": {
+      "git_hint": false,
+      "literal": [],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "shell lead"
+    },
+    "novaOS/tests/nsh_6e/legacy.py": {
+      "git_hint": false,
+      "literal": [],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "shell lead"
+    },
+    "novaOS/tests/nsh_6e/operator_console.py": {
+      "git_hint": false,
+      "literal": [],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "shell lead"
+    },
+    "novaOS/tests/nsh_6e/operator_test.py": {
+      "git_hint": false,
+      "literal": [],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "shell lead"
+    },
+    "novaOS/tests/nsh_6e/proof.py": {
+      "git_hint": false,
+      "literal": [],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "shell lead"
+    },
+    "novaOS/tests/nsh_6e/scenarios.py": {
+      "git_hint": false,
+      "literal": [],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "shell lead"
+    },
+    "novaOS/tests/nsh_6e/session.py": {
+      "git_hint": false,
+      "literal": [],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "shell lead"
+    },
+    "novaOS/tests/nsh_6f/archive.py": {
+      "git_hint": false,
+      "literal": [],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "shell lead"
+    },
+    "novaOS/tests/nsh_6f/build.sh": {
+      "git_hint": false,
+      "literal": [],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "shell lead"
+    },
+    "novaOS/tests/nsh_6f/exercise.py": {
+      "git_hint": false,
+      "literal": [],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "shell lead"
+    },
+    "novaOS/tests/nsh_6f/framed.py": {
+      "git_hint": false,
+      "literal": [],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "shell lead"
+    },
+    "novaOS/tests/nsh_6f/meters.sh": {
+      "git_hint": true,
+      "literal": [],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "review whole-tree Git export"
+    },
+    "novaOS/tests/nsh_6f/native.py": {
+      "git_hint": false,
+      "literal": [],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "shell lead"
+    },
+    "novaOS/tests/nsh_6f/verify_public.py": {
+      "git_hint": false,
+      "literal": [],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "shell lead"
+    },
+    "novaOS/tests/nsh_6f/volume.py": {
+      "git_hint": false,
+      "literal": [],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "shell lead"
+    },
+    "novaOS/tests/nsh_6f1/archive.py": {
+      "git_hint": false,
+      "literal": [],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "shell lead"
+    },
+    "novaOS/tests/nsh_6f1/campaign.sh": {
+      "git_hint": false,
+      "literal": [],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "shell lead"
+    },
+    "novaOS/tests/nsh_6f1/refusals.py": {
+      "git_hint": false,
+      "literal": [],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "shell lead"
+    },
+    "novaOS/tests/nsh_6f1/run.py": {
+      "git_hint": false,
+      "literal": [],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "shell lead"
+    },
+    "novaOS/tests/nsh_6f1/verify.py": {
+      "git_hint": false,
+      "literal": [],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "shell lead"
+    },
+    "novaOS/tests/nsh_incidents.py": {
+      "git_hint": false,
+      "literal": [],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "shell lead"
+    },
+    "novaOS/tests/nsh_scripts.py": {
+      "git_hint": false,
+      "literal": [],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "shell lead"
+    },
+    "novaOS/tests/nsh_terminal.py": {
+      "git_hint": false,
+      "literal": [],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "shell lead"
+    },
+    "novaOS/tests/nsh_utm.py": {
+      "git_hint": false,
+      "literal": [],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "shell lead"
+    },
+    "novaOS/tests/pipe_head.py": {
+      "git_hint": false,
+      "literal": [],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "shell lead"
+    },
+    "novaOS/tests/pipe_natif.py": {
+      "git_hint": false,
+      "literal": [],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "shell lead"
+    },
+    "novaOS/tests/publication_compatibilite.py": {
+      "git_hint": false,
+      "literal": [],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "shell lead"
+    },
+    "novaOS/tests/qualifier_decouverte.py": {
+      "git_hint": false,
+      "literal": [],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "shell lead"
+    },
+    "novaOS/tests/reconstruire_es_0166.py": {
+      "git_hint": true,
+      "literal": [],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "review whole-tree Git export"
+    },
+    "novaOS/tests/reponses_stockage.py": {
+      "git_hint": false,
+      "literal": [],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "shell lead"
+    },
+    "novaOS/tests/saturation_lot.py": {
+      "git_hint": true,
+      "literal": [],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "review whole-tree Git export"
+    },
+    "novaOS/tests/services.py": {
+      "git_hint": false,
+      "literal": [],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "shell lead"
+    },
+    "novaOS/tests/services_capacites.py": {
+      "git_hint": false,
+      "literal": [],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "shell lead"
+    },
+    "novaOS/tests/services_capacites_delegation.py": {
+      "git_hint": false,
+      "literal": [],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "shell lead"
+    },
+    "novaOS/tests/services_capacites_journal.py": {
+      "git_hint": false,
+      "literal": [],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "shell lead"
+    },
+    "novaOS/tests/services_configuration.py": {
+      "git_hint": false,
+      "literal": [],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "shell lead"
+    },
+    "novaOS/tests/services_configuration_coupure.py": {
+      "git_hint": false,
+      "literal": [],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "shell lead"
+    },
+    "novaOS/tests/services_configuration_invalide.py": {
+      "git_hint": false,
+      "literal": [],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "shell lead"
+    },
+    "novaOS/tests/services_configuration_nsh.py": {
+      "git_hint": false,
+      "literal": [],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "shell lead"
+    },
+    "novaOS/tests/smp_phase4_regressions.py": {
+      "git_hint": false,
+      "literal": [],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "shell lead"
+    },
+    "novaOS/tests/stockage_phases.py": {
+      "git_hint": false,
+      "literal": [],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "shell lead"
+    },
+    "novaOS/tests/stockage_smp_montage.py": {
+      "git_hint": true,
+      "literal": [],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "shell lead"
+    },
+    "novaOS/tests/test_preuves_stockage.py": {
+      "git_hint": false,
+      "literal": [],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "shell lead"
+    },
+    "novaOS/tests/tmp_prive.py": {
+      "git_hint": false,
+      "literal": [],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "shell lead"
+    },
+    "novaOS/tests/tmp_prive_cli.py": {
+      "git_hint": false,
+      "literal": [],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "shell lead"
+    },
+    "novaOS/tests/tmp_prive_refus.py": {
+      "git_hint": false,
+      "literal": [],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "shell lead"
+    },
+    "novaOS/tests/uefi_phases.py": {
+      "git_hint": false,
+      "literal": [],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "shell lead"
+    },
+    "novaOS/tests/vi.py": {
+      "git_hint": false,
+      "literal": [],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "shell lead"
+    },
+    "novaOS/tests/vi_ecran.py": {
+      "git_hint": false,
+      "literal": [],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "shell lead"
+    },
+    "novaOS/tests/vi_montage_dense.py": {
+      "git_hint": false,
+      "literal": [],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "shell lead"
+    },
+    "novaOS/tests/vi_pages.py": {
+      "git_hint": false,
+      "literal": [],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "shell lead"
+    },
+    "novaOS/tests/vi_performance.py": {
+      "git_hint": false,
+      "literal": [],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "shell lead"
+    },
+    "novaOS/tests/vi_volumes.py": {
+      "git_hint": false,
+      "literal": [],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "shell lead"
+    },
+    "novaOS/tests/vtd_natif/archives_mmio.py": {
+      "git_hint": false,
+      "literal": [],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "shell lead"
+    },
+    "novaOS/tests/vtd_natif/archives_normalisation.py": {
+      "git_hint": false,
+      "literal": [],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "shell lead"
+    },
+    "novaOS/tests/vtd_natif/banc.py": {
+      "git_hint": false,
+      "literal": [],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "shell lead"
+    },
+    "novaOS/tests/vtd_natif/mmio.py": {
+      "git_hint": false,
+      "literal": [],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "shell lead"
+    },
+    "novaOS/tests/vtd_natif/nsh_q35.py": {
+      "git_hint": false,
+      "literal": [],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "shell lead"
+    },
+    "novaOS/tests/vtd_natif/test_mmio.py": {
+      "git_hint": false,
+      "literal": [],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "shell lead"
+    },
+    "novaOS/user/novaauth/autorite_qemu/auth_ciblee.py": {
+      "git_hint": false,
+      "literal": [],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "shell lead"
+    },
+    "novaOS/user/novaauth/autorite_qemu/exec_deux_vm.py": {
+      "git_hint": false,
+      "literal": [],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "shell lead"
+    },
+    "novaOS/user/novaauth/autorite_qemu/recuperation_qemu.py": {
+      "git_hint": false,
+      "literal": [],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "shell lead"
+    },
+    "novaOS/user/novaauth/autorite_qemu/route_qemu.py": {
+      "git_hint": false,
+      "literal": [],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "shell lead"
+    },
+    "novaOS/user/novaauth/autorite_qemu/test_sonde_reference.py": {
+      "git_hint": false,
+      "literal": [
+        "components/shell/exec_reference_lab.rs"
+      ],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "shell lead"
+    },
+    "novaOS/user/novaauth/service/affichage_qemu.py": {
+      "git_hint": false,
+      "literal": [],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "shell lead"
+    },
+    "novaOS/user/novaauth/service/bail.patch": {
+      "git_hint": true,
+      "literal": [
+        "components/shell/session_auth_lab.rs"
+      ],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "shell lead"
+    },
+    "novaOS/user/novaauth/service/bail_course_qemu.py": {
+      "git_hint": false,
+      "literal": [],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "shell lead"
+    },
+    "novaOS/user/novaauth/service/bail_qemu.py": {
+      "git_hint": false,
+      "literal": [],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "shell lead"
+    },
+    "novaOS/user/novaauth/service/courtier_qemu.py": {
+      "git_hint": false,
+      "literal": [],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "shell lead"
+    },
+    "novaOS/user/novaauth/service/empreintes_iso.py": {
+      "git_hint": false,
+      "literal": [],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "shell lead"
+    },
+    "novaOS/user/novaauth/service/exec_admission_profile.py": {
+      "git_hint": false,
+      "literal": [
+        "components/shell/main.rs",
+        "components/shell/session_auth_lab.rs"
+      ],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "shell lead"
+    },
+    "novaOS/user/novaauth/service/flux_qemu.py": {
+      "git_hint": false,
+      "literal": [],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "shell lead"
+    },
+    "novaOS/user/novaauth/service/lancement.patch": {
+      "git_hint": true,
+      "literal": [
+        "components/shell/capabilities.rs",
+        "components/shell/lexer.rs",
+        "components/shell/main.rs",
+        "components/shell/parser.rs",
+        "components/shell/script.rs",
+        "components/shell/session_auth_lab.rs"
+      ],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "shell lead"
+    },
+    "novaOS/user/novaauth/service/paquet_qemu.py": {
+      "git_hint": false,
+      "literal": [],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "shell lead"
+    },
+    "novaOS/user/novaauth/service/profile.py": {
+      "git_hint": true,
+      "literal": [],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "review whole-tree Git export"
+    },
+    "novaOS/user/novaauth/service/selection-smp.patch": {
+      "git_hint": false,
+      "literal": [
+        "components/shell/selection_vfs_lab.rs"
+      ],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "shell lead"
+    },
+    "novaOS/user/novaauth/service/session-expiration.patch": {
+      "git_hint": true,
+      "literal": [
+        "components/shell/main.rs",
+        "components/shell/session_auth_lab.rs"
+      ],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "shell lead"
+    },
+    "novaOS/user/novaauth/service/shell_qemu.py": {
+      "git_hint": false,
+      "literal": [],
+      "policy": "review raw invocation or replay at original revision",
+      "scope": "shell lead"
+    }
+  },
+  "shared_library_readers": {
+    "components/libraries/command.rs": {
+      "cargo_closure": {
+        "aarch64-unknown-none-softfloat": [
+          "cat",
+          "cp",
+          "head",
+          "libnova_cli",
+          "ls",
+          "mkdir",
+          "more",
+          "mv",
+          "nsh",
+          "probe",
+          "pwd",
+          "rm",
+          "rmdir",
+          "tail",
+          "touch",
+          "vi",
+          "wc"
+        ],
+        "x86_64-unknown-none": [
+          "cat",
+          "cp",
+          "head",
+          "libnova_cli",
+          "ls",
+          "mkdir",
+          "more",
+          "mv",
+          "nsh",
+          "probe",
+          "pwd",
+          "rm",
+          "rmdir",
+          "tail",
+          "touch",
+          "vi",
+          "wc"
+        ]
+      },
+      "owner": "NovaOS",
+      "sha256": "258df913bdac8a50baf7b14513fe720cd17fe6f7b0fbc2f238faaa1e9a983ce0"
+    },
+    "components/libraries/console.rs": {
+      "cargo_closure": {
+        "aarch64-unknown-none-softfloat": [
+          "cat",
+          "cp",
+          "head",
+          "libnova_cli",
+          "ls",
+          "mkdir",
+          "more",
+          "mv",
+          "nsh",
+          "probe",
+          "pwd",
+          "rm",
+          "rmdir",
+          "tail",
+          "touch",
+          "vi",
+          "wc"
+        ],
+        "x86_64-unknown-none": [
+          "cat",
+          "cp",
+          "head",
+          "libnova_cli",
+          "ls",
+          "mkdir",
+          "more",
+          "mv",
+          "nsh",
+          "probe",
+          "pwd",
+          "rm",
+          "rmdir",
+          "tail",
+          "touch",
+          "vi",
+          "wc"
+        ]
+      },
+      "owner": "NovaOS",
+      "sha256": "ec627d40cc5117046a7023cb85c0121cb33dd64d1856fade2ec2679479ca8078"
+    },
+    "components/libraries/directory.rs": {
+      "cargo_closure": {
+        "aarch64-unknown-none-softfloat": [
+          "cat",
+          "cp",
+          "head",
+          "libnova_cli",
+          "ls",
+          "mkdir",
+          "more",
+          "mv",
+          "nsh",
+          "probe",
+          "pwd",
+          "rm",
+          "rmdir",
+          "tail",
+          "touch",
+          "vi",
+          "wc"
+        ],
+        "x86_64-unknown-none": [
+          "cat",
+          "cp",
+          "head",
+          "libnova_cli",
+          "ls",
+          "mkdir",
+          "more",
+          "mv",
+          "nsh",
+          "probe",
+          "pwd",
+          "rm",
+          "rmdir",
+          "tail",
+          "touch",
+          "vi",
+          "wc"
+        ]
+      },
+      "owner": "NovaOS",
+      "sha256": "222bea8dc937db8aaebc14ed977c11a42ede5b768a8c04ea511aa782a0c11f08"
+    },
+    "components/libraries/documentation.rs": {
+      "cargo_closure": {
+        "aarch64-unknown-none-softfloat": [
+          "cat",
+          "cp",
+          "head",
+          "libnova_cli",
+          "ls",
+          "mkdir",
+          "more",
+          "mv",
+          "nsh",
+          "probe",
+          "pwd",
+          "rm",
+          "rmdir",
+          "tail",
+          "touch",
+          "vi",
+          "wc"
+        ],
+        "x86_64-unknown-none": [
+          "cat",
+          "cp",
+          "head",
+          "libnova_cli",
+          "ls",
+          "mkdir",
+          "more",
+          "mv",
+          "nsh",
+          "probe",
+          "pwd",
+          "rm",
+          "rmdir",
+          "tail",
+          "touch",
+          "vi",
+          "wc"
+        ]
+      },
+      "owner": "NovaOS",
+      "sha256": "347bfbdacb105bf4dbb1126f64043f7a1915adb5b073501ddc9971a499d04854"
+    },
+    "components/libraries/documentation_iana.rs": {
+      "cargo_closure": {
+        "aarch64-unknown-none-softfloat": [
+          "cat",
+          "cp",
+          "head",
+          "libnova_cli",
+          "ls",
+          "mkdir",
+          "more",
+          "mv",
+          "nsh",
+          "probe",
+          "pwd",
+          "rm",
+          "rmdir",
+          "tail",
+          "touch",
+          "vi",
+          "wc"
+        ],
+        "x86_64-unknown-none": [
+          "cat",
+          "cp",
+          "head",
+          "libnova_cli",
+          "ls",
+          "mkdir",
+          "more",
+          "mv",
+          "nsh",
+          "probe",
+          "pwd",
+          "rm",
+          "rmdir",
+          "tail",
+          "touch",
+          "vi",
+          "wc"
+        ]
+      },
+      "owner": "NovaOS",
+      "sha256": "c35f68e04eaf7298d8a205d2c680f7e9208c486c248ab10c7039c49dc1cccf80"
+    },
+    "components/libraries/documentation_locale.rs": {
+      "cargo_closure": {
+        "aarch64-unknown-none-softfloat": [
+          "cat",
+          "cp",
+          "head",
+          "libnova_cli",
+          "ls",
+          "mkdir",
+          "more",
+          "mv",
+          "nsh",
+          "probe",
+          "pwd",
+          "rm",
+          "rmdir",
+          "tail",
+          "touch",
+          "vi",
+          "wc"
+        ],
+        "x86_64-unknown-none": [
+          "cat",
+          "cp",
+          "head",
+          "libnova_cli",
+          "ls",
+          "mkdir",
+          "more",
+          "mv",
+          "nsh",
+          "probe",
+          "pwd",
+          "rm",
+          "rmdir",
+          "tail",
+          "touch",
+          "vi",
+          "wc"
+        ]
+      },
+      "owner": "NovaOS",
+      "sha256": "571d84ebce9734ed8cd46b8dc04d9ecca4045a22207fcab150ab50e95426083c"
+    },
+    "components/libraries/focused_input.rs": {
+      "cargo_closure": {
+        "aarch64-unknown-none-softfloat": [],
+        "x86_64-unknown-none": []
+      },
+      "owner": "NovaOS",
+      "sha256": "0088813f557a58d068f20ea1e07e0125c6a1e9e05781f326c9771bf2f8feda96"
+    },
+    "components/libraries/lib.rs": {
+      "cargo_closure": {
+        "aarch64-unknown-none-softfloat": [
+          "cat",
+          "cp",
+          "head",
+          "libnova_cli",
+          "ls",
+          "mkdir",
+          "more",
+          "mv",
+          "nsh",
+          "probe",
+          "pwd",
+          "rm",
+          "rmdir",
+          "tail",
+          "touch",
+          "vi",
+          "wc"
+        ],
+        "x86_64-unknown-none": [
+          "cat",
+          "cp",
+          "head",
+          "libnova_cli",
+          "ls",
+          "mkdir",
+          "more",
+          "mv",
+          "nsh",
+          "probe",
+          "pwd",
+          "rm",
+          "rmdir",
+          "tail",
+          "touch",
+          "vi",
+          "wc"
+        ]
+      },
+      "owner": "NovaOS",
+      "sha256": "0cc09db0e30fa7c199a8b0d9cf0b3a98ebf2d899deef1b6261739aa8398ce13f"
+    },
+    "components/libraries/options.rs": {
+      "cargo_closure": {
+        "aarch64-unknown-none-softfloat": [
+          "cat",
+          "cp",
+          "head",
+          "libnova_cli",
+          "ls",
+          "mkdir",
+          "more",
+          "mv",
+          "nsh",
+          "probe",
+          "pwd",
+          "rm",
+          "rmdir",
+          "tail",
+          "touch",
+          "vi",
+          "wc"
+        ],
+        "x86_64-unknown-none": [
+          "cat",
+          "cp",
+          "head",
+          "libnova_cli",
+          "ls",
+          "mkdir",
+          "more",
+          "mv",
+          "nsh",
+          "probe",
+          "pwd",
+          "rm",
+          "rmdir",
+          "tail",
+          "touch",
+          "vi",
+          "wc"
+        ]
+      },
+      "owner": "NovaOS",
+      "sha256": "a05a239dc072ff1de67e0bef36398bb16412417a4ce1b8b5480f47c409e180d1"
+    },
+    "components/libraries/process.rs": {
+      "cargo_closure": {
+        "aarch64-unknown-none-softfloat": [
+          "cat",
+          "cp",
+          "head",
+          "libnova_cli",
+          "ls",
+          "mkdir",
+          "more",
+          "mv",
+          "nsh",
+          "probe",
+          "pwd",
+          "rm",
+          "rmdir",
+          "tail",
+          "touch",
+          "vi",
+          "wc"
+        ],
+        "x86_64-unknown-none": [
+          "cat",
+          "cp",
+          "head",
+          "libnova_cli",
+          "ls",
+          "mkdir",
+          "more",
+          "mv",
+          "nsh",
+          "probe",
+          "pwd",
+          "rm",
+          "rmdir",
+          "tail",
+          "touch",
+          "vi",
+          "wc"
+        ]
+      },
+      "owner": "NovaOS",
+      "sha256": "003feb42a11a33ef0a71260e4501fcffd4e96fc11023f41ccc484ea2596af346"
+    },
+    "components/libraries/terminal_decode.rs": {
+      "cargo_closure": {
+        "aarch64-unknown-none-softfloat": [],
+        "x86_64-unknown-none": []
+      },
+      "owner": "NovaOS",
+      "sha256": "c77558b8c71544fa6d38fc5959e1194666d2b1f7c2fae12643c06b733055b2ae"
+    },
+    "components/libraries/terminal_key.rs": {
+      "cargo_closure": {
+        "aarch64-unknown-none-softfloat": [
+          "cat",
+          "cp",
+          "head",
+          "libnova_cli",
+          "ls",
+          "mkdir",
+          "more",
+          "mv",
+          "nsh",
+          "probe",
+          "pwd",
+          "rm",
+          "rmdir",
+          "tail",
+          "touch",
+          "vi",
+          "wc"
+        ],
+        "x86_64-unknown-none": [
+          "cat",
+          "cp",
+          "head",
+          "libnova_cli",
+          "ls",
+          "mkdir",
+          "more",
+          "mv",
+          "nsh",
+          "probe",
+          "pwd",
+          "rm",
+          "rmdir",
+          "tail",
+          "touch",
+          "vi",
+          "wc"
+        ]
+      },
+      "owner": "NovaOS",
+      "sha256": "1990888129b9e7914f82afc2e189eb3d3016ebfced668b0b8b447cadd6aef3fa"
+    },
+    "components/libraries/vi_wire.rs": {
+      "cargo_closure": {
+        "aarch64-unknown-none-softfloat": [
+          "cat",
+          "cp",
+          "head",
+          "libnova_cli",
+          "ls",
+          "mkdir",
+          "more",
+          "mv",
+          "nsh",
+          "probe",
+          "pwd",
+          "rm",
+          "rmdir",
+          "tail",
+          "touch",
+          "vi",
+          "wc"
+        ],
+        "x86_64-unknown-none": [
+          "cat",
+          "cp",
+          "head",
+          "libnova_cli",
+          "ls",
+          "mkdir",
+          "more",
+          "mv",
+          "nsh",
+          "probe",
+          "pwd",
+          "rm",
+          "rmdir",
+          "tail",
+          "touch",
+          "vi",
+          "wc"
+        ]
+      },
+      "owner": "novasdk",
+      "sha256": "6bf62a3bfc8fed3630abeb88bc91d31709aa860d1a65b55975c37a1f09ecaac0"
+    }
+  },
+  "shared_notice": {
+    "components/LICENSE": {
+      "blob": "310b65a882da6d496a5ebf496459023c9a3183e4",
+      "bytes": 1066,
+      "mode": "100644",
+      "role": "notice",
+      "sha256": "1134998247160f8e550e00d45ff2f4fad6a3d528418e761698223c31a6f9648d"
+    }
+  }
+}

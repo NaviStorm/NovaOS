@@ -1,0 +1,202 @@
+{
+  "base": "0a13fe404f891e7ddf6b88e80aa0db30d312ec5e",
+  "built": "18cbe6530a08a746096eed3d34dbcb39ce42512d",
+  "checks": {
+    "attributes": {
+      "exit": 0,
+      "passed": [
+        "test_binary_and_modes",
+        "test_conversions",
+        "test_false_blob",
+        "test_local_attributes",
+        "test_path_and_type"
+      ],
+      "summary": ""
+    },
+    "registry-base": {
+      "exit": 0,
+      "passed": [
+        "test_entetes_c_cpp",
+        "test_exports_tmp",
+        "test_extension_services",
+        "test_invalides",
+        "test_portes_et_dispatch",
+        "test_regeneration",
+        "test_selecteurs_litteraux",
+        "test_signatures_historiques",
+        "test_statut_tmp_call",
+        "test_contrat_novakeystore_dans_les_deux_langues",
+        "test_parite_sans_modifier_les_sources",
+        "test_preavis_calendaire_et_derogation",
+        "test_refus_declarations",
+        "test_sources_et_matrice"
+      ],
+      "summary": "Selector scan: 862 paths including 55 SDK paths, 239 Kernel paths and 107 Drivers paths\n257 fonctions, 17 domaines, 48 sélecteurs, 12 paire(s) de fiches FR/EN"
+    },
+    "registry-final": {
+      "exit": 0,
+      "passed": [
+        "test_entetes_c_cpp",
+        "test_exports_tmp",
+        "test_extension_services",
+        "test_invalides",
+        "test_portes_et_dispatch",
+        "test_regeneration",
+        "test_selecteurs_litteraux",
+        "test_signatures_historiques",
+        "test_statut_tmp_call",
+        "test_contrat_novakeystore_dans_les_deux_langues",
+        "test_parite_sans_modifier_les_sources",
+        "test_preavis_calendaire_et_derogation",
+        "test_refus_declarations",
+        "test_sources_et_matrice"
+      ],
+      "summary": "Selector scan: 862 paths including 55 SDK paths, 239 Kernel paths and 107 Drivers paths and 40 Shell paths\n257 fonctions, 17 domaines, 48 sélecteurs, 12 paire(s) de fiches FR/EN"
+    },
+    "registry-guard": {
+      "exit": 0,
+      "passed": [
+        "test_entetes_c_cpp",
+        "test_exports_tmp",
+        "test_extension_services",
+        "test_invalides",
+        "test_portes_et_dispatch",
+        "test_regeneration",
+        "test_selecteurs_litteraux",
+        "test_signatures_historiques",
+        "test_statut_tmp_call",
+        "test_contrat_novakeystore_dans_les_deux_langues",
+        "test_parite_sans_modifier_les_sources",
+        "test_preavis_calendaire_et_derogation",
+        "test_refus_declarations",
+        "test_sources_et_matrice"
+      ],
+      "summary": "Selector scan: 862 paths including 55 SDK paths, 239 Kernel paths and 107 Drivers paths and 40 Shell paths\n257 fonctions, 17 domaines, 48 sélecteurs, 12 paire(s) de fiches FR/EN"
+    },
+    "unit-final": {
+      "exit": 0,
+      "passed": [
+        "test_modified_missing_extra_and_link",
+        "test_no_checkout_overwrite",
+        "test_offline_objects_including_separate_cut",
+        "test_parallel_make_gates_sdk_consumers",
+        "test_sdk_locked_objects_and_no_fallback",
+        "test_sdk_occupied_and_symlink",
+        "test_storage_commit_tree_and_digest",
+        "test_storage_modes_config_and_outputs",
+        "test_wrong_commit_tree_or_digest_leaves_no_output"
+      ],
+      "summary": ""
+    }
+  },
+  "comparison_tool_retry": "The first local comparison treated receipt counts as file lists. Reading paths from locks fixed the evidence tool. The full comparison then passed without changing or rebuilding products.",
+  "guard_delta": {
+    "after": {
+      "files": 8147,
+      "sha256": "eb27122d0d8fbf133ce5e3bb4fec3951e67c175ef9f0768150d2d71ee2495555"
+    },
+    "before": {
+      "files": 8147,
+      "sha256": "5af3f120cf90db26b7a0c632cf84052cfedf37729bda6802465090f448496f03"
+    },
+    "changed": [
+      "components/.novacoreutils.sha256",
+      "components/check_sdk_registry.py",
+      "components/raccordement/novashell/readers.py",
+      "components/raccordement/novashell/test_assembly.py"
+    ]
+  },
+  "guard_receipt": "c3b162d54260f91e84d5f3eb3a0c31044a71ec5904e59df85717dffbe0e77868",
+  "guarded": "154cb7b39a393b66988cd84520d65c7f1323ab09",
+  "network_identical_sha256": {
+    "readers-base": "a40df2853bf31550c00715f41880d0904763979643e9e20e3cdb7fde78c4b14f",
+    "readers-guard": "a40df2853bf31550c00715f41880d0904763979643e9e20e3cdb7fde78c4b14f",
+    "readers-new": "a40df2853bf31550c00715f41880d0904763979643e9e20e3cdb7fde78c4b14f"
+  },
+  "pins": {
+    "coreutils": "543aeb997dc2edca011e4ed5123c615a3c9eeb27",
+    "novaDrivers": "e362d17a641f6885f64853c5bf73e39f9bcebe25",
+    "novaFS": "f38b6404a2b0a7b14dabf732706744b76b408ebc",
+    "novaKernel": "f3efc891e01352b49225941d15b74cb28be73910",
+    "novaSDK": "df8e59aafca7ca75aa57413f09644721fd7a99ec",
+    "novaShell": "b9e283e801f67ebc536d7ae235f768375cd03da3"
+  },
+  "timing": {
+    "aarch64": {
+      "rc": 0,
+      "seconds": 15.689
+    },
+    "attributes": {
+      "rc": 0,
+      "seconds": 0.492
+    },
+    "baseline": {
+      "rc": 0,
+      "seconds": 7.207
+    },
+    "cache": {
+      "rc": 0,
+      "seconds": 0.04
+    },
+    "compare2": {
+      "rc": 0,
+      "seconds": 8.019
+    },
+    "faults-final": {
+      "rc": 0,
+      "seconds": 41.371
+    },
+    "inventory3": {
+      "rc": 0,
+      "seconds": 4.326
+    },
+    "origin": {
+      "rc": 0,
+      "seconds": 13.004
+    },
+    "origin-final": {
+      "rc": 0,
+      "seconds": 13.48
+    },
+    "readers-base": {
+      "rc": 0,
+      "seconds": 2.576
+    },
+    "readers-guard": {
+      "rc": 0,
+      "seconds": 2.589
+    },
+    "readers-new": {
+      "rc": 0,
+      "seconds": 2.583
+    },
+    "registry-base": {
+      "rc": 0,
+      "seconds": 1.178
+    },
+    "registry-final": {
+      "rc": 0,
+      "seconds": 1.125
+    },
+    "registry-guard": {
+      "rc": 0,
+      "seconds": 1.116
+    },
+    "unit-final": {
+      "rc": 0,
+      "seconds": 27.165
+    },
+    "vi-aarch64": {
+      "rc": 0,
+      "seconds": 0.476
+    },
+    "vi-x86_64": {
+      "rc": 0,
+      "seconds": 0.566
+    },
+    "x86_64": {
+      "rc": 0,
+      "seconds": 14.959
+    }
+  }
+}

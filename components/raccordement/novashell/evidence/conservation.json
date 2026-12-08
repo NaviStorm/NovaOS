@@ -1,0 +1,46 @@
+{
+  "delivery": {
+    "alternates": false,
+    "commit": "b9e283e801f67ebc536d7ae235f768375cd03da3",
+    "commits": 41,
+    "fsck": "full strict OK",
+    "manifest": "4e7502ef1a26f7ee1485b0e66860c3952864b490eaf821d8322e42b70dc9e21b",
+    "objects": 374,
+    "tree": "ae36b0aa131427fbfd558661911c1f63c4b4f397",
+    "verified": "2026-12-08T09:43:21.428033+00:00"
+  },
+  "independent": {
+    "checked": 3,
+    "sha256": "8203f5b292b8e86f1efde47c774c8fb39d02516650586bda6a41172650d7bcc1"
+  },
+  "policy": "Reverified manifests in 06B. Restore counts refer to the independent 06A restores, not another restore. No removal in 06B.",
+  "private": {
+    "checked": 116,
+    "sha256": "2d0bc35bfc3601092b0cc8b8eda83819185af1072368fd6f73759c686d400203"
+  },
+  "source": {
+    "commits": 1131,
+    "fsck": {
+      "exit": 0,
+      "stderr": "",
+      "stdout": ""
+    },
+    "increment": 131,
+    "objects": 27783,
+    "private": 86,
+    "refs": 124,
+    "trees": 10
+  },
+  "suspended": {
+    "different": 64,
+    "identical": 7,
+    "local_and_remote_tracking_before": 119,
+    "local_changes_in_scope": 0,
+    "partial_or_absent": 1,
+    "secondary_with_different_blobs": 9,
+    "secondary_worktrees": 9,
+    "symlinks_at_import_paths": 0,
+    "unique_tips": 72
+  },
+  "utc": "2026-12-08T10:02:40.651793+00:00"
+}
