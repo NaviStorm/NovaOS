@@ -104,6 +104,9 @@ def verify(shell, rev):
             continue
         for match in LINK.finditer(blob(name, rev).decode()):
             url = match[1]
+            if name == "components/README.md" and url == "https://github.com/NovaOS-Foundation/NovaCoreUtils":
+                require(url.encode() in blob(name), "unrelated pre-existing repository link")
+                continue
             if url == FS_URL + FS_DOC:
                 blob(FS_DOC, FS_REV)
             elif url.startswith((OS_URL, SH_URL)):
