@@ -11,9 +11,10 @@ from urllib.parse import unquote, urlsplit
 
 HERE = Path(__file__).resolve()
 sys.path.insert(0, str(HERE.parents[1] / "scripts/inventaire_externe"))
-from historique import records
+from historique import NETWORK_EDITIONS, records
+from natif import REVISIONS
 from reference_api import LANGS, OUT, outputs, page_name
-from reference_model import catalogue
+from reference_model import catalogue, order
 
 
 def js_data(path):
@@ -30,6 +31,45 @@ class Links(HTMLParser):
         for key,value in attrs:
             if key in ("src","href"):
                 self.targets.append((tag,key,value))
+
+
+class NativeEditionOrder(unittest.TestCase):
+    snapshots = ("0.21.0-phase4", "0.24.0-tickets", "abi-v1-erratum", "audit-cc4f800")
+    network = ("v0.25.0-udp-lab", "v0.25.0-tcp-lab", "v0.25.0-config-lab", "v0.25.0-auto-lab")
+
+    @staticmethod
+    def row(edition, module="", arch="", provider="novaos"):
+        return dict(provider=provider, edition=edition, module=module, architecture=arch)
+
+    def test_native_history_includes_lab_without_git_snapshots(self):
+        self.assertEqual(tuple(REVISIONS), self.snapshots)
+        self.assertEqual(tuple(NETWORK_EDITIONS), self.network)
+        editions = self.snapshots + self.network
+        rows = [self.row(e) for e in reversed(editions)]
+        self.assertEqual([r["edition"] for r in sorted(rows, key=order)], list(editions))
+
+    def test_unknown_native_edition_is_rejected(self):
+        with self.assertRaises(ValueError):
+            order(self.row("unlisted"))
+
+    def test_secondary_keys_and_external_versions(self):
+        rows = [self.row(self.network[0], m, a) for m, a in
+                (("a", "arm"), ("a", "x86"), ("b", "arm"))]
+        self.assertEqual(sorted(reversed(rows), key=order), rows)
+        self.assertLess(order(self.row("9", provider="node")), order(self.row("10", provider="node")))
+
+    def test_native_observations_survive_rendering_in_historical_order(self):
+        editions = self.snapshots + self.network
+        source = [r for r in records() if r["provider"] == "novaos"]
+        self.assertEqual({r["edition"] for r in source}, set(editions))
+        expected = Counter((r["id"], r["edition"], r["module"], r["architecture"]) for r in source)
+        actual = Counter()
+        for ident, card in catalogue().items():
+            native = [r for r in card["rows"] if r["edition"] in editions]
+            ranks = [editions.index(r["edition"]) for r in native]
+            self.assertEqual(ranks, sorted(ranks, reverse=True), ident)
+            actual.update((ident, r["edition"], r["module"], r.get("architecture", "")) for r in native)
+        self.assertEqual(actual, expected)
 
 
 class Reference(unittest.TestCase):

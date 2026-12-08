@@ -8,7 +8,7 @@ from collections import defaultdict
 from urllib.parse import urlsplit
 
 from collecte import BASE, ROOT, read_csv
-from historique import records, timeline_events
+from historique import NETWORK_EDITIONS, records, timeline_events
 from natif import REVISIONS
 from reference_labels import TEXT, TERMS
 
@@ -24,7 +24,7 @@ def indexed(path, key):
 def order(row):
     provider = row["provider"]
     if provider == "novaos":
-        revision = list(REVISIONS).index(row["edition"])
+        revision = (*REVISIONS, *NETWORK_EDITIONS).index(row["edition"])
     else:
         revision = 0
     pieces = tuple((0, int(x)) if x.isdigit() else (1, x)
