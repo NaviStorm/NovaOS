@@ -107,8 +107,12 @@ def assemble(source, provider, dest, case, reason=None):
 def object_tests(tmp, provider):
     for path in (FR, EN):
         row = PIN["files"][path]
-        nc.projection.match(path, row, GIT(ROOT, "cat-file", "blob", row["blob"]))
-        nc.projection.match(path, row, (ROOT / path).read_bytes())
+        # Compare with the last public copy at its exact revision, even after removal.
+        historical = "86942c20123ca37da584fd06e4e4466c6173f367"
+        expected = f"{row['mode']} blob {row['blob']}\t{path}\0".encode()
+        assert GIT(ROOT, "ls-tree", "-z", historical, "--", path) == expected
+        nc.projection.match(path, row, GIT(ROOT, "show", historical + ":" + path))
+        nc.projection.match(path, row, (args.witness / path).read_bytes())
     assemble(ROOT, tmp / "absent", tmp / "missing", "no-provider", "No such file or directory")
     occupied = tmp / "occupied"
     occupied.mkdir()
