@@ -1,0 +1,89 @@
+{
+  "checked_sha256": {
+    "novaOS/libs/catalogue-pilotes/vecteurs/aarch64.pkg01": "bcf792c32bc0622aa816b3b714e25916825fb036a88764c18e30678e93d230d8",
+    "novaOS/libs/catalogue-pilotes/vecteurs/dist-aarch64.pkg01": "76b8eb7c9896b64388bffecf205bfe2d50401ad1ee243bf7de693e74e5b85e1b",
+    "novaOS/libs/catalogue-pilotes/vecteurs/dist-elf.pub": "72456720412037a6b339f884ce6d91bb4cc163a7dc3e4c58c658e6c2097b92a2",
+    "novaOS/libs/catalogue-pilotes/vecteurs/dist-pilote.pub": "7599776c3085e3f9da0d13071eb0b4ab50fd2bf64c06dd92c2365af3a328eca3",
+    "novaOS/libs/catalogue-pilotes/vecteurs/dist-pilote.sig": "fb2ecd5c2590b2ce49644ced407ab912dfe38474d555ef14f6da34e89e287266",
+    "novaOS/libs/catalogue-pilotes/vecteurs/dist-pilote.toml": "0493ee437c33a73299744ccf633b5dea6fc0704d3a3c0864bd069f1a55257209",
+    "novaOS/libs/catalogue-pilotes/vecteurs/dist-profil.sig": "0e4babb9572a0d49545552e4892723685ebb730b3b1b679a7df1aeef68ba9e18",
+    "novaOS/libs/catalogue-pilotes/vecteurs/dist-profil.toml": "dbf39a7209feab3217a8c59c8350bd58582d221a4202959f19ff74467a083551",
+    "novaOS/libs/catalogue-pilotes/vecteurs/dist-systeme.pub": "fe812c12f3ab4ce6ac5db69ac352f906cb1b11ef43fb33e252ef7ff552263889",
+    "novaOS/libs/catalogue-pilotes/vecteurs/dist-x86_64.pkg01": "dfb4ce32eca90047b4f92f3848147659d9830e88120232e57a058b07a1d892d6",
+    "novaOS/libs/catalogue-pilotes/vecteurs/elf.pub": "6a3803d5f059902a1c6dafbc9ba4729212f7caac08634cc3ae76b27529f03827",
+    "novaOS/libs/catalogue-pilotes/vecteurs/pilote.pub": "34750f98bd59fcfc946da45aaabe933be154a4b5094e1c4abf42866505f3c97e",
+    "novaOS/libs/catalogue-pilotes/vecteurs/pilote.sig": "f48a36de944be339e1a03e20a29ec24907f355dc635b8a3ea67779a16962b5e8",
+    "novaOS/libs/catalogue-pilotes/vecteurs/pilote.toml": "d820f427058e542f9ab78104c40cce88549ba2dc0eb4c470e23e1a5db7f71282",
+    "novaOS/libs/catalogue-pilotes/vecteurs/profil.bin": "2d6a1f832b9ec708eeba09400b25d0b8b1ab3c427b5c34f6e4eee75f6a171f2a",
+    "novaOS/libs/catalogue-pilotes/vecteurs/profil.sig": "aa81e3a567413a3307b4ad7c65a1fcc3c1fb5f714e4bcced9055a8cf5644d6a1",
+    "novaOS/libs/catalogue-pilotes/vecteurs/profil.toml": "053e55383075f606ba922d667fcfec7c9b1605d6daef58d5203096797d4c981b",
+    "novaOS/libs/catalogue-pilotes/vecteurs/systeme.pub": "b62e867fa2f33afe62d5d6b1642e1621d543307846b2a57b897e710919b76709",
+    "novaOS/libs/catalogue-pilotes/vecteurs/x86_64.pkg01": "85af88c6b01503e7289f888bd93d30da9611ca11c4c3dec481ac174fd99012b7",
+    "novaOS/libs/gestionnaire-pilotes/vecteurs/confirme.data": "1954347ea5d6d1777bac0404b9cc78e39774c18b824baee0fab351d69f00cb7e",
+    "novaOS/libs/gestionnaire-pilotes/vecteurs/reserver.data": "fb64bb5bcba9a3d71904151c6a5813cf662a5118947e0619d496d597873a9c24",
+    "novaOS/tests/killer_e2400/paquet/pilote.pkg01": "032e99ce7de2989383627e2166e1727a0bae94dfdd28dd321d82d1317b3161cc",
+    "novaOS/tests/killer_e2400/paquet/pilote.sig": "c01d1b089fa7831b86a17d1d833535f88ea7b67b3977dce045ae9eb785ed7842",
+    "novaOS/tests/killer_e2400/paquet/pilote.toml": "afa0c2b49d3be80a267f408acf8128c05b527f5d81af55e495b049beea315176",
+    "novaOS/tests/killer_e2400/paquet/profil.sig": "3fced218bad57104f90713f031631ab4a9427a00140f61e54100be5270d4f695",
+    "novaOS/tests/killer_e2400/paquet/profil.toml": "6c60290cae70c9bb68cab9576f99ec210241a14236109b08e27faf6737c4a1ca",
+    "novaOS/user/killer-e2400/profil-cpu.toml": "7407359f85ac793c318bcf1bde16ec0e6e3522dd66ddd48016343a1d33d38d42"
+  },
+  "signatures": [
+    {
+      "file": "novaOS/libs/catalogue-pilotes/vecteurs/pilote.toml",
+      "public_key": "novaOS/libs/catalogue-pilotes/vecteurs/pilote.pub",
+      "tamper": "rejected"
+    },
+    {
+      "file": "novaOS/libs/catalogue-pilotes/vecteurs/profil.toml",
+      "public_key": "novaOS/libs/catalogue-pilotes/vecteurs/systeme.pub",
+      "tamper": "rejected"
+    },
+    {
+      "file": "novaOS/libs/catalogue-pilotes/vecteurs/aarch64.pkg01",
+      "public_key": "novaOS/libs/catalogue-pilotes/vecteurs/elf.pub",
+      "tamper": "rejected"
+    },
+    {
+      "file": "novaOS/libs/catalogue-pilotes/vecteurs/x86_64.pkg01",
+      "public_key": "novaOS/libs/catalogue-pilotes/vecteurs/elf.pub",
+      "tamper": "rejected"
+    },
+    {
+      "file": "novaOS/libs/catalogue-pilotes/vecteurs/dist-pilote.toml",
+      "public_key": "novaOS/libs/catalogue-pilotes/vecteurs/dist-pilote.pub",
+      "tamper": "rejected"
+    },
+    {
+      "file": "novaOS/libs/catalogue-pilotes/vecteurs/dist-profil.toml",
+      "public_key": "novaOS/libs/catalogue-pilotes/vecteurs/dist-systeme.pub",
+      "tamper": "rejected"
+    },
+    {
+      "file": "novaOS/libs/catalogue-pilotes/vecteurs/dist-aarch64.pkg01",
+      "public_key": "novaOS/libs/catalogue-pilotes/vecteurs/dist-elf.pub",
+      "tamper": "rejected"
+    },
+    {
+      "file": "novaOS/libs/catalogue-pilotes/vecteurs/dist-x86_64.pkg01",
+      "public_key": "novaOS/libs/catalogue-pilotes/vecteurs/dist-elf.pub",
+      "tamper": "rejected"
+    },
+    {
+      "file": "novaOS/tests/killer_e2400/paquet/pilote.toml",
+      "public_key": "novaOS/libs/catalogue-pilotes/vecteurs/pilote.pub",
+      "tamper": "rejected"
+    },
+    {
+      "file": "novaOS/tests/killer_e2400/paquet/profil.toml",
+      "public_key": "novaOS/libs/catalogue-pilotes/vecteurs/systeme.pub",
+      "tamper": "rejected"
+    },
+    {
+      "file": "novaOS/tests/killer_e2400/paquet/pilote.pkg01",
+      "public_key": "novaOS/libs/catalogue-pilotes/vecteurs/elf.pub",
+      "tamper": "rejected"
+    }
+  ],
+  "unsigned_data": 2
+}
