@@ -19,6 +19,12 @@ def read(name):
     return json.loads((HERE / name).read_bytes())
 
 
+def check_export_record(observed, expected_bytes):
+    # Compare exactly what check_export.py publishes, including the final LF.
+    encoded = (json.dumps(observed, indent=2, sort_keys=True) + "\n").encode()
+    check(encoded == expected_bytes, "archive and attributes")
+
+
 def verify(provider, before, after, scratch):
     rev = git("rev-parse", "HEAD").decode().strip()
     git("merge-base", "--is-ancestor", TECH, rev)
@@ -54,7 +60,7 @@ def verify(provider, before, after, scratch):
             path = (page.parent / target.split("#")[0]).resolve(strict=True)
             check(path.relative_to(ROOT).as_posix() in tip, target)
     check(vectors(after) == read("vectors.json"), "signed examples")
-    check(attributes(provider, after, scratch) == read("export.json"), "archive and attributes")
+    check_export_record(attributes(provider, after, scratch), (HERE / "export.json").read_bytes())
     actual, earlier = compare(provider, before, after), read("comparison.json")
     check(actual.pop("revision") == rev and earlier.pop("revision") == TECH, "receipts")
     actual.pop("receipt_05C")

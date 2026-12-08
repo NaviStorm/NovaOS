@@ -35,6 +35,7 @@ assemble() {
 assemble "$base" "$w/reference"
 assemble "$tested" "$w/tested"
 assemble "$tip" "$w/final"
+"$p" -B "$c/test_record.py"
 "$p" -B "$c/products.py" "$d" "$w/reference" "$w/tested" > "$w/comparison"
 cmp "$w/comparison" "$c/comparison.json"
 "$p" -B "$c/verify_tip.py" "$d" "$w/reference" "$w/final" "$w"
