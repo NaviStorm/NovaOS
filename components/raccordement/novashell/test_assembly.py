@@ -123,6 +123,10 @@ def test(args, tmp):
     case("direct-positive", [*direct, "cargo", "--version"], "returned non-zero", True)
     case("linked-entry", [py, "-B", alias / "components/novacoreutils.py", "run", "--", "cargo"],
          "Linked assembly entry point")
+    case("linked-registry", [py, "-B", alias / "components/check_sdk_registry.py", ROOT],
+         "Linked registry entry point")
+    case("linked-readers", [py, "-IB", Path(__file__).with_name("readers.py"), alias],
+         "Linked reader assembly")
     receipt.unlink()
     case("missing-receipt", parallel, "No prepared sources")
     for name, data, reason in (

@@ -13,6 +13,7 @@ import novacoreutils as nc
 
 
 def check(history):
+    nc.require(Path(__file__).absolute() == nc.HERE / "check_sdk_registry.py", "Linked registry entry point")
     root = nc.HERE.parent
     nc.verify(nc.HERE)
     revision = json.loads((nc.HERE / ".novacoreutils.json").read_bytes())["novaOS"]

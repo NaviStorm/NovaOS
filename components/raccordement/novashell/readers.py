@@ -11,6 +11,8 @@ import sys
 
 
 def measure(root):
+    if root != root.resolve(strict=True):
+        raise ValueError("Linked reader assembly")
     sys.path.insert(0, str(root / "components"))
     import novacoreutils as nc
     nc.require(nc.HERE == root / "components", "wrong gate")
@@ -67,4 +69,4 @@ if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("assembly", type=Path)
     args = cli.parse_args()
-    print(json.dumps(measure(args.assembly.resolve(strict=True)), indent=2, sort_keys=True))
+    print(json.dumps(measure(args.assembly.absolute()), indent=2, sort_keys=True))
