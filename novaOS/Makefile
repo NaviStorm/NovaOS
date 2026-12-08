@@ -9,7 +9,7 @@ build: kernel
 
 # Homebrew peut fournir un rustc distinct de celui qui possède la cible bare-metal.
 .PHONY: abi-generate abi-check
-abi-generate:
+abi-generate: sources-check
 	python3 scripts/generate_abi.py
 
 abi-check: sources-check
@@ -138,7 +138,7 @@ vi-memoire-test:
 	"build/vi-memoire-$(ARCH)" --nocapture --test-threads=1
 
 .PHONY: mount-progress-test
-mount-progress-test:
+mount-progress-test: sources-check
 	mkdir -p build
 	rustup run stable rustc --edition 2024 --test --target "$(ARCH)-apple-darwin" tests/progression_montage.rs -o "build/progression-montage-$(ARCH)"
 	"build/progression-montage-$(ARCH)"
@@ -196,7 +196,7 @@ instances-reboot-test: kernel
 	python3 -B tests/instances_reboot.py
 
 .PHONY: instances-modele-test
-instances-modele-test:
+instances-modele-test: sources-check
 	mkdir -p build
 	rustup run stable rustc --edition 2024 --test --target "$(ARCH)-apple-darwin" tests/instances_modele.rs -o "build/instances-modele-$(ARCH)"
 	"build/instances-modele-$(ARCH)"

@@ -126,9 +126,10 @@ class LockTests(unittest.TestCase):
                 sdk.export(args.novasdk, self.base, wrong, nc.git)
         # A dirty checkout must not influence the locked Git export.
         clone = self.base / "clone"
-        subprocess.run(["git", "clone", "--quiet", "--no-local", "--no-tags",
+        subprocess.run(["git", "clone", "--quiet", "--no-local", "--no-tags", "--no-checkout",
                         str(args.novasdk.resolve()), clone], check=True,
                        env=dict(nc.ENV, GIT_ALLOW_PROTOCOL="file"))
+        nc.git(clone, "checkout", "--quiet", "--detach", lock["commit"])
         gate = "novaOS/user/gate.rs"
         (clone / gate).write_bytes(b"not an SDK")
         sdk.export(clone, self.base, lock, nc.git)
@@ -152,7 +153,7 @@ class LockTests(unittest.TestCase):
             sdk.export(args.novasdk, self.base, sdk.pin(), nc.git)
         self.assertEqual(list(output.iterdir()), [output / "keep"])
 
-    def test_parallel_make_gates_every_cargo_entry(self):
+    def test_parallel_make_gates_sdk_consumers(self):
         # Isolated Makefile, real ABI checker, sentinel instead of the toolchain.
         osdir = self.base / "novaOS"
         components = self.base / "components"
@@ -186,7 +187,9 @@ class LockTests(unittest.TestCase):
         env = dict(os.environ, PATH=str(self.base) + os.pathsep + os.environ["PATH"],
                    MARKER=str(marker), MAKEFLAGS="", MAKEFILES="", CARGO_NET_OFFLINE="false")
         def run(allowed):
-            for goal in ("kernel", "materiel-pilote-test", "vtd-edu-test", "cli-image", "threads-test"):
+            cargo = ("kernel", "materiel-pilote-test", "vtd-edu-test", "cli-image", "threads-test")
+            models = ("mount-progress-test", "instances-modele-test")
+            for goal in cargo + models:
                 marker.unlink(missing_ok=True)
                 proc = subprocess.run(["make", "-j8", "ARCH=x86_64", "CARGO_NET_OFFLINE=false", goal], cwd=osdir,
                                       env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
@@ -195,7 +198,7 @@ class LockTests(unittest.TestCase):
                 if allowed:
                     calls = marker.read_text().splitlines()
                     self.assertTrue(all(c.startswith("true ") for c in calls), calls)
-                    self.assertIn("build", marker.read_text())
+                    self.assertIn("build" if goal in cargo else "rustc", marker.read_text())
                 else:
                     self.assertIn(b"NovaOS assembly:", proc.stdout)
         run(False)
