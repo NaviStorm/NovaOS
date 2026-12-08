@@ -1,0 +1,180 @@
+[
+  {
+    "case": "no-argument",
+    "expected": "NOVAKERNEL_REPO",
+    "invoked": false,
+    "status": 2
+  },
+  {
+    "case": "absent",
+    "expected": "missing",
+    "invoked": false,
+    "status": 2
+  },
+  {
+    "case": "wrong-repository",
+    "expected": "f3efc891e01352b49225941d15b74cb28be73910",
+    "invoked": false,
+    "status": 2
+  },
+  {
+    "case": "missing-object",
+    "expected": "2ae99c13041e14de064f4a12c19e45b231742416",
+    "invoked": false,
+    "status": 2
+  },
+  {
+    "case": "altered-object",
+    "expected": "content novaOS/kernel/src/main.rs",
+    "invoked": false,
+    "status": 2
+  },
+  {
+    "case": "missing-sdk-object",
+    "expected": "a654bf0f68246b9d0e31cbfb1a2f6740dfba1dbc",
+    "invoked": false,
+    "status": 2
+  },
+  {
+    "case": "valid-objects",
+    "expected": null,
+    "invoked": false,
+    "status": 0
+  },
+  {
+    "case": "occupied",
+    "expected": "already exists",
+    "invoked": false,
+    "status": 2
+  },
+  {
+    "case": "wrong-tree",
+    "rejected": "wrong commit or tree"
+  },
+  {
+    "case": "wrong-projection",
+    "rejected": "unexpected projection paths"
+  },
+  {
+    "case": "wrong-inventory",
+    "rejected": "inventory"
+  },
+  {
+    "case": "wrong-manifest",
+    "rejected": "manifest"
+  },
+  {
+    "case": "valid-parallel",
+    "expected": "Error",
+    "invoked": true,
+    "status": 2
+  },
+  {
+    "case": "valid-direct",
+    "expected": "returned non-zero",
+    "invoked": true,
+    "status": 1
+  },
+  {
+    "case": "raw-checkout",
+    "expected": "No prepared sources",
+    "invoked": false,
+    "status": 1
+  },
+  {
+    "case": "receipt",
+    "expected": "NovaKernel provenance",
+    "invoked": false,
+    "status": 2
+  },
+  {
+    "case": "altered",
+    "expected": "content novaOS/kernel/src/main.rs",
+    "invoked": false,
+    "status": 2
+  },
+  {
+    "case": "mode",
+    "expected": "mode novaOS/kernel/src/main.rs",
+    "invoked": false,
+    "status": 2
+  },
+  {
+    "case": "missing",
+    "expected": "main.rs",
+    "invoked": false,
+    "status": 2
+  },
+  {
+    "case": "symlink",
+    "expected": "linked path",
+    "invoked": false,
+    "status": 2
+  },
+  {
+    "case": "hardlink",
+    "expected": "type novaOS/kernel/src/main.rs",
+    "invoked": false,
+    "status": 1
+  },
+  {
+    "case": "extra",
+    "expected": "extra path",
+    "invoked": false,
+    "status": 2
+  },
+  {
+    "case": "empty-directory",
+    "expected": "extra directory",
+    "invoked": false,
+    "status": 1
+  },
+  {
+    "case": "shared-5I",
+    "expected": "content novaOS/boot/diagnostic-5e/topologie5i.rs",
+    "invoked": false,
+    "status": 1
+  },
+  {
+    "case": "5W-before-toolchain",
+    "expected": "content novaOS/boot/diagnostic-5e/topologie5i.rs",
+    "invoked": false,
+    "status": 1
+  },
+  {
+    "case": "5U-before-toolchain",
+    "expected": "content novaOS/boot/diagnostic-5e/topologie5i.rs",
+    "invoked": false,
+    "status": 1
+  },
+  {
+    "case": "5W-direct",
+    "expected": "content novaOS/boot/diagnostic-5e/topologie5i.rs",
+    "invoked": false,
+    "status": 1
+  },
+  {
+    "case": "notice",
+    "expected": "content novaOS/licenses/Spleen.txt",
+    "invoked": false,
+    "status": 2
+  },
+  {
+    "case": "restored",
+    "expected": null,
+    "invoked": false,
+    "status": 0
+  },
+  {
+    "case": "optional-cut",
+    "expected": null,
+    "invoked": false,
+    "status": 0
+  },
+  {
+    "case": "altered-cut",
+    "expected": "Source mismatch",
+    "invoked": false,
+    "status": 1
+  }
+]

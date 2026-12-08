@@ -1,0 +1,19 @@
+test_modified_missing_extra_and_link (__main__.LockTests.test_modified_missing_extra_and_link) ... ok
+test_no_checkout_overwrite (__main__.LockTests.test_no_checkout_overwrite) ... ok
+test_offline_objects_including_separate_cut (__main__.LockTests.test_offline_objects_including_separate_cut) ... ok
+test_parallel_make_gates_sdk_consumers (__main__.LockTests.test_parallel_make_gates_sdk_consumers) ... ok
+test_sdk_locked_objects_and_no_fallback (__main__.LockTests.test_sdk_locked_objects_and_no_fallback) ... fatal: git cat-file: could not get object info
+fatal: git cat-file: could not get object info
+ok
+test_sdk_occupied_and_symlink (__main__.LockTests.test_sdk_occupied_and_symlink) ... ok
+test_storage_commit_tree_and_digest (__main__.LockTests.test_storage_commit_tree_and_digest) ... fatal: git cat-file: could not get object info
+fatal: cannot change to 'OS-build/NovaKernel/lot04b/tmpe5h4_mue/absent': No such file or directory
+ok
+test_storage_modes_config_and_outputs (__main__.LockTests.test_storage_modes_config_and_outputs) ... ok
+test_wrong_commit_tree_or_digest_leaves_no_output (__main__.LockTests.test_wrong_commit_tree_or_digest_leaves_no_output) ... fatal: git cat-file: could not get object info
+ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 17.417s
+
+OK

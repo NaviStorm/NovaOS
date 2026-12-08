@@ -1,0 +1,67 @@
+{
+  "assembled": "fb3a24181d16a8d42cc44886c50edc3f7f4e930b",
+  "base": "f1b0373a5811287064add8238c3b1483e42e60bd",
+  "build_rs_sha256": "490fa7402bb09cfd2644fa2b17fb0938ee1646d686d3cde1b94d5c68bf2fe161",
+  "contract_tests": 5,
+  "date": "2026-12-08",
+  "guest_runs": 0,
+  "layouts_per_isa": 16,
+  "layouts_reference": "9f41e97ed6ba7f046b29662c37badfbdf33d21d48f5d3fb119665aa621050469",
+  "lock_sha256": "b94b3de897d5d4939f1dca52ce432bc85707347a8ff2f1feeef0fac07b228607",
+  "registry_tests": 9,
+  "registry_wrong_history": "rejected",
+  "restoration": {
+    "checked": 286,
+    "ciphertexts_rechecked": true,
+    "commit": "f3efc891e01352b49225941d15b74cb28be73910",
+    "encrypted_bundle_sha256": "5fb1387f4618d38e16096ec7de06ab1101013cbac306c038bdd239a9b88bc0af",
+    "manifest": "3af9a5f4290dc4bb23e4045171cf3aee0bbf068e81029d5df3979ca26a3ddc97",
+    "reused": "04A",
+    "strict_fsck": 0,
+    "tree": "db26e1aa7e8ecabe41cf119a62c73ea2fc7b73da"
+  },
+  "seconds": {
+    "abi": {
+      "layouts": 0.366,
+      "registry": 1.062
+    },
+    "build": {
+      "aarch64": 14.967,
+      "assembly": 5.439,
+      "x86_64": 15.259
+    },
+    "comparison": 1.411,
+    "extra": {
+      "5w": 4.987,
+      "aarch64-unknown-none-softfloat": 0.588,
+      "x86_64-unknown-none": 0.667,
+      "x86_64-unknown-uefi": 0.554
+    },
+    "integration": 35.513,
+    "origin": 11.936,
+    "reader_pairs": {
+      "reader-base-aarch64-apple-darwin": 0.216,
+      "reader-base-x86_64-apple-darwin": 0.228,
+      "reader-new-aarch64-apple-darwin": 0.33,
+      "reader-new-x86_64-apple-darwin": 0.329
+    },
+    "reference": {
+      "aarch64": 15.45,
+      "assembly": 3.693,
+      "x86_64": 15.198
+    },
+    "unit": 17.476
+  },
+  "selectors": 48,
+  "toolchain": {
+    "cargo": "cargo 1.99.1 (5f94df478 2026-08-27)",
+    "clang": "Homebrew clang version 23.1.7",
+    "git": "git version 2.56.1",
+    "make": "GNU Make 3.81",
+    "os": "27.2.1",
+    "python": "Python 3.15.2",
+    "registry_clang": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
+    "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)",
+    "rustfmt": "rustfmt 1.11.0"
+  }
+}

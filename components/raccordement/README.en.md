@@ -1,14 +1,16 @@
-# Offline assembly of NovaCoreUtils, NovaFS and NovaSDK
+# Offline assembly of NovaCoreUtils, NovaFS, NovaSDK and NovaKernel
 
-[SDK withdrawal, decisions and replay](novasdk/retrait/README.en.md). Only use direct Cargo, rustc or client commands inside the private assembly after `python3 -B components/novacoreutils.py check` succeeds there. Run `python3 -B components/check_sdk_registry.py "$os"` there with full local NovaOS history and the qualified compiler. Historical Git export recipes require their original revision.
+[Kernel integration 04B](novakernel/README.en.md) · [Kernel lock](../novakernel.lock.json). The build excludes all 252 historical copies. Supply the delivery, projection and connecting history locally via NOVAKERNEL_REPO.
+
+[SDK withdrawal, decisions and replay](novasdk/retrait/README.en.md). Run current direct Cargo, rustc or client commands inside the private assembly through `python3 -B components/novacoreutils.py run -- command arguments`. Run `python3 -B components/check_sdk_registry.py "$os"` there with full local NovaOS history and the qualified compiler. Historical Git export recipes require their original revision.
 
 [Build commands](README.md) · [SDK integration evidence](https://github.com/NaviStorm/NovaOS/blob/ee372d682aa18fe2322f0659c8d142e2ecc3adb9/components/raccordement/novasdk/README.en.md) · [SDK lock](../novasdk.lock.json) · [Evidence](evidence.json) · [Source lock](../novacoreutils.lock.json)
 
 NovaCoreUtils supplies the migrated utilities. This branch proposes [NovaFS integration](novafs/README.en.md) with a [separate lock](../novafs.lock.json). [Lot 02C](novafs/retrait/README.en.md) removes the historical copy. Run consumers of `novaFS/` inside the assembly. Replay historical recipes at their recorded revisions.
 
-Run the shell recipe in the French guide from the committed NovaOS checkout. Supply all three local Git repositories containing the pinned Foundation objects and a fresh destination under OS-build. Python 3.12+, Git, Make, stable Rust, both bare-metal targets and an offline Cargo cache are required. Use paths without spaces or commas for the historical linker. Explicitly obtain missing private Git objects before assembly. No developer home path is required.
+Run the shell recipe in the French guide from the committed NovaOS checkout. Supply all four local Git repositories containing the pinned Foundation objects and a fresh destination under OS-build. Python 3.12+, Git, Make, stable Rust, both bare-metal targets and an offline Cargo cache are required. Use paths without spaces or commas for the historical linker. Explicitly obtain missing private Git objects before assembly. No developer home path is required.
 
-The assembler exports committed NovaOS inputs, excludes legacy copies, checks commit and tree IDs, then verifies a SHA-256 digest of sorted relative paths and file hashes, including Git modes for NovaFS and NovaSDK. It reads Git objects offline without replacement refs. A dirty Foundation checkout cannot change the selected blobs. Existing destinations are rejected. Retry in a fresh directory after a failure. The receipt records provenance, without authenticating a hostile build host.
+The assembler exports committed NovaOS inputs, excludes legacy copies, checks commit and tree IDs, then verifies a SHA-256 digest of sorted relative paths and file hashes, including Git modes for NovaFS, NovaSDK and NovaKernel. It reads Git objects offline without replacement refs. A dirty Foundation checkout cannot change the selected blobs. Existing destinations are rejected. Retry in a fresh directory after a failure. The receipt records provenance, without authenticating a hostile build host.
 
 Set COREUTILS_REPO, NOVAFS_REPO and NOVASDK_REPO to the three local Git roots. Set ASSEMBLY to a fresh directory under OS-build. From the NovaOS repository root run the following with the offline prerequisites above.
 
@@ -23,7 +25,7 @@ make -j8 -C novaOS ARCH=aarch64 kernel
 make -j8 -C novaOS ARCH=x86_64 kernel
 ```
 
-Run subsequent recipes inside the export. The five Make entry points through kernel, CLI image, threads, driver and VT-d builds validate the receipt and file contents first, including parallel builds. The mount-progress and instance models also check inputs before rustc. Direct Cargo callers must explicitly run `python3 -B components/novacoreutils.py check` first. Keep writers out during the build. Use the original revision for deliberately instrumented historical recipes.
+Run subsequent recipes inside the export. The five Make entry points through kernel, CLI image, threads, driver and VT-d builds validate the receipt and file contents first, including parallel builds. The vi memory, hardware, mount-progress and instance models also check inputs before rustc. Use `python3 -B components/novacoreutils.py run -- command arguments` for current direct callers. Keep writers out during the build. Use the original revision for deliberately instrumented historical recipes.
 
 The 13 ordinary commands and the probe compile against the same NovaOS CLI libraries, SDK, ABI, shell and linker as before. No Foundation build or reverse checkout runs. CUT is a separate laboratory import selected with `--with-cut`. OD remains suspended. Neither command gains ordinary execution rights. The frozen shared changes remain excluded.
 
