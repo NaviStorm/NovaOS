@@ -108,45 +108,11 @@ def layout(root, paths):
 
 
 def history_proof(repo, revision, lock, git):
-    # Keep only commit and directory metadata in the private receipt. No
-    # historical Auth blob is needed, even for an offline pre-compiler check.
-    parents = {p.as_posix() for name in neighbours(lock) for p in Path(name).parents}
-    trees = {p: git(repo, "cat-file", "tree", revision + (":" + p if p != "." else "^{tree}")).hex()
-             for p in sorted(parents)}
-    return dict(commit=git(repo, "cat-file", "commit", revision).hex(), trees=trees)
-
-
-def children(raw):
-    result = {}
-    while raw:
-        entry, sep, tail = raw.partition(b"\0")
-        require(sep and len(tail) >= 20, "truncated tree")
-        mode, sep, name = entry.partition(b" ")
-        require(sep and name and b"/" not in name and name not in result, "tree entry")
-        result[name] = (mode, tail[:20].hex())
-        raw = tail[20:]
-    return result
+    return projection.history_proof(repo, revision, neighbours(lock), git)
 
 
 def verify_neighbours(revision, lock, entries, proof):
-    require(isinstance(proof, dict) and set(proof) == {"commit", "trees"}, "history proof")
-    commit = bytes.fromhex(proof["commit"])
-    require(projection.oid("commit", commit) == revision and commit.startswith(b"tree "), "revision proof")
-    expected = commit.split(b"\n", 1)[0][5:].decode("ascii")
-    parents = {p for name in neighbours(lock) for p in Path(name).parents}
-    require(set(proof["trees"]) == {p.as_posix() for p in parents}, "tree proof scope")
-    verified = {}
-    for parent in sorted(parents, key=lambda p: len(p.parts)):
-        if parent != Path("."):
-            mode, expected = verified[parent.parent].get(parent.name.encode(), (None, None))
-            require(mode == b"40000", f"integrator directory {parent}")
-        raw = bytes.fromhex(proof["trees"][parent.as_posix()])
-        require(projection.oid("tree", raw) == expected, f"tree proof {parent}")
-        verified[parent] = children(raw)
-    for name in neighbours(lock):
-        path = Path(name)
-        require(verified[path.parent].get(path.name.encode()) == (b"100644", entries[name]["blob"]),
-                f"integrator object {name}")
+    projection.verify_neighbours(revision, neighbours(lock), entries, proof, require)
 
 
 def checked_receipt(root, revision, lock, proof, sdk, *others):

@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-"""Byte, mode and Git object checks shared by Kernel and Drivers projections."""
+"""Byte, mode and Git object checks shared by pinned projections."""
 import hashlib
 import json
 from pathlib import Path
@@ -48,6 +48,48 @@ def check_files(root, lock):
         match(name, row, path.read_bytes())
 
 
+def history_proof(repo, revision, paths, git):
+    # Keep only commit and directory metadata in the private receipt. No
+    # excluded source blob is needed, even for an offline pre-compiler check.
+    parents = {p.as_posix() for name in paths for p in Path(name).parents}
+    trees = {p: git(repo, "cat-file", "tree", revision + (":" + p if p != "." else "^{tree}")).hex()
+             for p in sorted(parents)}
+    return dict(commit=git(repo, "cat-file", "commit", revision).hex(), trees=trees)
+
+
+def children(raw, require):
+    result = {}
+    while raw:
+        entry, sep, tail = raw.partition(b"\0")
+        require(sep and len(tail) >= 20, "truncated tree")
+        mode, sep, name = entry.partition(b" ")
+        require(sep and name and b"/" not in name and name not in result, "tree entry")
+        result[name] = (mode, tail[:20].hex())
+        raw = tail[20:]
+    return result
+
+
+def verify_neighbours(revision, paths, entries, proof, require):
+    require(isinstance(proof, dict) and set(proof) == {"commit", "trees"}, "history proof")
+    commit = bytes.fromhex(proof["commit"])
+    require(oid("commit", commit) == revision and commit.startswith(b"tree "), "revision proof")
+    expected = commit.split(b"\n", 1)[0][5:].decode("ascii")
+    parents = {p for name in paths for p in Path(name).parents}
+    require(set(proof["trees"]) == {p.as_posix() for p in parents}, "tree proof scope")
+    verified = {}
+    for parent in sorted(parents, key=lambda p: len(p.parts)):
+        if parent != Path("."):
+            mode, expected = verified[parent.parent].get(parent.name.encode(), (None, None))
+            require(mode == b"40000", f"integrator directory {parent}")
+        raw = bytes.fromhex(proof["trees"][parent.as_posix()])
+        require(oid("tree", raw) == expected, f"tree proof {parent}")
+        verified[parent] = children(raw, require)
+    for name in paths:
+        path = Path(name)
+        require(verified[path.parent].get(path.name.encode()) == (b"100644", entries[name]["blob"]),
+                f"integrator object {name}")
+
+
 def listing(repo, commit, tree, git):
     raw = git(repo, "cat-file", "commit", commit)
     require(oid("commit", raw) == commit and raw.startswith(b"tree " + tree.encode() + b"\n"),
@@ -71,7 +113,7 @@ def listing(repo, commit, tree, git):
     return rows
 
 
-def install(repo, root, lock, git, owned, directories_exact):
+def install(repo, root, lock, git, owned, directories_exact, *, inventory_key=None):
     require(not git(repo, "rev-parse", "--show-prefix").strip(), "expected repository root")
     delivery = listing(repo, lock["commit"], lock["tree"], git)
     projection = listing(repo, lock["projection"], lock["projection_tree"], git)
@@ -90,8 +132,9 @@ def install(repo, root, lock, git, owned, directories_exact):
         return data
 
     inventory = blob("migration/inventory.json")
-    require(digest(inventory) == lock["inventory_sha256"]
-            and json.loads(inventory, object_pairs_hook=unique) == rows, "inventory")
+    parsed = json.loads(inventory, object_pairs_hook=unique)
+    selected = parsed if inventory_key is None else parsed[inventory_key]
+    require(digest(inventory) == lock["inventory_sha256"] and selected == rows, "inventory")
     require(digest(blob("migration/SHA256SUMS")) == lock["manifest_sha256"], "manifest")
     for name, row in rows.items():
         require(projection[name] == (row["mode"], row["blob"]), f"mode or blob {name}")
