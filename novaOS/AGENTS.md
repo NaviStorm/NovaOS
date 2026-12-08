@@ -1,6 +1,8 @@
 # Consignes NovaOS
 
-Pour le noyau, le constructeur mixte, 5U et le fichier partagé de 5I, consulter le [retrait NovaKernel](../components/raccordement/novakernel/retrait/README.md). Les chemins relatifs ci-dessous désignent l’assemblage. Les propriétaires des contrats et les sept verrous restent distincts. Pour les pilotes, utiliser l’[assemblage NovaDrivers](../components/raccordement/novadrivers/retrait/README.md). Conserver les trois comptes rendus de qualification et consulter les anciennes pièces depuis leur [index](../components/raccordement/novadrivers/retrait/index.md).
+Pour [NovaAuth 08B](../components/raccordement/novaauth/README.md), conserver les copies historiques et les témoins réservés. Utiliser l’assemblage, le contrôle avant outil et des sorties extérieures à `user/novaauth`.
+
+Pour le noyau, le constructeur mixte, 5U et le fichier partagé de 5I, consulter le [retrait NovaKernel](../components/raccordement/novakernel/retrait/README.md). Les chemins relatifs ci-dessous désignent l’assemblage. Les propriétaires des contrats et les huit verrous restent distincts. Pour les pilotes, utiliser l’[assemblage NovaDrivers](../components/raccordement/novadrivers/retrait/README.md). Conserver les trois comptes rendus de qualification et consulter les anciennes pièces depuis leur [index](../components/raccordement/novadrivers/retrait/index.md).
 
 Pour le SDK, les contrats ABI, les générateurs et les tests, utiliser l’[assemblage vérifié](../components/raccordement/README.md) et le contrôle du registre avec index temporaire. Rejouer les anciennes recettes à la révision de leur preuve.
 

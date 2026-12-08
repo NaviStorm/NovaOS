@@ -1,0 +1,734 @@
+[
+  {
+    "case": "absent",
+    "expected": "reject",
+    "invoked": false,
+    "reason": [
+      "No such file"
+    ]
+  },
+  {
+    "case": "empty",
+    "expected": "reject",
+    "invoked": false,
+    "reason": [
+      "not a valid object",
+      "Not a valid object",
+      "bad object",
+      "bad file"
+    ]
+  },
+  {
+    "case": "missing provider blob",
+    "expected": "reject",
+    "invoked": false,
+    "reason": [
+      "8f83354a59ea1f6f3a7974962a67c9c8bf5820ab",
+      "bad file"
+    ]
+  },
+  {
+    "case": "corrupt provider blob",
+    "expected": "reject",
+    "invoked": false,
+    "reason": [
+      "content novaOS/user/novaauth/src/paquet_elf.rs",
+      "hash mismatch",
+      "corrupt"
+    ]
+  },
+  {
+    "case": "forged commit",
+    "expected": "reject",
+    "invoked": false,
+    "reason": [
+      "wrong commit or tree",
+      "tree integrity",
+      "hash mismatch",
+      "corrupt",
+      "bad object"
+    ]
+  },
+  {
+    "case": "forged tree",
+    "expected": "reject",
+    "invoked": false,
+    "reason": [
+      "wrong commit or tree",
+      "tree integrity",
+      "hash mismatch",
+      "corrupt",
+      "bad object"
+    ]
+  },
+  {
+    "case": "forged projection",
+    "expected": "reject",
+    "invoked": false,
+    "reason": [
+      "wrong commit or tree",
+      "tree integrity",
+      "hash mismatch",
+      "corrupt",
+      "bad object"
+    ]
+  },
+  {
+    "case": "forged projection_tree",
+    "expected": "reject",
+    "invoked": false,
+    "reason": [
+      "wrong commit or tree",
+      "tree integrity",
+      "hash mismatch",
+      "corrupt",
+      "bad object"
+    ]
+  },
+  {
+    "case": "objects only",
+    "expected": "accept",
+    "invoked": false,
+    "reason": []
+  },
+  {
+    "case": "occupied",
+    "expected": "reject",
+    "invoked": false,
+    "reason": [
+      "Destination already exists"
+    ]
+  },
+  {
+    "case": "rehashed wrong novaOS",
+    "expected": "reject",
+    "invoked": false,
+    "reason": [
+      "wrong NovaAuth provenance",
+      "wrong NovaNet provenance"
+    ]
+  },
+  {
+    "case": "rehashed wrong commit",
+    "expected": "reject",
+    "invoked": false,
+    "reason": [
+      "wrong NovaAuth provenance",
+      "wrong NovaNet provenance"
+    ]
+  },
+  {
+    "case": "rehashed wrong tree",
+    "expected": "reject",
+    "invoked": false,
+    "reason": [
+      "wrong NovaAuth provenance",
+      "wrong NovaNet provenance"
+    ]
+  },
+  {
+    "case": "rehashed wrong projection",
+    "expected": "reject",
+    "invoked": false,
+    "reason": [
+      "wrong NovaAuth provenance",
+      "wrong NovaNet provenance"
+    ]
+  },
+  {
+    "case": "rehashed wrong projection_tree",
+    "expected": "reject",
+    "invoked": false,
+    "reason": [
+      "wrong NovaAuth provenance",
+      "wrong NovaNet provenance"
+    ]
+  },
+  {
+    "case": "rehashed wrong files",
+    "expected": "reject",
+    "invoked": false,
+    "reason": [
+      "wrong NovaAuth provenance",
+      "wrong NovaNet provenance"
+    ]
+  },
+  {
+    "case": "rehashed wrong mixed",
+    "expected": "reject",
+    "invoked": false,
+    "reason": [
+      "wrong NovaAuth provenance",
+      "wrong NovaNet provenance"
+    ]
+  },
+  {
+    "case": "forged proof commit",
+    "expected": "reject",
+    "invoked": false,
+    "reason": [
+      "revision proof",
+      "tree proof"
+    ]
+  },
+  {
+    "case": "forged proof trees",
+    "expected": "reject",
+    "invoked": false,
+    "reason": [
+      "revision proof",
+      "tree proof"
+    ]
+  },
+  {
+    "case": "duplicate",
+    "expected": "reject",
+    "invoked": false,
+    "reason": [
+      "duplicate key"
+    ]
+  },
+  {
+    "case": "extra field",
+    "expected": "reject",
+    "invoked": false,
+    "reason": [
+      "receipt fields"
+    ]
+  },
+  {
+    "case": "missing provider",
+    "expected": "reject",
+    "invoked": false,
+    "reason": [
+      "receipt fields"
+    ]
+  },
+  {
+    "case": "stale checksum",
+    "expected": "reject",
+    "invoked": false,
+    "reason": [
+      "receipt digest"
+    ]
+  },
+  {
+    "case": "no receipt",
+    "expected": "reject",
+    "invoked": false,
+    "reason": [
+      "No prepared sources"
+    ]
+  },
+  {
+    "case": "linked root",
+    "expected": "reject",
+    "invoked": false,
+    "reason": [
+      "Linked assembly entry point"
+    ]
+  },
+  {
+    "case": "linked recipe",
+    "expected": "reject",
+    "invoked": false,
+    "reason": [
+      "linked recipe entry"
+    ]
+  },
+  {
+    "case": "unassembled Make",
+    "expected": "reject",
+    "invoked": false,
+    "reason": [
+      "No prepared sources"
+    ]
+  },
+  {
+    "case": "before kernel",
+    "expected": "reject",
+    "invoked": false,
+    "reason": [
+      "content novaOS/user/novaauth/src/paquet_elf.rs"
+    ]
+  },
+  {
+    "case": "before parallel",
+    "expected": "reject",
+    "invoked": false,
+    "reason": [
+      "content novaOS/user/novaauth/src/paquet_elf.rs"
+    ]
+  },
+  {
+    "case": "before transport",
+    "expected": "reject",
+    "invoked": false,
+    "reason": [
+      "content novaOS/user/novaauth/src/paquet_elf.rs"
+    ]
+  },
+  {
+    "case": "before package",
+    "expected": "reject",
+    "invoked": false,
+    "reason": [
+      "content novaOS/user/novaauth/src/paquet_elf.rs"
+    ]
+  },
+  {
+    "case": "before authority",
+    "expected": "reject",
+    "invoked": false,
+    "reason": [
+      "content novaOS/user/novaauth/src/paquet_elf.rs"
+    ]
+  },
+  {
+    "case": "before registry",
+    "expected": "reject",
+    "invoked": false,
+    "reason": [
+      "content novaOS/user/novaauth/src/paquet_elf.rs"
+    ]
+  },
+  {
+    "case": "before identity",
+    "expected": "reject",
+    "invoked": false,
+    "reason": [
+      "content novaOS/user/novaauth/src/paquet_elf.rs"
+    ]
+  },
+  {
+    "case": "before sessions",
+    "expected": "reject",
+    "invoked": false,
+    "reason": [
+      "content novaOS/user/novaauth/src/paquet_elf.rs"
+    ]
+  },
+  {
+    "case": "before recovery",
+    "expected": "reject",
+    "invoked": false,
+    "reason": [
+      "content novaOS/user/novaauth/src/paquet_elf.rs"
+    ]
+  },
+  {
+    "case": "before 5E",
+    "expected": "reject",
+    "invoked": false,
+    "reason": [
+      "content novaOS/user/novaauth/src/paquet_elf.rs"
+    ]
+  },
+  {
+    "case": "before catalogue",
+    "expected": "reject",
+    "invoked": false,
+    "reason": [
+      "content novaOS/user/novaauth/src/paquet_elf.rs"
+    ]
+  },
+  {
+    "case": "before E2400",
+    "expected": "reject",
+    "invoked": false,
+    "reason": [
+      "content novaOS/user/novaauth/src/paquet_elf.rs"
+    ]
+  },
+  {
+    "case": "before storage",
+    "expected": "reject",
+    "invoked": false,
+    "reason": [
+      "content novaOS/user/novaauth/src/paquet_elf.rs"
+    ]
+  },
+  {
+    "case": "mode novaOS/user/novaauth/src/paquet_elf.rs",
+    "expected": "reject",
+    "invoked": false,
+    "reason": [
+      "mode",
+      "wrong NovaAuth provenance"
+    ]
+  },
+  {
+    "case": "absent novaOS/user/novaauth/src/paquet_elf.rs",
+    "expected": "reject",
+    "invoked": false,
+    "reason": [
+      "mixed paths",
+      "wrong NovaAuth",
+      "linked directory"
+    ]
+  },
+  {
+    "case": "symlink novaOS/user/novaauth/src/paquet_elf.rs",
+    "expected": "reject",
+    "invoked": false,
+    "reason": [
+      "linked",
+      "type",
+      "unexpected",
+      "link "
+    ]
+  },
+  {
+    "case": "hardlink novaOS/user/novaauth/src/paquet_elf.rs",
+    "expected": "reject",
+    "invoked": false,
+    "reason": [
+      "type"
+    ]
+  },
+  {
+    "case": "case novaOS/user/novaauth/src/paquet_elf.rs",
+    "expected": "reject",
+    "invoked": false,
+    "reason": [
+      "mixed paths",
+      "NovaAuth",
+      "wrong NovaAuth",
+      "linked directory"
+    ]
+  },
+  {
+    "case": "extra novaOS/user/novaauth/src/paquet_elf.rs",
+    "expected": "reject",
+    "invoked": false,
+    "reason": [
+      "mixed paths",
+      "wrong NovaAuth",
+      "linked directory"
+    ]
+  },
+  {
+    "case": "extra directory novaOS/user/novaauth/src/paquet_elf.rs",
+    "expected": "reject",
+    "invoked": false,
+    "reason": [
+      "mixed paths",
+      "wrong NovaAuth",
+      "linked directory"
+    ]
+  },
+  {
+    "case": "content novaOS/user/novaauth/lab/guest.rs",
+    "expected": "reject",
+    "invoked": false,
+    "reason": [
+      "wrong NovaAuth provenance",
+      "novaOS/user/novaauth/lab/guest.rs",
+      "source mismatch",
+      "content",
+      "integrator object"
+    ]
+  },
+  {
+    "case": "mode novaOS/user/novaauth/lab/guest.rs",
+    "expected": "reject",
+    "invoked": false,
+    "reason": [
+      "mode",
+      "wrong NovaAuth provenance"
+    ]
+  },
+  {
+    "case": "absent novaOS/user/novaauth/lab/guest.rs",
+    "expected": "reject",
+    "invoked": false,
+    "reason": [
+      "mixed paths",
+      "wrong NovaAuth",
+      "linked directory"
+    ]
+  },
+  {
+    "case": "symlink novaOS/user/novaauth/lab/guest.rs",
+    "expected": "reject",
+    "invoked": false,
+    "reason": [
+      "linked",
+      "type",
+      "unexpected",
+      "link "
+    ]
+  },
+  {
+    "case": "hardlink novaOS/user/novaauth/lab/guest.rs",
+    "expected": "reject",
+    "invoked": false,
+    "reason": [
+      "type"
+    ]
+  },
+  {
+    "case": "case novaOS/user/novaauth/lab/guest.rs",
+    "expected": "reject",
+    "invoked": false,
+    "reason": [
+      "mixed paths",
+      "NovaAuth",
+      "wrong NovaAuth",
+      "linked directory"
+    ]
+  },
+  {
+    "case": "extra novaOS/user/novaauth/lab/guest.rs",
+    "expected": "reject",
+    "invoked": false,
+    "reason": [
+      "mixed paths",
+      "wrong NovaAuth",
+      "linked directory"
+    ]
+  },
+  {
+    "case": "extra directory novaOS/user/novaauth/lab/guest.rs",
+    "expected": "reject",
+    "invoked": false,
+    "reason": [
+      "mixed paths",
+      "wrong NovaAuth",
+      "linked directory"
+    ]
+  },
+  {
+    "case": "content novaOS/user/novaauth/tests/distribution.rs",
+    "expected": "reject",
+    "invoked": false,
+    "reason": [
+      "wrong NovaAuth provenance",
+      "novaOS/user/novaauth/tests/distribution.rs",
+      "source mismatch",
+      "content",
+      "integrator object"
+    ]
+  },
+  {
+    "case": "content novaOS/user/novaauth/recuperation/tests/rfc9180.json",
+    "expected": "reject",
+    "invoked": false,
+    "reason": [
+      "wrong NovaAuth provenance",
+      "novaOS/user/novaauth/recuperation/tests/rfc9180.json",
+      "source mismatch",
+      "content",
+      "integrator object"
+    ]
+  },
+  {
+    "case": "content novaOS/user/novaauth/service/Cargo.lock",
+    "expected": "reject",
+    "invoked": false,
+    "reason": [
+      "wrong NovaAuth provenance",
+      "novaOS/user/novaauth/service/Cargo.lock",
+      "source mismatch",
+      "content",
+      "integrator object"
+    ]
+  },
+  {
+    "case": "content novaOS/user/novaauth/recuperation/Cargo.toml",
+    "expected": "reject",
+    "invoked": false,
+    "reason": [
+      "wrong NovaAuth provenance",
+      "novaOS/user/novaauth/recuperation/Cargo.toml",
+      "source mismatch",
+      "content",
+      "integrator object"
+    ]
+  },
+  {
+    "case": "content novaOS/user/novaauth/service/paquet_lab.py",
+    "expected": "reject",
+    "invoked": false,
+    "reason": [
+      "wrong NovaAuth provenance",
+      "novaOS/user/novaauth/service/paquet_lab.py",
+      "source mismatch",
+      "content",
+      "integrator object"
+    ]
+  },
+  {
+    "case": "content novaOS/user/novaauth/autorite_qemu/detenteur.py",
+    "expected": "reject",
+    "invoked": false,
+    "reason": [
+      "wrong NovaAuth provenance",
+      "novaOS/user/novaauth/autorite_qemu/detenteur.py",
+      "source mismatch",
+      "content",
+      "integrator object"
+    ]
+  },
+  {
+    "case": "content novaOS/LICENSE",
+    "expected": "reject",
+    "invoked": false,
+    "reason": [
+      "wrong NovaAuth provenance",
+      "novaOS/LICENSE",
+      "source mismatch",
+      "content",
+      "integrator object"
+    ]
+  },
+  {
+    "case": "content components/shell/netctl_command.rs",
+    "expected": "reject",
+    "invoked": false,
+    "reason": [
+      "wrong NovaAuth provenance",
+      "components/shell/netctl_command.rs",
+      "source mismatch",
+      "content",
+      "integrator object"
+    ]
+  },
+  {
+    "case": "ownership novaOS/user/novaauth/src/paquet_elf.rs",
+    "expected": "reject unit",
+    "invoked": false
+  },
+  {
+    "case": "ownership NOVAOS/USER/NOVAAUTH/SRC/PAQUET_ELF.RS",
+    "expected": "reject unit",
+    "invoked": false
+  },
+  {
+    "case": "ownership novaOS/user/novaauth/src/paquet_elf.rs/alias",
+    "expected": "reject unit",
+    "invoked": false
+  },
+  {
+    "case": "ownership novaOS/user",
+    "expected": "reject unit",
+    "invoked": false
+  },
+  {
+    "case": "ownership novaOS/user/novaauth/lab/guest.rs",
+    "expected": "reject unit",
+    "invoked": false
+  },
+  {
+    "case": "forged neighbour before Make",
+    "expected": "reject",
+    "invoked": false,
+    "reason": [
+      "integrator object"
+    ]
+  },
+  {
+    "case": "neighbour against Git",
+    "expected": "reject",
+    "invoked": false,
+    "reason": [
+      "integrator object"
+    ]
+  },
+  {
+    "case": "duplicate lock",
+    "expected": "reject",
+    "invoked": false,
+    "reason": [
+      "duplicate key"
+    ]
+  },
+  {
+    "case": "non-executable mode novaOS/user/novaauth/src/paquet_elf.rs",
+    "expected": "reject",
+    "invoked": false,
+    "reason": [
+      "mode"
+    ]
+  },
+  {
+    "case": "non-executable mode novaOS/user/novaauth/lab/guest.rs",
+    "expected": "reject",
+    "invoked": false,
+    "reason": [
+      "mode"
+    ]
+  },
+  {
+    "case": "valid kernel",
+    "expected": "sentinel",
+    "invoked": true,
+    "reason": []
+  },
+  {
+    "case": "valid parallel",
+    "expected": "sentinel",
+    "invoked": true,
+    "reason": []
+  },
+  {
+    "case": "valid transport",
+    "expected": "sentinel",
+    "invoked": true,
+    "reason": []
+  },
+  {
+    "case": "valid package",
+    "expected": "sentinel",
+    "invoked": true,
+    "reason": []
+  },
+  {
+    "case": "valid authority",
+    "expected": "sentinel",
+    "invoked": true,
+    "reason": []
+  },
+  {
+    "case": "valid identity",
+    "expected": "sentinel",
+    "invoked": true,
+    "reason": []
+  },
+  {
+    "case": "valid sessions",
+    "expected": "sentinel",
+    "invoked": true,
+    "reason": []
+  },
+  {
+    "case": "valid recovery",
+    "expected": "sentinel",
+    "invoked": true,
+    "reason": []
+  },
+  {
+    "case": "valid 5E",
+    "expected": "sentinel",
+    "invoked": true,
+    "reason": []
+  },
+  {
+    "case": "valid catalogue",
+    "expected": "sentinel",
+    "invoked": true,
+    "reason": []
+  },
+  {
+    "case": "valid E2400",
+    "expected": "sentinel",
+    "invoked": true,
+    "reason": []
+  },
+  {
+    "case": "valid storage",
+    "expected": "sentinel",
+    "invoked": true,
+    "reason": []
+  }
+]

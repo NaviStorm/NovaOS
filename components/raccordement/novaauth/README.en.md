@@ -1,0 +1,46 @@
+# NovaAuth 08B · Eight-provider assembly
+
+[Français](README.md) · [Current build](../README.en.md) · [Replay](replay.md) · [Checksums](SHA256SUMS)
+
+**Both ordinary kernels and their storage outputs match the reference.** Of 437 product paths, 175 were rebuilt and matched. The remaining 262 retain their 08A evidence. This comparison covers source provenance and the stated profiles. Integration and removal require further review.
+
+## Ownership and admission
+
+The [lock](../../novaauth.lock.json) pins the [private delivery](https://github.com/NovaOS-Foundation/NovaAuth/tree/f435bae92ba42df60faebb8021a97232b0546ce2), tree, projection, file modes, sizes and digests against [NovaOS af302a9b](https://github.com/NaviStorm/NovaOS/tree/af302a9b0b63df88b9b808914c21ad4ffd4691de). The delivery has 147 files including the manifest, which lists the other 146. The previous seven locks are unchanged. See all eight revisions in [providers](evidence/comparison.json) and lock hashes in [checks](evidence/checks.json).
+
+The initial export skips the 113 local copies. Only verified local Git objects supply their 630,586 bytes at the original paths, without downloads or fallback. The assembler checks projection ancestry. The three Cargo workspaces remain at 0.1.0 with individual locks. NovaOS owns 70 system files and nine reserved witnesses in the mixed directory. SDK supplies the shared MIT notice in place. All 193 original files, Foundation repositories and the kernel builder are unchanged.
+
+The [Auth check](../../novaauth_source.py) verifies the complete directory including nested names, case, types, links, modes and bytes. The private receipt includes the integrator commit and directory trees along each neighbour path. Recomputing Git object IDs down to the blobs detects substitution even with a recalculated receipt checksum. The assembler publishes the receipt last after validating all eight providers. Keep it with its unsigned local checksum. Trust the reviewed revision, tools, locks and one writer. Concurrent writes and coordinated replacement are outside this guarantee.
+
+| Entry | Coverage |
+|---|---|
+| Make assembly, sources-check, abi-check, kernel and dependent targets | Supply NOVAAUTH_REPO. Checks precede compilation including under parallel Make. Only two lines of the assembly recipe change in the Makefile. |
+| `components/novacoreutils.py run -- …` in the assembly | Checks before launching the selected command. Use it for Cargo in all three roots, storage, catalogue, 5E/E2400, rustc transport, pkg01 and Python. Keep outputs outside the mixed tree. Use locked offline Cargo and disable local Python bytecode. |
+| [Registry](../../check_sdk_registry.py) | Checks provenance and builds a temporary private index including 82 Auth Rust files once each. Keep integrator history available. |
+| Old recipes, patches and bare calls | Use their recorded revision and profile. Unwrapped calls bypass admission and can still read local copies. The frozen 08A harness remains with the provider. |
+
+Identity depends on NovaFS by path. Lab storage reads identity and the guest module. The Kernel builder watches these inputs. Drivers uses identity outside UEFI and includes the pkg01 parser by source on UEFI. E2400 also reads the Python packager. SDK owns contracts and clients, Kernel privileged mechanisms, Shell its clients and Net the stack. System orchestration, effectors and distribution policy remain with NovaOS. Proof tools are outside the system build. Preserve dependency notices including access to the corresponding MPL-2.0 NovaFS sources.
+
+## Differential evidence · 8 December 2026
+
+Measurements on [63c9a972](https://github.com/NaviStorm/NovaOS/commit/63c9a97284bc7325486a21bc8746229080efbd49) use the same physical OS-build prefix, separate outputs and the tools, cached dependencies, options and profile environment of the [08A recipe](https://github.com/NovaOS-Foundation/NovaAuth/blob/f435bae92ba42df60faebb8021a97232b0546ce2/migration/replay.md). The [comparator](compare.py) reads pinned proof objects. It checks all 8,218 reference inputs and both environments. Of 8,222 technical entries, 8,213 are identical. The nine differences cover the new lock, controls and tools, assembly recipe and local checksum. Seven prior provider records agree after accounting for the new integrator revision. Receipt bytes change. Each product maps to specific commands, profiles and 08A hashes. The tip check verifies that scope again and limits subsequent additions to guides and evidence outside the build.
+
+| Check | Result and scope |
+|---|---|
+| [No fallback](evidence/omission.json) | Fresh store without alternates. All 113 historical blobs absent before and after successful assembly. Neighbours traced to the integrator. |
+| [Admission](evidence/gates.json) and common checks | Nine common tests passed. 67 command refusals without invoking the tool witness, five unit overlap refusals, one positive assembly and twelve positive sentinel calls. Intercepts test dispatch only. |
+| [Registry](evidence/registry.txt) | 862 paths, nine ABI checks, 48 selectors and five record checks passed. First record run failed during setup because the harness omitted NOVAOS_TMPDIR. Both suites passed with the documented private temporary directory and unchanged sources. |
+| New AArch64 and x86_64 builds | Per ISA, rebuilt 79 ordinary paths including kernel and storage on both reference and candidate. Rebuilt the UEFI catalogue with observed textual inclusion and four bare-target libraries with dependencies against 08A hashes. One shared intermediate gives 175 distinct paths. Separately matched two synthetic pkg01 headers, checked payloads and rejected invalid ELF type. Eight timed build commands took 96.06 seconds in aggregate. No boot. |
+| 262 paths reused | Lab kernel and storage profile, host products and other intermediates. Same transitive inputs, compilation recipes, dependencies and environment. Profile counts overlap. |
+| Host runs from **08A only**, per historical assembly | Each Darwin ISA had 68 Rust passes, 67 identifiers including a repeated 5E case, three empty suites and one ignored standalone case used as a subprocess. Extractor compiled only. For each Rust holder, nine ARM64 Python modules had 83 passes and 65 identifiers. Native ARM64 holder and x86_64 via Rosetta. No new host suite execution claimed for these results. |
+
+The inventory locates 18 embedded inputs in 13 private-profile files by line and variable. These entries are outside the rebuilt targets. This change carries no operational secret, private ELF or reserved witness. Product bytes can depend on paths. Three off-profile x86_64 SIGTRAP failures remain unexplained internally. Keep the recorded flags. Prior limitations remain, including documentation_catalogue E0061 with tests unexecuted, rustfmt 5U, old SDK ELFs and Homebrew libc++. vi memory remains compile-only. Probes and stream_display remain outside ordinary coverage. No QEMU, hardware, performance, production or additional security qualification. P9, ABI, permissions and timing policies are unchanged. A8 stays closed, `33bfa7c6` frozen, utilities and R2 suspended.
+
+## Preparing 08C and recovery
+
+- [Inventory](evidence/inventory.json) covers all 113 copies, direct and indirect readers, Cargo paths, profiles, observed dependency files, 79 neighbours and notice. The 107 recipe leads include lab material and 21 Git hints. Static edges are conditional candidates. Review dynamic imports, Git exports, patches and external users before any removal.
+- [Historical navigation](history.md) covers 21 document versions, ten with digest mentions. All 29 import links lack fragments. One already pins a verified historical blob. Preserve each campaign document at its revision including the Drivers schema in its own repository. Review the other eleven before editing. For current references use the private Foundation SHA. No old manifest was regenerated.
+- [Historical references](evidence/historical-refs.json) cover the 128 preserved names and 77 Git targets of the 08A snapshot. Per-file counts include aliases. The private ref mapping stays outside this delivery.
+- [Suspended states](evidence/suspended.json) were inspected without applying patches. The two R2 trees have 165 distinct commits outside the base. Across 226 path occurrences, 180 match, 44 differ and two are absent. Keep all nine secondary trees, private indexes, logs, witnesses, H19 quarantine and secrets on authorised storage. No suspended work was imported.
+- Reused the independent 08A restore. Rechecked media, encrypted hashes and 176 private ledger entries. Earlier strict Git recovery covered 128 refs, 1,147 commits, 27,979 objects, ten states and 114 entries, plus five technical refs and thirteen objects. The separately restored delivery matches the pin. Later commits, non-exportable secrets, external targets and rebuildable caches are outside that proof. Before removal restore relevant objects afresh privately, verify states and resolve each dependency or keep the copy.
+- After approval, roll back on a review branch by reverting the 08B commits newest first. Keep history and create a fresh seven-provider base assembly with its own receipts. No removal or merge in this phase.

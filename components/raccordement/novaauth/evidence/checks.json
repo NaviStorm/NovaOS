@@ -1,0 +1,121 @@
+{
+  "archived_08A": {
+    "counts": {
+      "blob": 226,
+      "commit": 36,
+      "tree": 270
+    },
+    "listed_files": 146,
+    "local_private_ledger_entries": 176,
+    "manifest": "dc4e8318d59e56f286c8f8d7436e269b6775e9b6554919d27bdd29bd610831cb",
+    "release_strict": true,
+    "scope": "Previous independent restoration. Digests rechecked. Excludes later commits and external secrets.",
+    "source": {
+      "commits": 1147,
+      "extra": 13,
+      "fsck": {
+        "exit": 0,
+        "stderr": "",
+        "stdout": ""
+      },
+      "ignored": 6,
+      "independent": true,
+      "inventory": 114,
+      "new": 87,
+      "objects": 27979,
+      "refs": 128,
+      "states": 10,
+      "technical": 5
+    },
+    "total_files": 147
+  },
+  "build_seconds": 96.06,
+  "commands": "See replay.md. Timings are elapsed seconds per run, excluding queue and setup.",
+  "common_passed": [
+    "test_modified_missing_extra_and_link",
+    "test_no_checkout_overwrite",
+    "test_offline_objects_including_separate_cut",
+    "test_parallel_make_gates_sdk_consumers",
+    "test_sdk_locked_objects_and_no_fallback",
+    "test_sdk_occupied_and_symlink",
+    "test_storage_commit_tree_and_digest",
+    "test_storage_modes_config_and_outputs",
+    "test_wrong_commit_tree_or_digest_leaves_no_output"
+  ],
+  "historical_prefix_confirmed": true,
+  "locks": {
+    "novaauth.lock.json": "3044bba13f346240b58cc6c5c112557a65d1b971daccc99c94aba6ce1b272d74",
+    "novacoreutils.lock.json": "277a41f0eab5d924ca9c3c749da2968290156cfc430a3b2c7b7803b15175656b",
+    "novadrivers.lock.json": "86780e72329dadf8901e6e9ff5e17b392e2940b8b6e90c0ee6e948c709bac730",
+    "novafs.lock.json": "529926060bb8eb6b1aaf3bdcd4d984d49672a051f7b9eca085fd4cbb6075a002",
+    "novakernel.lock.json": "b94b3de897d5d4939f1dca52ce432bc85707347a8ff2f1feeef0fac07b228607",
+    "novanet.lock.json": "7cf02886a6878392d46f420009176ec380e5b252059f8f4f726bce678a9eac51",
+    "novasdk.lock.json": "b67121704d8f48dbac649e05deba6032b70cb5b31435f45e89b009bb9f1dc339",
+    "novashell.lock.json": "bdaa6bc0295bfed186993750265b6b0a2b1021e13491a91db11c20e66335d9b6"
+  },
+  "registry1": "ABI succeeded. Record tests failed during setup without NOVAOS_TMPDIR. No source change.",
+  "registry2": "Both suites passed with NOVAOS_TMPDIR and TMPDIR under OS-build.",
+  "revision": "63c9a97284bc7325486a21bc8746229080efbd49",
+  "timings": {
+    "base-kernel-aarch64": {
+      "rc": 0,
+      "seconds": 20.11
+    },
+    "base-kernel-x86_64": {
+      "rc": 0,
+      "seconds": 19.4
+    },
+    "candidate-firmware-aarch64": {
+      "rc": 0,
+      "seconds": 3.54
+    },
+    "candidate-firmware-x86_64": {
+      "rc": 0,
+      "seconds": 2.14
+    },
+    "candidate-kernel-aarch64": {
+      "rc": 0,
+      "seconds": 15.51
+    },
+    "candidate-kernel-x86_64": {
+      "rc": 0,
+      "seconds": 15.36
+    },
+    "candidate-native-aarch64": {
+      "rc": 0,
+      "seconds": 10.66
+    },
+    "candidate-native-x86_64": {
+      "rc": 0,
+      "seconds": 9.34
+    },
+    "common1": {
+      "rc": 0,
+      "seconds": 31.95
+    },
+    "comparison3": {
+      "rc": 0,
+      "seconds": 2.81
+    },
+    "gates1": {
+      "rc": 0,
+      "seconds": 64.7
+    },
+    "inventory2": {
+      "rc": 0,
+      "seconds": 9.72
+    },
+    "omission1": {
+      "rc": 0,
+      "seconds": 14.11
+    },
+    "registry1": {
+      "rc": 2,
+      "seconds": 1.17
+    },
+    "registry2": {
+      "rc": 0,
+      "seconds": 1.06
+    }
+  }
+}

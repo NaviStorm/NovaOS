@@ -1,0 +1,1022 @@
+{
+  "files": {
+    "novaOS/user/novaauth/Cargo.lock": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "different": 1,
+        "same": 8
+      }
+    },
+    "novaOS/user/novaauth/Cargo.toml": {
+      "R2": {
+        "different": 2
+      },
+      "all": {
+        "different": 3,
+        "same": 6
+      }
+    },
+    "novaOS/user/novaauth/autorite_qemu/acteurs_recuperation.py": {
+      "R2": {
+        "different": 2
+      },
+      "all": {
+        "absent": 1,
+        "different": 2,
+        "same": 6
+      }
+    },
+    "novaOS/user/novaauth/autorite_qemu/admission_exec.py": {
+      "R2": {
+        "different": 2
+      },
+      "all": {
+        "absent": 1,
+        "different": 2,
+        "same": 6
+      }
+    },
+    "novaOS/user/novaauth/autorite_qemu/admission_rpc.py": {
+      "R2": {
+        "different": 2
+      },
+      "all": {
+        "absent": 1,
+        "different": 2,
+        "same": 6
+      }
+    },
+    "novaOS/user/novaauth/autorite_qemu/capture_rpc.py": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "absent": 1,
+        "same": 8
+      }
+    },
+    "novaOS/user/novaauth/autorite_qemu/certificats.py": {
+      "R2": {
+        "different": 2
+      },
+      "all": {
+        "absent": 1,
+        "different": 2,
+        "same": 6
+      }
+    },
+    "novaOS/user/novaauth/autorite_qemu/cles_recuperation.py": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "absent": 1,
+        "same": 8
+      }
+    },
+    "novaOS/user/novaauth/autorite_qemu/detenteur.py": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "absent": 1,
+        "same": 8
+      }
+    },
+    "novaOS/user/novaauth/autorite_qemu/detenteur_v2.py": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "absent": 1,
+        "same": 8
+      }
+    },
+    "novaOS/user/novaauth/autorite_qemu/lecture_tete.py": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "absent": 1,
+        "same": 8
+      }
+    },
+    "novaOS/user/novaauth/autorite_qemu/mutation_rpc.py": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "absent": 1,
+        "same": 8
+      }
+    },
+    "novaOS/user/novaauth/autorite_qemu/recuperation.py": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "absent": 1,
+        "same": 8
+      }
+    },
+    "novaOS/user/novaauth/autorite_qemu/reprise.py": {
+      "R2": {
+        "different": 2
+      },
+      "all": {
+        "absent": 1,
+        "different": 2,
+        "same": 6
+      }
+    },
+    "novaOS/user/novaauth/autorite_qemu/rpc_recuperation.py": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "absent": 1,
+        "same": 8
+      }
+    },
+    "novaOS/user/novaauth/autorite_qemu/test_admission_exec.py": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "absent": 1,
+        "same": 8
+      }
+    },
+    "novaOS/user/novaauth/autorite_qemu/test_capture_rpc.py": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "absent": 1,
+        "same": 8
+      }
+    },
+    "novaOS/user/novaauth/autorite_qemu/test_cles_recuperation.py": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "absent": 1,
+        "same": 8
+      }
+    },
+    "novaOS/user/novaauth/autorite_qemu/test_detenteurs.py": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "absent": 1,
+        "same": 8
+      }
+    },
+    "novaOS/user/novaauth/autorite_qemu/test_detenteurs_v2.py": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "absent": 1,
+        "same": 8
+      }
+    },
+    "novaOS/user/novaauth/autorite_qemu/test_mutation_rpc.py": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "absent": 1,
+        "same": 8
+      }
+    },
+    "novaOS/user/novaauth/autorite_qemu/test_recuperation.py": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "absent": 1,
+        "same": 8
+      }
+    },
+    "novaOS/user/novaauth/autorite_qemu/test_reprise.py": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "absent": 1,
+        "same": 8
+      }
+    },
+    "novaOS/user/novaauth/autorite_qemu/test_rpc_recuperation.py": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "absent": 1,
+        "same": 8
+      }
+    },
+    "novaOS/user/novaauth/autorite_qemu/vecteur_recuperation.py": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "absent": 1,
+        "same": 8
+      }
+    },
+    "novaOS/user/novaauth/examples/exec_admission_volume.rs": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "absent": 1,
+        "same": 8
+      }
+    },
+    "novaOS/user/novaauth/examples/exec_volume.rs": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "absent": 1,
+        "same": 8
+      }
+    },
+    "novaOS/user/novaauth/examples/policy_volume.rs": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "same": 9
+      }
+    },
+    "novaOS/user/novaauth/examples/recovery_inspect.rs": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "absent": 1,
+        "same": 8
+      }
+    },
+    "novaOS/user/novaauth/examples/recovery_vfs_volume.rs": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "absent": 1,
+        "same": 8
+      }
+    },
+    "novaOS/user/novaauth/examples/recovery_volume.rs": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "absent": 1,
+        "same": 8
+      }
+    },
+    "novaOS/user/novaauth/examples/relire_dossier.rs": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "same": 9
+      }
+    },
+    "novaOS/user/novaauth/examples/relire_interruption.rs": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "same": 9
+      }
+    },
+    "novaOS/user/novaauth/examples/relire_sessions.rs": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "same": 9
+      }
+    },
+    "novaOS/user/novaauth/recuperation/Cargo.lock": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "absent": 1,
+        "same": 8
+      }
+    },
+    "novaOS/user/novaauth/recuperation/Cargo.toml": {
+      "R2": {
+        "different": 2
+      },
+      "all": {
+        "absent": 1,
+        "different": 2,
+        "same": 6
+      }
+    },
+    "novaOS/user/novaauth/recuperation/examples/capture.rs": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "absent": 1,
+        "same": 8
+      }
+    },
+    "novaOS/user/novaauth/recuperation/examples/detenteur.rs": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "absent": 1,
+        "same": 8
+      }
+    },
+    "novaOS/user/novaauth/recuperation/src/activation.rs": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "absent": 1,
+        "same": 8
+      }
+    },
+    "novaOS/user/novaauth/recuperation/src/context_v2.rs": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "absent": 1,
+        "same": 8
+      }
+    },
+    "novaOS/user/novaauth/recuperation/src/exec_admission.rs": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "absent": 1,
+        "same": 8
+      }
+    },
+    "novaOS/user/novaauth/recuperation/src/framing.rs": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "absent": 1,
+        "same": 8
+      }
+    },
+    "novaOS/user/novaauth/recuperation/src/key_proof.rs": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "absent": 1,
+        "same": 8
+      }
+    },
+    "novaOS/user/novaauth/recuperation/src/lib.rs": {
+      "R2": {
+        "different": 2
+      },
+      "all": {
+        "absent": 1,
+        "different": 2,
+        "same": 6
+      }
+    },
+    "novaOS/user/novaauth/recuperation/src/request.rs": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "absent": 1,
+        "same": 8
+      }
+    },
+    "novaOS/user/novaauth/recuperation/tests/framing.rs": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "absent": 1,
+        "same": 8
+      }
+    },
+    "novaOS/user/novaauth/service/Cargo.lock": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "different": 1,
+        "same": 8
+      }
+    },
+    "novaOS/user/novaauth/service/Cargo.toml": {
+      "R2": {
+        "different": 2
+      },
+      "all": {
+        "different": 3,
+        "same": 6
+      }
+    },
+    "novaOS/user/novaauth/service/paquet_lab.py": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "absent": 1,
+        "same": 8
+      }
+    },
+    "novaOS/user/novaauth/service/src/admission.rs": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "same": 9
+      }
+    },
+    "novaOS/user/novaauth/service/src/bin/client.rs": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "different": 1,
+        "same": 8
+      }
+    },
+    "novaOS/user/novaauth/service/src/bin/common/canal.rs": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "absent": 1,
+        "same": 8
+      }
+    },
+    "novaOS/user/novaauth/service/src/bin/common/client_api.rs": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "same": 9
+      }
+    },
+    "novaOS/user/novaauth/service/src/bin/common/exec_admission_bridge.rs": {
+      "R2": {
+        "different": 2
+      },
+      "all": {
+        "absent": 1,
+        "different": 2,
+        "same": 6
+      }
+    },
+    "novaOS/user/novaauth/service/src/bin/common/exec_admission_guest.rs": {
+      "R2": {
+        "different": 2
+      },
+      "all": {
+        "absent": 1,
+        "different": 2,
+        "same": 6
+      }
+    },
+    "novaOS/user/novaauth/service/src/bin/common/incarnation.rs": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "absent": 1,
+        "same": 8
+      }
+    },
+    "novaOS/user/novaauth/service/src/bin/common/ipc_deadline.rs": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "absent": 1,
+        "same": 8
+      }
+    },
+    "novaOS/user/novaauth/service/src/bin/common/mod.rs": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "different": 1,
+        "same": 8
+      }
+    },
+    "novaOS/user/novaauth/service/src/bin/common/mutation_bridge.rs": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "absent": 1,
+        "same": 8
+      }
+    },
+    "novaOS/user/novaauth/service/src/bin/common/no_heap.rs": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "absent": 1,
+        "same": 8
+      }
+    },
+    "novaOS/user/novaauth/service/src/bin/common/policy_app.rs": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "same": 9
+      }
+    },
+    "novaOS/user/novaauth/service/src/bin/common/policy_signer.rs": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "same": 9
+      }
+    },
+    "novaOS/user/novaauth/service/src/bin/common/recovery_bridge.rs": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "absent": 1,
+        "same": 8
+      }
+    },
+    "novaOS/user/novaauth/service/src/bin/common/recovery_capture.rs": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "absent": 1,
+        "same": 8
+      }
+    },
+    "novaOS/user/novaauth/service/src/bin/common/recovery_folder.rs": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "absent": 1,
+        "same": 8
+      }
+    },
+    "novaOS/user/novaauth/service/src/bin/common/recovery_guest.rs": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "absent": 1,
+        "same": 8
+      }
+    },
+    "novaOS/user/novaauth/service/src/bin/common/recovery_mutation.rs": {
+      "R2": {
+        "different": 2
+      },
+      "all": {
+        "absent": 1,
+        "different": 2,
+        "same": 6
+      }
+    },
+    "novaOS/user/novaauth/service/src/bin/common/recovery_rpc.rs": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "absent": 1,
+        "same": 8
+      }
+    },
+    "novaOS/user/novaauth/service/src/bin/common/recovery_signer.rs": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "absent": 1,
+        "same": 8
+      }
+    },
+    "novaOS/user/novaauth/service/src/bin/common/recovery_store.rs": {
+      "R2": {
+        "different": 2
+      },
+      "all": {
+        "absent": 1,
+        "different": 2,
+        "same": 6
+      }
+    },
+    "novaOS/user/novaauth/service/src/bin/common/recovery_view.rs": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "absent": 1,
+        "same": 8
+      }
+    },
+    "novaOS/user/novaauth/service/src/bin/common/shell_verifier.rs": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "absent": 1,
+        "same": 8
+      }
+    },
+    "novaOS/user/novaauth/service/src/bin/common/tete.rs": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "absent": 1,
+        "same": 8
+      }
+    },
+    "novaOS/user/novaauth/service/src/bin/common/view_heap.rs": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "absent": 1,
+        "same": 8
+      }
+    },
+    "novaOS/user/novaauth/service/src/bin/exec-relay.rs": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "absent": 1,
+        "same": 8
+      }
+    },
+    "novaOS/user/novaauth/service/src/bin/policy-app.rs": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "same": 9
+      }
+    },
+    "novaOS/user/novaauth/service/src/bin/policy-update.rs": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "same": 9
+      }
+    },
+    "novaOS/user/novaauth/service/src/bin/recovery-alice.rs": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "absent": 1,
+        "same": 8
+      }
+    },
+    "novaOS/user/novaauth/service/src/bin/recovery-bob.rs": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "absent": 1,
+        "same": 8
+      }
+    },
+    "novaOS/user/novaauth/service/src/bin/registre-incarnation.rs": {
+      "R2": {
+        "different": 2
+      },
+      "all": {
+        "absent": 1,
+        "different": 2,
+        "same": 6
+      }
+    },
+    "novaOS/user/novaauth/service/src/bin/shell-signer.rs": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "absent": 1,
+        "same": 8
+      }
+    },
+    "novaOS/user/novaauth/service/src/bin/sign-alice.rs": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "same": 9
+      }
+    },
+    "novaOS/user/novaauth/service/src/bin/sign-bob.rs": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "same": 9
+      }
+    },
+    "novaOS/user/novaauth/service/src/bin/signataire-incarnation.rs": {
+      "R2": {
+        "different": 2
+      },
+      "all": {
+        "absent": 1,
+        "different": 2,
+        "same": 6
+      }
+    },
+    "novaOS/user/novaauth/service/src/bin/verifier.rs": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "different": 1,
+        "same": 8
+      }
+    },
+    "novaOS/user/novaauth/service/src/cipher_cache.rs": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "absent": 1,
+        "same": 8
+      }
+    },
+    "novaOS/user/novaauth/service/src/lib.rs": {
+      "R2": {
+        "different": 2
+      },
+      "all": {
+        "different": 3,
+        "same": 6
+      }
+    },
+    "novaOS/user/novaauth/service/src/sessions.rs": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "same": 9
+      }
+    },
+    "novaOS/user/novaauth/service/tests/admission.rs": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "same": 9
+      }
+    },
+    "novaOS/user/novaauth/service/tests/cipher_cache.rs": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "absent": 1,
+        "same": 8
+      }
+    },
+    "novaOS/user/novaauth/src/distribution.rs": {
+      "R2": {
+        "different": 2
+      },
+      "all": {
+        "absent": 1,
+        "different": 3,
+        "same": 5
+      }
+    },
+    "novaOS/user/novaauth/src/lab.rs": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "same": 9
+      }
+    },
+    "novaOS/user/novaauth/src/lib.rs": {
+      "R2": {
+        "different": 2
+      },
+      "all": {
+        "different": 3,
+        "same": 6
+      }
+    },
+    "novaOS/user/novaauth/src/paquet_elf.rs": {
+      "R2": {
+        "absent": 2
+      },
+      "all": {
+        "absent": 4,
+        "same": 5
+      }
+    },
+    "novaOS/user/novaauth/src/policy.rs": {
+      "R2": {
+        "different": 2
+      },
+      "all": {
+        "different": 3,
+        "same": 6
+      }
+    },
+    "novaOS/user/novaauth/src/recuperation.rs": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "absent": 1,
+        "same": 8
+      }
+    },
+    "novaOS/user/novaauth/src/recuperation_port.rs": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "absent": 1,
+        "same": 8
+      }
+    },
+    "novaOS/user/novaauth/src/recuperation_store.rs": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "absent": 1,
+        "same": 8
+      }
+    },
+    "novaOS/user/novaauth/src/recuperation_view.rs": {
+      "R2": {
+        "different": 2
+      },
+      "all": {
+        "absent": 1,
+        "different": 2,
+        "same": 6
+      }
+    },
+    "novaOS/user/novaauth/src/snapshot_digest.rs": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "absent": 1,
+        "same": 8
+      }
+    },
+    "novaOS/user/novaauth/tests/mandat_differe.rs": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "same": 9
+      }
+    },
+    "novaOS/user/novaauth/tests/politiques.rs": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "same": 9
+      }
+    },
+    "novaOS/user/novaauth/tests/recu_dossier.rs": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "absent": 1,
+        "same": 8
+      }
+    },
+    "novaOS/user/novaauth/tests/recuperation.rs": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "absent": 1,
+        "same": 8
+      }
+    },
+    "novaOS/user/novaauth/tests/recuperation_dossiers.rs": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "absent": 1,
+        "same": 8
+      }
+    },
+    "novaOS/user/novaauth/tests/registry.rs": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "same": 9
+      }
+    },
+    "novaOS/user/novaauth/tests/support/autorite_recu.rs": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "absent": 1,
+        "same": 8
+      }
+    },
+    "novaOS/user/novaauth/transport_qemu/adaptateur.py": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "absent": 1,
+        "same": 8
+      }
+    },
+    "novaOS/user/novaauth/transport_qemu/adaptateur.rs": {
+      "R2": {
+        "different": 2
+      },
+      "all": {
+        "absent": 1,
+        "different": 2,
+        "same": 6
+      }
+    },
+    "novaOS/user/novaauth/transport_qemu/cellule.rs": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "absent": 1,
+        "same": 8
+      }
+    },
+    "novaOS/user/novaauth/transport_qemu/etat.rs": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "absent": 1,
+        "same": 8
+      }
+    },
+    "novaOS/user/novaauth/transport_qemu/port_invite.rs": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "absent": 1,
+        "same": 8
+      }
+    },
+    "novaOS/user/novaauth/transport_qemu/tests.rs": {
+      "R2": {
+        "different": 2
+      },
+      "all": {
+        "absent": 1,
+        "different": 2,
+        "same": 6
+      }
+    }
+  },
+  "outside_base_union": 165,
+  "scope": "Read-only comparison of working files against the locked SHA-256 and executable bit. Nine secondary trees. R2 is a subset of two trees. Missing paths are historical states. Preserve all originals and private dependencies in place."
+}
