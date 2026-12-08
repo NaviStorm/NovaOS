@@ -102,6 +102,8 @@ Pour chaque nouveau pilote NovaOS, sélectionner dynamiquement une famille puis 
 
 ## Composants et décisions
 
+Sur la branche de raccordement NovaFS, construire dans l’[assemblage externe](components/raccordement/README.md). Le [verrou NovaFS](components/novafs.lock.json) sélectionne la projection pure. La copie historique `novaFS/` reste conservée jusqu’à validation explicite de la MOE. Voir les [preuves et conditions de retrait](components/raccordement/novafs/README.md).
+
 Pour les utilitaires migrés, modifier les sources dans NovaCoreUtils. Maintenir le [verrou](components/novacoreutils.lock.json) par revue explicite et [assembler dans OS-build](components/raccordement/README.md). Ne pas réimporter les sources dans OS. Lancer les recettes de construction et de test depuis cet assemblage. Les portages suspendus et le gel de `33bfa7c6` restent en vigueur.
 
 - `novaOS/` contient le micro-noyau, la HAL, l’ABI native, les services et les pilotes. `novaFS/` possède le moteur portable, le format disque et son laboratoire. `components/` contient `nsh`, le raccordement des commandes et leur bibliothèque partagée. `distribution/` rassemble les livraisons. Préserver les workspaces et les licences respectives, MIT pour NovaOS et les composants CLI, MPL-2.0 pour NovaFS. [Organisation du dépôt](README.md) · [Composants utilisateur](components/README.md) · [Distribution](distribution/README.md)

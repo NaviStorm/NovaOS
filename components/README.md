@@ -1,6 +1,6 @@
 # Composants utilisateur
 
-[NovaCoreUtils](https://github.com/NovaOS-Foundation/NovaCoreUtils) est la référence des utilitaires migrés. [Préparer l’assemblage hors dépôt](raccordement/README.md) avant toute recette ci-dessous. Le répertoire `coreutils/` existe dans cet assemblage. CUT reste une option de laboratoire séparée.
+[NovaCoreUtils](https://github.com/NovaOS-Foundation/NovaCoreUtils) est la référence des utilitaires migrés. [Préparer l’assemblage hors dépôt](raccordement/README.md) avant toute recette ci-dessous. Le répertoire `coreutils/` existe dans cet assemblage. Le [raccordement NovaFS en revue](raccordement/novafs/README.md) fournit le moteur par SHA dans le même export. CUT reste une option de laboratoire séparée.
 
 Les commandes, bibliothèques et futurs composants livrent ensemble contrats, aide, erreurs utilisateur, manuels, versions et exemples français/anglais. [Critères transversaux](../novaOS/docs/api-publiques/recette.md)
 
