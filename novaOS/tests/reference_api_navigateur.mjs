@@ -106,6 +106,12 @@ try {
   await expect("document.getElementById('fields').innerText.includes('documentation-deprecation')");
   await run("Page.navigate",{url:base+"#id=api.inconnue"});
   await expect("document.getElementById('error')?.textContent.includes('inconnu')");
+  for (const [page, label] of [["index.html", "sans fiche historique"], ["index.en.html", "no corresponding historical card"]]) {
+    await run("Page.navigate",{url:publicOrLocal(page)+"#id=nova.ipc.flux_tcp.ACCEPT"});
+    await expect("document.getElementById('fields')?.innerText.includes("+JSON.stringify(label)+")");
+    const href = await evaluate("[...document.querySelectorAll('#fields a')].find(a=>a.textContent==='nova.network.tcp-accept')?.href");
+    assert.equal(href,"https://github.com/NaviStorm/NovaOS/blob/accf28479ba381577ac6ab9e572b28e95fdbc26c/novaOS/docs/api-publiques/registre.csv#L226");
+  }
   const full=publicOrLocal("catalogue.fr.html");
   const lookup=new URLSearchParams({provider:"SQLite",q:"sqlite3_libversion_number"});
   await run("Page.navigate",{url:full+"#"+lookup});

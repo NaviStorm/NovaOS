@@ -82,6 +82,7 @@ removed|Version de suppression effective|Actual removal version
 replacement|API de remplacement|Replacement API
 planned_target|Cible planifiée|Planned target
 lifecycle|État du cycle de vie|Lifecycle state
+registry_only|Registre à la révision liée, sans fiche historique correspondante. Le statut de cette ligne ne date pas la disponibilité dans cette édition.|Registry at the linked revision, with no corresponding historical card. The row status does not establish availability in this edition.
 native_ids|API native correspondante ou candidate|Corresponding or candidate native API
 assessment|Équivalence évaluée|Equivalence assessment
 difference|Différences du contrat de portage|Porting contract differences

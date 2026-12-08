@@ -1,10 +1,12 @@
 """Vue documentaire dérivée des observations versionnées, sans accès réseau."""
+import csv
 import hashlib
 import json
 import re
 import tarfile
 import tomllib
 from collections import defaultdict
+from pathlib import Path
 from urllib.parse import urlsplit
 
 from collecte import BASE, ROOT, read_csv
@@ -229,7 +231,55 @@ def snapshot(row, name, profiles, seed, register):
     return {k:v for k,v in view.items() if v}
 
 
+# These rows were checked against this public snapshot. The small pin list lets
+# standalone readers verify them without fetching Git history or copying the CSV.
+REGISTRY_REVISION = "accf28479ba381577ac6ab9e572b28e95fdbc26c"
+REGISTRY_URL = ("https://github.com/NaviStorm/NovaOS/blob/" + REGISTRY_REVISION
+                + "/novaOS/docs/api-publiques/registre.csv")
+
+
+def registry_links(path, pins):
+    lines = path.read_bytes().splitlines(keepends=True)
+    reader = csv.reader(line.decode("utf-8") for line in lines)
+    column = next(reader).index("id")
+    found = {}
+    previous = reader.line_num
+    for fields in reader:
+        ident = fields[column]
+        if ident in found:
+            raise ValueError("identifiant ambigu du registre " + ident)
+        found[ident] = reader.line_num if reader.line_num == previous + 1 else None
+        previous = reader.line_num
+    links = {}
+    for pin in pins:
+        ident = pin["id"]
+        key = "nova." + ident
+        line = found.get(ident)
+        if (not re.fullmatch(r"[a-z0-9._-]+", ident) or key in links
+                or line != int(pin["line"]) or not line
+                or hashlib.sha256(lines[line - 1]).hexdigest() != pin["sha256"]):
+            raise ValueError("ligne du registre absente, ambiguë ou modifiée " + ident)
+        links[key] = f"{REGISTRY_URL}#L{line}"
+    return links
+
+
+def resolve_links(view, cards, registry):
+    """Only an explicitly pinned native mapping may point outside the card set."""
+    external = {}
+    for key in ("native_ids", "replacement"):
+        for ident in view.get(key, "").split():
+            pinned = key == "native_ids" and view["edition"] in NETWORK_EDITIONS and ident in registry
+            # Exactly one destination must exist. Replacements always require a card.
+            if (ident in cards) == pinned:
+                raise ValueError("cible absente ou ambiguë " + ident)
+            if pinned:
+                external[ident] = registry[ident]
+    if external:
+        view["registry_links"] = external
+
+
 def catalogue():
+    registry = registry_links(BASE.parent / "registre.csv", read_csv(Path(__file__).with_name("reference_registry.csv")))
     profiles = indexed(BASE / "rapprochements.csv", "profile")
     seeds = indexed(BASE / "entrees.csv", "id")
     register = indexed(BASE.parent / "registre.csv", "id")
@@ -266,6 +316,7 @@ def catalogue():
                 view["example_source"] = sample_name
             if ident in witnesses:
                 view.setdefault("example", witnesses[ident])
+            resolve_links(view, groups, registry)
             snapshots.append(view)
         cards[ident] = dict(name=name, native=any(r["provider"] in ("novaos","nova-sdk") for r in rows),
                             rows=snapshots, events=events[ident])

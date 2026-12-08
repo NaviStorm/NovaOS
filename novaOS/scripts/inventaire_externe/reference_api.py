@@ -107,8 +107,16 @@ def manual(cards, lang):
                     elif k == "example_source":
                         value = f"[{inline(value)}]({value})"
                     elif k in ("replacement","native_ids"):
-                        value = " ".join(f'[{inline(x)}]({page_name(lang)}#{urlencode({"id":x})})'
-                                         if x in cards else inline(x) for x in value.split())
+                        links = []
+                        for ident in value.split():
+                            href = row.get("registry_links", {}).get(ident) if k == "native_ids" else None
+                            if href and ident not in cards:
+                                links.append(f"[{inline(ident)}]({href}) ({t('registry_only')})")
+                            elif not href and ident in cards:
+                                links.append(f'[{inline(ident)}]({page_name(lang)}#{urlencode({"id":ident})})')
+                            else:
+                                raise ValueError("cible absente ou ambiguë " + ident)
+                        value = " ".join(links)
                     else:
                         value = inline(value)
                     lines += [f'- **{t(k)}** · {value}'.rstrip()]

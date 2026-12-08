@@ -7,6 +7,7 @@ import unittest
 from collections import Counter
 from html.parser import HTMLParser
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from urllib.parse import unquote, urlsplit
 
 HERE = Path(__file__).resolve()
@@ -14,7 +15,7 @@ sys.path.insert(0, str(HERE.parents[1] / "scripts/inventaire_externe"))
 from historique import NETWORK_EDITIONS, records
 from natif import REVISIONS
 from reference_api import LANGS, OUT, outputs, page_name
-from reference_model import catalogue, order
+from reference_model import catalogue, order, registry_links, resolve_links
 
 
 def js_data(path):
@@ -70,6 +71,39 @@ class NativeEditionOrder(unittest.TestCase):
             self.assertEqual(ranks, sorted(ranks, reverse=True), ident)
             actual.update((ident, r["edition"], r["module"], r.get("architecture", "")) for r in native)
         self.assertEqual(actual, expected)
+
+
+class RegistryReferences(unittest.TestCase):
+    def test_internal_registry_and_mixed_references(self):
+        row = dict(edition="v0.25.0-tcp-lab", native_ids="nova.card nova.network.tcp-accept",
+                   replacement="nova.card")
+        pins = {"nova.network.tcp-accept": "registry"}
+        resolve_links(row, {"nova.card"}, pins)
+        self.assertEqual(row["registry_links"], pins)
+        self.assertEqual(row["native_ids"], "nova.card nova.network.tcp-accept")
+        for change, cards in [
+            ({}, set()),  # broken internal link
+            ({"native_ids": "nova.missing"}, {"nova.card"}),
+            ({"replacement": "nova.network.tcp-accept"}, {"nova.card"}),
+            ({"edition": "audit-cc4f800"}, {"nova.card"}),
+            ({}, {"nova.card", "nova.network.tcp-accept"}),
+        ]:
+            with self.subTest(change=change, cards=cards), self.assertRaises(ValueError):
+                resolve_links(dict(row, **change), cards, pins)
+
+    def test_registry_pin_requires_unique_unchanged_line(self):
+        line = b"network.example,lab\n"
+        pin = dict(id="network.example", line="2", sha256=hashlib.sha256(line).hexdigest())
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp) / "registry.csv"
+            path.write_bytes(b"id,status\n" + line)
+            self.assertTrue(registry_links(path, [pin])["nova.network.example"].endswith("#L2"))
+            with self.assertRaises(ValueError):
+                registry_links(path, [pin, pin])
+            for body in (b"", line * 2, line.replace(b"lab", b"proposed"), b"other,lab\n" + line):
+                path.write_bytes(b"id,status\n" + body)
+                with self.assertRaises(ValueError):
+                    registry_links(path, [pin])
 
 
 class Reference(unittest.TestCase):
@@ -129,7 +163,39 @@ class Reference(unittest.TestCase):
                     self.assertTrue((OUT/row["example_source"]).is_file())
                 for k in ("native_ids","replacement"):
                     for link in row.get(k,"").split():
-                        self.assertIn(link,self.cards)
+                        if k == "native_ids" and link in row.get("registry_links", {}):
+                            self.assertNotIn(link, self.cards)
+                        else:
+                            self.assertIn(link,self.cards)
+
+    def test_registry_only_provenance_and_manual_links(self):
+        expected = {(r["id"], r["edition"]): ["nova." + i for i in r["native_ids"].split()]
+                    for r in self.raw if r["edition"] in NETWORK_EDITIONS}
+        register = (OUT.parent / "registre.csv").read_text().splitlines()
+        base = ("https://github.com/NaviStorm/NovaOS/blob/"
+                "accf28479ba381577ac6ab9e572b28e95fdbc26c/novaOS/docs/api-publiques/registre.csv#L")
+        targets = Counter()
+        for ident, card in self.cards.items():
+            for row in card["rows"]:
+                links = row.get("registry_links", {})
+                if not links:
+                    continue
+                ids = expected.pop((ident, row["edition"]))
+                self.assertEqual(row["native_ids"].split(), ids)
+                self.assertEqual(set(links), set(ids) - self.cards.keys())
+                for key, href in links.items():
+                    self.assertTrue(href.startswith(base))
+                    line = int(href.removeprefix(base))
+                    self.assertGreater(line, 0)
+                    self.assertEqual("nova." + register[line - 1].split(",", 1)[0], key)
+                    targets[key, href] += 1
+        self.assertFalse(expected)
+        self.assertEqual((len(targets), sum(targets.values())), (44, 130))
+        for lang in LANGS:
+            text = (OUT / f"manuel.{lang}.md").read_text()
+            label = js_data(OUT / f"data/ui.{lang}.js")["labels"]["registry_only"]
+            for (key, href), count in targets.items():
+                self.assertEqual(text.count(f"[{key}]({href}) ({label})"), count)
 
     def test_combined_homepages_and_bookmarks(self):
         assets = HERE.parents[1] / "scripts/inventaire_externe/integral"
@@ -204,7 +270,8 @@ class Reference(unittest.TestCase):
     def test_future_identity_all_outputs(self):
         synthetic = catalogue()["nova.process.self"]
         ident = "nova.test.future"
-        files = dict(outputs({ident:synthetic}))
+        # Keep the original target of the synthetic card’s native self-reference.
+        files = dict(outputs({ident:synthetic, "nova.process.self":synthetic}))
         for lang in LANGS:
             self.assertIn(ident,files[f"manuel.{lang}.md"])
             self.assertNotIn(page_name(lang),files)  # The combined generator owns the two entry points.
