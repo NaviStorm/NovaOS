@@ -1,0 +1,229 @@
+{
+  "bundle_sha256": "b84dce32f0be2cc4f8703e8f2d8e0a7bc54ec7d3cbf12b23cce76bcc49c4870c",
+  "commit": "b9e283e801f67ebc536d7ae235f768375cd03da3",
+  "commits": 41,
+  "encrypted_sha256": "e987b209e98aa34cf0825f9e2c8539dc10c26f8a5d38e1b6464ffd01ac7cb0fe",
+  "files": {
+    "components/LICENSE": {
+      "blob": "310b65a882da6d496a5ebf496459023c9a3183e4",
+      "mode": "100644",
+      "sha256": "1134998247160f8e550e00d45ff2f4fad6a3d528418e761698223c31a6f9648d"
+    },
+    "components/shell/aliases.rs": {
+      "blob": "2d0b67c0de3f757ba263088e8800e4ba9efd3fdb",
+      "mode": "100644",
+      "sha256": "a509940b2c85e3a540fa22197fb17e806928180547d1f2dc934edb9d93c5ecfe"
+    },
+    "components/shell/bail_client_lab.rs": {
+      "blob": "efc3d15500456f86548b88784fd741d609459b29",
+      "mode": "100644",
+      "sha256": "1c89a33de41d653b9c016702f3259399077ab7c62c95436e7075e9772d252aef"
+    },
+    "components/shell/builtins.rs": {
+      "blob": "3b37fb2aeb045b21850e07d8d7d9cba416a62b1a",
+      "mode": "100644",
+      "sha256": "f5bcb49e7999c3f10d62fc6166ecc41dded54d4b3cf4fd78bda2af51ff0dd7de"
+    },
+    "components/shell/capabilities.rs": {
+      "blob": "c79d600de6d73ac9a0b10afad9762810a2c8169e",
+      "mode": "100644",
+      "sha256": "b60a62cbd78ce18cfe00b3ac46da4ffa167c68359af169498faf4a18d0afe5c5"
+    },
+    "components/shell/completion.rs": {
+      "blob": "827f76409fdd11ea21994e1cbdd85ec77b563b79",
+      "mode": "100644",
+      "sha256": "2bc8138f8b273fbb810a88a6327569f40c1e64462891b9c7c98ea64fa9984392"
+    },
+    "components/shell/doc_options.rs": {
+      "blob": "2df7c7cafdb36fbeda845f26df67ed2ee1c29d8e",
+      "mode": "100644",
+      "sha256": "0f0d2ef73edd6cbfef39433a516b89987728e4de2d28a51bd8b657805f320c92"
+    },
+    "components/shell/exec_reference_lab.rs": {
+      "blob": "20229eb7c1471f66a75ffe5b5a3b91ca78c0f816",
+      "mode": "100644",
+      "sha256": "661d249ee8a25aceb39eeb990d6a63c5675c3aa5d7c586b684aee00698c8bbfd"
+    },
+    "components/shell/exec_threads_lab.rs": {
+      "blob": "c1ec47dbabb63eef10cd090385dfafdc8599f313",
+      "mode": "100644",
+      "sha256": "07c34fea7a47912e72a708a36f7fc5b455d7568d3d00b2ee14ea308fef82caec"
+    },
+    "components/shell/executor.rs": {
+      "blob": "eb8e929c805f0250d8c9375eca20a3f15aff7105",
+      "mode": "100644",
+      "sha256": "8f092851ac0bda9d0e19d49c1aafbfe35d811cefc735eff090b713a20d4656e6"
+    },
+    "components/shell/glob.rs": {
+      "blob": "718bdfeac3427f8ca8ae99d978993c238d711b88",
+      "mode": "100644",
+      "sha256": "751c8eff8d47ea2e011231d1623aa17c668904cc54975a9928c00d93200a43f3"
+    },
+    "components/shell/history.rs": {
+      "blob": "d4e924e7b646ef568d2a2233b506988ad9cbd50c",
+      "mode": "100644",
+      "sha256": "564797dec43bf365067e82e3dbe1fa9a40e0ebe5ff04e26c1c32d64cbc07022c"
+    },
+    "components/shell/input.rs": {
+      "blob": "cde514ad375c5b943beb3ab94abc943b47f925f2",
+      "mode": "100644",
+      "sha256": "f0aa41660512fd6441566a4c3bdcb2c72fd77cc218a0024e24357addbb7c4c92"
+    },
+    "components/shell/journal.rs": {
+      "blob": "fbba493fa4a6ddd49f61fee5831c7d5c8939fc65",
+      "mode": "100644",
+      "sha256": "fa33882931354ebf7e8cef55ddb8572aedbb9e9ffc73c18ec39248b907fb7a4c"
+    },
+    "components/shell/lexer.rs": {
+      "blob": "9a0179fdb5d258fbf96261d35f6aee163487e428",
+      "mode": "100644",
+      "sha256": "76715b581e0f1881f219536ed556471cc5ef330a3b33673e485683e252827f18"
+    },
+    "components/shell/line_editor.rs": {
+      "blob": "f97ea48911db8a20896fb23c0a57963f39c81551",
+      "mode": "100644",
+      "sha256": "3455f34ee3667013e980f980f762c5970857bb4c5e075398d0f982ceecf2404f"
+    },
+    "components/shell/main.rs": {
+      "blob": "ecb34078ce34ec29dce6b7cb02f87d699a9004c0",
+      "mode": "100644",
+      "sha256": "c639f31d69ab96362f0503c44f33ff6cba707d8a713adc9cf7aa08b82d425505"
+    },
+    "components/shell/manual.rs": {
+      "blob": "81f7ca6d5ce5e5ca1806a39c8f8c73ddd5da01c4",
+      "mode": "100644",
+      "sha256": "d7d43b5444ecd067392d2cd518c47509a82b715419a8ed0521fb3beda3f3253d"
+    },
+    "components/shell/netctl.rs": {
+      "blob": "80c82d2d851a68a40a83000eeb3234e90ccf05ee",
+      "mode": "100644",
+      "sha256": "5691bf54728007debd2bc367feb18b99e59e766e3bc084acd08264999d06d770"
+    },
+    "components/shell/netctl_command.rs": {
+      "blob": "a88934bf31189775f1089d62c45903c172b137a6",
+      "mode": "100644",
+      "sha256": "c7ac4dce8b5c46691f0fd71d7104579f646ef33ac3d7203ff900a5592d99a044"
+    },
+    "components/shell/parser.rs": {
+      "blob": "af8782b5ca948bd3f8e56e71cc7aa1747fa35524",
+      "mode": "100644",
+      "sha256": "9f248751d9ccaabcc6ad125ac983070c2898936ae35ff840891b6bef9fb50688"
+    },
+    "components/shell/paths.rs": {
+      "blob": "eeafc2d51d4ac253f2ecd6d2572a91fe72201b50",
+      "mode": "100644",
+      "sha256": "db5737f0f43b7ee4a222387f816bd5620d2bcfe3cfb3a04388955a412eb85fe9"
+    },
+    "components/shell/redirect_lab.rs": {
+      "blob": "856003ba9eb7d1a14c65a23ea73c84b83df0a049",
+      "mode": "100644",
+      "sha256": "35b06b1c2419f15e1ffb169d19637aca46ea751c66f89b7a39efea58af433319"
+    },
+    "components/shell/screen_input.rs": {
+      "blob": "285328893cc08ed5c90a501a7aea398659440f0e",
+      "mode": "100644",
+      "sha256": "42176b5d3801ccc0ca93fbe5c544e3d8efda4721a9c89dab44a9980b81313f39"
+    },
+    "components/shell/script.rs": {
+      "blob": "f45311938fd51cac4149f44576ab20f0139b96a0",
+      "mode": "100644",
+      "sha256": "4839df82f181b7499240744e658c0ee017f8ebe48f07c53625c911bdb3e2d15c"
+    },
+    "components/shell/selection_vfs_lab.rs": {
+      "blob": "a2264cf7dc1b16a2a4a5961fcea62706009bd8e1",
+      "mode": "100644",
+      "sha256": "07aed9de7acf5fb40255d84c4c8590c953c0a3140685ea9ce1d46c6c665ace38"
+    },
+    "components/shell/services.rs": {
+      "blob": "ff30ae45f5768551d21c5b5b0dddcde1adca3c12",
+      "mode": "100644",
+      "sha256": "c07e6ce5d81bc05bb12a8dca6450afcf1ed967adc806ada162b48a693ec80905"
+    },
+    "components/shell/session_auth_lab.rs": {
+      "blob": "d6e25565fccab516f39fbc3ec42abe957ae64c5f",
+      "mode": "100644",
+      "sha256": "b4d760ec6fa1e9632822715ddcbb8edb3ce4d52bfbb338cdccf4f36ffdf07001"
+    },
+    "components/shell/stream_display.rs": {
+      "blob": "dcde0c0978b8859b9be234483505f916761f24e4",
+      "mode": "100644",
+      "sha256": "62aaa5ad7c45494c087acff3124869bb8cccbcbadbe3929c5c45839c392828ac"
+    },
+    "components/shell/transactions_probe.rs": {
+      "blob": "08e99e962603720091e93e6480abfdb681e07753",
+      "mode": "100644",
+      "sha256": "9d18d0bad5d5d48b7349a0a6a61baf3e78ab2f1debc2417c753a787e48b3d73a"
+    },
+    "components/shell/vi.rs": {
+      "blob": "03b74c12e01d6fb49ef2d76327a17a1f0ad6b2d7",
+      "mode": "100644",
+      "sha256": "c25dd4bf07048e2b12fa26086597cb204494f8ea465af49ef7bfd43866b1474c"
+    },
+    "components/shell/vi_source.rs": {
+      "blob": "112b0d88866f955c694cfc9c4638986443a2b816",
+      "mode": "100644",
+      "sha256": "f440d12d15b3eec8bc1e72c18c0b04c6448f01c4219bd420ce2e6612d7a39892"
+    },
+    "components/vi/buffer.rs": {
+      "blob": "f5e31cd839cbafc77f24c2f18d03f42949302a1f",
+      "mode": "100644",
+      "sha256": "4a407ef783717642105b1a3a7a213624433eef64ad1ea41e57bf387d93f4cba2"
+    },
+    "components/vi/editor.rs": {
+      "blob": "165b9026268dcd28213256f27a2829bf21e5c51a",
+      "mode": "100644",
+      "sha256": "f34388e43351ae2ca46245f5d6756f28f7197c68c763f5bf0f057535515dfbda"
+    },
+    "components/vi/gap.rs": {
+      "blob": "1bf36340f8624d3f5abdf7b29ac0d08d11d19f77",
+      "mode": "100644",
+      "sha256": "78793ff92827acae49fbcf00b29c85087287d5ff438ade072b53a26f6df8b807"
+    },
+    "components/vi/history.rs": {
+      "blob": "d4951b6c9c859354ded02932884b83d78385cf4f",
+      "mode": "100644",
+      "sha256": "ff0eba303ba4537215e21514dc2facec49e2fa8d7eda6ba7218658aa02bb5a68"
+    },
+    "components/vi/main.rs": {
+      "blob": "aeb1a07feff446cd94adf404763fba7451330801",
+      "mode": "100644",
+      "sha256": "f051450d2a0cc307b14acea550a209ec498dfcb823d12c86c6e5ca7f377c8761"
+    },
+    "components/vi/paging.rs": {
+      "blob": "ea7350522cbc73dde5b811e6775713698e49db9e",
+      "mode": "100644",
+      "sha256": "65cfaad3fab8a2fd8059ff4eaa16e9e2aeb9a9b232faba03a33758f16a86d209"
+    },
+    "components/vi/screen.rs": {
+      "blob": "2604af27475d22eb95a498e3731663afa2627715",
+      "mode": "100644",
+      "sha256": "ed6ee76b7be324ab0076f5ab54f490f93eea5b29eb9cf7f4ea4a4db93bafcb72"
+    },
+    "components/vi/terminal.rs": {
+      "blob": "17828827d6525293d4445a59767143eb19368e29",
+      "mode": "100644",
+      "sha256": "820572b2263c3086335056b4cc98195d0bec08c7c6ca28a372b7a8ccf6276854"
+    },
+    "novaOS/tests/vi_memoire.rs": {
+      "blob": "3e6707fe0b070384394b1d8dc6f021fb505ff14e",
+      "mode": "100644",
+      "sha256": "e2bd79555c1b527d202d33dae5299cf35d2529d0f5ab5f20fe9982b157b92732"
+    }
+  },
+  "fsck_full_strict": 0,
+  "local_review": {
+    "direct_links_to_projection": 0,
+    "secondary_trees": 9,
+    "symlinks_scanned": 900,
+    "tracked_absolute_leads": 0
+  },
+  "manifest": "4e7502ef1a26f7ee1485b0e66860c3952864b490eaf821d8322e42b70dc9e21b",
+  "manifest_entries": 73,
+  "objects": 374,
+  "previous": "06A complete restore reused for private source history. Only the encrypted provider release was restored again in 06C.",
+  "projection": "de3276825dab515996b5da8b08866e06de646c7a",
+  "projection_tree": "f268d72b64eff4ed613eea4f07f7b0c1d12c8e76",
+  "source": "Independent encrypted SSD release bundle. Fresh local object store, no alternate, no remote.",
+  "tree": "ae36b0aa131427fbfd558661911c1f63c4b4f397",
+  "utc": "2026-12-08T10:13:20.829140+00:00"
+}
