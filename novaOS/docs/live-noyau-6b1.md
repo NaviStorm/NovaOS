@@ -37,7 +37,7 @@ Le profil Live 6B.1 vérifie CPUID, IA32_APIC_BASE et le mode rendu par Limine a
 | RTC CMOS | Le seul témoin QEMU autorisé pour ce cas fait stagner la lecture PIT et emploie deux intervalles entre secondes CMOS, avec contrôles de validité et de progression. R00 après A02 mémorisé. La politique NMI héritée du port sélecteur 0x70 reste indéterminée sur PC ordinaire ; le candidat se limite donc à TSC.15H et PIT0. |
 | HPET, base MHz et TSC Deadline | Une table HPET ne garantit ni l’autorité d’accès aux registres, ni un compteur activé. Sa mise en service ouvrirait un chemin matériel supplémentaire. CPUID.16H est une indication nominale de fréquence du processeur ; elle ne donne pas la fréquence LAPIC. La capacité Deadline est relevée ; ce profil utilise le décompteur périodique. |
 
-Ces choix concernent le diagnostic Live x86_64. Les profils ordinaires et les archives historiques conservent leur chemin d’origine. [Manuel Intel, CPUID et APIC](https://cdrdv2-public.intel.com/868137/325462-089-sdm-vol-1-2abcd-3abcd-4.pdf) · [Intel, sélecteur RTC/NMI](https://cdrdv2-public.intel.com/631120/631120-002.pdf) · [Code du calibrage](../kernel/src/arch/x86_64/lapic/calibrage.rs)
+Ces choix concernent le diagnostic Live x86_64. Les profils ordinaires et les archives historiques conservent leur chemin d’origine. [Manuel Intel, CPUID et APIC](https://cdrdv2-public.intel.com/868137/325462-089-sdm-vol-1-2abcd-3abcd-4.pdf) · [Intel, sélecteur RTC/NMI](https://cdrdv2-public.intel.com/631120/631120-002.pdf) · [Code du calibrage](https://github.com/NovaOS-Foundation/NovaKernel/blob/f3efc891e01352b49225941d15b74cb28be73910/novaOS/kernel/src/arch/x86_64/lapic/calibrage.rs)
 
 ## Lecture de l’écran
 

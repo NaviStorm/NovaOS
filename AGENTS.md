@@ -104,6 +104,8 @@ Pour chaque nouveau pilote NovaOS, sélectionner dynamiquement une famille puis 
 
 ## Composants et décisions
 
+Modifier le noyau et la bibliothèque VT-d dans [NovaKernel](https://github.com/NovaOS-Foundation/NovaKernel). Le [verrou](components/novakernel.lock.json) restitue aussi le module partagé 5I. Lire les consignes du composant. Utiliser l’[assemblage vérifié](components/raccordement/README.md) et les [entrées contrôlées](components/raccordement/novakernel/retrait/README.md). Pour les preuves anciennes, consulter la pièce à sa révision via l’[index](components/raccordement/novakernel/retrait/historique.md). Ne pas recréer les copies dans le dépôt intégrateur.
+
 Modifier le moteur dans [NovaFS](https://github.com/NovaOS-Foundation/NovaFS). Le [verrou](components/novafs.lock.json) fixe la projection exacte. Construire depuis l’[assemblage externe](components/raccordement/README.md). Lire les consignes NovaFS de cette projection avant tout changement commun. À chaque mise à jour du verrou, vérifier la disponibilité publique du code MPL correspondant et actualiser la notice de distribution. Voir le [retrait 02C](components/raccordement/novafs/retrait/README.md).
 
 Pour les utilitaires migrés, modifier les sources dans NovaCoreUtils. Maintenir le [verrou](components/novacoreutils.lock.json) par revue explicite et [assembler dans OS-build](components/raccordement/README.md). Ne pas réimporter les sources dans OS. Lancer les recettes de construction et de test depuis cet assemblage. Les portages suspendus et le gel de `33bfa7c6` restent en vigueur.

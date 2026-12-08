@@ -1,5 +1,7 @@
 # Reproduire le diagnostic STANDARD 5W
 
+**Recette historique.** Les commandes ci-dessous décrivent le [banc à sa révision](https://github.com/NaviStorm/NovaOS/blob/c2270ee89ee3b36e25255aeaf456647fcf47cbe2/novaOS/boot/diagnostic-5w/README.md). Pour une compilation actuelle, utiliser les [commandes 04C dans l’assemblage vérifié](../../../components/raccordement/novakernel/retrait/README.md). Aucun démarrage ni accès matériel supplémentaire n’est autorisé par cette recette.
+
 Depuis la racine du worktree dédié sous macOS Apple Silicon, utiliser Rust stable avec les cibles Darwin ARM64, Darwin x86_64 et x86_64-unknown-uefi. Les dépendances Rust sont verrouillées. La construction ne lance aucune VM. [Contrat des deux profils et résultats](../../docs/diagnostic-uefi-5w.md)
 
 ```sh

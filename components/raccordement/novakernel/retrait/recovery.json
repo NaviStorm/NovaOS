@@ -1,0 +1,22 @@
+{
+  "base": "05f1e7351da45de46abeb91574fc68f985ae815c",
+  "bundle": {
+    "archive": "NovaKernel-main.bundle.gpg",
+    "bytes": 5257008,
+    "encrypted": "5fb1387f4618d38e16096ec7de06ab1101013cbac306c038bdd239a9b88bc0af",
+    "plain": "d13e008ffb9c3d4f2c29525949dc7a2363ff60bd24773e5bb7fc861e28d363bb"
+  },
+  "checked": 286,
+  "ciphertexts": 3,
+  "commit": "f3efc891e01352b49225941d15b74cb28be73910",
+  "commits": 215,
+  "manifest": "3af9a5f4290dc4bb23e4045171cf3aee0bbf068e81029d5df3979ca26a3ddc97",
+  "media": "external SSD, UUID checked, separate device",
+  "notices": 9,
+  "projection": "67872ae0c6697a20c015f500b5dd838fb9d63550",
+  "restored": 252,
+  "strict_fsck": 0,
+  "tree": "db26e1aa7e8ecabe41cf119a62c73ea2fc7b73da",
+  "utc": "2026-12-08T07:34:35.841767+00:00",
+  "verified": "bundle verify, fsck --full --strict, manifest, mode, size, Git blob, SHA-256"
+}

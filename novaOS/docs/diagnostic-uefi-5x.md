@@ -22,7 +22,7 @@ Le SHA-256 du fichier **gzip** du disque est `d9fdbdcec3e0b09920724418caaa4b7601
 | Catalogue, pilotes et E/S | Vérification interne des manifestes et des ELF intégrés dans les deux modes. Le sélectionneur produit des candidats, des conflits ou aucun résultat. Aucun appel de lancement de pilote, de connexion de contrôleur, de programmation DMA, de système de fichiers ou de Block I/O. Aucun appel réseau. | Le firmware a déjà pu initialiser ces périphériques pour charger le PE. Les preuves QEMU portent sur les modèles instrumentés. |
 | Fin nominale, refus et panique | Journal scellé en RAM puis boucle locale `CLI / HLT`. La panique suit aussi un chemin terminal. L’entrée EFI ne retourne pas au Boot Manager. Les partitions restent hors du chemin de journalisation. | Ce mécanisme suspend le CPU qui exécute le PE. L’alimentation, les SMI et un éventuel reset externe relèvent de la plateforme. Un rejet antérieur à l’entrée laisse le Boot Manager poursuivre sa politique. |
 
-[Entrée STANDARD](../boot/diagnostic-5w/entree.rs) · [Services et plages mémoire](../boot/diagnostic-5e/firmware.rs) · [Analyse ACPI](../kernel/src/hardware/acpi.rs) · [Lectures PCI](../boot/diagnostic-5e/phase5i.rs) · [Choix du pilote](../boot/diagnostic-5w/selection.rs)
+[Entrée STANDARD](../boot/diagnostic-5w/entree.rs) · [Services et plages mémoire](../boot/diagnostic-5e/firmware.rs) · [Analyse ACPI](https://github.com/NovaOS-Foundation/NovaKernel/blob/f3efc891e01352b49225941d15b74cb28be73910/novaOS/kernel/src/hardware/acpi.rs) · [Lectures PCI](../boot/diagnostic-5e/phase5i.rs) · [Choix du pilote](../boot/diagnostic-5w/selection.rs)
 
 ## Essais et portée des preuves
 

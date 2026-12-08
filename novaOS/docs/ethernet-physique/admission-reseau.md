@@ -2,7 +2,7 @@
 
 **Distribution OEM et réseau physique en attente.** Une éventuelle signature de production instruit la confiance du chargeur. La délégation physique du réseau exige en plus les preuves de confinement ci-dessous. OEM admission alone grants no network rights. [Dossier FR](oem/README.md) · [EN](oem/README.en.md)
 
-**Maintenir la demande fermée sur MSI GE62 6QC et Dynabook TECRA A50-J.** Le candidat distribué termine avec zéro activation. Une autorisation passive, si elle est ultérieurement accordée, ne délègue aucun droit réseau. [Dossier passif](admission-passive.md) · [Courtier natif](../../kernel/src/hardware/physical_dma.rs) · [Périmètre des pilotes](README.md)
+**Maintenir la demande fermée sur MSI GE62 6QC et Dynabook TECRA A50-J.** Le candidat distribué termine avec zéro activation. Une autorisation passive, si elle est ultérieurement accordée, ne délègue aucun droit réseau. [Dossier passif](admission-passive.md) · [Courtier natif](https://github.com/NovaOS-Foundation/NovaKernel/blob/f3efc891e01352b49225941d15b74cb28be73910/novaOS/kernel/src/hardware/physical_dma.rs) · [Périmètre des pilotes](README.md)
 
 Le dossier du fournisseur natif distingue les résultats du 82574L émulé et les préconditions propres aux deux PC. [Qualification intégrée](../validation/vtd-backend-production/README.md)
 

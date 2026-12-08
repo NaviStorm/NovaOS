@@ -97,7 +97,7 @@ Les journaux individuels et la provenance des quatre noyaux se trouvent dans le 
 [D]: ../validation/tmp-fin-service-v0.21.0-p9.tar.gz
 [E]: ../validation/integration-abi-tmp-0210-elf.tar.gz
 [G]: ../../user/service_manager.rs
-[K]: ../../kernel/src/sched/process/ipc/service.rs
+[K]: https://github.com/NovaOS-Foundation/NovaKernel/blob/f3efc891e01352b49225941d15b74cb28be73910/novaOS/kernel/src/sched/process/ipc/service.rs
 [CAT]: ../../user/services/catalog.rs
 [MP]: ../../user/services/policy.rs
 [INFO]: ../../user/storage/info_session.rs
@@ -105,7 +105,7 @@ Les journaux individuels et la provenance des quatre noyaux se trouvent dans le 
 [JS]: ../../tests/services.py
 [POL]: ../../tests/services_politique.rs
 [O]: ../../tests/tmp_prive_oracle.rs
-[BC]: ../../kernel/src/sched/process/cache.rs
+[BC]: https://github.com/NovaOS-Foundation/NovaKernel/blob/f3efc891e01352b49225941d15b74cb28be73910/novaOS/kernel/src/sched/process/cache.rs
 [MAG]: ../../user/novafs/files/cache_store.rs
 [BACK]: ../../user/novafs/files/cache.rs
 [CP]: ../../tests/cache_prive.py
@@ -115,9 +115,9 @@ Les journaux individuels et la provenance des quatre noyaux se trouvent dans le 
 [SH]: https://github.com/NovaOS-Foundation/NovaCoreUtils/blob/543aeb997dc2edca011e4ed5123c615a3c9eeb27/components/coreutils/probe.rs
 [CLI]: ../../tests/tmp_prive_cli.py
 [REF]: ../../tests/tmp_prive_refus.py
-[AD]: ../../kernel/src/sched/process/storage.rs
+[AD]: https://github.com/NovaOS-Foundation/NovaKernel/blob/f3efc891e01352b49225941d15b74cb28be73910/novaOS/kernel/src/sched/process/storage.rs
 [FS]: https://github.com/NaviStorm/NovaOS/blob/5216a8008ffb96a18d2df03f228acb9d10bd2bce/novaFS/src/fs.rs
 [WT]: ../../tests/tmp_attentes.py
-[BT]: ../../kernel/src/sched/process/tmp.rs
+[BT]: https://github.com/NovaOS-Foundation/NovaKernel/blob/f3efc891e01352b49225941d15b74cb28be73910/novaOS/kernel/src/sched/process/tmp.rs
 [ELF]: ../../tests/abi_elf_archive.py
 [SDK]: ../../../distribution/sdk/nova-system-0.2.0.tar.gz

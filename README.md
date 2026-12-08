@@ -1,6 +1,6 @@
 # NovaOS
 
-Pour construire la révision courante, suivre la [recette hors ligne](components/raccordement/README.md). Les contrats et clients [NovaSDK](components/raccordement/novasdk/retrait/README.md) sont fournis dans cet assemblage. Le [raccordement NovaKernel](components/raccordement/novakernel/README.md) importe le noyau et la bibliothèque VT-d depuis les objets verrouillés. Les copies historiques restent dans le dépôt pendant la revue.
+Pour construire la révision courante, suivre la [recette hors ligne](components/raccordement/README.md). Les contrats et clients [NovaSDK](components/raccordement/novasdk/retrait/README.md) sont fournis dans cet assemblage. Le noyau, la bibliothèque VT-d et le module partagé de 5I retrouvent leurs sources dans cet assemblage grâce au [verrou NovaKernel](components/novakernel.lock.json). Voir le [retrait 04C](components/raccordement/novakernel/retrait/README.md) et l’[index des pièces historiques](components/raccordement/novakernel/retrait/historique.md).
 
 NovaOS est un système d’exploitation expérimental à micro-noyau, développé principalement en Rust pour x86_64 et AArch64. Le projet explore une question concrète : comment faire coopérer des programmes, des services et des pilotes tout en donnant à chacun le minimum de droits nécessaire ? Son noyau `no_std` et son interface binaire native (ABI) lui permettent de définir ses propres contrats, sans dépendance obligatoire à POSIX.
 

@@ -6,7 +6,7 @@ Le candidat local `ccb50dde8c90ae5d1f8233cefe78b1530bf58305` corrige le défaut 
 
 À la fin du service, le courtier effaçait simultanément les baux, la requête en vol et les réponses en attente de lecture. À son réveil, la pile de l’appelant consultait de nouveau le bail déjà révoqué et retournait `DENIED`. Le client perdait ainsi l’information permettant de décider si son opération avait pu s’exécuter.
 
-Le noyau contrôle la capacité à l’entrée de chaque nouvel appel. Sous la même garde de l’ordonnanceur, le retrait du service ferme les baux et fixe le résultat des requêtes qui attendent encore. Un `COMPLETE` enregistré avant le retrait garde sa réponse. Seule la pile qui a soumis l’appel peut consommer le résultat, avec son ticket et l’identité générationnelle du processus. La mort du client libère les requêtes qu’il possède. Les résultats terminés sont exclus de la file de remise et les numéros de ticket continuent de croître après réinstallation du serveur. Un débordement du compteur produit `LIMIT`. [Courtier](../kernel/src/sched/process/tmp.rs) · [Contrat de l’appelant](contrat-tmp-prive-v0.21.0.md#retrait-coupure-et-reprise)
+Le noyau contrôle la capacité à l’entrée de chaque nouvel appel. Sous la même garde de l’ordonnanceur, le retrait du service ferme les baux et fixe le résultat des requêtes qui attendent encore. Un `COMPLETE` enregistré avant le retrait garde sa réponse. Seule la pile qui a soumis l’appel peut consommer le résultat, avec son ticket et l’identité générationnelle du processus. La mort du client libère les requêtes qu’il possède. Les résultats terminés sont exclus de la file de remise et les numéros de ticket continuent de croître après réinstallation du serveur. Un débordement du compteur produit `LIMIT`. [Courtier](https://github.com/NovaOS-Foundation/NovaKernel/blob/f3efc891e01352b49225941d15b74cb28be73910/novaOS/kernel/src/sched/process/tmp.rs) · [Contrat de l’appelant](contrat-tmp-prive-v0.21.0.md#retrait-coupure-et-reprise)
 
 | Frontière observée | Résultat de l’appel admis | Décision |
 |---|---|---|
@@ -75,7 +75,7 @@ Le registre conserve l’ABI native v1. Les manifestes identifient NovaOS 0.20.0
 
 ## Rejouer le banc du courtier
 
-Depuis un worktree de développement, avec le répertoire temporaire prévu par le projet disponible, le banc exerce le client invité, le courtier et le récepteur. Les deux valeurs de `NOVA_ARCH` sélectionnent les exécutables indépendants. [Scénarios du banc](../kernel/src/sched/process/tmp_wait_probe.rs) · [Appels du témoin utilisateur](../user/tmp_wait.rs) · [Contrôles des journaux](../tests/tmp_attentes.py)
+Depuis un worktree de développement, avec le répertoire temporaire prévu par le projet disponible, le banc exerce le client invité, le courtier et le récepteur. Les deux valeurs de `NOVA_ARCH` sélectionnent les exécutables indépendants. [Scénarios du banc](https://github.com/NovaOS-Foundation/NovaKernel/blob/f3efc891e01352b49225941d15b74cb28be73910/novaOS/kernel/src/sched/process/tmp_wait_probe.rs) · [Appels du témoin utilisateur](../user/tmp_wait.rs) · [Contrôles des journaux](../tests/tmp_attentes.py)
 
 ```sh
 export NOVAOS_TMPDIR=/Users/thierry/SynologyDrive/Personnel/StudioProjects/OS-worktrees/tmp

@@ -1,5 +1,7 @@
 # Consignes NovaOS
 
+Pour le noyau, le constructeur mixte, 5U et le fichier partagé de 5I, consulter le [retrait NovaKernel](../components/raccordement/novakernel/retrait/README.md). Les chemins relatifs ci-dessous désignent l’assemblage. Les propriétaires des contrats et les quatre verrous restent distincts.
+
 Pour le SDK, les contrats ABI, les générateurs et les tests, utiliser l’[assemblage vérifié](../components/raccordement/README.md) et le contrôle du registre avec index temporaire. Rejouer les anciennes recettes à la révision de leur preuve.
 
 Appliquer la [méthode commune de développement, d’intégration et de stockage](../AGENTS.md#développement-intégration-et-stockage). Travailler sur la branche du chantier dans le dépôt principal, réserver les worktrees au parallélisme et aux suspensions, dimensionner les essais au changement et réutiliser les caches compatibles. À la clôture, vérifier les preuves restaurables et nettoyer les sorties devenues inutiles.

@@ -22,7 +22,7 @@ Références de la comparaison matérielle. [Intel, fiche Skylake-H 332986-011EN
 
 ## Qualification réalisée
 
-La bibliothèque Rust hors ligne réutilise le décodeur DMAR 5I. Elle résout les DRHD pour chaque RID d’un inventaire figé, puis confronte les attributions à deux clichés indépendamment fournis et aux baux attendus. Elle compare les domaines locaux à chaque unité, les droits, les mappings et les ressources SATA. Le résultat est un contrôle de cohérence sur les données fournies. Le PE 5R, sa condition d’admission sur une DRHD, la garde réseau/stockage et les droits matériels gardent leur qualification antérieure. [Code et limites du modèle](../boot/diagnostic-5u/README.md)
+La bibliothèque Rust hors ligne réutilise le décodeur DMAR 5I. Elle résout les DRHD pour chaque RID d’un inventaire figé, puis confronte les attributions à deux clichés indépendamment fournis et aux baux attendus. Elle compare les domaines locaux à chaque unité, les droits, les mappings et les ressources SATA. Le résultat est un contrôle de cohérence sur les données fournies. Le PE 5R, sa condition d’admission sur une DRHD, la garde réseau/stockage et les droits matériels gardent leur qualification antérieure. [Code et limites du modèle](https://github.com/NaviStorm/NovaOS/blob/b081cfeebd27dd9aa6f015ab245b6725785e4e66/novaOS/boot/diagnostic-5u/README.md)
 
 | Contrôle 5U | Résultat observé |
 |---|---|
@@ -31,7 +31,7 @@ La bibliothèque Rust hors ligne réutilise le décodeur DMAR 5I. Elle résout l
 | Limites et refus | 32 unités et 64 fonctions exercées ensemble. Tests de scopes, segments, alias, RMRR, mappings supplémentaires, racine déplacée, accès élargi, changement des registres et compteurs SATA. |
 | Compilation et ABI | Bibliothèque sans OS compilée pour x86_64 UEFI, x86_64 nu et AArch64 nu. Générateur ABI vérifié, 48 sélecteurs. |
 
-Aucune durée ni protection physique n’est déduite de ces tests. Les deux clichés ne prouvent pas l’absence de changement entre eux. Aucun invité QEMU relancé. L’incertitude restante porte sur le firmware OEM et la provenance de ses preuves. [Journal des tests](validation/diagnostic-uefi-5u/hotes.txt) · [Recette reproductible](../boot/diagnostic-5u/qualifier.sh)
+Aucune durée ni protection physique n’est déduite de ces tests. Les deux clichés ne prouvent pas l’absence de changement entre eux. Aucun invité QEMU relancé. L’incertitude restante porte sur le firmware OEM et la provenance de ses preuves. [Journal des tests](validation/diagnostic-uefi-5u/hotes.txt) · [Recette reproductible](https://github.com/NaviStorm/NovaOS/blob/b081cfeebd27dd9aa6f015ab245b6725785e4e66/novaOS/boot/diagnostic-5u/qualifier.sh)
 
 ## Preuves manquantes et recommandation MOE
 

@@ -1,5 +1,7 @@
 # NovaOS v0.20.0 — Phases 1 et 2 intégrées
 
+Les chemins du noyau et de VT-d désignent aussi l’assemblage. Voir les [commandes contrôlées](../components/raccordement/novakernel/retrait/README.md) et l’[index de consultation historique](../components/raccordement/novakernel/retrait/historique.md).
+
 Les chemins du SDK, de l’ABI et des témoins désignent l’[assemblage vérifié](../components/raccordement/README.md). Voir le [retrait 03C](../components/raccordement/novasdk/retrait/README.md) avant tout appel direct de Cargo, rustc ou des scripts.
 
 Pour cette révision, [préparer un assemblage verrouillé](../components/raccordement/README.md) avant les commandes ci-dessous. Exécuter les recettes dans cet assemblage.

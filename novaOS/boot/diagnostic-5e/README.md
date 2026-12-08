@@ -1,5 +1,7 @@
 # Reproduire la phase 5E en laboratoire
 
+**Recette historique.** Les commandes ci-dessous décrivent le [banc à sa révision](https://github.com/NaviStorm/NovaOS/blob/c8a792f2d9e1cce2f315261fdda88778897f46b9/novaOS/boot/diagnostic-5e/README.md). Pour une compilation actuelle, utiliser les [commandes 04C dans l’assemblage vérifié](../../../components/raccordement/novakernel/retrait/README.md). Aucun démarrage ni accès matériel supplémentaire n’est autorisé par cette recette.
+
 Le diagnostic x86_64 est une application UEFI autonome qui remet son rapport en RAM et quitte les services de démarrage. Le support distribué est un fichier FAT16 compressé. Toutes les commandes ci-dessous opèrent sur des **fichiers ordinaires** du worktree ou des VM de laboratoire. Le banc crée lui-même le disque SATA fictif et n’utilise aucun périphérique hôte en passthrough. [Résultats, réserves et décision A8](../../docs/diagnostic-uefi-5e.md)
 
 ## Relire la livraison hors invité

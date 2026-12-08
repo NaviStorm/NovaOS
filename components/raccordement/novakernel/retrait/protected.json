@@ -1,0 +1,343 @@
+{
+  "novaOS/docs/architecture-ethernet/README.md": [
+    "components/raccordement/novasdk/retrait/SHA256SUMS"
+  ],
+  "novaOS/docs/architecture-ethernet/phase2b.md": [
+    "components/raccordement/novasdk/retrait/SHA256SUMS"
+  ],
+  "novaOS/docs/architecture-ethernet/port-et-ipc.md": [
+    "components/raccordement/novasdk/retrait/SHA256SUMS"
+  ],
+  "novaOS/docs/architecture-ethernet/tcp-natif.en.md": [
+    "components/raccordement/novasdk/retrait/SHA256SUMS"
+  ],
+  "novaOS/docs/architecture-ethernet/tcp-natif.md": [
+    "components/raccordement/novasdk/retrait/SHA256SUMS"
+  ],
+  "novaOS/docs/audit-0220-abi-livraisons.md": [
+    "components/raccordement/novasdk/retrait/SHA256SUMS"
+  ],
+  "novaOS/docs/audit-0220-phase3-stockage.md": [
+    "components/raccordement/novasdk/retrait/SHA256SUMS"
+  ],
+  "novaOS/docs/bootid-phase1-v0.21.0.md": [
+    "components/raccordement/novasdk/retrait/SHA256SUMS"
+  ],
+  "novaOS/docs/cache-prive-phase4-v0.21.0.md": [
+    "components/raccordement/novasdk/retrait/SHA256SUMS"
+  ],
+  "novaOS/docs/capacites-services-v0.22.0.md": [
+    "components/raccordement/novasdk/retrait/SHA256SUMS"
+  ],
+  "novaOS/docs/cli-v0.15.1.md": [
+    "components/raccordement/novasdk/retrait/SHA256SUMS"
+  ],
+  "novaOS/docs/cloture-0210/abi-distribution.md": [
+    "components/raccordement/novasdk/retrait/SHA256SUMS"
+  ],
+  "novaOS/docs/cloture-0210/identites-temporaire.md": [
+    "components/raccordement/novasdk/retrait/SHA256SUMS"
+  ],
+  "novaOS/docs/contrat-flux-arc027-v0.23.x.md": [
+    "components/raccordement/novasdk/retrait/SHA256SUMS"
+  ],
+  "novaOS/docs/contrat-tmp-prive-v0.21.0.md": [
+    "components/raccordement/novasdk/retrait/SHA256SUMS"
+  ],
+  "novaOS/docs/es-v0.16.6-correctifs.md": [
+    "components/raccordement/novasdk/retrait/SHA256SUMS"
+  ],
+  "novaOS/docs/es-v0.16.6-integration-interfaces.md": [
+    "components/raccordement/novasdk/retrait/SHA256SUMS"
+  ],
+  "novaOS/docs/es-v0.16.6-negociation.md": [
+    "components/raccordement/novasdk/retrait/SHA256SUMS"
+  ],
+  "novaOS/docs/es-v0.16.6.md": [
+    "components/raccordement/novasdk/retrait/SHA256SUMS"
+  ],
+  "novaOS/docs/gestionnaire-pilotes/budgets.md": [
+    "components/raccordement/novasdk/retrait/SHA256SUMS"
+  ],
+  "novaOS/docs/instances-phase1-v0.21.0.md": [
+    "components/raccordement/novasdk/retrait/SHA256SUMS"
+  ],
+  "novaOS/docs/integration-abi-tmp-v0.21.0.md": [
+    "components/raccordement/novasdk/retrait/SHA256SUMS"
+  ],
+  "novaOS/docs/integration-v0.16.6.md": [
+    "components/raccordement/novasdk/retrait/SHA256SUMS"
+  ],
+  "novaOS/docs/ipc-abi.md": [
+    "components/raccordement/novasdk/retrait/SHA256SUMS"
+  ],
+  "novaOS/docs/ipc-architecture.md": [
+    "components/novasdk.lock.json",
+    "components/raccordement/novasdk/retrait/files.json"
+  ],
+  "novaOS/docs/ipc-security.md": [
+    "components/novasdk.lock.json",
+    "components/raccordement/novasdk/retrait/files.json"
+  ],
+  "novaOS/docs/lancement-generique-utilitaires.md": [
+    "components/raccordement/novasdk/retrait/SHA256SUMS"
+  ],
+  "novaOS/docs/materiel-v0.18.0.md": [
+    "components/raccordement/novasdk/retrait/SHA256SUMS"
+  ],
+  "novaOS/docs/namespace-v0.12.0.md": [
+    "components/raccordement/novasdk/retrait/SHA256SUMS"
+  ],
+  "novaOS/docs/novaauth-stabilisation-stockage-v0.24.0-phase3.md": [
+    "components/raccordement/novasdk/retrait/SHA256SUMS"
+  ],
+  "novaOS/docs/novafs-integration-v0.11.0.md": [
+    "components/raccordement/novasdk/retrait/SHA256SUMS"
+  ],
+  "novaOS/docs/novafs-integration-v0.9.0.md": [
+    "components/raccordement/novasdk/retrait/SHA256SUMS"
+  ],
+  "novaOS/docs/nvme-phase2-contrats.md": [
+    "components/raccordement/novasdk/retrait/SHA256SUMS"
+  ],
+  "novaOS/docs/nvme-phase2-service-bloc.md": [
+    "components/raccordement/novasdk/retrait/SHA256SUMS"
+  ],
+  "novaOS/docs/pipe-natif-v0.23.x.md": [
+    "components/raccordement/novasdk/retrait/SHA256SUMS"
+  ],
+  "novaOS/docs/qualification-rust-threads-v0.20.0.md": [
+    "components/raccordement/novasdk/retrait/SHA256SUMS"
+  ],
+  "novaOS/docs/reconciliation-v0300/applications.md": [
+    "components/raccordement/novasdk/retrait/SHA256SUMS"
+  ],
+  "novaOS/docs/reconciliation-v0300/contrat-instances-services.md": [
+    "components/raccordement/novasdk/retrait/SHA256SUMS"
+  ],
+  "novaOS/docs/reconciliation-v0300/contrat-rust-threads.md": [
+    "components/raccordement/novasdk/retrait/SHA256SUMS"
+  ],
+  "novaOS/docs/reconciliation-v0300/socle.md": [
+    "components/raccordement/novasdk/retrait/SHA256SUMS"
+  ],
+  "novaOS/docs/registre-abi.md": [
+    "components/raccordement/novasdk/retrait/SHA256SUMS"
+  ],
+  "novaOS/docs/rust-sdk-phase2-v0.20.0.md": [
+    "components/raccordement/novasdk/retrait/SHA256SUMS"
+  ],
+  "novaOS/docs/rust-threads-v0.20.0.md": [
+    "components/raccordement/novasdk/retrait/SHA256SUMS"
+  ],
+  "novaOS/docs/services-phase3-v0.21.0.md": [
+    "components/raccordement/novasdk/retrait/SHA256SUMS"
+  ],
+  "novaOS/docs/stockage-bloc-v0.10.0.md": [
+    "components/raccordement/novasdk/retrait/SHA256SUMS"
+  ],
+  "novaOS/docs/validation/correction-regression-dynabook/README.md": [
+    "novaOS/docs/validation/correction-regression-dynabook/SHA256SUMS"
+  ],
+  "novaOS/docs/validation/ethernet-confinement-natif/README.en.md": [
+    "novaOS/docs/validation/ethernet-confinement-natif/SHA256SUMS"
+  ],
+  "novaOS/docs/validation/ethernet-confinement-natif/README.md": [
+    "novaOS/docs/validation/ethernet-confinement-natif/SHA256SUMS"
+  ],
+  "novaOS/docs/validation/ethernet-vtd-physique/README.en.md": [
+    "novaOS/docs/validation/ethernet-vtd-physique/SHA256SUMS"
+  ],
+  "novaOS/docs/validation/ethernet-vtd-physique/README.md": [
+    "novaOS/docs/validation/ethernet-vtd-physique/SHA256SUMS"
+  ],
+  "novaOS/docs/validation/mmio-vtd-remise-usb/README.en.md": [
+    "novaOS/docs/validation/mmio-vtd-remise-usb/SHA256SUMS"
+  ],
+  "novaOS/docs/validation/mmio-vtd-remise-usb/README.md": [
+    "novaOS/docs/validation/mmio-vtd-remise-usb/SHA256SUMS"
+  ],
+  "novaOS/docs/validation/nsh-novafs-6f1/rapport.md": [
+    "novaOS/docs/validation/nsh-novafs-6f1/SHA256SUMS"
+  ],
+  "novaOS/docs/validation/nsh-novafs-6f1/report.en.md": [
+    "novaOS/docs/validation/nsh-novafs-6f1/SHA256SUMS"
+  ],
+  "novaOS/docs/validation/v025-arbitrage-autorite/README.en.md": [
+    "novaOS/docs/validation/v025-arbitrage-autorite/SHA256SUMS"
+  ],
+  "novaOS/docs/validation/v025-arbitrage-autorite/README.md": [
+    "novaOS/docs/validation/v025-arbitrage-autorite/SHA256SUMS"
+  ],
+  "novaOS/docs/validation/v025-attribution-native/README.en.md": [
+    "novaOS/docs/validation/v025-attribution-native/SHA256SUMS"
+  ],
+  "novaOS/docs/validation/v025-attribution-native/README.md": [
+    "novaOS/docs/validation/v025-attribution-native/SHA256SUMS"
+  ],
+  "novaOS/docs/validation/v025-attribution-pi/materiel.md": [
+    "novaOS/docs/validation/v025-attribution-pi/SHA256SUMS"
+  ],
+  "novaOS/docs/validation/v025-bar-inactives/attribution.en.md": [
+    "novaOS/docs/validation/v025-bar-inactives/SHA256SUMS"
+  ],
+  "novaOS/docs/validation/v025-bar-inactives/attribution.fr.md": [
+    "novaOS/docs/validation/v025-bar-inactives/SHA256SUMS"
+  ],
+  "novaOS/docs/validation/v025-bar-inactives/console.md": [
+    "novaOS/docs/validation/v025-bar-inactives/SHA256SUMS"
+  ],
+  "novaOS/docs/validation/v025-bar-inactives/retrait-msix.md": [
+    "novaOS/docs/validation/v025-bar-inactives/SHA256SUMS"
+  ],
+  "novaOS/docs/validation/v025-bar-vtd-natif/README.en.md": [
+    "novaOS/docs/validation/v025-bar-vtd-natif/SHA256SUMS"
+  ],
+  "novaOS/docs/validation/v025-bar-vtd-natif/README.md": [
+    "novaOS/docs/validation/v025-bar-vtd-natif/SHA256SUMS"
+  ],
+  "novaOS/docs/validation/v025-collecte-groupee/photos.md": [
+    "novaOS/docs/validation/v025-collecte-groupee/SHA256SUMS"
+  ],
+  "novaOS/docs/validation/v025-confinement/mesures.md": [
+    "novaOS/docs/validation/v025-confinement/SHA256SUMS"
+  ],
+  "novaOS/docs/validation/v025-confinement/remise.md": [
+    "novaOS/docs/validation/v025-confinement/SHA256SUMS"
+  ],
+  "novaOS/docs/validation/v025-courtier-ethernet/README.en.md": [
+    "novaOS/docs/validation/v025-courtier-ethernet/SHA256SUMS"
+  ],
+  "novaOS/docs/validation/v025-courtier-ethernet/README.md": [
+    "novaOS/docs/validation/v025-courtier-ethernet/SHA256SUMS"
+  ],
+  "novaOS/docs/validation/v025-courtier-passif/README.en.md": [
+    "novaOS/docs/validation/v025-courtier-passif/SHA256SUMS"
+  ],
+  "novaOS/docs/validation/v025-courtier-passif/README.md": [
+    "novaOS/docs/validation/v025-courtier-passif/SHA256SUMS"
+  ],
+  "novaOS/docs/validation/v025-courtier-passif/physical.md": [
+    "novaOS/docs/validation/v025-courtier-passif/SHA256SUMS"
+  ],
+  "novaOS/docs/validation/v025-courtier-passif/physique.md": [
+    "novaOS/docs/validation/v025-courtier-passif/SHA256SUMS"
+  ],
+  "novaOS/docs/validation/v025-delegation-ethernet/README.en.md": [
+    "novaOS/docs/validation/v025-delegation-ethernet/SHA256SUMS"
+  ],
+  "novaOS/docs/validation/v025-delegation-ethernet/README.md": [
+    "novaOS/docs/validation/v025-delegation-ethernet/SHA256SUMS"
+  ],
+  "novaOS/docs/validation/v025-dpc-vsec/attribution.en.md": [
+    "novaOS/docs/validation/v025-dpc-vsec/SHA256SUMS"
+  ],
+  "novaOS/docs/validation/v025-dpc-vsec/attribution.fr.md": [
+    "novaOS/docs/validation/v025-dpc-vsec/SHA256SUMS"
+  ],
+  "novaOS/docs/validation/v025-dpc-vsec/console.md": [
+    "novaOS/docs/validation/v025-dpc-vsec/SHA256SUMS"
+  ],
+  "novaOS/docs/validation/v025-ecam-pcie/README.en.md": [
+    "novaOS/docs/validation/v025-ecam-pcie/SHA256SUMS"
+  ],
+  "novaOS/docs/validation/v025-ecam-pcie/README.md": [
+    "novaOS/docs/validation/v025-ecam-pcie/SHA256SUMS"
+  ],
+  "novaOS/docs/validation/v025-geometrie-ecam/README.en.md": [
+    "novaOS/docs/validation/v025-geometrie-ecam/SHA256SUMS"
+  ],
+  "novaOS/docs/validation/v025-geometrie-ecam/README.md": [
+    "novaOS/docs/validation/v025-geometrie-ecam/SHA256SUMS"
+  ],
+  "novaOS/docs/validation/v025-lecture-isolee/preuve.md": [
+    "novaOS/docs/validation/v025-lecture-isolee/SHA256SUMS"
+  ],
+  "novaOS/docs/validation/v025-lecture-isolee/proof.en.md": [
+    "novaOS/docs/validation/v025-lecture-isolee/SHA256SUMS"
+  ],
+  "novaOS/docs/validation/v025-pcie-vc/attribution.en.md": [
+    "novaOS/docs/validation/v025-pcie-vc/SHA256SUMS"
+  ],
+  "novaOS/docs/validation/v025-pcie-vc/attribution.fr.md": [
+    "novaOS/docs/validation/v025-pcie-vc/SHA256SUMS"
+  ],
+  "novaOS/docs/validation/v025-pcie-vc/console.md": [
+    "novaOS/docs/validation/v025-pcie-vc/SHA256SUMS"
+  ],
+  "novaOS/docs/validation/v025-prise-ethernet/README.en.md": [
+    "novaOS/docs/validation/v025-prise-ethernet/SHA256SUMS"
+  ],
+  "novaOS/docs/validation/v025-prise-ethernet/README.md": [
+    "novaOS/docs/validation/v025-prise-ethernet/SHA256SUMS"
+  ],
+  "novaOS/docs/validation/v025-prise-ethernet/droits.md": [
+    "novaOS/docs/validation/v025-prise-ethernet/SHA256SUMS"
+  ],
+  "novaOS/docs/validation/v025-prise-ethernet/rights.md": [
+    "novaOS/docs/validation/v025-prise-ethernet/SHA256SUMS"
+  ],
+  "novaOS/docs/validation/v025-r05-msi/README.en.md": [
+    "novaOS/docs/validation/v025-r05-msi/SHA256SUMS"
+  ],
+  "novaOS/docs/validation/v025-r05-msi/README.md": [
+    "novaOS/docs/validation/v025-r05-msi/SHA256SUMS"
+  ],
+  "novaOS/docs/validation/v025-r05-msi/physical.md": [
+    "novaOS/docs/validation/v025-r05-msi/SHA256SUMS"
+  ],
+  "novaOS/docs/validation/v025-r05-msi/physique.md": [
+    "novaOS/docs/validation/v025-r05-msi/SHA256SUMS"
+  ],
+  "novaOS/docs/validation/v025-r05-msi/references.md": [
+    "novaOS/docs/validation/v025-r05-msi/SHA256SUMS"
+  ],
+  "novaOS/docs/validation/v025-remise-ethernet/droits.md": [
+    "novaOS/docs/validation/v025-remise-ethernet/SHA256SUMS"
+  ],
+  "novaOS/docs/validation/v025-remise-ethernet/physical.md": [
+    "novaOS/docs/validation/v025-remise-ethernet/SHA256SUMS"
+  ],
+  "novaOS/docs/validation/v025-remise-ethernet/physique.md": [
+    "novaOS/docs/validation/v025-remise-ethernet/SHA256SUMS"
+  ],
+  "novaOS/docs/validation/v025-remise-ethernet/rights.md": [
+    "novaOS/docs/validation/v025-remise-ethernet/SHA256SUMS"
+  ],
+  "novaOS/docs/validation/v025-remise-ethernet/strategie.md": [
+    "novaOS/docs/validation/v025-remise-ethernet/SHA256SUMS"
+  ],
+  "novaOS/docs/validation/v025-remise-ethernet/strategy.md": [
+    "novaOS/docs/validation/v025-remise-ethernet/SHA256SUMS"
+  ],
+  "novaOS/docs/validation/v025-sriov-vtd/attribution.en.md": [
+    "novaOS/docs/validation/v025-sriov-vtd/SHA256SUMS"
+  ],
+  "novaOS/docs/validation/v025-sriov-vtd/attribution.fr.md": [
+    "novaOS/docs/validation/v025-sriov-vtd/SHA256SUMS"
+  ],
+  "novaOS/docs/validation/v025-sriov-vtd/console.md": [
+    "novaOS/docs/validation/v025-sriov-vtd/SHA256SUMS"
+  ],
+  "novaOS/docs/validation/v025-vsec-vtd/console.md": [
+    "novaOS/docs/validation/v025-vsec-vtd/SHA256SUMS"
+  ],
+  "novaOS/docs/validation/vtd-decodeurs-natifs/README.en.md": [
+    "novaOS/docs/validation/vtd-decodeurs-natifs/SHA256SUMS"
+  ],
+  "novaOS/docs/validation/vtd-decodeurs-natifs/README.md": [
+    "novaOS/docs/validation/vtd-decodeurs-natifs/SHA256SUMS"
+  ],
+  "novaOS/docs/validation/vtd-mmio-physique/README.en.md": [
+    "novaOS/docs/validation/vtd-mmio-physique/SHA256SUMS"
+  ],
+  "novaOS/docs/validation/vtd-mmio-physique/README.md": [
+    "novaOS/docs/validation/vtd-mmio-physique/SHA256SUMS"
+  ],
+  "novaOS/docs/validation/vtd-normalisation-ressources/README.en.md": [
+    "novaOS/docs/validation/vtd-normalisation-ressources/SHA256SUMS"
+  ],
+  "novaOS/docs/validation/vtd-normalisation-ressources/README.md": [
+    "novaOS/docs/validation/vtd-normalisation-ressources/SHA256SUMS"
+  ]
+}

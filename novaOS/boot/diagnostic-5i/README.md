@@ -1,5 +1,7 @@
 # Reproduire l’observation 5I
 
+**Recette historique.** Les commandes ci-dessous décrivent le [banc à sa révision](https://github.com/NaviStorm/NovaOS/blob/cf09152060cec1ff114915e287303a3955e06dc3/novaOS/boot/diagnostic-5i/README.md). Pour une compilation actuelle, utiliser les [commandes 04C dans l’assemblage vérifié](../../../components/raccordement/novakernel/retrait/README.md). Aucun démarrage ni accès matériel supplémentaire n’est autorisé par cette recette.
+
 Le chemin qualifié utilise le médiateur de QEMU sur vCPU suspendu au premier RIP EFI. Le banc contrôle la fenêtre de registres dans le FlatView du CPU puis termine QEMU en gardant le débogueur connecté. Le PE terminal peut être exercé séparément jusqu’à HLT. Le profil `5i-temoin` exerce les rappels UEFI pour conserver la contre-épreuve. La reprise d’une VM entre ces deux bornes a son propre verdict. [Résultats et conditions de 5J](../../docs/diagnostic-uefi-5i.md)
 
 ## Relire les octets publiés
