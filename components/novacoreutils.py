@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MIT
-"""Assemble pinned NovaOS, NovaCoreUtils, NovaFS, NovaSDK, NovaKernel and NovaDrivers sources offline."""
+"""Assemble pinned NovaOS, NovaCoreUtils, NovaFS, NovaSDK, NovaKernel, NovaDrivers and NovaShell sources offline."""
 import argparse
 import hashlib
 import json
@@ -8,9 +8,10 @@ import os
 from pathlib import Path
 import re
 import subprocess
-import tarfile
 import tempfile
 
+import integrator_source
+import novashell_source as shell
 import novadrivers_source as drivers
 import projection_source as projection
 import novafs_source as fs
@@ -67,9 +68,10 @@ def check(root, pin):
 
 
 def verify(parent, cut=False):
+    require(parent.resolve(strict=True) == parent, "Linked assembly root")
     receipt = parent / ".novacoreutils.json"
     require(not receipt.is_symlink() and receipt.is_file() and receipt.stat().st_nlink == 1,
-            "No prepared sources. Run make assemble COREUTILS_REPO=... NOVAFS_REPO=... NOVASDK_REPO=... NOVAKERNEL_REPO=... NOVADRIVERS_REPO=... ASSEMBLY=... first")
+            "No prepared sources. Run make assemble COREUTILS_REPO=... NOVAFS_REPO=... NOVASDK_REPO=... NOVAKERNEL_REPO=... NOVADRIVERS_REPO=... NOVASHELL_REPO=... ASSEMBLY=... first")
     raw = receipt.read_bytes()
     recorded = json.loads(raw, object_pairs_hook=kernel.unique)
     validate(parent, recorded, cut)
@@ -85,7 +87,7 @@ def receipt_digest(raw):
 
 
 def validate(parent, recorded, cut):
-    expected = {"novaOS", "coreutils", "novaFS", "novaSDK", "novaKernel", "novaDrivers"}
+    expected = {"novaOS", "coreutils", "novaFS", "novaSDK", "novaKernel", "novaDrivers", "novaShell"}
     require(isinstance(recorded, dict) and set(recorded) in (expected, expected | {"cut"}),
             "Invalid assembly receipt fields")
     revision = recorded["novaOS"]
@@ -109,6 +111,11 @@ def validate(parent, recorded, cut):
     checked = drivers.checked_receipt(parent.parent, driver)
     require(json.dumps(recorded.get("novaDrivers"), sort_keys=True) == json.dumps(checked, sort_keys=True),
             "Missing or wrong NovaDrivers provenance")
+    shell_lock = shell.pin()
+    shell.distinct(shell_lock, kit, package, driver)
+    expected_shell = shell.checked_receipt(parent.parent, shell_lock)
+    require(json.dumps(recorded.get("novaShell"), sort_keys=True) == json.dumps(expected_shell, sort_keys=True),
+            "Missing or wrong NovaShell provenance")
 
 
 def export(repo, parent, name, pin):
@@ -138,21 +145,24 @@ def export(repo, parent, name, pin):
         stage.rename(target)
 
 
-def assemble(repo, output, revision, cut, fs_repo, sdk_repo, kernel_repo, drivers_repo):
+def assemble(repo, output, revision, cut, fs_repo, sdk_repo, kernel_repo, drivers_repo, shell_repo):
     source = HERE.parent
     repo = repo.resolve(strict=True)
     fs_repo = fs_repo.resolve(strict=True)
     sdk_repo = sdk_repo.resolve(strict=True)
     kernel_repo = kernel_repo.resolve(strict=True)
     drivers_repo = drivers_repo.resolve(strict=True)
+    shell_repo = shell_repo.resolve(strict=True)
     require(not output.is_symlink() and not output.exists(), f"Destination already exists: {output}")
+    require(output.absolute() == output.resolve(), "Linked destination parent")
     output = output.resolve()
-    require(not any(output.is_relative_to(p) for p in (source, repo, fs_repo, sdk_repo, kernel_repo, drivers_repo)), "Use a separate build directory")
+    require(not any(output.is_relative_to(p) for p in (source, repo, fs_repo, sdk_repo, kernel_repo, drivers_repo, shell_repo)), "Use a separate build directory")
     sha = git(source, "rev-parse", "--verify", "--end-of-options", revision + "^{commit}").decode().strip()
     require(re.fullmatch("[0-9a-f]{40}", sha), "Invalid source commit")
     inputs = (LOCK, Path(__file__).resolve(), fs.LOCK, Path(fs.__file__).resolve(),
               sdk.LOCK, Path(sdk.__file__).resolve(), kernel.LOCK, Path(kernel.__file__).resolve(),
-              drivers.LOCK, Path(drivers.__file__).resolve(), Path(projection.__file__).resolve())
+              drivers.LOCK, Path(drivers.__file__).resolve(), Path(projection.__file__).resolve(),
+              shell.LOCK, Path(shell.__file__).resolve(), Path(integrator_source.__file__).resolve())
     for path in inputs:
         require(git(source, "show", f"{sha}:components/{path.name}") == path.read_bytes(),
                 f"Use the committed assembler and lock for {sha}")
@@ -161,6 +171,8 @@ def assemble(repo, output, revision, cut, fs_repo, sdk_repo, kernel_repo, driver
     require(not package["files"].keys() & kit["files"].keys(), "Overlapping Kernel and SDK imports")
     driver = drivers.pin()
     drivers.distinct(driver, kit, package)
+    shell_lock = shell.pin()
+    shell.distinct(shell_lock, kit, package, driver)
     selected = pins()
     storage = fs.pin()
     # Reserve the destination exclusively, even if another assembler races this one.
@@ -169,13 +181,8 @@ def assemble(repo, output, revision, cut, fs_repo, sdk_repo, kernel_repo, driver
     with tempfile.TemporaryDirectory(dir=output.parent) as tmp:
         stage = Path(tmp) / "assembly"
         stage.mkdir()
-        command = ["git", "-C", source, "archive", "--format=tar", sha, "--", ".",
-                   ":(exclude)components/coreutils", ":(exclude)components/cut", ":(exclude)novaFS",
-                   *(":(top,exclude,literal)" + name for name in (*kit["files"], *package["files"], *driver["files"]))]
-        with subprocess.Popen(command, env=ENV, stdout=subprocess.PIPE) as proc:
-            with tarfile.open(fileobj=proc.stdout, mode="r|") as archive:
-                archive.extractall(stage, filter="data")
-            require(proc.wait() == 0, "Incomplete NovaOS archive")
+        excluded = {*kit["files"], *package["files"], *driver["files"], *shell_lock["files"]}
+        integrator_source.export(source, sha, stage, excluded, git, ENV)
         for path in inputs:
             require((stage / "components" / path.name).read_bytes() == path.read_bytes(),
                     f"Archive mismatch for {path.name}")
@@ -184,13 +191,16 @@ def assemble(repo, output, revision, cut, fs_repo, sdk_repo, kernel_repo, driver
         for name in (["coreutils", "cut"] if cut else ["coreutils"]):
             export(repo, stage / "components", name, selected[name])
         kernel.export(kernel_repo, stage, package, git)
+        # The Drivers neighbour inventory includes the shared tests directory.
+        installed_shell = shell.export(shell_repo, stage, shell_lock, git)
         installed = drivers.export(drivers_repo, stage, driver, git)
         receipt = {n: selected[n] for n in (["coreutils", "cut"] if cut else ["coreutils"])}
         receipt.update(novaFS=storage, novaSDK=sdk.receipt(kit), novaKernel=kernel.receipt(package),
-                       novaDrivers=installed, novaOS=sha)
+                       novaDrivers=installed, novaShell=installed_shell, novaOS=sha)
         relative = "components/.novacoreutils.json"
         require(not os.path.lexists(stage / relative), "Unexpected embedded receipt")
         for item in list(stage.iterdir()):
+            require(not os.path.lexists(output / item.name), "Occupied assembly entry")
             item.rename(output / item.name)
         validate(output / "components", receipt, cut)
         pending = Path(tmp) / "receipt"
@@ -198,10 +208,10 @@ def assemble(repo, output, revision, cut, fs_repo, sdk_repo, kernel_repo, driver
             json.dump(receipt, f)
         with (output / relative).with_suffix(".sha256").open("xb") as f:
             f.write(receipt_digest(pending.read_bytes()))
-        # Exclusive publication on the same filesystem, only after all five checks.
+        # Exclusive publication on the same filesystem, only after all six checks.
         os.link(pending, output / relative)
         pending.unlink()
-    print(f"NovaOS {sha}  NovaCoreUtils {selected['coreutils']['commit']}  NovaFS {storage['commit']}  NovaSDK {kit['commit']}  NovaKernel {package['commit']}  NovaDrivers {driver['commit']}  {output}")
+    print(f"NovaOS {sha}  NovaCoreUtils {selected['coreutils']['commit']}  NovaFS {storage['commit']}  NovaSDK {kit['commit']}  NovaKernel {package['commit']}  NovaDrivers {driver['commit']}  NovaShell {shell_lock['commit']}  {output}")
 
 
 def main():
@@ -214,6 +224,7 @@ def main():
     build.add_argument("--novasdk-repo", required=True, type=Path, help="Local NovaSDK Git repository")
     build.add_argument("--novakernel-repo", required=True, type=Path)
     build.add_argument("--novadrivers-repo", required=True, type=Path)
+    build.add_argument("--novashell-repo", required=True, type=Path)
     build.add_argument("--revision", default="HEAD")
     build.add_argument("--with-cut", action="store_true", help="Also export the separate laboratory sources")
     check_parser = sub.add_parser("check", help="Verify prepared sources before compilation")
@@ -224,7 +235,7 @@ def main():
     require(Path(os.path.abspath(__file__)) == HERE / "novacoreutils.py", "Linked assembly entry point")
     if args.action == "assemble":
         assemble(args.repo, args.output, args.revision, args.with_cut, args.novafs_repo, args.novasdk_repo,
-                 args.novakernel_repo, args.novadrivers_repo)
+                 args.novakernel_repo, args.novadrivers_repo, args.novashell_repo)
     elif args.action == "run":
         command = args.command
         if command[:1] == ["--"]:
@@ -240,5 +251,5 @@ def main():
 if __name__ == "__main__":
     try:
         main()
-    except (OSError, ValueError, KeyError, TypeError, tarfile.TarError, subprocess.CalledProcessError) as exc:
+    except (OSError, ValueError, KeyError, TypeError, subprocess.CalledProcessError) as exc:
         raise SystemExit(f"NovaOS assembly: {exc}") from exc

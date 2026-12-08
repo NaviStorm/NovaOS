@@ -26,12 +26,15 @@ def check(history):
     drivers = nc.drivers.pin()
     nc.require(nc.git(history, "show", revision + ":components/" + nc.drivers.LOCK.name)
                == nc.drivers.LOCK.read_bytes(), "NovaDrivers lock and history disagree")
+    shell = nc.shell.pin()
+    nc.require(nc.git(history, "show", revision + ":components/" + nc.shell.LOCK.name)
+               == nc.shell.LOCK.read_bytes(), "NovaShell lock and history disagree")
     sdk_files = nc.sdk.pin()["files"]
     nc.require(not sdk_files.keys() & kernel["files"].keys(), "Duplicate registry input")
-    files = sdk_files | kernel["files"] | drivers["files"]
+    files = sdk_files | kernel["files"] | drivers["files"] | shell["files"]
     directory = nc.git(history, "rev-parse", "--absolute-git-dir").decode().strip()
     with tempfile.TemporaryDirectory(prefix="registry-", dir=root.parent) as tmp:
-        # git show needs history. git ls-files needs the three imported projections, including
+        # git show needs history. git ls-files needs the four imported projections, including
         # files no longer tracked by NovaOS. Never touch the developer's index.
         env = dict(nc.ENV, GIT_DIR=directory, GIT_WORK_TREE=str(root),
                    GIT_INDEX_FILE=str(Path(tmp) / "index"), CARGO_NET_OFFLINE="true",
@@ -47,12 +50,14 @@ def check(history):
         git("update-index", "-z", "--index-info", data=rows)
         indexed = set(git("ls-files", "-z", "--", "*.rs", "*.S", "*.s").decode().split("\0")) - {""}
         expected = {p for p in files if p.endswith((".rs", ".S", ".s"))}
-        nc.require(expected <= indexed, "Incomplete SDK, Kernel or Drivers selector scan")
+        nc.require(expected <= indexed, "Incomplete SDK, Kernel, Drivers or Shell selector scan")
         sdk_count = len(expected.intersection(sdk_files))
         kernel_count = len(expected.intersection(kernel["files"]))
         driver_count = len(expected.intersection(drivers["files"]))
+        shell_count = len(expected.intersection(shell["files"]))
         print(f"Selector scan: {len(indexed)} paths including {sdk_count} SDK paths, "
-              f"{kernel_count} Kernel paths and {driver_count} Drivers paths", flush=True)
+              f"{kernel_count} Kernel paths and {driver_count} Drivers paths "
+              f"and {shell_count} Shell paths", flush=True)
         for args in (["novaOS/tests/abi_registre.py", "-v"],
                      ["novaOS/scripts/controle_api_publiques.py"],
                      ["novaOS/tests/registre_api_publiques.py", "-v"]):

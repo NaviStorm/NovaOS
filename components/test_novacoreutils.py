@@ -61,7 +61,7 @@ class LockTests(unittest.TestCase):
     def test_no_checkout_overwrite(self):
         for dest in (args.repo, args.novafs, nc.HERE, self.base):
             with self.assertRaises(ValueError):
-                nc.assemble(args.repo, dest, "HEAD", False, args.novafs, args.novasdk, args.novakernel, args.novadrivers)
+                nc.assemble(args.repo, dest, "HEAD", False, args.novafs, args.novasdk, args.novakernel, args.novadrivers, args.novashell)
 
     def test_storage_commit_tree_and_digest(self):
         for key, value in (("commit", "0" * 40), ("tree", "0" * 40),
@@ -113,7 +113,7 @@ class LockTests(unittest.TestCase):
         missing = self.base / "missing"
         output = self.base / "assembly"
         with self.assertRaises(FileNotFoundError):
-            nc.assemble(args.repo, output, "HEAD", False, args.novafs, missing, args.novakernel, args.novadrivers)
+            nc.assemble(args.repo, output, "HEAD", False, args.novafs, missing, args.novakernel, args.novadrivers, args.novashell)
         self.assertFalse(output.exists())
         empty = self.base / "empty.git"
         subprocess.run(["git", "init", "-q", "--bare", empty], check=True)
@@ -146,7 +146,7 @@ class LockTests(unittest.TestCase):
         link.symlink_to(output)
         for p in (link, output):
             with self.assertRaises(ValueError):
-                nc.assemble(args.repo, p, "HEAD", False, args.novafs, args.novasdk, args.novakernel, args.novadrivers)
+                nc.assemble(args.repo, p, "HEAD", False, args.novafs, args.novasdk, args.novakernel, args.novadrivers, args.novashell)
         self.assertEqual((output / "keep").read_text(), "unchanged")
         (self.base / "novaOS").symlink_to(output)
         with self.assertRaises(ValueError):
@@ -170,11 +170,19 @@ class LockTests(unittest.TestCase):
                 dest.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(nc.HERE.parent / name, dest)
         nc.kernel.export(args.novakernel, self.base, package, nc.git)
+        shell = nc.shell.pin()
+        shutil.copyfile(nc.HERE / "LICENSE", components / "LICENSE")
+        for name in nc.shell.MIXED:
+            dest = self.base / name
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            self.assertFalse(dest.exists())
+            shutil.copyfile(nc.HERE.parent / name, dest)
+        nc.shell.export(args.novashell, self.base, shell, nc.git)
         driver = nc.drivers.pin()
         nc.drivers.export(args.novadrivers, self.base, driver, nc.git)
         # Resolve the original generator's cross-references in this isolated
         # fixture. Never fill a missing provider input from the checkout.
-        imported = sdk.pin()["files"].keys() | package["files"].keys() | driver["files"].keys()
+        imported = sdk.pin()["files"].keys() | package["files"].keys() | driver["files"].keys() | shell["files"].keys()
         for table in ("abi/syscalls.toml", "abi/services.toml", "scripts/generate_abi.py"):
             text = (osdir / table).read_text()
             for name in re.findall(r"[a-zA-Z0-9_./-]+[.](?:rs|md)\b", text):
@@ -188,7 +196,8 @@ class LockTests(unittest.TestCase):
                     shutil.copyfile(original / name, target)
         for p in (Path(nc.__file__), nc.LOCK, Path(fs.__file__), fs.LOCK, Path(sdk.__file__), sdk.LOCK,
                   Path(nc.kernel.__file__), nc.kernel.LOCK, Path(nc.projection.__file__),
-                  Path(nc.drivers.__file__), nc.drivers.LOCK):
+                  Path(nc.drivers.__file__), nc.drivers.LOCK, Path(nc.shell.__file__), nc.shell.LOCK,
+                  Path(nc.integrator_source.__file__)):
             shutil.copyfile(p, components / p.name)
         # Stop at the boundary of the threads harness. No VM or real toolchain.
         (osdir / "tests").mkdir(exist_ok=True)
@@ -239,6 +248,11 @@ class LockTests(unittest.TestCase):
         good["novaDrivers"] = nc.drivers.checked_receipt(self.base, driver)
         receipt.write_text(json.dumps(good))
         checksum = receipt.with_suffix(".sha256")
+        checksum.write_bytes(nc.receipt_digest(receipt.read_bytes()))
+        run(False)  # Five suppliers and a correct local digest still lack NovaShell.
+        checksum.unlink()
+        good["novaShell"] = nc.shell.checked_receipt(self.base, shell)
+        receipt.write_text(json.dumps(good))
         # A partial publication and invalid JSON provenance must stop parallel Make.
         run(False)
         valid = receipt.read_bytes()
@@ -313,5 +327,6 @@ if __name__ == "__main__":
     parser.add_argument("--novasdk", required=True, type=Path)
     parser.add_argument("--novakernel", required=True, type=Path)
     parser.add_argument("--novadrivers", required=True, type=Path)
+    parser.add_argument("--novashell", required=True, type=Path)
     args = parser.parse_args()
     unittest.main(argv=[__file__], verbosity=2)
