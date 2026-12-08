@@ -1,0 +1,175 @@
+{
+  "base": "1311086c7189b156b9ad3d6402cd023a43f6548c",
+  "conditions": {
+    "base_receipt": "0c265e1db10c089b08f676ede7e3025b08c6c0ca9706dc0ae0f73f1c033db764",
+    "offline_cache": 35,
+    "options": "Ordinary make -j8 kernel with ARCH=aarch64 or x86_64, stable, release, locked. No rustc, flags, wrapper or target directory overrides. CARGO_INCREMENTAL=0. Reader flags and vi compile recipe unchanged.",
+    "path": "Same canonical absolute OS-build assembly location used serially in 06A, 06B and 06C. Local path withheld."
+  },
+  "elapsed": {
+    "audit-final": {
+      "rc": 0,
+      "seconds": 6.232
+    },
+    "base": {
+      "rc": 0,
+      "seconds": 7.325
+    },
+    "base-registry": {
+      "rc": 0,
+      "seconds": 1.115
+    },
+    "fixed-admission": {
+      "rc": 0,
+      "seconds": 39.772
+    },
+    "fixed-common": {
+      "rc": 0,
+      "seconds": 26.606
+    },
+    "fixed-compare": {
+      "rc": 0,
+      "seconds": 4.392
+    },
+    "fixed-export": {
+      "rc": 0,
+      "seconds": 0.51
+    },
+    "fixed-withdraw": {
+      "rc": 0,
+      "seconds": 17.369
+    },
+    "removed-compare": {
+      "rc": 1,
+      "seconds": 4.322
+    },
+    "removed-origin": {
+      "rc": 0,
+      "seconds": 14.579
+    },
+    "removed-registry": {
+      "rc": 0,
+      "seconds": 1.507
+    },
+    "removed-withdraw": {
+      "rc": 1,
+      "seconds": 15.352
+    },
+    "review-compare": {
+      "rc": 0,
+      "seconds": 4.402
+    },
+    "review-links": {
+      "rc": 0,
+      "seconds": 1.023
+    },
+    "review-origin": {
+      "rc": 0,
+      "seconds": 13.286
+    },
+    "review-registry": {
+      "rc": 0,
+      "seconds": 1.12
+    },
+    "review-withdraw": {
+      "rc": 0,
+      "seconds": 14.302
+    }
+  },
+  "first_failures": {
+    "removed-compare": "Four documents have different, independently pinned SDK bytes in both assemblies. Check historical and assembled digests separately.",
+    "removed-withdraw": "The shared test directory is checked earlier by Drivers. Require its exact neighbour digest mismatch and separately require the Shell FileNotFoundError for the missing path."
+  },
+  "no_new_products": true,
+  "review": "004effa9d5e5ae290124cddcfd3ec0ced3be4c17",
+  "scope": "Common, export and admission checks first ran after removal. Corrected comparison and isolated absence tests ran again at the review commit. Repeat all checks at the final SHA as described in replay.md.",
+  "tests": {
+    "base-registry": {
+      "exit": 0,
+      "passed": [
+        "test_entetes_c_cpp",
+        "test_exports_tmp",
+        "test_extension_services",
+        "test_invalides",
+        "test_portes_et_dispatch",
+        "test_regeneration",
+        "test_selecteurs_litteraux",
+        "test_signatures_historiques",
+        "test_statut_tmp_call",
+        "test_contrat_novakeystore_dans_les_deux_langues",
+        "test_parite_sans_modifier_les_sources",
+        "test_preavis_calendaire_et_derogation",
+        "test_refus_declarations",
+        "test_sources_et_matrice"
+      ],
+      "summary": "Selector scan: 862 paths including 55 SDK paths, 239 Kernel paths and 107 Drivers paths and 40 Shell paths\n257 fonctions, 17 domaines, 48 sélecteurs, 12 paire(s) de fiches FR/EN"
+    },
+    "fixed-common": {
+      "exit": 0,
+      "passed": [
+        "test_modified_missing_extra_and_link",
+        "test_no_checkout_overwrite",
+        "test_offline_objects_including_separate_cut",
+        "test_parallel_make_gates_sdk_consumers",
+        "test_sdk_locked_objects_and_no_fallback",
+        "test_sdk_occupied_and_symlink",
+        "test_storage_commit_tree_and_digest",
+        "test_storage_modes_config_and_outputs",
+        "test_wrong_commit_tree_or_digest_leaves_no_output"
+      ],
+      "summary": ""
+    },
+    "fixed-export": {
+      "exit": 0,
+      "passed": [
+        "test_binary_and_modes",
+        "test_conversions",
+        "test_false_blob",
+        "test_local_attributes",
+        "test_path_and_type"
+      ],
+      "summary": ""
+    },
+    "removed-registry": {
+      "exit": 0,
+      "passed": [
+        "test_entetes_c_cpp",
+        "test_exports_tmp",
+        "test_extension_services",
+        "test_invalides",
+        "test_portes_et_dispatch",
+        "test_regeneration",
+        "test_selecteurs_litteraux",
+        "test_signatures_historiques",
+        "test_statut_tmp_call",
+        "test_contrat_novakeystore_dans_les_deux_langues",
+        "test_parite_sans_modifier_les_sources",
+        "test_preavis_calendaire_et_derogation",
+        "test_refus_declarations",
+        "test_sources_et_matrice"
+      ],
+      "summary": "Selector scan: 862 paths including 55 SDK paths, 239 Kernel paths and 107 Drivers paths and 40 Shell paths\n257 fonctions, 17 domaines, 48 sélecteurs, 12 paire(s) de fiches FR/EN"
+    },
+    "review-registry": {
+      "exit": 0,
+      "passed": [
+        "test_entetes_c_cpp",
+        "test_exports_tmp",
+        "test_extension_services",
+        "test_invalides",
+        "test_portes_et_dispatch",
+        "test_regeneration",
+        "test_selecteurs_litteraux",
+        "test_signatures_historiques",
+        "test_statut_tmp_call",
+        "test_contrat_novakeystore_dans_les_deux_langues",
+        "test_parite_sans_modifier_les_sources",
+        "test_preavis_calendaire_et_derogation",
+        "test_refus_declarations",
+        "test_sources_et_matrice"
+      ],
+      "summary": "Selector scan: 862 paths including 55 SDK paths, 239 Kernel paths and 107 Drivers paths and 40 Shell paths\n257 fonctions, 17 domaines, 48 sélecteurs, 12 paire(s) de fiches FR/EN"
+    }
+  },
+  "withdrawal": "2eb9863b8979cb98a51bae9deb0051ea1bb3d0d5"
+}

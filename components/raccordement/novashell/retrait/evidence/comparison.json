@@ -1,0 +1,206 @@
+{
+  "after": {
+    "files": 8169,
+    "sha256": "ae8b10477f5ace910b62fabc016741c7ebea11b5c1a39e01a2e602aafc1be9af"
+  },
+  "base": "1311086c7189b156b9ad3d6402cd023a43f6548c",
+  "before": {
+    "files": 8162,
+    "sha256": "87e4d0b1ab99768ab5cb50590b4fb9d3579c3a525d8d5ee9851d5f4943aa741a"
+  },
+  "changed_assembly_paths": [
+    "components/.novacoreutils.sha256",
+    "components/README.md",
+    "components/raccordement/novashell/retrait/audit.py",
+    "components/raccordement/novashell/retrait/decisions.json",
+    "components/raccordement/novashell/retrait/index.md",
+    "components/raccordement/novashell/retrait/navigation.py",
+    "components/raccordement/novashell/retrait/qualify.py",
+    "components/raccordement/novashell/retrait/restoration.json",
+    "components/raccordement/novashell/retrait/test_withdrawal.py"
+  ],
+  "manifest_06b": "726eb96d27018063c9acd590f3467fab78b79daca97446d241dad5a46407754f",
+  "network_reused": {
+    "aarch64-unknown-none-softfloat/client": {
+      "cfg": [
+        "ethernet_ipv4",
+        "ethernet_82574"
+      ],
+      "elf": "970300cb894a8e07cf71711d8a86e94de43b77e178c037ad11c39d5b39010bc2",
+      "sdk": "ff85857cdd01251b9f5c7c3c34e2cc32caffdb0310d431521096ae622a4f5c89"
+    },
+    "aarch64-unknown-none-softfloat/config_app": {
+      "cfg": [
+        "ethernet_config",
+        "ethernet_tcp"
+      ],
+      "elf": "ff2558eec26c675d80ac3ee725f25fac1cb9a01d124ead4b3ff02eb6233296ef",
+      "sdk": "fb73272d087cce38ed56b23b8b5afb2fde983de565e45f17635e04f7f735aab0"
+    },
+    "x86_64-unknown-none/client": {
+      "cfg": [
+        "ethernet_ipv4",
+        "ethernet_82574"
+      ],
+      "elf": "9646a6e5a99757dc1603a254ac530cc110245aa26d7d9aac5c2b9b40b4e4282b",
+      "sdk": "db5d1317085dbf9173aac7ce63fd580b8540bf726b0821b5f1d643b16afb611e"
+    },
+    "x86_64-unknown-none/config_app": {
+      "cfg": [
+        "ethernet_config",
+        "ethernet_tcp"
+      ],
+      "elf": "b482c7a21fcd0257625e0a52a1eaff1f3aa4fe771411f64d3a54d8c1dac70dee",
+      "sdk": "865a785319b30c504f599be0f5a4df9d1a604e8fc02dd748d33ce6facce818cc"
+    }
+  },
+  "providers": {
+    "coreutils": "543aeb997dc2edca011e4ed5123c615a3c9eeb27",
+    "novaDrivers": "e362d17a641f6885f64853c5bf73e39f9bcebe25",
+    "novaFS": "f38b6404a2b0a7b14dabf732706744b76b408ebc",
+    "novaKernel": "f3efc891e01352b49225941d15b74cb28be73910",
+    "novaSDK": "df8e59aafca7ca75aa57413f09644721fd7a99ec",
+    "novaShell": "b9e283e801f67ebc536d7ae235f768375cd03da3"
+  },
+  "receipt": "5ae8feb7c6d21ed49419f192681f3c91c5f6f19243362bfd961890af81512a8f",
+  "revision": "004effa9d5e5ae290124cddcfd3ec0ced3be4c17",
+  "sdk_documents": {
+    "novaOS/docs/architecture-ethernet/reseau-configurable.en.md": {
+      "assembled": "38429afa5575f2377d293969bfc499bd35fd14b57b396b3f5e4a1066e45c9a01",
+      "historical": "ff417292d4cb7c8f93e6ccdb621c7c1fd9941a1afce6e54ca649802a7d229c97",
+      "provider": "df8e59aafca7ca75aa57413f09644721fd7a99ec"
+    },
+    "novaOS/docs/architecture-ethernet/reseau-configurable.md": {
+      "assembled": "550fbdc6dfe5439d97c45f01a7cd204bc0a75769c8d2e6fc88bbfb2fde3f9d1d",
+      "historical": "12f10272cc0ac39198ce555c8e422680c3b00b9964acb53ffac1244de4fee8b3",
+      "provider": "df8e59aafca7ca75aa57413f09644721fd7a99ec"
+    },
+    "novaOS/docs/es-v0.16.6-integration-interfaces.md": {
+      "assembled": "b94223c3adfeb612b0d5c0566d4b15faa5538395cb2dbf5d89d50eeda9645a64",
+      "historical": "566d35f5cb6ad562eac9e833047d22fef57b3ca3022f27660be5a93e6f32d785",
+      "provider": "df8e59aafca7ca75aa57413f09644721fd7a99ec"
+    },
+    "novaOS/docs/registre-abi.md": {
+      "assembled": "42302e500aed35f988a7ca8b93471b88d3ceb09fc0574ed678323b03c69b076f",
+      "historical": "ab430a2102986766bff735818f8c651e844c3846b3942a11f0f7aa5459326b6a",
+      "provider": "df8e59aafca7ca75aa57413f09644721fd7a99ec"
+    }
+  },
+  "status": "Historical product hashes only, conditional on the same absolute build path and options. No new product execution.",
+  "targets": {
+    "aarch64-unknown-none-softfloat": {
+      "closure": 75,
+      "kernel": "3019e209007e324855d0a5bdfe7a41afa2f7963ab6eff48672dd27225cd2e8d8",
+      "new_builds": 0,
+      "nsh": "960fadc7e3e37abac4ef5708bec3ef29f235efded65ed546fecd77e5c3bb9775",
+      "ordinary_imports": [
+        "components/shell/aliases.rs",
+        "components/shell/builtins.rs",
+        "components/shell/capabilities.rs",
+        "components/shell/completion.rs",
+        "components/shell/doc_options.rs",
+        "components/shell/executor.rs",
+        "components/shell/glob.rs",
+        "components/shell/history.rs",
+        "components/shell/input.rs",
+        "components/shell/journal.rs",
+        "components/shell/lexer.rs",
+        "components/shell/line_editor.rs",
+        "components/shell/main.rs",
+        "components/shell/manual.rs",
+        "components/shell/netctl.rs",
+        "components/shell/netctl_command.rs",
+        "components/shell/parser.rs",
+        "components/shell/paths.rs",
+        "components/shell/screen_input.rs",
+        "components/shell/script.rs",
+        "components/shell/services.rs",
+        "components/shell/vi.rs",
+        "components/shell/vi_source.rs",
+        "components/vi/buffer.rs",
+        "components/vi/editor.rs",
+        "components/vi/gap.rs",
+        "components/vi/history.rs",
+        "components/vi/main.rs",
+        "components/vi/paging.rs",
+        "components/vi/screen.rs",
+        "components/vi/terminal.rs",
+        "novaOS/tests/vi_memoire.rs"
+      ],
+      "reused": 57,
+      "unexercised": [
+        "components/shell/bail_client_lab.rs",
+        "components/shell/exec_reference_lab.rs",
+        "components/shell/exec_threads_lab.rs",
+        "components/shell/redirect_lab.rs",
+        "components/shell/selection_vfs_lab.rs",
+        "components/shell/session_auth_lab.rs",
+        "components/shell/stream_display.rs",
+        "components/shell/transactions_probe.rs"
+      ],
+      "vi": "ff00113a1701b2478e9777d66048e95cde73a45d81ff631882e355cef5a7e7e0",
+      "vi_compile_only": "2b74e312cdd04d3ecf1125f3dc9b13e99b860a1637599bf9b108f22989ab897e"
+    },
+    "x86_64-unknown-none": {
+      "closure": 75,
+      "kernel": "1f686c7e1f8bdc922c2c3c9949732317cc6bebd652c2425dd441726872aa9214",
+      "new_builds": 0,
+      "nsh": "3ba4f27ecc58a188bbf73131879e2568e6424853cf1513fe6e699aeb58e369e4",
+      "ordinary_imports": [
+        "components/shell/aliases.rs",
+        "components/shell/builtins.rs",
+        "components/shell/capabilities.rs",
+        "components/shell/completion.rs",
+        "components/shell/doc_options.rs",
+        "components/shell/executor.rs",
+        "components/shell/glob.rs",
+        "components/shell/history.rs",
+        "components/shell/input.rs",
+        "components/shell/journal.rs",
+        "components/shell/lexer.rs",
+        "components/shell/line_editor.rs",
+        "components/shell/main.rs",
+        "components/shell/manual.rs",
+        "components/shell/netctl.rs",
+        "components/shell/netctl_command.rs",
+        "components/shell/parser.rs",
+        "components/shell/paths.rs",
+        "components/shell/screen_input.rs",
+        "components/shell/script.rs",
+        "components/shell/services.rs",
+        "components/shell/vi.rs",
+        "components/shell/vi_source.rs",
+        "components/vi/buffer.rs",
+        "components/vi/editor.rs",
+        "components/vi/gap.rs",
+        "components/vi/history.rs",
+        "components/vi/main.rs",
+        "components/vi/paging.rs",
+        "components/vi/screen.rs",
+        "components/vi/terminal.rs",
+        "novaOS/tests/vi_memoire.rs"
+      ],
+      "reused": 59,
+      "unexercised": [
+        "components/shell/bail_client_lab.rs",
+        "components/shell/exec_reference_lab.rs",
+        "components/shell/exec_threads_lab.rs",
+        "components/shell/redirect_lab.rs",
+        "components/shell/selection_vfs_lab.rs",
+        "components/shell/session_auth_lab.rs",
+        "components/shell/stream_display.rs",
+        "components/shell/transactions_probe.rs"
+      ],
+      "vi": "e4e0a755a2ac0d993506099cf137f135f54bad8d257f52ad0bfb627d52055d59",
+      "vi_compile_only": "d8ab3318ec47920b29a0bbdcb8897be6b4f9996045b43c2a36a25c3131ee0e0b"
+    }
+  },
+  "tools": {
+    "cargo": "cargo 1.99.1 (5f94df478 2026-08-27)",
+    "clang_registry": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
+    "git": "git version 2.56.1",
+    "make": "GNU Make 3.81\nCopyright (C) 2006  Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.\nThere is NO warranty; not even for MERCHANTABILITY or FITNESS FOR A\nPARTICULAR PURPOSE.\n\nThis program built for i386-apple-darwin11.3.0",
+    "rustc": "rustc 1.99.1 (58cf8f9c3 2026-10-13)\nbinary: rustc\ncommit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67\ncommit-date: 2026-10-13\nhost: aarch64-apple-darwin\nrelease: 1.99.1\nLLVM version: 23.1.1"
+  },
+  "withdrawal": "2eb9863b8979cb98a51bae9deb0051ea1bb3d0d5"
+}

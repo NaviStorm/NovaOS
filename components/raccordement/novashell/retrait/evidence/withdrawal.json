@@ -1,0 +1,213 @@
+{
+  "missing_refused_before_tool": {
+    "components/shell/aliases.rs": {
+      "exit": 2,
+      "first": "NovaShell",
+      "provider_missing": true
+    },
+    "components/shell/bail_client_lab.rs": {
+      "exit": 2,
+      "first": "NovaShell",
+      "provider_missing": true
+    },
+    "components/shell/builtins.rs": {
+      "exit": 2,
+      "first": "NovaShell",
+      "provider_missing": true
+    },
+    "components/shell/capabilities.rs": {
+      "exit": 2,
+      "first": "NovaShell",
+      "provider_missing": true
+    },
+    "components/shell/completion.rs": {
+      "exit": 2,
+      "first": "NovaShell",
+      "provider_missing": true
+    },
+    "components/shell/doc_options.rs": {
+      "exit": 2,
+      "first": "NovaShell",
+      "provider_missing": true
+    },
+    "components/shell/exec_reference_lab.rs": {
+      "exit": 2,
+      "first": "NovaShell",
+      "provider_missing": true
+    },
+    "components/shell/exec_threads_lab.rs": {
+      "exit": 2,
+      "first": "NovaShell",
+      "provider_missing": true
+    },
+    "components/shell/executor.rs": {
+      "exit": 2,
+      "first": "NovaShell",
+      "provider_missing": true
+    },
+    "components/shell/glob.rs": {
+      "exit": 2,
+      "first": "NovaShell",
+      "provider_missing": true
+    },
+    "components/shell/history.rs": {
+      "exit": 2,
+      "first": "NovaShell",
+      "provider_missing": true
+    },
+    "components/shell/input.rs": {
+      "exit": 2,
+      "first": "NovaShell",
+      "provider_missing": true
+    },
+    "components/shell/journal.rs": {
+      "exit": 2,
+      "first": "NovaShell",
+      "provider_missing": true
+    },
+    "components/shell/lexer.rs": {
+      "exit": 2,
+      "first": "NovaShell",
+      "provider_missing": true
+    },
+    "components/shell/line_editor.rs": {
+      "exit": 2,
+      "first": "NovaShell",
+      "provider_missing": true
+    },
+    "components/shell/main.rs": {
+      "exit": 2,
+      "first": "NovaShell",
+      "provider_missing": true
+    },
+    "components/shell/manual.rs": {
+      "exit": 2,
+      "first": "NovaShell",
+      "provider_missing": true
+    },
+    "components/shell/netctl.rs": {
+      "exit": 2,
+      "first": "NovaShell",
+      "provider_missing": true
+    },
+    "components/shell/netctl_command.rs": {
+      "exit": 2,
+      "first": "NovaShell",
+      "provider_missing": true
+    },
+    "components/shell/parser.rs": {
+      "exit": 2,
+      "first": "NovaShell",
+      "provider_missing": true
+    },
+    "components/shell/paths.rs": {
+      "exit": 2,
+      "first": "NovaShell",
+      "provider_missing": true
+    },
+    "components/shell/redirect_lab.rs": {
+      "exit": 2,
+      "first": "NovaShell",
+      "provider_missing": true
+    },
+    "components/shell/screen_input.rs": {
+      "exit": 2,
+      "first": "NovaShell",
+      "provider_missing": true
+    },
+    "components/shell/script.rs": {
+      "exit": 2,
+      "first": "NovaShell",
+      "provider_missing": true
+    },
+    "components/shell/selection_vfs_lab.rs": {
+      "exit": 2,
+      "first": "NovaShell",
+      "provider_missing": true
+    },
+    "components/shell/services.rs": {
+      "exit": 2,
+      "first": "NovaShell",
+      "provider_missing": true
+    },
+    "components/shell/session_auth_lab.rs": {
+      "exit": 2,
+      "first": "NovaShell",
+      "provider_missing": true
+    },
+    "components/shell/stream_display.rs": {
+      "exit": 2,
+      "first": "NovaShell",
+      "provider_missing": true
+    },
+    "components/shell/transactions_probe.rs": {
+      "exit": 2,
+      "first": "NovaShell",
+      "provider_missing": true
+    },
+    "components/shell/vi.rs": {
+      "exit": 2,
+      "first": "NovaShell",
+      "provider_missing": true
+    },
+    "components/shell/vi_source.rs": {
+      "exit": 2,
+      "first": "NovaShell",
+      "provider_missing": true
+    },
+    "components/vi/buffer.rs": {
+      "exit": 2,
+      "first": "NovaShell",
+      "provider_missing": true
+    },
+    "components/vi/editor.rs": {
+      "exit": 2,
+      "first": "NovaShell",
+      "provider_missing": true
+    },
+    "components/vi/gap.rs": {
+      "exit": 2,
+      "first": "NovaShell",
+      "provider_missing": true
+    },
+    "components/vi/history.rs": {
+      "exit": 2,
+      "first": "NovaShell",
+      "provider_missing": true
+    },
+    "components/vi/main.rs": {
+      "exit": 2,
+      "first": "NovaShell",
+      "provider_missing": true
+    },
+    "components/vi/paging.rs": {
+      "exit": 2,
+      "first": "NovaShell",
+      "provider_missing": true
+    },
+    "components/vi/screen.rs": {
+      "exit": 2,
+      "first": "NovaShell",
+      "provider_missing": true
+    },
+    "components/vi/terminal.rs": {
+      "exit": 2,
+      "first": "NovaShell",
+      "provider_missing": true
+    },
+    "novaOS/tests/vi_memoire.rs": {
+      "exit": 2,
+      "first": "NovaDrivers neighbours",
+      "provider_missing": true
+    }
+  },
+  "positive_stubs": [
+    "make",
+    "network_readers",
+    "nsh",
+    "vi",
+    "vi_memoire"
+  ],
+  "recovered": true,
+  "revision": "004effa9d5e5ae290124cddcfd3ec0ced3be4c17"
+}

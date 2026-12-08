@@ -1,0 +1,324 @@
+[
+  {
+    "case": "no-argument",
+    "expected": "NOVASHELL_REPO",
+    "invoked": false,
+    "status": 2
+  },
+  {
+    "case": "absent",
+    "expected": "missing",
+    "invoked": false,
+    "status": 2
+  },
+  {
+    "case": "wrong-repository",
+    "expected": "b9e283e801f67ebc536d7ae235f768375cd03da3",
+    "invoked": false,
+    "status": 2
+  },
+  {
+    "case": "absent-blob",
+    "expected": "a88934bf31189775f1089d62c45903c172b137a6",
+    "invoked": false,
+    "status": 2
+  },
+  {
+    "case": "bad-blob",
+    "expected": "content components/shell/netctl_command.rs",
+    "invoked": false,
+    "status": 2
+  },
+  {
+    "case": "valid-dirty-checkout",
+    "expected": "accept",
+    "invoked": false,
+    "status": 0
+  },
+  {
+    "case": "occupied",
+    "expected": "already exists",
+    "invoked": false,
+    "status": 2
+  },
+  {
+    "case": "linked-output",
+    "expected": "Linked destination parent",
+    "invoked": false,
+    "status": 2
+  },
+  {
+    "case": "wrong-commit",
+    "rejected": "wrong commit or tree"
+  },
+  {
+    "case": "wrong-tree",
+    "rejected": "wrong commit or tree"
+  },
+  {
+    "case": "wrong-projection",
+    "rejected": "unexpected projection"
+  },
+  {
+    "case": "wrong-inventory",
+    "rejected": "inventory"
+  },
+  {
+    "case": "wrong-manifest",
+    "rejected": "manifest"
+  },
+  {
+    "case": "missing-import",
+    "rejected": "unexpected projection"
+  },
+  {
+    "case": "extra-import",
+    "rejected": "unexpected projection"
+  },
+  {
+    "case": "overlap-SDK",
+    "rejected": "overlapping import"
+  },
+  {
+    "case": "overlap-Kernel",
+    "rejected": "overlapping import"
+  },
+  {
+    "case": "overlap-Drivers",
+    "rejected": "overlapping import"
+  },
+  {
+    "case": "overlap-FS",
+    "rejected": "overlapping import"
+  },
+  {
+    "case": "overlap-CoreUtils",
+    "rejected": "overlapping import"
+  },
+  {
+    "case": "overlap-CUT",
+    "rejected": "overlapping import"
+  },
+  {
+    "case": "checked",
+    "expected": "accept",
+    "invoked": false,
+    "status": 0
+  },
+  {
+    "case": "parallel-positive",
+    "expected": "Error",
+    "invoked": true,
+    "status": 2
+  },
+  {
+    "case": "direct-positive",
+    "expected": "returned non-zero",
+    "invoked": true,
+    "status": 1
+  },
+  {
+    "case": "linked-entry",
+    "expected": "Linked assembly entry point",
+    "invoked": false,
+    "status": 1
+  },
+  {
+    "case": "linked-registry",
+    "expected": "Linked registry entry point",
+    "invoked": false,
+    "status": 2
+  },
+  {
+    "case": "linked-readers",
+    "expected": "Linked reader assembly",
+    "invoked": false,
+    "status": 1
+  },
+  {
+    "case": "missing-receipt",
+    "expected": "No prepared sources",
+    "invoked": false,
+    "status": 2
+  },
+  {
+    "case": "duplicate",
+    "expected": "duplicate key",
+    "invoked": false,
+    "status": 2
+  },
+  {
+    "case": "schema",
+    "expected": "receipt fields",
+    "invoked": false,
+    "status": 2
+  },
+  {
+    "case": "five-only",
+    "expected": "receipt fields",
+    "invoked": false,
+    "status": 2
+  },
+  {
+    "case": "zero-base",
+    "expected": "NovaOS revision",
+    "invoked": false,
+    "status": 2
+  },
+  {
+    "case": "wrong-provider",
+    "expected": "NovaShell provenance",
+    "invoked": false,
+    "status": 2
+  },
+  {
+    "case": "bad-local-digest",
+    "expected": "receipt digest",
+    "invoked": false,
+    "status": 2
+  },
+  {
+    "case": "parallel-before-tool",
+    "expected": "content components/shell/netctl_command.rs",
+    "invoked": false,
+    "status": 2
+  },
+  {
+    "case": "registry",
+    "expected": "content components/shell/netctl_command.rs",
+    "invoked": false,
+    "status": 2
+  },
+  {
+    "case": "both-network-readers",
+    "expected": "content components/shell/netctl_command.rs",
+    "invoked": false,
+    "status": 1
+  },
+  {
+    "case": "nsh",
+    "expected": "content components/shell/netctl_command.rs",
+    "invoked": false,
+    "status": 1
+  },
+  {
+    "case": "vi",
+    "expected": "content components/shell/netctl_command.rs",
+    "invoked": false,
+    "status": 1
+  },
+  {
+    "case": "rustc",
+    "expected": "content components/shell/netctl_command.rs",
+    "invoked": false,
+    "status": 1
+  },
+  {
+    "case": "mode",
+    "expected": "mode components/shell/netctl_command.rs",
+    "invoked": false,
+    "status": 2
+  },
+  {
+    "case": "missing-file",
+    "expected": "netctl_command.rs",
+    "invoked": false,
+    "status": 2
+  },
+  {
+    "case": "link",
+    "expected": "linked path",
+    "invoked": false,
+    "status": 2
+  },
+  {
+    "case": "hardlink",
+    "expected": "type components/shell/netctl_command.rs",
+    "invoked": false,
+    "status": 2
+  },
+  {
+    "case": "case",
+    "expected": "non-canonical path spelling",
+    "invoked": false,
+    "status": 2
+  },
+  {
+    "case": "extra-shell",
+    "expected": "extra path",
+    "invoked": false,
+    "status": 2
+  },
+  {
+    "case": "extra-vi",
+    "expected": "extra path",
+    "invoked": false,
+    "status": 2
+  },
+  {
+    "case": "changed-components/LICENSE",
+    "expected": "LICENSE",
+    "invoked": false,
+    "status": 2
+  },
+  {
+    "case": "changed-novaOS/tests/vi_memoire.rs",
+    "expected": "vi_memoire.rs",
+    "invoked": false,
+    "status": 2
+  },
+  {
+    "case": "changed-components/vi/main.rs",
+    "expected": "main.rs",
+    "invoked": false,
+    "status": 2
+  },
+  {
+    "case": "changed-components/libraries/vi_wire.rs",
+    "expected": "vi_wire.rs",
+    "invoked": false,
+    "status": 2
+  },
+  {
+    "case": "changed-components/libraries/terminal_key.rs",
+    "expected": "NovaShell provenance",
+    "invoked": false,
+    "status": 2
+  },
+  {
+    "case": "changed-novaOS/user/ethernet/client.rs",
+    "expected": "NovaShell provenance",
+    "invoked": false,
+    "status": 2
+  },
+  {
+    "case": "changed-novaOS/user/ethernet/config_app.rs",
+    "expected": "NovaShell provenance",
+    "invoked": false,
+    "status": 2
+  },
+  {
+    "case": "changed-novaOS/user/ethernet/tcp_app.rs",
+    "expected": "tcp_app.rs",
+    "invoked": false,
+    "status": 2
+  },
+  {
+    "case": "changed-novaOS/kernel/build.rs",
+    "expected": "build.rs",
+    "invoked": false,
+    "status": 2
+  },
+  {
+    "case": "restored",
+    "expected": "accept",
+    "invoked": false,
+    "status": 0
+  },
+  {
+    "case": "six-plus-cut",
+    "expected": "accept",
+    "invoked": false,
+    "status": 0
+  }
+]

@@ -1,0 +1,9 @@
+{
+  "additional_document": "novaFS/docs/transactions-natives/t5/README.md",
+  "anchors": 14,
+  "documents": 33,
+  "original": "https://github.com/NaviStorm/NovaOS/blob/dd8e2dc92211c6c0001adf734458508968c474b0/novaFS/docs/transactions-natives/t5/README.md",
+  "relative_links": 101,
+  "source_sha256": "43136c9d074140b83fee720da175248fc442f5a8b8872deae8188f3d16e11a9c",
+  "target": "https://github.com/NovaOS-Foundation/NovaShell/blob/b9e283e801f67ebc536d7ae235f768375cd03da3/components/shell/vi.rs"
+}
