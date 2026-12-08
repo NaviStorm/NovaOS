@@ -1,0 +1,27 @@
+FAILED (historical) on 09B and 09C. Direct exit 1. Combined entry exit 2.
+Raw equality checked with only the assembly prefix replaced. Public rendering also abbreviates Python and its standard library.
+
+22509 observations, 9387 identifiants, 0 avis natifs, 0 livraisons admises dès v0.30.0
+Traceback (most recent call last):
+  File "$ASSEMBLY/novaOS/scripts/inventaire_externe/reference_api.py", line 194, in <module>
+    generate(args.out, args.action == "verify")
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$ASSEMBLY/novaOS/scripts/inventaire_externe/reference_api.py", line 169, in generate
+    cards = catalogue()
+  File "$ASSEMBLY/novaOS/scripts/inventaire_externe/reference_model.py", line 258, in catalogue
+    for r in sorted(rows, key=order, reverse=True):
+             ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$ASSEMBLY/novaOS/scripts/inventaire_externe/reference_model.py", line 27, in order
+    revision = list(REVISIONS).index(row["edition"])
+ValueError: list.index(x): x not in list
+Traceback (most recent call last):
+  File "$ASSEMBLY/novaOS/scripts/catalogue_api_externes.py", line 95, in <module>
+    main()
+    ~~~~^^
+  File "$ASSEMBLY/novaOS/scripts/catalogue_api_externes.py", line 88, in main
+    subprocess.run([sys.executable,"-B",str(checker.with_name("reference_api.py")),"verify"],check=True)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "$STDLIB/subprocess.py", line 692, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command ['$PY', '-B', '$ASSEMBLY/novaOS/scripts/inventaire_externe/reference_api.py', 'verify'] returned non-zero exit status 1.

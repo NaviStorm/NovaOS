@@ -1,0 +1,122 @@
+{
+  "abi": 9,
+  "admission": {
+    "assembled": 1,
+    "intercepted": 4,
+    "rejected": 64
+  },
+  "anchor": "cc4f80099881c580d7c8d3632b55a0ee641fa7be",
+  "binary_results_reused": 0,
+  "cards": 5,
+  "catalogue": "FAILED (historical), exit 1, wrapper exit 2, generated pages not verified",
+  "commit": "7d1ba76164039018dfbae04f6bcd139f84ab3260",
+  "common": 9,
+  "contracts": {
+    "owners": {
+      "contracts": "NovaKeyStore",
+      "four_neighbours": "NovaOS",
+      "notice": "NovaSDK"
+    },
+    "proposals": 15,
+    "selector_added": false
+  },
+  "cycles": 15,
+  "identical": 8271,
+  "limits": [
+    "No implemented custody service or new functional qualification",
+    "Raw invocations outside the checked assembly have no provenance guarantee",
+    "Local receipt checksum is unsigned",
+    "Carry the full catalogue failure through consolidation. Changing edition ordering requires separate approval."
+  ],
+  "navigation": {
+    "external_web_citations_checked": false,
+    "integrator_link_documents": 14,
+    "integrator_links": 23,
+    "integrator_records": 38,
+    "other_records": 24,
+    "provider_links": 5,
+    "public_git_trees_verified": [
+      {
+        "commit": "86942c20123ca37da584fd06e4e4466c6173f367",
+        "entries": 7283,
+        "parents": [
+          "d52ab2c650c8574c712674fefdd30b61a50cb0d4"
+        ],
+        "repo": "NaviStorm/NovaOS",
+        "tree": "4b58aa44b5a7fa0719deb59a37e1244f6df8ac76"
+      },
+      {
+        "commit": "5216a8008ffb96a18d2df03f228acb9d10bd2bce",
+        "entries": 8430,
+        "parents": [
+          "b317cc3fadf768331465f84b6ed5a88c68d6fd43"
+        ],
+        "repo": "NaviStorm/NovaOS",
+        "tree": "4fc86a12ec6f893fccb30a7764180e51b8fb97be"
+      },
+      {
+        "commit": "23a80e9e43ec57871b0205628e01f20d03eb3257",
+        "entries": 7263,
+        "parents": [
+          "8f78621d719b975ac40c5792bc7e00c45983e7cf"
+        ],
+        "repo": "NaviStorm/NovaOS",
+        "tree": "37acfc4dd97135f2b70acd5d61c85b91293179ab"
+      },
+      {
+        "commit": "f38b6404a2b0a7b14dabf732706744b76b408ebc",
+        "entries": 610,
+        "parents": [
+          "730df5b72ec821eb5f4fde35e5cac5fe450dc7d0"
+        ],
+        "repo": "NovaOS-Foundation/NovaFS",
+        "tree": "0abbc21df1c355a1b0fc1c17198bd59eab0a7587"
+      },
+      {
+        "commit": "df8e59aafca7ca75aa57413f09644721fd7a99ec",
+        "entries": 179,
+        "parents": [
+          "5dc79018e74f5a24768c7b914643edd57e527940"
+        ],
+        "repo": "NovaOS-Foundation/NovaSDK",
+        "tree": "4c387c5f54ef47f8c1abaf9bffacda7998599914"
+      }
+    ]
+  },
+  "normalized_sha256": "5fc4bb57ec44eac1e27e08aeea3d96a3bfa36f66f6fd5d585342082ab925e7b3",
+  "not_run": [
+    "compilation",
+    "guest",
+    "physical",
+    "performance",
+    "cryptography"
+  ],
+  "observed_bilingual_test": 1,
+  "private_index_sources": 862,
+  "receipt_sha256": "e76af183bae0d3ebc70c60f137435873f29b3cfba2c5f4af10660cba5f063f00",
+  "reference": "86942c20123ca37da584fd06e4e4466c6173f367",
+  "resources_at_measurement": {
+    "free_after_measured_tests": 522209268,
+    "free_before": 524139168,
+    "reserve": 31457280,
+    "unit": "KiB",
+    "worktrees_preserved": 10
+  },
+  "restored_provider": "435c7db3051354460eed9dd3ee752c371e109763",
+  "reused": [
+    "09A global recovery only within its original coverage",
+    "09B expected verdicts, typed input hashes and failure trace as baselines, all compared again"
+  ],
+  "scope": "09C removal commit, rerun on release tip required",
+  "seconds": {
+    "assembly": 13.195,
+    "catalogue": 2.306,
+    "common": 41.66,
+    "compare": 5.21,
+    "navigation": 1.446,
+    "prove": 48.204,
+    "registry": 1.898
+  },
+  "selectors": 48,
+  "tree": "c7f75d878506eed0095cb430b2c96c403491d09e"
+}

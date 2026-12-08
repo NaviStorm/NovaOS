@@ -1,0 +1,181 @@
+{
+  "base": "86942c20123ca37da584fd06e4e4466c6173f367",
+  "bilingual_reads": [
+    "novaOS/docs/novakeystore/contrat.en.md",
+    "novaOS/docs/novakeystore/contrat.fr.md"
+  ],
+  "binary_results_reused": 0,
+  "catalogue": {
+    "anchor": {
+      "argv": [
+        "$PY",
+        "-B",
+        "novaOS/scripts/inventaire_externe/controle.py",
+        "--against",
+        "cc4f80099881c580d7c8d3632b55a0ee641fa7be"
+      ],
+      "exit": 0
+    },
+    "cycles": {
+      "argv": [
+        "$PY",
+        "-B",
+        "novaOS/tests/cycles_catalogue.py",
+        "-v"
+      ],
+      "exit": 0
+    },
+    "full": {
+      "argv": [
+        "$PY",
+        "-B",
+        "novaOS/scripts/catalogue_api_externes.py"
+      ],
+      "exit": 1,
+      "normalized_sha256": "5fc4bb57ec44eac1e27e08aeea3d96a3bfa36f66f6fd5d585342082ab925e7b3",
+      "status": "FAILED (historical)"
+    }
+  },
+  "catalogue_inputs": 3602,
+  "catalogue_inputs_sha256": "363661e9cce6a6a5bc73bc98787bedaef466324b97ed1e907b4e2df05d08e04a",
+  "changed": [
+    "components/.novacoreutils.json",
+    "components/.novacoreutils.sha256",
+    "components/raccordement/README.en.md",
+    "components/raccordement/README.md",
+    "components/raccordement/novakeystore/prove.py",
+    "components/raccordement/novakeystore/retrait/index.md",
+    "components/raccordement/novakeystore/retrait/navigation.py",
+    "components/raccordement/novakeystore/retrait/readers.json",
+    "components/raccordement/novakeystore/retrait/verify.py"
+  ],
+  "git": "git version 2.54.0 (Apple Git-157)",
+  "host": "arm64",
+  "identical": 8271,
+  "identical_sha256": "0381cbf460935a3f4f0578b487c9af868fb7543b76b6e14f59f1b133af027689",
+  "interpreter_sha256": "6cc907e4a022fefc843bcd93954eaf5a2cbfc77a095640bfadeeed96154190c5",
+  "make": "GNU Make 3.81",
+  "missing_editions": {
+    "v0.25.0-auto-lab": 14,
+    "v0.25.0-config-lab": 30,
+    "v0.25.0-tcp-lab": 51,
+    "v0.25.0-udp-lab": 35
+  },
+  "mixed": {
+    "novaOS/LICENSE": {
+      "blob": "310b65a882da6d496a5ebf496459023c9a3183e4",
+      "bytes": 1066,
+      "mode": "100644",
+      "owner": "NovaSDK",
+      "sha256": "1134998247160f8e550e00d45ff2f4fad6a3d528418e761698223c31a6f9648d"
+    },
+    "novaOS/docs/api-publiques/catalogue/historique-natif.csv": {
+      "blob": "97c465bdc5c088420f891eef9f3dc815ccb70286",
+      "bytes": 316523,
+      "mode": "100644",
+      "owner": "NovaOS",
+      "sha256": "1bf0929bdb3e70ed62ba942cd6b4d76d03285ea222134ecd20397d4f06dfc822"
+    },
+    "novaOS/docs/api-publiques/contrat.en.md": {
+      "blob": "40100fb27cfb2c0a8a8553ff9eeb48274b02fa16",
+      "bytes": 11240,
+      "mode": "100644",
+      "owner": "NovaOS",
+      "sha256": "fdd1a7251624d9b35db104e58f3f4047b6975aeec4462fdc65961839d71cddc3"
+    },
+    "novaOS/docs/api-publiques/contrat.fr.md": {
+      "blob": "e1d44846a2110238c59628c187b7629c31272869",
+      "bytes": 13315,
+      "mode": "100644",
+      "owner": "NovaOS",
+      "sha256": "0966ab260e822e03f64dc79a8fab4a7172f1cbab0a1b15e2b47a52f78ea1c6e0"
+    },
+    "novaOS/docs/api-publiques/registre.csv": {
+      "blob": "d00c0ab7753a095bb5617761b550fbad72f64720",
+      "bytes": 108346,
+      "mode": "100644",
+      "owner": "NovaOS",
+      "sha256": "d1755031c0b71e6fe035f218cd2519e782c193033257b798cb03d20d1af27d1f"
+    },
+    "novaOS/docs/novakeystore/contrat.en.md": {
+      "blob": "73d6e980c30ae30229c37313fffc7d8812cbfb56",
+      "bytes": 13496,
+      "mode": "100644",
+      "owner": "NovaKeyStore",
+      "sha256": "3e6ab71c941425c9c8eb8cf59bb34bfdb131d433517ba06698b1c50143388ce6"
+    },
+    "novaOS/docs/novakeystore/contrat.fr.md": {
+      "blob": "111f67416ed3b04abac41c75d196c7f7af217d71",
+      "bytes": 15890,
+      "mode": "100644",
+      "owner": "NovaKeyStore",
+      "sha256": "d9f7a71eb38462661744b9a4c461302ff8d45aa2db28f59b4f14ea30932392dd"
+    }
+  },
+  "operations": {
+    "keystore.audit": "proposal:keystore.watch",
+    "keystore.authorize": "proposal:keystore.authorize",
+    "keystore.backup": "proposal:keystore.backup",
+    "keystore.describe": "proposal:keystore.describe",
+    "keystore.destroy": "proposal:keystore.destroy",
+    "keystore.expire": "proposal:keystore.expire",
+    "keystore.generate": "proposal:keystore.generate",
+    "keystore.list": "proposal:keystore.list",
+    "keystore.providers": "proposal:keystore.providers",
+    "keystore.read": "proposal:keystore.read",
+    "keystore.receipt": "proposal:keystore.receipt",
+    "keystore.recover": "proposal:keystore.recover",
+    "keystore.revoke": "proposal:keystore.revoke",
+    "keystore.rotate": "proposal:keystore.rotate",
+    "keystore.use": "proposal:keystore.use"
+  },
+  "providers": {
+    "coreutils": "543aeb997dc2edca011e4ed5123c615a3c9eeb27",
+    "novaAuth": "f435bae92ba42df60faebb8021a97232b0546ce2",
+    "novaDrivers": "e362d17a641f6885f64853c5bf73e39f9bcebe25",
+    "novaFS": "f38b6404a2b0a7b14dabf732706744b76b408ebc",
+    "novaKernel": "f3efc891e01352b49225941d15b74cb28be73910",
+    "novaKeyStore": "435c7db3051354460eed9dd3ee752c371e109763",
+    "novaNet": "2ec802c3eac30bafda509eaa32a383b2714567de",
+    "novaSDK": "df8e59aafca7ca75aa57413f09644721fd7a99ec",
+    "novaShell": "b9e283e801f67ebc536d7ae235f768375cd03da3"
+  },
+  "python": "3.15.2",
+  "readers": [
+    "identity.crypto",
+    "keystore.audit",
+    "keystore.authorize",
+    "keystore.backup",
+    "keystore.describe",
+    "keystore.destroy",
+    "keystore.expire",
+    "keystore.generate",
+    "keystore.list",
+    "keystore.providers",
+    "keystore.read",
+    "keystore.receipt",
+    "keystore.recover",
+    "keystore.revoke",
+    "keystore.rotate",
+    "keystore.use"
+  ],
+  "removal": "7d1ba76164039018dfbae04f6bcd139f84ab3260",
+  "removed": [
+    "novaOS/docs/novakeystore/contrat.en.md",
+    "novaOS/docs/novakeystore/contrat.fr.md"
+  ],
+  "revision": "7d1ba76164039018dfbae04f6bcd139f84ab3260",
+  "source_sha256": "98bccee3275356e1f15868f3465a44748979039254eb8a1adc66db63b682a766",
+  "source_subset": 1181,
+  "unchanged_locks": {
+    "components/novaauth.lock.json": "3044bba13f346240b58cc6c5c112557a65d1b971daccc99c94aba6ce1b272d74",
+    "components/novacoreutils.lock.json": "277a41f0eab5d924ca9c3c749da2968290156cfc430a3b2c7b7803b15175656b",
+    "components/novadrivers.lock.json": "86780e72329dadf8901e6e9ff5e17b392e2940b8b6e90c0ee6e948c709bac730",
+    "components/novafs.lock.json": "529926060bb8eb6b1aaf3bdcd4d984d49672a051f7b9eca085fd4cbb6075a002",
+    "components/novakernel.lock.json": "b94b3de897d5d4939f1dca52ce432bc85707347a8ff2f1feeef0fac07b228607",
+    "components/novakeystore.lock.json": "26332732126a61fee88f6e7c73b98edd4e67eb7c9fecfa29cd4be448ae98d06c",
+    "components/novanet.lock.json": "7cf02886a6878392d46f420009176ec380e5b252059f8f4f726bce678a9eac51",
+    "components/novasdk.lock.json": "b67121704d8f48dbac649e05deba6032b70cb5b31435f45e89b009bb9f1dc339",
+    "components/novashell.lock.json": "bdaa6bc0295bfed186993750265b6b0a2b1021e13491a91db11c20e66335d9b6"
+  }
+}
