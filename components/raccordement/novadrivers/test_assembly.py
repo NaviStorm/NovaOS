@@ -66,7 +66,9 @@ def exercise(args, base):
             raise RuntimeError("published a failed receipt")
         return out
 
-    nc.require((ROOT / NAME).read_bytes() == content, "05B requires the historical control")
+    # The control lives in the reviewed 05B tree. Never materialise it in ROOT.
+    historical = "9ac2510853d98149863b2eb6079dd919a4e34ca8:" + NAME
+    nc.require(nc.git(ROOT, "cat-file", "blob", historical) == content, "05B control mismatch")
     make("no-argument", "NOVADRIVERS_REPO", NOVADRIVERS_REPO="")
     make("absent", "missing", NOVADRIVERS_REPO=str(base / "missing"))
     make("wrong-repository", package["commit"], NOVADRIVERS_REPO=str(args.sdk))

@@ -173,15 +173,15 @@ class LockTests(unittest.TestCase):
         driver = nc.drivers.pin()
         nc.drivers.export(args.novadrivers, self.base, driver, nc.git)
         # Resolve the original generator's cross-references in this isolated
-        # fixture. Never replace a file that came from the SDK.
-        imported = sdk.pin()["files"]
+        # fixture. Never fill a missing provider input from the checkout.
+        imported = sdk.pin()["files"].keys() | package["files"].keys() | driver["files"].keys()
         for table in ("abi/syscalls.toml", "abi/services.toml", "scripts/generate_abi.py"):
             text = (osdir / table).read_text()
             for name in re.findall(r"[a-zA-Z0-9_./-]+[.](?:rs|md)\b", text):
                 target = (osdir / name).resolve()
                 self.assertTrue(target.is_relative_to(self.base))
                 if target.relative_to(self.base).as_posix() in imported:
-                    self.assertTrue(target.is_file(), f"Missing SDK input: {target}")
+                    self.assertTrue(target.is_file(), f"Missing imported input: {target}")
                     continue
                 if not target.exists() and (original / name).is_file():
                     target.parent.mkdir(parents=True, exist_ok=True)
