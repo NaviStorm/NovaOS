@@ -1,0 +1,22 @@
+{
+  "checksums": 146,
+  "commit": "f435bae92ba42df60faebb8021a97232b0546ce2",
+  "graph": "0fa53ef958b93e9353e88f71b59b974ba196550ac662d34cae6ac7c6b668a860",
+  "imports": 113,
+  "independent": true,
+  "manifest": "dc4e8318d59e56f286c8f8d7436e269b6775e9b6554919d27bdd29bd610831cb",
+  "metadata_sha256": "59ee03d81ce615555ae2c1f690d09567ed0e86b945b6b0c8081f5e6d6d8fa19f",
+  "notice": "novaOS/LICENSE",
+  "objects": {
+    "blob": 226,
+    "commit": 36,
+    "tree": 270
+  },
+  "projection": "5c658da93fe5f0b68b410b374b92cb1e1688e64a",
+  "projection_tree": "a4d1feabf548a5c72b4b856ce523c65acbd92f9a",
+  "scope": "08A recovery of NovaOS and its private states remains historical. 08B incremental bundle verified against its prerequisite. No restore claim for operational secrets, external targets or newer states.",
+  "source": "Encrypted 08A delivery bundle on independent SSD. New empty Git store, local fetch only, no alternate, shallow boundary or replacement. Object set, edges, source modes and bytes verified.",
+  "strict": true,
+  "total_files": 147,
+  "tree": "24724e5879030c895b648abd086d4fb8cbd72861"
+}

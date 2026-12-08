@@ -1,0 +1,548 @@
+[
+  {
+    "consult": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/libs/catalogue-pilotes/SCHEMA.md",
+    "digest_mentions": [
+      "NovaOS@af302a9b0b63df88b9b808914c21ad4ffd4691de:components/novadrivers.lock.json",
+      "NovaOS@af302a9b0b63df88b9b808914c21ad4ffd4691de:components/raccordement/novadrivers/consumers.json",
+      "NovaOS@af302a9b0b63df88b9b808914c21ad4ffd4691de:components/raccordement/novadrivers/retrait/files.json",
+      "NovaOS@af302a9b0b63df88b9b808914c21ad4ffd4691de:components/raccordement/novadrivers/retrait/links.json"
+    ],
+    "links": [
+      {
+        "context": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/user/novaauth/src/distribution.rs",
+        "href": "../../user/novaauth/src/distribution.rs",
+        "line": 16,
+        "provider": "https://github.com/NovaOS-Foundation/NovaAuth/blob/f435bae92ba42df60faebb8021a97232b0546ce2/novaOS/user/novaauth/src/distribution.rs",
+        "target": "novaOS/user/novaauth/src/distribution.rs"
+      }
+    ],
+    "name": "novaOS/libs/catalogue-pilotes/SCHEMA.md",
+    "original": "https://github.com/NovaOS-Foundation/NovaDrivers/blob/e362d17a641f6885f64853c5bf73e39f9bcebe25/novaOS/libs/catalogue-pilotes/SCHEMA.md",
+    "owner": "NovaDrivers",
+    "preserve": "digest reference, keep bytes and original context",
+    "sha256": "d93a0a16adb991d7b37ea4b98ce31ed011ee32d63bc6716c4783b5022206ef1c",
+    "text_lines": [
+      16
+    ]
+  },
+  {
+    "consult": "https://github.com/NaviStorm/NovaOS/blob/fc3eb91de09812b9c208f09d6d700fc64536802f/components/raccordement/novadrivers/retrait/index.md",
+    "digest_mentions": [
+      "NovaOS@af302a9b0b63df88b9b808914c21ad4ffd4691de:components/raccordement/novadrivers/retrait/SHA256SUMS"
+    ],
+    "links": [
+      {
+        "context": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/user/novaauth/src/distribution.rs",
+        "href": "https://github.com/NaviStorm/NovaOS/blob/9ac2510853d98149863b2eb6079dd919a4e34ca8/novaOS/user/novaauth/src/distribution.rs",
+        "line": 506,
+        "provider": "https://github.com/NovaOS-Foundation/NovaAuth/blob/f435bae92ba42df60faebb8021a97232b0546ce2/novaOS/user/novaauth/src/distribution.rs",
+        "target": "novaOS/user/novaauth/src/distribution.rs"
+      }
+    ],
+    "name": "components/raccordement/novadrivers/retrait/index.md",
+    "original": "https://github.com/NaviStorm/NovaOS/blob/af302a9b0b63df88b9b808914c21ad4ffd4691de/components/raccordement/novadrivers/retrait/index.md",
+    "owner": "NovaOS",
+    "preserve": "digest reference, keep bytes and original context",
+    "sha256": "29c621289363be3a06505e5f16df4b78661a4da4199722ebbe6c68bbec77875f",
+    "text_lines": [
+      506
+    ]
+  },
+  {
+    "consult": "https://github.com/NaviStorm/NovaOS/blob/fc3eb91de09812b9c208f09d6d700fc64536802f/novaOS/docs/bail-elf-reauthentification-v0.24.0.md",
+    "digest_mentions": [
+      "NovaOS@af302a9b0b63df88b9b808914c21ad4ffd4691de:components/raccordement/novashell/evidence/consumers.json",
+      "NovaOS@af302a9b0b63df88b9b808914c21ad4ffd4691de:components/raccordement/novashell/retrait/decisions.json"
+    ],
+    "links": [],
+    "name": "novaOS/docs/bail-elf-reauthentification-v0.24.0.md",
+    "original": "https://github.com/NaviStorm/NovaOS/blob/af302a9b0b63df88b9b808914c21ad4ffd4691de/novaOS/docs/bail-elf-reauthentification-v0.24.0.md",
+    "owner": "NovaOS",
+    "preserve": "digest reference, keep bytes and original context",
+    "sha256": "4fff4f53335933b95b3499435528475067369cc8ee1d7c747579c859b32b563d",
+    "text_lines": [
+      23,
+      83,
+      85,
+      89,
+      91
+    ]
+  },
+  {
+    "consult": "https://github.com/NaviStorm/NovaOS/blob/fc3eb91de09812b9c208f09d6d700fc64536802f/novaOS/docs/contrat-plafond-ipc-nsh.md",
+    "digest_mentions": [
+      "NovaOS@af302a9b0b63df88b9b808914c21ad4ffd4691de:components/raccordement/novakernel/retrait/SHA256SUMS",
+      "NovaOS@af302a9b0b63df88b9b808914c21ad4ffd4691de:components/raccordement/novashell/evidence/consumers.json",
+      "NovaOS@af302a9b0b63df88b9b808914c21ad4ffd4691de:components/raccordement/novashell/retrait/decisions.json"
+    ],
+    "links": [
+      {
+        "context": "https://github.com/NaviStorm/NovaOS/blob/fc3eb91de09812b9c208f09d6d700fc64536802f/novaOS/user/novaauth/service/src/bin/common/shell_verifier.rs",
+        "href": "../user/novaauth/service/src/bin/common/shell_verifier.rs",
+        "line": 23,
+        "provider": "https://github.com/NovaOS-Foundation/NovaAuth/blob/f435bae92ba42df60faebb8021a97232b0546ce2/novaOS/user/novaauth/service/src/bin/common/shell_verifier.rs",
+        "target": "novaOS/user/novaauth/service/src/bin/common/shell_verifier.rs"
+      }
+    ],
+    "name": "novaOS/docs/contrat-plafond-ipc-nsh.md",
+    "original": "https://github.com/NaviStorm/NovaOS/blob/af302a9b0b63df88b9b808914c21ad4ffd4691de/novaOS/docs/contrat-plafond-ipc-nsh.md",
+    "owner": "NovaOS",
+    "preserve": "digest reference, keep bytes and original context",
+    "sha256": "be26ee2e8e3a25af0eb59584fea9ca86bf86d850de71b4abb9787e3135296d91",
+    "text_lines": [
+      23
+    ]
+  },
+  {
+    "consult": "https://github.com/NaviStorm/NovaOS/blob/fc3eb91de09812b9c208f09d6d700fc64536802f/novaOS/docs/gestionnaire-pilotes/paquets.md",
+    "digest_mentions": [
+      "NovaOS@af302a9b0b63df88b9b808914c21ad4ffd4691de:components/raccordement/novakernel/retrait/SHA256SUMS"
+    ],
+    "links": [
+      {
+        "context": "https://github.com/NaviStorm/NovaOS/blob/fc3eb91de09812b9c208f09d6d700fc64536802f/novaOS/user/novaauth/src/distribution.rs",
+        "href": "../../user/novaauth/src/distribution.rs",
+        "line": 3,
+        "provider": "https://github.com/NovaOS-Foundation/NovaAuth/blob/f435bae92ba42df60faebb8021a97232b0546ce2/novaOS/user/novaauth/src/distribution.rs",
+        "target": "novaOS/user/novaauth/src/distribution.rs"
+      }
+    ],
+    "name": "novaOS/docs/gestionnaire-pilotes/paquets.md",
+    "original": "https://github.com/NaviStorm/NovaOS/blob/af302a9b0b63df88b9b808914c21ad4ffd4691de/novaOS/docs/gestionnaire-pilotes/paquets.md",
+    "owner": "NovaOS",
+    "preserve": "digest reference, keep bytes and original context",
+    "sha256": "8caf644d9c3d6d8648eda05d370d4f8c25212326c7aeaf6e868a003e99d1577b",
+    "text_lines": [
+      3
+    ]
+  },
+  {
+    "consult": "https://github.com/NaviStorm/NovaOS/blob/fc3eb91de09812b9c208f09d6d700fc64536802f/novaOS/docs/lancement-generique-flux-redirections.md",
+    "digest_mentions": [],
+    "links": [
+      {
+        "context": "https://github.com/NaviStorm/NovaOS/blob/fc3eb91de09812b9c208f09d6d700fc64536802f/novaOS/user/novaauth/examples/exec_volume.rs",
+        "href": "../user/novaauth/examples/exec_volume.rs",
+        "line": 45,
+        "provider": "https://github.com/NovaOS-Foundation/NovaAuth/blob/f435bae92ba42df60faebb8021a97232b0546ce2/novaOS/user/novaauth/examples/exec_volume.rs",
+        "target": "novaOS/user/novaauth/examples/exec_volume.rs"
+      }
+    ],
+    "name": "novaOS/docs/lancement-generique-flux-redirections.md",
+    "original": "https://github.com/NaviStorm/NovaOS/blob/af302a9b0b63df88b9b808914c21ad4ffd4691de/novaOS/docs/lancement-generique-flux-redirections.md",
+    "owner": "NovaOS",
+    "preserve": "ELF and shell redirection contract at its cited commits",
+    "sha256": "a262e2df58b0aee3e2850232fc74adf48ee6eeea9447efd3e3bd3f1e54b402f6",
+    "text_lines": [
+      45
+    ]
+  },
+  {
+    "consult": "https://github.com/NaviStorm/NovaOS/blob/fc3eb91de09812b9c208f09d6d700fc64536802f/novaOS/docs/limine-passage-relais-qemu-v0.24.0.md",
+    "digest_mentions": [],
+    "links": [],
+    "name": "novaOS/docs/limine-passage-relais-qemu-v0.24.0.md",
+    "original": "https://github.com/NaviStorm/NovaOS/blob/af302a9b0b63df88b9b808914c21ad4ffd4691de/novaOS/docs/limine-passage-relais-qemu-v0.24.0.md",
+    "owner": "NovaOS",
+    "preserve": "versioned Limine reproduction and cause",
+    "sha256": "5f0374547fe7f4c6f00a3121869e78e30fdfdc47774d4940b37184fbb45a0949",
+    "text_lines": [
+      28
+    ]
+  },
+  {
+    "consult": "https://github.com/NaviStorm/NovaOS/blob/fc3eb91de09812b9c208f09d6d700fc64536802f/novaOS/docs/novaauth-autorite-production-v0.24.0.md",
+    "digest_mentions": [],
+    "links": [
+      {
+        "context": "https://github.com/NaviStorm/NovaOS/blob/fc3eb91de09812b9c208f09d6d700fc64536802f/novaOS/user/novaauth/src/lib.rs",
+        "href": "../user/novaauth/src/lib.rs",
+        "line": 7,
+        "provider": "https://github.com/NovaOS-Foundation/NovaAuth/blob/f435bae92ba42df60faebb8021a97232b0546ce2/novaOS/user/novaauth/src/lib.rs",
+        "target": "novaOS/user/novaauth/src/lib.rs"
+      },
+      {
+        "context": "https://github.com/NaviStorm/NovaOS/blob/fc3eb91de09812b9c208f09d6d700fc64536802f/novaOS/user/novaauth/src/lab.rs",
+        "href": "../user/novaauth/src/lab.rs",
+        "line": 9,
+        "provider": "https://github.com/NovaOS-Foundation/NovaAuth/blob/f435bae92ba42df60faebb8021a97232b0546ce2/novaOS/user/novaauth/src/lab.rs",
+        "target": "novaOS/user/novaauth/src/lab.rs"
+      }
+    ],
+    "name": "novaOS/docs/novaauth-autorite-production-v0.24.0.md",
+    "original": "https://github.com/NaviStorm/NovaOS/blob/af302a9b0b63df88b9b808914c21ad4ffd4691de/novaOS/docs/novaauth-autorite-production-v0.24.0.md",
+    "owner": "NovaOS",
+    "preserve": "persistent authority integration baseline and bounds",
+    "sha256": "99844299c6d98e3431b3f37b1a13fda89bae043b40f0210933cceba9823bac79",
+    "text_lines": [
+      7,
+      9
+    ]
+  },
+  {
+    "consult": "https://github.com/NaviStorm/NovaOS/blob/fc3eb91de09812b9c208f09d6d700fc64536802f/novaOS/docs/novaauth-enveloppes-recuperation-v0.24.0.md",
+    "digest_mentions": [],
+    "links": [
+      {
+        "context": "https://github.com/NaviStorm/NovaOS/blob/fc3eb91de09812b9c208f09d6d700fc64536802f/novaOS/user/novaauth/transport_qemu/etat.rs",
+        "href": "../user/novaauth/transport_qemu/etat.rs",
+        "line": 226,
+        "provider": "https://github.com/NovaOS-Foundation/NovaAuth/blob/f435bae92ba42df60faebb8021a97232b0546ce2/novaOS/user/novaauth/transport_qemu/etat.rs",
+        "target": "novaOS/user/novaauth/transport_qemu/etat.rs"
+      },
+      {
+        "context": "https://github.com/NaviStorm/NovaOS/blob/fc3eb91de09812b9c208f09d6d700fc64536802f/novaOS/user/novaauth/transport_qemu/cellule.rs",
+        "href": "../user/novaauth/transport_qemu/cellule.rs",
+        "line": 226,
+        "provider": "https://github.com/NovaOS-Foundation/NovaAuth/blob/f435bae92ba42df60faebb8021a97232b0546ce2/novaOS/user/novaauth/transport_qemu/cellule.rs",
+        "target": "novaOS/user/novaauth/transport_qemu/cellule.rs"
+      },
+      {
+        "context": "https://github.com/NaviStorm/NovaOS/blob/fc3eb91de09812b9c208f09d6d700fc64536802f/novaOS/user/novaauth/transport_qemu/port_invite.rs",
+        "href": "../user/novaauth/transport_qemu/port_invite.rs",
+        "line": 226,
+        "provider": "https://github.com/NovaOS-Foundation/NovaAuth/blob/f435bae92ba42df60faebb8021a97232b0546ce2/novaOS/user/novaauth/transport_qemu/port_invite.rs",
+        "target": "novaOS/user/novaauth/transport_qemu/port_invite.rs"
+      },
+      {
+        "context": "https://github.com/NaviStorm/NovaOS/blob/fc3eb91de09812b9c208f09d6d700fc64536802f/novaOS/user/novaauth/transport_qemu/adaptateur.rs",
+        "href": "../user/novaauth/transport_qemu/adaptateur.rs",
+        "line": 226,
+        "provider": "https://github.com/NovaOS-Foundation/NovaAuth/blob/f435bae92ba42df60faebb8021a97232b0546ce2/novaOS/user/novaauth/transport_qemu/adaptateur.rs",
+        "target": "novaOS/user/novaauth/transport_qemu/adaptateur.rs"
+      },
+      {
+        "context": "https://github.com/NaviStorm/NovaOS/blob/fc3eb91de09812b9c208f09d6d700fc64536802f/novaOS/user/novaauth/service/src/bin/common/canal.rs",
+        "href": "../user/novaauth/service/src/bin/common/canal.rs",
+        "line": 226,
+        "provider": "https://github.com/NovaOS-Foundation/NovaAuth/blob/f435bae92ba42df60faebb8021a97232b0546ce2/novaOS/user/novaauth/service/src/bin/common/canal.rs",
+        "target": "novaOS/user/novaauth/service/src/bin/common/canal.rs"
+      }
+    ],
+    "name": "novaOS/docs/novaauth-enveloppes-recuperation-v0.24.0.md",
+    "original": "https://github.com/NaviStorm/NovaOS/blob/af302a9b0b63df88b9b808914c21ad4ffd4691de/novaOS/docs/novaauth-enveloppes-recuperation-v0.24.0.md",
+    "owner": "NovaOS",
+    "preserve": "dated recovery envelope specification",
+    "sha256": "ada3b1d5be4ced25c51e89f7c476d73cfb8a694aab385add801c7747cb19bc1b",
+    "text_lines": [
+      226
+    ]
+  },
+  {
+    "consult": "https://github.com/NaviStorm/NovaOS/blob/fc3eb91de09812b9c208f09d6d700fc64536802f/novaOS/docs/novaauth-horloge-signataire-v0.24.0.md",
+    "digest_mentions": [],
+    "links": [],
+    "name": "novaOS/docs/novaauth-horloge-signataire-v0.24.0.md",
+    "original": "https://github.com/NaviStorm/NovaOS/blob/af302a9b0b63df88b9b808914c21ad4ffd4691de/novaOS/docs/novaauth-horloge-signataire-v0.24.0.md",
+    "owner": "NovaOS",
+    "preserve": "signer clock decision and scope",
+    "sha256": "7ba75fdbec2ec89573142fa6fba6fbd5e04afcf0e3728164d95e0a9472539081",
+    "text_lines": [
+      45,
+      47
+    ]
+  },
+  {
+    "consult": "https://github.com/NaviStorm/NovaOS/blob/fc3eb91de09812b9c208f09d6d700fc64536802f/novaOS/docs/novaauth-metadonnees-transport-v0.24.0.md",
+    "digest_mentions": [],
+    "links": [],
+    "name": "novaOS/docs/novaauth-metadonnees-transport-v0.24.0.md",
+    "original": "https://github.com/NaviStorm/NovaOS/blob/af302a9b0b63df88b9b808914c21ad4ffd4691de/novaOS/docs/novaauth-metadonnees-transport-v0.24.0.md",
+    "owner": "NovaOS",
+    "preserve": "per-link transport budget and metadata contract",
+    "sha256": "3c14599c17718f27fb33bdf2aa2ff7b563c1ea5b68b8b5869a83cfcd3bac9a66",
+    "text_lines": [
+      57
+    ]
+  },
+  {
+    "consult": "https://github.com/NaviStorm/NovaOS/blob/fc3eb91de09812b9c208f09d6d700fc64536802f/novaOS/docs/novaauth-politiques-v0.24.0-phase3.md",
+    "digest_mentions": [],
+    "links": [],
+    "name": "novaOS/docs/novaauth-politiques-v0.24.0-phase3.md",
+    "original": "https://github.com/NaviStorm/NovaOS/blob/af302a9b0b63df88b9b808914c21ad4ffd4691de/novaOS/docs/novaauth-politiques-v0.24.0-phase3.md",
+    "owner": "NovaOS",
+    "preserve": "phase 3 policy and revocation evidence",
+    "sha256": "e6fd585edd83225ed27c228e0a76bfcc6deb328e2e05861c4d73d47cfcce3e86",
+    "text_lines": [
+      71
+    ]
+  },
+  {
+    "consult": "https://github.com/NaviStorm/NovaOS/blob/fc3eb91de09812b9c208f09d6d700fc64536802f/novaOS/docs/novaauth-raccord-registre-v0.24.0.md",
+    "digest_mentions": [
+      "NovaOS@af302a9b0b63df88b9b808914c21ad4ffd4691de:components/raccordement/novakernel/retrait/SHA256SUMS"
+    ],
+    "links": [
+      {
+        "context": "https://github.com/NaviStorm/NovaOS/blob/fc3eb91de09812b9c208f09d6d700fc64536802f/novaOS/user/novaauth/src/lib.rs",
+        "href": "../user/novaauth/src/lib.rs",
+        "line": 7,
+        "provider": "https://github.com/NovaOS-Foundation/NovaAuth/blob/f435bae92ba42df60faebb8021a97232b0546ce2/novaOS/user/novaauth/src/lib.rs",
+        "target": "novaOS/user/novaauth/src/lib.rs"
+      },
+      {
+        "context": "https://github.com/NaviStorm/NovaOS/blob/fc3eb91de09812b9c208f09d6d700fc64536802f/novaOS/user/novaauth/src/lib.rs",
+        "href": "../user/novaauth/src/lib.rs",
+        "line": 9,
+        "provider": "https://github.com/NovaOS-Foundation/NovaAuth/blob/f435bae92ba42df60faebb8021a97232b0546ce2/novaOS/user/novaauth/src/lib.rs",
+        "target": "novaOS/user/novaauth/src/lib.rs"
+      },
+      {
+        "context": "https://github.com/NaviStorm/NovaOS/blob/fc3eb91de09812b9c208f09d6d700fc64536802f/novaOS/user/novaauth/src/lib.rs",
+        "href": "../user/novaauth/src/lib.rs",
+        "line": 46,
+        "provider": "https://github.com/NovaOS-Foundation/NovaAuth/blob/f435bae92ba42df60faebb8021a97232b0546ce2/novaOS/user/novaauth/src/lib.rs",
+        "target": "novaOS/user/novaauth/src/lib.rs"
+      }
+    ],
+    "name": "novaOS/docs/novaauth-raccord-registre-v0.24.0.md",
+    "original": "https://github.com/NaviStorm/NovaOS/blob/af302a9b0b63df88b9b808914c21ad4ffd4691de/novaOS/docs/novaauth-raccord-registre-v0.24.0.md",
+    "owner": "NovaOS",
+    "preserve": "digest reference, keep bytes and original context",
+    "sha256": "eefe704674d4b6d7fb214416d525bf4cbb82c62dd788e189f4de91e4bcbe947c",
+    "text_lines": [
+      7,
+      9,
+      46
+    ]
+  },
+  {
+    "consult": "https://github.com/NaviStorm/NovaOS/blob/fc3eb91de09812b9c208f09d6d700fc64536802f/novaOS/docs/novaauth-recuperation-2-sur-2-v0.24.0.md",
+    "digest_mentions": [],
+    "links": [
+      {
+        "context": "https://github.com/NaviStorm/NovaOS/blob/fc3eb91de09812b9c208f09d6d700fc64536802f/novaOS/user/novaauth/autorite_qemu/reprise.py",
+        "href": "../user/novaauth/autorite_qemu/reprise.py",
+        "line": 5,
+        "provider": "https://github.com/NovaOS-Foundation/NovaAuth/blob/f435bae92ba42df60faebb8021a97232b0546ce2/novaOS/user/novaauth/autorite_qemu/reprise.py",
+        "target": "novaOS/user/novaauth/autorite_qemu/reprise.py"
+      },
+      {
+        "context": "https://github.com/NaviStorm/NovaOS/blob/fc3eb91de09812b9c208f09d6d700fc64536802f/novaOS/user/novaauth/service/src/bin/common/incarnation.rs",
+        "href": "../user/novaauth/service/src/bin/common/incarnation.rs",
+        "line": 5,
+        "provider": "https://github.com/NovaOS-Foundation/NovaAuth/blob/f435bae92ba42df60faebb8021a97232b0546ce2/novaOS/user/novaauth/service/src/bin/common/incarnation.rs",
+        "target": "novaOS/user/novaauth/service/src/bin/common/incarnation.rs"
+      }
+    ],
+    "name": "novaOS/docs/novaauth-recuperation-2-sur-2-v0.24.0.md",
+    "original": "https://github.com/NaviStorm/NovaOS/blob/af302a9b0b63df88b9b808914c21ad4ffd4691de/novaOS/docs/novaauth-recuperation-2-sur-2-v0.24.0.md",
+    "owner": "NovaOS",
+    "preserve": "dated two-share recovery proposal",
+    "sha256": "0aa1f20a2eefee1739154b86a85087dde7a0c1a4459b83764d899b7081447ed8",
+    "text_lines": [
+      5
+    ]
+  },
+  {
+    "consult": "https://github.com/NaviStorm/NovaOS/blob/fc3eb91de09812b9c208f09d6d700fc64536802f/novaOS/docs/novaauth-revocation-distante-v0.24.0.md",
+    "digest_mentions": [],
+    "links": [
+      {
+        "context": "https://github.com/NaviStorm/NovaOS/blob/fc3eb91de09812b9c208f09d6d700fc64536802f/novaOS/user/novaauth/src/lib.rs",
+        "href": "../user/novaauth/src/lib.rs",
+        "line": 9,
+        "provider": "https://github.com/NovaOS-Foundation/NovaAuth/blob/f435bae92ba42df60faebb8021a97232b0546ce2/novaOS/user/novaauth/src/lib.rs",
+        "target": "novaOS/user/novaauth/src/lib.rs"
+      }
+    ],
+    "name": "novaOS/docs/novaauth-revocation-distante-v0.24.0.md",
+    "original": "https://github.com/NaviStorm/NovaOS/blob/af302a9b0b63df88b9b808914c21ad4ffd4691de/novaOS/docs/novaauth-revocation-distante-v0.24.0.md",
+    "owner": "NovaOS",
+    "preserve": "conditional admission and withdrawal ordering decision",
+    "sha256": "c7405414262117052615bda3d03c75ab0dfa4f7c63e9197507accd2067c98322",
+    "text_lines": [
+      9
+    ]
+  },
+  {
+    "consult": "https://github.com/NaviStorm/NovaOS/blob/fc3eb91de09812b9c208f09d6d700fc64536802f/novaOS/docs/novaauth-stabilisation-stockage-v0.24.0-phase3.md",
+    "digest_mentions": [
+      "NovaOS@af302a9b0b63df88b9b808914c21ad4ffd4691de:components/raccordement/novakernel/retrait/links.json",
+      "NovaOS@af302a9b0b63df88b9b808914c21ad4ffd4691de:components/raccordement/novasdk/retrait/SHA256SUMS"
+    ],
+    "links": [
+      {
+        "context": "https://github.com/NaviStorm/NovaOS/blob/fc3eb91de09812b9c208f09d6d700fc64536802f/novaOS/user/novaauth/service/src/bin/client.rs",
+        "href": "../user/novaauth/service/src/bin/client.rs",
+        "line": 35,
+        "provider": "https://github.com/NovaOS-Foundation/NovaAuth/blob/f435bae92ba42df60faebb8021a97232b0546ce2/novaOS/user/novaauth/service/src/bin/client.rs",
+        "target": "novaOS/user/novaauth/service/src/bin/client.rs"
+      }
+    ],
+    "name": "novaOS/docs/novaauth-stabilisation-stockage-v0.24.0-phase3.md",
+    "original": "https://github.com/NaviStorm/NovaOS/blob/af302a9b0b63df88b9b808914c21ad4ffd4691de/novaOS/docs/novaauth-stabilisation-stockage-v0.24.0-phase3.md",
+    "owner": "NovaOS",
+    "preserve": "digest reference, keep bytes and original context",
+    "sha256": "ca986411df790a6af0ddf5195ceb60ac248b7229aaa9448afda71c886393b1ec",
+    "text_lines": [
+      19,
+      35,
+      74,
+      75
+    ]
+  },
+  {
+    "consult": "https://github.com/NaviStorm/NovaOS/blob/fc3eb91de09812b9c208f09d6d700fc64536802f/novaOS/docs/novaauth-transport-autorite-v0.24.0.md",
+    "digest_mentions": [
+      "NovaOS@af302a9b0b63df88b9b808914c21ad4ffd4691de:components/raccordement/novakernel/retrait/SHA256SUMS"
+    ],
+    "links": [
+      {
+        "context": "https://github.com/NaviStorm/NovaOS/blob/fc3eb91de09812b9c208f09d6d700fc64536802f/novaOS/user/novaauth/tests/recu_dossier.rs",
+        "href": "../user/novaauth/tests/recu_dossier.rs",
+        "line": 136,
+        "provider": "https://github.com/NovaOS-Foundation/NovaAuth/blob/f435bae92ba42df60faebb8021a97232b0546ce2/novaOS/user/novaauth/tests/recu_dossier.rs",
+        "target": "novaOS/user/novaauth/tests/recu_dossier.rs"
+      },
+      {
+        "context": "https://github.com/NaviStorm/NovaOS/blob/fc3eb91de09812b9c208f09d6d700fc64536802f/novaOS/user/novaauth/tests/support/autorite_recu.rs",
+        "href": "../user/novaauth/tests/support/autorite_recu.rs",
+        "line": 136,
+        "provider": "https://github.com/NovaOS-Foundation/NovaAuth/blob/f435bae92ba42df60faebb8021a97232b0546ce2/novaOS/user/novaauth/tests/support/autorite_recu.rs",
+        "target": "novaOS/user/novaauth/tests/support/autorite_recu.rs"
+      }
+    ],
+    "name": "novaOS/docs/novaauth-transport-autorite-v0.24.0.md",
+    "original": "https://github.com/NaviStorm/NovaOS/blob/af302a9b0b63df88b9b808914c21ad4ffd4691de/novaOS/docs/novaauth-transport-autorite-v0.24.0.md",
+    "owner": "NovaOS",
+    "preserve": "digest reference, keep bytes and original context",
+    "sha256": "8ddcd92d995b84020f17c5c8aa536911d2dafa2154b788d8337beb1fa25eaa9e",
+    "text_lines": [
+      116,
+      136,
+      139,
+      147,
+      148
+    ]
+  },
+  {
+    "consult": "https://github.com/NaviStorm/NovaOS/blob/fc3eb91de09812b9c208f09d6d700fc64536802f/novaOS/docs/novaauth-v0.24.0-phase2.md",
+    "digest_mentions": [],
+    "links": [
+      {
+        "context": "https://github.com/NaviStorm/NovaOS/blob/fc3eb91de09812b9c208f09d6d700fc64536802f/novaOS/user/novaauth/src/lib.rs",
+        "href": "../user/novaauth/src/lib.rs",
+        "line": 13,
+        "provider": "https://github.com/NovaOS-Foundation/NovaAuth/blob/f435bae92ba42df60faebb8021a97232b0546ce2/novaOS/user/novaauth/src/lib.rs",
+        "target": "novaOS/user/novaauth/src/lib.rs"
+      },
+      {
+        "context": "https://github.com/NaviStorm/NovaOS/blob/fc3eb91de09812b9c208f09d6d700fc64536802f/novaOS/user/novaauth/src/lab.rs",
+        "href": "../user/novaauth/src/lab.rs",
+        "line": 13,
+        "provider": "https://github.com/NovaOS-Foundation/NovaAuth/blob/f435bae92ba42df60faebb8021a97232b0546ce2/novaOS/user/novaauth/src/lab.rs",
+        "target": "novaOS/user/novaauth/src/lab.rs"
+      }
+    ],
+    "name": "novaOS/docs/novaauth-v0.24.0-phase2.md",
+    "original": "https://github.com/NaviStorm/NovaOS/blob/af302a9b0b63df88b9b808914c21ad4ffd4691de/novaOS/docs/novaauth-v0.24.0-phase2.md",
+    "owner": "NovaOS",
+    "preserve": "phase 2 registry and enrolment record",
+    "sha256": "08427b47cfe97894bca8ca20cf0a66366046474db05fd260ad71663b5ccaecc4",
+    "text_lines": [
+      13,
+      66,
+      76
+    ]
+  },
+  {
+    "consult": "https://github.com/NaviStorm/NovaOS/blob/fc3eb91de09812b9c208f09d6d700fc64536802f/novaOS/docs/novaauth-v0.24.0-phase3.md",
+    "digest_mentions": [],
+    "links": [],
+    "name": "novaOS/docs/novaauth-v0.24.0-phase3.md",
+    "original": "https://github.com/NaviStorm/NovaOS/blob/af302a9b0b63df88b9b808914c21ad4ffd4691de/novaOS/docs/novaauth-v0.24.0-phase3.md",
+    "owner": "NovaOS",
+    "preserve": "phase 3 possession qualification record",
+    "sha256": "9582ff3964326ed5a0fbb91755e0f4f9fb2cc2c1ae40ddcb219e81ed381cb8b2",
+    "text_lines": [
+      17,
+      24
+    ]
+  },
+  {
+    "consult": "https://github.com/NaviStorm/NovaOS/blob/fc3eb91de09812b9c208f09d6d700fc64536802f/novaOS/docs/reconciliation-v0300/cryptographie/README.en.md",
+    "digest_mentions": [
+      "NovaOS@af302a9b0b63df88b9b808914c21ad4ffd4691de:components/raccordement/novadrivers/retrait/links.json",
+      "NovaOS@af302a9b0b63df88b9b808914c21ad4ffd4691de:components/raccordement/novakernel/retrait/SHA256SUMS",
+      "NovaOS@af302a9b0b63df88b9b808914c21ad4ffd4691de:components/raccordement/novanet/evidence/consumers.json",
+      "NovaOS@af302a9b0b63df88b9b808914c21ad4ffd4691de:components/raccordement/novanet/retrait/navigation.json"
+    ],
+    "links": [
+      {
+        "context": "https://github.com/NaviStorm/NovaOS/blob/fc3eb91de09812b9c208f09d6d700fc64536802f/novaOS/user/novaauth/src/paquet_elf.rs",
+        "href": "../../../user/novaauth/src/paquet_elf.rs",
+        "line": 14,
+        "provider": "https://github.com/NovaOS-Foundation/NovaAuth/blob/f435bae92ba42df60faebb8021a97232b0546ce2/novaOS/user/novaauth/src/paquet_elf.rs",
+        "target": "novaOS/user/novaauth/src/paquet_elf.rs"
+      },
+      {
+        "context": "https://github.com/NaviStorm/NovaOS/blob/fc3eb91de09812b9c208f09d6d700fc64536802f/novaOS/user/novaauth/service/src/bin/common/canal.rs",
+        "href": "../../../user/novaauth/service/src/bin/common/canal.rs",
+        "line": 16,
+        "provider": "https://github.com/NovaOS-Foundation/NovaAuth/blob/f435bae92ba42df60faebb8021a97232b0546ce2/novaOS/user/novaauth/service/src/bin/common/canal.rs",
+        "target": "novaOS/user/novaauth/service/src/bin/common/canal.rs"
+      },
+      {
+        "context": "https://github.com/NaviStorm/NovaOS/blob/fc3eb91de09812b9c208f09d6d700fc64536802f/novaOS/user/novaauth/recuperation/src/lib.rs",
+        "href": "../../../user/novaauth/recuperation/src/lib.rs",
+        "line": 17,
+        "provider": "https://github.com/NovaOS-Foundation/NovaAuth/blob/f435bae92ba42df60faebb8021a97232b0546ce2/novaOS/user/novaauth/recuperation/src/lib.rs",
+        "target": "novaOS/user/novaauth/recuperation/src/lib.rs"
+      }
+    ],
+    "name": "novaOS/docs/reconciliation-v0300/cryptographie/README.en.md",
+    "original": "https://github.com/NaviStorm/NovaOS/blob/af302a9b0b63df88b9b808914c21ad4ffd4691de/novaOS/docs/reconciliation-v0300/cryptographie/README.en.md",
+    "owner": "NovaOS",
+    "preserve": "digest reference, keep bytes and original context",
+    "sha256": "ad80f8575cf1766770ef2e259aa9001d6ffbd544fe1d21f9e3981dc198b02ccb",
+    "text_lines": [
+      14,
+      16,
+      17
+    ]
+  },
+  {
+    "consult": "https://github.com/NaviStorm/NovaOS/blob/fc3eb91de09812b9c208f09d6d700fc64536802f/novaOS/docs/reconciliation-v0300/cryptographie/README.md",
+    "digest_mentions": [
+      "NovaOS@af302a9b0b63df88b9b808914c21ad4ffd4691de:components/raccordement/novadrivers/retrait/links.json",
+      "NovaOS@af302a9b0b63df88b9b808914c21ad4ffd4691de:components/raccordement/novakernel/retrait/SHA256SUMS",
+      "NovaOS@af302a9b0b63df88b9b808914c21ad4ffd4691de:components/raccordement/novanet/evidence/consumers.json",
+      "NovaOS@af302a9b0b63df88b9b808914c21ad4ffd4691de:components/raccordement/novanet/retrait/navigation.json"
+    ],
+    "links": [
+      {
+        "context": "https://github.com/NaviStorm/NovaOS/blob/fc3eb91de09812b9c208f09d6d700fc64536802f/novaOS/user/novaauth/src/paquet_elf.rs",
+        "href": "../../../user/novaauth/src/paquet_elf.rs",
+        "line": 14,
+        "provider": "https://github.com/NovaOS-Foundation/NovaAuth/blob/f435bae92ba42df60faebb8021a97232b0546ce2/novaOS/user/novaauth/src/paquet_elf.rs",
+        "target": "novaOS/user/novaauth/src/paquet_elf.rs"
+      },
+      {
+        "context": "https://github.com/NaviStorm/NovaOS/blob/fc3eb91de09812b9c208f09d6d700fc64536802f/novaOS/user/novaauth/service/src/bin/common/canal.rs",
+        "href": "../../../user/novaauth/service/src/bin/common/canal.rs",
+        "line": 16,
+        "provider": "https://github.com/NovaOS-Foundation/NovaAuth/blob/f435bae92ba42df60faebb8021a97232b0546ce2/novaOS/user/novaauth/service/src/bin/common/canal.rs",
+        "target": "novaOS/user/novaauth/service/src/bin/common/canal.rs"
+      },
+      {
+        "context": "https://github.com/NaviStorm/NovaOS/blob/fc3eb91de09812b9c208f09d6d700fc64536802f/novaOS/user/novaauth/recuperation/src/lib.rs",
+        "href": "../../../user/novaauth/recuperation/src/lib.rs",
+        "line": 17,
+        "provider": "https://github.com/NovaOS-Foundation/NovaAuth/blob/f435bae92ba42df60faebb8021a97232b0546ce2/novaOS/user/novaauth/recuperation/src/lib.rs",
+        "target": "novaOS/user/novaauth/recuperation/src/lib.rs"
+      }
+    ],
+    "name": "novaOS/docs/reconciliation-v0300/cryptographie/README.md",
+    "original": "https://github.com/NaviStorm/NovaOS/blob/af302a9b0b63df88b9b808914c21ad4ffd4691de/novaOS/docs/reconciliation-v0300/cryptographie/README.md",
+    "owner": "NovaOS",
+    "preserve": "digest reference, keep bytes and original context",
+    "sha256": "ae42c61d24ac0cf691dcd907d09eb771dae2d81430089ef4d451ed476b18e571",
+    "text_lines": [
+      14,
+      16,
+      17
+    ]
+  }
+]

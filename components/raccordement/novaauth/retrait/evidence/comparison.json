@@ -1,0 +1,671 @@
+{
+  "assembled": {
+    "files": 8240,
+    "sha256": "c6a7e10a3687c0eb6478d76de7cce266b882f94b0d77a01cc5a1b6ceeb9b8746"
+  },
+  "changes": {},
+  "lineage": [
+    "8f78621d719b975ac40c5792bc7e00c45983e7cf fc3eb91de09812b9c208f09d6d700fc64536802f"
+  ],
+  "manifest": null,
+  "original": {
+    "files": 8240,
+    "sha256": "4d8375a145403280061eb683e45c159d454dc8c52791b13ff493c7ce5b643e5c"
+  },
+  "owners": {
+    "novaOS/LICENSE": "NovaSDK",
+    "novaOS/user/novaauth/.gitignore": "NovaOS",
+    "novaOS/user/novaauth/Cargo.lock": "NovaAuth",
+    "novaOS/user/novaauth/Cargo.toml": "NovaAuth",
+    "novaOS/user/novaauth/autorite_qemu/acteurs_recuperation.py": "NovaAuth",
+    "novaOS/user/novaauth/autorite_qemu/admission_exec.py": "NovaAuth",
+    "novaOS/user/novaauth/autorite_qemu/admission_rpc.py": "NovaAuth",
+    "novaOS/user/novaauth/autorite_qemu/auth_ciblee.py": "NovaOS",
+    "novaOS/user/novaauth/autorite_qemu/auth_records.py": "NovaOS",
+    "novaOS/user/novaauth/autorite_qemu/cache_recuperation_qemu.py": "NovaOS",
+    "novaOS/user/novaauth/autorite_qemu/capture_rpc.py": "NovaAuth",
+    "novaOS/user/novaauth/autorite_qemu/certificats.py": "NovaAuth",
+    "novaOS/user/novaauth/autorite_qemu/cles_recuperation.py": "NovaAuth",
+    "novaOS/user/novaauth/autorite_qemu/detenteur.py": "NovaAuth",
+    "novaOS/user/novaauth/autorite_qemu/detenteur_v2.py": "NovaAuth",
+    "novaOS/user/novaauth/autorite_qemu/exec_deux_vm.py": "NovaOS",
+    "novaOS/user/novaauth/autorite_qemu/exec_resources.py": "NovaOS",
+    "novaOS/user/novaauth/autorite_qemu/exec_vm_debug.py": "NovaOS",
+    "novaOS/user/novaauth/autorite_qemu/horloge_pause_qemu.py": "NovaOS",
+    "novaOS/user/novaauth/autorite_qemu/horloge_qemu.py": "NovaOS",
+    "novaOS/user/novaauth/autorite_qemu/lecture_tete.py": "NovaAuth",
+    "novaOS/user/novaauth/autorite_qemu/mutation_rpc.py": "NovaAuth",
+    "novaOS/user/novaauth/autorite_qemu/parcours_recuperation.py": "NovaOS",
+    "novaOS/user/novaauth/autorite_qemu/recuperation.py": "NovaAuth",
+    "novaOS/user/novaauth/autorite_qemu/recuperation_qemu.py": "NovaOS",
+    "novaOS/user/novaauth/autorite_qemu/reprise.py": "NovaAuth",
+    "novaOS/user/novaauth/autorite_qemu/route_qemu.py": "NovaOS",
+    "novaOS/user/novaauth/autorite_qemu/rpc_recuperation.py": "NovaAuth",
+    "novaOS/user/novaauth/autorite_qemu/test_admission_exec.py": "NovaAuth",
+    "novaOS/user/novaauth/autorite_qemu/test_auth_records.py": "NovaOS",
+    "novaOS/user/novaauth/autorite_qemu/test_capture_rpc.py": "NovaAuth",
+    "novaOS/user/novaauth/autorite_qemu/test_cles_recuperation.py": "NovaAuth",
+    "novaOS/user/novaauth/autorite_qemu/test_detenteurs.py": "NovaAuth",
+    "novaOS/user/novaauth/autorite_qemu/test_detenteurs_v2.py": "NovaAuth",
+    "novaOS/user/novaauth/autorite_qemu/test_exec_banc.py": "NovaOS",
+    "novaOS/user/novaauth/autorite_qemu/test_exec_resources.py": "NovaOS",
+    "novaOS/user/novaauth/autorite_qemu/test_horloge_pause_qemu.py": "NovaOS",
+    "novaOS/user/novaauth/autorite_qemu/test_ipc_deadline.py": "NovaOS",
+    "novaOS/user/novaauth/autorite_qemu/test_mutation_rpc.py": "NovaAuth",
+    "novaOS/user/novaauth/autorite_qemu/test_recuperation.py": "NovaAuth",
+    "novaOS/user/novaauth/autorite_qemu/test_reprise.py": "NovaAuth",
+    "novaOS/user/novaauth/autorite_qemu/test_rpc_recuperation.py": "NovaAuth",
+    "novaOS/user/novaauth/autorite_qemu/test_sonde_reference.py": "NovaOS",
+    "novaOS/user/novaauth/autorite_qemu/vecteur_recuperation.py": "NovaAuth",
+    "novaOS/user/novaauth/examples/exec_admission_volume.rs": "NovaAuth",
+    "novaOS/user/novaauth/examples/exec_volume.rs": "NovaAuth",
+    "novaOS/user/novaauth/examples/policy_volume.rs": "NovaAuth",
+    "novaOS/user/novaauth/examples/recovery_inspect.rs": "NovaAuth",
+    "novaOS/user/novaauth/examples/recovery_vfs_volume.rs": "NovaAuth",
+    "novaOS/user/novaauth/examples/recovery_volume.rs": "NovaAuth",
+    "novaOS/user/novaauth/examples/relire_dossier.rs": "NovaAuth",
+    "novaOS/user/novaauth/examples/relire_interruption.rs": "NovaAuth",
+    "novaOS/user/novaauth/examples/relire_sessions.rs": "NovaAuth",
+    "novaOS/user/novaauth/lab/guest.rs": "NovaOS",
+    "novaOS/user/novaauth/lab/qemu.py": "NovaOS",
+    "novaOS/user/novaauth/recuperation/Cargo.lock": "NovaAuth",
+    "novaOS/user/novaauth/recuperation/Cargo.toml": "NovaAuth",
+    "novaOS/user/novaauth/recuperation/examples/capture.rs": "NovaAuth",
+    "novaOS/user/novaauth/recuperation/examples/detenteur.rs": "NovaAuth",
+    "novaOS/user/novaauth/recuperation/src/activation.rs": "NovaAuth",
+    "novaOS/user/novaauth/recuperation/src/context_v2.rs": "NovaAuth",
+    "novaOS/user/novaauth/recuperation/src/exec_admission.rs": "NovaAuth",
+    "novaOS/user/novaauth/recuperation/src/framing.rs": "NovaAuth",
+    "novaOS/user/novaauth/recuperation/src/key_proof.rs": "NovaAuth",
+    "novaOS/user/novaauth/recuperation/src/lib.rs": "NovaAuth",
+    "novaOS/user/novaauth/recuperation/src/request.rs": "NovaAuth",
+    "novaOS/user/novaauth/recuperation/tests/activation.rs": "NovaOS",
+    "novaOS/user/novaauth/recuperation/tests/enveloppes.rs": "NovaOS",
+    "novaOS/user/novaauth/recuperation/tests/exec_admission.rs": "NovaOS",
+    "novaOS/user/novaauth/recuperation/tests/framing.rs": "NovaAuth",
+    "novaOS/user/novaauth/recuperation/tests/protocole.rs": "NovaOS",
+    "novaOS/user/novaauth/recuperation/tests/rfc9180.json": "NovaOS",
+    "novaOS/user/novaauth/recuperation/tests/vecteurs.rs": "NovaOS",
+    "novaOS/user/novaauth/service/.gitignore": "NovaOS",
+    "novaOS/user/novaauth/service/Cargo.lock": "NovaAuth",
+    "novaOS/user/novaauth/service/Cargo.toml": "NovaAuth",
+    "novaOS/user/novaauth/service/affichage_qemu.py": "NovaOS",
+    "novaOS/user/novaauth/service/auth_trace_profile.py": "NovaOS",
+    "novaOS/user/novaauth/service/bail.patch": "NovaOS",
+    "novaOS/user/novaauth/service/bail_course_qemu.py": "NovaOS",
+    "novaOS/user/novaauth/service/bail_qemu.py": "NovaOS",
+    "novaOS/user/novaauth/service/budget-autorite.patch": "NovaOS",
+    "novaOS/user/novaauth/service/courtier_qemu.py": "NovaOS",
+    "novaOS/user/novaauth/service/empreintes_iso.py": "NovaOS",
+    "novaOS/user/novaauth/service/exec_admission_launcher.rs": "NovaOS",
+    "novaOS/user/novaauth/service/exec_admission_profile.py": "NovaOS",
+    "novaOS/user/novaauth/service/exec_package_read.rs": "NovaOS",
+    "novaOS/user/novaauth/service/flux_qemu.py": "NovaOS",
+    "novaOS/user/novaauth/service/horloge-signataire.patch": "NovaOS",
+    "novaOS/user/novaauth/service/incarnation-invite.patch": "NovaOS",
+    "novaOS/user/novaauth/service/lancement.patch": "NovaOS",
+    "novaOS/user/novaauth/service/launcher.rs": "NovaOS",
+    "novaOS/user/novaauth/service/lecture-dossier.patch": "NovaOS",
+    "novaOS/user/novaauth/service/limine_hhdm_qemu.py": "NovaOS",
+    "novaOS/user/novaauth/service/limine_qemu/BOOTAA64.EFI": "NovaOS",
+    "novaOS/user/novaauth/service/limine_qemu/README.md": "NovaOS",
+    "novaOS/user/novaauth/service/limine_qemu/carte-complete.patch": "NovaOS",
+    "novaOS/user/novaauth/service/paquet_lab.py": "NovaAuth",
+    "novaOS/user/novaauth/service/paquet_qemu.py": "NovaOS",
+    "novaOS/user/novaauth/service/policy_launcher.rs": "NovaOS",
+    "novaOS/user/novaauth/service/policy_qemu.py": "NovaOS",
+    "novaOS/user/novaauth/service/politiques.patch": "NovaOS",
+    "novaOS/user/novaauth/service/profile.py": "NovaOS",
+    "novaOS/user/novaauth/service/qemu.py": "NovaOS",
+    "novaOS/user/novaauth/service/raccord.patch": "NovaOS",
+    "novaOS/user/novaauth/service/recovery_vfs_launcher.rs": "NovaOS",
+    "novaOS/user/novaauth/service/recuperation-2sur2.patch": "NovaOS",
+    "novaOS/user/novaauth/service/recuperation-activation.patch": "NovaOS",
+    "novaOS/user/novaauth/service/recuperation-triplet.patch": "NovaOS",
+    "novaOS/user/novaauth/service/recuperation-vfs.patch": "NovaOS",
+    "novaOS/user/novaauth/service/recuperation-vue.patch": "NovaOS",
+    "novaOS/user/novaauth/service/recuperation_vfs.rs": "NovaOS",
+    "novaOS/user/novaauth/service/reponse-retiree.patch": "NovaOS",
+    "novaOS/user/novaauth/service/selection-smp.patch": "NovaOS",
+    "novaOS/user/novaauth/service/session-expiration.patch": "NovaOS",
+    "novaOS/user/novaauth/service/shell_launcher.rs": "NovaOS",
+    "novaOS/user/novaauth/service/shell_qemu.py": "NovaOS",
+    "novaOS/user/novaauth/service/sonde-transport.patch": "NovaOS",
+    "novaOS/user/novaauth/service/sonde_selection_smp.rs": "NovaOS",
+    "novaOS/user/novaauth/service/src/admission.rs": "NovaAuth",
+    "novaOS/user/novaauth/service/src/bin/client.rs": "NovaAuth",
+    "novaOS/user/novaauth/service/src/bin/common/canal.rs": "NovaAuth",
+    "novaOS/user/novaauth/service/src/bin/common/client_api.rs": "NovaAuth",
+    "novaOS/user/novaauth/service/src/bin/common/exec_admission_bridge.rs": "NovaAuth",
+    "novaOS/user/novaauth/service/src/bin/common/exec_admission_guest.rs": "NovaAuth",
+    "novaOS/user/novaauth/service/src/bin/common/incarnation.rs": "NovaAuth",
+    "novaOS/user/novaauth/service/src/bin/common/ipc_deadline.rs": "NovaAuth",
+    "novaOS/user/novaauth/service/src/bin/common/mod.rs": "NovaAuth",
+    "novaOS/user/novaauth/service/src/bin/common/mutation_bridge.rs": "NovaAuth",
+    "novaOS/user/novaauth/service/src/bin/common/no_heap.rs": "NovaAuth",
+    "novaOS/user/novaauth/service/src/bin/common/policy_app.rs": "NovaAuth",
+    "novaOS/user/novaauth/service/src/bin/common/policy_signer.rs": "NovaAuth",
+    "novaOS/user/novaauth/service/src/bin/common/recovery_bridge.rs": "NovaAuth",
+    "novaOS/user/novaauth/service/src/bin/common/recovery_capture.rs": "NovaAuth",
+    "novaOS/user/novaauth/service/src/bin/common/recovery_folder.rs": "NovaAuth",
+    "novaOS/user/novaauth/service/src/bin/common/recovery_guest.rs": "NovaAuth",
+    "novaOS/user/novaauth/service/src/bin/common/recovery_mutation.rs": "NovaAuth",
+    "novaOS/user/novaauth/service/src/bin/common/recovery_rpc.rs": "NovaAuth",
+    "novaOS/user/novaauth/service/src/bin/common/recovery_signer.rs": "NovaAuth",
+    "novaOS/user/novaauth/service/src/bin/common/recovery_store.rs": "NovaAuth",
+    "novaOS/user/novaauth/service/src/bin/common/recovery_view.rs": "NovaAuth",
+    "novaOS/user/novaauth/service/src/bin/common/shell_verifier.rs": "NovaAuth",
+    "novaOS/user/novaauth/service/src/bin/common/tete.rs": "NovaAuth",
+    "novaOS/user/novaauth/service/src/bin/common/view_heap.rs": "NovaAuth",
+    "novaOS/user/novaauth/service/src/bin/exec-relay.rs": "NovaAuth",
+    "novaOS/user/novaauth/service/src/bin/policy-app.rs": "NovaAuth",
+    "novaOS/user/novaauth/service/src/bin/policy-update.rs": "NovaAuth",
+    "novaOS/user/novaauth/service/src/bin/recovery-alice.rs": "NovaAuth",
+    "novaOS/user/novaauth/service/src/bin/recovery-bob.rs": "NovaAuth",
+    "novaOS/user/novaauth/service/src/bin/registre-incarnation.rs": "NovaAuth",
+    "novaOS/user/novaauth/service/src/bin/shell-signer.rs": "NovaAuth",
+    "novaOS/user/novaauth/service/src/bin/sign-alice.rs": "NovaAuth",
+    "novaOS/user/novaauth/service/src/bin/sign-bob.rs": "NovaAuth",
+    "novaOS/user/novaauth/service/src/bin/signataire-incarnation.rs": "NovaAuth",
+    "novaOS/user/novaauth/service/src/bin/verifier.rs": "NovaAuth",
+    "novaOS/user/novaauth/service/src/cipher_cache.rs": "NovaAuth",
+    "novaOS/user/novaauth/service/src/lib.rs": "NovaAuth",
+    "novaOS/user/novaauth/service/src/sessions.rs": "NovaAuth",
+    "novaOS/user/novaauth/service/tests/admission.rs": "NovaAuth",
+    "novaOS/user/novaauth/service/tests/cipher_cache.rs": "NovaAuth",
+    "novaOS/user/novaauth/service/tests/possession.rs": "NovaOS",
+    "novaOS/user/novaauth/service/tests/sessions.rs": "NovaOS",
+    "novaOS/user/novaauth/service/tete-independante.patch": "NovaOS",
+    "novaOS/user/novaauth/service/transport-incarnation.patch": "NovaOS",
+    "novaOS/user/novaauth/service/triplet_effecteur.rs": "NovaOS",
+    "novaOS/user/novaauth/src/distribution.rs": "NovaAuth",
+    "novaOS/user/novaauth/src/lab.rs": "NovaAuth",
+    "novaOS/user/novaauth/src/lib.rs": "NovaAuth",
+    "novaOS/user/novaauth/src/paquet_elf.rs": "NovaAuth",
+    "novaOS/user/novaauth/src/policy.rs": "NovaAuth",
+    "novaOS/user/novaauth/src/recuperation.rs": "NovaAuth",
+    "novaOS/user/novaauth/src/recuperation_port.rs": "NovaAuth",
+    "novaOS/user/novaauth/src/recuperation_store.rs": "NovaAuth",
+    "novaOS/user/novaauth/src/recuperation_view.rs": "NovaAuth",
+    "novaOS/user/novaauth/src/snapshot_digest.rs": "NovaAuth",
+    "novaOS/user/novaauth/tests/distribution.rs": "NovaOS",
+    "novaOS/user/novaauth/tests/mandat_differe.rs": "NovaAuth",
+    "novaOS/user/novaauth/tests/politiques.rs": "NovaAuth",
+    "novaOS/user/novaauth/tests/recu_dossier.rs": "NovaAuth",
+    "novaOS/user/novaauth/tests/recuperation.rs": "NovaAuth",
+    "novaOS/user/novaauth/tests/recuperation_dossiers.rs": "NovaAuth",
+    "novaOS/user/novaauth/tests/registry.rs": "NovaAuth",
+    "novaOS/user/novaauth/tests/support/autorite_recu.rs": "NovaAuth",
+    "novaOS/user/novaauth/transport_qemu/adaptateur.py": "NovaAuth",
+    "novaOS/user/novaauth/transport_qemu/adaptateur.rs": "NovaAuth",
+    "novaOS/user/novaauth/transport_qemu/cellule.rs": "NovaAuth",
+    "novaOS/user/novaauth/transport_qemu/essai_qemu.py": "NovaOS",
+    "novaOS/user/novaauth/transport_qemu/etat.rs": "NovaAuth",
+    "novaOS/user/novaauth/transport_qemu/mesure_memoire.py": "NovaOS",
+    "novaOS/user/novaauth/transport_qemu/port_invite.rs": "NovaAuth",
+    "novaOS/user/novaauth/transport_qemu/qualification_tls.py": "NovaOS",
+    "novaOS/user/novaauth/transport_qemu/sonde.rs": "NovaOS",
+    "novaOS/user/novaauth/transport_qemu/tests.rs": "NovaAuth"
+  },
+  "pins": {
+    "novaauth.lock.json": "3044bba13f346240b58cc6c5c112557a65d1b971daccc99c94aba6ce1b272d74",
+    "novacoreutils.lock.json": "277a41f0eab5d924ca9c3c749da2968290156cfc430a3b2c7b7803b15175656b",
+    "novadrivers.lock.json": "86780e72329dadf8901e6e9ff5e17b392e2940b8b6e90c0ee6e948c709bac730",
+    "novafs.lock.json": "529926060bb8eb6b1aaf3bdcd4d984d49672a051f7b9eca085fd4cbb6075a002",
+    "novakernel.lock.json": "b94b3de897d5d4939f1dca52ce432bc85707347a8ff2f1feeef0fac07b228607",
+    "novanet.lock.json": "7cf02886a6878392d46f420009176ec380e5b252059f8f4f726bce678a9eac51",
+    "novasdk.lock.json": "b67121704d8f48dbac649e05deba6032b70cb5b31435f45e89b009bb9f1dc339",
+    "novashell.lock.json": "bdaa6bc0295bfed186993750265b6b0a2b1021e13491a91db11c20e66335d9b6"
+  },
+  "providers": {
+    "coreutils": "543aeb997dc2edca011e4ed5123c615a3c9eeb27",
+    "novaAuth": "f435bae92ba42df60faebb8021a97232b0546ce2",
+    "novaDrivers": "e362d17a641f6885f64853c5bf73e39f9bcebe25",
+    "novaFS": "f38b6404a2b0a7b14dabf732706744b76b408ebc",
+    "novaKernel": "f3efc891e01352b49225941d15b74cb28be73910",
+    "novaNet": "2ec802c3eac30bafda509eaa32a383b2714567de",
+    "novaSDK": "df8e59aafca7ca75aa57413f09644721fd7a99ec",
+    "novaShell": "b9e283e801f67ebc536d7ae235f768375cd03da3"
+  },
+  "receipt": "ab2c8992d9a9418582603ec4d0bbf273a31a5b632baa6bb1a8d74d121bf32dc9",
+  "retained": {
+    "novaOS/LICENSE": [
+      "100644",
+      "blob",
+      "310b65a882da6d496a5ebf496459023c9a3183e4"
+    ],
+    "novaOS/user/novaauth/.gitignore": [
+      "100644",
+      "blob",
+      "b83d22266ac8aa2f8df2edef68082c789727841d"
+    ],
+    "novaOS/user/novaauth/autorite_qemu/auth_ciblee.py": [
+      "100644",
+      "blob",
+      "eea1b92fc3a7922b90076f9bd5d47fb1bd62bb02"
+    ],
+    "novaOS/user/novaauth/autorite_qemu/auth_records.py": [
+      "100644",
+      "blob",
+      "bd0511aced26ceabcef33035b49f8936e1b93170"
+    ],
+    "novaOS/user/novaauth/autorite_qemu/cache_recuperation_qemu.py": [
+      "100644",
+      "blob",
+      "129ae06ebf3ab9a0d658e35100750b6b58a66d1d"
+    ],
+    "novaOS/user/novaauth/autorite_qemu/exec_deux_vm.py": [
+      "100644",
+      "blob",
+      "4de94d9ad1b0fbb4678bd9d1e2167eee952fc2f1"
+    ],
+    "novaOS/user/novaauth/autorite_qemu/exec_resources.py": [
+      "100644",
+      "blob",
+      "7e669b77e126ecdda9c4ff1abbe02e9259a61209"
+    ],
+    "novaOS/user/novaauth/autorite_qemu/exec_vm_debug.py": [
+      "100644",
+      "blob",
+      "d87793ba3450b555c4b9eea46ee7c0ab6b026e1b"
+    ],
+    "novaOS/user/novaauth/autorite_qemu/horloge_pause_qemu.py": [
+      "100644",
+      "blob",
+      "8ad4190ffe80d971544234779f3095ebeda92581"
+    ],
+    "novaOS/user/novaauth/autorite_qemu/horloge_qemu.py": [
+      "100644",
+      "blob",
+      "9d3fda02d600ec24c83fc673e7190633ac0d556d"
+    ],
+    "novaOS/user/novaauth/autorite_qemu/parcours_recuperation.py": [
+      "100644",
+      "blob",
+      "1c2807fa8e784fc045894cd81961e6d4e366e40f"
+    ],
+    "novaOS/user/novaauth/autorite_qemu/recuperation_qemu.py": [
+      "100644",
+      "blob",
+      "147bc5f805804e993667323599715760c7fb720d"
+    ],
+    "novaOS/user/novaauth/autorite_qemu/route_qemu.py": [
+      "100644",
+      "blob",
+      "e38a739c60be79ec87bbe381074fb9d3aba4a7a0"
+    ],
+    "novaOS/user/novaauth/autorite_qemu/test_auth_records.py": [
+      "100644",
+      "blob",
+      "3ded170c9d2d6398139c906dca0e1e66ebc1f81c"
+    ],
+    "novaOS/user/novaauth/autorite_qemu/test_exec_banc.py": [
+      "100644",
+      "blob",
+      "7287be6e8349f19e1dc5c94b76278a5aeb58404e"
+    ],
+    "novaOS/user/novaauth/autorite_qemu/test_exec_resources.py": [
+      "100644",
+      "blob",
+      "a0439e347f56ebf84f149a1486029bc36bc9f8c5"
+    ],
+    "novaOS/user/novaauth/autorite_qemu/test_horloge_pause_qemu.py": [
+      "100644",
+      "blob",
+      "55cd8e170c25ca399a80f4ff3dc159bd20ca7e56"
+    ],
+    "novaOS/user/novaauth/autorite_qemu/test_ipc_deadline.py": [
+      "100644",
+      "blob",
+      "6550cd829aaaa233441f7ac34fa8da9b10bdd8dc"
+    ],
+    "novaOS/user/novaauth/autorite_qemu/test_sonde_reference.py": [
+      "100644",
+      "blob",
+      "08554abfcd36d9013c5c026408a110b15c455a5b"
+    ],
+    "novaOS/user/novaauth/lab/guest.rs": [
+      "100644",
+      "blob",
+      "bade761210606b42f8bcddd1b24960944da6dd50"
+    ],
+    "novaOS/user/novaauth/lab/qemu.py": [
+      "100644",
+      "blob",
+      "920305e9ca21e8794298c3c12262c700219e6d70"
+    ],
+    "novaOS/user/novaauth/recuperation/tests/activation.rs": [
+      "100644",
+      "blob",
+      "ce62eff316a614d15202fabed57b0cc07e969413"
+    ],
+    "novaOS/user/novaauth/recuperation/tests/enveloppes.rs": [
+      "100644",
+      "blob",
+      "97ef123f2b68b830ea609f2d071f9f6134f9fa5b"
+    ],
+    "novaOS/user/novaauth/recuperation/tests/exec_admission.rs": [
+      "100644",
+      "blob",
+      "e3203af4ad2bdc41a2e43753458c7d30827c4dc3"
+    ],
+    "novaOS/user/novaauth/recuperation/tests/protocole.rs": [
+      "100644",
+      "blob",
+      "0e91ba5e252db858d98b2704b898be204bf0cbf0"
+    ],
+    "novaOS/user/novaauth/recuperation/tests/rfc9180.json": [
+      "100644",
+      "blob",
+      "285f63634de98593d752c330f47fcf5476732ef9"
+    ],
+    "novaOS/user/novaauth/recuperation/tests/vecteurs.rs": [
+      "100644",
+      "blob",
+      "0394c2b650b0505149e015716a0309066157c0c3"
+    ],
+    "novaOS/user/novaauth/service/.gitignore": [
+      "100644",
+      "blob",
+      "b83d22266ac8aa2f8df2edef68082c789727841d"
+    ],
+    "novaOS/user/novaauth/service/affichage_qemu.py": [
+      "100644",
+      "blob",
+      "aafe1d96566f8547229b7e0f6ffe05103ab743d7"
+    ],
+    "novaOS/user/novaauth/service/auth_trace_profile.py": [
+      "100644",
+      "blob",
+      "dda369385dabd9c8df779159acbe7823d7fdd266"
+    ],
+    "novaOS/user/novaauth/service/bail.patch": [
+      "100644",
+      "blob",
+      "36efe8f6dbc01472373521a6c8fab00079ff8d8b"
+    ],
+    "novaOS/user/novaauth/service/bail_course_qemu.py": [
+      "100644",
+      "blob",
+      "73c86c1bd01fa7ae117d8910fc60046dc0df2e5b"
+    ],
+    "novaOS/user/novaauth/service/bail_qemu.py": [
+      "100644",
+      "blob",
+      "dc475b0eb215c66da65916412c8ad32983329b19"
+    ],
+    "novaOS/user/novaauth/service/budget-autorite.patch": [
+      "100644",
+      "blob",
+      "ccdb45371358801ad49a2121309ad76968a482be"
+    ],
+    "novaOS/user/novaauth/service/courtier_qemu.py": [
+      "100644",
+      "blob",
+      "c5da06ca380df5dd40bb91c8a616bc779c4adeeb"
+    ],
+    "novaOS/user/novaauth/service/empreintes_iso.py": [
+      "100644",
+      "blob",
+      "ab24fec49d5deceb95758681dc2e53c21a9bb0d6"
+    ],
+    "novaOS/user/novaauth/service/exec_admission_launcher.rs": [
+      "100644",
+      "blob",
+      "65adb1b95e03251fb2410d3d719f6f2e2f57b44d"
+    ],
+    "novaOS/user/novaauth/service/exec_admission_profile.py": [
+      "100644",
+      "blob",
+      "a747f3140461a666321f64c713e5e5968a25908e"
+    ],
+    "novaOS/user/novaauth/service/exec_package_read.rs": [
+      "100644",
+      "blob",
+      "94500335e62e4607779887753299849ce6fcf15d"
+    ],
+    "novaOS/user/novaauth/service/flux_qemu.py": [
+      "100644",
+      "blob",
+      "6330bf48889ae06db20699bedc9ef15c02117d19"
+    ],
+    "novaOS/user/novaauth/service/horloge-signataire.patch": [
+      "100644",
+      "blob",
+      "e6b4663f3da571beffa7b9aa94ce2d5ef7fb0a93"
+    ],
+    "novaOS/user/novaauth/service/incarnation-invite.patch": [
+      "100644",
+      "blob",
+      "0337b97bfed92001bdff7756d72f3333e8a285ce"
+    ],
+    "novaOS/user/novaauth/service/lancement.patch": [
+      "100644",
+      "blob",
+      "41f033713e77a11710b000e10cc51761079f94ef"
+    ],
+    "novaOS/user/novaauth/service/launcher.rs": [
+      "100644",
+      "blob",
+      "9f6d7b185bfd5ad17a440e72de7c53ca62eaaae7"
+    ],
+    "novaOS/user/novaauth/service/lecture-dossier.patch": [
+      "100644",
+      "blob",
+      "a3dfa0d9761d51c99a9ce8d01cfe3513a2cd2288"
+    ],
+    "novaOS/user/novaauth/service/limine_hhdm_qemu.py": [
+      "100644",
+      "blob",
+      "2296d170ac3ae51eb5aaabfaf5db398f05db9790"
+    ],
+    "novaOS/user/novaauth/service/limine_qemu/BOOTAA64.EFI": [
+      "100644",
+      "blob",
+      "fee2facb2273393519842878b0c127dc9b52146a"
+    ],
+    "novaOS/user/novaauth/service/limine_qemu/README.md": [
+      "100644",
+      "blob",
+      "2a9a97ed1ca777a30914fcf6f1a14e2c135b72f8"
+    ],
+    "novaOS/user/novaauth/service/limine_qemu/carte-complete.patch": [
+      "100644",
+      "blob",
+      "45b92a3963b48da60b5b0c94e04e106c693758ac"
+    ],
+    "novaOS/user/novaauth/service/paquet_qemu.py": [
+      "100644",
+      "blob",
+      "f2a3a621819ba36d94381a0a5a557fb7012a7818"
+    ],
+    "novaOS/user/novaauth/service/policy_launcher.rs": [
+      "100644",
+      "blob",
+      "ead9b1eb015594521270c9ce53edc2946283750c"
+    ],
+    "novaOS/user/novaauth/service/policy_qemu.py": [
+      "100644",
+      "blob",
+      "88c29105eb4d581ec198f8d21f9b9418ea7a62de"
+    ],
+    "novaOS/user/novaauth/service/politiques.patch": [
+      "100644",
+      "blob",
+      "b5f921709cd94f3b3a49906e667046bbef4624e4"
+    ],
+    "novaOS/user/novaauth/service/profile.py": [
+      "100644",
+      "blob",
+      "e9455e3c2dcb417e5b424e34ac1e0454ccf200ce"
+    ],
+    "novaOS/user/novaauth/service/qemu.py": [
+      "100644",
+      "blob",
+      "9055e67e2a497ec47ed6b1bcbebd243869333944"
+    ],
+    "novaOS/user/novaauth/service/raccord.patch": [
+      "100644",
+      "blob",
+      "9aed404cd19556c17583c02c3071a97ccd046727"
+    ],
+    "novaOS/user/novaauth/service/recovery_vfs_launcher.rs": [
+      "100644",
+      "blob",
+      "1155ec33762c1abbc37b40b747dcffbbf7331506"
+    ],
+    "novaOS/user/novaauth/service/recuperation-2sur2.patch": [
+      "100644",
+      "blob",
+      "2bb9a046a3dbe31ffd60e3f95d29f98c697f7580"
+    ],
+    "novaOS/user/novaauth/service/recuperation-activation.patch": [
+      "100644",
+      "blob",
+      "46cd39d529e41b5a8bd6b487655150c7ef98427f"
+    ],
+    "novaOS/user/novaauth/service/recuperation-triplet.patch": [
+      "100644",
+      "blob",
+      "1532092c4b1f8f7388b4c94276c4a98026cd96cb"
+    ],
+    "novaOS/user/novaauth/service/recuperation-vfs.patch": [
+      "100644",
+      "blob",
+      "86e2b0c96440dfdcffa11247f712da9b7c3aaeaa"
+    ],
+    "novaOS/user/novaauth/service/recuperation-vue.patch": [
+      "100644",
+      "blob",
+      "f4d9a5f486eb103171efc2c08278e2c36e33fd81"
+    ],
+    "novaOS/user/novaauth/service/recuperation_vfs.rs": [
+      "100644",
+      "blob",
+      "4094a2bab256587cfe166da2be3aee0bb5dfd5f2"
+    ],
+    "novaOS/user/novaauth/service/reponse-retiree.patch": [
+      "100644",
+      "blob",
+      "4d2d3b11cb4ea270934e6361b1b0c8f90ca62932"
+    ],
+    "novaOS/user/novaauth/service/selection-smp.patch": [
+      "100644",
+      "blob",
+      "33da876e732501cdc604d8e2e4bb14d461ba4971"
+    ],
+    "novaOS/user/novaauth/service/session-expiration.patch": [
+      "100644",
+      "blob",
+      "a1d175351f1223232670e2612138583f1caa6aed"
+    ],
+    "novaOS/user/novaauth/service/shell_launcher.rs": [
+      "100644",
+      "blob",
+      "1d01dfae2b48b37d09043412c4894d05ca204beb"
+    ],
+    "novaOS/user/novaauth/service/shell_qemu.py": [
+      "100644",
+      "blob",
+      "a573b06437104dcfa52aff248c5a35f7d619f3c2"
+    ],
+    "novaOS/user/novaauth/service/sonde-transport.patch": [
+      "100644",
+      "blob",
+      "1fb4fde9e4d9eca456d3495e9b8adfe1c852f09f"
+    ],
+    "novaOS/user/novaauth/service/sonde_selection_smp.rs": [
+      "100644",
+      "blob",
+      "0bc8a8937d75d25bfab084158ae847de78163531"
+    ],
+    "novaOS/user/novaauth/service/tests/possession.rs": [
+      "100644",
+      "blob",
+      "8c31d8562561d9d9385bb42f2a48fe1b6a7697e0"
+    ],
+    "novaOS/user/novaauth/service/tests/sessions.rs": [
+      "100644",
+      "blob",
+      "79874959ef40f1de909ca9f2e82391dad8d78528"
+    ],
+    "novaOS/user/novaauth/service/tete-independante.patch": [
+      "100644",
+      "blob",
+      "be601e009da8cd73c56e5f2d2c1009d4ec884bbb"
+    ],
+    "novaOS/user/novaauth/service/transport-incarnation.patch": [
+      "100644",
+      "blob",
+      "a81df6a7b49c09082a39f1c2c2a24832b84354c5"
+    ],
+    "novaOS/user/novaauth/service/triplet_effecteur.rs": [
+      "100644",
+      "blob",
+      "5982acbaff7e28ee0574c4f02107ad8fc5aa2914"
+    ],
+    "novaOS/user/novaauth/tests/distribution.rs": [
+      "100644",
+      "blob",
+      "cc6730358a478d62c88bc6b8552aa606d92a3914"
+    ],
+    "novaOS/user/novaauth/transport_qemu/essai_qemu.py": [
+      "100644",
+      "blob",
+      "6675a0891090109855d09fee22f2d0a518a09273"
+    ],
+    "novaOS/user/novaauth/transport_qemu/mesure_memoire.py": [
+      "100644",
+      "blob",
+      "a306c788cd1c94e2614bd64cc64f6dbc77e65554"
+    ],
+    "novaOS/user/novaauth/transport_qemu/qualification_tls.py": [
+      "100644",
+      "blob",
+      "68bd3b99a58bca89fc8805e1e5f86a967e6422c2"
+    ],
+    "novaOS/user/novaauth/transport_qemu/sonde.rs": [
+      "100644",
+      "blob",
+      "23383ea92b11e18033b7f56705c9e21ab26a25b9"
+    ]
+  },
+  "reuse": {
+    "environment": "b69eccf47a8655daa2cdeba43c74c1c025175f06243cba60d067150ffa0a17cc",
+    "newly_compiled": 0,
+    "products_from_08A": 262,
+    "products_from_08B": 175,
+    "profiles": {
+      "firmware-aarch64": "57ba0f50e03d13406c5e66be38e05df1dba341dc476fd61a0a91179f1587c24a",
+      "firmware-x86_64": "94010e9ee5b23c2db98e722b60f6b8e598fbd4ff2ced8b2733b1bb841154c4e2",
+      "host-aarch64": "7306e4b1acf149475d5da6056f53fcdf4d1ff93bf64f1c9358024e477ba5d8b0",
+      "host-x86_64": "eccc1beb2d8551bbd4562d291edca38ad6d8085b8f7d00a4646ff9c7ee9c744f",
+      "kernel-aarch64": "ad57f7a4e9a6f7d9f0b4d341dfdc83a75d37aac303513617b52c914b4a29b045",
+      "kernel-x86_64": "6a1699410321a7ee3d475686b326ed074b1c6b5a68cff612e1de835d50d7f9d5",
+      "lab-aarch64": "a02d74f7c1da2c70822027884dbbc903bea982bb245693db601ffb63eacb2843",
+      "lab-x86_64": "9b371d3644241c672644d089d25d14dcb4bf7639ae1a13f1fc9b27d4c5d010c5",
+      "native-aarch64": "6ff04920f521bd993b659972f58f0363fdba77b073b3f370d01f5bebfce3e8aa",
+      "native-x86_64": "a118dfa1c67580d0b74d13376472defecad9028bfd0b138eee9cc364a3d84800",
+      "python-aarch64": "1deaf7830baf371d092a9e96752143b7d8b846117b84deba7176567570084dae",
+      "python-x86_64": "0946d38e6477f6b8b5804fb4ff9788b7adea943a9b29017dccb1b2bc5473b61b"
+    },
+    "proof": "components/raccordement/novaauth/evidence/comparison.json",
+    "records": "6df6c0f8ad3de71607a2d95c9f22d0e491ad0ae7569ca836d65a6b9073e1572f",
+    "sha256": "13e8454691e851f5f8c5a3922d4b72a191f0172223bc50bbca2863dd37eb28ab",
+    "stable_since_08A": {
+      "files": 8209,
+      "sha256": "367013ab07fa12abe4ecdc4598640adda172bcc59dad3dd2c7357a14479fa1ec"
+    },
+    "synthetic_headers": {
+      "aarch64": "5d8eeb6f11da6fd6fd71efe2dae4b877baa83619deaee99566689ab73cae6cd4",
+      "x86_64": "ee0c0fefe8e7e97fd78f561aafc8cb065d7325f3eb6c1ef9f2fd3382e8833581"
+    },
+    "technical_revision": "63c9a97284bc7325486a21bc8746229080efbd49"
+  },
+  "revision": "8f78621d719b975ac40c5792bc7e00c45983e7cf",
+  "tree": "9768c14a20c687156da5f05582856c184a2fa189",
+  "unchanged": {
+    "files": 8235,
+    "sha256": "28f1012be21898ac39030b9c873f1e463f1d9f9dcfd1de116d26a59999efd1df"
+  }
+}

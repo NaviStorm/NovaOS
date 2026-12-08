@@ -1,6 +1,6 @@
 # Offline assembly of NovaCoreUtils, NovaFS, NovaSDK, NovaKernel, NovaDrivers, NovaShell, NovaNet and NovaAuth
 
-[NovaAuth 08B](novaauth/README.en.md) · [Lock](../novaauth.lock.json) · [Replay](novaauth/replay.md). Create a fresh eight-provider assembly. The export excludes the 113 local Auth copies. Keep Cargo and Python outputs outside the shared directory. Use the [07C base](https://github.com/NaviStorm/NovaOS/tree/af302a9b0b63df88b9b808914c21ad4ffd4691de/components/raccordement) for seven-provider evidence and recipes.
+[NovaAuth 08C](novaauth/retrait/README.en.md) · [Lock](../novaauth.lock.json) · [Replay](novaauth/retrait/replay.md) · [Historical index](novaauth/retrait/index.md). Create a fresh eight-provider assembly. Only locked NovaAuth objects supply the 113 removed paths. Keep Cargo and Python outputs outside the shared directory. Use the [07C base](https://github.com/NaviStorm/NovaOS/tree/af302a9b0b63df88b9b808914c21ad4ffd4691de/components/raccordement) for seven-provider evidence and recipes.
 
 [NovaNet 07C](novanet/retrait/README.en.md) · [Lock](../novanet.lock.json) · [Historical index](novanet/retrait/index.md) · [Checks](novanet/retrait/replay.md). Recreate older assemblies. NovaNet supplies the 71 paths removed from the checkout. Campaign records retain their original links. Check the 07B manifest against the [evidence and guides at their recorded revision](https://github.com/NaviStorm/NovaOS/tree/cebbfd50aafe000a883280943764f1b243cb7ea3/components/raccordement).
 

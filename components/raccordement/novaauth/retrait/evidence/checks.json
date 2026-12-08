@@ -1,0 +1,42 @@
+{
+  "common": [
+    "test_modified_missing_extra_and_link",
+    "test_no_checkout_overwrite",
+    "test_offline_objects_including_separate_cut",
+    "test_parallel_make_gates_sdk_consumers",
+    "test_sdk_locked_objects_and_no_fallback",
+    "test_sdk_occupied_and_symlink",
+    "test_storage_commit_tree_and_digest",
+    "test_storage_modes_config_and_outputs",
+    "test_wrong_commit_tree_or_digest_leaves_no_output"
+  ],
+  "measured": {
+    "delta2": {
+      "rc": 0,
+      "seconds": 5.88
+    },
+    "observed1": {
+      "rc": 0,
+      "seconds": 63.93
+    },
+    "withdrawal-common": {
+      "rc": 0,
+      "seconds": 32.61
+    },
+    "withdrawal-normal": {
+      "rc": 0,
+      "seconds": 9.7
+    },
+    "withdrawal-omission": {
+      "rc": 0,
+      "seconds": 13.01
+    },
+    "withdrawal-registry": {
+      "rc": 0,
+      "seconds": 1.59
+    }
+  },
+  "prefix": "Same physical assembly prefix confirmed from private 08A, 08B and 08C logs. No path-independent binary claim.",
+  "revision": "8f78621d719b975ac40c5792bc7e00c45983e7cf",
+  "scope": "Seconds per selected check, excluding setup, other passes and final verification. The admission observer calls the unchanged 08B suite. Sentinels stop before business execution."
+}

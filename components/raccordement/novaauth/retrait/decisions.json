@@ -1,0 +1,4719 @@
+{
+  "novaOS/LICENSE": {
+    "blob": "310b65a882da6d496a5ebf496459023c9a3183e4",
+    "bytes": 1066,
+    "decision": "retain",
+    "mode": "100644",
+    "owner": "NovaSDK",
+    "reason": "shared notice checked in place",
+    "sha256": "1134998247160f8e550e00d45ff2f4fad6a3d528418e761698223c31a6f9648d"
+  },
+  "novaOS/user/novaauth/.gitignore": {
+    "blob": "b83d22266ac8aa2f8df2edef68082c789727841d",
+    "bytes": 9,
+    "decision": "retain",
+    "mode": "100644",
+    "owner": "NovaOS",
+    "reason": "system, policy, mixed test or profile input",
+    "sha256": "306fd52e74fca6746e12acc750f232de15e71da917756a1270d74c91f5eb7368"
+  },
+  "novaOS/user/novaauth/Cargo.lock": {
+    "blob": "a32fd02dc798b8455340cf55fae71d3ab13b58b2",
+    "bytes": 15155,
+    "commit": "f435bae92ba42df60faebb8021a97232b0546ce2",
+    "decision": "remove",
+    "direct": [
+      "novaOS/user/novaauth/Cargo.toml"
+    ],
+    "embedded_lines": [],
+    "historical": "https://github.com/NaviStorm/NovaOS/blob/af302a9b0b63df88b9b808914c21ad4ffd4691de/novaOS/user/novaauth/Cargo.lock",
+    "indirect": [
+      "novaOS/boot/diagnostic-5e/Cargo.toml",
+      "novaOS/boot/diagnostic-5e/regression.sh",
+      "novaOS/boot/diagnostic-5r/Cargo.toml",
+      "novaOS/boot/diagnostic-5w/Cargo.toml",
+      "novaOS/boot/live-5z/Cargo.toml",
+      "novaOS/kernel/Cargo.toml",
+      "novaOS/kernel/build.rs",
+      "novaOS/libs/catalogue-pilotes/Cargo.toml",
+      "novaOS/libs/gestionnaire-pilotes/Cargo.toml",
+      "novaOS/tests/killer_e2400/Cargo.toml",
+      "novaOS/user/gestionnaire-4d/Cargo.toml",
+      "novaOS/user/novaauth/service/Cargo.toml",
+      "novaOS/user/novafs/Cargo.toml"
+    ],
+    "measured_08B": [],
+    "mode": "100644",
+    "owner": "NovaAuth",
+    "reason": "Preserve the independent Cargo root and its lock in the assembly",
+    "required_features": null,
+    "restoration": "independent 08A delivery restored for 08C",
+    "sha256": "5a97ee8c3c86eb1d2722e534ab71eecf7bbfafc5f9d2dd06654a3e1f8ed35d00",
+    "suspended": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "different": 1,
+        "same": 8
+      }
+    }
+  },
+  "novaOS/user/novaauth/Cargo.toml": {
+    "blob": "fabade1b7fb83fc63aa7409bd93fb1abb84bf898",
+    "bytes": 1120,
+    "commit": "f435bae92ba42df60faebb8021a97232b0546ce2",
+    "decision": "remove",
+    "direct": [
+      "novaOS/boot/diagnostic-5e/regression.sh",
+      "novaOS/kernel/build.rs",
+      "novaOS/libs/catalogue-pilotes/Cargo.toml",
+      "novaOS/tests/killer_e2400/Cargo.toml",
+      "novaOS/user/novaauth/service/Cargo.toml",
+      "novaOS/user/novafs/Cargo.toml"
+    ],
+    "embedded_lines": [],
+    "historical": "https://github.com/NaviStorm/NovaOS/blob/af302a9b0b63df88b9b808914c21ad4ffd4691de/novaOS/user/novaauth/Cargo.toml",
+    "indirect": [
+      "novaOS/boot/diagnostic-5e/Cargo.toml",
+      "novaOS/boot/diagnostic-5r/Cargo.toml",
+      "novaOS/boot/diagnostic-5w/Cargo.toml",
+      "novaOS/boot/live-5z/Cargo.toml",
+      "novaOS/kernel/Cargo.toml",
+      "novaOS/libs/gestionnaire-pilotes/Cargo.toml",
+      "novaOS/user/gestionnaire-4d/Cargo.toml"
+    ],
+    "measured_08B": [],
+    "mode": "100644",
+    "owner": "NovaAuth",
+    "reason": "Preserve the independent Cargo root and its lock in the assembly",
+    "required_features": null,
+    "restoration": "independent 08A delivery restored for 08C",
+    "sha256": "485ab3f9469b23931692c8579df2c3bf3083242dc42cc5aeb8c1f6b2501ee449",
+    "suspended": {
+      "R2": {
+        "different": 2
+      },
+      "all": {
+        "different": 3,
+        "same": 6
+      }
+    }
+  },
+  "novaOS/user/novaauth/autorite_qemu/acteurs_recuperation.py": {
+    "blob": "ab772f6b8f974a5e38f371e9a72318b93d902db5",
+    "bytes": 9295,
+    "commit": "f435bae92ba42df60faebb8021a97232b0546ce2",
+    "decision": "remove",
+    "direct": [
+      "novaOS/user/novaauth/autorite_qemu/recuperation_qemu.py",
+      "novaOS/user/novaauth/autorite_qemu/test_exec_banc.py"
+    ],
+    "embedded_lines": [],
+    "historical": "https://github.com/NaviStorm/NovaOS/blob/af302a9b0b63df88b9b808914c21ad4ffd4691de/novaOS/user/novaauth/autorite_qemu/acteurs_recuperation.py",
+    "indirect": [
+      "novaOS/user/novaauth/autorite_qemu/auth_ciblee.py",
+      "novaOS/user/novaauth/autorite_qemu/cache_recuperation_qemu.py",
+      "novaOS/user/novaauth/autorite_qemu/exec_deux_vm.py",
+      "novaOS/user/novaauth/autorite_qemu/parcours_recuperation.py"
+    ],
+    "measured_08B": [],
+    "mode": "100644",
+    "owner": "NovaAuth",
+    "reason": "Python lab module, explicit test selection or standalone helper, synthetic inputs only",
+    "required_features": null,
+    "restoration": "independent 08A delivery restored for 08C",
+    "sha256": "5ba41a35bc8c3af4375875cc595956309196bd0af11a082ae3c969be02883d74",
+    "suspended": {
+      "R2": {
+        "different": 2
+      },
+      "all": {
+        "absent": 1,
+        "different": 2,
+        "same": 6
+      }
+    }
+  },
+  "novaOS/user/novaauth/autorite_qemu/admission_exec.py": {
+    "blob": "56bd79cb86a1157a315d9748f7cc8e08f6520901",
+    "bytes": 14375,
+    "commit": "f435bae92ba42df60faebb8021a97232b0546ce2",
+    "decision": "remove",
+    "direct": [
+      "novaOS/user/novaauth/autorite_qemu/acteurs_recuperation.py",
+      "novaOS/user/novaauth/autorite_qemu/admission_rpc.py",
+      "novaOS/user/novaauth/autorite_qemu/auth_ciblee.py",
+      "novaOS/user/novaauth/autorite_qemu/exec_deux_vm.py",
+      "novaOS/user/novaauth/autorite_qemu/recuperation.py",
+      "novaOS/user/novaauth/autorite_qemu/reprise.py",
+      "novaOS/user/novaauth/autorite_qemu/test_admission_exec.py",
+      "novaOS/user/novaauth/autorite_qemu/test_exec_banc.py"
+    ],
+    "embedded_lines": [],
+    "historical": "https://github.com/NaviStorm/NovaOS/blob/af302a9b0b63df88b9b808914c21ad4ffd4691de/novaOS/user/novaauth/autorite_qemu/admission_exec.py",
+    "indirect": [
+      "novaOS/user/novaauth/autorite_qemu/cache_recuperation_qemu.py",
+      "novaOS/user/novaauth/autorite_qemu/capture_rpc.py",
+      "novaOS/user/novaauth/autorite_qemu/cles_recuperation.py",
+      "novaOS/user/novaauth/autorite_qemu/detenteur.py",
+      "novaOS/user/novaauth/autorite_qemu/detenteur_v2.py",
+      "novaOS/user/novaauth/autorite_qemu/exec_resources.py",
+      "novaOS/user/novaauth/autorite_qemu/exec_vm_debug.py",
+      "novaOS/user/novaauth/autorite_qemu/horloge_qemu.py",
+      "novaOS/user/novaauth/autorite_qemu/lecture_tete.py",
+      "novaOS/user/novaauth/autorite_qemu/mutation_rpc.py",
+      "novaOS/user/novaauth/autorite_qemu/parcours_recuperation.py",
+      "novaOS/user/novaauth/autorite_qemu/recuperation_qemu.py",
+      "novaOS/user/novaauth/autorite_qemu/rpc_recuperation.py",
+      "novaOS/user/novaauth/autorite_qemu/test_capture_rpc.py",
+      "novaOS/user/novaauth/autorite_qemu/test_cles_recuperation.py",
+      "novaOS/user/novaauth/autorite_qemu/test_detenteurs.py",
+      "novaOS/user/novaauth/autorite_qemu/test_detenteurs_v2.py",
+      "novaOS/user/novaauth/autorite_qemu/test_exec_resources.py",
+      "novaOS/user/novaauth/autorite_qemu/test_mutation_rpc.py",
+      "novaOS/user/novaauth/autorite_qemu/test_recuperation.py",
+      "novaOS/user/novaauth/autorite_qemu/test_reprise.py",
+      "novaOS/user/novaauth/autorite_qemu/test_rpc_recuperation.py"
+    ],
+    "measured_08B": [],
+    "mode": "100644",
+    "owner": "NovaAuth",
+    "reason": "Python lab module, explicit test selection or standalone helper, synthetic inputs only",
+    "required_features": null,
+    "restoration": "independent 08A delivery restored for 08C",
+    "sha256": "395b1a8ec9a10733d2338d141b643ead16d7e4471583be82e936b2927230bc30",
+    "suspended": {
+      "R2": {
+        "different": 2
+      },
+      "all": {
+        "absent": 1,
+        "different": 2,
+        "same": 6
+      }
+    }
+  },
+  "novaOS/user/novaauth/autorite_qemu/admission_rpc.py": {
+    "blob": "67739942eed1e0e063647c36e10479c0a06abf81",
+    "bytes": 1267,
+    "commit": "f435bae92ba42df60faebb8021a97232b0546ce2",
+    "decision": "remove",
+    "direct": [
+      "novaOS/user/novaauth/autorite_qemu/recuperation_qemu.py",
+      "novaOS/user/novaauth/autorite_qemu/test_admission_exec.py"
+    ],
+    "embedded_lines": [],
+    "historical": "https://github.com/NaviStorm/NovaOS/blob/af302a9b0b63df88b9b808914c21ad4ffd4691de/novaOS/user/novaauth/autorite_qemu/admission_rpc.py",
+    "indirect": [
+      "novaOS/user/novaauth/autorite_qemu/auth_ciblee.py",
+      "novaOS/user/novaauth/autorite_qemu/cache_recuperation_qemu.py",
+      "novaOS/user/novaauth/autorite_qemu/exec_deux_vm.py",
+      "novaOS/user/novaauth/autorite_qemu/parcours_recuperation.py",
+      "novaOS/user/novaauth/autorite_qemu/test_exec_banc.py"
+    ],
+    "measured_08B": [],
+    "mode": "100644",
+    "owner": "NovaAuth",
+    "reason": "Python lab module, explicit test selection or standalone helper, synthetic inputs only",
+    "required_features": null,
+    "restoration": "independent 08A delivery restored for 08C",
+    "sha256": "e80af72d5031dbfefce759becc75b433ea90d142a6890e093b422567a429fa45",
+    "suspended": {
+      "R2": {
+        "different": 2
+      },
+      "all": {
+        "absent": 1,
+        "different": 2,
+        "same": 6
+      }
+    }
+  },
+  "novaOS/user/novaauth/autorite_qemu/auth_ciblee.py": {
+    "blob": "eea1b92fc3a7922b90076f9bd5d47fb1bd62bb02",
+    "bytes": 5078,
+    "decision": "retain",
+    "mode": "100644",
+    "owner": "NovaOS",
+    "reason": "system, policy, mixed test or profile input",
+    "sha256": "cf9bebad7201ee7b32cc89d7eea48f76d6397ba2d735c734c264b4d3a8a97404"
+  },
+  "novaOS/user/novaauth/autorite_qemu/auth_records.py": {
+    "blob": "bd0511aced26ceabcef33035b49f8936e1b93170",
+    "bytes": 734,
+    "decision": "retain",
+    "mode": "100644",
+    "owner": "NovaOS",
+    "reason": "system, policy, mixed test or profile input",
+    "sha256": "75f51dabf9f53a785ed673832bbd610ffd4635cca7e5003d37459b8b80446343"
+  },
+  "novaOS/user/novaauth/autorite_qemu/cache_recuperation_qemu.py": {
+    "blob": "129ae06ebf3ab9a0d658e35100750b6b58a66d1d",
+    "bytes": 6864,
+    "decision": "retain",
+    "mode": "100644",
+    "owner": "NovaOS",
+    "reason": "system, policy, mixed test or profile input",
+    "sha256": "563ca2b4b091b42815c83cb68834998cacdef7a14a4bd56b511556c654f83884"
+  },
+  "novaOS/user/novaauth/autorite_qemu/capture_rpc.py": {
+    "blob": "8eef72c7b4fe7152b3c6c446f55fa2bd34d3de57",
+    "bytes": 3978,
+    "commit": "f435bae92ba42df60faebb8021a97232b0546ce2",
+    "decision": "remove",
+    "direct": [
+      "novaOS/user/novaauth/autorite_qemu/recuperation_qemu.py",
+      "novaOS/user/novaauth/autorite_qemu/test_capture_rpc.py"
+    ],
+    "embedded_lines": [],
+    "historical": "https://github.com/NaviStorm/NovaOS/blob/af302a9b0b63df88b9b808914c21ad4ffd4691de/novaOS/user/novaauth/autorite_qemu/capture_rpc.py",
+    "indirect": [
+      "novaOS/user/novaauth/autorite_qemu/auth_ciblee.py",
+      "novaOS/user/novaauth/autorite_qemu/cache_recuperation_qemu.py",
+      "novaOS/user/novaauth/autorite_qemu/exec_deux_vm.py",
+      "novaOS/user/novaauth/autorite_qemu/parcours_recuperation.py",
+      "novaOS/user/novaauth/autorite_qemu/test_exec_banc.py"
+    ],
+    "measured_08B": [],
+    "mode": "100644",
+    "owner": "NovaAuth",
+    "reason": "Python lab module, explicit test selection or standalone helper, synthetic inputs only",
+    "required_features": null,
+    "restoration": "independent 08A delivery restored for 08C",
+    "sha256": "c5122c5423540b630eaa8f8eb7c747ee6a3315f60e44f95b5ea3957b95f6a1fa",
+    "suspended": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "absent": 1,
+        "same": 8
+      }
+    }
+  },
+  "novaOS/user/novaauth/autorite_qemu/certificats.py": {
+    "blob": "8f6e4282b00c4195c7ab0b21046b11184c71075b",
+    "bytes": 2427,
+    "commit": "f435bae92ba42df60faebb8021a97232b0546ce2",
+    "decision": "remove",
+    "direct": [],
+    "embedded_lines": [],
+    "historical": "https://github.com/NaviStorm/NovaOS/blob/af302a9b0b63df88b9b808914c21ad4ffd4691de/novaOS/user/novaauth/autorite_qemu/certificats.py",
+    "indirect": [],
+    "measured_08B": [],
+    "mode": "100644",
+    "owner": "NovaAuth",
+    "reason": "Python lab module, explicit test selection or standalone helper, synthetic inputs only",
+    "required_features": null,
+    "restoration": "independent 08A delivery restored for 08C",
+    "sha256": "ad828cc3fae5f3e57a1211e2411879e0b350b670ebe0ec569c7f0a192995ad36",
+    "suspended": {
+      "R2": {
+        "different": 2
+      },
+      "all": {
+        "absent": 1,
+        "different": 2,
+        "same": 6
+      }
+    }
+  },
+  "novaOS/user/novaauth/autorite_qemu/cles_recuperation.py": {
+    "blob": "ef8f3a036343134c84b6f33706d027a075991c24",
+    "bytes": 8805,
+    "commit": "f435bae92ba42df60faebb8021a97232b0546ce2",
+    "decision": "remove",
+    "direct": [
+      "novaOS/user/novaauth/autorite_qemu/acteurs_recuperation.py",
+      "novaOS/user/novaauth/autorite_qemu/recuperation.py",
+      "novaOS/user/novaauth/autorite_qemu/recuperation_qemu.py",
+      "novaOS/user/novaauth/autorite_qemu/rpc_recuperation.py",
+      "novaOS/user/novaauth/autorite_qemu/test_cles_recuperation.py",
+      "novaOS/user/novaauth/autorite_qemu/test_detenteurs_v2.py",
+      "novaOS/user/novaauth/autorite_qemu/test_rpc_recuperation.py"
+    ],
+    "embedded_lines": [],
+    "historical": "https://github.com/NaviStorm/NovaOS/blob/af302a9b0b63df88b9b808914c21ad4ffd4691de/novaOS/user/novaauth/autorite_qemu/cles_recuperation.py",
+    "indirect": [
+      "novaOS/user/novaauth/autorite_qemu/admission_exec.py",
+      "novaOS/user/novaauth/autorite_qemu/admission_rpc.py",
+      "novaOS/user/novaauth/autorite_qemu/auth_ciblee.py",
+      "novaOS/user/novaauth/autorite_qemu/cache_recuperation_qemu.py",
+      "novaOS/user/novaauth/autorite_qemu/capture_rpc.py",
+      "novaOS/user/novaauth/autorite_qemu/detenteur.py",
+      "novaOS/user/novaauth/autorite_qemu/detenteur_v2.py",
+      "novaOS/user/novaauth/autorite_qemu/exec_deux_vm.py",
+      "novaOS/user/novaauth/autorite_qemu/exec_resources.py",
+      "novaOS/user/novaauth/autorite_qemu/exec_vm_debug.py",
+      "novaOS/user/novaauth/autorite_qemu/horloge_qemu.py",
+      "novaOS/user/novaauth/autorite_qemu/lecture_tete.py",
+      "novaOS/user/novaauth/autorite_qemu/mutation_rpc.py",
+      "novaOS/user/novaauth/autorite_qemu/parcours_recuperation.py",
+      "novaOS/user/novaauth/autorite_qemu/reprise.py",
+      "novaOS/user/novaauth/autorite_qemu/test_admission_exec.py",
+      "novaOS/user/novaauth/autorite_qemu/test_capture_rpc.py",
+      "novaOS/user/novaauth/autorite_qemu/test_detenteurs.py",
+      "novaOS/user/novaauth/autorite_qemu/test_exec_banc.py",
+      "novaOS/user/novaauth/autorite_qemu/test_exec_resources.py",
+      "novaOS/user/novaauth/autorite_qemu/test_mutation_rpc.py",
+      "novaOS/user/novaauth/autorite_qemu/test_recuperation.py",
+      "novaOS/user/novaauth/autorite_qemu/test_reprise.py"
+    ],
+    "measured_08B": [],
+    "mode": "100644",
+    "owner": "NovaAuth",
+    "reason": "Python lab module, explicit test selection or standalone helper, synthetic inputs only",
+    "required_features": null,
+    "restoration": "independent 08A delivery restored for 08C",
+    "sha256": "435632a48a7c4147dd76e5d4fd627c742b93ee94a2bacc23d9b096ef357f9a5b",
+    "suspended": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "absent": 1,
+        "same": 8
+      }
+    }
+  },
+  "novaOS/user/novaauth/autorite_qemu/detenteur.py": {
+    "blob": "3fb4b5f32d2fb4e66e34cf526d9928c87e5ad9f6",
+    "bytes": 6886,
+    "commit": "f435bae92ba42df60faebb8021a97232b0546ce2",
+    "decision": "remove",
+    "direct": [
+      "novaOS/user/novaauth/autorite_qemu/acteurs_recuperation.py",
+      "novaOS/user/novaauth/autorite_qemu/detenteur_v2.py",
+      "novaOS/user/novaauth/autorite_qemu/test_detenteurs.py",
+      "novaOS/user/novaauth/autorite_qemu/test_detenteurs_v2.py"
+    ],
+    "embedded_lines": [],
+    "historical": "https://github.com/NaviStorm/NovaOS/blob/af302a9b0b63df88b9b808914c21ad4ffd4691de/novaOS/user/novaauth/autorite_qemu/detenteur.py",
+    "indirect": [
+      "novaOS/user/novaauth/autorite_qemu/auth_ciblee.py",
+      "novaOS/user/novaauth/autorite_qemu/cache_recuperation_qemu.py",
+      "novaOS/user/novaauth/autorite_qemu/exec_deux_vm.py",
+      "novaOS/user/novaauth/autorite_qemu/parcours_recuperation.py",
+      "novaOS/user/novaauth/autorite_qemu/recuperation_qemu.py",
+      "novaOS/user/novaauth/autorite_qemu/test_exec_banc.py",
+      "novaOS/user/novaauth/autorite_qemu/test_rpc_recuperation.py"
+    ],
+    "measured_08B": [],
+    "mode": "100644",
+    "owner": "NovaAuth",
+    "reason": "Python lab module, explicit test selection or standalone helper, synthetic inputs only",
+    "required_features": null,
+    "restoration": "independent 08A delivery restored for 08C",
+    "sha256": "ba1202739136a58fc6644a5100d4494852616d883289b7c7a7d748b50b71cad6",
+    "suspended": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "absent": 1,
+        "same": 8
+      }
+    }
+  },
+  "novaOS/user/novaauth/autorite_qemu/detenteur_v2.py": {
+    "blob": "204b97613ba188879400be9927c0e9a20ec25e11",
+    "bytes": 3923,
+    "commit": "f435bae92ba42df60faebb8021a97232b0546ce2",
+    "decision": "remove",
+    "direct": [
+      "novaOS/user/novaauth/autorite_qemu/acteurs_recuperation.py",
+      "novaOS/user/novaauth/autorite_qemu/test_detenteurs_v2.py"
+    ],
+    "embedded_lines": [],
+    "historical": "https://github.com/NaviStorm/NovaOS/blob/af302a9b0b63df88b9b808914c21ad4ffd4691de/novaOS/user/novaauth/autorite_qemu/detenteur_v2.py",
+    "indirect": [
+      "novaOS/user/novaauth/autorite_qemu/auth_ciblee.py",
+      "novaOS/user/novaauth/autorite_qemu/cache_recuperation_qemu.py",
+      "novaOS/user/novaauth/autorite_qemu/exec_deux_vm.py",
+      "novaOS/user/novaauth/autorite_qemu/parcours_recuperation.py",
+      "novaOS/user/novaauth/autorite_qemu/recuperation_qemu.py",
+      "novaOS/user/novaauth/autorite_qemu/test_exec_banc.py",
+      "novaOS/user/novaauth/autorite_qemu/test_rpc_recuperation.py"
+    ],
+    "measured_08B": [],
+    "mode": "100644",
+    "owner": "NovaAuth",
+    "reason": "Python lab module, explicit test selection or standalone helper, synthetic inputs only",
+    "required_features": null,
+    "restoration": "independent 08A delivery restored for 08C",
+    "sha256": "2d2d384693f5d03b0b069816a068c4624557f89813fe2a2295bfee1eb2ad8f03",
+    "suspended": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "absent": 1,
+        "same": 8
+      }
+    }
+  },
+  "novaOS/user/novaauth/autorite_qemu/exec_deux_vm.py": {
+    "blob": "4de94d9ad1b0fbb4678bd9d1e2167eee952fc2f1",
+    "bytes": 31690,
+    "decision": "retain",
+    "mode": "100644",
+    "owner": "NovaOS",
+    "reason": "system, policy, mixed test or profile input",
+    "sha256": "7cdc9927b2346a30f11381938a0fb9b3510e5e80079fe1bb7782830384d73181"
+  },
+  "novaOS/user/novaauth/autorite_qemu/exec_resources.py": {
+    "blob": "7e669b77e126ecdda9c4ff1abbe02e9259a61209",
+    "bytes": 10042,
+    "decision": "retain",
+    "mode": "100644",
+    "owner": "NovaOS",
+    "reason": "system, policy, mixed test or profile input",
+    "sha256": "bad7e76ec1f3a1184b514ff0b47bdaaa86cce6be07ab4fa6117c735a6c10b91b"
+  },
+  "novaOS/user/novaauth/autorite_qemu/exec_vm_debug.py": {
+    "blob": "d87793ba3450b555c4b9eea46ee7c0ab6b026e1b",
+    "bytes": 3682,
+    "decision": "retain",
+    "mode": "100644",
+    "owner": "NovaOS",
+    "reason": "system, policy, mixed test or profile input",
+    "sha256": "364dea7d424fd1bc55cabf125697dddd1c2cac8c839e12a89192577b264216ed"
+  },
+  "novaOS/user/novaauth/autorite_qemu/horloge_pause_qemu.py": {
+    "blob": "8ad4190ffe80d971544234779f3095ebeda92581",
+    "bytes": 2162,
+    "decision": "retain",
+    "mode": "100644",
+    "owner": "NovaOS",
+    "reason": "system, policy, mixed test or profile input",
+    "sha256": "95e5a1c589730b8f9a68e083313b53c419f43491a19eab7281a3b3b13e2640ff"
+  },
+  "novaOS/user/novaauth/autorite_qemu/horloge_qemu.py": {
+    "blob": "9d3fda02d600ec24c83fc673e7190633ac0d556d",
+    "bytes": 9539,
+    "decision": "retain",
+    "mode": "100644",
+    "owner": "NovaOS",
+    "reason": "system, policy, mixed test or profile input",
+    "sha256": "f4602c7cc1843ad3740e1345e6d2a828d465536b20e43beeae15f385e98134dd"
+  },
+  "novaOS/user/novaauth/autorite_qemu/lecture_tete.py": {
+    "blob": "0f968c1a8edba09839491e11cac9fa143a6530b4",
+    "bytes": 798,
+    "commit": "f435bae92ba42df60faebb8021a97232b0546ce2",
+    "decision": "remove",
+    "direct": [
+      "novaOS/user/novaauth/autorite_qemu/horloge_qemu.py",
+      "novaOS/user/novaauth/autorite_qemu/recuperation_qemu.py"
+    ],
+    "embedded_lines": [],
+    "historical": "https://github.com/NaviStorm/NovaOS/blob/af302a9b0b63df88b9b808914c21ad4ffd4691de/novaOS/user/novaauth/autorite_qemu/lecture_tete.py",
+    "indirect": [
+      "novaOS/user/novaauth/autorite_qemu/auth_ciblee.py",
+      "novaOS/user/novaauth/autorite_qemu/cache_recuperation_qemu.py",
+      "novaOS/user/novaauth/autorite_qemu/exec_deux_vm.py",
+      "novaOS/user/novaauth/autorite_qemu/parcours_recuperation.py",
+      "novaOS/user/novaauth/autorite_qemu/test_exec_banc.py"
+    ],
+    "measured_08B": [],
+    "mode": "100644",
+    "owner": "NovaAuth",
+    "reason": "Python lab module, explicit test selection or standalone helper, synthetic inputs only",
+    "required_features": null,
+    "restoration": "independent 08A delivery restored for 08C",
+    "sha256": "db13e08c683dea2c726c0b66293dea46347dba0aa5063d545925af2644e83f41",
+    "suspended": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "absent": 1,
+        "same": 8
+      }
+    }
+  },
+  "novaOS/user/novaauth/autorite_qemu/mutation_rpc.py": {
+    "blob": "3470b0d2874c208a3df6cb41667e87372ecc64bb",
+    "bytes": 1493,
+    "commit": "f435bae92ba42df60faebb8021a97232b0546ce2",
+    "decision": "remove",
+    "direct": [
+      "novaOS/user/novaauth/autorite_qemu/recuperation_qemu.py",
+      "novaOS/user/novaauth/autorite_qemu/test_mutation_rpc.py"
+    ],
+    "embedded_lines": [],
+    "historical": "https://github.com/NaviStorm/NovaOS/blob/af302a9b0b63df88b9b808914c21ad4ffd4691de/novaOS/user/novaauth/autorite_qemu/mutation_rpc.py",
+    "indirect": [
+      "novaOS/user/novaauth/autorite_qemu/auth_ciblee.py",
+      "novaOS/user/novaauth/autorite_qemu/cache_recuperation_qemu.py",
+      "novaOS/user/novaauth/autorite_qemu/exec_deux_vm.py",
+      "novaOS/user/novaauth/autorite_qemu/parcours_recuperation.py",
+      "novaOS/user/novaauth/autorite_qemu/test_exec_banc.py"
+    ],
+    "measured_08B": [],
+    "mode": "100644",
+    "owner": "NovaAuth",
+    "reason": "Python lab module, explicit test selection or standalone helper, synthetic inputs only",
+    "required_features": null,
+    "restoration": "independent 08A delivery restored for 08C",
+    "sha256": "433b39cf4bdeb79e18843e23258fffb5168fc4709262da0fca00eb6edf4298cf",
+    "suspended": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "absent": 1,
+        "same": 8
+      }
+    }
+  },
+  "novaOS/user/novaauth/autorite_qemu/parcours_recuperation.py": {
+    "blob": "1c2807fa8e784fc045894cd81961e6d4e366e40f",
+    "bytes": 8228,
+    "decision": "retain",
+    "mode": "100644",
+    "owner": "NovaOS",
+    "reason": "system, policy, mixed test or profile input",
+    "sha256": "c3b802909e443b86fa71b494a10388bcdcfffbf88b8cb1a7bbb0300ba3c17536"
+  },
+  "novaOS/user/novaauth/autorite_qemu/recuperation.py": {
+    "blob": "6c83c3cee07f3b26dddc41df403033181fdc4570",
+    "bytes": 22000,
+    "commit": "f435bae92ba42df60faebb8021a97232b0546ce2",
+    "decision": "remove",
+    "direct": [
+      "novaOS/user/novaauth/autorite_qemu/acteurs_recuperation.py",
+      "novaOS/user/novaauth/autorite_qemu/admission_exec.py",
+      "novaOS/user/novaauth/autorite_qemu/capture_rpc.py",
+      "novaOS/user/novaauth/autorite_qemu/detenteur.py",
+      "novaOS/user/novaauth/autorite_qemu/detenteur_v2.py",
+      "novaOS/user/novaauth/autorite_qemu/exec_deux_vm.py",
+      "novaOS/user/novaauth/autorite_qemu/parcours_recuperation.py",
+      "novaOS/user/novaauth/autorite_qemu/recuperation_qemu.py",
+      "novaOS/user/novaauth/autorite_qemu/rpc_recuperation.py",
+      "novaOS/user/novaauth/autorite_qemu/test_capture_rpc.py",
+      "novaOS/user/novaauth/autorite_qemu/test_cles_recuperation.py",
+      "novaOS/user/novaauth/autorite_qemu/test_detenteurs.py",
+      "novaOS/user/novaauth/autorite_qemu/test_detenteurs_v2.py",
+      "novaOS/user/novaauth/autorite_qemu/test_recuperation.py",
+      "novaOS/user/novaauth/autorite_qemu/test_rpc_recuperation.py"
+    ],
+    "embedded_lines": [],
+    "historical": "https://github.com/NaviStorm/NovaOS/blob/af302a9b0b63df88b9b808914c21ad4ffd4691de/novaOS/user/novaauth/autorite_qemu/recuperation.py",
+    "indirect": [
+      "novaOS/user/novaauth/autorite_qemu/admission_rpc.py",
+      "novaOS/user/novaauth/autorite_qemu/auth_ciblee.py",
+      "novaOS/user/novaauth/autorite_qemu/cache_recuperation_qemu.py",
+      "novaOS/user/novaauth/autorite_qemu/cles_recuperation.py",
+      "novaOS/user/novaauth/autorite_qemu/exec_resources.py",
+      "novaOS/user/novaauth/autorite_qemu/exec_vm_debug.py",
+      "novaOS/user/novaauth/autorite_qemu/horloge_qemu.py",
+      "novaOS/user/novaauth/autorite_qemu/lecture_tete.py",
+      "novaOS/user/novaauth/autorite_qemu/mutation_rpc.py",
+      "novaOS/user/novaauth/autorite_qemu/reprise.py",
+      "novaOS/user/novaauth/autorite_qemu/test_admission_exec.py",
+      "novaOS/user/novaauth/autorite_qemu/test_exec_banc.py",
+      "novaOS/user/novaauth/autorite_qemu/test_exec_resources.py",
+      "novaOS/user/novaauth/autorite_qemu/test_mutation_rpc.py",
+      "novaOS/user/novaauth/autorite_qemu/test_reprise.py"
+    ],
+    "measured_08B": [],
+    "mode": "100644",
+    "owner": "NovaAuth",
+    "reason": "Python lab module, explicit test selection or standalone helper, synthetic inputs only",
+    "required_features": null,
+    "restoration": "independent 08A delivery restored for 08C",
+    "sha256": "6b54477c5a79b2758c91cda4cb06e2f6e74ede7616517b466b7081bdd56789d8",
+    "suspended": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "absent": 1,
+        "same": 8
+      }
+    }
+  },
+  "novaOS/user/novaauth/autorite_qemu/recuperation_qemu.py": {
+    "blob": "147bc5f805804e993667323599715760c7fb720d",
+    "bytes": 36672,
+    "decision": "retain",
+    "mode": "100644",
+    "owner": "NovaOS",
+    "reason": "system, policy, mixed test or profile input",
+    "sha256": "bad423d6e8307d37d146b8a4f78bbed05b7dee3ee3d89ba61dd4c6c8bbedbf27"
+  },
+  "novaOS/user/novaauth/autorite_qemu/reprise.py": {
+    "blob": "893b0a713adc7912ad1537f21f85dc82bd75067b",
+    "bytes": 13677,
+    "commit": "f435bae92ba42df60faebb8021a97232b0546ce2",
+    "decision": "remove",
+    "direct": [
+      "novaOS/user/novaauth/autorite_qemu/admission_exec.py",
+      "novaOS/user/novaauth/autorite_qemu/admission_rpc.py",
+      "novaOS/user/novaauth/autorite_qemu/auth_ciblee.py",
+      "novaOS/user/novaauth/autorite_qemu/cache_recuperation_qemu.py",
+      "novaOS/user/novaauth/autorite_qemu/capture_rpc.py",
+      "novaOS/user/novaauth/autorite_qemu/cles_recuperation.py",
+      "novaOS/user/novaauth/autorite_qemu/detenteur.py",
+      "novaOS/user/novaauth/autorite_qemu/detenteur_v2.py",
+      "novaOS/user/novaauth/autorite_qemu/exec_deux_vm.py",
+      "novaOS/user/novaauth/autorite_qemu/exec_resources.py",
+      "novaOS/user/novaauth/autorite_qemu/exec_vm_debug.py",
+      "novaOS/user/novaauth/autorite_qemu/lecture_tete.py",
+      "novaOS/user/novaauth/autorite_qemu/mutation_rpc.py",
+      "novaOS/user/novaauth/autorite_qemu/parcours_recuperation.py",
+      "novaOS/user/novaauth/autorite_qemu/recuperation.py",
+      "novaOS/user/novaauth/autorite_qemu/recuperation_qemu.py",
+      "novaOS/user/novaauth/autorite_qemu/rpc_recuperation.py",
+      "novaOS/user/novaauth/autorite_qemu/test_admission_exec.py",
+      "novaOS/user/novaauth/autorite_qemu/test_detenteurs.py",
+      "novaOS/user/novaauth/autorite_qemu/test_exec_banc.py",
+      "novaOS/user/novaauth/autorite_qemu/test_exec_resources.py",
+      "novaOS/user/novaauth/autorite_qemu/test_mutation_rpc.py",
+      "novaOS/user/novaauth/autorite_qemu/test_recuperation.py",
+      "novaOS/user/novaauth/autorite_qemu/test_reprise.py"
+    ],
+    "embedded_lines": [],
+    "historical": "https://github.com/NaviStorm/NovaOS/blob/af302a9b0b63df88b9b808914c21ad4ffd4691de/novaOS/user/novaauth/autorite_qemu/reprise.py",
+    "indirect": [
+      "novaOS/user/novaauth/autorite_qemu/acteurs_recuperation.py",
+      "novaOS/user/novaauth/autorite_qemu/horloge_qemu.py",
+      "novaOS/user/novaauth/autorite_qemu/test_capture_rpc.py",
+      "novaOS/user/novaauth/autorite_qemu/test_cles_recuperation.py",
+      "novaOS/user/novaauth/autorite_qemu/test_detenteurs_v2.py",
+      "novaOS/user/novaauth/autorite_qemu/test_rpc_recuperation.py"
+    ],
+    "measured_08B": [],
+    "mode": "100644",
+    "owner": "NovaAuth",
+    "reason": "Python lab module, explicit test selection or standalone helper, synthetic inputs only",
+    "required_features": null,
+    "restoration": "independent 08A delivery restored for 08C",
+    "sha256": "bfa29a0b0a21bbdbcc8dc579fee0643b83f2a9f03389706e2fdc5bbbbfc5f9ab",
+    "suspended": {
+      "R2": {
+        "different": 2
+      },
+      "all": {
+        "absent": 1,
+        "different": 2,
+        "same": 6
+      }
+    }
+  },
+  "novaOS/user/novaauth/autorite_qemu/route_qemu.py": {
+    "blob": "e38a739c60be79ec87bbe381074fb9d3aba4a7a0",
+    "bytes": 3573,
+    "decision": "retain",
+    "mode": "100644",
+    "owner": "NovaOS",
+    "reason": "system, policy, mixed test or profile input",
+    "sha256": "86d3f8e857a39b029364d14369cc8cbafeec3ba3b7e27fc6543fedb8a6d84ad7"
+  },
+  "novaOS/user/novaauth/autorite_qemu/rpc_recuperation.py": {
+    "blob": "eddcbb4f76ee77d61149fa7f8e17225f313de1e5",
+    "bytes": 7982,
+    "commit": "f435bae92ba42df60faebb8021a97232b0546ce2",
+    "decision": "remove",
+    "direct": [
+      "novaOS/user/novaauth/autorite_qemu/exec_deux_vm.py",
+      "novaOS/user/novaauth/autorite_qemu/parcours_recuperation.py",
+      "novaOS/user/novaauth/autorite_qemu/recuperation_qemu.py",
+      "novaOS/user/novaauth/autorite_qemu/test_rpc_recuperation.py"
+    ],
+    "embedded_lines": [],
+    "historical": "https://github.com/NaviStorm/NovaOS/blob/af302a9b0b63df88b9b808914c21ad4ffd4691de/novaOS/user/novaauth/autorite_qemu/rpc_recuperation.py",
+    "indirect": [
+      "novaOS/user/novaauth/autorite_qemu/auth_ciblee.py",
+      "novaOS/user/novaauth/autorite_qemu/cache_recuperation_qemu.py",
+      "novaOS/user/novaauth/autorite_qemu/test_exec_banc.py"
+    ],
+    "measured_08B": [],
+    "mode": "100644",
+    "owner": "NovaAuth",
+    "reason": "Python lab module, explicit test selection or standalone helper, synthetic inputs only",
+    "required_features": null,
+    "restoration": "independent 08A delivery restored for 08C",
+    "sha256": "607d36867eaf3677d534cb6a1fde4159b9bc3874e0df3336f6efd3b88ca3c402",
+    "suspended": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "absent": 1,
+        "same": 8
+      }
+    }
+  },
+  "novaOS/user/novaauth/autorite_qemu/test_admission_exec.py": {
+    "blob": "bddc297f41fff2f2d4c55ee31a1ffdc21f1a3e78",
+    "bytes": 10645,
+    "commit": "f435bae92ba42df60faebb8021a97232b0546ce2",
+    "decision": "remove",
+    "direct": [],
+    "embedded_lines": [],
+    "historical": "https://github.com/NaviStorm/NovaOS/blob/af302a9b0b63df88b9b808914c21ad4ffd4691de/novaOS/user/novaauth/autorite_qemu/test_admission_exec.py",
+    "indirect": [],
+    "measured_08B": [],
+    "mode": "100644",
+    "owner": "NovaAuth",
+    "reason": "Python lab module, explicit test selection or standalone helper, synthetic inputs only",
+    "required_features": null,
+    "restoration": "independent 08A delivery restored for 08C",
+    "sha256": "1011099bc502f529707a6776c210610dd017dc8d4af55b8620eed4f69cb4e628",
+    "suspended": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "absent": 1,
+        "same": 8
+      }
+    }
+  },
+  "novaOS/user/novaauth/autorite_qemu/test_auth_records.py": {
+    "blob": "3ded170c9d2d6398139c906dca0e1e66ebc1f81c",
+    "bytes": 1176,
+    "decision": "retain",
+    "mode": "100644",
+    "owner": "NovaOS",
+    "reason": "system, policy, mixed test or profile input",
+    "sha256": "fcfb353d3b266d3116c99a5f5987571e385ccd97ec69743786907c96fe595813"
+  },
+  "novaOS/user/novaauth/autorite_qemu/test_capture_rpc.py": {
+    "blob": "91c99883a07541ae556716638630232df54ca1a2",
+    "bytes": 2456,
+    "commit": "f435bae92ba42df60faebb8021a97232b0546ce2",
+    "decision": "remove",
+    "direct": [],
+    "embedded_lines": [],
+    "historical": "https://github.com/NaviStorm/NovaOS/blob/af302a9b0b63df88b9b808914c21ad4ffd4691de/novaOS/user/novaauth/autorite_qemu/test_capture_rpc.py",
+    "indirect": [],
+    "measured_08B": [],
+    "mode": "100644",
+    "owner": "NovaAuth",
+    "reason": "Python lab module, explicit test selection or standalone helper, synthetic inputs only",
+    "required_features": null,
+    "restoration": "independent 08A delivery restored for 08C",
+    "sha256": "197e174d6a9fb9c4966badfb3b36757c3b12c80cc2e447b267c8d3696ca27934",
+    "suspended": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "absent": 1,
+        "same": 8
+      }
+    }
+  },
+  "novaOS/user/novaauth/autorite_qemu/test_cles_recuperation.py": {
+    "blob": "ac93f72c99cc5f80b6b9cbc1f50c1b93defa5a53",
+    "bytes": 5869,
+    "commit": "f435bae92ba42df60faebb8021a97232b0546ce2",
+    "decision": "remove",
+    "direct": [],
+    "embedded_lines": [],
+    "historical": "https://github.com/NaviStorm/NovaOS/blob/af302a9b0b63df88b9b808914c21ad4ffd4691de/novaOS/user/novaauth/autorite_qemu/test_cles_recuperation.py",
+    "indirect": [],
+    "measured_08B": [],
+    "mode": "100644",
+    "owner": "NovaAuth",
+    "reason": "Python lab module, explicit test selection or standalone helper, synthetic inputs only",
+    "required_features": null,
+    "restoration": "independent 08A delivery restored for 08C",
+    "sha256": "8d16837ce06011a50dc43723e42540f3c719f5042d26b9436102c9ff5f5fc74b",
+    "suspended": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "absent": 1,
+        "same": 8
+      }
+    }
+  },
+  "novaOS/user/novaauth/autorite_qemu/test_detenteurs.py": {
+    "blob": "9518088afc3e4e9bb457cada17a2222ed669a71f",
+    "bytes": 7193,
+    "commit": "f435bae92ba42df60faebb8021a97232b0546ce2",
+    "decision": "remove",
+    "direct": [
+      "novaOS/user/novaauth/autorite_qemu/test_detenteurs_v2.py"
+    ],
+    "embedded_lines": [],
+    "historical": "https://github.com/NaviStorm/NovaOS/blob/af302a9b0b63df88b9b808914c21ad4ffd4691de/novaOS/user/novaauth/autorite_qemu/test_detenteurs.py",
+    "indirect": [
+      "novaOS/user/novaauth/autorite_qemu/test_rpc_recuperation.py"
+    ],
+    "measured_08B": [],
+    "mode": "100644",
+    "owner": "NovaAuth",
+    "reason": "Python lab module, explicit test selection or standalone helper, synthetic inputs only",
+    "required_features": null,
+    "restoration": "independent 08A delivery restored for 08C",
+    "sha256": "4d6b51376130a112c026726e3b52fd3c873ea114dea9431edbe8b31521840ab3",
+    "suspended": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "absent": 1,
+        "same": 8
+      }
+    }
+  },
+  "novaOS/user/novaauth/autorite_qemu/test_detenteurs_v2.py": {
+    "blob": "95a99ec2120e687e25dd5f0386997dd7f8a59cf2",
+    "bytes": 7317,
+    "commit": "f435bae92ba42df60faebb8021a97232b0546ce2",
+    "decision": "remove",
+    "direct": [
+      "novaOS/user/novaauth/autorite_qemu/test_rpc_recuperation.py"
+    ],
+    "embedded_lines": [],
+    "historical": "https://github.com/NaviStorm/NovaOS/blob/af302a9b0b63df88b9b808914c21ad4ffd4691de/novaOS/user/novaauth/autorite_qemu/test_detenteurs_v2.py",
+    "indirect": [],
+    "measured_08B": [],
+    "mode": "100644",
+    "owner": "NovaAuth",
+    "reason": "Python lab module, explicit test selection or standalone helper, synthetic inputs only",
+    "required_features": null,
+    "restoration": "independent 08A delivery restored for 08C",
+    "sha256": "3aed05353b3bbc2386876279d10dde8eeaa4cf07eff826740ca0d7dfa50e074f",
+    "suspended": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "absent": 1,
+        "same": 8
+      }
+    }
+  },
+  "novaOS/user/novaauth/autorite_qemu/test_exec_banc.py": {
+    "blob": "7287be6e8349f19e1dc5c94b76278a5aeb58404e",
+    "bytes": 3850,
+    "decision": "retain",
+    "mode": "100644",
+    "owner": "NovaOS",
+    "reason": "system, policy, mixed test or profile input",
+    "sha256": "4edb15914429e7d8a64deb18d1ad9f5314c58df2093ae2e3f76f8021396359b1"
+  },
+  "novaOS/user/novaauth/autorite_qemu/test_exec_resources.py": {
+    "blob": "a0439e347f56ebf84f149a1486029bc36bc9f8c5",
+    "bytes": 6605,
+    "decision": "retain",
+    "mode": "100644",
+    "owner": "NovaOS",
+    "reason": "system, policy, mixed test or profile input",
+    "sha256": "287e8e8bee18a4a504bbaae595e903984191dee856b5a420806361d7010f4e29"
+  },
+  "novaOS/user/novaauth/autorite_qemu/test_horloge_pause_qemu.py": {
+    "blob": "55cd8e170c25ca399a80f4ff3dc159bd20ca7e56",
+    "bytes": 2108,
+    "decision": "retain",
+    "mode": "100644",
+    "owner": "NovaOS",
+    "reason": "system, policy, mixed test or profile input",
+    "sha256": "13f2ccaff4722aac5e2a32e984414b388e6bbba447b63c6bbaa54343641a6a71"
+  },
+  "novaOS/user/novaauth/autorite_qemu/test_ipc_deadline.py": {
+    "blob": "6550cd829aaaa233441f7ac34fa8da9b10bdd8dc",
+    "bytes": 828,
+    "decision": "retain",
+    "mode": "100644",
+    "owner": "NovaOS",
+    "reason": "system, policy, mixed test or profile input",
+    "sha256": "0cde8416f7d4e2a446ae67e3ef9f0e6e9c5a8451133322609cee6caf899acddc"
+  },
+  "novaOS/user/novaauth/autorite_qemu/test_mutation_rpc.py": {
+    "blob": "e0c3ad7131571614f84c47e7587b20e497442093",
+    "bytes": 1849,
+    "commit": "f435bae92ba42df60faebb8021a97232b0546ce2",
+    "decision": "remove",
+    "direct": [],
+    "embedded_lines": [],
+    "historical": "https://github.com/NaviStorm/NovaOS/blob/af302a9b0b63df88b9b808914c21ad4ffd4691de/novaOS/user/novaauth/autorite_qemu/test_mutation_rpc.py",
+    "indirect": [],
+    "measured_08B": [],
+    "mode": "100644",
+    "owner": "NovaAuth",
+    "reason": "Python lab module, explicit test selection or standalone helper, synthetic inputs only",
+    "required_features": null,
+    "restoration": "independent 08A delivery restored for 08C",
+    "sha256": "834d0dd5afa4c7e1b0aaf99e53dd3f01f3726f300a1ae1f029a0ee98a78456c2",
+    "suspended": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "absent": 1,
+        "same": 8
+      }
+    }
+  },
+  "novaOS/user/novaauth/autorite_qemu/test_recuperation.py": {
+    "blob": "b064d3b74427f7f3a3b2320254dcc013a7a9d699",
+    "bytes": 8191,
+    "commit": "f435bae92ba42df60faebb8021a97232b0546ce2",
+    "decision": "remove",
+    "direct": [
+      "novaOS/user/novaauth/autorite_qemu/test_capture_rpc.py",
+      "novaOS/user/novaauth/autorite_qemu/test_cles_recuperation.py"
+    ],
+    "embedded_lines": [],
+    "historical": "https://github.com/NaviStorm/NovaOS/blob/af302a9b0b63df88b9b808914c21ad4ffd4691de/novaOS/user/novaauth/autorite_qemu/test_recuperation.py",
+    "indirect": [],
+    "measured_08B": [],
+    "mode": "100644",
+    "owner": "NovaAuth",
+    "reason": "Python lab module, explicit test selection or standalone helper, synthetic inputs only",
+    "required_features": null,
+    "restoration": "independent 08A delivery restored for 08C",
+    "sha256": "ceee03876ef9e9307edd0ace745998ef120427e6c4f74d811f6d87bca9a666ef",
+    "suspended": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "absent": 1,
+        "same": 8
+      }
+    }
+  },
+  "novaOS/user/novaauth/autorite_qemu/test_reprise.py": {
+    "blob": "845e8c8f935de11c3c3d276225438ff3dcdce8b7",
+    "bytes": 9638,
+    "commit": "f435bae92ba42df60faebb8021a97232b0546ce2",
+    "decision": "remove",
+    "direct": [
+      "novaOS/user/novaauth/autorite_qemu/test_mutation_rpc.py"
+    ],
+    "embedded_lines": [],
+    "historical": "https://github.com/NaviStorm/NovaOS/blob/af302a9b0b63df88b9b808914c21ad4ffd4691de/novaOS/user/novaauth/autorite_qemu/test_reprise.py",
+    "indirect": [],
+    "measured_08B": [],
+    "mode": "100644",
+    "owner": "NovaAuth",
+    "reason": "Python lab module, explicit test selection or standalone helper, synthetic inputs only",
+    "required_features": null,
+    "restoration": "independent 08A delivery restored for 08C",
+    "sha256": "24bd63287fc751c952c54485a0703795844134a7acc1795c40766a38faf21680",
+    "suspended": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "absent": 1,
+        "same": 8
+      }
+    }
+  },
+  "novaOS/user/novaauth/autorite_qemu/test_rpc_recuperation.py": {
+    "blob": "687d39fe39b87066cf20b1c4864c2ea3fcacea4b",
+    "bytes": 3324,
+    "commit": "f435bae92ba42df60faebb8021a97232b0546ce2",
+    "decision": "remove",
+    "direct": [],
+    "embedded_lines": [],
+    "historical": "https://github.com/NaviStorm/NovaOS/blob/af302a9b0b63df88b9b808914c21ad4ffd4691de/novaOS/user/novaauth/autorite_qemu/test_rpc_recuperation.py",
+    "indirect": [],
+    "measured_08B": [],
+    "mode": "100644",
+    "owner": "NovaAuth",
+    "reason": "Python lab module, explicit test selection or standalone helper, synthetic inputs only",
+    "required_features": null,
+    "restoration": "independent 08A delivery restored for 08C",
+    "sha256": "9217955e288ed58cbf62f71411e88c3ab37d21e05a73a59c67fc8a5266b36a83",
+    "suspended": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "absent": 1,
+        "same": 8
+      }
+    }
+  },
+  "novaOS/user/novaauth/autorite_qemu/test_sonde_reference.py": {
+    "blob": "08554abfcd36d9013c5c026408a110b15c455a5b",
+    "bytes": 2982,
+    "decision": "retain",
+    "mode": "100644",
+    "owner": "NovaOS",
+    "reason": "system, policy, mixed test or profile input",
+    "sha256": "6c67f8b8cdc6520b6bd8fa71074c7a1868a4b243ef319e7e4a3bf64da575be46"
+  },
+  "novaOS/user/novaauth/autorite_qemu/vecteur_recuperation.py": {
+    "blob": "01840bb873cf0f0055aadcbbc54ce3fff1ed4301",
+    "bytes": 4736,
+    "commit": "f435bae92ba42df60faebb8021a97232b0546ce2",
+    "decision": "remove",
+    "direct": [
+      "novaOS/user/novaauth/autorite_qemu/test_detenteurs.py",
+      "novaOS/user/novaauth/autorite_qemu/test_detenteurs_v2.py"
+    ],
+    "embedded_lines": [],
+    "historical": "https://github.com/NaviStorm/NovaOS/blob/af302a9b0b63df88b9b808914c21ad4ffd4691de/novaOS/user/novaauth/autorite_qemu/vecteur_recuperation.py",
+    "indirect": [
+      "novaOS/user/novaauth/autorite_qemu/test_rpc_recuperation.py"
+    ],
+    "measured_08B": [],
+    "mode": "100644",
+    "owner": "NovaAuth",
+    "reason": "Python lab module, explicit test selection or standalone helper, synthetic inputs only",
+    "required_features": null,
+    "restoration": "independent 08A delivery restored for 08C",
+    "sha256": "e7a278e88c1717144edb8e54894f2637f48c8e39cf234cbb7e46f7a4c53b8f33",
+    "suspended": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "absent": 1,
+        "same": 8
+      }
+    }
+  },
+  "novaOS/user/novaauth/examples/exec_admission_volume.rs": {
+    "blob": "f45523a86dff76f3fdec9dcb219126e4034832e8",
+    "bytes": 3854,
+    "commit": "f435bae92ba42df60faebb8021a97232b0546ce2",
+    "decision": "remove",
+    "direct": [
+      "novaOS/user/novaauth/Cargo.toml"
+    ],
+    "embedded_lines": [],
+    "historical": "https://github.com/NaviStorm/NovaOS/blob/af302a9b0b63df88b9b808914c21ad4ffd4691de/novaOS/user/novaauth/examples/exec_admission_volume.rs",
+    "indirect": [
+      "novaOS/boot/diagnostic-5e/Cargo.toml",
+      "novaOS/boot/diagnostic-5e/regression.sh",
+      "novaOS/boot/diagnostic-5r/Cargo.toml",
+      "novaOS/boot/diagnostic-5w/Cargo.toml",
+      "novaOS/boot/live-5z/Cargo.toml",
+      "novaOS/kernel/Cargo.toml",
+      "novaOS/kernel/build.rs",
+      "novaOS/libs/catalogue-pilotes/Cargo.toml",
+      "novaOS/libs/gestionnaire-pilotes/Cargo.toml",
+      "novaOS/tests/killer_e2400/Cargo.toml",
+      "novaOS/user/gestionnaire-4d/Cargo.toml",
+      "novaOS/user/novaauth/service/Cargo.toml",
+      "novaOS/user/novafs/Cargo.toml"
+    ],
+    "measured_08B": [],
+    "mode": "100644",
+    "owner": "NovaAuth",
+    "reason": "Cargo test or example discovery, respect declared feature gates",
+    "required_features": null,
+    "restoration": "independent 08A delivery restored for 08C",
+    "sha256": "282a425f9a9c3bfa3d5cac484a79560574e3ca16198fc35f4588a46344775102",
+    "suspended": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "absent": 1,
+        "same": 8
+      }
+    }
+  },
+  "novaOS/user/novaauth/examples/exec_volume.rs": {
+    "blob": "5cd182ecc48e9ed3172384bf77d44ff9d6ee67d7",
+    "bytes": 8234,
+    "commit": "f435bae92ba42df60faebb8021a97232b0546ce2",
+    "decision": "remove",
+    "direct": [
+      "novaOS/user/novaauth/Cargo.toml"
+    ],
+    "embedded_lines": [],
+    "historical": "https://github.com/NaviStorm/NovaOS/blob/af302a9b0b63df88b9b808914c21ad4ffd4691de/novaOS/user/novaauth/examples/exec_volume.rs",
+    "indirect": [
+      "novaOS/boot/diagnostic-5e/Cargo.toml",
+      "novaOS/boot/diagnostic-5e/regression.sh",
+      "novaOS/boot/diagnostic-5r/Cargo.toml",
+      "novaOS/boot/diagnostic-5w/Cargo.toml",
+      "novaOS/boot/live-5z/Cargo.toml",
+      "novaOS/kernel/Cargo.toml",
+      "novaOS/kernel/build.rs",
+      "novaOS/libs/catalogue-pilotes/Cargo.toml",
+      "novaOS/libs/gestionnaire-pilotes/Cargo.toml",
+      "novaOS/tests/killer_e2400/Cargo.toml",
+      "novaOS/user/gestionnaire-4d/Cargo.toml",
+      "novaOS/user/novaauth/service/Cargo.toml",
+      "novaOS/user/novafs/Cargo.toml"
+    ],
+    "measured_08B": [],
+    "mode": "100644",
+    "owner": "NovaAuth",
+    "reason": "Cargo test or example discovery, respect declared feature gates",
+    "required_features": null,
+    "restoration": "independent 08A delivery restored for 08C",
+    "sha256": "1278f9c4256cd2e7d324e1d5abd165882f65fbadce99f96dc7a96a59832e1f4c",
+    "suspended": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "absent": 1,
+        "same": 8
+      }
+    }
+  },
+  "novaOS/user/novaauth/examples/policy_volume.rs": {
+    "blob": "173f2da3671f3701097dc84ca096ed0df6ca1091",
+    "bytes": 10041,
+    "commit": "f435bae92ba42df60faebb8021a97232b0546ce2",
+    "decision": "remove",
+    "direct": [
+      "novaOS/user/novaauth/Cargo.toml"
+    ],
+    "embedded_lines": [],
+    "historical": "https://github.com/NaviStorm/NovaOS/blob/af302a9b0b63df88b9b808914c21ad4ffd4691de/novaOS/user/novaauth/examples/policy_volume.rs",
+    "indirect": [
+      "novaOS/boot/diagnostic-5e/Cargo.toml",
+      "novaOS/boot/diagnostic-5e/regression.sh",
+      "novaOS/boot/diagnostic-5r/Cargo.toml",
+      "novaOS/boot/diagnostic-5w/Cargo.toml",
+      "novaOS/boot/live-5z/Cargo.toml",
+      "novaOS/kernel/Cargo.toml",
+      "novaOS/kernel/build.rs",
+      "novaOS/libs/catalogue-pilotes/Cargo.toml",
+      "novaOS/libs/gestionnaire-pilotes/Cargo.toml",
+      "novaOS/tests/killer_e2400/Cargo.toml",
+      "novaOS/user/gestionnaire-4d/Cargo.toml",
+      "novaOS/user/novaauth/service/Cargo.toml",
+      "novaOS/user/novafs/Cargo.toml"
+    ],
+    "measured_08B": [],
+    "mode": "100644",
+    "owner": "NovaAuth",
+    "reason": "Cargo test or example discovery, respect declared feature gates",
+    "required_features": null,
+    "restoration": "independent 08A delivery restored for 08C",
+    "sha256": "47ee018ff9ec3836dcba86063db6fa45910394c33776a453c38cd357b460c58e",
+    "suspended": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "same": 9
+      }
+    }
+  },
+  "novaOS/user/novaauth/examples/recovery_inspect.rs": {
+    "blob": "fbab53e166edf0dd7e178809dc80cdb723c15587",
+    "bytes": 2331,
+    "commit": "f435bae92ba42df60faebb8021a97232b0546ce2",
+    "decision": "remove",
+    "direct": [
+      "novaOS/user/novaauth/Cargo.toml"
+    ],
+    "embedded_lines": [],
+    "historical": "https://github.com/NaviStorm/NovaOS/blob/af302a9b0b63df88b9b808914c21ad4ffd4691de/novaOS/user/novaauth/examples/recovery_inspect.rs",
+    "indirect": [
+      "novaOS/boot/diagnostic-5e/Cargo.toml",
+      "novaOS/boot/diagnostic-5e/regression.sh",
+      "novaOS/boot/diagnostic-5r/Cargo.toml",
+      "novaOS/boot/diagnostic-5w/Cargo.toml",
+      "novaOS/boot/live-5z/Cargo.toml",
+      "novaOS/kernel/Cargo.toml",
+      "novaOS/kernel/build.rs",
+      "novaOS/libs/catalogue-pilotes/Cargo.toml",
+      "novaOS/libs/gestionnaire-pilotes/Cargo.toml",
+      "novaOS/tests/killer_e2400/Cargo.toml",
+      "novaOS/user/gestionnaire-4d/Cargo.toml",
+      "novaOS/user/novaauth/service/Cargo.toml",
+      "novaOS/user/novafs/Cargo.toml"
+    ],
+    "measured_08B": [],
+    "mode": "100644",
+    "owner": "NovaAuth",
+    "reason": "Cargo test or example discovery, respect declared feature gates",
+    "required_features": null,
+    "restoration": "independent 08A delivery restored for 08C",
+    "sha256": "aea9a48e22d5d4ff68e0578aa92a1ea51a7affe559bbd5821b187693eacbcd80",
+    "suspended": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "absent": 1,
+        "same": 8
+      }
+    }
+  },
+  "novaOS/user/novaauth/examples/recovery_vfs_volume.rs": {
+    "blob": "d6572624e2b675ecb82530ac2478a12938dadf36",
+    "bytes": 5073,
+    "commit": "f435bae92ba42df60faebb8021a97232b0546ce2",
+    "decision": "remove",
+    "direct": [
+      "novaOS/user/novaauth/Cargo.toml"
+    ],
+    "embedded_lines": [],
+    "historical": "https://github.com/NaviStorm/NovaOS/blob/af302a9b0b63df88b9b808914c21ad4ffd4691de/novaOS/user/novaauth/examples/recovery_vfs_volume.rs",
+    "indirect": [
+      "novaOS/boot/diagnostic-5e/Cargo.toml",
+      "novaOS/boot/diagnostic-5e/regression.sh",
+      "novaOS/boot/diagnostic-5r/Cargo.toml",
+      "novaOS/boot/diagnostic-5w/Cargo.toml",
+      "novaOS/boot/live-5z/Cargo.toml",
+      "novaOS/kernel/Cargo.toml",
+      "novaOS/kernel/build.rs",
+      "novaOS/libs/catalogue-pilotes/Cargo.toml",
+      "novaOS/libs/gestionnaire-pilotes/Cargo.toml",
+      "novaOS/tests/killer_e2400/Cargo.toml",
+      "novaOS/user/gestionnaire-4d/Cargo.toml",
+      "novaOS/user/novaauth/service/Cargo.toml",
+      "novaOS/user/novafs/Cargo.toml"
+    ],
+    "measured_08B": [],
+    "mode": "100644",
+    "owner": "NovaAuth",
+    "reason": "Cargo test or example discovery, respect declared feature gates",
+    "required_features": null,
+    "restoration": "independent 08A delivery restored for 08C",
+    "sha256": "6a257b408704f357e6f0b547bbcbfb5c8d54f33e220ab8f1caf2bd413b73d243",
+    "suspended": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "absent": 1,
+        "same": 8
+      }
+    }
+  },
+  "novaOS/user/novaauth/examples/recovery_volume.rs": {
+    "blob": "9307196e17d66698acc4b30dd47b998d8d4f2e34",
+    "bytes": 2619,
+    "commit": "f435bae92ba42df60faebb8021a97232b0546ce2",
+    "decision": "remove",
+    "direct": [
+      "novaOS/user/novaauth/Cargo.toml"
+    ],
+    "embedded_lines": [],
+    "historical": "https://github.com/NaviStorm/NovaOS/blob/af302a9b0b63df88b9b808914c21ad4ffd4691de/novaOS/user/novaauth/examples/recovery_volume.rs",
+    "indirect": [
+      "novaOS/boot/diagnostic-5e/Cargo.toml",
+      "novaOS/boot/diagnostic-5e/regression.sh",
+      "novaOS/boot/diagnostic-5r/Cargo.toml",
+      "novaOS/boot/diagnostic-5w/Cargo.toml",
+      "novaOS/boot/live-5z/Cargo.toml",
+      "novaOS/kernel/Cargo.toml",
+      "novaOS/kernel/build.rs",
+      "novaOS/libs/catalogue-pilotes/Cargo.toml",
+      "novaOS/libs/gestionnaire-pilotes/Cargo.toml",
+      "novaOS/tests/killer_e2400/Cargo.toml",
+      "novaOS/user/gestionnaire-4d/Cargo.toml",
+      "novaOS/user/novaauth/service/Cargo.toml",
+      "novaOS/user/novafs/Cargo.toml"
+    ],
+    "measured_08B": [],
+    "mode": "100644",
+    "owner": "NovaAuth",
+    "reason": "Cargo test or example discovery, respect declared feature gates",
+    "required_features": null,
+    "restoration": "independent 08A delivery restored for 08C",
+    "sha256": "85ce1d45c4087bc5a8fe84f26fd7f7a21e314d8d30158d2d9b0351606fd0760c",
+    "suspended": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "absent": 1,
+        "same": 8
+      }
+    }
+  },
+  "novaOS/user/novaauth/examples/relire_dossier.rs": {
+    "blob": "1a2d87ae7683832f26a5d8c04c19803bd4226f7c",
+    "bytes": 3007,
+    "commit": "f435bae92ba42df60faebb8021a97232b0546ce2",
+    "decision": "remove",
+    "direct": [
+      "novaOS/user/novaauth/Cargo.toml"
+    ],
+    "embedded_lines": [],
+    "historical": "https://github.com/NaviStorm/NovaOS/blob/af302a9b0b63df88b9b808914c21ad4ffd4691de/novaOS/user/novaauth/examples/relire_dossier.rs",
+    "indirect": [
+      "novaOS/boot/diagnostic-5e/Cargo.toml",
+      "novaOS/boot/diagnostic-5e/regression.sh",
+      "novaOS/boot/diagnostic-5r/Cargo.toml",
+      "novaOS/boot/diagnostic-5w/Cargo.toml",
+      "novaOS/boot/live-5z/Cargo.toml",
+      "novaOS/kernel/Cargo.toml",
+      "novaOS/kernel/build.rs",
+      "novaOS/libs/catalogue-pilotes/Cargo.toml",
+      "novaOS/libs/gestionnaire-pilotes/Cargo.toml",
+      "novaOS/tests/killer_e2400/Cargo.toml",
+      "novaOS/user/gestionnaire-4d/Cargo.toml",
+      "novaOS/user/novaauth/service/Cargo.toml",
+      "novaOS/user/novafs/Cargo.toml"
+    ],
+    "measured_08B": [],
+    "mode": "100644",
+    "owner": "NovaAuth",
+    "reason": "Cargo test or example discovery, respect declared feature gates",
+    "required_features": null,
+    "restoration": "independent 08A delivery restored for 08C",
+    "sha256": "ef6b43e6a7c640daf500ed41c0bdd7dd47e6982587f618ae16fe3ce7477f5d70",
+    "suspended": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "same": 9
+      }
+    }
+  },
+  "novaOS/user/novaauth/examples/relire_interruption.rs": {
+    "blob": "5c330f7a9e0a64f7d8979840951e3d38d5e97eff",
+    "bytes": 1120,
+    "commit": "f435bae92ba42df60faebb8021a97232b0546ce2",
+    "decision": "remove",
+    "direct": [
+      "novaOS/user/novaauth/Cargo.toml"
+    ],
+    "embedded_lines": [],
+    "historical": "https://github.com/NaviStorm/NovaOS/blob/af302a9b0b63df88b9b808914c21ad4ffd4691de/novaOS/user/novaauth/examples/relire_interruption.rs",
+    "indirect": [
+      "novaOS/boot/diagnostic-5e/Cargo.toml",
+      "novaOS/boot/diagnostic-5e/regression.sh",
+      "novaOS/boot/diagnostic-5r/Cargo.toml",
+      "novaOS/boot/diagnostic-5w/Cargo.toml",
+      "novaOS/boot/live-5z/Cargo.toml",
+      "novaOS/kernel/Cargo.toml",
+      "novaOS/kernel/build.rs",
+      "novaOS/libs/catalogue-pilotes/Cargo.toml",
+      "novaOS/libs/gestionnaire-pilotes/Cargo.toml",
+      "novaOS/tests/killer_e2400/Cargo.toml",
+      "novaOS/user/gestionnaire-4d/Cargo.toml",
+      "novaOS/user/novaauth/service/Cargo.toml",
+      "novaOS/user/novafs/Cargo.toml"
+    ],
+    "measured_08B": [],
+    "mode": "100644",
+    "owner": "NovaAuth",
+    "reason": "Cargo test or example discovery, respect declared feature gates",
+    "required_features": null,
+    "restoration": "independent 08A delivery restored for 08C",
+    "sha256": "56eb18ee8f3e578c68d3692d3bb41287a4e371a4fc733fff27226393cf12560e",
+    "suspended": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "same": 9
+      }
+    }
+  },
+  "novaOS/user/novaauth/examples/relire_sessions.rs": {
+    "blob": "f74e7b5d8776af951f46f575050ffd86014f86f3",
+    "bytes": 2723,
+    "commit": "f435bae92ba42df60faebb8021a97232b0546ce2",
+    "decision": "remove",
+    "direct": [
+      "novaOS/user/novaauth/Cargo.toml"
+    ],
+    "embedded_lines": [],
+    "historical": "https://github.com/NaviStorm/NovaOS/blob/af302a9b0b63df88b9b808914c21ad4ffd4691de/novaOS/user/novaauth/examples/relire_sessions.rs",
+    "indirect": [
+      "novaOS/boot/diagnostic-5e/Cargo.toml",
+      "novaOS/boot/diagnostic-5e/regression.sh",
+      "novaOS/boot/diagnostic-5r/Cargo.toml",
+      "novaOS/boot/diagnostic-5w/Cargo.toml",
+      "novaOS/boot/live-5z/Cargo.toml",
+      "novaOS/kernel/Cargo.toml",
+      "novaOS/kernel/build.rs",
+      "novaOS/libs/catalogue-pilotes/Cargo.toml",
+      "novaOS/libs/gestionnaire-pilotes/Cargo.toml",
+      "novaOS/tests/killer_e2400/Cargo.toml",
+      "novaOS/user/gestionnaire-4d/Cargo.toml",
+      "novaOS/user/novaauth/service/Cargo.toml",
+      "novaOS/user/novafs/Cargo.toml"
+    ],
+    "measured_08B": [],
+    "mode": "100644",
+    "owner": "NovaAuth",
+    "reason": "Cargo test or example discovery, respect declared feature gates",
+    "required_features": null,
+    "restoration": "independent 08A delivery restored for 08C",
+    "sha256": "b192ee590c91d2286b14871948292f2000e5fb823e084d5bb4b16f85a1f31b1a",
+    "suspended": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "same": 9
+      }
+    }
+  },
+  "novaOS/user/novaauth/lab/guest.rs": {
+    "blob": "bade761210606b42f8bcddd1b24960944da6dd50",
+    "bytes": 11052,
+    "decision": "retain",
+    "mode": "100644",
+    "owner": "NovaOS",
+    "reason": "system, policy, mixed test or profile input",
+    "sha256": "7f02f80a208095cbe459fd80ff79905ec60a9940d3b98791715b8f58633f9cc5"
+  },
+  "novaOS/user/novaauth/lab/qemu.py": {
+    "blob": "920305e9ca21e8794298c3c12262c700219e6d70",
+    "bytes": 6624,
+    "decision": "retain",
+    "mode": "100644",
+    "owner": "NovaOS",
+    "reason": "system, policy, mixed test or profile input",
+    "sha256": "77430ef87e1f7885cafa8b8dfa16ec1c4a1a404ee01152f58fd909f60acaccb0"
+  },
+  "novaOS/user/novaauth/recuperation/Cargo.lock": {
+    "blob": "60d8ace416f745152aba11210fa22f1f321b3f4b",
+    "bytes": 11930,
+    "commit": "f435bae92ba42df60faebb8021a97232b0546ce2",
+    "decision": "remove",
+    "direct": [
+      "novaOS/user/novaauth/recuperation/Cargo.toml"
+    ],
+    "embedded_lines": [],
+    "historical": "https://github.com/NaviStorm/NovaOS/blob/af302a9b0b63df88b9b808914c21ad4ffd4691de/novaOS/user/novaauth/recuperation/Cargo.lock",
+    "indirect": [
+      "novaOS/user/novaauth/service/Cargo.toml"
+    ],
+    "measured_08B": [],
+    "mode": "100644",
+    "owner": "NovaAuth",
+    "reason": "Preserve the independent Cargo root and its lock in the assembly",
+    "required_features": null,
+    "restoration": "independent 08A delivery restored for 08C",
+    "sha256": "cfd3d55d8d2f963fe22098be486d16693abd20edd7889db87fdd5b95906f6fbc",
+    "suspended": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "absent": 1,
+        "same": 8
+      }
+    }
+  },
+  "novaOS/user/novaauth/recuperation/Cargo.toml": {
+    "blob": "30b24d02eae1a82f9e16893445151e8a04bb44ac",
+    "bytes": 994,
+    "commit": "f435bae92ba42df60faebb8021a97232b0546ce2",
+    "decision": "remove",
+    "direct": [
+      "novaOS/user/novaauth/service/Cargo.toml"
+    ],
+    "embedded_lines": [],
+    "historical": "https://github.com/NaviStorm/NovaOS/blob/af302a9b0b63df88b9b808914c21ad4ffd4691de/novaOS/user/novaauth/recuperation/Cargo.toml",
+    "indirect": [],
+    "measured_08B": [],
+    "mode": "100644",
+    "owner": "NovaAuth",
+    "reason": "Preserve the independent Cargo root and its lock in the assembly",
+    "required_features": null,
+    "restoration": "independent 08A delivery restored for 08C",
+    "sha256": "5a6b8a8dc6f791146e95ef2b0a6a371272d884623a41a11656af5b33b3323c52",
+    "suspended": {
+      "R2": {
+        "different": 2
+      },
+      "all": {
+        "absent": 1,
+        "different": 2,
+        "same": 6
+      }
+    }
+  },
+  "novaOS/user/novaauth/recuperation/examples/capture.rs": {
+    "blob": "ecca74824922d910642721d405bcfd76d7fb2849",
+    "bytes": 2697,
+    "commit": "f435bae92ba42df60faebb8021a97232b0546ce2",
+    "decision": "remove",
+    "direct": [
+      "novaOS/user/novaauth/recuperation/Cargo.toml"
+    ],
+    "embedded_lines": [],
+    "historical": "https://github.com/NaviStorm/NovaOS/blob/af302a9b0b63df88b9b808914c21ad4ffd4691de/novaOS/user/novaauth/recuperation/examples/capture.rs",
+    "indirect": [
+      "novaOS/user/novaauth/service/Cargo.toml"
+    ],
+    "measured_08B": [],
+    "mode": "100644",
+    "owner": "NovaAuth",
+    "reason": "Recovery crate and its selected tests",
+    "required_features": null,
+    "restoration": "independent 08A delivery restored for 08C",
+    "sha256": "4797189c715f6879a90df8fc266b94818b0599b50f97f8754cae622f0bb79d6b",
+    "suspended": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "absent": 1,
+        "same": 8
+      }
+    }
+  },
+  "novaOS/user/novaauth/recuperation/examples/detenteur.rs": {
+    "blob": "518b99430a3841b851a7be1572ba842c58530daf",
+    "bytes": 6585,
+    "commit": "f435bae92ba42df60faebb8021a97232b0546ce2",
+    "decision": "remove",
+    "direct": [
+      "novaOS/user/novaauth/recuperation/Cargo.toml"
+    ],
+    "embedded_lines": [],
+    "historical": "https://github.com/NaviStorm/NovaOS/blob/af302a9b0b63df88b9b808914c21ad4ffd4691de/novaOS/user/novaauth/recuperation/examples/detenteur.rs",
+    "indirect": [
+      "novaOS/user/novaauth/service/Cargo.toml"
+    ],
+    "measured_08B": [],
+    "mode": "100644",
+    "owner": "NovaAuth",
+    "reason": "Recovery crate and its selected tests",
+    "required_features": null,
+    "restoration": "independent 08A delivery restored for 08C",
+    "sha256": "15483f24688176296d9950e9b28768d04dbd7bd796fe19167f43640d9d96b1a4",
+    "suspended": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "absent": 1,
+        "same": 8
+      }
+    }
+  },
+  "novaOS/user/novaauth/recuperation/src/activation.rs": {
+    "blob": "b1c3c8918ffe63da2eb79610e20ac995c4852fb1",
+    "bytes": 3250,
+    "commit": "f435bae92ba42df60faebb8021a97232b0546ce2",
+    "decision": "remove",
+    "direct": [
+      "novaOS/user/novaauth/recuperation/src/lib.rs"
+    ],
+    "embedded_lines": [],
+    "historical": "https://github.com/NaviStorm/NovaOS/blob/af302a9b0b63df88b9b808914c21ad4ffd4691de/novaOS/user/novaauth/recuperation/src/activation.rs",
+    "indirect": [
+      "novaOS/user/novaauth/recuperation/Cargo.toml",
+      "novaOS/user/novaauth/service/Cargo.toml"
+    ],
+    "measured_08B": [
+      "candidate/novaOS/build/auth08/target/aarch64-unknown-none-softfloat/release/libnovaos_recovery.d",
+      "candidate/novaOS/build/auth08/target/x86_64-unknown-none/release/libnovaos_recovery.d"
+    ],
+    "mode": "100644",
+    "owner": "NovaAuth",
+    "reason": "Recovery crate and its selected tests",
+    "required_features": null,
+    "restoration": "independent 08A delivery restored for 08C",
+    "sha256": "3e8f8d91e7ef4814555ae6b943171ee3cb7fe829cf0e6dbdc4c7bf0f9b6d180b",
+    "suspended": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "absent": 1,
+        "same": 8
+      }
+    }
+  },
+  "novaOS/user/novaauth/recuperation/src/context_v2.rs": {
+    "blob": "338eca2a0d7f996a48851f24bd415dc3a327eddd",
+    "bytes": 4809,
+    "commit": "f435bae92ba42df60faebb8021a97232b0546ce2",
+    "decision": "remove",
+    "direct": [
+      "novaOS/user/novaauth/recuperation/src/lib.rs"
+    ],
+    "embedded_lines": [],
+    "historical": "https://github.com/NaviStorm/NovaOS/blob/af302a9b0b63df88b9b808914c21ad4ffd4691de/novaOS/user/novaauth/recuperation/src/context_v2.rs",
+    "indirect": [
+      "novaOS/user/novaauth/recuperation/Cargo.toml",
+      "novaOS/user/novaauth/service/Cargo.toml"
+    ],
+    "measured_08B": [
+      "candidate/novaOS/build/auth08/target/aarch64-unknown-none-softfloat/release/libnovaos_recovery.d",
+      "candidate/novaOS/build/auth08/target/x86_64-unknown-none/release/libnovaos_recovery.d"
+    ],
+    "mode": "100644",
+    "owner": "NovaAuth",
+    "reason": "Recovery crate and its selected tests",
+    "required_features": null,
+    "restoration": "independent 08A delivery restored for 08C",
+    "sha256": "9499d350ebf6ebab8d89173121960e7ecc291bf6af1cd9c615fd7daab70f85c3",
+    "suspended": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "absent": 1,
+        "same": 8
+      }
+    }
+  },
+  "novaOS/user/novaauth/recuperation/src/exec_admission.rs": {
+    "blob": "ad7aae18da74d279f09ec6397b26361d2700d933",
+    "bytes": 3402,
+    "commit": "f435bae92ba42df60faebb8021a97232b0546ce2",
+    "decision": "remove",
+    "direct": [
+      "novaOS/user/novaauth/recuperation/src/lib.rs"
+    ],
+    "embedded_lines": [],
+    "historical": "https://github.com/NaviStorm/NovaOS/blob/af302a9b0b63df88b9b808914c21ad4ffd4691de/novaOS/user/novaauth/recuperation/src/exec_admission.rs",
+    "indirect": [
+      "novaOS/user/novaauth/recuperation/Cargo.toml",
+      "novaOS/user/novaauth/service/Cargo.toml"
+    ],
+    "measured_08B": [
+      "candidate/novaOS/build/auth08/target/aarch64-unknown-none-softfloat/release/libnovaos_recovery.d",
+      "candidate/novaOS/build/auth08/target/x86_64-unknown-none/release/libnovaos_recovery.d"
+    ],
+    "mode": "100644",
+    "owner": "NovaAuth",
+    "reason": "Recovery crate and its selected tests",
+    "required_features": null,
+    "restoration": "independent 08A delivery restored for 08C",
+    "sha256": "53167bab18277bf216494aefcdef93dd6c98b8cf6eba0c9168b5cd6323abb7fc",
+    "suspended": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "absent": 1,
+        "same": 8
+      }
+    }
+  },
+  "novaOS/user/novaauth/recuperation/src/framing.rs": {
+    "blob": "7488be5a989d7ed25ce0ef42b79e8c3982059793",
+    "bytes": 3321,
+    "commit": "f435bae92ba42df60faebb8021a97232b0546ce2",
+    "decision": "remove",
+    "direct": [
+      "novaOS/user/novaauth/recuperation/src/lib.rs"
+    ],
+    "embedded_lines": [],
+    "historical": "https://github.com/NaviStorm/NovaOS/blob/af302a9b0b63df88b9b808914c21ad4ffd4691de/novaOS/user/novaauth/recuperation/src/framing.rs",
+    "indirect": [
+      "novaOS/user/novaauth/recuperation/Cargo.toml",
+      "novaOS/user/novaauth/service/Cargo.toml"
+    ],
+    "measured_08B": [
+      "candidate/novaOS/build/auth08/target/aarch64-unknown-none-softfloat/release/libnovaos_recovery.d",
+      "candidate/novaOS/build/auth08/target/x86_64-unknown-none/release/libnovaos_recovery.d"
+    ],
+    "mode": "100644",
+    "owner": "NovaAuth",
+    "reason": "Recovery crate and its selected tests",
+    "required_features": null,
+    "restoration": "independent 08A delivery restored for 08C",
+    "sha256": "0e03dd8834accb8640ae3b30b27b7a7521dc973294c912048c61bf307b9107b3",
+    "suspended": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "absent": 1,
+        "same": 8
+      }
+    }
+  },
+  "novaOS/user/novaauth/recuperation/src/key_proof.rs": {
+    "blob": "c30eb9f8fd491ec81873049acb4c3e82dd5be715",
+    "bytes": 1842,
+    "commit": "f435bae92ba42df60faebb8021a97232b0546ce2",
+    "decision": "remove",
+    "direct": [
+      "novaOS/user/novaauth/recuperation/src/lib.rs"
+    ],
+    "embedded_lines": [],
+    "historical": "https://github.com/NaviStorm/NovaOS/blob/af302a9b0b63df88b9b808914c21ad4ffd4691de/novaOS/user/novaauth/recuperation/src/key_proof.rs",
+    "indirect": [
+      "novaOS/user/novaauth/recuperation/Cargo.toml",
+      "novaOS/user/novaauth/service/Cargo.toml"
+    ],
+    "measured_08B": [
+      "candidate/novaOS/build/auth08/target/aarch64-unknown-none-softfloat/release/libnovaos_recovery.d",
+      "candidate/novaOS/build/auth08/target/x86_64-unknown-none/release/libnovaos_recovery.d"
+    ],
+    "mode": "100644",
+    "owner": "NovaAuth",
+    "reason": "Recovery crate and its selected tests",
+    "required_features": null,
+    "restoration": "independent 08A delivery restored for 08C",
+    "sha256": "6d477e8489c7beb489a1b9586715834f377fedce4a0b0af42856bbd65702771d",
+    "suspended": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "absent": 1,
+        "same": 8
+      }
+    }
+  },
+  "novaOS/user/novaauth/recuperation/src/lib.rs": {
+    "blob": "f6fe4993a839174ab9670a63647567a21f0e1dd1",
+    "bytes": 19278,
+    "commit": "f435bae92ba42df60faebb8021a97232b0546ce2",
+    "decision": "remove",
+    "direct": [
+      "novaOS/user/novaauth/recuperation/Cargo.toml"
+    ],
+    "embedded_lines": [],
+    "historical": "https://github.com/NaviStorm/NovaOS/blob/af302a9b0b63df88b9b808914c21ad4ffd4691de/novaOS/user/novaauth/recuperation/src/lib.rs",
+    "indirect": [
+      "novaOS/user/novaauth/service/Cargo.toml"
+    ],
+    "measured_08B": [
+      "candidate/novaOS/build/auth08/target/aarch64-unknown-none-softfloat/release/libnovaos_recovery.d",
+      "candidate/novaOS/build/auth08/target/x86_64-unknown-none/release/libnovaos_recovery.d"
+    ],
+    "mode": "100644",
+    "owner": "NovaAuth",
+    "reason": "Recovery crate and its selected tests",
+    "required_features": null,
+    "restoration": "independent 08A delivery restored for 08C",
+    "sha256": "0721ede6f5c7f37b54aaa482fa1f132b7c050670ef6ab9be612669bf980bc216",
+    "suspended": {
+      "R2": {
+        "different": 2
+      },
+      "all": {
+        "absent": 1,
+        "different": 2,
+        "same": 6
+      }
+    }
+  },
+  "novaOS/user/novaauth/recuperation/src/request.rs": {
+    "blob": "7aac2aa3b7452c49291e3b40e539b7098ab35869",
+    "bytes": 2853,
+    "commit": "f435bae92ba42df60faebb8021a97232b0546ce2",
+    "decision": "remove",
+    "direct": [
+      "novaOS/user/novaauth/recuperation/src/lib.rs"
+    ],
+    "embedded_lines": [],
+    "historical": "https://github.com/NaviStorm/NovaOS/blob/af302a9b0b63df88b9b808914c21ad4ffd4691de/novaOS/user/novaauth/recuperation/src/request.rs",
+    "indirect": [
+      "novaOS/user/novaauth/recuperation/Cargo.toml",
+      "novaOS/user/novaauth/service/Cargo.toml"
+    ],
+    "measured_08B": [
+      "candidate/novaOS/build/auth08/target/aarch64-unknown-none-softfloat/release/libnovaos_recovery.d",
+      "candidate/novaOS/build/auth08/target/x86_64-unknown-none/release/libnovaos_recovery.d"
+    ],
+    "mode": "100644",
+    "owner": "NovaAuth",
+    "reason": "Recovery crate and its selected tests",
+    "required_features": null,
+    "restoration": "independent 08A delivery restored for 08C",
+    "sha256": "880b36b3ec67b7b28d2af0139eb399f699cada5568451f8c2b6575fbe5d89bc6",
+    "suspended": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "absent": 1,
+        "same": 8
+      }
+    }
+  },
+  "novaOS/user/novaauth/recuperation/tests/activation.rs": {
+    "blob": "ce62eff316a614d15202fabed57b0cc07e969413",
+    "bytes": 2632,
+    "decision": "retain",
+    "mode": "100644",
+    "owner": "NovaOS",
+    "reason": "reserved integrator witness",
+    "sha256": "8b6e89993689d9e537e1d173a9f773d633ed520fe4ae80394388159c0382812f"
+  },
+  "novaOS/user/novaauth/recuperation/tests/enveloppes.rs": {
+    "blob": "97ef123f2b68b830ea609f2d071f9f6134f9fa5b",
+    "bytes": 7617,
+    "decision": "retain",
+    "mode": "100644",
+    "owner": "NovaOS",
+    "reason": "reserved integrator witness",
+    "sha256": "f4655f4f27e98e4a5979cbc615148818b2c4ed44c004cd1e833ed54d7f411c88"
+  },
+  "novaOS/user/novaauth/recuperation/tests/exec_admission.rs": {
+    "blob": "e3203af4ad2bdc41a2e43753458c7d30827c4dc3",
+    "bytes": 2311,
+    "decision": "retain",
+    "mode": "100644",
+    "owner": "NovaOS",
+    "reason": "reserved integrator witness",
+    "sha256": "0e63555991907c9cff554ab220da30e4ed00ce936322f633e302126872a0610d"
+  },
+  "novaOS/user/novaauth/recuperation/tests/framing.rs": {
+    "blob": "312238a91393f762811ca784232d51c81b5e8f5c",
+    "bytes": 1782,
+    "commit": "f435bae92ba42df60faebb8021a97232b0546ce2",
+    "decision": "remove",
+    "direct": [
+      "novaOS/user/novaauth/recuperation/Cargo.toml"
+    ],
+    "embedded_lines": [],
+    "historical": "https://github.com/NaviStorm/NovaOS/blob/af302a9b0b63df88b9b808914c21ad4ffd4691de/novaOS/user/novaauth/recuperation/tests/framing.rs",
+    "indirect": [
+      "novaOS/user/novaauth/service/Cargo.toml"
+    ],
+    "measured_08B": [],
+    "mode": "100644",
+    "owner": "NovaAuth",
+    "reason": "Recovery crate and its selected tests",
+    "required_features": null,
+    "restoration": "independent 08A delivery restored for 08C",
+    "sha256": "2ef285023d4cc6831fbb21ae22474a81baf5a7c37dcc20496272548f5d02d702",
+    "suspended": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "absent": 1,
+        "same": 8
+      }
+    }
+  },
+  "novaOS/user/novaauth/recuperation/tests/protocole.rs": {
+    "blob": "0e91ba5e252db858d98b2704b898be204bf0cbf0",
+    "bytes": 7730,
+    "decision": "retain",
+    "mode": "100644",
+    "owner": "NovaOS",
+    "reason": "reserved integrator witness",
+    "sha256": "fedbecb79d637d725d181fa965a2ca13b5514d256190d33c331c767f4fe416ae"
+  },
+  "novaOS/user/novaauth/recuperation/tests/rfc9180.json": {
+    "blob": "285f63634de98593d752c330f47fcf5476732ef9",
+    "bytes": 1988,
+    "decision": "retain",
+    "mode": "100644",
+    "owner": "NovaOS",
+    "reason": "reserved integrator witness",
+    "sha256": "626322e7506f7c8036b67ab2a468563feebe6680adf114e15e6237029e8b786b"
+  },
+  "novaOS/user/novaauth/recuperation/tests/vecteurs.rs": {
+    "blob": "0394c2b650b0505149e015716a0309066157c0c3",
+    "bytes": 1488,
+    "decision": "retain",
+    "mode": "100644",
+    "owner": "NovaOS",
+    "reason": "reserved integrator witness",
+    "sha256": "68c024044c314877dda2a9d2fbabd18fa5a17c9a7cf9f340de1338f0837f1cbe"
+  },
+  "novaOS/user/novaauth/service/.gitignore": {
+    "blob": "b83d22266ac8aa2f8df2edef68082c789727841d",
+    "bytes": 9,
+    "decision": "retain",
+    "mode": "100644",
+    "owner": "NovaOS",
+    "reason": "system, policy, mixed test or profile input",
+    "sha256": "306fd52e74fca6746e12acc750f232de15e71da917756a1270d74c91f5eb7368"
+  },
+  "novaOS/user/novaauth/service/Cargo.lock": {
+    "blob": "02c87b44c46e14256c5f0a680c8c826f26fb676c",
+    "bytes": 26446,
+    "commit": "f435bae92ba42df60faebb8021a97232b0546ce2",
+    "decision": "remove",
+    "direct": [
+      "novaOS/user/novaauth/service/Cargo.toml"
+    ],
+    "embedded_lines": [],
+    "historical": "https://github.com/NaviStorm/NovaOS/blob/af302a9b0b63df88b9b808914c21ad4ffd4691de/novaOS/user/novaauth/service/Cargo.lock",
+    "indirect": [],
+    "measured_08B": [],
+    "mode": "100644",
+    "owner": "NovaAuth",
+    "reason": "Preserve the independent Cargo root and its lock in the assembly",
+    "required_features": null,
+    "restoration": "independent 08A delivery restored for 08C",
+    "sha256": "5f38e68dd27baf9bd8a62e214029ad1a52c94a0b7f49b23e0be26ba6f168ff2c",
+    "suspended": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "different": 1,
+        "same": 8
+      }
+    }
+  },
+  "novaOS/user/novaauth/service/Cargo.toml": {
+    "blob": "fe9393afcff0e55675e885fb9123c5bb95367c44",
+    "bytes": 2936,
+    "commit": "f435bae92ba42df60faebb8021a97232b0546ce2",
+    "decision": "remove",
+    "direct": [],
+    "embedded_lines": [],
+    "historical": "https://github.com/NaviStorm/NovaOS/blob/af302a9b0b63df88b9b808914c21ad4ffd4691de/novaOS/user/novaauth/service/Cargo.toml",
+    "indirect": [],
+    "measured_08B": [],
+    "mode": "100644",
+    "owner": "NovaAuth",
+    "reason": "Preserve the independent Cargo root and its lock in the assembly",
+    "required_features": null,
+    "restoration": "independent 08A delivery restored for 08C",
+    "sha256": "5f821e13165d0c97447309caa7c061bf47f2fe29b617ccc78d590328215bf677",
+    "suspended": {
+      "R2": {
+        "different": 2
+      },
+      "all": {
+        "different": 3,
+        "same": 6
+      }
+    }
+  },
+  "novaOS/user/novaauth/service/affichage_qemu.py": {
+    "blob": "aafe1d96566f8547229b7e0f6ffe05103ab743d7",
+    "bytes": 4531,
+    "decision": "retain",
+    "mode": "100644",
+    "owner": "NovaOS",
+    "reason": "system, policy, mixed test or profile input",
+    "sha256": "3c83bdf7ef18fc630eb59015bd1935f5fa3beec6db4149ff237af90af15f9226"
+  },
+  "novaOS/user/novaauth/service/auth_trace_profile.py": {
+    "blob": "dda369385dabd9c8df779159acbe7823d7fdd266",
+    "bytes": 2981,
+    "decision": "retain",
+    "mode": "100644",
+    "owner": "NovaOS",
+    "reason": "system, policy, mixed test or profile input",
+    "sha256": "c9fbe49f88ddf506a0b3d9396bc7aa1485e5381a37c8056762c0b5a3816d4009"
+  },
+  "novaOS/user/novaauth/service/bail.patch": {
+    "blob": "36efe8f6dbc01472373521a6c8fab00079ff8d8b",
+    "bytes": 4196,
+    "decision": "retain",
+    "mode": "100644",
+    "owner": "NovaOS",
+    "reason": "system, policy, mixed test or profile input",
+    "sha256": "ff4dcef6df65ce1e74da6fe8d7a2851d66643e2a8c61c2cefaf57982c19d0df6"
+  },
+  "novaOS/user/novaauth/service/bail_course_qemu.py": {
+    "blob": "73c86c1bd01fa7ae117d8910fc60046dc0df2e5b",
+    "bytes": 3467,
+    "decision": "retain",
+    "mode": "100644",
+    "owner": "NovaOS",
+    "reason": "system, policy, mixed test or profile input",
+    "sha256": "c2dee7c853b565862b71cab0e57b992ae7ccfed54431d32b16a80e84a4f072be"
+  },
+  "novaOS/user/novaauth/service/bail_qemu.py": {
+    "blob": "dc475b0eb215c66da65916412c8ad32983329b19",
+    "bytes": 9853,
+    "decision": "retain",
+    "mode": "100644",
+    "owner": "NovaOS",
+    "reason": "system, policy, mixed test or profile input",
+    "sha256": "d6a731334bb14386a2d5342b932c7bf902efb1db15d8f0f1edb2659dff63135b"
+  },
+  "novaOS/user/novaauth/service/budget-autorite.patch": {
+    "blob": "ccdb45371358801ad49a2121309ad76968a482be",
+    "bytes": 6741,
+    "decision": "retain",
+    "mode": "100644",
+    "owner": "NovaOS",
+    "reason": "system, policy, mixed test or profile input",
+    "sha256": "0b3ef54b311000ea06845fd0057f48146642efb41135c07dea82cf56d7c1b8c1"
+  },
+  "novaOS/user/novaauth/service/courtier_qemu.py": {
+    "blob": "c5da06ca380df5dd40bb91c8a616bc779c4adeeb",
+    "bytes": 4595,
+    "decision": "retain",
+    "mode": "100644",
+    "owner": "NovaOS",
+    "reason": "system, policy, mixed test or profile input",
+    "sha256": "decd8be323ded44f4aa5e7b8813004d54117d9834229355b85c8da259f813fc2"
+  },
+  "novaOS/user/novaauth/service/empreintes_iso.py": {
+    "blob": "ab24fec49d5deceb95758681dc2e53c21a9bb0d6",
+    "bytes": 1263,
+    "decision": "retain",
+    "mode": "100644",
+    "owner": "NovaOS",
+    "reason": "system, policy, mixed test or profile input",
+    "sha256": "b448d6b06f48e3ca1698fc3dd6240e552b545043fe32b4d472a4417a9a8750e7"
+  },
+  "novaOS/user/novaauth/service/exec_admission_launcher.rs": {
+    "blob": "65adb1b95e03251fb2410d3d719f6f2e2f57b44d",
+    "bytes": 968,
+    "decision": "retain",
+    "mode": "100644",
+    "owner": "NovaOS",
+    "reason": "system, policy, mixed test or profile input",
+    "sha256": "b30677a806d056dc2c017f546a103ad64907e05d0fe0969020ae97cc550e205a"
+  },
+  "novaOS/user/novaauth/service/exec_admission_profile.py": {
+    "blob": "a747f3140461a666321f64c713e5e5968a25908e",
+    "bytes": 18193,
+    "decision": "retain",
+    "mode": "100644",
+    "owner": "NovaOS",
+    "reason": "system, policy, mixed test or profile input",
+    "sha256": "61ea3abdbf45c3f04bf826c3d9fa76361e7a3c120540c37581f7ee401a9fda17"
+  },
+  "novaOS/user/novaauth/service/exec_package_read.rs": {
+    "blob": "94500335e62e4607779887753299849ce6fcf15d",
+    "bytes": 6997,
+    "decision": "retain",
+    "mode": "100644",
+    "owner": "NovaOS",
+    "reason": "system, policy, mixed test or profile input",
+    "sha256": "5f75d790bc7ad5cf07ebc81f1d7c3405aefc1203442406b66697d3c25d35dd2b"
+  },
+  "novaOS/user/novaauth/service/flux_qemu.py": {
+    "blob": "6330bf48889ae06db20699bedc9ef15c02117d19",
+    "bytes": 14250,
+    "decision": "retain",
+    "mode": "100644",
+    "owner": "NovaOS",
+    "reason": "system, policy, mixed test or profile input",
+    "sha256": "8133c8eee4d548e523a920d5d8d6deb4ceb045f1b42b602c131339dd1a35f838"
+  },
+  "novaOS/user/novaauth/service/horloge-signataire.patch": {
+    "blob": "e6b4663f3da571beffa7b9aa94ce2d5ef7fb0a93",
+    "bytes": 2500,
+    "decision": "retain",
+    "mode": "100644",
+    "owner": "NovaOS",
+    "reason": "system, policy, mixed test or profile input",
+    "sha256": "2cb2ce5c05398f5f73f4ac5bc6e9c78f41295f6695df017d65e8845d90412bea"
+  },
+  "novaOS/user/novaauth/service/incarnation-invite.patch": {
+    "blob": "0337b97bfed92001bdff7756d72f3333e8a285ce",
+    "bytes": 4434,
+    "decision": "retain",
+    "mode": "100644",
+    "owner": "NovaOS",
+    "reason": "system, policy, mixed test or profile input",
+    "sha256": "2f2e4b20a1e19be77903820bba23f37fd306b4a7b632d7da0d176083da6c6164"
+  },
+  "novaOS/user/novaauth/service/lancement.patch": {
+    "blob": "41f033713e77a11710b000e10cc51761079f94ef",
+    "bytes": 41733,
+    "decision": "retain",
+    "mode": "100644",
+    "owner": "NovaOS",
+    "reason": "system, policy, mixed test or profile input",
+    "sha256": "6028225f8c63c21bf64a131c66247d05006e37627adda1dba07d259f328c3304"
+  },
+  "novaOS/user/novaauth/service/launcher.rs": {
+    "blob": "9f6d7b185bfd5ad17a440e72de7c53ca62eaaae7",
+    "bytes": 6397,
+    "decision": "retain",
+    "mode": "100644",
+    "owner": "NovaOS",
+    "reason": "system, policy, mixed test or profile input",
+    "sha256": "9a788a55529f42d8c81382c3c0150b81ea773b1d0591a78d042993524f96d424"
+  },
+  "novaOS/user/novaauth/service/lecture-dossier.patch": {
+    "blob": "a3dfa0d9761d51c99a9ce8d01cfe3513a2cd2288",
+    "bytes": 3241,
+    "decision": "retain",
+    "mode": "100644",
+    "owner": "NovaOS",
+    "reason": "system, policy, mixed test or profile input",
+    "sha256": "11e4e754fe9cc4374e35c876e090fef14965aec5c05a8a4444521bfeaeb563f4"
+  },
+  "novaOS/user/novaauth/service/limine_hhdm_qemu.py": {
+    "blob": "2296d170ac3ae51eb5aaabfaf5db398f05db9790",
+    "bytes": 3384,
+    "decision": "retain",
+    "mode": "100644",
+    "owner": "NovaOS",
+    "reason": "system, policy, mixed test or profile input",
+    "sha256": "b8f706a167c650e925bc85a75934f47422fad85b9e246aabe57645368bcaf95b"
+  },
+  "novaOS/user/novaauth/service/limine_qemu/BOOTAA64.EFI": {
+    "blob": "fee2facb2273393519842878b0c127dc9b52146a",
+    "bytes": 270336,
+    "decision": "retain",
+    "mode": "100644",
+    "owner": "NovaOS",
+    "reason": "system, policy, mixed test or profile input",
+    "sha256": "7b9cae50fc4649db9fb1ed48102c2b90d5df0ae2ad1113149d1b7f8707349b7e"
+  },
+  "novaOS/user/novaauth/service/limine_qemu/README.md": {
+    "blob": "2a9a97ed1ca777a30914fcf6f1a14e2c135b72f8",
+    "bytes": 2390,
+    "decision": "retain",
+    "mode": "100644",
+    "owner": "NovaOS",
+    "reason": "system, policy, mixed test or profile input",
+    "sha256": "8b9c013b5ae63e08e76c8bab0182592b3a873f8199794c1bf57e19514605ce4e"
+  },
+  "novaOS/user/novaauth/service/limine_qemu/carte-complete.patch": {
+    "blob": "45b92a3963b48da60b5b0c94e04e106c693758ac",
+    "bytes": 637,
+    "decision": "retain",
+    "mode": "100644",
+    "owner": "NovaOS",
+    "reason": "system, policy, mixed test or profile input",
+    "sha256": "285c288e91628a6ae8685868736eea9e78726ce8024898bb5d7fdd5ef8db4e3a"
+  },
+  "novaOS/user/novaauth/service/paquet_lab.py": {
+    "blob": "101b76f59f42342791b864857776d089aeff2dd1",
+    "bytes": 2487,
+    "commit": "f435bae92ba42df60faebb8021a97232b0546ce2",
+    "decision": "remove",
+    "direct": [
+      "novaOS/tests/ethernet_pci/construire.py",
+      "novaOS/tests/killer_e2400/construire.py"
+    ],
+    "embedded_lines": [],
+    "historical": "https://github.com/NaviStorm/NovaOS/blob/af302a9b0b63df88b9b808914c21ad4ffd4691de/novaOS/user/novaauth/service/paquet_lab.py",
+    "indirect": [
+      "novaOS/tests/ethernet_pci/hotes.py",
+      "novaOS/tests/killer_e2400/hotes.py"
+    ],
+    "measured_08B": [],
+    "mode": "100644",
+    "owner": "NovaAuth",
+    "reason": "Python pkg01 builder imported by PCI and E2400 via the assembled service path",
+    "required_features": null,
+    "restoration": "independent 08A delivery restored for 08C",
+    "sha256": "48b0e92c8c3e8a95d0b9f0969df53486edc352ee55cf0f7d27896408b094fc05",
+    "suspended": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "absent": 1,
+        "same": 8
+      }
+    }
+  },
+  "novaOS/user/novaauth/service/paquet_qemu.py": {
+    "blob": "f2a3a621819ba36d94381a0a5a557fb7012a7818",
+    "bytes": 7905,
+    "decision": "retain",
+    "mode": "100644",
+    "owner": "NovaOS",
+    "reason": "system, policy, mixed test or profile input",
+    "sha256": "962665458a58a03f0bff7135ade91eeeeda37eb168e0fba4e1616f0fe4c63c1f"
+  },
+  "novaOS/user/novaauth/service/policy_launcher.rs": {
+    "blob": "ead9b1eb015594521270c9ce53edc2946283750c",
+    "bytes": 10851,
+    "decision": "retain",
+    "mode": "100644",
+    "owner": "NovaOS",
+    "reason": "system, policy, mixed test or profile input",
+    "sha256": "809125a75295507d8b37abace3d57bb15f79671840539746e4adf421be368bf1"
+  },
+  "novaOS/user/novaauth/service/policy_qemu.py": {
+    "blob": "88c29105eb4d581ec198f8d21f9b9418ea7a62de",
+    "bytes": 3240,
+    "decision": "retain",
+    "mode": "100644",
+    "owner": "NovaOS",
+    "reason": "system, policy, mixed test or profile input",
+    "sha256": "d68ee37820e3dc6be31e858f4228e4039fa0a4c0935c49e6338444654eb3d93e"
+  },
+  "novaOS/user/novaauth/service/politiques.patch": {
+    "blob": "b5f921709cd94f3b3a49906e667046bbef4624e4",
+    "bytes": 5161,
+    "decision": "retain",
+    "mode": "100644",
+    "owner": "NovaOS",
+    "reason": "system, policy, mixed test or profile input",
+    "sha256": "d2813b61c51578b082f384ff5c4f2276232d653a0feb470dfc164d090e3da85a"
+  },
+  "novaOS/user/novaauth/service/profile.py": {
+    "blob": "e9455e3c2dcb417e5b424e34ac1e0454ccf200ce",
+    "bytes": 7744,
+    "decision": "retain",
+    "mode": "100644",
+    "owner": "NovaOS",
+    "reason": "system, policy, mixed test or profile input",
+    "sha256": "c4b19998c6b459af34eb29e60f1c56543598ae256b7b6ae49dd5bf9f0b6bb831"
+  },
+  "novaOS/user/novaauth/service/qemu.py": {
+    "blob": "9055e67e2a497ec47ed6b1bcbebd243869333944",
+    "bytes": 7749,
+    "decision": "retain",
+    "mode": "100644",
+    "owner": "NovaOS",
+    "reason": "system, policy, mixed test or profile input",
+    "sha256": "e27d6631c60f5d73cd3419a6b6c59bb0726c54388c67756315ef5b0f95a05d75"
+  },
+  "novaOS/user/novaauth/service/raccord.patch": {
+    "blob": "9aed404cd19556c17583c02c3071a97ccd046727",
+    "bytes": 9778,
+    "decision": "retain",
+    "mode": "100644",
+    "owner": "NovaOS",
+    "reason": "system, policy, mixed test or profile input",
+    "sha256": "de5a941d34203932c326146735ccd894c8816a4932af6b7797a4fa0116e06c78"
+  },
+  "novaOS/user/novaauth/service/recovery_vfs_launcher.rs": {
+    "blob": "1155ec33762c1abbc37b40b747dcffbbf7331506",
+    "bytes": 3746,
+    "decision": "retain",
+    "mode": "100644",
+    "owner": "NovaOS",
+    "reason": "system, policy, mixed test or profile input",
+    "sha256": "6060dfc21f63590f11a760fc9298fb788ccfac0214f4806a68a0c716a012a814"
+  },
+  "novaOS/user/novaauth/service/recuperation-2sur2.patch": {
+    "blob": "2bb9a046a3dbe31ffd60e3f95d29f98c697f7580",
+    "bytes": 1508,
+    "decision": "retain",
+    "mode": "100644",
+    "owner": "NovaOS",
+    "reason": "system, policy, mixed test or profile input",
+    "sha256": "61decbb713ff8994824d2c5ebb53ec1dbd4ab74567bc381553bf0ea3c21664b3"
+  },
+  "novaOS/user/novaauth/service/recuperation-activation.patch": {
+    "blob": "46cd39d529e41b5a8bd6b487655150c7ef98427f",
+    "bytes": 321,
+    "decision": "retain",
+    "mode": "100644",
+    "owner": "NovaOS",
+    "reason": "system, policy, mixed test or profile input",
+    "sha256": "891842ec1dad4c9e956d29c1ab9e8853989fb3b9a3acc917c8bb2d9ad7c2792a"
+  },
+  "novaOS/user/novaauth/service/recuperation-triplet.patch": {
+    "blob": "1532092c4b1f8f7388b4c94276c4a98026cd96cb",
+    "bytes": 2382,
+    "decision": "retain",
+    "mode": "100644",
+    "owner": "NovaOS",
+    "reason": "system, policy, mixed test or profile input",
+    "sha256": "6f9733447228de6a074d4b617c88914d9326e33feae9a73602d0f80e63ac47d6"
+  },
+  "novaOS/user/novaauth/service/recuperation-vfs.patch": {
+    "blob": "86e2b0c96440dfdcffa11247f712da9b7c3aaeaa",
+    "bytes": 11090,
+    "decision": "retain",
+    "mode": "100644",
+    "owner": "NovaOS",
+    "reason": "system, policy, mixed test or profile input",
+    "sha256": "940513d68343dc3dead4a4322494afeca6e433239d4c702551b95cb3453f0796"
+  },
+  "novaOS/user/novaauth/service/recuperation-vue.patch": {
+    "blob": "f4d9a5f486eb103171efc2c08278e2c36e33fd81",
+    "bytes": 2599,
+    "decision": "retain",
+    "mode": "100644",
+    "owner": "NovaOS",
+    "reason": "system, policy, mixed test or profile input",
+    "sha256": "c0669a9fb9124be15e098bad93d90316ad2e7cc2458aa6e25a47d5a9ca6bc9cc"
+  },
+  "novaOS/user/novaauth/service/recuperation_vfs.rs": {
+    "blob": "4094a2bab256587cfe166da2be3aee0bb5dfd5f2",
+    "bytes": 3864,
+    "decision": "retain",
+    "mode": "100644",
+    "owner": "NovaOS",
+    "reason": "system, policy, mixed test or profile input",
+    "sha256": "0bcc093e44e0a44fa25536b22c449a57e8a01a8d151ac53447e2fa4cbc54ca86"
+  },
+  "novaOS/user/novaauth/service/reponse-retiree.patch": {
+    "blob": "4d2d3b11cb4ea270934e6361b1b0c8f90ca62932",
+    "bytes": 1150,
+    "decision": "retain",
+    "mode": "100644",
+    "owner": "NovaOS",
+    "reason": "system, policy, mixed test or profile input",
+    "sha256": "df66fb1c8bc24317dd6b183dce15364e70cb8045bdb68a956d4f3ad4899f5979"
+  },
+  "novaOS/user/novaauth/service/selection-smp.patch": {
+    "blob": "33da876e732501cdc604d8e2e4bb14d461ba4971",
+    "bytes": 1712,
+    "decision": "retain",
+    "mode": "100644",
+    "owner": "NovaOS",
+    "reason": "system, policy, mixed test or profile input",
+    "sha256": "813d3e07e275e1dd7923602f801764133b1bce33fd64eaa5ad32facea3543e54"
+  },
+  "novaOS/user/novaauth/service/session-expiration.patch": {
+    "blob": "a1d175351f1223232670e2612138583f1caa6aed",
+    "bytes": 5367,
+    "decision": "retain",
+    "mode": "100644",
+    "owner": "NovaOS",
+    "reason": "system, policy, mixed test or profile input",
+    "sha256": "457ce7820b91acfff0b1f983e7d105fd4fd0e2f0a0d551f7eb6f07e7534bcb57"
+  },
+  "novaOS/user/novaauth/service/shell_launcher.rs": {
+    "blob": "1d01dfae2b48b37d09043412c4894d05ca204beb",
+    "bytes": 1228,
+    "decision": "retain",
+    "mode": "100644",
+    "owner": "NovaOS",
+    "reason": "system, policy, mixed test or profile input",
+    "sha256": "2969f43aa9227ffa93c02a1c39063699b1124a0837eb2508695145a0534dd97f"
+  },
+  "novaOS/user/novaauth/service/shell_qemu.py": {
+    "blob": "a573b06437104dcfa52aff248c5a35f7d619f3c2",
+    "bytes": 6269,
+    "decision": "retain",
+    "mode": "100644",
+    "owner": "NovaOS",
+    "reason": "system, policy, mixed test or profile input",
+    "sha256": "a5922de784da025085577f7037a27974a84a44bd8765d5860f54a11701e099fd"
+  },
+  "novaOS/user/novaauth/service/sonde-transport.patch": {
+    "blob": "1fb4fde9e4d9eca456d3495e9b8adfe1c852f09f",
+    "bytes": 1018,
+    "decision": "retain",
+    "mode": "100644",
+    "owner": "NovaOS",
+    "reason": "system, policy, mixed test or profile input",
+    "sha256": "1df22eb912a602d7cc3bfbd325b033d890860ffd0e13497881da18bde0d59072"
+  },
+  "novaOS/user/novaauth/service/sonde_selection_smp.rs": {
+    "blob": "0bc8a8937d75d25bfab084158ae847de78163531",
+    "bytes": 1937,
+    "decision": "retain",
+    "mode": "100644",
+    "owner": "NovaOS",
+    "reason": "system, policy, mixed test or profile input",
+    "sha256": "955013ec0d2293a368af6c4e949aab0d0926674e2cf1bd6e276b41ed34762730"
+  },
+  "novaOS/user/novaauth/service/src/admission.rs": {
+    "blob": "91e037be8afd54f763c4949f7367d0f59c86668a",
+    "bytes": 2316,
+    "commit": "f435bae92ba42df60faebb8021a97232b0546ce2",
+    "decision": "remove",
+    "direct": [
+      "novaOS/user/novaauth/service/src/lib.rs"
+    ],
+    "embedded_lines": [],
+    "historical": "https://github.com/NaviStorm/NovaOS/blob/af302a9b0b63df88b9b808914c21ad4ffd4691de/novaOS/user/novaauth/service/src/admission.rs",
+    "indirect": [
+      "novaOS/user/novaauth/service/Cargo.toml"
+    ],
+    "measured_08B": [
+      "candidate/novaOS/build/auth08/target/aarch64-unknown-none-softfloat/release/libnovaos_auth_session.d",
+      "candidate/novaOS/build/auth08/target/x86_64-unknown-none/release/libnovaos_auth_session.d"
+    ],
+    "mode": "100644",
+    "owner": "NovaAuth",
+    "reason": "Session crate, binaries and conditional private profiles",
+    "required_features": null,
+    "restoration": "independent 08A delivery restored for 08C",
+    "sha256": "307b09c988eb4d11fc30af78e33b13f2b3408bf67f0ed549ddc7aace036f8990",
+    "suspended": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "same": 9
+      }
+    }
+  },
+  "novaOS/user/novaauth/service/src/bin/client.rs": {
+    "blob": "f4b7710aaa956a925b049701f7b836696210d391",
+    "bytes": 8656,
+    "commit": "f435bae92ba42df60faebb8021a97232b0546ce2",
+    "decision": "remove",
+    "direct": [
+      "novaOS/user/novaauth/service/Cargo.toml"
+    ],
+    "embedded_lines": [],
+    "historical": "https://github.com/NaviStorm/NovaOS/blob/af302a9b0b63df88b9b808914c21ad4ffd4691de/novaOS/user/novaauth/service/src/bin/client.rs",
+    "indirect": [],
+    "measured_08B": [],
+    "mode": "100644",
+    "owner": "NovaAuth",
+    "reason": "Session crate, binaries and conditional private profiles",
+    "required_features": [
+      "guest"
+    ],
+    "restoration": "independent 08A delivery restored for 08C",
+    "sha256": "913b615574267a4efddde1c95cdf0d5e688180ebd52a17dec965717debf17d48",
+    "suspended": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "different": 1,
+        "same": 8
+      }
+    }
+  },
+  "novaOS/user/novaauth/service/src/bin/common/canal.rs": {
+    "blob": "50f22cd4503e305d5ba1dc33a7539d1195608ec8",
+    "bytes": 12016,
+    "commit": "f435bae92ba42df60faebb8021a97232b0546ce2",
+    "decision": "remove",
+    "direct": [
+      "novaOS/user/novaauth/service/src/bin/signataire-incarnation.rs"
+    ],
+    "embedded_lines": [
+      52,
+      61,
+      76,
+      132
+    ],
+    "historical": "https://github.com/NaviStorm/NovaOS/blob/af302a9b0b63df88b9b808914c21ad4ffd4691de/novaOS/user/novaauth/service/src/bin/common/canal.rs",
+    "indirect": [
+      "novaOS/user/novaauth/service/Cargo.toml"
+    ],
+    "measured_08B": [],
+    "mode": "100644",
+    "owner": "NovaAuth",
+    "reason": "Private guest profile only, review embedded inputs and never publish outputs",
+    "required_features": null,
+    "restoration": "independent 08A delivery restored for 08C",
+    "sha256": "f78289709e3d9cc58664b9086a860f07d8573820b3dfe15d2dfc82e2482ccfae",
+    "suspended": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "absent": 1,
+        "same": 8
+      }
+    }
+  },
+  "novaOS/user/novaauth/service/src/bin/common/client_api.rs": {
+    "blob": "60cbe0a8adb04517a7c34ccad73f5317decd09ae",
+    "bytes": 3685,
+    "commit": "f435bae92ba42df60faebb8021a97232b0546ce2",
+    "decision": "remove",
+    "direct": [
+      "novaOS/user/novaauth/service/src/bin/client.rs",
+      "novaOS/user/novaauth/service/src/bin/recovery-alice.rs",
+      "novaOS/user/novaauth/service/src/bin/recovery-bob.rs",
+      "novaOS/user/novaauth/service/src/bin/sign-alice.rs",
+      "novaOS/user/novaauth/service/src/bin/sign-bob.rs"
+    ],
+    "embedded_lines": [],
+    "historical": "https://github.com/NaviStorm/NovaOS/blob/af302a9b0b63df88b9b808914c21ad4ffd4691de/novaOS/user/novaauth/service/src/bin/common/client_api.rs",
+    "indirect": [
+      "novaOS/user/novaauth/service/Cargo.toml"
+    ],
+    "measured_08B": [],
+    "mode": "100644",
+    "owner": "NovaAuth",
+    "reason": "Session crate, binaries and conditional private profiles",
+    "required_features": null,
+    "restoration": "independent 08A delivery restored for 08C",
+    "sha256": "337cb72112491becdffc1db26eba308929cf99bc2ccbdbb293a3d401808a1e5b",
+    "suspended": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "same": 9
+      }
+    }
+  },
+  "novaOS/user/novaauth/service/src/bin/common/exec_admission_bridge.rs": {
+    "blob": "e1e0fa86449a05ef03bef66f958bf499ce70a041",
+    "bytes": 3572,
+    "commit": "f435bae92ba42df60faebb8021a97232b0546ce2",
+    "decision": "remove",
+    "direct": [
+      "novaOS/user/novaauth/service/src/bin/signataire-incarnation.rs"
+    ],
+    "embedded_lines": [],
+    "historical": "https://github.com/NaviStorm/NovaOS/blob/af302a9b0b63df88b9b808914c21ad4ffd4691de/novaOS/user/novaauth/service/src/bin/common/exec_admission_bridge.rs",
+    "indirect": [
+      "novaOS/user/novaauth/service/Cargo.toml"
+    ],
+    "measured_08B": [],
+    "mode": "100644",
+    "owner": "NovaAuth",
+    "reason": "Session crate, binaries and conditional private profiles",
+    "required_features": null,
+    "restoration": "independent 08A delivery restored for 08C",
+    "sha256": "6307afd5e65b8fae770c0918c579a28b81f85bd2d3c681687d247c3ae5b1d607",
+    "suspended": {
+      "R2": {
+        "different": 2
+      },
+      "all": {
+        "absent": 1,
+        "different": 2,
+        "same": 6
+      }
+    }
+  },
+  "novaOS/user/novaauth/service/src/bin/common/exec_admission_guest.rs": {
+    "blob": "b075efd319d5b729aece7563a5afaf7611598b8e",
+    "bytes": 6604,
+    "commit": "f435bae92ba42df60faebb8021a97232b0546ce2",
+    "decision": "remove",
+    "direct": [
+      "novaOS/user/novaauth/service/src/bin/registre-incarnation.rs"
+    ],
+    "embedded_lines": [
+      26
+    ],
+    "historical": "https://github.com/NaviStorm/NovaOS/blob/af302a9b0b63df88b9b808914c21ad4ffd4691de/novaOS/user/novaauth/service/src/bin/common/exec_admission_guest.rs",
+    "indirect": [
+      "novaOS/user/novaauth/service/Cargo.toml"
+    ],
+    "measured_08B": [],
+    "mode": "100644",
+    "owner": "NovaAuth",
+    "reason": "Private guest profile only, review embedded inputs and never publish outputs",
+    "required_features": null,
+    "restoration": "independent 08A delivery restored for 08C",
+    "sha256": "330c0f17cdc8f552321ea8c9b59311b6a09a13a6f53bfafc6c987c531e50dbc6",
+    "suspended": {
+      "R2": {
+        "different": 2
+      },
+      "all": {
+        "absent": 1,
+        "different": 2,
+        "same": 6
+      }
+    }
+  },
+  "novaOS/user/novaauth/service/src/bin/common/incarnation.rs": {
+    "blob": "489c3d10d3ae2792a87963c2398fbcc7321687a9",
+    "bytes": 886,
+    "commit": "f435bae92ba42df60faebb8021a97232b0546ce2",
+    "decision": "remove",
+    "direct": [
+      "novaOS/user/novaauth/service/src/bin/registre-incarnation.rs",
+      "novaOS/user/novaauth/service/src/bin/signataire-incarnation.rs"
+    ],
+    "embedded_lines": [],
+    "historical": "https://github.com/NaviStorm/NovaOS/blob/af302a9b0b63df88b9b808914c21ad4ffd4691de/novaOS/user/novaauth/service/src/bin/common/incarnation.rs",
+    "indirect": [
+      "novaOS/user/novaauth/service/Cargo.toml"
+    ],
+    "measured_08B": [],
+    "mode": "100644",
+    "owner": "NovaAuth",
+    "reason": "Session crate, binaries and conditional private profiles",
+    "required_features": null,
+    "restoration": "independent 08A delivery restored for 08C",
+    "sha256": "076db7e6b8862486e64dad3440550e6e3c3f79c293d2591f5c77a7d18ffe217e",
+    "suspended": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "absent": 1,
+        "same": 8
+      }
+    }
+  },
+  "novaOS/user/novaauth/service/src/bin/common/ipc_deadline.rs": {
+    "blob": "18a6755a37750f1a59f695819b84f4090188f276",
+    "bytes": 1258,
+    "commit": "f435bae92ba42df60faebb8021a97232b0546ce2",
+    "decision": "remove",
+    "direct": [
+      "novaOS/user/novaauth/service/src/bin/common/canal.rs"
+    ],
+    "embedded_lines": [],
+    "historical": "https://github.com/NaviStorm/NovaOS/blob/af302a9b0b63df88b9b808914c21ad4ffd4691de/novaOS/user/novaauth/service/src/bin/common/ipc_deadline.rs",
+    "indirect": [
+      "novaOS/user/novaauth/service/Cargo.toml",
+      "novaOS/user/novaauth/service/src/bin/signataire-incarnation.rs"
+    ],
+    "measured_08B": [],
+    "mode": "100644",
+    "owner": "NovaAuth",
+    "reason": "Session crate, binaries and conditional private profiles",
+    "required_features": null,
+    "restoration": "independent 08A delivery restored for 08C",
+    "sha256": "2e6ca3de485c2d13c0403d5c7ef2e0575381e731d894bf4b3af1bc06ca71edfe",
+    "suspended": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "absent": 1,
+        "same": 8
+      }
+    }
+  },
+  "novaOS/user/novaauth/service/src/bin/common/mod.rs": {
+    "blob": "2f114fd43684e683f5ec8c92b90e05b325f011ac",
+    "bytes": 2625,
+    "commit": "f435bae92ba42df60faebb8021a97232b0546ce2",
+    "decision": "remove",
+    "direct": [
+      "novaOS/user/novaauth/service/src/bin/client.rs",
+      "novaOS/user/novaauth/service/src/bin/recovery-alice.rs",
+      "novaOS/user/novaauth/service/src/bin/recovery-bob.rs",
+      "novaOS/user/novaauth/service/src/bin/registre-incarnation.rs",
+      "novaOS/user/novaauth/service/src/bin/shell-signer.rs",
+      "novaOS/user/novaauth/service/src/bin/sign-alice.rs",
+      "novaOS/user/novaauth/service/src/bin/sign-bob.rs",
+      "novaOS/user/novaauth/service/src/bin/signataire-incarnation.rs",
+      "novaOS/user/novaauth/service/src/bin/verifier.rs"
+    ],
+    "embedded_lines": [],
+    "historical": "https://github.com/NaviStorm/NovaOS/blob/af302a9b0b63df88b9b808914c21ad4ffd4691de/novaOS/user/novaauth/service/src/bin/common/mod.rs",
+    "indirect": [
+      "novaOS/user/novaauth/service/Cargo.toml"
+    ],
+    "measured_08B": [],
+    "mode": "100644",
+    "owner": "NovaAuth",
+    "reason": "Session crate, binaries and conditional private profiles",
+    "required_features": null,
+    "restoration": "independent 08A delivery restored for 08C",
+    "sha256": "64cb3ca175413e5c1b537bb45072bece8fc8eff61cf31e30e23620d22ef5da81",
+    "suspended": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "different": 1,
+        "same": 8
+      }
+    }
+  },
+  "novaOS/user/novaauth/service/src/bin/common/mutation_bridge.rs": {
+    "blob": "ddc96cc1eb0cd806b594a629762716892b768789",
+    "bytes": 3751,
+    "commit": "f435bae92ba42df60faebb8021a97232b0546ce2",
+    "decision": "remove",
+    "direct": [
+      "novaOS/user/novaauth/service/src/bin/signataire-incarnation.rs"
+    ],
+    "embedded_lines": [],
+    "historical": "https://github.com/NaviStorm/NovaOS/blob/af302a9b0b63df88b9b808914c21ad4ffd4691de/novaOS/user/novaauth/service/src/bin/common/mutation_bridge.rs",
+    "indirect": [
+      "novaOS/user/novaauth/service/Cargo.toml"
+    ],
+    "measured_08B": [],
+    "mode": "100644",
+    "owner": "NovaAuth",
+    "reason": "Session crate, binaries and conditional private profiles",
+    "required_features": null,
+    "restoration": "independent 08A delivery restored for 08C",
+    "sha256": "68dd5610c7d4bb03589feb4f6a7f572dbd5bb734c6fdb43c6a0ee33c3e4866c0",
+    "suspended": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "absent": 1,
+        "same": 8
+      }
+    }
+  },
+  "novaOS/user/novaauth/service/src/bin/common/no_heap.rs": {
+    "blob": "d104daf8d4ca9573093bdda00a2e2777a2cd5c2d",
+    "bytes": 496,
+    "commit": "f435bae92ba42df60faebb8021a97232b0546ce2",
+    "decision": "remove",
+    "direct": [
+      "novaOS/user/novaauth/service/src/bin/client.rs",
+      "novaOS/user/novaauth/service/src/bin/recovery-alice.rs",
+      "novaOS/user/novaauth/service/src/bin/recovery-bob.rs",
+      "novaOS/user/novaauth/service/src/bin/registre-incarnation.rs",
+      "novaOS/user/novaauth/service/src/bin/shell-signer.rs",
+      "novaOS/user/novaauth/service/src/bin/signataire-incarnation.rs",
+      "novaOS/user/novaauth/service/src/bin/verifier.rs"
+    ],
+    "embedded_lines": [],
+    "historical": "https://github.com/NaviStorm/NovaOS/blob/af302a9b0b63df88b9b808914c21ad4ffd4691de/novaOS/user/novaauth/service/src/bin/common/no_heap.rs",
+    "indirect": [
+      "novaOS/user/novaauth/service/Cargo.toml"
+    ],
+    "measured_08B": [],
+    "mode": "100644",
+    "owner": "NovaAuth",
+    "reason": "Session crate, binaries and conditional private profiles",
+    "required_features": null,
+    "restoration": "independent 08A delivery restored for 08C",
+    "sha256": "b58f6bd54c9db9010277b6dc54a3670caf206911d3e7617925a08937d0ea820d",
+    "suspended": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "absent": 1,
+        "same": 8
+      }
+    }
+  },
+  "novaOS/user/novaauth/service/src/bin/common/policy_app.rs": {
+    "blob": "d3726b73e9c55481eafd545a8d0c1c6ed2418d3d",
+    "bytes": 1351,
+    "commit": "f435bae92ba42df60faebb8021a97232b0546ce2",
+    "decision": "remove",
+    "direct": [
+      "novaOS/user/novaauth/service/src/bin/policy-app.rs",
+      "novaOS/user/novaauth/service/src/bin/policy-update.rs"
+    ],
+    "embedded_lines": [],
+    "historical": "https://github.com/NaviStorm/NovaOS/blob/af302a9b0b63df88b9b808914c21ad4ffd4691de/novaOS/user/novaauth/service/src/bin/common/policy_app.rs",
+    "indirect": [
+      "novaOS/user/novaauth/service/Cargo.toml"
+    ],
+    "measured_08B": [],
+    "mode": "100644",
+    "owner": "NovaAuth",
+    "reason": "Session crate, binaries and conditional private profiles",
+    "required_features": null,
+    "restoration": "independent 08A delivery restored for 08C",
+    "sha256": "a8f6895a936dc2819aeb8e5bc3a312cfb89cf3b06885092f76b24e1caf977df0",
+    "suspended": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "same": 9
+      }
+    }
+  },
+  "novaOS/user/novaauth/service/src/bin/common/policy_signer.rs": {
+    "blob": "85747417cd54c630efae37d731acc59fa4aa3f55",
+    "bytes": 1498,
+    "commit": "f435bae92ba42df60faebb8021a97232b0546ce2",
+    "decision": "remove",
+    "direct": [
+      "novaOS/user/novaauth/service/src/bin/sign-alice.rs",
+      "novaOS/user/novaauth/service/src/bin/sign-bob.rs"
+    ],
+    "embedded_lines": [],
+    "historical": "https://github.com/NaviStorm/NovaOS/blob/af302a9b0b63df88b9b808914c21ad4ffd4691de/novaOS/user/novaauth/service/src/bin/common/policy_signer.rs",
+    "indirect": [
+      "novaOS/user/novaauth/service/Cargo.toml"
+    ],
+    "measured_08B": [],
+    "mode": "100644",
+    "owner": "NovaAuth",
+    "reason": "Session crate, binaries and conditional private profiles",
+    "required_features": null,
+    "restoration": "independent 08A delivery restored for 08C",
+    "sha256": "4c7281f78bd187e7ddc0875d9fb5fa5ae0b77216a3f8937b7b6454ccc60b067e",
+    "suspended": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "same": 9
+      }
+    }
+  },
+  "novaOS/user/novaauth/service/src/bin/common/recovery_bridge.rs": {
+    "blob": "2a44b8da4fa1af32d0d6a448bdada834f8de8d96",
+    "bytes": 4990,
+    "commit": "f435bae92ba42df60faebb8021a97232b0546ce2",
+    "decision": "remove",
+    "direct": [
+      "novaOS/user/novaauth/service/src/bin/signataire-incarnation.rs"
+    ],
+    "embedded_lines": [],
+    "historical": "https://github.com/NaviStorm/NovaOS/blob/af302a9b0b63df88b9b808914c21ad4ffd4691de/novaOS/user/novaauth/service/src/bin/common/recovery_bridge.rs",
+    "indirect": [
+      "novaOS/user/novaauth/service/Cargo.toml"
+    ],
+    "measured_08B": [],
+    "mode": "100644",
+    "owner": "NovaAuth",
+    "reason": "Session crate, binaries and conditional private profiles",
+    "required_features": null,
+    "restoration": "independent 08A delivery restored for 08C",
+    "sha256": "2e41dae896f7a85bf6418289e542c378c4d46184f7c62410dcda401ea4c122c3",
+    "suspended": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "absent": 1,
+        "same": 8
+      }
+    }
+  },
+  "novaOS/user/novaauth/service/src/bin/common/recovery_capture.rs": {
+    "blob": "c1278edeb9309bc6a58a7c03a908ed688624e5ce",
+    "bytes": 4257,
+    "commit": "f435bae92ba42df60faebb8021a97232b0546ce2",
+    "decision": "remove",
+    "direct": [
+      "novaOS/user/novaauth/service/src/bin/registre-incarnation.rs"
+    ],
+    "embedded_lines": [
+      49,
+      64
+    ],
+    "historical": "https://github.com/NaviStorm/NovaOS/blob/af302a9b0b63df88b9b808914c21ad4ffd4691de/novaOS/user/novaauth/service/src/bin/common/recovery_capture.rs",
+    "indirect": [
+      "novaOS/user/novaauth/service/Cargo.toml"
+    ],
+    "measured_08B": [],
+    "mode": "100644",
+    "owner": "NovaAuth",
+    "reason": "Private guest profile only, review embedded inputs and never publish outputs",
+    "required_features": null,
+    "restoration": "independent 08A delivery restored for 08C",
+    "sha256": "6574b309498d601f61ad15e60b45c07ab9446ccec2972a501d553beada600148",
+    "suspended": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "absent": 1,
+        "same": 8
+      }
+    }
+  },
+  "novaOS/user/novaauth/service/src/bin/common/recovery_folder.rs": {
+    "blob": "856fd5bf93ba212d3aac306ed58d2e3bcf526a6c",
+    "bytes": 1404,
+    "commit": "f435bae92ba42df60faebb8021a97232b0546ce2",
+    "decision": "remove",
+    "direct": [],
+    "embedded_lines": [],
+    "historical": "https://github.com/NaviStorm/NovaOS/blob/af302a9b0b63df88b9b808914c21ad4ffd4691de/novaOS/user/novaauth/service/src/bin/common/recovery_folder.rs",
+    "indirect": [],
+    "measured_08B": [],
+    "mode": "100644",
+    "owner": "NovaAuth",
+    "reason": "Historical recovery VFS patch input, retain patch and preimage at their revision",
+    "required_features": null,
+    "restoration": "independent 08A delivery restored for 08C",
+    "sha256": "b60abdbb969505946e1abe2ceb2f82d74f3fd7882368379bc1ae478522717890",
+    "suspended": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "absent": 1,
+        "same": 8
+      }
+    }
+  },
+  "novaOS/user/novaauth/service/src/bin/common/recovery_guest.rs": {
+    "blob": "722ef41248fc0eb7d1adf81cba97061ae41e0427",
+    "bytes": 18307,
+    "commit": "f435bae92ba42df60faebb8021a97232b0546ce2",
+    "decision": "remove",
+    "direct": [
+      "novaOS/user/novaauth/service/src/bin/registre-incarnation.rs"
+    ],
+    "embedded_lines": [
+      81,
+      130
+    ],
+    "historical": "https://github.com/NaviStorm/NovaOS/blob/af302a9b0b63df88b9b808914c21ad4ffd4691de/novaOS/user/novaauth/service/src/bin/common/recovery_guest.rs",
+    "indirect": [
+      "novaOS/user/novaauth/service/Cargo.toml"
+    ],
+    "measured_08B": [],
+    "mode": "100644",
+    "owner": "NovaAuth",
+    "reason": "Private guest profile only, review embedded inputs and never publish outputs",
+    "required_features": null,
+    "restoration": "independent 08A delivery restored for 08C",
+    "sha256": "5d6a57c7854dd8d8930a32b20cb01f3497403c28a328dfcfd7bbba902aa0af8a",
+    "suspended": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "absent": 1,
+        "same": 8
+      }
+    }
+  },
+  "novaOS/user/novaauth/service/src/bin/common/recovery_mutation.rs": {
+    "blob": "c04ba0c531bc5713e082c50e0ad17ea4ea35d7ee",
+    "bytes": 5190,
+    "commit": "f435bae92ba42df60faebb8021a97232b0546ce2",
+    "decision": "remove",
+    "direct": [
+      "novaOS/user/novaauth/service/src/bin/registre-incarnation.rs"
+    ],
+    "embedded_lines": [
+      23
+    ],
+    "historical": "https://github.com/NaviStorm/NovaOS/blob/af302a9b0b63df88b9b808914c21ad4ffd4691de/novaOS/user/novaauth/service/src/bin/common/recovery_mutation.rs",
+    "indirect": [
+      "novaOS/user/novaauth/service/Cargo.toml"
+    ],
+    "measured_08B": [],
+    "mode": "100644",
+    "owner": "NovaAuth",
+    "reason": "Private guest profile only, review embedded inputs and never publish outputs",
+    "required_features": null,
+    "restoration": "independent 08A delivery restored for 08C",
+    "sha256": "ceaee9f9bc929603ef002f3bba9a36dc76ac1b23e37b818f19f6bda68500753e",
+    "suspended": {
+      "R2": {
+        "different": 2
+      },
+      "all": {
+        "absent": 1,
+        "different": 2,
+        "same": 6
+      }
+    }
+  },
+  "novaOS/user/novaauth/service/src/bin/common/recovery_rpc.rs": {
+    "blob": "20e59af44dfbcb7ad200bce32eebc85f40759d99",
+    "bytes": 2842,
+    "commit": "f435bae92ba42df60faebb8021a97232b0546ce2",
+    "decision": "remove",
+    "direct": [
+      "novaOS/user/novaauth/service/src/bin/registre-incarnation.rs",
+      "novaOS/user/novaauth/service/src/bin/signataire-incarnation.rs"
+    ],
+    "embedded_lines": [],
+    "historical": "https://github.com/NaviStorm/NovaOS/blob/af302a9b0b63df88b9b808914c21ad4ffd4691de/novaOS/user/novaauth/service/src/bin/common/recovery_rpc.rs",
+    "indirect": [
+      "novaOS/user/novaauth/service/Cargo.toml"
+    ],
+    "measured_08B": [],
+    "mode": "100644",
+    "owner": "NovaAuth",
+    "reason": "Session crate, binaries and conditional private profiles",
+    "required_features": null,
+    "restoration": "independent 08A delivery restored for 08C",
+    "sha256": "da43064980102903c3d3c5e9f4cd7d4e5e1d08fe6e504dacde87064d989e4cab",
+    "suspended": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "absent": 1,
+        "same": 8
+      }
+    }
+  },
+  "novaOS/user/novaauth/service/src/bin/common/recovery_signer.rs": {
+    "blob": "a62f2df54a711f7a467e68ad7141566714e1d0e4",
+    "bytes": 3458,
+    "commit": "f435bae92ba42df60faebb8021a97232b0546ce2",
+    "decision": "remove",
+    "direct": [
+      "novaOS/user/novaauth/service/src/bin/recovery-alice.rs",
+      "novaOS/user/novaauth/service/src/bin/recovery-bob.rs"
+    ],
+    "embedded_lines": [],
+    "historical": "https://github.com/NaviStorm/NovaOS/blob/af302a9b0b63df88b9b808914c21ad4ffd4691de/novaOS/user/novaauth/service/src/bin/common/recovery_signer.rs",
+    "indirect": [
+      "novaOS/user/novaauth/service/Cargo.toml"
+    ],
+    "measured_08B": [],
+    "mode": "100644",
+    "owner": "NovaAuth",
+    "reason": "Session crate, binaries and conditional private profiles",
+    "required_features": null,
+    "restoration": "independent 08A delivery restored for 08C",
+    "sha256": "40142c6bfa68b6483d39d7fe2b9b83f6586745c2a9e4bf5e2116bd0ddd038304",
+    "suspended": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "absent": 1,
+        "same": 8
+      }
+    }
+  },
+  "novaOS/user/novaauth/service/src/bin/common/recovery_store.rs": {
+    "blob": "61ffb8969cb29cdf221636746fe9dac3331b8bc2",
+    "bytes": 2534,
+    "commit": "f435bae92ba42df60faebb8021a97232b0546ce2",
+    "decision": "remove",
+    "direct": [
+      "novaOS/user/novaauth/service/src/bin/registre-incarnation.rs"
+    ],
+    "embedded_lines": [],
+    "historical": "https://github.com/NaviStorm/NovaOS/blob/af302a9b0b63df88b9b808914c21ad4ffd4691de/novaOS/user/novaauth/service/src/bin/common/recovery_store.rs",
+    "indirect": [
+      "novaOS/user/novaauth/service/Cargo.toml"
+    ],
+    "measured_08B": [],
+    "mode": "100644",
+    "owner": "NovaAuth",
+    "reason": "Session crate, binaries and conditional private profiles",
+    "required_features": null,
+    "restoration": "independent 08A delivery restored for 08C",
+    "sha256": "54a8c4019937dc1a9d11be94a033f5a870750d7c4c38f2fbbc9c7225ff203a71",
+    "suspended": {
+      "R2": {
+        "different": 2
+      },
+      "all": {
+        "absent": 1,
+        "different": 2,
+        "same": 6
+      }
+    }
+  },
+  "novaOS/user/novaauth/service/src/bin/common/recovery_view.rs": {
+    "blob": "260ccaea8ba4c8f0373e8f9852f0efbe954de093",
+    "bytes": 7559,
+    "commit": "f435bae92ba42df60faebb8021a97232b0546ce2",
+    "decision": "remove",
+    "direct": [
+      "novaOS/user/novaauth/service/src/bin/registre-incarnation.rs"
+    ],
+    "embedded_lines": [],
+    "historical": "https://github.com/NaviStorm/NovaOS/blob/af302a9b0b63df88b9b808914c21ad4ffd4691de/novaOS/user/novaauth/service/src/bin/common/recovery_view.rs",
+    "indirect": [
+      "novaOS/user/novaauth/service/Cargo.toml"
+    ],
+    "measured_08B": [],
+    "mode": "100644",
+    "owner": "NovaAuth",
+    "reason": "Session crate, binaries and conditional private profiles",
+    "required_features": null,
+    "restoration": "independent 08A delivery restored for 08C",
+    "sha256": "7625c08097532dd348eb2a60071d017f98689ed52b62dc8b1f9f24a6e2cbbe0f",
+    "suspended": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "absent": 1,
+        "same": 8
+      }
+    }
+  },
+  "novaOS/user/novaauth/service/src/bin/common/shell_verifier.rs": {
+    "blob": "caa52e1cfab1b2465aea4122ed8c178253bc8003",
+    "bytes": 18570,
+    "commit": "f435bae92ba42df60faebb8021a97232b0546ce2",
+    "decision": "remove",
+    "direct": [
+      "novaOS/user/novaauth/service/src/bin/verifier.rs"
+    ],
+    "embedded_lines": [],
+    "historical": "https://github.com/NaviStorm/NovaOS/blob/af302a9b0b63df88b9b808914c21ad4ffd4691de/novaOS/user/novaauth/service/src/bin/common/shell_verifier.rs",
+    "indirect": [
+      "novaOS/user/novaauth/service/Cargo.toml"
+    ],
+    "measured_08B": [],
+    "mode": "100644",
+    "owner": "NovaAuth",
+    "reason": "Session crate, binaries and conditional private profiles",
+    "required_features": null,
+    "restoration": "independent 08A delivery restored for 08C",
+    "sha256": "1c6fb7fc7efe80c5c63bfcab34d6bd850667ed7e9a6c459433b42700e8a5c346",
+    "suspended": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "absent": 1,
+        "same": 8
+      }
+    }
+  },
+  "novaOS/user/novaauth/service/src/bin/common/tete.rs": {
+    "blob": "f24ad4e789e0b4c5efb1bfa4f61c61f9d6c1fdd3",
+    "bytes": 2007,
+    "commit": "f435bae92ba42df60faebb8021a97232b0546ce2",
+    "decision": "remove",
+    "direct": [
+      "novaOS/user/novaauth/service/src/bin/registre-incarnation.rs",
+      "novaOS/user/novaauth/service/src/bin/signataire-incarnation.rs"
+    ],
+    "embedded_lines": [
+      29
+    ],
+    "historical": "https://github.com/NaviStorm/NovaOS/blob/af302a9b0b63df88b9b808914c21ad4ffd4691de/novaOS/user/novaauth/service/src/bin/common/tete.rs",
+    "indirect": [
+      "novaOS/user/novaauth/service/Cargo.toml"
+    ],
+    "measured_08B": [],
+    "mode": "100644",
+    "owner": "NovaAuth",
+    "reason": "Private guest profile only, review embedded inputs and never publish outputs",
+    "required_features": null,
+    "restoration": "independent 08A delivery restored for 08C",
+    "sha256": "43511672fe5a735f5a354dd7a1df0ce3e57d81d09c68973ad5b37067f78261cf",
+    "suspended": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "absent": 1,
+        "same": 8
+      }
+    }
+  },
+  "novaOS/user/novaauth/service/src/bin/common/view_heap.rs": {
+    "blob": "829ccdc369bee193e6ec555c716733c73961d6ee",
+    "bytes": 3034,
+    "commit": "f435bae92ba42df60faebb8021a97232b0546ce2",
+    "decision": "remove",
+    "direct": [
+      "novaOS/user/novaauth/service/src/bin/registre-incarnation.rs",
+      "novaOS/user/novaauth/service/src/lib.rs"
+    ],
+    "embedded_lines": [],
+    "historical": "https://github.com/NaviStorm/NovaOS/blob/af302a9b0b63df88b9b808914c21ad4ffd4691de/novaOS/user/novaauth/service/src/bin/common/view_heap.rs",
+    "indirect": [
+      "novaOS/user/novaauth/service/Cargo.toml"
+    ],
+    "measured_08B": [],
+    "mode": "100644",
+    "owner": "NovaAuth",
+    "reason": "Session crate, binaries and conditional private profiles",
+    "required_features": null,
+    "restoration": "independent 08A delivery restored for 08C",
+    "sha256": "f231475d42e2419861eacec192363ce97b634fe50ee20d1ea277af5c01e967dc",
+    "suspended": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "absent": 1,
+        "same": 8
+      }
+    }
+  },
+  "novaOS/user/novaauth/service/src/bin/exec-relay.rs": {
+    "blob": "2a74b3c3cbd9c8a32454dfe098fe53fc040b4d00",
+    "bytes": 2784,
+    "commit": "f435bae92ba42df60faebb8021a97232b0546ce2",
+    "decision": "remove",
+    "direct": [
+      "novaOS/user/novaauth/service/Cargo.toml"
+    ],
+    "embedded_lines": [],
+    "historical": "https://github.com/NaviStorm/NovaOS/blob/af302a9b0b63df88b9b808914c21ad4ffd4691de/novaOS/user/novaauth/service/src/bin/exec-relay.rs",
+    "indirect": [],
+    "measured_08B": [],
+    "mode": "100644",
+    "owner": "NovaAuth",
+    "reason": "Session crate, binaries and conditional private profiles",
+    "required_features": [
+      "shell-guest"
+    ],
+    "restoration": "independent 08A delivery restored for 08C",
+    "sha256": "229a4e3cc1b2e5130f8cf38e4e1a3d4c626c2ccab1f89799d78ed2ca8453f624",
+    "suspended": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "absent": 1,
+        "same": 8
+      }
+    }
+  },
+  "novaOS/user/novaauth/service/src/bin/policy-app.rs": {
+    "blob": "8762b6d14209451f91acc010ce290e5f32d1398d",
+    "bytes": 314,
+    "commit": "f435bae92ba42df60faebb8021a97232b0546ce2",
+    "decision": "remove",
+    "direct": [
+      "novaOS/user/novaauth/service/Cargo.toml"
+    ],
+    "embedded_lines": [],
+    "historical": "https://github.com/NaviStorm/NovaOS/blob/af302a9b0b63df88b9b808914c21ad4ffd4691de/novaOS/user/novaauth/service/src/bin/policy-app.rs",
+    "indirect": [],
+    "measured_08B": [],
+    "mode": "100644",
+    "owner": "NovaAuth",
+    "reason": "Session crate, binaries and conditional private profiles",
+    "required_features": [
+      "policy-guest"
+    ],
+    "restoration": "independent 08A delivery restored for 08C",
+    "sha256": "f04a0dd91609f1caeb0e1dfbdb889e1c749637cd79c53acc5b24a718f9c29d7e",
+    "suspended": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "same": 9
+      }
+    }
+  },
+  "novaOS/user/novaauth/service/src/bin/policy-update.rs": {
+    "blob": "dafb91e698eeefb13517fc16e6c2bb30474a50cd",
+    "bytes": 441,
+    "commit": "f435bae92ba42df60faebb8021a97232b0546ce2",
+    "decision": "remove",
+    "direct": [
+      "novaOS/user/novaauth/service/Cargo.toml"
+    ],
+    "embedded_lines": [],
+    "historical": "https://github.com/NaviStorm/NovaOS/blob/af302a9b0b63df88b9b808914c21ad4ffd4691de/novaOS/user/novaauth/service/src/bin/policy-update.rs",
+    "indirect": [],
+    "measured_08B": [],
+    "mode": "100644",
+    "owner": "NovaAuth",
+    "reason": "Session crate, binaries and conditional private profiles",
+    "required_features": [
+      "policy-guest"
+    ],
+    "restoration": "independent 08A delivery restored for 08C",
+    "sha256": "4d4a78522e057edefe119d2b4187524a1a7745dcf8ef38856d58d08e585f8d41",
+    "suspended": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "same": 9
+      }
+    }
+  },
+  "novaOS/user/novaauth/service/src/bin/recovery-alice.rs": {
+    "blob": "5974367c401c2fa554227ba0317ed247425dccdb",
+    "bytes": 498,
+    "commit": "f435bae92ba42df60faebb8021a97232b0546ce2",
+    "decision": "remove",
+    "direct": [
+      "novaOS/user/novaauth/service/Cargo.toml"
+    ],
+    "embedded_lines": [
+      10
+    ],
+    "historical": "https://github.com/NaviStorm/NovaOS/blob/af302a9b0b63df88b9b808914c21ad4ffd4691de/novaOS/user/novaauth/service/src/bin/recovery-alice.rs",
+    "indirect": [],
+    "measured_08B": [],
+    "mode": "100644",
+    "owner": "NovaAuth",
+    "reason": "Private guest profile only, review embedded inputs and never publish outputs",
+    "required_features": [
+      "vfs-guest"
+    ],
+    "restoration": "independent 08A delivery restored for 08C",
+    "sha256": "a8efd4cf168ae3aaa960d7c95a79af874e38bf14da3b1466664c353857876a54",
+    "suspended": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "absent": 1,
+        "same": 8
+      }
+    }
+  },
+  "novaOS/user/novaauth/service/src/bin/recovery-bob.rs": {
+    "blob": "703a5c82620689eb759762b2607fef5457bea442",
+    "bytes": 496,
+    "commit": "f435bae92ba42df60faebb8021a97232b0546ce2",
+    "decision": "remove",
+    "direct": [
+      "novaOS/user/novaauth/service/Cargo.toml"
+    ],
+    "embedded_lines": [
+      10
+    ],
+    "historical": "https://github.com/NaviStorm/NovaOS/blob/af302a9b0b63df88b9b808914c21ad4ffd4691de/novaOS/user/novaauth/service/src/bin/recovery-bob.rs",
+    "indirect": [],
+    "measured_08B": [],
+    "mode": "100644",
+    "owner": "NovaAuth",
+    "reason": "Private guest profile only, review embedded inputs and never publish outputs",
+    "required_features": [
+      "vfs-guest"
+    ],
+    "restoration": "independent 08A delivery restored for 08C",
+    "sha256": "bd5e117e362eed1f894e95712cb4a7b0216c7c7033a51f974467775bf8423e15",
+    "suspended": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "absent": 1,
+        "same": 8
+      }
+    }
+  },
+  "novaOS/user/novaauth/service/src/bin/registre-incarnation.rs": {
+    "blob": "639746c9fb2bbe63d670f5052dbd71c229f9e905",
+    "bytes": 5087,
+    "commit": "f435bae92ba42df60faebb8021a97232b0546ce2",
+    "decision": "remove",
+    "direct": [
+      "novaOS/user/novaauth/service/Cargo.toml"
+    ],
+    "embedded_lines": [
+      43
+    ],
+    "historical": "https://github.com/NaviStorm/NovaOS/blob/af302a9b0b63df88b9b808914c21ad4ffd4691de/novaOS/user/novaauth/service/src/bin/registre-incarnation.rs",
+    "indirect": [],
+    "measured_08B": [],
+    "mode": "100644",
+    "owner": "NovaAuth",
+    "reason": "Private guest profile only, review embedded inputs and never publish outputs",
+    "required_features": [
+      "incarnation-guest"
+    ],
+    "restoration": "independent 08A delivery restored for 08C",
+    "sha256": "2adaddb3730f6f9b3b46afe0edb82a0be743830d4745ae04d6a05266f95e7fc2",
+    "suspended": {
+      "R2": {
+        "different": 2
+      },
+      "all": {
+        "absent": 1,
+        "different": 2,
+        "same": 6
+      }
+    }
+  },
+  "novaOS/user/novaauth/service/src/bin/shell-signer.rs": {
+    "blob": "0362a07fda5250857cc6527d1dccca811c02b965",
+    "bytes": 1800,
+    "commit": "f435bae92ba42df60faebb8021a97232b0546ce2",
+    "decision": "remove",
+    "direct": [
+      "novaOS/user/novaauth/service/Cargo.toml"
+    ],
+    "embedded_lines": [
+      15
+    ],
+    "historical": "https://github.com/NaviStorm/NovaOS/blob/af302a9b0b63df88b9b808914c21ad4ffd4691de/novaOS/user/novaauth/service/src/bin/shell-signer.rs",
+    "indirect": [],
+    "measured_08B": [],
+    "mode": "100644",
+    "owner": "NovaAuth",
+    "reason": "Private guest profile only, review embedded inputs and never publish outputs",
+    "required_features": [
+      "shell-guest"
+    ],
+    "restoration": "independent 08A delivery restored for 08C",
+    "sha256": "13c37eccf4d94fdf7ee6801452c4e32a47acfd635ed6569bcddd451f459d3a2d",
+    "suspended": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "absent": 1,
+        "same": 8
+      }
+    }
+  },
+  "novaOS/user/novaauth/service/src/bin/sign-alice.rs": {
+    "blob": "d0d74f5df1919c153c257a10d302e9b6b014400f",
+    "bytes": 392,
+    "commit": "f435bae92ba42df60faebb8021a97232b0546ce2",
+    "decision": "remove",
+    "direct": [
+      "novaOS/user/novaauth/service/Cargo.toml"
+    ],
+    "embedded_lines": [
+      13
+    ],
+    "historical": "https://github.com/NaviStorm/NovaOS/blob/af302a9b0b63df88b9b808914c21ad4ffd4691de/novaOS/user/novaauth/service/src/bin/sign-alice.rs",
+    "indirect": [],
+    "measured_08B": [],
+    "mode": "100644",
+    "owner": "NovaAuth",
+    "reason": "Private guest profile only, review embedded inputs and never publish outputs",
+    "required_features": [
+      "policy-guest"
+    ],
+    "restoration": "independent 08A delivery restored for 08C",
+    "sha256": "5c1e4464cd9baf607af50a0db6940501718395cdd8b75cfd58a654c013e40009",
+    "suspended": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "same": 9
+      }
+    }
+  },
+  "novaOS/user/novaauth/service/src/bin/sign-bob.rs": {
+    "blob": "6df86b1b0c2a5a9882a7ee6904f8ab2b7ab37330",
+    "bytes": 390,
+    "commit": "f435bae92ba42df60faebb8021a97232b0546ce2",
+    "decision": "remove",
+    "direct": [
+      "novaOS/user/novaauth/service/Cargo.toml"
+    ],
+    "embedded_lines": [
+      13
+    ],
+    "historical": "https://github.com/NaviStorm/NovaOS/blob/af302a9b0b63df88b9b808914c21ad4ffd4691de/novaOS/user/novaauth/service/src/bin/sign-bob.rs",
+    "indirect": [],
+    "measured_08B": [],
+    "mode": "100644",
+    "owner": "NovaAuth",
+    "reason": "Private guest profile only, review embedded inputs and never publish outputs",
+    "required_features": [
+      "policy-guest"
+    ],
+    "restoration": "independent 08A delivery restored for 08C",
+    "sha256": "611e6d44734bdf6dec15299caa1716cffe948ad5bfae635b5c0656ebcc145d5a",
+    "suspended": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "same": 9
+      }
+    }
+  },
+  "novaOS/user/novaauth/service/src/bin/signataire-incarnation.rs": {
+    "blob": "10d5e3337f2107730793f624a326f225a591ad35",
+    "bytes": 6303,
+    "commit": "f435bae92ba42df60faebb8021a97232b0546ce2",
+    "decision": "remove",
+    "direct": [
+      "novaOS/user/novaauth/service/Cargo.toml"
+    ],
+    "embedded_lines": [
+      77
+    ],
+    "historical": "https://github.com/NaviStorm/NovaOS/blob/af302a9b0b63df88b9b808914c21ad4ffd4691de/novaOS/user/novaauth/service/src/bin/signataire-incarnation.rs",
+    "indirect": [],
+    "measured_08B": [],
+    "mode": "100644",
+    "owner": "NovaAuth",
+    "reason": "Private guest profile only, review embedded inputs and never publish outputs",
+    "required_features": [
+      "incarnation-guest"
+    ],
+    "restoration": "independent 08A delivery restored for 08C",
+    "sha256": "20ced4c3ff034347b68a12006de5f05700d8792aa4358e2a54f7ca84525e8ed3",
+    "suspended": {
+      "R2": {
+        "different": 2
+      },
+      "all": {
+        "absent": 1,
+        "different": 2,
+        "same": 6
+      }
+    }
+  },
+  "novaOS/user/novaauth/service/src/bin/verifier.rs": {
+    "blob": "979a34f5eea23c225a09a7f9951f57e66f277bb8",
+    "bytes": 12959,
+    "commit": "f435bae92ba42df60faebb8021a97232b0546ce2",
+    "decision": "remove",
+    "direct": [
+      "novaOS/user/novaauth/service/Cargo.toml"
+    ],
+    "embedded_lines": [],
+    "historical": "https://github.com/NaviStorm/NovaOS/blob/af302a9b0b63df88b9b808914c21ad4ffd4691de/novaOS/user/novaauth/service/src/bin/verifier.rs",
+    "indirect": [],
+    "measured_08B": [],
+    "mode": "100644",
+    "owner": "NovaAuth",
+    "reason": "Session crate, binaries and conditional private profiles",
+    "required_features": [
+      "guest"
+    ],
+    "restoration": "independent 08A delivery restored for 08C",
+    "sha256": "6aafce7438a930ff9d8c05850e3f3329f1fc00b4ff54076dddc4afb9b35f3068",
+    "suspended": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "different": 1,
+        "same": 8
+      }
+    }
+  },
+  "novaOS/user/novaauth/service/src/cipher_cache.rs": {
+    "blob": "abd23cd5de7492b43bcf763683c4e292f29d6c9c",
+    "bytes": 6319,
+    "commit": "f435bae92ba42df60faebb8021a97232b0546ce2",
+    "decision": "remove",
+    "direct": [
+      "novaOS/user/novaauth/service/src/bin/common/recovery_guest.rs",
+      "novaOS/user/novaauth/service/tests/cipher_cache.rs"
+    ],
+    "embedded_lines": [],
+    "historical": "https://github.com/NaviStorm/NovaOS/blob/af302a9b0b63df88b9b808914c21ad4ffd4691de/novaOS/user/novaauth/service/src/cipher_cache.rs",
+    "indirect": [
+      "novaOS/user/novaauth/service/Cargo.toml",
+      "novaOS/user/novaauth/service/src/bin/registre-incarnation.rs"
+    ],
+    "measured_08B": [],
+    "mode": "100644",
+    "owner": "NovaAuth",
+    "reason": "Session crate, binaries and conditional private profiles",
+    "required_features": null,
+    "restoration": "independent 08A delivery restored for 08C",
+    "sha256": "f0edb1d9ed61d7c064ea6a945523a4ca6238ad521990b89d7964555cdd51286b",
+    "suspended": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "absent": 1,
+        "same": 8
+      }
+    }
+  },
+  "novaOS/user/novaauth/service/src/lib.rs": {
+    "blob": "07510f48931955788a71470b8dd11b24372c9e30",
+    "bytes": 6160,
+    "commit": "f435bae92ba42df60faebb8021a97232b0546ce2",
+    "decision": "remove",
+    "direct": [
+      "novaOS/user/novaauth/service/Cargo.toml"
+    ],
+    "embedded_lines": [],
+    "historical": "https://github.com/NaviStorm/NovaOS/blob/af302a9b0b63df88b9b808914c21ad4ffd4691de/novaOS/user/novaauth/service/src/lib.rs",
+    "indirect": [],
+    "measured_08B": [
+      "candidate/novaOS/build/auth08/target/aarch64-unknown-none-softfloat/release/libnovaos_auth_session.d",
+      "candidate/novaOS/build/auth08/target/x86_64-unknown-none/release/libnovaos_auth_session.d"
+    ],
+    "mode": "100644",
+    "owner": "NovaAuth",
+    "reason": "Session crate, binaries and conditional private profiles",
+    "required_features": null,
+    "restoration": "independent 08A delivery restored for 08C",
+    "sha256": "ae4e464468a0fe39c91bc6b56c01e953ce14890c9969c159d58afdc0e197f592",
+    "suspended": {
+      "R2": {
+        "different": 2
+      },
+      "all": {
+        "different": 3,
+        "same": 6
+      }
+    }
+  },
+  "novaOS/user/novaauth/service/src/sessions.rs": {
+    "blob": "9cf8e5e8a15111a18396313bfe212beab72e79ff",
+    "bytes": 3139,
+    "commit": "f435bae92ba42df60faebb8021a97232b0546ce2",
+    "decision": "remove",
+    "direct": [
+      "novaOS/user/novaauth/service/src/lib.rs"
+    ],
+    "embedded_lines": [],
+    "historical": "https://github.com/NaviStorm/NovaOS/blob/af302a9b0b63df88b9b808914c21ad4ffd4691de/novaOS/user/novaauth/service/src/sessions.rs",
+    "indirect": [
+      "novaOS/user/novaauth/service/Cargo.toml"
+    ],
+    "measured_08B": [
+      "candidate/novaOS/build/auth08/target/aarch64-unknown-none-softfloat/release/libnovaos_auth_session.d",
+      "candidate/novaOS/build/auth08/target/x86_64-unknown-none/release/libnovaos_auth_session.d"
+    ],
+    "mode": "100644",
+    "owner": "NovaAuth",
+    "reason": "Session crate, binaries and conditional private profiles",
+    "required_features": null,
+    "restoration": "independent 08A delivery restored for 08C",
+    "sha256": "b81d3e30e1941aea5e424fd4f6b20cabd367138f3d48d0eeca21360c1da67657",
+    "suspended": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "same": 9
+      }
+    }
+  },
+  "novaOS/user/novaauth/service/tests/admission.rs": {
+    "blob": "541f00c9bd813429cb20143a5387851cfe540f1d",
+    "bytes": 693,
+    "commit": "f435bae92ba42df60faebb8021a97232b0546ce2",
+    "decision": "remove",
+    "direct": [
+      "novaOS/user/novaauth/service/Cargo.toml"
+    ],
+    "embedded_lines": [],
+    "historical": "https://github.com/NaviStorm/NovaOS/blob/af302a9b0b63df88b9b808914c21ad4ffd4691de/novaOS/user/novaauth/service/tests/admission.rs",
+    "indirect": [],
+    "measured_08B": [],
+    "mode": "100644",
+    "owner": "NovaAuth",
+    "reason": "Session crate, binaries and conditional private profiles",
+    "required_features": null,
+    "restoration": "independent 08A delivery restored for 08C",
+    "sha256": "bff53502ff597084ffd2970739d62bb6d2d3eaaf250a11af3e44113594b9243a",
+    "suspended": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "same": 9
+      }
+    }
+  },
+  "novaOS/user/novaauth/service/tests/cipher_cache.rs": {
+    "blob": "e7619a29fdda5398237566c47a86303b6ef10531",
+    "bytes": 51,
+    "commit": "f435bae92ba42df60faebb8021a97232b0546ce2",
+    "decision": "remove",
+    "direct": [
+      "novaOS/user/novaauth/service/Cargo.toml"
+    ],
+    "embedded_lines": [],
+    "historical": "https://github.com/NaviStorm/NovaOS/blob/af302a9b0b63df88b9b808914c21ad4ffd4691de/novaOS/user/novaauth/service/tests/cipher_cache.rs",
+    "indirect": [],
+    "measured_08B": [],
+    "mode": "100644",
+    "owner": "NovaAuth",
+    "reason": "Session crate, binaries and conditional private profiles",
+    "required_features": null,
+    "restoration": "independent 08A delivery restored for 08C",
+    "sha256": "5df8d5599b2de2afef5dc411a5ee72988219bb0b46191e520bd7e0eab38be544",
+    "suspended": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "absent": 1,
+        "same": 8
+      }
+    }
+  },
+  "novaOS/user/novaauth/service/tests/possession.rs": {
+    "blob": "8c31d8562561d9d9385bb42f2a48fe1b6a7697e0",
+    "bytes": 4524,
+    "decision": "retain",
+    "mode": "100644",
+    "owner": "NovaOS",
+    "reason": "reserved integrator witness",
+    "sha256": "519b3c202e0ba31ce3b746762618204868f25c68b2e3321914b9c768afb84002"
+  },
+  "novaOS/user/novaauth/service/tests/sessions.rs": {
+    "blob": "79874959ef40f1de909ca9f2e82391dad8d78528",
+    "bytes": 1775,
+    "decision": "retain",
+    "mode": "100644",
+    "owner": "NovaOS",
+    "reason": "reserved integrator witness",
+    "sha256": "9bbe917be2452d9d2abebd10799831e308a095d93e5440270a17e0d3f05b41fd"
+  },
+  "novaOS/user/novaauth/service/tete-independante.patch": {
+    "blob": "be601e009da8cd73c56e5f2d2c1009d4ec884bbb",
+    "bytes": 729,
+    "decision": "retain",
+    "mode": "100644",
+    "owner": "NovaOS",
+    "reason": "system, policy, mixed test or profile input",
+    "sha256": "10402b2fb62234a998adc973e5a7ade9376b803aca5a6fac87becc63136c11f6"
+  },
+  "novaOS/user/novaauth/service/transport-incarnation.patch": {
+    "blob": "a81df6a7b49c09082a39f1c2c2a24832b84354c5",
+    "bytes": 1802,
+    "decision": "retain",
+    "mode": "100644",
+    "owner": "NovaOS",
+    "reason": "system, policy, mixed test or profile input",
+    "sha256": "e6faa939e9d17ce3fa519fb570e2a4053effdd4baa2e9f1b38e84cbefe96430b"
+  },
+  "novaOS/user/novaauth/service/triplet_effecteur.rs": {
+    "blob": "5982acbaff7e28ee0574c4f02107ad8fc5aa2914",
+    "bytes": 1821,
+    "decision": "retain",
+    "mode": "100644",
+    "owner": "NovaOS",
+    "reason": "system, policy, mixed test or profile input",
+    "sha256": "c8bdcf76628f5ca61d0268dec8db77756a0fbe77699a7f3a9e661ab508e26a97"
+  },
+  "novaOS/user/novaauth/src/distribution.rs": {
+    "blob": "d5be4f2c8f2bb4cf9f95de48259ee1e4b3745ae7",
+    "bytes": 14112,
+    "commit": "f435bae92ba42df60faebb8021a97232b0546ce2",
+    "decision": "remove",
+    "direct": [
+      "novaOS/kernel/build.rs",
+      "novaOS/user/novaauth/src/lib.rs"
+    ],
+    "embedded_lines": [],
+    "historical": "https://github.com/NaviStorm/NovaOS/blob/af302a9b0b63df88b9b808914c21ad4ffd4691de/novaOS/user/novaauth/src/distribution.rs",
+    "indirect": [
+      "novaOS/boot/diagnostic-5e/Cargo.toml",
+      "novaOS/boot/diagnostic-5e/regression.sh",
+      "novaOS/boot/diagnostic-5r/Cargo.toml",
+      "novaOS/boot/diagnostic-5w/Cargo.toml",
+      "novaOS/boot/live-5z/Cargo.toml",
+      "novaOS/kernel/Cargo.toml",
+      "novaOS/libs/catalogue-pilotes/Cargo.toml",
+      "novaOS/libs/gestionnaire-pilotes/Cargo.toml",
+      "novaOS/tests/killer_e2400/Cargo.toml",
+      "novaOS/user/gestionnaire-4d/Cargo.toml",
+      "novaOS/user/novaauth/Cargo.toml",
+      "novaOS/user/novaauth/service/Cargo.toml",
+      "novaOS/user/novafs/Cargo.toml"
+    ],
+    "measured_08B": [
+      "candidate/novaOS/build/auth08/target/aarch64-unknown-none-softfloat/release/deps/novaos_identity-6b266679cdad12e2.d",
+      "candidate/novaOS/build/auth08/target/aarch64-unknown-none-softfloat/release/libnovaos_catalogue.d",
+      "candidate/novaOS/build/auth08/target/aarch64-unknown-none-softfloat/release/libnovaos_identity.d",
+      "candidate/novaOS/build/auth08/target/x86_64-unknown-none/release/deps/novaos_identity-cdf9a1de756d5a4d.d",
+      "candidate/novaOS/build/auth08/target/x86_64-unknown-none/release/libnovaos_catalogue.d",
+      "candidate/novaOS/build/auth08/target/x86_64-unknown-none/release/libnovaos_identity.d"
+    ],
+    "mode": "100644",
+    "owner": "NovaAuth",
+    "reason": "Identity crate, conditional storage, catalogue and lab features",
+    "required_features": null,
+    "restoration": "independent 08A delivery restored for 08C",
+    "sha256": "8ae6ace9f13a3b3442dd7631a6803808cbf5b643dbec55da19d7fdfe62087587",
+    "suspended": {
+      "R2": {
+        "different": 2
+      },
+      "all": {
+        "absent": 1,
+        "different": 3,
+        "same": 5
+      }
+    }
+  },
+  "novaOS/user/novaauth/src/lab.rs": {
+    "blob": "ad26d4882a08614eaf3304c989bc2898aa5dd775",
+    "bytes": 4243,
+    "commit": "f435bae92ba42df60faebb8021a97232b0546ce2",
+    "decision": "remove",
+    "direct": [
+      "novaOS/kernel/build.rs",
+      "novaOS/user/novaauth/src/lib.rs"
+    ],
+    "embedded_lines": [],
+    "historical": "https://github.com/NaviStorm/NovaOS/blob/af302a9b0b63df88b9b808914c21ad4ffd4691de/novaOS/user/novaauth/src/lab.rs",
+    "indirect": [
+      "novaOS/boot/diagnostic-5e/Cargo.toml",
+      "novaOS/boot/diagnostic-5e/regression.sh",
+      "novaOS/boot/diagnostic-5r/Cargo.toml",
+      "novaOS/boot/diagnostic-5w/Cargo.toml",
+      "novaOS/boot/live-5z/Cargo.toml",
+      "novaOS/kernel/Cargo.toml",
+      "novaOS/libs/catalogue-pilotes/Cargo.toml",
+      "novaOS/libs/gestionnaire-pilotes/Cargo.toml",
+      "novaOS/tests/killer_e2400/Cargo.toml",
+      "novaOS/user/gestionnaire-4d/Cargo.toml",
+      "novaOS/user/novaauth/Cargo.toml",
+      "novaOS/user/novaauth/service/Cargo.toml",
+      "novaOS/user/novafs/Cargo.toml"
+    ],
+    "measured_08B": [
+      "candidate/novaOS/build/auth08/target/aarch64-unknown-none-softfloat/release/deps/novaos_identity-6b266679cdad12e2.d",
+      "candidate/novaOS/build/auth08/target/aarch64-unknown-none-softfloat/release/libnovaos_catalogue.d",
+      "candidate/novaOS/build/auth08/target/aarch64-unknown-none-softfloat/release/libnovaos_identity.d",
+      "candidate/novaOS/build/auth08/target/x86_64-unknown-none/release/deps/novaos_identity-cdf9a1de756d5a4d.d",
+      "candidate/novaOS/build/auth08/target/x86_64-unknown-none/release/libnovaos_catalogue.d",
+      "candidate/novaOS/build/auth08/target/x86_64-unknown-none/release/libnovaos_identity.d"
+    ],
+    "mode": "100644",
+    "owner": "NovaAuth",
+    "reason": "Identity crate, conditional storage, catalogue and lab features",
+    "required_features": null,
+    "restoration": "independent 08A delivery restored for 08C",
+    "sha256": "d78026f596f7592350f6925ea03d3aef1d63c7359e1af3d3f5c61e334e04c7f8",
+    "suspended": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "same": 9
+      }
+    }
+  },
+  "novaOS/user/novaauth/src/lib.rs": {
+    "blob": "a5c146f6689e5f6fd541794a30f05838b70f7cb3",
+    "bytes": 20728,
+    "commit": "f435bae92ba42df60faebb8021a97232b0546ce2",
+    "decision": "remove",
+    "direct": [
+      "novaOS/kernel/build.rs",
+      "novaOS/user/novaauth/Cargo.toml"
+    ],
+    "embedded_lines": [],
+    "historical": "https://github.com/NaviStorm/NovaOS/blob/af302a9b0b63df88b9b808914c21ad4ffd4691de/novaOS/user/novaauth/src/lib.rs",
+    "indirect": [
+      "novaOS/boot/diagnostic-5e/Cargo.toml",
+      "novaOS/boot/diagnostic-5e/regression.sh",
+      "novaOS/boot/diagnostic-5r/Cargo.toml",
+      "novaOS/boot/diagnostic-5w/Cargo.toml",
+      "novaOS/boot/live-5z/Cargo.toml",
+      "novaOS/kernel/Cargo.toml",
+      "novaOS/libs/catalogue-pilotes/Cargo.toml",
+      "novaOS/libs/gestionnaire-pilotes/Cargo.toml",
+      "novaOS/tests/killer_e2400/Cargo.toml",
+      "novaOS/user/gestionnaire-4d/Cargo.toml",
+      "novaOS/user/novaauth/service/Cargo.toml",
+      "novaOS/user/novafs/Cargo.toml"
+    ],
+    "measured_08B": [
+      "candidate/novaOS/build/auth08/target/aarch64-unknown-none-softfloat/release/deps/novaos_identity-6b266679cdad12e2.d",
+      "candidate/novaOS/build/auth08/target/aarch64-unknown-none-softfloat/release/libnovaos_catalogue.d",
+      "candidate/novaOS/build/auth08/target/aarch64-unknown-none-softfloat/release/libnovaos_identity.d",
+      "candidate/novaOS/build/auth08/target/x86_64-unknown-none/release/deps/novaos_identity-cdf9a1de756d5a4d.d",
+      "candidate/novaOS/build/auth08/target/x86_64-unknown-none/release/libnovaos_catalogue.d",
+      "candidate/novaOS/build/auth08/target/x86_64-unknown-none/release/libnovaos_identity.d"
+    ],
+    "mode": "100644",
+    "owner": "NovaAuth",
+    "reason": "Identity crate, conditional storage, catalogue and lab features",
+    "required_features": null,
+    "restoration": "independent 08A delivery restored for 08C",
+    "sha256": "60574a163aeef46880c70280c2d0e5b46cabb3bfcbbcdd753ed7034fe6c5e86c",
+    "suspended": {
+      "R2": {
+        "different": 2
+      },
+      "all": {
+        "different": 3,
+        "same": 6
+      }
+    }
+  },
+  "novaOS/user/novaauth/src/paquet_elf.rs": {
+    "blob": "8f83354a59ea1f6f3a7974962a67c9c8bf5820ab",
+    "bytes": 5168,
+    "commit": "f435bae92ba42df60faebb8021a97232b0546ce2",
+    "decision": "remove",
+    "direct": [
+      "novaOS/kernel/build.rs",
+      "novaOS/libs/catalogue-pilotes/src/admission.rs",
+      "novaOS/user/novaauth/src/distribution.rs"
+    ],
+    "embedded_lines": [],
+    "historical": "https://github.com/NaviStorm/NovaOS/blob/af302a9b0b63df88b9b808914c21ad4ffd4691de/novaOS/user/novaauth/src/paquet_elf.rs",
+    "indirect": [
+      "novaOS/boot/diagnostic-5e/Cargo.toml",
+      "novaOS/boot/diagnostic-5e/regression.sh",
+      "novaOS/boot/diagnostic-5r/Cargo.toml",
+      "novaOS/boot/diagnostic-5w/Cargo.toml",
+      "novaOS/boot/live-5z/Cargo.toml",
+      "novaOS/kernel/Cargo.toml",
+      "novaOS/libs/catalogue-pilotes/Cargo.toml",
+      "novaOS/libs/catalogue-pilotes/src/lib.rs",
+      "novaOS/libs/gestionnaire-pilotes/Cargo.toml",
+      "novaOS/tests/killer_e2400/Cargo.toml",
+      "novaOS/user/gestionnaire-4d/Cargo.toml",
+      "novaOS/user/novaauth/Cargo.toml",
+      "novaOS/user/novaauth/service/Cargo.toml",
+      "novaOS/user/novaauth/src/lib.rs",
+      "novaOS/user/novafs/Cargo.toml"
+    ],
+    "measured_08B": [
+      "candidate/novaOS/build/auth08/target/aarch64-unknown-none-softfloat/release/deps/novaos_identity-6b266679cdad12e2.d",
+      "candidate/novaOS/build/auth08/target/aarch64-unknown-none-softfloat/release/libnovaos_catalogue.d",
+      "candidate/novaOS/build/auth08/target/aarch64-unknown-none-softfloat/release/libnovaos_identity.d",
+      "candidate/novaOS/build/auth08/target/aarch64-unknown-uefi/release/deps/novaos_catalogue-e928a55246d7a2dd.d",
+      "candidate/novaOS/build/auth08/target/aarch64-unknown-uefi/release/libnovaos_catalogue.d",
+      "candidate/novaOS/build/auth08/target/x86_64-unknown-none/release/deps/novaos_identity-cdf9a1de756d5a4d.d",
+      "candidate/novaOS/build/auth08/target/x86_64-unknown-none/release/libnovaos_catalogue.d",
+      "candidate/novaOS/build/auth08/target/x86_64-unknown-none/release/libnovaos_identity.d",
+      "candidate/novaOS/build/auth08/target/x86_64-unknown-uefi/release/deps/novaos_catalogue-02bfa35e1159e268.d",
+      "candidate/novaOS/build/auth08/target/x86_64-unknown-uefi/release/libnovaos_catalogue.d"
+    ],
+    "mode": "100644",
+    "owner": "NovaAuth",
+    "reason": "Identity and Drivers catalogue, including textual UEFI inclusion",
+    "required_features": null,
+    "restoration": "independent 08A delivery restored for 08C",
+    "sha256": "d296168426d55fb39ba3d7666d7c1dbe536f25b4fba1af32e3bd1003759b1f1d",
+    "suspended": {
+      "R2": {
+        "absent": 2
+      },
+      "all": {
+        "absent": 4,
+        "same": 5
+      }
+    }
+  },
+  "novaOS/user/novaauth/src/policy.rs": {
+    "blob": "04fcce3b86f4230366fe94b50b26616bef4758f9",
+    "bytes": 10193,
+    "commit": "f435bae92ba42df60faebb8021a97232b0546ce2",
+    "decision": "remove",
+    "direct": [
+      "novaOS/kernel/build.rs",
+      "novaOS/user/novaauth/src/lib.rs"
+    ],
+    "embedded_lines": [],
+    "historical": "https://github.com/NaviStorm/NovaOS/blob/af302a9b0b63df88b9b808914c21ad4ffd4691de/novaOS/user/novaauth/src/policy.rs",
+    "indirect": [
+      "novaOS/boot/diagnostic-5e/Cargo.toml",
+      "novaOS/boot/diagnostic-5e/regression.sh",
+      "novaOS/boot/diagnostic-5r/Cargo.toml",
+      "novaOS/boot/diagnostic-5w/Cargo.toml",
+      "novaOS/boot/live-5z/Cargo.toml",
+      "novaOS/kernel/Cargo.toml",
+      "novaOS/libs/catalogue-pilotes/Cargo.toml",
+      "novaOS/libs/gestionnaire-pilotes/Cargo.toml",
+      "novaOS/tests/killer_e2400/Cargo.toml",
+      "novaOS/user/gestionnaire-4d/Cargo.toml",
+      "novaOS/user/novaauth/Cargo.toml",
+      "novaOS/user/novaauth/service/Cargo.toml",
+      "novaOS/user/novafs/Cargo.toml"
+    ],
+    "measured_08B": [
+      "candidate/novaOS/build/auth08/target/aarch64-unknown-none-softfloat/release/deps/novaos_identity-6b266679cdad12e2.d",
+      "candidate/novaOS/build/auth08/target/aarch64-unknown-none-softfloat/release/libnovaos_catalogue.d",
+      "candidate/novaOS/build/auth08/target/aarch64-unknown-none-softfloat/release/libnovaos_identity.d",
+      "candidate/novaOS/build/auth08/target/x86_64-unknown-none/release/deps/novaos_identity-cdf9a1de756d5a4d.d",
+      "candidate/novaOS/build/auth08/target/x86_64-unknown-none/release/libnovaos_catalogue.d",
+      "candidate/novaOS/build/auth08/target/x86_64-unknown-none/release/libnovaos_identity.d"
+    ],
+    "mode": "100644",
+    "owner": "NovaAuth",
+    "reason": "Identity crate, conditional storage, catalogue and lab features",
+    "required_features": null,
+    "restoration": "independent 08A delivery restored for 08C",
+    "sha256": "918273e69d836e17154edd0c023814fb8f62aa35fa0c22b46c0c93459a4c6383",
+    "suspended": {
+      "R2": {
+        "different": 2
+      },
+      "all": {
+        "different": 3,
+        "same": 6
+      }
+    }
+  },
+  "novaOS/user/novaauth/src/recuperation.rs": {
+    "blob": "d3c967b1af36e93422e73c35eedff6a4efce4601",
+    "bytes": 6320,
+    "commit": "f435bae92ba42df60faebb8021a97232b0546ce2",
+    "decision": "remove",
+    "direct": [
+      "novaOS/kernel/build.rs",
+      "novaOS/user/novaauth/src/lib.rs"
+    ],
+    "embedded_lines": [],
+    "historical": "https://github.com/NaviStorm/NovaOS/blob/af302a9b0b63df88b9b808914c21ad4ffd4691de/novaOS/user/novaauth/src/recuperation.rs",
+    "indirect": [
+      "novaOS/boot/diagnostic-5e/Cargo.toml",
+      "novaOS/boot/diagnostic-5e/regression.sh",
+      "novaOS/boot/diagnostic-5r/Cargo.toml",
+      "novaOS/boot/diagnostic-5w/Cargo.toml",
+      "novaOS/boot/live-5z/Cargo.toml",
+      "novaOS/kernel/Cargo.toml",
+      "novaOS/libs/catalogue-pilotes/Cargo.toml",
+      "novaOS/libs/gestionnaire-pilotes/Cargo.toml",
+      "novaOS/tests/killer_e2400/Cargo.toml",
+      "novaOS/user/gestionnaire-4d/Cargo.toml",
+      "novaOS/user/novaauth/Cargo.toml",
+      "novaOS/user/novaauth/service/Cargo.toml",
+      "novaOS/user/novafs/Cargo.toml"
+    ],
+    "measured_08B": [
+      "candidate/novaOS/build/auth08/target/aarch64-unknown-none-softfloat/release/libnovaos_identity.d",
+      "candidate/novaOS/build/auth08/target/x86_64-unknown-none/release/libnovaos_identity.d"
+    ],
+    "mode": "100644",
+    "owner": "NovaAuth",
+    "reason": "Identity crate, conditional storage, catalogue and lab features",
+    "required_features": null,
+    "restoration": "independent 08A delivery restored for 08C",
+    "sha256": "029784dc01ba1374ad78834beb0fdee9145ecfa0f24971cf3a6bc2a21f0e0aa1",
+    "suspended": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "absent": 1,
+        "same": 8
+      }
+    }
+  },
+  "novaOS/user/novaauth/src/recuperation_port.rs": {
+    "blob": "1efbec31c5859a8183afe8752d42235d97f06b42",
+    "bytes": 4024,
+    "commit": "f435bae92ba42df60faebb8021a97232b0546ce2",
+    "decision": "remove",
+    "direct": [
+      "novaOS/kernel/build.rs",
+      "novaOS/user/novaauth/src/lib.rs"
+    ],
+    "embedded_lines": [],
+    "historical": "https://github.com/NaviStorm/NovaOS/blob/af302a9b0b63df88b9b808914c21ad4ffd4691de/novaOS/user/novaauth/src/recuperation_port.rs",
+    "indirect": [
+      "novaOS/boot/diagnostic-5e/Cargo.toml",
+      "novaOS/boot/diagnostic-5e/regression.sh",
+      "novaOS/boot/diagnostic-5r/Cargo.toml",
+      "novaOS/boot/diagnostic-5w/Cargo.toml",
+      "novaOS/boot/live-5z/Cargo.toml",
+      "novaOS/kernel/Cargo.toml",
+      "novaOS/libs/catalogue-pilotes/Cargo.toml",
+      "novaOS/libs/gestionnaire-pilotes/Cargo.toml",
+      "novaOS/tests/killer_e2400/Cargo.toml",
+      "novaOS/user/gestionnaire-4d/Cargo.toml",
+      "novaOS/user/novaauth/Cargo.toml",
+      "novaOS/user/novaauth/service/Cargo.toml",
+      "novaOS/user/novafs/Cargo.toml"
+    ],
+    "measured_08B": [
+      "candidate/novaOS/build/auth08/target/aarch64-unknown-none-softfloat/release/libnovaos_identity.d",
+      "candidate/novaOS/build/auth08/target/x86_64-unknown-none/release/libnovaos_identity.d"
+    ],
+    "mode": "100644",
+    "owner": "NovaAuth",
+    "reason": "Identity crate, conditional storage, catalogue and lab features",
+    "required_features": null,
+    "restoration": "independent 08A delivery restored for 08C",
+    "sha256": "c3c3a67060e8dbffb6b6af5aec34cf05e635dfca07a9a05ae9a879a6bb6b3cd7",
+    "suspended": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "absent": 1,
+        "same": 8
+      }
+    }
+  },
+  "novaOS/user/novaauth/src/recuperation_store.rs": {
+    "blob": "7ec151c9822a2bf4460f3df054b1177658801de8",
+    "bytes": 3938,
+    "commit": "f435bae92ba42df60faebb8021a97232b0546ce2",
+    "decision": "remove",
+    "direct": [
+      "novaOS/kernel/build.rs",
+      "novaOS/user/novaauth/src/lib.rs"
+    ],
+    "embedded_lines": [],
+    "historical": "https://github.com/NaviStorm/NovaOS/blob/af302a9b0b63df88b9b808914c21ad4ffd4691de/novaOS/user/novaauth/src/recuperation_store.rs",
+    "indirect": [
+      "novaOS/boot/diagnostic-5e/Cargo.toml",
+      "novaOS/boot/diagnostic-5e/regression.sh",
+      "novaOS/boot/diagnostic-5r/Cargo.toml",
+      "novaOS/boot/diagnostic-5w/Cargo.toml",
+      "novaOS/boot/live-5z/Cargo.toml",
+      "novaOS/kernel/Cargo.toml",
+      "novaOS/libs/catalogue-pilotes/Cargo.toml",
+      "novaOS/libs/gestionnaire-pilotes/Cargo.toml",
+      "novaOS/tests/killer_e2400/Cargo.toml",
+      "novaOS/user/gestionnaire-4d/Cargo.toml",
+      "novaOS/user/novaauth/Cargo.toml",
+      "novaOS/user/novaauth/service/Cargo.toml",
+      "novaOS/user/novafs/Cargo.toml"
+    ],
+    "measured_08B": [
+      "candidate/novaOS/build/auth08/target/aarch64-unknown-none-softfloat/release/libnovaos_identity.d",
+      "candidate/novaOS/build/auth08/target/x86_64-unknown-none/release/libnovaos_identity.d"
+    ],
+    "mode": "100644",
+    "owner": "NovaAuth",
+    "reason": "Identity crate, conditional storage, catalogue and lab features",
+    "required_features": null,
+    "restoration": "independent 08A delivery restored for 08C",
+    "sha256": "664dfc53c13b9324c91340ad8f3da9e950c9803e3fd1bb9a48d060b261795519",
+    "suspended": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "absent": 1,
+        "same": 8
+      }
+    }
+  },
+  "novaOS/user/novaauth/src/recuperation_view.rs": {
+    "blob": "81b06f0cc8db03a7f8ee8c84284fc7e92aec2414",
+    "bytes": 4263,
+    "commit": "f435bae92ba42df60faebb8021a97232b0546ce2",
+    "decision": "remove",
+    "direct": [
+      "novaOS/kernel/build.rs",
+      "novaOS/user/novaauth/src/lib.rs"
+    ],
+    "embedded_lines": [],
+    "historical": "https://github.com/NaviStorm/NovaOS/blob/af302a9b0b63df88b9b808914c21ad4ffd4691de/novaOS/user/novaauth/src/recuperation_view.rs",
+    "indirect": [
+      "novaOS/boot/diagnostic-5e/Cargo.toml",
+      "novaOS/boot/diagnostic-5e/regression.sh",
+      "novaOS/boot/diagnostic-5r/Cargo.toml",
+      "novaOS/boot/diagnostic-5w/Cargo.toml",
+      "novaOS/boot/live-5z/Cargo.toml",
+      "novaOS/kernel/Cargo.toml",
+      "novaOS/libs/catalogue-pilotes/Cargo.toml",
+      "novaOS/libs/gestionnaire-pilotes/Cargo.toml",
+      "novaOS/tests/killer_e2400/Cargo.toml",
+      "novaOS/user/gestionnaire-4d/Cargo.toml",
+      "novaOS/user/novaauth/Cargo.toml",
+      "novaOS/user/novaauth/service/Cargo.toml",
+      "novaOS/user/novafs/Cargo.toml"
+    ],
+    "measured_08B": [
+      "candidate/novaOS/build/auth08/target/aarch64-unknown-none-softfloat/release/libnovaos_identity.d",
+      "candidate/novaOS/build/auth08/target/x86_64-unknown-none/release/libnovaos_identity.d"
+    ],
+    "mode": "100644",
+    "owner": "NovaAuth",
+    "reason": "Identity crate, conditional storage, catalogue and lab features",
+    "required_features": null,
+    "restoration": "independent 08A delivery restored for 08C",
+    "sha256": "1bbc914bc1612cbfa913ad2a19da1e6eacd220228840a42a4ed816a2e2100e17",
+    "suspended": {
+      "R2": {
+        "different": 2
+      },
+      "all": {
+        "absent": 1,
+        "different": 2,
+        "same": 6
+      }
+    }
+  },
+  "novaOS/user/novaauth/src/snapshot_digest.rs": {
+    "blob": "ae27339b915eb3f4b163a9249b595ae12f39df7e",
+    "bytes": 2475,
+    "commit": "f435bae92ba42df60faebb8021a97232b0546ce2",
+    "decision": "remove",
+    "direct": [
+      "novaOS/kernel/build.rs",
+      "novaOS/user/novaauth/service/src/bin/common/recovery_guest.rs",
+      "novaOS/user/novaauth/src/lib.rs"
+    ],
+    "embedded_lines": [],
+    "historical": "https://github.com/NaviStorm/NovaOS/blob/af302a9b0b63df88b9b808914c21ad4ffd4691de/novaOS/user/novaauth/src/snapshot_digest.rs",
+    "indirect": [
+      "novaOS/boot/diagnostic-5e/Cargo.toml",
+      "novaOS/boot/diagnostic-5e/regression.sh",
+      "novaOS/boot/diagnostic-5r/Cargo.toml",
+      "novaOS/boot/diagnostic-5w/Cargo.toml",
+      "novaOS/boot/live-5z/Cargo.toml",
+      "novaOS/kernel/Cargo.toml",
+      "novaOS/libs/catalogue-pilotes/Cargo.toml",
+      "novaOS/libs/gestionnaire-pilotes/Cargo.toml",
+      "novaOS/tests/killer_e2400/Cargo.toml",
+      "novaOS/user/gestionnaire-4d/Cargo.toml",
+      "novaOS/user/novaauth/Cargo.toml",
+      "novaOS/user/novaauth/service/Cargo.toml",
+      "novaOS/user/novaauth/service/src/bin/registre-incarnation.rs",
+      "novaOS/user/novafs/Cargo.toml"
+    ],
+    "measured_08B": [
+      "candidate/novaOS/build/auth08/target/aarch64-unknown-none-softfloat/release/libnovaos_identity.d",
+      "candidate/novaOS/build/auth08/target/x86_64-unknown-none/release/libnovaos_identity.d"
+    ],
+    "mode": "100644",
+    "owner": "NovaAuth",
+    "reason": "Identity crate, conditional storage, catalogue and lab features",
+    "required_features": null,
+    "restoration": "independent 08A delivery restored for 08C",
+    "sha256": "d0675cca1de95d9404d27f068855511cefcc2ef33f5618ee59b44a42c905bc60",
+    "suspended": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "absent": 1,
+        "same": 8
+      }
+    }
+  },
+  "novaOS/user/novaauth/tests/distribution.rs": {
+    "blob": "cc6730358a478d62c88bc6b8552aa606d92a3914",
+    "bytes": 16407,
+    "decision": "retain",
+    "mode": "100644",
+    "owner": "NovaOS",
+    "reason": "reserved integrator witness",
+    "sha256": "2816b4b9cbec155c4b09cb4296fc093fbe06a8da0f954cd734719b54473b505f"
+  },
+  "novaOS/user/novaauth/tests/mandat_differe.rs": {
+    "blob": "2ff3dd83b740e9198cf5fa04f3c8a62ff670d0d4",
+    "bytes": 2683,
+    "commit": "f435bae92ba42df60faebb8021a97232b0546ce2",
+    "decision": "remove",
+    "direct": [
+      "novaOS/user/novaauth/Cargo.toml"
+    ],
+    "embedded_lines": [],
+    "historical": "https://github.com/NaviStorm/NovaOS/blob/af302a9b0b63df88b9b808914c21ad4ffd4691de/novaOS/user/novaauth/tests/mandat_differe.rs",
+    "indirect": [
+      "novaOS/boot/diagnostic-5e/Cargo.toml",
+      "novaOS/boot/diagnostic-5e/regression.sh",
+      "novaOS/boot/diagnostic-5r/Cargo.toml",
+      "novaOS/boot/diagnostic-5w/Cargo.toml",
+      "novaOS/boot/live-5z/Cargo.toml",
+      "novaOS/kernel/Cargo.toml",
+      "novaOS/kernel/build.rs",
+      "novaOS/libs/catalogue-pilotes/Cargo.toml",
+      "novaOS/libs/gestionnaire-pilotes/Cargo.toml",
+      "novaOS/tests/killer_e2400/Cargo.toml",
+      "novaOS/user/gestionnaire-4d/Cargo.toml",
+      "novaOS/user/novaauth/service/Cargo.toml",
+      "novaOS/user/novafs/Cargo.toml"
+    ],
+    "measured_08B": [],
+    "mode": "100644",
+    "owner": "NovaAuth",
+    "reason": "Cargo test or example discovery, respect declared feature gates",
+    "required_features": null,
+    "restoration": "independent 08A delivery restored for 08C",
+    "sha256": "c36dfe2dfdddd8891d53b33fbdbf47f69e7d906c81f4426b523d92921d73cf73",
+    "suspended": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "same": 9
+      }
+    }
+  },
+  "novaOS/user/novaauth/tests/politiques.rs": {
+    "blob": "c32dcf66826f0a545ae46e9f57fa46a092d83a84",
+    "bytes": 6665,
+    "commit": "f435bae92ba42df60faebb8021a97232b0546ce2",
+    "decision": "remove",
+    "direct": [
+      "novaOS/user/novaauth/Cargo.toml"
+    ],
+    "embedded_lines": [],
+    "historical": "https://github.com/NaviStorm/NovaOS/blob/af302a9b0b63df88b9b808914c21ad4ffd4691de/novaOS/user/novaauth/tests/politiques.rs",
+    "indirect": [
+      "novaOS/boot/diagnostic-5e/Cargo.toml",
+      "novaOS/boot/diagnostic-5e/regression.sh",
+      "novaOS/boot/diagnostic-5r/Cargo.toml",
+      "novaOS/boot/diagnostic-5w/Cargo.toml",
+      "novaOS/boot/live-5z/Cargo.toml",
+      "novaOS/kernel/Cargo.toml",
+      "novaOS/kernel/build.rs",
+      "novaOS/libs/catalogue-pilotes/Cargo.toml",
+      "novaOS/libs/gestionnaire-pilotes/Cargo.toml",
+      "novaOS/tests/killer_e2400/Cargo.toml",
+      "novaOS/user/gestionnaire-4d/Cargo.toml",
+      "novaOS/user/novaauth/service/Cargo.toml",
+      "novaOS/user/novafs/Cargo.toml"
+    ],
+    "measured_08B": [],
+    "mode": "100644",
+    "owner": "NovaAuth",
+    "reason": "Cargo test or example discovery, respect declared feature gates",
+    "required_features": null,
+    "restoration": "independent 08A delivery restored for 08C",
+    "sha256": "3059abeaa821a2b61ded98cfaae2f3e2c1e62f245e0a006136b3a6900190d23e",
+    "suspended": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "same": 9
+      }
+    }
+  },
+  "novaOS/user/novaauth/tests/recu_dossier.rs": {
+    "blob": "d634ae272b4afa17b3b77a4fcdea640433fb7aa9",
+    "bytes": 7358,
+    "commit": "f435bae92ba42df60faebb8021a97232b0546ce2",
+    "decision": "remove",
+    "direct": [
+      "novaOS/user/novaauth/Cargo.toml"
+    ],
+    "embedded_lines": [],
+    "historical": "https://github.com/NaviStorm/NovaOS/blob/af302a9b0b63df88b9b808914c21ad4ffd4691de/novaOS/user/novaauth/tests/recu_dossier.rs",
+    "indirect": [
+      "novaOS/boot/diagnostic-5e/Cargo.toml",
+      "novaOS/boot/diagnostic-5e/regression.sh",
+      "novaOS/boot/diagnostic-5r/Cargo.toml",
+      "novaOS/boot/diagnostic-5w/Cargo.toml",
+      "novaOS/boot/live-5z/Cargo.toml",
+      "novaOS/kernel/Cargo.toml",
+      "novaOS/kernel/build.rs",
+      "novaOS/libs/catalogue-pilotes/Cargo.toml",
+      "novaOS/libs/gestionnaire-pilotes/Cargo.toml",
+      "novaOS/tests/killer_e2400/Cargo.toml",
+      "novaOS/user/gestionnaire-4d/Cargo.toml",
+      "novaOS/user/novaauth/service/Cargo.toml",
+      "novaOS/user/novafs/Cargo.toml"
+    ],
+    "measured_08B": [],
+    "mode": "100644",
+    "owner": "NovaAuth",
+    "reason": "Cargo test or example discovery, respect declared feature gates",
+    "required_features": null,
+    "restoration": "independent 08A delivery restored for 08C",
+    "sha256": "8e47d877ac08d8396d903b706331154fd2edf06c52d5f5977d61e6e3254d9e36",
+    "suspended": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "absent": 1,
+        "same": 8
+      }
+    }
+  },
+  "novaOS/user/novaauth/tests/recuperation.rs": {
+    "blob": "5cd6d211af87e6c5e47faf818a5006e6af38256e",
+    "bytes": 10138,
+    "commit": "f435bae92ba42df60faebb8021a97232b0546ce2",
+    "decision": "remove",
+    "direct": [
+      "novaOS/user/novaauth/Cargo.toml"
+    ],
+    "embedded_lines": [],
+    "historical": "https://github.com/NaviStorm/NovaOS/blob/af302a9b0b63df88b9b808914c21ad4ffd4691de/novaOS/user/novaauth/tests/recuperation.rs",
+    "indirect": [
+      "novaOS/boot/diagnostic-5e/Cargo.toml",
+      "novaOS/boot/diagnostic-5e/regression.sh",
+      "novaOS/boot/diagnostic-5r/Cargo.toml",
+      "novaOS/boot/diagnostic-5w/Cargo.toml",
+      "novaOS/boot/live-5z/Cargo.toml",
+      "novaOS/kernel/Cargo.toml",
+      "novaOS/kernel/build.rs",
+      "novaOS/libs/catalogue-pilotes/Cargo.toml",
+      "novaOS/libs/gestionnaire-pilotes/Cargo.toml",
+      "novaOS/tests/killer_e2400/Cargo.toml",
+      "novaOS/user/gestionnaire-4d/Cargo.toml",
+      "novaOS/user/novaauth/service/Cargo.toml",
+      "novaOS/user/novafs/Cargo.toml"
+    ],
+    "measured_08B": [],
+    "mode": "100644",
+    "owner": "NovaAuth",
+    "reason": "Cargo test or example discovery, respect declared feature gates",
+    "required_features": null,
+    "restoration": "independent 08A delivery restored for 08C",
+    "sha256": "3d962e0e3f7c27e97ec506c8bbe51e666201fa44766302221ca31204e0e43ce0",
+    "suspended": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "absent": 1,
+        "same": 8
+      }
+    }
+  },
+  "novaOS/user/novaauth/tests/recuperation_dossiers.rs": {
+    "blob": "ca3c1c58df1bfa329061d256bf4522c654e86acd",
+    "bytes": 5333,
+    "commit": "f435bae92ba42df60faebb8021a97232b0546ce2",
+    "decision": "remove",
+    "direct": [
+      "novaOS/user/novaauth/Cargo.toml"
+    ],
+    "embedded_lines": [],
+    "historical": "https://github.com/NaviStorm/NovaOS/blob/af302a9b0b63df88b9b808914c21ad4ffd4691de/novaOS/user/novaauth/tests/recuperation_dossiers.rs",
+    "indirect": [
+      "novaOS/boot/diagnostic-5e/Cargo.toml",
+      "novaOS/boot/diagnostic-5e/regression.sh",
+      "novaOS/boot/diagnostic-5r/Cargo.toml",
+      "novaOS/boot/diagnostic-5w/Cargo.toml",
+      "novaOS/boot/live-5z/Cargo.toml",
+      "novaOS/kernel/Cargo.toml",
+      "novaOS/kernel/build.rs",
+      "novaOS/libs/catalogue-pilotes/Cargo.toml",
+      "novaOS/libs/gestionnaire-pilotes/Cargo.toml",
+      "novaOS/tests/killer_e2400/Cargo.toml",
+      "novaOS/user/gestionnaire-4d/Cargo.toml",
+      "novaOS/user/novaauth/service/Cargo.toml",
+      "novaOS/user/novafs/Cargo.toml"
+    ],
+    "measured_08B": [],
+    "mode": "100644",
+    "owner": "NovaAuth",
+    "reason": "Cargo test or example discovery, respect declared feature gates",
+    "required_features": null,
+    "restoration": "independent 08A delivery restored for 08C",
+    "sha256": "9758f014325c31dcbed25a182b9d2d9846a955bed6f8c7fa30bb4ac91a496e5d",
+    "suspended": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "absent": 1,
+        "same": 8
+      }
+    }
+  },
+  "novaOS/user/novaauth/tests/registry.rs": {
+    "blob": "cb1aea667a02e71240346f1c9988df45f2f2e7c7",
+    "bytes": 4832,
+    "commit": "f435bae92ba42df60faebb8021a97232b0546ce2",
+    "decision": "remove",
+    "direct": [
+      "novaOS/user/novaauth/Cargo.toml"
+    ],
+    "embedded_lines": [],
+    "historical": "https://github.com/NaviStorm/NovaOS/blob/af302a9b0b63df88b9b808914c21ad4ffd4691de/novaOS/user/novaauth/tests/registry.rs",
+    "indirect": [
+      "novaOS/boot/diagnostic-5e/Cargo.toml",
+      "novaOS/boot/diagnostic-5e/regression.sh",
+      "novaOS/boot/diagnostic-5r/Cargo.toml",
+      "novaOS/boot/diagnostic-5w/Cargo.toml",
+      "novaOS/boot/live-5z/Cargo.toml",
+      "novaOS/kernel/Cargo.toml",
+      "novaOS/kernel/build.rs",
+      "novaOS/libs/catalogue-pilotes/Cargo.toml",
+      "novaOS/libs/gestionnaire-pilotes/Cargo.toml",
+      "novaOS/tests/killer_e2400/Cargo.toml",
+      "novaOS/user/gestionnaire-4d/Cargo.toml",
+      "novaOS/user/novaauth/service/Cargo.toml",
+      "novaOS/user/novafs/Cargo.toml"
+    ],
+    "measured_08B": [],
+    "mode": "100644",
+    "owner": "NovaAuth",
+    "reason": "Cargo test or example discovery, respect declared feature gates",
+    "required_features": null,
+    "restoration": "independent 08A delivery restored for 08C",
+    "sha256": "d82bc402af7f554c82c16aa54dc7e613a93033c1539ba13b4cec5e6e6ec5b86a",
+    "suspended": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "same": 9
+      }
+    }
+  },
+  "novaOS/user/novaauth/tests/support/autorite_recu.rs": {
+    "blob": "7668769b81924c9404da495dcc85e6f7124f4383",
+    "bytes": 7668,
+    "commit": "f435bae92ba42df60faebb8021a97232b0546ce2",
+    "decision": "remove",
+    "direct": [
+      "novaOS/user/novaauth/tests/recu_dossier.rs"
+    ],
+    "embedded_lines": [],
+    "historical": "https://github.com/NaviStorm/NovaOS/blob/af302a9b0b63df88b9b808914c21ad4ffd4691de/novaOS/user/novaauth/tests/support/autorite_recu.rs",
+    "indirect": [
+      "novaOS/boot/diagnostic-5e/Cargo.toml",
+      "novaOS/boot/diagnostic-5e/regression.sh",
+      "novaOS/boot/diagnostic-5r/Cargo.toml",
+      "novaOS/boot/diagnostic-5w/Cargo.toml",
+      "novaOS/boot/live-5z/Cargo.toml",
+      "novaOS/kernel/Cargo.toml",
+      "novaOS/kernel/build.rs",
+      "novaOS/libs/catalogue-pilotes/Cargo.toml",
+      "novaOS/libs/gestionnaire-pilotes/Cargo.toml",
+      "novaOS/tests/killer_e2400/Cargo.toml",
+      "novaOS/user/gestionnaire-4d/Cargo.toml",
+      "novaOS/user/novaauth/Cargo.toml",
+      "novaOS/user/novaauth/service/Cargo.toml",
+      "novaOS/user/novafs/Cargo.toml"
+    ],
+    "measured_08B": [],
+    "mode": "100644",
+    "owner": "NovaAuth",
+    "reason": "Cargo test or example discovery, respect declared feature gates",
+    "required_features": null,
+    "restoration": "independent 08A delivery restored for 08C",
+    "sha256": "f9ebc563f035954e17789c31bf28a2a166c726a1f3c94c803b6a9e9c901ef35e",
+    "suspended": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "absent": 1,
+        "same": 8
+      }
+    }
+  },
+  "novaOS/user/novaauth/transport_qemu/adaptateur.py": {
+    "blob": "76548919bbc083191684a3d05d5d812197f36c64",
+    "bytes": 2103,
+    "commit": "f435bae92ba42df60faebb8021a97232b0546ce2",
+    "decision": "remove",
+    "direct": [
+      "novaOS/user/novaauth/autorite_qemu/horloge_qemu.py",
+      "novaOS/user/novaauth/autorite_qemu/recuperation_qemu.py",
+      "novaOS/user/novaauth/transport_qemu/essai_qemu.py",
+      "novaOS/user/novaauth/transport_qemu/qualification_tls.py"
+    ],
+    "embedded_lines": [],
+    "historical": "https://github.com/NaviStorm/NovaOS/blob/af302a9b0b63df88b9b808914c21ad4ffd4691de/novaOS/user/novaauth/transport_qemu/adaptateur.py",
+    "indirect": [
+      "novaOS/user/novaauth/autorite_qemu/auth_ciblee.py",
+      "novaOS/user/novaauth/autorite_qemu/cache_recuperation_qemu.py",
+      "novaOS/user/novaauth/autorite_qemu/exec_deux_vm.py",
+      "novaOS/user/novaauth/autorite_qemu/parcours_recuperation.py",
+      "novaOS/user/novaauth/autorite_qemu/test_exec_banc.py"
+    ],
+    "measured_08B": [],
+    "mode": "100644",
+    "owner": "NovaAuth",
+    "reason": "Private transport lab, keep original campaign context",
+    "required_features": null,
+    "restoration": "independent 08A delivery restored for 08C",
+    "sha256": "253f6d6ac064e1213152200b045f83138ff4cf7a7fe57d9263ccb92224d1f1ff",
+    "suspended": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "absent": 1,
+        "same": 8
+      }
+    }
+  },
+  "novaOS/user/novaauth/transport_qemu/adaptateur.rs": {
+    "blob": "710bdf1df47018bd2f7dd970e0e3a1f39318779e",
+    "bytes": 10702,
+    "commit": "f435bae92ba42df60faebb8021a97232b0546ce2",
+    "decision": "remove",
+    "direct": [],
+    "embedded_lines": [],
+    "historical": "https://github.com/NaviStorm/NovaOS/blob/af302a9b0b63df88b9b808914c21ad4ffd4691de/novaOS/user/novaauth/transport_qemu/adaptateur.rs",
+    "indirect": [],
+    "measured_08B": [],
+    "mode": "100644",
+    "owner": "NovaAuth",
+    "reason": "Explicit rustc transport test target of the 08A harness",
+    "required_features": null,
+    "restoration": "independent 08A delivery restored for 08C",
+    "sha256": "fca60401e106b5eb007e8dbf840a0514d4a979c89f687064a6646c703362cf9b",
+    "suspended": {
+      "R2": {
+        "different": 2
+      },
+      "all": {
+        "absent": 1,
+        "different": 2,
+        "same": 6
+      }
+    }
+  },
+  "novaOS/user/novaauth/transport_qemu/cellule.rs": {
+    "blob": "aacd1536075b101cacb09b05ad100bb9ce633357",
+    "bytes": 2188,
+    "commit": "f435bae92ba42df60faebb8021a97232b0546ce2",
+    "decision": "remove",
+    "direct": [
+      "novaOS/user/novaauth/transport_qemu/adaptateur.rs",
+      "novaOS/user/novaauth/transport_qemu/port_invite.rs",
+      "novaOS/user/novaauth/transport_qemu/sonde.rs"
+    ],
+    "embedded_lines": [],
+    "historical": "https://github.com/NaviStorm/NovaOS/blob/af302a9b0b63df88b9b808914c21ad4ffd4691de/novaOS/user/novaauth/transport_qemu/cellule.rs",
+    "indirect": [],
+    "measured_08B": [],
+    "mode": "100644",
+    "owner": "NovaAuth",
+    "reason": "Private transport lab, keep original campaign context",
+    "required_features": null,
+    "restoration": "independent 08A delivery restored for 08C",
+    "sha256": "322ed6d5f4ce4fb1c73d48192628019b6d24225da02efbdbf4d044701f3b318b",
+    "suspended": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "absent": 1,
+        "same": 8
+      }
+    }
+  },
+  "novaOS/user/novaauth/transport_qemu/essai_qemu.py": {
+    "blob": "6675a0891090109855d09fee22f2d0a518a09273",
+    "bytes": 5150,
+    "decision": "retain",
+    "mode": "100644",
+    "owner": "NovaOS",
+    "reason": "system, policy, mixed test or profile input",
+    "sha256": "0e35d1724975a57bba3365c021484b1140c715a08ea4da94184ae8d2495f674b"
+  },
+  "novaOS/user/novaauth/transport_qemu/etat.rs": {
+    "blob": "9e3b827ad914ab04e0cc98f5348c5227a8c609a8",
+    "bytes": 2337,
+    "commit": "f435bae92ba42df60faebb8021a97232b0546ce2",
+    "decision": "remove",
+    "direct": [
+      "novaOS/user/novaauth/transport_qemu/adaptateur.rs",
+      "novaOS/user/novaauth/transport_qemu/sonde.rs"
+    ],
+    "embedded_lines": [],
+    "historical": "https://github.com/NaviStorm/NovaOS/blob/af302a9b0b63df88b9b808914c21ad4ffd4691de/novaOS/user/novaauth/transport_qemu/etat.rs",
+    "indirect": [],
+    "measured_08B": [],
+    "mode": "100644",
+    "owner": "NovaAuth",
+    "reason": "Private transport lab, keep original campaign context",
+    "required_features": null,
+    "restoration": "independent 08A delivery restored for 08C",
+    "sha256": "5d3b13375d6ed02e0b243567d6f985c7dcc8719e4f5edfabd2aa9c34da533746",
+    "suspended": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "absent": 1,
+        "same": 8
+      }
+    }
+  },
+  "novaOS/user/novaauth/transport_qemu/mesure_memoire.py": {
+    "blob": "a306c788cd1c94e2614bd64cc64f6dbc77e65554",
+    "bytes": 439,
+    "decision": "retain",
+    "mode": "100644",
+    "owner": "NovaOS",
+    "reason": "system, policy, mixed test or profile input",
+    "sha256": "0e1170a1134f8a29fb11ea9030a303a1b904a73c8063a2be4327a17ee2bb48d9"
+  },
+  "novaOS/user/novaauth/transport_qemu/port_invite.rs": {
+    "blob": "7c8d38ffc40e1f5a0e588c8b3763ce7a93fe91f3",
+    "bytes": 6498,
+    "commit": "f435bae92ba42df60faebb8021a97232b0546ce2",
+    "decision": "remove",
+    "direct": [],
+    "embedded_lines": [],
+    "historical": "https://github.com/NaviStorm/NovaOS/blob/af302a9b0b63df88b9b808914c21ad4ffd4691de/novaOS/user/novaauth/transport_qemu/port_invite.rs",
+    "indirect": [],
+    "measured_08B": [],
+    "mode": "100644",
+    "owner": "NovaAuth",
+    "reason": "Historical incarnation transport patch input, retain original revision",
+    "required_features": null,
+    "restoration": "independent 08A delivery restored for 08C",
+    "sha256": "c667a4d9bbf2648cb7aa541be6a339bdbb8e79d7ae37b2f26bab0d73e3eb19b6",
+    "suspended": {
+      "R2": {
+        "same": 2
+      },
+      "all": {
+        "absent": 1,
+        "same": 8
+      }
+    }
+  },
+  "novaOS/user/novaauth/transport_qemu/qualification_tls.py": {
+    "blob": "68bd3b99a58bca89fc8805e1e5f86a967e6422c2",
+    "bytes": 11041,
+    "decision": "retain",
+    "mode": "100644",
+    "owner": "NovaOS",
+    "reason": "system, policy, mixed test or profile input",
+    "sha256": "d3155e68cd35dce1263dc374e073b4adad79d6158f561e429cca7902c4a69fc3"
+  },
+  "novaOS/user/novaauth/transport_qemu/sonde.rs": {
+    "blob": "23383ea92b11e18033b7f56705c9e21ab26a25b9",
+    "bytes": 4980,
+    "decision": "retain",
+    "mode": "100644",
+    "owner": "NovaOS",
+    "reason": "system, policy, mixed test or profile input",
+    "sha256": "5844f9243e3dbf0b85621c83959c46af745412f5c999fb5e235c853ddd65bf30"
+  },
+  "novaOS/user/novaauth/transport_qemu/tests.rs": {
+    "blob": "da65d02f477aed7b75c98caadaeb809add51b762",
+    "bytes": 7912,
+    "commit": "f435bae92ba42df60faebb8021a97232b0546ce2",
+    "decision": "remove",
+    "direct": [
+      "novaOS/user/novaauth/transport_qemu/adaptateur.rs"
+    ],
+    "embedded_lines": [],
+    "historical": "https://github.com/NaviStorm/NovaOS/blob/af302a9b0b63df88b9b808914c21ad4ffd4691de/novaOS/user/novaauth/transport_qemu/tests.rs",
+    "indirect": [],
+    "measured_08B": [],
+    "mode": "100644",
+    "owner": "NovaAuth",
+    "reason": "Private transport lab, keep original campaign context",
+    "required_features": null,
+    "restoration": "independent 08A delivery restored for 08C",
+    "sha256": "dd97993a3c1dc3d5c5d1a9a44838916f7dcf4e82f4f79b0b595085756fe7c4a6",
+    "suspended": {
+      "R2": {
+        "different": 2
+      },
+      "all": {
+        "absent": 1,
+        "different": 2,
+        "same": 6
+      }
+    }
+  }
+}

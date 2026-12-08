@@ -1,6 +1,6 @@
 # Consignes NovaOS
 
-Pour [NovaAuth 08B](../components/raccordement/novaauth/README.md), conserver les copies historiques et les témoins réservés. Utiliser l’assemblage, le contrôle avant outil et des sorties extérieures à `user/novaauth`.
+Pour [NovaAuth 08C](../components/raccordement/novaauth/retrait/README.md), utiliser l’assemblage contrôlé et placer les sorties hors de `user/novaauth`. Le fournisseur y restitue les 113 imports. Préserver les 79 voisins, dont neuf témoins réservés. Consulter les anciennes recettes à leur révision via [l’index historique](../components/raccordement/novaauth/retrait/index.md).
 
 Pour le noyau, le constructeur mixte, 5U et le fichier partagé de 5I, consulter le [retrait NovaKernel](../components/raccordement/novakernel/retrait/README.md). Les chemins relatifs ci-dessous désignent l’assemblage. Les propriétaires des contrats et les huit verrous restent distincts. Pour les pilotes, utiliser l’[assemblage NovaDrivers](../components/raccordement/novadrivers/retrait/README.md). Conserver les trois comptes rendus de qualification et consulter les anciennes pièces depuis leur [index](../components/raccordement/novadrivers/retrait/index.md).
 
