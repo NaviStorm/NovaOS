@@ -1,6 +1,8 @@
 .PHONY: build kernel run test ram-test storage-test endurance clean
 ARCH ?= x86_64
 export NOVA_ARCH := $(ARCH)
+override CARGO_NET_OFFLINE := true
+export CARGO_NET_OFFLINE
 
 build: kernel
 	sh scripts/iso.sh
@@ -13,16 +15,18 @@ abi-generate:
 abi-check:
 	python3 scripts/generate_abi.py --check
 
-.PHONY: assemble coreutils-check
+.PHONY: assemble sources-check coreutils-check
 # Export committed inputs only. Run ordinary make/Cargo targets inside that tree.
 assemble:
-	@test -n "$(COREUTILS_REPO)" -a -n "$(ASSEMBLY)" || { echo 'Set COREUTILS_REPO and ASSEMBLY (new directory under OS-build)'; exit 1; }
-	python3 -B ../components/novacoreutils.py assemble "$(COREUTILS_REPO)" "$(ASSEMBLY)"
+	@test -n "$$COREUTILS_REPO" && test -n "$$NOVAFS_REPO" && test -n "$$ASSEMBLY" || { echo 'Set COREUTILS_REPO, NOVAFS_REPO and ASSEMBLY (new directory under OS-build)'; exit 1; }
+	python3 -B ../components/novacoreutils.py assemble "$$COREUTILS_REPO" "$$ASSEMBLY" --novafs-repo "$$NOVAFS_REPO"
 
-coreutils-check:
+coreutils-check: sources-check
+
+sources-check:
 	python3 -B ../components/novacoreutils.py check
 
-kernel: abi-check coreutils-check
+kernel: abi-check sources-check
 	. scripts/target.sh && RUSTC="$$(rustup which --toolchain stable rustc)" rustup run stable cargo build --release --locked --target "$$rust_target"
 
 ifneq ($(strip $(IMAGE)),)
@@ -99,7 +103,7 @@ cli: kernel
 	python3 scripts/session_cli.py demo --sector "$(SECTOR)" "build/shell-$(ARCH)-$(SECTOR).raw"
 endif
 
-cli-image:
+cli-image: sources-check
 	NOVAFS_TARGET=aarch64-apple-darwin ../novaFS/lab/run build --offline --bin novafs
 	python3 scripts/session_cli.py image --sector "$(SECTOR)" "$(IMAGE)"
 
@@ -154,7 +158,7 @@ nsh-terminal-test: kernel
 	python3 tests/nsh_terminal.py
 
 .PHONY: threads-test
-threads-test:
+threads-test: sources-check
 	python3 -B tests/threads.py
 
 .PHONY: smp-test
@@ -169,13 +173,13 @@ materiel-test: kernel
 	python3 -B tests/materiel.py
 
 .PHONY: materiel-pilote-test
-materiel-pilote-test: coreutils-check
+materiel-pilote-test: sources-check
 	. scripts/target.sh && export CARGO_TARGET_DIR="$(CURDIR)/build/materiel-phase2" && \
 	  RUSTC="$$(rustup which --toolchain stable rustc)" rustup run stable cargo build --release --locked --target "$$rust_target" --features materiel-lab && \
 	  NOVA_KERNEL_ELF="$$CARGO_TARGET_DIR/$$rust_target/release/novaos" python3 -B tests/materiel_pilote.py
 
 .PHONY: vtd-edu-test
-vtd-edu-test: coreutils-check
+vtd-edu-test: sources-check
 	@test "$(ARCH)" = x86_64
 	. scripts/target.sh && export CARGO_TARGET_DIR="$(CURDIR)/build/vtd-phase3/cargo" && \
 	  RUSTC="$$(rustup which --toolchain stable rustc)" rustup run stable cargo build --release --locked --target "$$rust_target" --features vtd-lab && \

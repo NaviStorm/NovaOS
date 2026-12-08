@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MIT
-"""Assemble pinned NovaOS and NovaCoreUtils sources offline, outside both checkouts."""
+"""Assemble pinned NovaOS, NovaCoreUtils and NovaFS sources offline."""
 import argparse
 import hashlib
 import json
@@ -10,6 +10,8 @@ import re
 import subprocess
 import tarfile
 import tempfile
+
+import novafs_source as fs
 
 HERE = Path(__file__).resolve().parent
 LOCK = HERE / "novacoreutils.lock.json"
@@ -63,12 +65,15 @@ def check(root, pin):
 def verify(parent, cut=False):
     receipt = parent / ".novacoreutils.json"
     require(not receipt.is_symlink() and receipt.is_file(),
-            "No prepared sources. Run make assemble COREUTILS_REPO=... ASSEMBLY=... first")
+            "No prepared sources. Run make assemble COREUTILS_REPO=... NOVAFS_REPO=... ASSEMBLY=... first")
     recorded = json.loads(receipt.read_text())
     locked = pins()
     for name in (["coreutils", "cut"] if cut else ["coreutils"]):
         require(recorded.get(name) == locked[name], f"Wrong revision for {name}")
         check(parent / name, locked[name])
+    storage = fs.pin()
+    require(recorded.get("novaFS") == storage, "Missing or wrong NovaFS revision")
+    fs.check(parent.parent / "novaFS", storage, built=True)
 
 
 def export(repo, parent, name, pin):
@@ -98,18 +103,21 @@ def export(repo, parent, name, pin):
         stage.rename(target)
 
 
-def assemble(repo, output, revision, cut):
+def assemble(repo, output, revision, cut, fs_repo):
     source = HERE.parent
     repo = repo.resolve(strict=True)
+    fs_repo = fs_repo.resolve(strict=True)
     require(not output.is_symlink() and not output.exists(), f"Destination already exists: {output}")
     output = output.resolve()
-    require(not any(output.is_relative_to(p) for p in (source, repo)), "Use a separate build directory")
+    require(not any(output.is_relative_to(p) for p in (source, repo, fs_repo)), "Use a separate build directory")
     sha = git(source, "rev-parse", "--verify", "--end-of-options", revision + "^{commit}").decode().strip()
     require(re.fullmatch("[0-9a-f]{40}", sha), "Invalid source commit")
-    for path in (LOCK, Path(__file__).resolve()):
+    inputs = (LOCK, Path(__file__).resolve(), fs.LOCK, Path(fs.__file__).resolve())
+    for path in inputs:
         require(git(source, "show", f"{sha}:components/{path.name}") == path.read_bytes(),
                 f"Use the committed assembler and lock for {sha}")
     selected = pins()
+    storage = fs.pin()
     # Reserve the destination exclusively, even if another assembler races this one.
     # A failed export never gets a receipt. Retry in a new directory.
     output.mkdir(mode=0o700)
@@ -117,21 +125,23 @@ def assemble(repo, output, revision, cut):
         stage = Path(tmp) / "assembly"
         stage.mkdir()
         command = ["git", "-C", source, "archive", "--format=tar", sha, "--", ".",
-                   ":(exclude)components/coreutils", ":(exclude)components/cut"]
+                   ":(exclude)components/coreutils", ":(exclude)components/cut", ":(exclude)novaFS"]
         with subprocess.Popen(command, env=ENV, stdout=subprocess.PIPE) as proc:
             with tarfile.open(fileobj=proc.stdout, mode="r|") as archive:
                 archive.extractall(stage, filter="data")
             require(proc.wait() == 0, "Incomplete NovaOS archive")
-        for path in (LOCK, Path(__file__).resolve()):
+        for path in inputs:
             require((stage / "components" / path.name).read_bytes() == path.read_bytes(),
                     f"Archive mismatch for {path.name}")
+        fs.export(fs_repo, stage, storage, git)
         for name in (["coreutils", "cut"] if cut else ["coreutils"]):
             export(repo, stage / "components", name, selected[name])
         for item in stage.iterdir():
             item.rename(output / item.name)
         with (output / "components/.novacoreutils.json").open("x") as f:
-            json.dump({n: selected[n] for n in (["coreutils", "cut"] if cut else ["coreutils"])}, f)
-    print(f"NovaOS {sha}  NovaCoreUtils {selected['coreutils']['commit']}  {output}")
+            receipt = {n: selected[n] for n in (["coreutils", "cut"] if cut else ["coreutils"])}
+            json.dump(dict(receipt, novaFS=storage, novaOS=sha), f)
+    print(f"NovaOS {sha}  NovaCoreUtils {selected['coreutils']['commit']}  NovaFS {storage['commit']}  {output}")
 
 
 def main():
@@ -140,13 +150,14 @@ def main():
     build = sub.add_parser("assemble", help="Export committed sources to a new build directory")
     build.add_argument("repo", type=Path, help="Local NovaCoreUtils Git repository, bare or ordinary")
     build.add_argument("output", type=Path, help="New directory under OS-build")
+    build.add_argument("--novafs-repo", required=True, type=Path, help="Local NovaFS Git repository")
     build.add_argument("--revision", default="HEAD")
     build.add_argument("--with-cut", action="store_true", help="Also export the separate laboratory sources")
     check_parser = sub.add_parser("check", help="Verify prepared sources before compilation")
     check_parser.add_argument("--with-cut", action="store_true")
     args = parser.parse_args()
     if args.action == "assemble":
-        assemble(args.repo, args.output, args.revision, args.with_cut)
+        assemble(args.repo, args.output, args.revision, args.with_cut, args.novafs_repo)
     else:
         verify(HERE, args.with_cut)
 
@@ -154,5 +165,5 @@ def main():
 if __name__ == "__main__":
     try:
         main()
-    except (OSError, ValueError, KeyError, tarfile.TarError, subprocess.CalledProcessError) as exc:
-        raise SystemExit(f"NovaCoreUtils: {exc}") from exc
+    except (OSError, ValueError, KeyError, TypeError, tarfile.TarError, subprocess.CalledProcessError) as exc:
+        raise SystemExit(f"NovaOS assembly: {exc}") from exc
