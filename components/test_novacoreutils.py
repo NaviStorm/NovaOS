@@ -61,7 +61,7 @@ class LockTests(unittest.TestCase):
     def test_no_checkout_overwrite(self):
         for dest in (args.repo, args.novafs, nc.HERE, self.base):
             with self.assertRaises(ValueError):
-                nc.assemble(args.repo, dest, "HEAD", False, args.novafs, args.novasdk)
+                nc.assemble(args.repo, dest, "HEAD", False, args.novafs, args.novasdk, args.novakernel)
 
     def test_storage_commit_tree_and_digest(self):
         for key, value in (("commit", "0" * 40), ("tree", "0" * 40),
@@ -113,7 +113,7 @@ class LockTests(unittest.TestCase):
         missing = self.base / "missing"
         output = self.base / "assembly"
         with self.assertRaises(FileNotFoundError):
-            nc.assemble(args.repo, output, "HEAD", False, args.novafs, missing)
+            nc.assemble(args.repo, output, "HEAD", False, args.novafs, missing, args.novakernel)
         self.assertFalse(output.exists())
         empty = self.base / "empty.git"
         subprocess.run(["git", "init", "-q", "--bare", empty], check=True)
@@ -146,7 +146,7 @@ class LockTests(unittest.TestCase):
         link.symlink_to(output)
         for p in (link, output):
             with self.assertRaises(ValueError):
-                nc.assemble(args.repo, p, "HEAD", False, args.novafs, args.novasdk)
+                nc.assemble(args.repo, p, "HEAD", False, args.novafs, args.novasdk, args.novakernel)
         self.assertEqual((output / "keep").read_text(), "unchanged")
         (self.base / "novaOS").symlink_to(output)
         with self.assertRaises(ValueError):
@@ -163,6 +163,13 @@ class LockTests(unittest.TestCase):
         shutil.copyfile(original / "Makefile", osdir / "Makefile")
         sdk.export(args.novasdk, self.base, sdk.pin(), nc.git)
         shutil.copyfile(original / "scripts/target.sh", osdir / "scripts/target.sh")
+        package = nc.kernel.pin()
+        for name in package["notices"]:
+            dest = self.base / name
+            if not dest.exists():
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(nc.HERE.parent / name, dest)
+        nc.kernel.export(args.novakernel, self.base, package, nc.git)
         # Resolve the original generator's cross-references in this isolated
         # fixture. Never replace a file that came from the SDK.
         imported = sdk.pin()["files"]
@@ -177,12 +184,15 @@ class LockTests(unittest.TestCase):
                 if not target.exists() and (original / name).is_file():
                     target.parent.mkdir(parents=True, exist_ok=True)
                     shutil.copyfile(original / name, target)
-        for p in (Path(nc.__file__), nc.LOCK, Path(fs.__file__), fs.LOCK, Path(sdk.__file__), sdk.LOCK):
+        for p in (Path(nc.__file__), nc.LOCK, Path(fs.__file__), fs.LOCK, Path(sdk.__file__), sdk.LOCK,
+                  Path(nc.kernel.__file__), nc.kernel.LOCK):
             shutil.copyfile(p, components / p.name)
         # Stop at the boundary of the threads harness. No VM or real toolchain.
         (osdir / "tests").mkdir(exist_ok=True)
         (osdir / "tests/threads.py").write_text(
             'import subprocess\nsubprocess.run(["cargo", "build"], check=True)\n')
+        (osdir / "tests/materiel_modeles.py").write_text(
+            'import subprocess\nsubprocess.run(["rustup", "run", "stable", "rustc"], check=True)\n')
         marker = self.base / "called"
         for name in ("cargo", "rustup"):
             stub = self.base / name
@@ -192,7 +202,7 @@ class LockTests(unittest.TestCase):
                    MARKER=str(marker), MAKEFLAGS="", MAKEFILES="", CARGO_NET_OFFLINE="false")
         def run(allowed):
             cargo = ("kernel", "materiel-pilote-test", "vtd-edu-test", "cli-image", "threads-test")
-            models = ("mount-progress-test", "instances-modele-test")
+            models = ("mount-progress-test", "instances-modele-test", "vi-memoire-test", "materiel-modeles-test")
             for goal in cargo + models:
                 marker.unlink(missing_ok=True)
                 proc = subprocess.run(["make", "-j8", "ARCH=x86_64", "CARGO_NET_OFFLINE=false", goal], cwd=osdir,
@@ -217,6 +227,9 @@ class LockTests(unittest.TestCase):
         fs.export(args.novafs, self.base, fs.pin(), nc.git)
         run(False)  # No SDK receipt, even with correct historic bytes.
         good["novaSDK"] = sdk.receipt(sdk.pin())
+        receipt.write_text(json.dumps(good))
+        run(False)
+        good["novaKernel"] = nc.kernel.receipt(package)
         receipt.write_text(json.dumps(good))
         run(True)
         receipt.write_text(json.dumps(dict(good, novaSDK=dict(good["novaSDK"], commit="0" * 40))))
@@ -267,5 +280,6 @@ if __name__ == "__main__":
     parser.add_argument("scratch", type=Path)
     parser.add_argument("--novafs", required=True, type=Path)
     parser.add_argument("--novasdk", required=True, type=Path)
+    parser.add_argument("--novakernel", required=True, type=Path)
     args = parser.parse_args()
     unittest.main(argv=[__file__], verbosity=2)

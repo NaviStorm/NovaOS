@@ -20,10 +20,15 @@ def check(history):
     lock = nc.sdk.LOCK
     nc.require(nc.git(history, "show", revision + ":components/" + lock.name) == lock.read_bytes(),
                "NovaOS history and assembly disagree")
-    files = nc.sdk.pin()["files"]
+    kernel = nc.kernel.pin()
+    nc.require(nc.git(history, "show", revision + ":components/" + nc.kernel.LOCK.name)
+               == nc.kernel.LOCK.read_bytes(), "NovaKernel lock and history disagree")
+    sdk_files = nc.sdk.pin()["files"]
+    nc.require(not sdk_files.keys() & kernel["files"].keys(), "Duplicate registry input")
+    files = sdk_files | kernel["files"]
     directory = nc.git(history, "rev-parse", "--absolute-git-dir").decode().strip()
     with tempfile.TemporaryDirectory(prefix="registry-", dir=root.parent) as tmp:
-        # git show needs history. git ls-files needs the imported SDK, including
+        # git show needs history. git ls-files needs the imported SDK and Kernel, including
         # files no longer tracked by NovaOS. Never touch the developer's index.
         env = dict(nc.ENV, GIT_DIR=directory, GIT_WORK_TREE=str(root),
                    GIT_INDEX_FILE=str(Path(tmp) / "index"), CARGO_NET_OFFLINE="true",
@@ -39,8 +44,10 @@ def check(history):
         git("update-index", "-z", "--index-info", data=rows)
         indexed = set(git("ls-files", "-z", "--", "*.rs", "*.S", "*.s").decode().split("\0")) - {""}
         expected = {p for p in files if p.endswith((".rs", ".S", ".s"))}
-        nc.require(expected <= indexed, "Incomplete SDK selector scan")
-        print(f"Selector scan: {len(indexed)} paths including {len(expected)} SDK paths", flush=True)
+        nc.require(expected <= indexed, "Incomplete SDK or Kernel selector scan")
+        sdk_count = len(expected.intersection(sdk_files))
+        print(f"Selector scan: {len(indexed)} paths including {sdk_count} SDK paths "
+              f"and {len(expected) - sdk_count} Kernel paths", flush=True)
         for args in (["novaOS/tests/abi_registre.py", "-v"],
                      ["novaOS/scripts/controle_api_publiques.py"],
                      ["novaOS/tests/registre_api_publiques.py", "-v"]):

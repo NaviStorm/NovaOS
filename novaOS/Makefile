@@ -18,8 +18,8 @@ abi-check: sources-check
 .PHONY: assemble sources-check coreutils-check
 # Export committed inputs only. Run ordinary make/Cargo targets inside that tree.
 assemble:
-	@test -n "$$COREUTILS_REPO" && test -n "$$NOVAFS_REPO" && test -n "$$NOVASDK_REPO" && test -n "$$ASSEMBLY" || { echo 'Set COREUTILS_REPO, NOVAFS_REPO, NOVASDK_REPO and ASSEMBLY (new directory under OS-build)'; exit 1; }
-	python3 -B ../components/novacoreutils.py assemble "$$COREUTILS_REPO" "$$ASSEMBLY" --novafs-repo "$$NOVAFS_REPO" --novasdk-repo "$$NOVASDK_REPO"
+	@test -n "$$COREUTILS_REPO" && test -n "$$NOVAFS_REPO" && test -n "$$NOVASDK_REPO" && test -n "$$NOVAKERNEL_REPO" && test -n "$$ASSEMBLY" || { echo 'Set COREUTILS_REPO, NOVAFS_REPO, NOVASDK_REPO NOVAKERNEL_REPO and ASSEMBLY (new directory under OS-build)'; exit 1; }
+	python3 -B ../components/novacoreutils.py assemble "$$COREUTILS_REPO" "$$ASSEMBLY" --novafs-repo "$$NOVAFS_REPO" --novasdk-repo "$$NOVASDK_REPO" --novakernel-repo "$$NOVAKERNEL_REPO"
 
 coreutils-check: sources-check
 
@@ -132,7 +132,7 @@ vi-test: kernel
 	python3 tests/vi.py
 
 .PHONY: vi-memoire-test vi-volumes-test
-vi-memoire-test:
+vi-memoire-test: sources-check
 	mkdir -p build
 	rustup run stable rustc --edition 2024 -O --test --target "$(ARCH)-apple-darwin" tests/vi_memoire.rs -o "build/vi-memoire-$(ARCH)"
 	"build/vi-memoire-$(ARCH)" --nocapture --test-threads=1
@@ -166,7 +166,7 @@ smp-test: kernel
 	python3 -B tests/smp.py
 
 .PHONY: materiel-modeles-test materiel-test
-materiel-modeles-test:
+materiel-modeles-test: sources-check
 	python3 -B tests/materiel_modeles.py
 
 materiel-test: kernel
