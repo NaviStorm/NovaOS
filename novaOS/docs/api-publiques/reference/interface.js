@@ -45,7 +45,7 @@
     if (obs > 0) p.set("obs", String(obs));
     return url(p);
   }
-  function field(target, key, value, params) {
+  function field(target, key, value, params, registry) {
     const text = localized(value);
     target.append(element("dt", labels[key]));
     const dd = element("dd");
@@ -53,7 +53,16 @@
     else if (key === "example_source" && text.startsWith("exemples/")) dd.append(link(text,text));
     else if (key === "replacement" || key === "native_ids") {
       for (const id of text.split(/\s+/)) {
-        dd.append(byId.has(id) ? link(id, entryLink(id,params)) : document.createTextNode(id), " ");
+        const external = key === "native_ids" && Object.hasOwn(registry, id);
+        if (external === byId.has(id)) throw Error("Invalid catalogue reference " + id);
+        if (external) {
+          const href = registry[id];
+          if (!/^https:\/\/github\.com\/NaviStorm\/NovaOS\/blob\/[0-9a-f]{40}\/novaOS\/docs\/api-publiques\/registre\.csv#L[1-9][0-9]*$/.test(href))
+            throw Error("Invalid registry source " + id);
+          dd.append(link(id, href), " (" + labels.registry_only + ") ");
+        } else {
+          dd.append(link(id, entryLink(id,params)), " ");
+        }
       }
     } else if (["example","declaration","notation"].includes(key)) {
       dd.append(element("pre",text));
@@ -80,7 +89,7 @@
       const dl = element("dl");
       const missing = [];
       for (const k of keys) {
-        if (view[k]) field(dl,k,view[k],params);
+        if (view[k]) field(dl,k,view[k],params,view.registry_links || {});
         else if (k !== "notation" && !["symbol","example_source","since","authority","hardware","memory","ownership","concurrency","execution","performance","deprecation","behavior_digest"].includes(k)) missing.push(labels[k]);
       }
       content.append(element("h2",labels[section]),dl);
