@@ -61,7 +61,7 @@ class LockTests(unittest.TestCase):
     def test_no_checkout_overwrite(self):
         for dest in (args.repo, args.novafs, nc.HERE, self.base):
             with self.assertRaises(ValueError):
-                nc.assemble(args.repo, dest, "HEAD", False, args.novafs, args.novasdk, args.novakernel, args.novadrivers, args.novashell, args.novanet)
+                nc.assemble(args.repo, dest, "HEAD", False, args.novafs, args.novasdk, args.novakernel, args.novadrivers, args.novashell, args.novanet, args.novaauth)
 
     def test_storage_commit_tree_and_digest(self):
         for key, value in (("commit", "0" * 40), ("tree", "0" * 40),
@@ -113,7 +113,7 @@ class LockTests(unittest.TestCase):
         missing = self.base / "missing"
         output = self.base / "assembly"
         with self.assertRaises(FileNotFoundError):
-            nc.assemble(args.repo, output, "HEAD", False, args.novafs, missing, args.novakernel, args.novadrivers, args.novashell, args.novanet)
+            nc.assemble(args.repo, output, "HEAD", False, args.novafs, missing, args.novakernel, args.novadrivers, args.novashell, args.novanet, args.novaauth)
         self.assertFalse(output.exists())
         empty = self.base / "empty.git"
         subprocess.run(["git", "init", "-q", "--bare", empty], check=True)
@@ -146,7 +146,7 @@ class LockTests(unittest.TestCase):
         link.symlink_to(output)
         for p in (link, output):
             with self.assertRaises(ValueError):
-                nc.assemble(args.repo, p, "HEAD", False, args.novafs, args.novasdk, args.novakernel, args.novadrivers, args.novashell, args.novanet)
+                nc.assemble(args.repo, p, "HEAD", False, args.novafs, args.novasdk, args.novakernel, args.novadrivers, args.novashell, args.novanet, args.novaauth)
         self.assertEqual((output / "keep").read_text(), "unchanged")
         (self.base / "novaOS").symlink_to(output)
         with self.assertRaises(ValueError):
@@ -172,13 +172,15 @@ class LockTests(unittest.TestCase):
         nc.kernel.export(args.novakernel, self.base, package, nc.git)
         network = nc.net.pin()
         revision = nc.git(nc.HERE.parent, "rev-parse", "HEAD").decode().strip()
-        for name in nc.net.INTEGRATOR:
+        for name in nc.net.INTEGRATOR | nc.auth.neighbours(nc.auth.pin()):
             dest = self.base / name
             dest.parent.mkdir(parents=True, exist_ok=True)
             spec = nc.git(nc.HERE.parent, "ls-tree", revision, "--", name).split()
             dest.write_bytes(nc.git(nc.HERE.parent, "cat-file", "blob", spec[2].decode()))
             dest.chmod(int(spec[0], 8) & 0o777)
         nc.net.export(args.novanet, self.base, network, nc.git)
+        identity = nc.auth.pin()
+        nc.auth.export(args.novaauth, self.base, identity, nc.git)
         shell = nc.shell.pin()
         shutil.copyfile(nc.HERE / "LICENSE", components / "LICENSE")
         for name in nc.shell.MIXED:
@@ -191,7 +193,7 @@ class LockTests(unittest.TestCase):
         nc.drivers.export(args.novadrivers, self.base, driver, nc.git)
         # Resolve the original generator's cross-references in this isolated
         # fixture. Never fill a missing provider input from the checkout.
-        imported = sdk.pin()["files"].keys() | package["files"].keys() | driver["files"].keys() | shell["files"].keys() | network["files"].keys()
+        imported = sdk.pin()["files"].keys() | package["files"].keys() | driver["files"].keys() | shell["files"].keys() | network["files"].keys() | identity["files"].keys()
         for table in ("abi/syscalls.toml", "abi/services.toml", "scripts/generate_abi.py"):
             text = (osdir / table).read_text()
             for name in re.findall(r"[a-zA-Z0-9_./-]+[.](?:rs|md)\b", text):
@@ -206,7 +208,7 @@ class LockTests(unittest.TestCase):
         for p in (Path(nc.__file__), nc.LOCK, Path(fs.__file__), fs.LOCK, Path(sdk.__file__), sdk.LOCK,
                   Path(nc.kernel.__file__), nc.kernel.LOCK, Path(nc.projection.__file__),
                   Path(nc.drivers.__file__), nc.drivers.LOCK, Path(nc.shell.__file__), nc.shell.LOCK,
-                  Path(nc.net.__file__), nc.net.LOCK, Path(nc.integrator_source.__file__)):
+                  Path(nc.auth.__file__), nc.auth.LOCK, Path(nc.net.__file__), nc.net.LOCK, Path(nc.integrator_source.__file__)):
             shutil.copyfile(p, components / p.name)
         # Stop at the boundary of the threads harness. No VM or real toolchain.
         (osdir / "tests").mkdir(exist_ok=True)
@@ -267,6 +269,14 @@ class LockTests(unittest.TestCase):
         checksum.unlink()
         good["novaNet"] = nc.net.checked_receipt(self.base, revision, network, sdk.pin(), package, driver, shell)
         nc.net.check_history(nc.HERE.parent, revision, good["novaNet"], nc.git)
+        receipt.write_text(json.dumps(good))
+        checksum.write_bytes(nc.receipt_digest(receipt.read_bytes()))
+        run(False)  # Seven providers and a valid checksum still lack NovaAuth.
+        checksum.unlink()
+        proof = nc.auth.history_proof(nc.HERE.parent, revision, identity, nc.git)
+        good["novaAuth"] = nc.auth.checked_receipt(self.base, revision, identity, proof, sdk.pin(), package,
+                                                  driver, shell, network)
+        nc.auth.check_history(nc.HERE.parent, revision, identity, good["novaAuth"], nc.git)
         receipt.write_text(json.dumps(good))
         # A partial publication and invalid JSON provenance must stop parallel Make.
         run(False)
@@ -344,5 +354,6 @@ if __name__ == "__main__":
     parser.add_argument("--novadrivers", required=True, type=Path)
     parser.add_argument("--novashell", required=True, type=Path)
     parser.add_argument("--novanet", required=True, type=Path)
+    parser.add_argument("--novaauth", required=True, type=Path)
     args = parser.parse_args()
     unittest.main(argv=[__file__], verbosity=2)

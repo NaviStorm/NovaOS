@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MIT
-"""Assemble pinned NovaOS, NovaCoreUtils, NovaFS, NovaSDK, NovaKernel, NovaDrivers, NovaShell and NovaNet sources offline."""
+"""Assemble pinned NovaOS, NovaCoreUtils, NovaFS, NovaSDK, NovaKernel, NovaDrivers, NovaShell, NovaNet and NovaAuth sources offline."""
 import argparse
 import hashlib
 import json
@@ -11,6 +11,7 @@ import subprocess
 import tempfile
 
 import integrator_source
+import novaauth_source as auth
 import novanet_source as net
 import novashell_source as shell
 import novadrivers_source as drivers
@@ -72,7 +73,7 @@ def verify(parent, cut=False):
     require(parent.resolve(strict=True) == parent, "Linked assembly root")
     receipt = parent / ".novacoreutils.json"
     require(not receipt.is_symlink() and receipt.is_file() and receipt.stat().st_nlink == 1,
-            "No prepared sources. Run make assemble COREUTILS_REPO=... NOVAFS_REPO=... NOVASDK_REPO=... NOVAKERNEL_REPO=... NOVADRIVERS_REPO=... NOVASHELL_REPO=... NOVANET_REPO=... ASSEMBLY=... first")
+            "No prepared sources. Run make assemble COREUTILS_REPO=... NOVAFS_REPO=... NOVASDK_REPO=... NOVAKERNEL_REPO=... NOVADRIVERS_REPO=... NOVASHELL_REPO=... NOVANET_REPO=... NOVAAUTH_REPO=... ASSEMBLY=... first")
     raw = receipt.read_bytes()
     recorded = json.loads(raw, object_pairs_hook=kernel.unique)
     validate(parent, recorded, cut)
@@ -88,7 +89,7 @@ def receipt_digest(raw):
 
 
 def validate(parent, recorded, cut):
-    expected = {"novaOS", "coreutils", "novaFS", "novaSDK", "novaKernel", "novaDrivers", "novaShell", "novaNet"}
+    expected = {"novaOS", "coreutils", "novaFS", "novaSDK", "novaKernel", "novaDrivers", "novaShell", "novaNet", "novaAuth"}
     require(isinstance(recorded, dict) and set(recorded) in (expected, expected | {"cut"}),
             "Invalid assembly receipt fields")
     revision = recorded["novaOS"]
@@ -117,9 +118,15 @@ def validate(parent, recorded, cut):
     expected_shell = shell.checked_receipt(parent.parent, shell_lock)
     require(json.dumps(recorded.get("novaShell"), sort_keys=True) == json.dumps(expected_shell, sort_keys=True),
             "Missing or wrong NovaShell provenance")
-    network = net.checked_receipt(parent.parent, revision, net.pin(), kit, package, driver, shell_lock)
+    net_lock = net.pin()
+    network = net.checked_receipt(parent.parent, revision, net_lock, kit, package, driver, shell_lock)
     require(json.dumps(recorded.get("novaNet"), sort_keys=True) == json.dumps(network, sort_keys=True),
             "Missing or wrong NovaNet provenance")
+    require(isinstance(recorded.get("novaAuth"), dict), "Missing NovaAuth provenance")
+    identity = auth.checked_receipt(parent.parent, revision, auth.pin(), recorded["novaAuth"].get("history"),
+                                    kit, package, driver, shell_lock, net_lock)
+    require(json.dumps(recorded.get("novaAuth"), sort_keys=True) == json.dumps(identity, sort_keys=True),
+            "Missing or wrong NovaAuth provenance")
 
 
 def export(repo, parent, name, pin):
@@ -149,7 +156,7 @@ def export(repo, parent, name, pin):
         stage.rename(target)
 
 
-def assemble(repo, output, revision, cut, fs_repo, sdk_repo, kernel_repo, drivers_repo, shell_repo, net_repo):
+def assemble(repo, output, revision, cut, fs_repo, sdk_repo, kernel_repo, drivers_repo, shell_repo, net_repo, auth_repo):
     source = HERE.parent
     repo = repo.resolve(strict=True)
     fs_repo = fs_repo.resolve(strict=True)
@@ -158,17 +165,18 @@ def assemble(repo, output, revision, cut, fs_repo, sdk_repo, kernel_repo, driver
     drivers_repo = drivers_repo.resolve(strict=True)
     shell_repo = shell_repo.resolve(strict=True)
     net_repo = net_repo.resolve(strict=True)
+    auth_repo = auth_repo.resolve(strict=True)
     require(not output.is_symlink() and not output.exists(), f"Destination already exists: {output}")
     require(output.absolute() == output.resolve(), "Linked destination parent")
     output = output.resolve()
-    require(not any(output.is_relative_to(p) for p in (source, repo, fs_repo, sdk_repo, kernel_repo, drivers_repo, shell_repo, net_repo)), "Use a separate build directory")
+    require(not any(output.is_relative_to(p) for p in (source, repo, fs_repo, sdk_repo, kernel_repo, drivers_repo, shell_repo, net_repo, auth_repo)), "Use a separate build directory")
     sha = git(source, "rev-parse", "--verify", "--end-of-options", revision + "^{commit}").decode().strip()
     require(re.fullmatch("[0-9a-f]{40}", sha), "Invalid source commit")
     inputs = (LOCK, Path(__file__).resolve(), fs.LOCK, Path(fs.__file__).resolve(),
               sdk.LOCK, Path(sdk.__file__).resolve(), kernel.LOCK, Path(kernel.__file__).resolve(),
               drivers.LOCK, Path(drivers.__file__).resolve(), Path(projection.__file__).resolve(),
               shell.LOCK, Path(shell.__file__).resolve(), net.LOCK, Path(net.__file__).resolve(),
-              Path(integrator_source.__file__).resolve())
+              auth.LOCK, Path(auth.__file__).resolve(), Path(integrator_source.__file__).resolve())
     for path in inputs:
         require(git(source, "show", f"{sha}:components/{path.name}") == path.read_bytes(),
                 f"Use the committed assembler and lock for {sha}")
@@ -181,6 +189,8 @@ def assemble(repo, output, revision, cut, fs_repo, sdk_repo, kernel_repo, driver
     shell.distinct(shell_lock, kit, package, driver)
     network = net.pin()
     net.owners(network, kit, package, driver, shell_lock)
+    identity = auth.pin()
+    auth.distinct(identity, kit, package, driver, shell_lock, network)
     selected = pins()
     storage = fs.pin()
     # Reserve the destination exclusively, even if another assembler races this one.
@@ -189,7 +199,7 @@ def assemble(repo, output, revision, cut, fs_repo, sdk_repo, kernel_repo, driver
     with tempfile.TemporaryDirectory(dir=output.parent) as tmp:
         stage = Path(tmp) / "assembly"
         stage.mkdir()
-        excluded = {*kit["files"], *package["files"], *driver["files"], *shell_lock["files"], *network["files"]}
+        excluded = {*kit["files"], *package["files"], *driver["files"], *shell_lock["files"], *network["files"], *identity["files"]}
         integrator_source.export(source, sha, stage, excluded, git, ENV)
         for path in inputs:
             require((stage / "components" / path.name).read_bytes() == path.read_bytes(),
@@ -199,15 +209,19 @@ def assemble(repo, output, revision, cut, fs_repo, sdk_repo, kernel_repo, driver
         for name in (["coreutils", "cut"] if cut else ["coreutils"]):
             export(repo, stage / "components", name, selected[name])
         kernel.export(kernel_repo, stage, package, git)
+        auth.export(auth_repo, stage, identity, git)
         net.export(net_repo, stage, network, git)
         # The Drivers neighbour inventory includes the shared tests directory.
         installed_shell = shell.export(shell_repo, stage, shell_lock, git)
         installed = drivers.export(drivers_repo, stage, driver, git)
         installed_net = net.checked_receipt(stage, sha, network, kit, package, driver, shell_lock)
         net.check_history(source, sha, installed_net, git)
+        proof = auth.history_proof(source, sha, identity, git)
+        installed_auth = auth.checked_receipt(stage, sha, identity, proof, kit, package, driver, shell_lock, network)
+        auth.check_history(source, sha, identity, installed_auth, git)
         receipt = {n: selected[n] for n in (["coreutils", "cut"] if cut else ["coreutils"])}
         receipt.update(novaFS=storage, novaSDK=sdk.receipt(kit), novaKernel=kernel.receipt(package),
-                       novaDrivers=installed, novaShell=installed_shell, novaNet=installed_net, novaOS=sha)
+                       novaDrivers=installed, novaShell=installed_shell, novaNet=installed_net, novaAuth=installed_auth, novaOS=sha)
         relative = "components/.novacoreutils.json"
         require(not os.path.lexists(stage / relative), "Unexpected embedded receipt")
         for item in list(stage.iterdir()):
@@ -219,10 +233,10 @@ def assemble(repo, output, revision, cut, fs_repo, sdk_repo, kernel_repo, driver
             json.dump(receipt, f)
         with (output / relative).with_suffix(".sha256").open("xb") as f:
             f.write(receipt_digest(pending.read_bytes()))
-        # Exclusive publication on the same filesystem, only after all seven checks.
+        # Exclusive publication on the same filesystem, only after all eight checks.
         os.link(pending, output / relative)
         pending.unlink()
-    print(f"NovaOS {sha}  NovaCoreUtils {selected['coreutils']['commit']}  NovaFS {storage['commit']}  NovaSDK {kit['commit']}  NovaKernel {package['commit']}  NovaDrivers {driver['commit']}  NovaShell {shell_lock['commit']}  NovaNet {network['commit']}  {output}")
+    print(f"NovaOS {sha}  NovaCoreUtils {selected['coreutils']['commit']}  NovaFS {storage['commit']}  NovaSDK {kit['commit']}  NovaKernel {package['commit']}  NovaDrivers {driver['commit']}  NovaShell {shell_lock['commit']}  NovaNet {network['commit']}  NovaAuth {identity['commit']}  {output}")
 
 
 def main():
@@ -237,6 +251,7 @@ def main():
     build.add_argument("--novadrivers-repo", required=True, type=Path)
     build.add_argument("--novashell-repo", required=True, type=Path)
     build.add_argument("--novanet-repo", required=True, type=Path)
+    build.add_argument("--novaauth-repo", required=True, type=Path)
     build.add_argument("--revision", default="HEAD")
     build.add_argument("--with-cut", action="store_true", help="Also export the separate laboratory sources")
     check_parser = sub.add_parser("check", help="Verify prepared sources before compilation")
@@ -247,14 +262,14 @@ def main():
     require(Path(os.path.abspath(__file__)) == HERE / "novacoreutils.py", "Linked assembly entry point")
     if args.action == "assemble":
         assemble(args.repo, args.output, args.revision, args.with_cut, args.novafs_repo, args.novasdk_repo,
-                 args.novakernel_repo, args.novadrivers_repo, args.novashell_repo, args.novanet_repo)
+                 args.novakernel_repo, args.novadrivers_repo, args.novashell_repo, args.novanet_repo, args.novaauth_repo)
     elif args.action == "run":
         command = args.command
         if command[:1] == ["--"]:
             command = command[1:]
         require(command, "Supply a command after run --")
         verify(HERE)
-        offline = dict(ENV, CARGO_NET_OFFLINE="true", PYTHONDONTWRITEBYTECODE="1")
+        offline = dict(ENV, CARGO_NET_OFFLINE="true", RUSTUP_AUTO_INSTALL="0", PYTHONDONTWRITEBYTECODE="1")
         subprocess.run(command, cwd=HERE.parent, env=offline, check=True)
     else:
         verify(HERE, args.with_cut)
