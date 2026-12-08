@@ -16,7 +16,7 @@ La branche distante du registre était absente lors de la vérification. Le comm
 
 ## Contrat des cinq appels
 
-Le [registre canonique](../abi/syscalls.toml) attribue les numéros. Le noyau et les clients Rust incluent le même [module de constantes générées](../abi/generated/tmp.rs). Les consommateurs C et C++ incluent le même [en-tête](../abi/generated/nova_abi.h). Les 41 entrées antérieures ont été comparées champ par champ avec le registre qualifié. Les deux portes matérielles aboutissent au dispatch commun. L’ensemble de ses numéros, plages incluses, correspond exactement aux 46 entrées.
+Le [registre canonique](https://github.com/NaviStorm/NovaOS/blob/ee372d682aa18fe2322f0659c8d142e2ecc3adb9/novaOS/abi/syscalls.toml) attribue les numéros. Le noyau et les clients Rust incluent le même [module de constantes générées](https://github.com/NaviStorm/NovaOS/blob/ee372d682aa18fe2322f0659c8d142e2ecc3adb9/novaOS/abi/generated/tmp.rs). Les consommateurs C et C++ incluent le même [en-tête](https://github.com/NaviStorm/NovaOS/blob/ee372d682aa18fe2322f0659c8d142e2ecc3adb9/novaOS/abi/generated/nova_abi.h). Les 41 entrées antérieures ont été comparées champ par champ avec le registre qualifié. Les deux portes matérielles aboutissent au dispatch commun. L’ensemble de ses numéros, plages incluses, correspond exactement aux 46 entrées.
 
 | Numéro | Nom Rust | Constante C/C++ | Contrôle observé |
 |---|---|---|---|

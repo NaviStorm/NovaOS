@@ -38,7 +38,7 @@ Dans une session P9 ordinaire, `@services list`, `@services status 9`, `@service
 
 Le rejet d’une trame avant authentification évite toute transition. Le banc compte les trois tentatives périmées dans le statut du service. Les demandes de transition invalides traitées par le moteur produisent un événement `Invalid`.
 
-Le journal en mémoire du gestionnaire conserve 32 événements détaillés, numérotés par curseur croissant. Il indique identité, tentative, ancien et nouvel états, cause, sortie et dépendance. Un curseur évincé est refusé. Aucune donnée du temporaire n’est enregistrée. L’ABI native v1 ajoute le seul sélecteur `instances::SERVICE_PROCESS` (`0x1007b`) pour lancer un ELF admis, observer sa famille, l’arrêter, lire l’heure monotone de supervision ou demander le drainage. Le noyau réserve les quatre premières opérations au gestionnaire et la dernière au lanceur initial de cette session. [Registre ABI](registre-abi.md) · [Mécanismes](../abi/service_process.rs)
+Le journal en mémoire du gestionnaire conserve 32 événements détaillés, numérotés par curseur croissant. Il indique identité, tentative, ancien et nouvel états, cause, sortie et dépendance. Un curseur évincé est refusé. Aucune donnée du temporaire n’est enregistrée. L’ABI native v1 ajoute le seul sélecteur `instances::SERVICE_PROCESS` (`0x1007b`) pour lancer un ELF admis, observer sa famille, l’arrêter, lire l’heure monotone de supervision ou demander le drainage. Le noyau réserve les quatre premières opérations au gestionnaire et la dernière au lanceur initial de cette session. [Registre ABI](registre-abi.md) · [Mécanismes](https://github.com/NaviStorm/NovaOS/blob/ee372d682aa18fe2322f0659c8d142e2ecc3adb9/novaOS/abi/service_process.rs)
 
 ## Reproduire une cellule
 

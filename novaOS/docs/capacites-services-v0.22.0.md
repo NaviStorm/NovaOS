@@ -14,7 +14,7 @@ Le catalogue embarqué associe chaque image installée à son identité, ses dé
 | 16 · journal | `journal-store` (8) | Liaison privée au magasin du journal. Le retrait empêche le raccordement et entraîne un échec supervisé. |
 | 11 · acteur du banc cache | `private-tmp` (1) et `cache-client` (4) | Le profil fermé peut retirer le droit facultatif au prochain lancement pour exercer le courtier réel. Cette sonde garde son paramètre en mémoire et le catalogue installé conserve ses cinq services. |
 
-Les processus de bloc, de stockage P9 et le lanceur de `nsh` démarrent indépendamment de ces cinq services. Un service qui échoue en phase de démarrage faute de droit passe à `FAILED`. Un dépendant dont le fournisseur a échoué pour cette cause demeure en `WAITING`, avec son fournisseur bloquant. Une restauration administrée et un nouveau lancement rétablissent le service. [Politique de supervision](../user/services/policy.rs) · [Droits de lancement](../abi/service_caps.rs)
+Les processus de bloc, de stockage P9 et le lanceur de `nsh` démarrent indépendamment de ces cinq services. Un service qui échoue en phase de démarrage faute de droit passe à `FAILED`. Un dépendant dont le fournisseur a échoué pour cette cause demeure en `WAITING`, avec son fournisseur bloquant. Une restauration administrée et un nouveau lancement rétablissent le service. [Politique de supervision](../user/services/policy.rs) · [Droits de lancement](https://github.com/NaviStorm/NovaOS/blob/ee372d682aa18fe2322f0659c8d142e2ecc3adb9/novaOS/abi/service_caps.rs)
 
 ## Administration
 

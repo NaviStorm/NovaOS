@@ -4,7 +4,7 @@ Le lanceur expérimental du Q35 choisit explicitement le backend NVMe. L’appli
 
 ## Transport et étendue du bail
 
-Le service bloc conserve la syntaxe v1 des trames, le contrôle du tag croissant et les règles de négociation des lectures et écritures d’une page. Le service NovaFS et le backend NVMe échangent ces pages par la capacité IPC privée attribuée à leur paire de processus. Le code du backend exige le résultat de la négociation et les droits attendus avant d’ouvrir la vue P9. Le moteur et le format restent ceux de NovaFS v0.9.13. Le dernier bloc de 4 Kio d’un namespace physique de 4 Mio reste hors du bail. La capacité logique du volume P9 atteint 1 023 blocs de 4 Kio pour chacune des deux tailles de secteur. [Trames bloc](../abi/block.rs) · [Admission du service bloc](../user/storage/block_service.rs) · [Adaptateur P9](../user/novafs/device.rs)
+Le service bloc conserve la syntaxe v1 des trames, le contrôle du tag croissant et les règles de négociation des lectures et écritures d’une page. Le service NovaFS et le backend NVMe échangent ces pages par la capacité IPC privée attribuée à leur paire de processus. Le code du backend exige le résultat de la négociation et les droits attendus avant d’ouvrir la vue P9. Le moteur et le format restent ceux de NovaFS v0.9.13. Le dernier bloc de 4 Kio d’un namespace physique de 4 Mio reste hors du bail. La capacité logique du volume P9 atteint 1 023 blocs de 4 Kio pour chacune des deux tailles de secteur. [Trames bloc](https://github.com/NaviStorm/NovaOS/blob/ee372d682aa18fe2322f0659c8d142e2ecc3adb9/novaOS/abi/block.rs) · [Admission du service bloc](../user/storage/block_service.rs) · [Adaptateur P9](../user/novafs/device.rs)
 
 | Opération | Autorisation et séquence |
 |---|---|

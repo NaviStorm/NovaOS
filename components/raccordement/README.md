@@ -1,5 +1,7 @@
 # Assemblage hors ligne de NovaCoreUtils, NovaFS et NovaSDK
 
+[Retrait NovaSDK 03C, décisions et rejeu](novasdk/retrait/README.md). Les chemins relatifs du SDK, les contrats et les clients existent dans l’assemblage. Exécuter les commandes directes uniquement après `python3 -B components/novacoreutils.py check` réussi dans cet arbre privé. Les anciennes recettes qui exportent Git exigent leur révision originale.
+
 [English](README.en.md) · [NovaSDK 03B, preuves et limites](novasdk/README.md) · [Verrou SDK](../novasdk.lock.json) · [Qualification et inventaire](bilan.md) · [Verrou](../novacoreutils.lock.json)
 
 NovaCoreUtils fournit les commandes migrées. Cette branche propose aussi le [raccordement NovaFS](novafs/README.md) par [verrou distinct](../novafs.lock.json). Le [bilan 01B](bilan.md) décrit la qualification antérieure. Le [lot 02C](novafs/retrait/README.md) retire la copie historique. Les commandes qui lisent `novaFS/` partent de l’assemblage. Les recettes figées gardent leur révision d’origine.
@@ -24,6 +26,9 @@ python3 -B components/test_novacoreutils.py "$utils" "$work" --novafs "$fs" --no
 make -C novaOS assemble COREUTILS_REPO="$utils" NOVAFS_REPO="$fs" NOVASDK_REPO="$sdk" ASSEMBLY="$work/os"
 cd "$work/os"
 make -C novaOS sources-check
+# Registre sur macOS avec Apple Clang. Conserver Python 3.12+ pour les scripts.
+py=$(command -v python3)
+PATH="/usr/bin:$PATH" "$py" -B components/check_sdk_registry.py "$os"
 make -j8 -C novaOS ARCH=aarch64 kernel
 make -j8 -C novaOS ARCH=x86_64 kernel
 ```

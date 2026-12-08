@@ -1,5 +1,7 @@
 # Documentation, CI et publication · Documentation, CI and publication
 
+Exécuter les contrôles dans l’[assemblage vérifié](../../../components/raccordement/README.md) avec `python3 -B components/check_sdk_registry.py "$os"`, où `os` désigne le dépôt NovaOS complet. L’index ordinaire omet les sources importées. / Run this command in the [verified assembly](../../../components/raccordement/README.en.md) with the full NovaOS repository as `os`. The ordinary index misses imported sources.
+
 La recherche versionnée locale et les contrôles de dépréciation/rejeu ont une recette exécutable commune. Both the portal and local reference consume the same versioned records. [Recette / Reproduction](catalogue/reproduction.md) · [FR](catalogue/constitution.fr.md) · [EN](catalogue/constitution.en.md)
 
 ## Source et lecteurs · Source and readers
@@ -43,18 +45,21 @@ Chaque porte bloque la déclaration « API validée ». La présence d’un docu
 
 ### Reproduction de l’audit · Reproducing the audit
 
-Depuis la racine du worktree et avec les variables temporaires prescrites par AGENTS.md. Python 3.11+ et les deux cibles Rust installées sont nécessaires. La suite ABI utilise le clang/clang++ de la plateforme. / Run from the worktree root with AGENTS.md temporary-directory settings, Python 3.11+ and both Rust targets installed. The ABI suite uses platform clang/clang++.
+Depuis la racine de l’assemblage, avec les variables de la recette commune, Python 3.12+, Apple Clang qualifié et les deux cibles Rust. Le contrôle groupé donne aussi aux tests des fiches accès aux preuves Git. Vérifier le paquet à sa [révision de livraison](../../../distribution/README.md). / From the assembly root use the shared environment, Python 3.12+, the qualified Apple Clang and both Rust targets. The combined check also supplies Git evidence to card tests. Verify the package at its release revision.
 
 ```sh
-python3 -B novaOS/scripts/controle_api_publiques.py
-python3 -B novaOS/tests/registre_api_publiques.py
-python3 -B novaOS/scripts/generate_abi.py --check
-python3 -B distribution/scripts/sdk_rust.py --check
-python3 -B novaOS/tests/abi_registre.py -v
-python3 -B novaOS/tests/exemple_api_publique.py
+set -eu
+py=$(command -v python3)
+make -C novaOS abi-check
+PATH="/usr/bin:$PATH" "$py" -B components/check_sdk_registry.py "$os"
+"$py" -B novaOS/tests/exemple_api_publique.py
+# Matrice facultative / optional matrix
+GIT_DIR=$(git -C "$os" rev-parse --absolute-git-dir) GIT_WORK_TREE="$PWD" \
+  GIT_NO_REPLACE_OBJECTS=1 GIT_NO_LAZY_FETCH=1 GIT_ALLOW_PROTOCOL='' \
+  "$py" -B novaOS/scripts/controle_api_publiques.py --matrix
 ```
 
-La commande du registre avec `--matrix` imprime le Markdown de la matrice. Examiner le diff de la sortie après un changement du CSV. L’obtention de ces contrôles locaux ne déploie aucun workflow et ne qualifie pas les futurs SDK. / Use `--matrix` to emit the coverage table. Review the generated diff after CSV changes. Running these local checks neither deploys a workflow nor qualifies future SDKs.
+Examiner le diff de la sortie après un changement du CSV. L’obtention de ces contrôles locaux ne déploie aucun workflow et ne qualifie pas les futurs SDK. / Use `--matrix` to emit the coverage table. Review the generated diff after CSV changes. Running these local checks neither deploys a workflow nor qualifies future SDKs.
 
 <a id="publication"></a>
 ## Publication GitHub · GitHub publication

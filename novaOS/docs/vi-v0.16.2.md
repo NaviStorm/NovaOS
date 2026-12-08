@@ -32,7 +32,7 @@ Dans Vim, `drawscreen.c` distingue les régions valides de celles à recalculer.
 
 ### Contrat terminal
 
-`CONSOLE` conserve son numéro et ses flux imprimables. Le sélecteur de présentation `SCREEN` (65) vérifie conjointement les trois droits de session `INPUT | OUTPUT | EDIT`. Le noyau construit les contrôles VT depuis des arguments numériques validés. L’ELF de `vi` conserve ses flux texte et deux ports privés vers `nsh`. Il demande la géométrie, le positionnement et l’effacement jusqu’en fin de ligne au courtier. Une commande ordinaire ne peut pas fournir ses propres séquences d’échappement. La confirmation d’une nouvelle destination se déroule sur l’écran du shell et relève de son entrée série. [ABI partagée](../abi/terminal.rs) · [Courtier de session](../../components/shell/vi.rs)
+`CONSOLE` conserve son numéro et ses flux imprimables. Le sélecteur de présentation `SCREEN` (65) vérifie conjointement les trois droits de session `INPUT | OUTPUT | EDIT`. Le noyau construit les contrôles VT depuis des arguments numériques validés. L’ELF de `vi` conserve ses flux texte et deux ports privés vers `nsh`. Il demande la géométrie, le positionnement et l’effacement jusqu’en fin de ligne au courtier. Une commande ordinaire ne peut pas fournir ses propres séquences d’échappement. La confirmation d’une nouvelle destination se déroule sur l’écran du shell et relève de son entrée série. [ABI partagée](https://github.com/NaviStorm/NovaOS/blob/ee372d682aa18fe2322f0659c8d142e2ecc3adb9/novaOS/abi/terminal.rs) · [Courtier de session](../../components/shell/vi.rs)
 
 | Opération | Effet sur le terminal |
 |---|---|

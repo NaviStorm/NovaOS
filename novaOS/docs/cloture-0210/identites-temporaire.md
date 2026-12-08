@@ -59,10 +59,10 @@ La lecture de chaque archive a permis de recalculer son SHA-256 et celui de chaq
 [dt]: ../contrat-tmp-prive-v0.21.0.md
 [dq]: ../tmp-prive-phase2-v0.21.0.md
 [dn]: ../retrait-service-tmp-v0.21.0.md
-[install]: ../../abi/installation.rs
+[install]: https://github.com/NaviStorm/NovaOS/blob/ee372d682aa18fe2322f0659c8d142e2ecc3adb9/novaOS/abi/installation.rs
 [instances]: ../../kernel/src/sched/process/instances.rs
 [spawn]: ../../kernel/src/sched/process/ipc/spawn.rs
-[wire]: ../../abi/instances.rs
+[wire]: https://github.com/NaviStorm/NovaOS/blob/ee372d682aa18fe2322f0659c8d142e2ecc3adb9/novaOS/abi/instances.rs
 [manager]: ../../user/instance_manager.rs
 [sample]: ../../user/instance_sample.rs
 [iprobe]: ../../kernel/src/sched/process/ipc/instance_probe.rs
@@ -72,7 +72,7 @@ La lecture de chaque archive a permis de recalculer son SHA-256 et celui de chaq
 [it]: ../../tests/instances.py
 [rt]: ../../tests/instances_reboot.py
 [broker]: ../../kernel/src/sched/process/tmp.rs
-[twire]: ../../abi/tmp.rs
+[twire]: https://github.com/NaviStorm/NovaOS/blob/ee372d682aa18fe2322f0659c8d142e2ecc3adb9/novaOS/abi/tmp.rs
 [tmp]: ../../user/novafs/files/temporary.rs
 [store]: ../../user/novafs/files/tmp_store.rs
 [ns]: ../../user/novafs/files/namespace.rs

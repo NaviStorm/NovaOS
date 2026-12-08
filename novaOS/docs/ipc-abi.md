@@ -1,6 +1,6 @@
 # Extension IPC de l’ABI native v1
 
-**NovaOS v0.8.0.** Le dispatcher commun traite les dix sélecteurs IPC sur les deux architectures. Leur première affectation figure dans le contrat `7ca2e89`. Les six sélecteurs publiés `0x10001` à `0x10006`, leurs arguments, leurs erreurs, `Reply` et `WaitInfo` conservent leur contrat. `process_wait` continue de consommer son droit de suivi spécialisé. [Constantes et types livrés](../abi/native.rs) · [Dispatch livré](../kernel/src/sched/process/syscall.rs) · [ABI native v1](abi.md)
+**NovaOS v0.8.0.** Le dispatcher commun traite les dix sélecteurs IPC sur les deux architectures. Leur première affectation figure dans le contrat `7ca2e89`. Les six sélecteurs publiés `0x10001` à `0x10006`, leurs arguments, leurs erreurs, `Reply` et `WaitInfo` conservent leur contrat. `process_wait` continue de consommer son droit de suivi spécialisé. [Constantes et types livrés](https://github.com/NaviStorm/NovaOS/blob/ee372d682aa18fe2322f0659c8d142e2ecc3adb9/novaOS/abi/native.rs) · [Dispatch livré](../kernel/src/sched/process/syscall.rs) · [ABI native v1](abi.md)
 
 ## Terminal interactif 6E
 
@@ -145,7 +145,7 @@ H désigne le nouveau handle observé chez le receveur. Vérifier qu’il est no
 
 Le refus d’une clé étrangère par `ipc_send` retourne `(5,0)`, même si b vise une adresse noyau. Un SendV1 de longueur 129 sur un canal autorisé retourne `(3,0)`. Avec une sortie alignée qui chevauche une garde, `ipc_receive` retourne `(4,0)` et laisse l’élément disponible.
 
-**Compatibilité.** Les images utilisent la porte native v1. Les trois tailles, les trois alignements et tous les offsets sont vérifiés à la compilation pour le noyau et les images utilisateur. Le plus grand transfert, ReceiveV1, occupe 184 octets et peut traverser deux pages. Les six anciens sélecteurs restent testés séparément avec leurs programmes v0.7.0. [Types binaires](../abi/native.rs) · [Porte utilisateur](../user/gate.rs) · [Résultats QEMU](mesures-v0.8.0.md)
+**Compatibilité.** Les images utilisent la porte native v1. Les trois tailles, les trois alignements et tous les offsets sont vérifiés à la compilation pour le noyau et les images utilisateur. Le plus grand transfert, ReceiveV1, occupe 184 octets et peut traverser deux pages. Les six anciens sélecteurs restent testés séparément avec leurs programmes v0.7.0. [Types binaires](https://github.com/NaviStorm/NovaOS/blob/ee372d682aa18fe2322f0659c8d142e2ecc3adb9/novaOS/abi/native.rs) · [Porte utilisateur](https://github.com/NaviStorm/NovaOS/blob/ee372d682aa18fe2322f0659c8d142e2ecc3adb9/novaOS/user/gate.rs) · [Résultats QEMU](mesures-v0.8.0.md)
 
 ### Extension en qualification pour les E/S de fichiers
 

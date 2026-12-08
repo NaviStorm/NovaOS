@@ -12,7 +12,7 @@ Ce contrat régit toute interface publique de l’écosystème, y compris une in
 | Bibliothèque publique | Fonctions exportées sous ABI C par ISA. La bibliothèque négocie avec le service, contrôle les arguments et libère chaque emprunt. Le SDK Rust source existant conserve sa qualification propre. |
 | SDK et applications | En-têtes C, bibliothèque de liaison, wrappers Rust sûrs et C++ RAII, exemples et manifeste de symboles par architecture. L’application déclare ses besoins et traite l’indisponibilité au démarrage comme en cours d’opération. |
 
-Le chemin d’un relevé de charge part d’un handle d’observation, atteint le service de métriques, puis la source autorisée. Le client reçoit seulement le périmètre et la précision qui lui sont délégués. Un abonnement conserve cette même portée après un changement de titulaire. Un événement de révocation ferme le flux et invalide les droits dérivés. [Porte native](../../abi/syscalls.toml) · [IPC](../ipc-security.md)
+Le chemin d’un relevé de charge part d’un handle d’observation, atteint le service de métriques, puis la source autorisée. Le client reçoit seulement le périmètre et la précision qui lui sont délégués. Un abonnement conserve cette même portée après un changement de titulaire. Un événement de révocation ferme le flux et invalide les droits dérivés. [Porte native](https://github.com/NaviStorm/NovaOS/blob/ee372d682aa18fe2322f0659c8d142e2ecc3adb9/novaOS/abi/syscalls.toml) · [IPC](../ipc-security.md)
 
 ## Requêtes, mesures et événements
 

@@ -1,6 +1,6 @@
 # v0.19.0 — Proposition de contrats IPC, de capacités et de DMA pour NVMe
 
-**Statut.** Cette conception est soumise à la MOA/MOE. La v0.18.0 fournit l'IPC v1, le service bloc et le banc EDU. Le domaine VT-d actuel admet exclusivement l'EDU sur la topologie Q35 qualifiée. Un contrôleur NVMe, même émulé, exige une nouvelle politique d'admission et sa qualification. [ABI bloc](../abi/block.rs) · [ABI IPC](ipc-abi.md) · [Périmètre de VT-d v0.18.0](materiel-phase4-v0.18.0.md)
+**Statut.** Cette conception est soumise à la MOA/MOE. La v0.18.0 fournit l'IPC v1, le service bloc et le banc EDU. Le domaine VT-d actuel admet exclusivement l'EDU sur la topologie Q35 qualifiée. Un contrôleur NVMe, même émulé, exige une nouvelle politique d'admission et sa qualification. [ABI bloc](https://github.com/NaviStorm/NovaOS/blob/ee372d682aa18fe2322f0659c8d142e2ecc3adb9/novaOS/abi/block.rs) · [ABI IPC](ipc-abi.md) · [Périmètre de VT-d v0.18.0](materiel-phase4-v0.18.0.md)
 
 ## Autorité de chaque acteur
 
@@ -16,7 +16,7 @@ Un pilote défaillant peut retarder sa réponse, se terminer ou soumettre un tic
 
 ## Échanges privés proposés
 
-Les noms ci-dessous désignent des messages à spécifier. Aucun numéro de syscall, nouveau droit d'un ancien client, champ du format P9 ou code d'opération du protocole bloc publié n'est alloué. Les messages de contrôle doivent tenir dans les 128 octets du corps IPC v1. Les octets de données passent séparément sur le canal de données privé. Les nombres sont little-endian, les longueurs et la version sont exactes, les champs réservés sont nuls. Une version inconnue entraîne un refus avant publication de droits. [Trames de l'ABI native](../abi/native.rs) · [Découverte du transport bloc](../abi/block.rs)
+Les noms ci-dessous désignent des messages à spécifier. Aucun numéro de syscall, nouveau droit d'un ancien client, champ du format P9 ou code d'opération du protocole bloc publié n'est alloué. Les messages de contrôle doivent tenir dans les 128 octets du corps IPC v1. Les octets de données passent séparément sur le canal de données privé. Les nombres sont little-endian, les longueurs et la version sont exactes, les champs réservés sont nuls. Une version inconnue entraîne un refus avant publication de droits. [Trames de l'ABI native](https://github.com/NaviStorm/NovaOS/blob/ee372d682aa18fe2322f0659c8d142e2ecc3adb9/novaOS/abi/native.rs) · [Découverte du transport bloc](https://github.com/NaviStorm/NovaOS/blob/ee372d682aa18fe2322f0659c8d142e2ecc3adb9/novaOS/abi/block.rs)
 
 | Échange | Sens et contrôle |
 |---|---|

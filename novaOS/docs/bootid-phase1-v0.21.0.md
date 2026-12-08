@@ -22,7 +22,7 @@ La trame contient 16 octets opaques de BootID, puis deux entiers de 64 bits litt
 | `OFFERED` | `(droit, sortie, 32)` | Droit local d’attente et offre consentie par le principal cible. |
 | `STOP` | `(droit, entrée, 32)` | Même droit et même offre, puis identité complète de la cible. |
 
-Les portes vérifient la mémoire utilisateur lors de la copie. Sans BootID, une demande d’identité durable autorisée reçoit `REFUSED`. Le numéro local, un PID, le chemin de l’application et les octets d’un triplet observé ne permettent aucune délégation. Le rendez-vous privé du gestionnaire utilise une liaison vivante au noyau, conservée exclusivement en mémoire pendant ce démarrage. [Trame](../abi/instances.rs) · [Contrôles du lanceur](../kernel/src/sched/process/ipc/spawn.rs)
+Les portes vérifient la mémoire utilisateur lors de la copie. Sans BootID, une demande d’identité durable autorisée reçoit `REFUSED`. Le numéro local, un PID, le chemin de l’application et les octets d’un triplet observé ne permettent aucune délégation. Le rendez-vous privé du gestionnaire utilise une liaison vivante au noyau, conservée exclusivement en mémoire pendant ce démarrage. [Trame](https://github.com/NaviStorm/NovaOS/blob/ee372d682aa18fe2322f0659c8d142e2ecc3adb9/novaOS/abi/instances.rs) · [Contrôles du lanceur](../kernel/src/sched/process/ipc/spawn.rs)
 
 ## Résultats historiques du candidat `10ccf26`
 

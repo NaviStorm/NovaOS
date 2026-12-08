@@ -12,7 +12,7 @@ This contract covers every public interface in the ecosystem, including interfac
 | Public library | Exported functions use the C ABI for the target ISA. The library negotiates with services, checks arguments and releases loans. The existing source-level Rust SDK keeps its own qualification scope. |
 | SDKs and applications | C headers, link library, safe Rust wrappers, C++ RAII wrappers, examples and a per-architecture symbol manifest. Applications declare requirements and handle unavailability both at startup and during operations. |
 
-A CPU load query starts with an observation handle, goes through the metrics service and reaches the authorized source. The client receives only the delegated scope and precision. Subscriptions retain that scope across ownership changes. Revocation closes the stream and invalidates derived rights. [Native gate](../../abi/syscalls.toml) · [IPC](../ipc-security.md)
+A CPU load query starts with an observation handle, goes through the metrics service and reaches the authorized source. The client receives only the delegated scope and precision. Subscriptions retain that scope across ownership changes. Revocation closes the stream and invalidates derived rights. [Native gate](https://github.com/NaviStorm/NovaOS/blob/ee372d682aa18fe2322f0659c8d142e2ecc3adb9/novaOS/abi/syscalls.toml) · [IPC](../ipc-security.md)
 
 ## Requests, measurements and events
 

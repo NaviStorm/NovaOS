@@ -1,5 +1,7 @@
 # NovaOS v0.20.0 — Phases 1 et 2 intégrées
 
+Les chemins du SDK, de l’ABI et des témoins désignent l’[assemblage vérifié](../components/raccordement/README.md). Voir le [retrait 03C](../components/raccordement/novasdk/retrait/README.md) avant tout appel direct de Cargo, rustc ou des scripts.
+
 Pour cette révision, [préparer un assemblage verrouillé](../components/raccordement/README.md) avant les commandes ci-dessous. Exécuter les recettes dans cet assemblage.
 
 La phase 1 a ouvert les threads, l’attente sur mot et le TLS expérimental aux applications admises via l’ABI native v1. La phase 2 intègre le SDK autonome `nova-system` 0.2.0 et permet au propriétaire d’un `JoinHandle` de transmettre son droit de collecte après une attente annulée. Les exemples ont été compilés hors dépôt et exécutés sous QEMU sur les deux architectures. [Contrat des threads](docs/rust-threads-v0.20.0.md) · [Guide du SDK](docs/sdk-rust-v0.20.0.md) · [Résultats de phase 2](docs/rust-sdk-phase2-v0.20.0.md)

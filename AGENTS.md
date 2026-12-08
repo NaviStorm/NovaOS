@@ -1,5 +1,7 @@
 # Consignes communes au monorepo
 
+Pour NovaSDK, modifier les sources dans le dépôt Foundation et revoir explicitement le verrou. Exécuter les recettes courantes dans l’[assemblage vérifié](components/raccordement/README.md). Le [registre ABI](components/raccordement/novasdk/retrait/README.md) exige aussi les objets historiques de NovaOS et un index temporaire incluant les sources importées.
+
 ## Reprendre le travail
 
 - Au début d’une tâche et après une reprise de contexte, vérifier la branche, les modifications locales et le commit complet avec `git status --short --branch` et `git rev-parse HEAD`. Si la référence du mandat a changé, examiner les commits intervenus et préserver le travail présent.

@@ -6,7 +6,7 @@ Inventaire et exigences E, H, J, K et L sur les sources publiées v0.19.0. Dans 
 
 ## E — Bibliothèques et ABI
 
-Les sélecteurs natifs ont une version, des statuts et des trames bornées. Les composants Rust réutilisent une bibliothèque interne et certains modules du service de fichiers. Le chargeur accepte des ELF64 statiques des deux ISA et refuse PT_DYNAMIC, PT_INTERP et PT_TLS. Aucun de ces éléments ne constitue à lui seul un SDK public complet. Les décisions touchant les droits ou l’ABI doivent porter sur un contrat explicite. [ABI v1](../../abi/native.rs) · [Terminal et lancement](../../abi/terminal.rs) · [Bibliothèque livrée](../../../components/libraries/lib.rs) · [Chargeur](../../kernel/src/memory/user/elf.rs)
+Les sélecteurs natifs ont une version, des statuts et des trames bornées. Les composants Rust réutilisent une bibliothèque interne et certains modules du service de fichiers. Le chargeur accepte des ELF64 statiques des deux ISA et refuse PT_DYNAMIC, PT_INTERP et PT_TLS. Aucun de ces éléments ne constitue à lui seul un SDK public complet. Les décisions touchant les droits ou l’ABI doivent porter sur un contrat explicite. [ABI v1](https://github.com/NaviStorm/NovaOS/blob/ee372d682aa18fe2322f0659c8d142e2ecc3adb9/novaOS/abi/native.rs) · [Terminal et lancement](https://github.com/NaviStorm/NovaOS/blob/ee372d682aa18fe2322f0659c8d142e2ecc3adb9/novaOS/abi/terminal.rs) · [Bibliothèque livrée](../../../components/libraries/lib.rs) · [Chargeur](../../kernel/src/memory/user/elf.rs)
 
 | ID et besoin | État et dépendance à traiter | Priorité et risque | Épreuve future et solution transitoire |
 |---|---|---|---|
@@ -25,7 +25,7 @@ Les sélecteurs natifs ont une version, des statuts et des trames bornées. Les 
 | E13 TLS de thread | PT_TLS refusé. Dépend de l’ABI de thread, du chargeur ELF et de la restitution de l’état privé à la sortie. | P1 conditionnel au profil threads/runtimes. Risque de données d’un thread visibles au suivant. | Deux threads avec variables distinctes, mort et réemploi du slot. Passage explicite du contexte entre-temps. |
 | E14 Chargeur dynamique et bibliothèques partagées | Chargeurs/interpréteurs ELF et relocation dynamique hors contrat. Dépendent du format de paquet, de sa signature, de l’isolation et de l’ABI. | P2. Compatibilité et substitution de bibliothèque à contrôler. | Refuser une dépendance absente, révoquée ou fausse, vérifier protections des segments. Lien statique pour la stable si approuvé. |
 
-L’objectif de bibliothèque attribué à v0.19.0 dans le mandat de recherche reste distinct du pilote NVMe publié sous ce numéro. La proposition réserve un livrable d’API minimale avant le SDK. Les travaux sur std, C++ et le chargement dynamique demandent des choix séparés. [Contrat de processus](../processus.md) · [Protocole de fichiers](../../abi/files.rs) · [Sécurité de l’IPC](../ipc-security.md)
+L’objectif de bibliothèque attribué à v0.19.0 dans le mandat de recherche reste distinct du pilote NVMe publié sous ce numéro. La proposition réserve un livrable d’API minimale avant le SDK. Les travaux sur std, C++ et le chargement dynamique demandent des choix séparés. [Contrat de processus](../processus.md) · [Protocole de fichiers](https://github.com/NaviStorm/NovaOS/blob/ee372d682aa18fe2322f0659c8d142e2ecc3adb9/novaOS/abi/files.rs) · [Sécurité de l’IPC](../ipc-security.md)
 
 ## H — Réseau
 

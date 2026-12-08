@@ -1,6 +1,6 @@
 # Keyboard input and interactive sessions · NovaOS v0.25.0 phase 6D
 
-[Français](clavier-6d.md) · [Qualification evidence and measurements](validation/clavier-6d/report.en.md) · [Event wire format](../abi/input.rs) · [Composition reference](api-publiques/fiches/input/compose/en.toml)
+[Français](clavier-6d.md) · [Qualification evidence and measurements](validation/clavier-6d/report.en.md) · [Event wire format](https://github.com/NaviStorm/NovaOS/blob/ee372d682aa18fe2322f0659c8d142e2ecc3adb9/novaOS/abi/input.rs) · [Composition reference](api-publiques/fiches/input/compose/en.toml)
 
 ## From the USB port to text
 

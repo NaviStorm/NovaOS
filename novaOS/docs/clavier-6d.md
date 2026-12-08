@@ -1,6 +1,6 @@
 # Clavier et session interactive · NovaOS v0.25.0, phase 6D
 
-[English](clavier-6d.en.md) · [Qualification et mesures](validation/clavier-6d/rapport.md) · [Contrat des événements](../abi/input.rs) · [Fiche de composition](api-publiques/fiches/input/compose/fr.toml)
+[English](clavier-6d.en.md) · [Qualification et mesures](validation/clavier-6d/rapport.md) · [Contrat des événements](https://github.com/NaviStorm/NovaOS/blob/ee372d682aa18fe2322f0659c8d142e2ecc3adb9/novaOS/abi/input.rs) · [Fiche de composition](api-publiques/fiches/input/compose/fr.toml)
 
 ## Du port USB au caractère
 

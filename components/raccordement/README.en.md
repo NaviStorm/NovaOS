@@ -1,5 +1,7 @@
 # Offline assembly of NovaCoreUtils, NovaFS and NovaSDK
 
+[SDK withdrawal, decisions and replay](novasdk/retrait/README.en.md). Only use direct Cargo, rustc or client commands inside the private assembly after `python3 -B components/novacoreutils.py check` succeeds there. Run `python3 -B components/check_sdk_registry.py "$os"` there with full local NovaOS history and the qualified compiler. Historical Git export recipes require their original revision.
+
 [Build commands](README.md) · [SDK integration evidence](novasdk/README.en.md) · [SDK lock](../novasdk.lock.json) · [Evidence](evidence.json) · [Source lock](../novacoreutils.lock.json)
 
 NovaCoreUtils supplies the migrated utilities. This branch proposes [NovaFS integration](novafs/README.en.md) with a [separate lock](../novafs.lock.json). [Lot 02C](novafs/retrait/README.en.md) removes the historical copy. Run consumers of `novaFS/` inside the assembly. Replay historical recipes at their recorded revisions.

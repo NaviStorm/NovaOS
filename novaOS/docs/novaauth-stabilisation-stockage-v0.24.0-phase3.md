@@ -12,7 +12,7 @@ L’ISO x86_64 historique a pour SHA-256 `a61032369eaf56847e546eb39b6232ab0e0605
 | Deuxième échec | Même PID, même statut et même PC | P9 intègre, registre ouvert sur la génération 1, enrôlement seul |
 | Passage réussi | Le vérificateur PID 6 accepte la preuve suivante | Génération 7, parcours terminé en 69,279 s |
 
-Le PC `0x1042483` est l’adresse qui suit l’instruction `syscall` à `0x1042481` dans l’ELF NovaFS extrait du noyau utilisé. Le sélecteur `0x10004` est `PROCESS_EXIT`. Le point d’entrée du service relaie l’erreur de `medium::serve` à `runtime::exit`. Les 180 secondes visibles sur les deux échecs mesurent l’attente maximale de l’oracle hôte après l’arrêt du service. [Entrée du service](../user/novafs/main.rs) · [Retour à l’ABI](../user/storage/runtime.rs)
+Le PC `0x1042483` est l’adresse qui suit l’instruction `syscall` à `0x1042481` dans l’ELF NovaFS extrait du noyau utilisé. Le sélecteur `0x10004` est `PROCESS_EXIT`. Le point d’entrée du service relaie l’erreur de `medium::serve` à `runtime::exit`. Les 180 secondes visibles sur les deux échecs mesurent l’attente maximale de l’oracle hôte après l’arrêt du service. [Entrée du service](../user/novafs/main.rs) · [Retour à l’ABI](https://github.com/NaviStorm/NovaOS/blob/ee372d682aa18fe2322f0659c8d142e2ecc3adb9/novaOS/user/storage/runtime.rs)
 
 ## Origine du code 5
 

@@ -32,7 +32,7 @@ python3 -B "$sortie/sans/novaOS/tests/es_groupees_elargies.py" aarch64 512 ajout
     "$sortie/sauvegarde-aarch64.json" --sans-sonde
 ```
 
-La construction ordinaire annonce uniquement PAGE au niveau bloc. Le client ne choisit la voie sectorielle historique que pour une absence de fonction reconnue avant la première opération. Il propage les refus de droit, retraits et erreurs de transport. Sur la voie expérimentale, les capacités du noyau, du relais, du pilote, de la session NovaFS et du dialogue de vi doivent correspondre avant le prêt ou la publication. Une réponse incertaine après publication interdit de rejouer automatiquement l’écriture. PC1 et le remplacement transactionnel restent désactivés. [Trame bloc](../abi/block.rs) · [Lecteur et négociation](../user/storage/medium.rs) · [Matrice des contrats](es-v0.16.6-negociation.md)
+La construction ordinaire annonce uniquement PAGE au niveau bloc. Le client ne choisit la voie sectorielle historique que pour une absence de fonction reconnue avant la première opération. Il propage les refus de droit, retraits et erreurs de transport. Sur la voie expérimentale, les capacités du noyau, du relais, du pilote, de la session NovaFS et du dialogue de vi doivent correspondre avant le prêt ou la publication. Une réponse incertaine après publication interdit de rejouer automatiquement l’écriture. PC1 et le remplacement transactionnel restent désactivés. [Trame bloc](https://github.com/NaviStorm/NovaOS/blob/ee372d682aa18fe2322f0659c8d142e2ecc3adb9/novaOS/abi/block.rs) · [Lecteur et négociation](../user/storage/medium.rs) · [Matrice des contrats](es-v0.16.6-negociation.md)
 
 ## Installation dans UTM
 

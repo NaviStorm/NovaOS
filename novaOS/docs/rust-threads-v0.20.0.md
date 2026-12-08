@@ -8,7 +8,7 @@ Le chargeur contrôle le type, l’ISA, le point d’entrée et les permissions 
 
 ## API applicative
 
-La crate `nova-system` est une bibliothèque Rust `no_std` sans allocateur imposé ni dépendance Cargo. Les applications l’emploient sous le nom `nova_system`. Un appel faillible renvoie `Result<T, Error>` et conserve le code numérique du noyau ou du service, y compris un code inconnu. [Sources du SDK](../libs/nova-system/src/lib.rs)
+La crate `nova-system` est une bibliothèque Rust `no_std` sans allocateur imposé ni dépendance Cargo. Les applications l’emploient sous le nom `nova_system`. Un appel faillible renvoie `Result<T, Error>` et conserve le code numérique du noyau ou du service, y compris un code inconnu. [Sources du SDK](https://github.com/NaviStorm/NovaOS/blob/ee372d682aa18fe2322f0659c8d142e2ecc3adb9/novaOS/libs/nova-system/src/lib.rs)
 
 | Module | Opérations implémentées et droits |
 |---|---|
@@ -19,13 +19,13 @@ La crate `nova-system` est une bibliothèque Rust `no_std` sans allocateur impos
 | `thread`, `sync` | Création et retour d’une tâche, jonction, détachement, demande et observation d’annulation, TLS, cession du CPU, mutex et attente/notification sur mot atomique. Le contrat source de ces API est expérimental. |
 | `raw` | Constantes et structures exactes de l’ABI et porte brute `unsafe`. Les interfaces ordinaires empruntent les tampons le temps de l’appel. |
 
-L’extension se limite aux applications compilées pour une cible nue NovaOS. Le fichier ELF utilise les conventions du chargeur existant. Les appels de lancement général d’un fichier, le TLS du compilateur via segment `PT_TLS`, le runtime pour `std::thread` et les SDK C/C++ restent des travaux futurs. Les contrôles d’accès aux fichiers restent dans le service propriétaire de la session. [Client fichier](../libs/nova-system/src/files.rs) · [Protocole des trames](../abi/files.rs)
+L’extension se limite aux applications compilées pour une cible nue NovaOS. Le fichier ELF utilise les conventions du chargeur existant. Les appels de lancement général d’un fichier, le TLS du compilateur via segment `PT_TLS`, le runtime pour `std::thread` et les SDK C/C++ restent des travaux futurs. Les contrôles d’accès aux fichiers restent dans le service propriétaire de la session. [Client fichier](https://github.com/NaviStorm/NovaOS/blob/ee372d682aa18fe2322f0659c8d142e2ecc3adb9/novaOS/libs/nova-system/src/files.rs) · [Protocole des trames](https://github.com/NaviStorm/NovaOS/blob/ee372d682aa18fe2322f0659c8d142e2ecc3adb9/novaOS/abi/files.rs)
 
 ## Contrat des appels natifs
 
 Le lanceur applicatif accorde l’extension à la création depuis son catalogue. Un service ou un pilote démarré par son lanceur privé reçoit `DENIED` sur la plage entière, y compris pour une attente ou une demande de TLS. Les appels historiques `THREAD_ID` et `THREAD_YIELD` conservent leur sémantique. Ce contrôle maintient le titulaire unique des baux matériels pendant les commandes en cours.
 
-Tous les sélecteurs ci-dessous utilisent les mêmes portes et conventions de retour que l’ABI v1. Les arguments réservés valent zéro. Un noyau v0.19.0 renvoie `UNKNOWN_CALL` à un numéro inconnu de la version 1. [Sélecteurs](../abi/native.rs) · [Dispatch](../kernel/src/sched/process/syscall.rs)
+Tous les sélecteurs ci-dessous utilisent les mêmes portes et conventions de retour que l’ABI v1. Les arguments réservés valent zéro. Un noyau v0.19.0 renvoie `UNKNOWN_CALL` à un numéro inconnu de la version 1. [Sélecteurs](https://github.com/NaviStorm/NovaOS/blob/ee372d682aa18fe2322f0659c8d142e2ecc3adb9/novaOS/abi/native.rs) · [Dispatch](../kernel/src/sched/process/syscall.rs)
 
 | Sélecteur | Arguments | Effet |
 |---|---|---|
@@ -41,7 +41,7 @@ Tous les sélecteurs ci-dessous utilisent les mêmes portes et conventions de re
 
 `thread::Task::run(usize) -> usize` reçoit l’argument transmis en RDI ou X0. Le trampoline du SDK convertit le retour Rust en `THREAD_EXIT`. Une faute utilisateur ou `PROCESS_EXIT` clôt tout le processus. Un numéro de thread lu dans un autre processus ne confère aucun droit. Les ports matériels, le terminal et les droits privés du lanceur gardent leurs restrictions. [Cycle de vie](../kernel/src/sched/process/threads.rs)
 
-Le mutex associe un mot atomique Acquire/Release à une garde Rust exclusive. Quand il est occupé, la comparaison et l’inscription de l’attente sont protégées par la même garde d’ordonnancement que la notification. La libération publie la valeur puis réveille les concurrents, qui vérifient à nouveau le prédicat. Une notification ne mémorise aucun crédit. Le délai est exprimé en ticks du timer NovaOS à 250 Hz. L’annulation reste coopérative. Un programme doit libérer ses gardes avant de terminer explicitement un thread. Cette phase ne définit pas de mutex robuste permettant de reprendre les données d’un détenteur mort. [Synchronisation](../libs/nova-system/src/sync.rs)
+Le mutex associe un mot atomique Acquire/Release à une garde Rust exclusive. Quand il est occupé, la comparaison et l’inscription de l’attente sont protégées par la même garde d’ordonnancement que la notification. La libération publie la valeur puis réveille les concurrents, qui vérifient à nouveau le prédicat. Une notification ne mémorise aucun crédit. Le délai est exprimé en ticks du timer NovaOS à 250 Hz. L’annulation reste coopérative. Un programme doit libérer ses gardes avant de terminer explicitement un thread. Cette phase ne définit pas de mutex robuste permettant de reprendre les données d’un détenteur mort. [Synchronisation](https://github.com/NaviStorm/NovaOS/blob/ee372d682aa18fe2322f0659c8d142e2ecc3adb9/novaOS/libs/nova-system/src/sync.rs)
 
 ## Mémoire, collecte et isolation
 
@@ -58,7 +58,7 @@ make -C novaOS ARCH=aarch64 threads-test
 make -C novaOS ARCH=x86_64 threads-test
 ```
 
-Le banc crée un projet Cargo indépendant dans un répertoire temporaire extérieur au monorepo, y compile l’application avec le SDK comme dépendance de chemin, puis vérifie l’ELF et le sélectionne explicitement avec `NOVA_THREAD_PROBE_ELF` pour la feature `thread-probe`. Le profil de qualification observe l’application et les ressources dans une VM neuve à chaque géométrie. Le programme de référence crée deux tâches avec les valeurs 7 et 11. Chacune met à jour 24 fois le même entier sous mutex, conserve son propre TLS et rend son résultat par jonction. La somme attendue est 432. [Source de l’exemple](../tests/external-threads/main.rs) · [Banc de reproduction](../tests/threads.py)
+Le banc crée un projet Cargo indépendant dans un répertoire temporaire extérieur au monorepo, y compile l’application avec le SDK comme dépendance de chemin, puis vérifie l’ELF et le sélectionne explicitement avec `NOVA_THREAD_PROBE_ELF` pour la feature `thread-probe`. Le profil de qualification observe l’application et les ressources dans une VM neuve à chaque géométrie. Le programme de référence crée deux tâches avec les valeurs 7 et 11. Chacune met à jour 24 fois le même entier sous mutex, conserve son propre TLS et rend son résultat par jonction. La somme attendue est 432. [Source de l’exemple](https://github.com/NaviStorm/NovaOS/blob/ee372d682aa18fe2322f0659c8d142e2ecc3adb9/novaOS/tests/external-threads/main.rs) · [Banc de reproduction](../tests/threads.py)
 
 ## Régressions ciblées
 
@@ -113,7 +113,7 @@ Le commit de code qualifié est `9eb14a82adb2f493d1aea49c505ef6934c6f3e8b`. Sous
 
 Les six invités ont rendu la somme 432 et les valeurs TLS individuelles 7 et 11. Le témoin a vérifié la conservation des registres de calcul et du mode d’arrondi, le refus d’une double jonction, l’épuisement des huit places, le détachement et l’annulation. La notification a réveillé successivement un, un puis zéro thread. Une faute matérielle a confirmé la garde de pile. La réallocation à la même adresse a retrouvé des pages mises à zéro. Le test de pénurie a fait échouer une allocation après deux cadres obtenus et comparé les compteurs de cadres et de tables après restitution.
 
-La destruction d’un processus a collecté deux attentes sur mot, un appel IPC bloqué et un calcul actif. Le test inverse a collecté le principal pendant qu’un secondaire restait vivant, puis observé le résultat final 19. Le retrait d’une page destinée à une réception bloquée a produit `BAD_ADDRESS`. Le même ELF sous un lanceur privé s’est vu refuser les nouveaux appels tout en gardant les appels historiques. Un processus tiers connaissant le numéro d’un thread n’a pu ni le joindre ni l’annuler. [Contrôles en espace utilisateur](../tests/external-threads/checks.rs) · [Contrôleur et observations du noyau](../kernel/src/sched/process/ipc/thread_probe.rs)
+La destruction d’un processus a collecté deux attentes sur mot, un appel IPC bloqué et un calcul actif. Le test inverse a collecté le principal pendant qu’un secondaire restait vivant, puis observé le résultat final 19. Le retrait d’une page destinée à une réception bloquée a produit `BAD_ADDRESS`. Le même ELF sous un lanceur privé s’est vu refuser les nouveaux appels tout en gardant les appels historiques. Un processus tiers connaissant le numéro d’un thread n’a pu ni le joindre ni l’annuler. [Contrôles en espace utilisateur](https://github.com/NaviStorm/NovaOS/blob/ee372d682aa18fe2322f0659c8d142e2ecc3adb9/novaOS/tests/external-threads/checks.rs) · [Contrôleur et observations du noyau](../kernel/src/sched/process/ipc/thread_probe.rs)
 
 | Contrôle complémentaire | Résultat observé |
 |---|---|

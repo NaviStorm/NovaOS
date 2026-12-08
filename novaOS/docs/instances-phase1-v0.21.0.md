@@ -17,7 +17,7 @@ Les arguments sont trois entiers natifs de 64 bits. Le statut et la valeur sont 
 | `WATCH` 0x10074 | étape, incarnation, 0 | Le gestionnaire invité déclare le profil multiprocessus à l’étape 0, puis attend la restitution finale à l’étape 1. Le rendez-vous vérifie son rôle et l’incarnation liée. |
 | `OFFERED` 0x10075 | droit de suivi, 0, 0 | Lire l’incarnation du principal suivi uniquement après son consentement. Le PID ou un droit d’observation de session est insuffisant. |
 
-L’entrée de catalogue 16 permet de lancer l’application de référence depuis un client possédant `LAUNCH`, par `SPAWN(16, en-tête, 40)` avec cinq mots nuls. Le principal crée et collecte un enfant sans flux terminal ni vue de fichiers. L’indice 15 reste réservé au témoin SDK dans son profil de qualification. Chaque profil applicatif historique conserve son identité et ses droits d’exécution existants. [Extension interne](../abi/instances.rs) · [Application de référence](../user/instance_sample.rs)
+L’entrée de catalogue 16 permet de lancer l’application de référence depuis un client possédant `LAUNCH`, par `SPAWN(16, en-tête, 40)` avec cinq mots nuls. Le principal crée et collecte un enfant sans flux terminal ni vue de fichiers. L’indice 15 reste réservé au témoin SDK dans son profil de qualification. Chaque profil applicatif historique conserve son identité et ses droits d’exécution existants. [Extension interne](https://github.com/NaviStorm/NovaOS/blob/ee372d682aa18fe2322f0659c8d142e2ecc3adb9/novaOS/abi/instances.rs) · [Application de référence](../user/instance_sample.rs)
 
 ## Recette reproductible
 
