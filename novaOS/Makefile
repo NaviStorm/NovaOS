@@ -18,8 +18,8 @@ abi-check: sources-check
 .PHONY: assemble sources-check coreutils-check
 # Export committed inputs only. Run ordinary make/Cargo targets inside that tree.
 assemble:
-	@test -n "$$COREUTILS_REPO" && test -n "$$NOVAFS_REPO" && test -n "$$NOVASDK_REPO" && test -n "$$NOVAKERNEL_REPO" && test -n "$$ASSEMBLY" || { echo 'Set COREUTILS_REPO, NOVAFS_REPO, NOVASDK_REPO NOVAKERNEL_REPO and ASSEMBLY (new directory under OS-build)'; exit 1; }
-	python3 -B ../components/novacoreutils.py assemble "$$COREUTILS_REPO" "$$ASSEMBLY" --novafs-repo "$$NOVAFS_REPO" --novasdk-repo "$$NOVASDK_REPO" --novakernel-repo "$$NOVAKERNEL_REPO"
+	@test -n "$$COREUTILS_REPO" && test -n "$$NOVAFS_REPO" && test -n "$$NOVASDK_REPO" && test -n "$$NOVAKERNEL_REPO" && test -n "$$NOVADRIVERS_REPO" && test -n "$$ASSEMBLY" || { echo 'Set COREUTILS_REPO, NOVAFS_REPO, NOVASDK_REPO, NOVAKERNEL_REPO, NOVADRIVERS_REPO and ASSEMBLY (new directory under OS-build)'; exit 1; }
+	python3 -B ../components/novacoreutils.py assemble "$$COREUTILS_REPO" "$$ASSEMBLY" --novafs-repo "$$NOVAFS_REPO" --novasdk-repo "$$NOVASDK_REPO" --novakernel-repo "$$NOVAKERNEL_REPO" --novadrivers-repo "$$NOVADRIVERS_REPO"
 
 coreutils-check: sources-check
 
